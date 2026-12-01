@@ -11,7 +11,7 @@
 
   var URL_KAHOOT_B64 = 'aHR0cHM6Ly9rYWhvb3QuaXQv'; // https://kahoot.it/
   var SENHA_PROF_B64 = 'Q01BVDIwMjc=';             // CMAT2027
-  var URL_CONFIG_ORDEM = '';                       // URL /exec do Google Apps Script
+  var URL_CONFIG_ORDEM = 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
   var CHAVE_CACHE_ORDEM = 'cmat_livro_inicial_v1';
   var livroInicialAtual = lerLivroInicialCache();
 
