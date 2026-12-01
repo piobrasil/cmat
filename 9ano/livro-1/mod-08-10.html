@@ -1,0 +1,336 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Porcentagem (Livro 1 • Grupo 1 • Módulos 8 a 10)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-1/mod-08-10.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>Módulos 8–10</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 1 • Grupo 1</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 1 — Razão e proporção</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 1 • Grupo 1 • Módulos 8 a 10</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Porcentagem</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Razão centesimal, representações fracionária, decimal e percentual, estratégias de cálculo, fator multiplicativo para acréscimos e descontos e variações percentuais sucessivas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Razão Centesimal</span>
+              <h2 class="card-title">Três Representações Equivalentes</h2>
+              <p class="text-sec">Uma razão é <strong>centesimal</strong> quando seu consequente (denominador) é <strong>100</strong>. Ela pode ser expressa em fração, número decimal ou taxa percentual:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span class="frac"><span class="num">7</span><span class="den">100</span></span>
+                  <span>= 0,07 = 7%</span>
+                  <span style="margin:0 0.5rem; color:var(--text-muted);">|</span>
+                  <span class="frac"><span class="num">115</span><span class="den">100</span></span>
+                  <span>= 1,15 = 115%</span>
+                </div>
+                <div class="formula-nota">Como <span class="m-inline">100% = <span class="frac"><span class="num">100</span><span class="den">100</span></span> = 1</span>, uma unidade inteira representa exatamente 100%.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Três formas de calcular 12% de R$ 50,00:</strong><br/>
+                • Fração: <span class="m-expr"><span class="frac"><span class="num">12</span><span class="den">100</span></span> · 50 = 6</span> &nbsp;|&nbsp;
+                • Decimal: <span class="m-inline">0,12 · 50 = 6</span> &nbsp;|&nbsp;
+                • Regra de três: <span class="m-inline">100% → 50</span> e <span class="m-inline">12% → 6</span>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Fator Multiplicativo</span>
+              <h2 class="card-title">Valor Final Direto (Acréscimos e Descontos)</h2>
+              <p class="text-sec">Para obter diretamente o <strong>valor final</strong> após uma variação percentual <span class="m-var">i</span> (na forma decimal), multiplicamos o valor inicial pelo <strong>fator multiplicativo</strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span><strong>Acréscimo:</strong> <span class="m-var">V</span><sub>final</sub> = (1 + <span class="m-var">i</span>) · <span class="m-var">V</span><sub>0</sub></span>
+                </div>
+                <div class="m-expr m-expr-md" style="margin-top:0.35rem;">
+                  <span><strong>Desconto:</strong> <span class="m-var">V</span><sub>final</sub> = (1 − <span class="m-var">i</span>) · <span class="m-var">V</span><sub>0</sub></span>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplos do material:</strong><br/>
+                • Aumento de 12% em R$ 50,00: <span class="m-inline">1,12 · 50 = R$ 56,00</span>.<br/>
+                • Desconto de 15% em R$ 90,00: <span class="m-inline">0,85 · 90 = R$ 76,50</span>.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Tabela de Referência • Acréscimos</span>
+              <h2 class="card-title">Fator Multiplicativo para Acréscimo (1 + <span class="m-var">i</span>)</h2>
+              <div class="table-wrap">
+                <table class="cmat-table center">
+                  <thead>
+                    <tr><th>Acréscimo</th><th>Cálculo</th><th>Fator Multiplicativo</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>8%</strong></td><td>1 + 0,08</td><td><strong style="color:var(--blue);">1,08</strong></td></tr>
+                    <tr><td><strong>20%</strong></td><td>1 + 0,20</td><td><strong style="color:var(--blue);">1,20</strong></td></tr>
+                    <tr><td><strong>165%</strong></td><td>1 + 1,65</td><td><strong style="color:var(--blue);">2,65</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Tabela de Referência • Descontos</span>
+              <h2 class="card-title">Fator Multiplicativo para Desconto (1 − <span class="m-var">i</span>)</h2>
+              <div class="table-wrap">
+                <table class="cmat-table center">
+                  <thead>
+                    <tr><th>Desconto</th><th>Cálculo</th><th>Fator Multiplicativo</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>9%</strong></td><td>1 − 0,09</td><td><strong style="color:var(--purple);">0,91</strong></td></tr>
+                    <tr><td><strong>30%</strong></td><td>1 − 0,30</td><td><strong style="color:var(--purple);">0,70</strong></td></tr>
+                    <tr><td><strong>75%</strong></td><td>1 − 0,75</td><td><strong style="color:var(--purple);">0,25</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Atenção Conceitual • Valor de Referência</span>
+            <h2 class="card-title">Porcentagem nos Preços e Variações Sucessivas</h2>
+            <p class="text-sec">Sempre que um preço aumenta ou diminui, a taxa percentual toma como base o <strong>valor imediatamente anterior</strong>. Um acréscimo de R$ 1,00 representa <strong>+50%</strong> sobre um produto de R$ 2,00, mas apenas <strong>+1%</strong> sobre um produto de R$ 100,00.</p>
+            <div class="alerta-conceitual">
+              <strong>Atenção em variações sucessivas:</strong> aplicar um aumento de 20% seguido de um desconto de 20% <strong>não retorna</strong> ao preço original! Multiplique os fatores: <span class="m-inline">1,20 · 0,80 = 0,96</span> (redução final real de <strong>4%</strong>).
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo • Fator Multiplicativo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Aumento e Desconto Sucessivos sobre um Produto</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Uma mochila custava <strong>R$ 200,00</strong>. Em janeiro, sofreu um <strong>aumento de 20%</strong>. Em fevereiro, entrou em liquidação com <strong>desconto de 15%</strong> sobre o novo preço. Qual é o preço final da mochila e qual foi a variação percentual acumulada?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Determinar o fator multiplicativo de cada variação:</strong><br/>• Aumento de 20%: <span class="m-inline"><span class="m-var">f</span><sub>1</sub> = 1 + 0,20 = 1,20</span><br/>• Desconto de 15%: <span class="m-inline"><span class="m-var">f</span><sub>2</sub> = 1 − 0,15 = 0,85</span></div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o fator multiplicativo combinado:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">f</span><sub>total</sub> = 1,20 · 0,85 = 1,02</span> (equivalente a <strong>102%</strong> do valor original).</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar o fator combinado ao preço inicial:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">V</span><sub>final</sub> = 200 · 1,02 = R$ 204,00</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta final:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;">Preço final: R$ 204,00 (aumento acumulado real de +2%)</span> — e não +5%, como ocorreria se subtraíssemos 20% − 15%.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 8 a 10</span>
+          <h2 class="card-title">Laboratório de Aumentos e Descontos Sucessivos</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Configure o valor inicial e duas variações percentuais consecutivas (cada uma como aumento ou desconto) para comparar o fator multiplicativo combinado e o valor final no gráfico.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Cenários Rápidos</div>
+              <div class="atalhos-row">
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="200" data-op1="aumento" data-p1="20" data-op2="desconto" data-p2="20">+20% e −20%</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="200" data-op1="aumento" data-p1="20" data-op2="desconto" data-p2="15">+20% e −15%</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="100" data-op1="aumento" data-p1="10" data-op2="aumento" data-p2="10">+10% e +10%</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="100" data-op1="desconto" data-p1="30" data-op2="desconto" data-p2="20">−30% e −20%</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header"><span>Valor inicial (<span class="m-inline"><span class="m-var">V</span><sub>0</sub></span>)</span><span class="ctrl-val" id="val-pct-v0">R$ 200,00</span></div>
+                <input type="range" id="rng-pct-v0" min="50" max="500" step="10" value="200" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header"><span>1ª Variação</span><span class="ctrl-val purple" id="val-pct-p1">+20%</span></div>
+                <div class="atalhos-row" style="margin-bottom:0.45rem;">
+                  <button type="button" class="model-btn btn-op-1 ativo" data-op="aumento" style="padding:0.38rem 0.7rem; flex:1; text-align:center;">+ Aumento</button>
+                  <button type="button" class="model-btn btn-op-1" data-op="desconto" style="padding:0.38rem 0.7rem; flex:1; text-align:center;">− Desconto</button>
+                </div>
+                <input type="range" id="rng-pct-p1" class="range-purple" min="0" max="80" step="5" value="20" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header"><span>2ª Variação</span><span class="ctrl-val red" id="val-pct-p2">−20%</span></div>
+                <div class="atalhos-row" style="margin-bottom:0.45rem;">
+                  <button type="button" class="model-btn btn-op-2" data-op="aumento" style="padding:0.38rem 0.7rem; flex:1; text-align:center;">+ Aumento</button>
+                  <button type="button" class="model-btn btn-op-2 ativo" data-op="desconto" style="padding:0.38rem 0.7rem; flex:1; text-align:center;">− Desconto</button>
+                </div>
+                <input type="range" id="rng-pct-p2" class="range-red" min="0" max="80" step="5" value="20" />
+              </div>
+
+              <button id="btn-trocar-ordem-pct" type="button" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:0.85rem;">⇄ Trocar ordem (1ª ↔ 2ª variação)</button>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Fatores Multiplicativos</div>
+                <div id="pct-f1" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                <div id="pct-f2" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                <div id="pct-ftotal" style="font-size:0.86rem; color:var(--text-main);"></div>
+                <div id="pct-resumo-final" style="font-size:0.9rem; color:var(--text-main); padding-top:0.3rem; border-top:1px solid var(--border);"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg width="450" height="330" viewBox="0 0 450 330" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico comparativo de aumentos e descontos sucessivos">
+                <rect x="0" y="0" width="450" height="330" rx="10" fill="#ffffff"></rect>
+
+                <!-- Malha horizontal e eixo Y numérico -->
+                <g id="svg-pct-malha"></g>
+                <line x1="68" y1="36" x2="68" y2="270" stroke="#0f172a" stroke-width="1.8"></line>
+
+                <!-- Barra 1: Valor inicial -->
+                <rect id="svg-bar-v0" x="106" y="120" width="76" height="150" rx="6" fill="#2563eb" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+                <text id="svg-lbl-v0" x="144" y="110" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#1d4ed8">R$ 200,00</text>
+                <text x="144" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Inicial (V₀)</text>
+
+                <!-- Barra 2: Após 1ª variação -->
+                <rect id="svg-bar-v1" x="214" y="90" width="76" height="180" rx="6" fill="#7c3aed" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+                <text id="svg-lbl-v1" x="252" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#6d28d9">R$ 240,00</text>
+                <text id="svg-sub-v1" x="252" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Após 1ª (+20%)</text>
+
+                <!-- Barra 3: Valor final -->
+                <rect id="svg-bar-v2" x="322" y="126" width="76" height="144" rx="6" fill="#dc2626" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+                <text id="svg-lbl-v2" x="360" y="116" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#0f172a">R$ 192,00</text>
+                <text id="svg-sub-v2" x="360" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Final (−20%)</text>
+
+                <!-- Linha tracejada de referência do valor inicial V0 -->
+                <line id="svg-ref-v0" x1="68" y1="120" x2="424" y2="120" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.75"></line>
+                <text id="svg-ref-v0-txt" x="422" y="115" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="800" fill="#2563eb">Ref. V₀</text>
+
+                <text x="438" y="320" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.68">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+
+          <div id="pct-alerta-sucessivo" class="alerta-conceitual" style="margin-top:1rem;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 8 a 10 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 8 a 10 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSc-fevTRKVaxGWmKsGA1LNUzZARdb-ms86IC3aDxLXZDB1aOw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-porcentagem.js"></script>
+</body>
+</html>

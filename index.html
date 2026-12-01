@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Central de Matemática (9º Ano • Livros e Capítulos)</title>
+  <link rel="stylesheet" href="assets/css/cmat.css" />
+</head>
+<body data-base="./" data-pagina="index.html">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><strong>Livros e Capítulos</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 9º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 3 • Capítulos 1 a 6</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="hero-inicio">
+        <div class="badges">
+          <span class="badge badge-blue">9º Ano • Ensino Fundamental</span>
+          <span class="badge badge-green">Livros 1 a 3 • Capítulos 1 a 6 • Módulos 1 a 54</span>
+        </div>
+        <h1 class="tela-titulo">CMAT — Central de Matemática</h1>
+        <p class="text-sec" style="margin-top:0.45rem; max-width:860px;">
+          Ambiente digital de estudo, laboratórios interativos e revisões do 9º Ano. Navegue pelos livros e capítulos abaixo ou utilize o menu lateral <strong>☰ Índice</strong> a qualquer momento.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1.1rem;">
+          <a href="9ano/livro-1/mod-01-02.html" class="btn btn-blue">Módulos 1 e 2 • Razão</a>
+          <a href="9ano/livro-1/mod-11-18.html#lab" class="btn btn-outline">Módulos 11 a 18 • Laboratório de Variações</a>
+          <a href="9ano/livro-1/revisao-cap-01.html" class="btn btn-outline">★ Revisão &amp; Desafios • Cap. 1</a>
+        </div>
+      </section>
+
+      <section id="grade-livros" class="grid-3" aria-label="Livros e Capítulos do 9º Ano"></section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="dados/estrutura-9ano.js"></script>
+  <script src="assets/js/cmat-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function montarGradeLivros(estrutura) {
+        var grade = document.getElementById('grade-livros');
+        if (!grade || !estrutura || !estrutura.livros) return;
+
+        var html = '';
+        estrutura.livros.forEach(function (livro) {
+          var totalBlocos = 0;
+          var totalProntos = 0;
+          livro.capitulos.forEach(function (cap) {
+            cap.blocos.forEach(function (b) {
+              totalBlocos++;
+              if (b.status === 'pronto') totalProntos++;
+            });
+            if (cap.revisao) {
+              totalBlocos++;
+              if (cap.revisao.status === 'pronto') totalProntos++;
+            }
+          });
+
+          html +=
+            '<article class="livro-card">' +
+              '<div>' +
+                '<div class="badges" style="margin-bottom:0.4rem;">' +
+                  '<span class="badge badge-blue">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>' +
+                  (totalProntos > 0 ? '<span class="badge badge-green">' + totalProntos + ' pronto(s)</span>' : '') +
+                '</div>' +
+                '<h2 class="card-title" style="margin-bottom:0.2rem;">Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo + '</h2>' +
+                '<p class="text-sec" style="font-size:0.83rem;">' + livro.capitulos.length + ' capítulo(s) • ' + totalBlocos + ' telas disponíveis</p>' +
+              '</div>';
+
+          livro.capitulos.forEach(function (cap) {
+            html +=
+              '<div class="cap-bloco">' +
+                '<div class="cap-bloco-titulo">Capítulo ' + cap.numero + ' — ' + cap.titulo + '</div>' +
+                '<div class="lista-links-mod">';
+
+            cap.blocos.forEach(function (bloco) {
+              var selo = (bloco.status === 'pronto')
+                ? '<span class="nav-item-status pronto">Pronto</span>'
+                : '<span class="nav-item-status esqueleto">Em preparo</span>';
+
+              html +=
+                '<a class="link-mod" href="' + bloco.arquivo + '">' +
+                  '<span><strong>' + bloco.trilha_modulos + '</strong> • ' + bloco.titulo + '</span>' +
+                  selo +
+                '</a>';
+            });
+
+            if (cap.revisao) {
+              var seloRev = (cap.revisao.status === 'pronto')
+                ? '<span class="nav-item-status pronto">Pronto</span>'
+                : '<span class="nav-item-status esqueleto" style="background:#1e293b; color:#94a3b8; border-color:#334155;">Em preparo</span>';
+              html +=
+                '<a class="link-mod revisao" href="' + cap.revisao.arquivo + '">' +
+                  '<span>★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                  seloRev +
+                '</a>';
+            }
+
+            html += '</div></div>';
+          });
+
+          html += '</article>';
+        });
+
+        grade.innerHTML = html;
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.CMAT_ESTRUTURA) {
+          montarGradeLivros(window.CMAT_ESTRUTURA);
+        } else if (typeof fetch === 'function') {
+          fetch('dados/estrutura-9ano.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (dados) { if (dados) montarGradeLivros(dados); })
+            .catch(function () {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

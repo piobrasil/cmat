@@ -1,0 +1,366 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Reflexão, translação e rotação (Livro 3 • Grupo 3 • Módulos 40 e 41)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-3/mod-40-41.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 3</span><span>›</span><strong>Módulos 40–41</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 3 • Grupo 3</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 4 — Segmentos proporcionais</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 3 • Grupo 3 • Módulos 40 e 41</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Reflexão, translação e rotação</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Congruência de segmentos e figuras, isometrias no plano (reflexão, translação, rotação e reflexão com deslizamento) e simetria no plano cartesiano.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Congruência e Isometria</span>
+              <h2 class="card-title">Mesma Medida, Nova Posição</h2>
+              <p class="text-sec">Dois segmentos com a mesma medida, mas em posições distintas do plano, são chamados <strong>congruentes</strong> (a razão entre suas medidas é <strong>1</strong>). Uma <strong>isometria</strong> é uma transformação geométrica que move a figura preservando todas as distâncias e ângulos.</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.35rem;">
+                  <div><strong>1. Reflexão segundo uma reta (<span class="m-var">r</span>):</strong> efeito espelho (imagem invertida em relação ao eixo).</div>
+                  <div><strong>2. Translação:</strong> deslizamento em linha reta (horizontal, vertical ou oblíquo) sem girar nem inverter.</div>
+                  <div><strong>3. Rotação em torno de um ponto (<span class="m-var">O</span>):</strong> giro segundo um ângulo (ex.: 30°, 60°, 90°, 180°) no sentido horário ou anti-horário.</div>
+                  <div><strong>4. Reflexão com deslizamento:</strong> composição de uma translação com uma reflexão.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Regras no Plano Cartesiano</span>
+              <h2 class="card-title">Coordenadas nas Isometrias Clássicas</h2>
+              <p class="text-sec">Para um ponto <span class="m-var">P</span>(<span class="m-var">x</span>, <span class="m-var">y</span>) no plano cartesiano, as isometrias mais frequentes obedecem a regras diretas:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div><strong>Translação (<span class="m-var">dx</span>, <span class="m-var">dy</span>):</strong> (<span class="m-var">x</span>, <span class="m-var">y</span>) → (<strong><span class="m-var">x</span> + <span class="m-var">dx</span></strong>, <strong><span class="m-var">y</span> + <span class="m-var">dy</span></strong>)</div>
+                  <div><strong>Reflexão no eixo <span class="m-var">y</span>:</strong> (<span class="m-var">x</span>, <span class="m-var">y</span>) → (<strong>−<span class="m-var">x</span></strong>, <span class="m-var">y</span>)</div>
+                  <div><strong>Reflexão no eixo <span class="m-var">x</span>:</strong> (<span class="m-var">x</span>, <span class="m-var">y</span>) → (<span class="m-var">x</span>, <strong>−<span class="m-var">y</span></strong>)</div>
+                  <div><strong>Rotação de 90° anti-horária em <span class="m-var">O</span>(0, 0):</strong> (<span class="m-var">x</span>, <span class="m-var">y</span>) → (<strong>−<span class="m-var">y</span></strong>, <strong><span class="m-var">x</span></strong>)</div>
+                  <div><strong>Rotação de 180° em <span class="m-var">O</span>(0, 0):</strong> (<span class="m-var">x</span>, <span class="m-var">y</span>) → (<strong>−<span class="m-var">x</span></strong>, <strong>−<span class="m-var">y</span></strong>)</div>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>No cotidiano:</strong> viaturas de bombeiros usam escrita invertida no capô para que, na reflexão do espelho retrovisor, o motorista à frente leia a palavra corretamente.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Reflexão e Rotação de um Triângulo no Plano Cartesiano</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um triângulo tem vértices <strong>A(1, 1)</strong>, <strong>B(4, 1)</strong> e <strong>C(1, 3)</strong>. Determine as coordenadas dos vértices da imagem <strong>A'B'C'</strong> após:<br/>
+              <strong>a)</strong> uma reflexão em relação ao eixo <span class="m-var">y</span>;<br/>
+              <strong>b)</strong> uma rotação de 180° em torno da origem O(0, 0).
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Recordar a regra da reflexão no eixo <span class="m-var">y</span>:</strong><br/>Na reflexão em relação ao eixo vertical <span class="m-var">y</span>, a abscissa troca de sinal e a ordenada permanece igual: (<span class="m-var">x</span>, <span class="m-var">y</span>) → (−<span class="m-var">x</span>, <span class="m-var">y</span>).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Aplicar a reflexão aos três vértices (item a):</strong><br/>• A(1, 1) → <strong>A'(−1, 1)</strong> &nbsp;|&nbsp; B(4, 1) → <strong>B'(−4, 1)</strong> &nbsp;|&nbsp; C(1, 3) → <strong>C'(−1, 3)</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Recordar a regra da rotação de 180° em torno da origem O(0, 0):</strong><br/>Um giro de meia-volta (180°) inverte o sinal das duas coordenadas: (<span class="m-var">x</span>, <span class="m-var">y</span>) → (−<span class="m-var">x</span>, −<span class="m-var">y</span>).</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Aplicar a rotação de 180° (item b):</strong><br/><strong style="color:var(--green);">A''(−1, −1), B''(−4, −1) e C''(−1, −3)</strong>. Em ambos os casos, os lados medem 3, 2 e √13 (figuras congruentes!).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 3 • Grupo 3 • Módulos 40 e 41</span>
+          <h2 class="card-title">Simulador de Isometrias no Plano Cartesiano</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Escolha uma transformação geométrica (<strong>Translação</strong>, <strong>Reflexão no eixo y</strong>, <strong>Reflexão no eixo x</strong> ou <strong>Rotação em O(0, 0)</strong>), ajuste seus parâmetros e <strong>arraste a figura azul diretamente no plano cartesiano</strong> para investigar a simetria em tempo real.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">1. Tipo de Isometria</div>
+              <div class="atalhos-row">
+                <button type="button" class="btn btn-outline btn-sm btn-iso-modo ativo" data-modo="translacao">Translação</button>
+                <button type="button" class="btn btn-outline btn-sm btn-iso-modo" data-modo="reflexao-y">Reflexão (Eixo y)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-iso-modo" data-modo="reflexao-x">Reflexão (Eixo x)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-iso-modo" data-modo="rotacao">Rotação em O(0, 0)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-iso-modo" data-modo="deslizamento">Reflexão c/ Deslizamento</button>
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin:0.65rem 0 0.35rem;">2. Figura Original (Arrastável no Gráfico)</div>
+              <div class="atalhos-row" style="margin-bottom:0.65rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-iso-fig ativo" data-fig="triangulo">Triângulo ABC</button>
+                <button type="button" class="btn btn-outline btn-sm btn-iso-fig" data-fig="bandeira">Bandeira (Assimétrica)</button>
+                <button type="button" id="btn-iso-reset" class="btn btn-outline btn-sm">Redefinir Posição</button>
+              </div>
+
+              <!-- Controles Translação -->
+              <div id="ctrl-iso-translacao">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--blue);">Deslocamento horizontal (<span class="m-var">dx</span>)</span>
+                    <span class="ctrl-val" id="val-iso-dx">−4</span>
+                  </div>
+                  <input type="range" id="rng-iso-dx" min="-5" max="3" step="0.5" value="-4" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Deslocamento vertical (<span class="m-var">dy</span>)</span>
+                    <span class="ctrl-val purple" id="val-iso-dy">−3</span>
+                  </div>
+                  <input type="range" id="rng-iso-dy" class="range-purple" min="-5" max="3" step="0.5" value="-3" />
+                </div>
+              </div>
+
+              <!-- Controles Reflexão Eixo y (vertical x = k) -->
+              <div id="ctrl-iso-refy" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:#dc2626;">Posição da reta vertical de reflexão (<span class="m-var">r</span>: <span class="m-var">x</span> = <span class="m-var">k</span>)</span>
+                    <span class="ctrl-val" id="val-iso-rx" style="color:#dc2626;">x = 0 (Eixo y)</span>
+                  </div>
+                  <input type="range" id="rng-iso-rx" min="-3" max="3" step="0.5" value="0" />
+                </div>
+                <div class="atalhos-row">
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-rx" data-v="0">Eixo y (x = 0)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-rx" data-v="1">Reta x = 1</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-rx" data-v="-1">Reta x = −1</button>
+                </div>
+              </div>
+
+              <!-- Controles Reflexão Eixo x (horizontal y = k) -->
+              <div id="ctrl-iso-refx" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:#dc2626;">Posição da reta horizontal de reflexão (<span class="m-var">r</span>: <span class="m-var">y</span> = <span class="m-var">k</span>)</span>
+                    <span class="ctrl-val" id="val-iso-ry" style="color:#dc2626;">y = 0 (Eixo x)</span>
+                  </div>
+                  <input type="range" id="rng-iso-ry" min="-3" max="3" step="0.5" value="0" />
+                </div>
+                <div class="atalhos-row">
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ry" data-v="0">Eixo x (y = 0)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ry" data-v="1">Reta y = 1</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ry" data-v="-1">Reta y = −1</button>
+                </div>
+              </div>
+
+              <!-- Controles Rotação -->
+              <div id="ctrl-iso-rotacao" style="display:none;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.55rem;">
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--text-sec);">Sentido do giro:</span>
+                  <div style="display:flex; gap:0.35rem;">
+                    <button type="button" class="btn btn-outline btn-sm btn-iso-sent ativo" data-sent="1">Anti-horário (+)</button>
+                    <button type="button" class="btn btn-outline btn-sm btn-iso-sent" data-sent="-1">Horário (−)</button>
+                  </div>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Ângulo de rotação</span>
+                    <span class="ctrl-val purple" id="val-iso-ang">90°</span>
+                  </div>
+                  <input type="range" id="rng-iso-ang" class="range-purple" min="0" max="360" step="15" value="90" />
+                </div>
+                <div class="atalhos-row">
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ang" data-ang="30">30°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ang" data-ang="60">60°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ang" data-ang="90">90°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ang" data-ang="180">180°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-iso-ang" data-ang="270">270°</button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-top:0.55rem;">
+                  <div class="ctrl-group" style="margin:0;">
+                    <div class="ctrl-header" style="font-size:0.76rem;">
+                      <span>Centro <span class="m-var">x</span><sub>0</sub></span>
+                      <span class="ctrl-val" id="val-iso-ox">0</span>
+                    </div>
+                    <input type="range" id="rng-iso-ox" min="-2" max="2" step="1" value="0" />
+                  </div>
+                  <div class="ctrl-group" style="margin:0;">
+                    <div class="ctrl-header" style="font-size:0.76rem;">
+                      <span>Centro <span class="m-var">y</span><sub>0</sub></span>
+                      <span class="ctrl-val" id="val-iso-oy">0</span>
+                    </div>
+                    <input type="range" id="rng-iso-oy" min="-2" max="2" step="1" value="0" />
+                  </div>
+                </div>
+                <div style="margin-top:0.45rem;">
+                  <button type="button" id="btn-iso-origem" class="btn btn-outline btn-sm">Centralizar em O(0, 0)</button>
+                </div>
+              </div>
+
+              <!-- Controles Reflexão com Deslizamento -->
+              <div id="ctrl-iso-deslizamento" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--blue);">Deslizamento paralelo ao eixo x (<span class="m-var">dx</span>)</span>
+                    <span class="ctrl-val" id="val-iso-desl">−4</span>
+                  </div>
+                  <input type="range" id="rng-iso-desl" min="-5" max="3" step="0.5" value="-4" />
+                </div>
+                <p class="text-sec" style="font-size:0.8rem; margin:0 0 0.5rem;">1º desliza horizontalmente (tracejado verde) e 2º reflete no eixo x (imagem roxa).</p>
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--text-sec); margin:0.65rem 0; cursor:pointer;">
+                <input type="checkbox" id="chk-iso-guias" checked />
+                Mostrar guias geométricas (segmentos de simetria / vetores / arco)
+              </label>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Painel de Telemetria em Tempo Real</div>
+                <div class="formula-box" style="margin:0; padding:0.72rem 0.9rem;">
+                  <div id="iso-regra" style="font-size:0.9rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="iso-coords" style="font-size:0.84rem; color:var(--text-main); line-height:1.5;"></div>
+                <div id="iso-congruencia" style="font-size:0.83rem; font-weight:700; color:var(--green);"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-isometrias" width="440" height="400" viewBox="0 0 440 400" style="max-width:100%; height:auto; touch-action:none;" role="img" aria-label="Plano cartesiano interativo com malha quadriculada fina mostrando a figura original arrastável e sua imagem isométrica">
+                <rect x="20" y="14" width="380" height="360" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <!-- Malha e eixos desenhados via JS -->
+                <g id="iso-malha"></g>
+                <g id="iso-eixos"></g>
+                <!-- Elementos auxiliares (vetor translação / eixo destaque / segmentos de simetria / arco) -->
+                <g id="iso-aux"></g>
+                <!-- Figura original (arrastável) -->
+                <polygon id="iso-poly-orig" fill="rgba(37, 99, 235, 0.18)" stroke="#2563eb" stroke-width="2.3" style="cursor:grab;"></polygon>
+                <!-- Figura transformada -->
+                <polygon id="iso-poly-img" fill="rgba(124, 58, 237, 0.18)" stroke="#7c3aed" stroke-width="2.3"></polygon>
+                <g id="iso-labels"></g>
+                <!-- Assinatura obrigatória -->
+                <text x="396" y="390" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Original (arraste no gráfico)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Imagem isométrica</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 40 e 41 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 40 e 41 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdXIGmCBtzaqunJSkN6YmBCM_AQW3dGdk2JQHN-KZDTkKcp8g/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-isometrias.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Radiciação (Livro 2 • Grupo 2 • Módulo 24)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/mod-24.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>Módulo 24</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 3 — Radiciação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulo 24</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Radiciação</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Operação inversa da potenciação, elementos do radical, existência da raiz em ℝ e cálculo de raízes não exatas por estimativa ou com o uso da calculadora.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Definição e Elementos</span>
+              <h2 class="card-title">Operação Inversa da Potenciação</h2>
+              <p class="text-sec">A radiciação busca a “origem” (<em>radix</em>) de uma potência. Quando o índice não aparece no radical, trata-se de uma raiz quadrada (índice 2):</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <span><span class="rad"><sup class="rad-idx"><span class="m-var">n</span></sup><span class="rad-val"><span class="m-var">a</span></span></span> = <span class="m-var">b</span></span>
+                  <span style="margin:0 0.45rem; color:var(--text-muted);">⇔</span>
+                  <span><span class="m-var">b</span><sup><span class="m-var">n</span></sup> = <span class="m-var">a</span></span>
+                </div>
+                <div class="formula-nota"><strong><span class="m-var">n</span></strong> = índice (<span class="m-var">n</span> ∈ ℕ, <span class="m-var">n</span> &gt; 1) • <strong><span class="m-var">a</span></strong> = radicando • <strong><span class="m-var">b</span></strong> = raiz.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplos:</strong>
+                <span class="rad"><span class="rad-val">9</span></span> = 3 (pois 3<sup>2</sup> = 9) &nbsp;|&nbsp;
+                <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">8</span></span> = 2 (pois 2<sup>3</sup> = 8) &nbsp;|&nbsp;
+                <span class="rad"><sup class="rad-idx">5</sup><span class="rad-val">−32</span></span> = −2 (pois (−2)<sup>5</sup> = −32).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Existência em ℝ</span>
+              <h2 class="card-title">Sinal do Radicando e Paridade do Índice</h2>
+              <p class="text-sec">No conjunto dos números reais (ℝ), a existência e o sinal da raiz dependem do sinal do radicando <span class="m-var">a</span> e do índice <span class="m-var">n</span>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div><strong>Se <span class="m-var">a</span> ≥ 0:</strong> <span class="rad"><sup class="rad-idx"><span class="m-var">n</span></sup><span class="rad-val"><span class="m-var">a</span></span></span> = <span class="m-var">b</span> é sempre um número real <strong>não negativo</strong> (<span class="m-var">b</span> ≥ 0).</div>
+                  <div><strong>Se <span class="m-var">a</span> &lt; 0 e <span class="m-var">n</span> par:</strong> <strong>não existe</strong> raiz real (ex.: <span class="rad"><span class="rad-val">−9</span></span> ∉ ℝ).</div>
+                  <div><strong>Se <span class="m-var">a</span> &lt; 0 e <span class="m-var">n</span> ímpar:</strong> a raiz é um número real <strong>negativo</strong> (ex.: <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">−64</span></span> = −4).</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção:</strong> embora (−5)<sup>2</sup> = 25 e (+5)<sup>2</sup> = 25, por definição a raiz quadrada <span class="rad"><span class="rad-val">25</span></span> é apenas o valor <strong>não negativo</strong> (+5). O mesmo vale para toda raiz de índice par.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Raízes Não Exatas (Irracionais)</span>
+            <h2 class="card-title">Cálculo por Estimativa e com a Calculadora</h2>
+            <p class="text-sec" style="margin-bottom:0.75rem;">Quando o radicando não é um quadrado perfeito (como 20), a raiz quadrada é um <strong>número irracional</strong>. Podemos aproximá-la enquadrando-a entre inteiros consecutivos e testando décimos:</p>
+            <div class="grid-2">
+              <div class="formula-box" style="margin:0;">
+                <strong>1º Passo — Enquadrar entre inteiros:</strong>
+                <div class="m-expr m-expr-md" style="margin:0.35rem 0;">
+                  <span>4<sup>2</sup> = 16 &nbsp;e&nbsp; 5<sup>2</sup> = 25</span>
+                  <span style="margin:0 0.4rem; color:var(--text-muted);">⇒</span>
+                  <strong>4 &lt; <span class="rad"><span class="rad-val">20</span></span> &lt; 5</strong>
+                </div>
+                <div class="formula-nota">A raiz está entre 4 e 5 na reta numérica.</div>
+              </div>
+              <div class="formula-box" style="margin:0; border-left-color:var(--green);">
+                <strong>2º Passo — Refinar para 1 casa decimal (ou usar a calculadora):</strong>
+                <div style="font-size:0.88rem; margin:0.3rem 0;">
+                  (4,4)<sup>2</sup> = 19,36 &nbsp;|&nbsp; (4,5)<sup>2</sup> = <strong>20,25</strong> (mais próximo de 20)
+                </div>
+                <div class="formula-nota">Por estimativa: <strong><span class="rad"><span class="rad-val">20</span></span> ≈ 4,5</strong> • Na calculadora: <strong><span class="rad"><span class="rad-val">20</span></span> ≈ 4,4721...</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Estimativa de Raiz Quadrada Não Exata (<span class="rad"><span class="rad-val">30</span></span>)</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Estime o valor de <strong><span class="rad"><span class="rad-val">30</span></span></strong> com aproximação de <strong>uma casa decimal</strong>, indicando entre quais inteiros consecutivos essa raiz se localiza na reta real.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar os quadrados perfeitos vizinhos de 30:</strong><br/>Temos 5<sup>2</sup> = 25 e 6<sup>2</sup> = 36. Como 25 &lt; 30 &lt; 36, concluímos que <strong>5 &lt; <span class="rad"><span class="rad-val">30</span></span> &lt; 6</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Observar a posição relativa entre 25 e 36:</strong><br/>O número 30 está praticamente no meio do caminho entre 25 e 36, então faz sentido testar décimos próximos de <strong>5,4</strong> e <strong>5,5</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Elevar os candidatos ao quadrado:</strong><br/>• (5,4)<sup>2</sup> = 29,16 (diferença para 30: 0,84)<br/>• (5,5)<sup>2</sup> = <strong>30,25</strong> (diferença para 30: 0,25)</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Concluir a aproximação com uma casa decimal:</strong><br/>Como 30,25 está mais próximo de 30 do que 29,16, temos <strong style="color:var(--green);"><span class="rad"><span class="rad-val">30</span></span> ≈ 5,5</strong> (valor na calculadora: 5,4772...).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 2 • Grupo 2 • Módulo 24</span>
+          <h2 class="card-title">Desafio da Estimativa de Raízes na Reta Real</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Investigue uma raiz não exata em <strong>duas etapas</strong> sem receber a resposta pronta: primeiro enquadre <strong><span class="rad"><span class="rad-val"><span class="m-var">N</span></span></span></strong> entre dois inteiros consecutivos; depois teste décimos na reta ampliada até encontrar a melhor aproximação de 1 casa decimal.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Índice da Raiz</div>
+              <div class="atalhos-row" style="margin-bottom:0.7rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-raiz-indice ativo" data-idx="2">Raiz Quadrada (<span class="rad"><span class="rad-val"><span class="m-var">N</span></span></span>)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-raiz-indice" data-idx="3">Raiz Cúbica (<span class="rad"><sup class="rad-idx">3</sup><span class="rad-val"><span class="m-var">N</span></span></span>)</button>
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Escolher ou Sortear Desafio</div>
+              <div id="wrap-atalhos-raiz" class="atalhos-row">
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-raiz" data-n="2"><span class="rad"><span class="rad-val">2</span></span></button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-raiz" data-n="10"><span class="rad"><span class="rad-val">10</span></span></button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-raiz" data-n="20"><span class="rad"><span class="rad-val">20</span></span></button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-raiz" data-n="30"><span class="rad"><span class="rad-val">30</span></span></button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-raiz" data-n="55"><span class="rad"><span class="rad-val">55</span></span></button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-raiz" data-n="82"><span class="rad"><span class="rad-val">82</span></span></button>
+                <button type="button" id="btn-sortear-raiz" class="btn btn-blue btn-sm">Sortear Novo</button>
+              </div>
+
+              <div class="formula-box" style="margin:0.75rem 0;">
+                <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Desafio Atual</div>
+                <div id="raiz-alvo-titulo" class="m-expr m-expr-lg" style="color:var(--blue); font-weight:800; margin-top:0.2rem;"></div>
+              </div>
+
+              <!-- ETAPA 1: ENQUADRAMENTO INTEIRO -->
+              <div style="border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem; margin-bottom:0.8rem; background:var(--bg-card);">
+                <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--blue); margin-bottom:0.4rem;">Etapa 1 — Enquadramento entre Inteiros</div>
+                <p class="text-sec" style="font-size:0.84rem; margin-bottom:0.6rem;">Escolha o inteiro inferior <span class="m-var">a</span> tal que <strong><span class="m-var">a</span> &lt; <span id="raiz-et1-rad"></span> &lt; <span class="m-var">a</span> + 1</strong>:</p>
+                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                  <button type="button" id="btn-int-menos" class="btn btn-outline btn-sm" aria-label="Diminuir inteiro">−</button>
+                  <strong id="lbl-int-palpite" style="font-size:1rem; min-width:130px; text-align:center; color:var(--text-main);">1 &lt; √20 &lt; 2</strong>
+                  <button type="button" id="btn-int-mais" class="btn btn-outline btn-sm" aria-label="Aumentar inteiro">+</button>
+                  <button type="button" id="btn-verificar-enq" class="btn btn-blue btn-sm">Verificar Enquadramento</button>
+                </div>
+                <div id="feedback-etapa-1" style="font-size:0.83rem; font-weight:700; margin-top:0.55rem;"></div>
+              </div>
+
+              <!-- ETAPA 2: REFINAMENTO DECIMAL (DESBLOQUEADA APÓS ETAPA 1) -->
+              <div id="painel-etapa-2" style="border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem; background:var(--bg-card); opacity:0.55;">
+                <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple); margin-bottom:0.4rem;">Etapa 2 — Refinamento em Décimos</div>
+                <div class="ctrl-group" style="margin-bottom:0.65rem;">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Sua estimativa decimal (<span class="m-var">x</span>)</span>
+                    <span class="ctrl-val purple" id="val-raiz-est">—</span>
+                  </div>
+                  <input type="range" id="rng-raiz-est" class="range-purple" min="1" max="2" step="0.1" value="1" disabled />
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+                  <button type="button" id="btn-testar-est" class="btn btn-outline btn-sm" disabled>Testar x² na Reta</button>
+                  <button type="button" id="btn-conferir-est" class="btn btn-green btn-sm" disabled>Conferir Melhor Décimo</button>
+                  <button type="button" id="btn-revelar-calc" class="btn btn-outline btn-sm" disabled>Revelar Calculadora</button>
+                </div>
+                <div id="feedback-etapa-2" style="font-size:0.84rem; font-weight:700; margin-top:0.6rem;"></div>
+                <div id="raiz-historico" style="font-size:0.8rem; color:var(--text-sec); margin-top:0.45rem; line-height:1.45;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-raiz-reta" width="460" height="350" viewBox="0 0 460 350" style="max-width:100%; height:auto;" role="img" aria-label="Reta numérica investigativa para estimativa de raízes não exatas">
+                <rect x="14" y="14" width="432" height="306" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"></rect>
+
+                <!-- Malha quadriculada fina -->
+                <g id="svg-raiz-malha"></g>
+
+                <text id="svg-raiz-titulo" x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">Etapa 1: Enquadre a raiz na reta inteira (0 a 10)</text>
+                <text id="svg-raiz-subtitulo" x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">Use os quadrados perfeitos (1², 2², 3²...) para descobrir o intervalo.</text>
+
+                <!-- Reta numérica principal -->
+                <line x1="40" y1="154" x2="420" y2="154" stroke="#0f172a" stroke-width="2.3"></line>
+                <g id="svg-raiz-ticks"></g>
+
+                <!-- Intervalo selecionado na Etapa 1 / Tentativas registradas na Etapa 2 -->
+                <g id="svg-raiz-camada-interativa"></g>
+
+                <!-- Marcador da raiz real (OCULTO até clicar em Revelar Calculadora) -->
+                <g id="svg-raiz-real" style="display:none;">
+                  <line id="svg-real-haste" x1="220" y1="92" x2="220" y2="154" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 3"></line>
+                  <circle id="svg-real-ponto" cx="220" cy="154" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2"></circle>
+                  <rect id="svg-real-pill" x="150" y="68" width="140" height="24" rx="6" fill="#ecfdf5" stroke="#86efac" stroke-width="1.4"></rect>
+                  <text id="svg-real-txt" x="220" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#15803d"></text>
+                </g>
+
+                <!-- Marcador da estimativa atual do aluno (Etapa 2) -->
+                <g id="svg-raiz-est" style="display:none;">
+                  <line id="svg-est-haste" x1="40" y1="154" x2="40" y2="206" stroke="#7c3aed" stroke-width="2"></line>
+                  <circle id="svg-est-ponto" cx="40" cy="154" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"></circle>
+                  <rect id="svg-est-pill" x="24" y="206" width="148" height="24" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"></rect>
+                  <text id="svg-est-txt" x="98" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#6d28d9"></text>
+                </g>
+
+                <!-- Quadro resumo inferior -->
+                <rect x="28" y="246" width="404" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"></rect>
+                <text id="svg-raiz-comp-1" x="42" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#0f172a"></text>
+                <text id="svg-raiz-comp-2" x="42" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#475569"></text>
+
+                <!-- Assinatura obrigatória -->
+                <text x="444" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulo 24 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulo 24 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfYu7su-ZQEoajx0CiiIMJyUSC-C4nB4j0uUUMXGK_dTPg0eg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-raiz-estimativa.js"></script>
+</body>
+</html>

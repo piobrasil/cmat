@@ -1,0 +1,267 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Ampliar e reduzir: homotetia (Livro 3 • Grupo 3 • Módulos 44 a 46)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-3/mod-44-46.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 3</span><span>›</span><strong>Módulos 44–46</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 3 • Grupo 3</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 4 — Segmentos proporcionais</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 3 • Grupo 3 • Módulos 44 a 46</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Ampliar e reduzir: homotetia</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Figuras homotéticas (lados correspondentes paralelos), centro de homotetia <span class="m-var">O</span>, fator de escala <span class="m-var">k</span> ≠ 0, homotetia direta (<span class="m-var">k</span> &gt; 0) e homotetia inversa (<span class="m-var">k</span> &lt; 0).</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Definição de Homotetia</span>
+              <h2 class="card-title">Centro <span class="m-var">O</span> e Razão <span class="m-var">k</span> ≠ 0</h2>
+              <p class="text-sec">Duas figuras semelhantes são <strong>homotéticas</strong> quando estão dispostas de modo que seus <strong>lados correspondentes sejam paralelos</strong>. Dado um centro <strong><span class="m-var">O</span></strong> e uma razão <strong><span class="m-var">k</span> ≠ 0</strong>, cada ponto <span class="m-var">P</span> é levado a um ponto <span class="m-var">P</span>' sobre a reta OP tal que:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <strong>OP' = <span class="m-var">k</span> · OP</strong>
+                  <span style="margin:0 0.5rem; color:var(--text-muted);">⇒</span>
+                  <span class="frac"><span class="num">OP'</span><span class="den">OP</span></span> = |<span class="m-var">k</span>|
+                </div>
+                <div class="formula-nota">No cinema ou ao redimensionar uma imagem pela diagonal no computador, aplicamos uma homotetia.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Classificação pelo Fator <span class="m-var">k</span></span>
+              <h2 class="card-title">Homotetia Direta (<span class="m-var">k</span> &gt; 0) e Inversa (<span class="m-var">k</span> &lt; 0)</h2>
+              <div class="formula-box" style="border-left-color:var(--purple); margin-top:0.4rem;">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div><strong>Direta (<span class="m-var">k</span> &gt; 0):</strong> <span class="m-var">P</span> e <span class="m-var">P</span>' ficam na <strong>mesma semirreta</strong> a partir de <span class="m-var">O</span>.<br/>• <span class="m-var">k</span> &gt; 1: amplia &nbsp;|&nbsp; 0 &lt; <span class="m-var">k</span> &lt; 1: reduz &nbsp;|&nbsp; <span class="m-var">k</span> = 1: identidade (<span class="m-var">P</span>' = <span class="m-var">P</span>).</div>
+                  <div><strong>Inversa (<span class="m-var">k</span> &lt; 0):</strong> <span class="m-var">P</span> e <span class="m-var">P</span>' ficam em <strong>semirretas opostas</strong> (figura invertida).<br/>• <span class="m-var">k</span> &lt; −1: amplia &nbsp;|&nbsp; −1 &lt; <span class="m-var">k</span> &lt; 0: reduz &nbsp;|&nbsp; <span class="m-var">k</span> = −1: simetria em relação a <span class="m-var">O</span>.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Construção e Coordenadas de uma Homotetia Inversa (<span class="m-var">k</span> = −1/2)</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Considere o triângulo com vértices <strong>A(2, 2)</strong>, <strong>B(6, 2)</strong> e <strong>C(2, 4)</strong> e centro de homotetia na origem <strong>O(0, 0)</strong>. Determine os vértices da imagem <strong>A'B'C'</strong> sob uma homotetia de razão <strong><span class="m-var">k</span> = −<span class="m-expr"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span></strong> e classifique a transformação.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Classificar a homotetia pelo valor de <span class="m-var">k</span> = −0,5:</strong><br/>Como <strong>−1 &lt; <span class="m-var">k</span> &lt; 0</strong>, trata-se de uma <strong>homotetia inversa com redução</strong>: a figura fica com metade das dimensões lineares e invertida do outro lado de O.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Aplicar a regra de escala a partir da origem O(0, 0):</strong><br/>Para centro na origem, basta multiplicar cada coordenada por <span class="m-var">k</span>: (<span class="m-var">x</span>, <span class="m-var">y</span>) → (<span class="m-var">k</span> · <span class="m-var">x</span>, <span class="m-var">k</span> · <span class="m-var">y</span>).</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular os três vértices homotéticos:</strong><br/>• A(2, 2) → <strong>A'(−1, −1)</strong> &nbsp;|&nbsp; B(6, 2) → <strong>B'(−3, −1)</strong> &nbsp;|&nbsp; C(2, 4) → <strong>C'(−1, −2)</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conferir lados correspondentes e paralelismo:</strong><br/>AB = 4 u e A'B' = 2 u (metade); AC = 2 u e A'C' = 1 u (metade), com lados correspondentes paralelos. Logo, <strong style="color:var(--green);">A'(−1, −1), B'(−3, −1) e C'(−1, −2)</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 3 • Grupo 3 • Módulos 44 a 46</span>
+          <h2 class="card-title">Explorador de Homotetia no Plano Cartesiano</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Altere o <strong>fator de escala (<span class="m-var">k</span>)</strong> em torno do centro de homotetia <strong>O(0, 0)</strong> para observar os raios de projeção, o paralelismo entre lados correspondentes e a diferença entre homotetia direta (<span class="m-var">k</span> &gt; 0) e inversa (<span class="m-var">k</span> &lt; 0).
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Fatores Clássicos (<span class="m-var">k</span>)</div>
+              <div class="atalhos-row">
+                <button type="button" class="btn btn-outline btn-sm btn-hom-k" data-k="2">k = 2</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-k" data-k="1">k = 1</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-k" data-k="0.5">k = 0,5</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-k" data-k="-0.5">k = −0,5</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-k" data-k="-1">k = −1</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-k" data-k="-2">k = −2</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Razão de homotetia (<span class="m-var">k</span> ≠ 0)</span>
+                  <span class="ctrl-val purple" id="val-hom-k">2,0</span>
+                </div>
+                <input type="range" id="rng-hom-k" class="range-purple" min="-2.5" max="2.5" step="0.25" value="2" />
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin:0.65rem 0 0.35rem;">Posição do Centro O (ou arraste o ponto vermelho no gráfico)</div>
+              <div class="atalhos-row" style="margin-bottom:0.55rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-hom-centro ativo" data-ox="0" data-oy="0">Externo O(0, 0)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-centro" data-ox="1" data-oy="1">Vértice A(1, 1)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-hom-centro" data-ox="1.5" data-oy="1.5">Interno (1,5; 1,5)</button>
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--text-sec); margin:0.45rem 0 0.7rem; cursor:pointer;">
+                <input type="checkbox" id="chk-hom-compasso" checked />
+                Mostrar marcações de compasso (transferência de medidas OP → OP')
+              </label>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Painel de Telemetria em Tempo Real</div>
+                <div class="formula-box" style="margin:0; padding:0.72rem 0.9rem;">
+                  <div id="hom-classificacao" style="font-size:0.9rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="hom-razao-lados" style="font-size:0.84rem; color:var(--text-main);"></div>
+                <div id="hom-razao-area" style="font-size:0.84rem; color:var(--purple); font-weight:700;"></div>
+                <div id="hom-coords" style="font-size:0.82rem; color:var(--text-sec); line-height:1.45;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-homotetia" width="440" height="400" viewBox="0 0 440 400" style="max-width:100%; height:auto;" role="img" aria-label="Plano cartesiano com centro de homotetia O(0,0), triângulo ABC e figura homotética A'B'C'">
+                <rect x="20" y="14" width="380" height="360" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="hom-malha"></g>
+                <g id="hom-eixos"></g>
+                <g id="hom-raios"></g>
+                <polygon id="hom-poly-orig" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="2.2"></polygon>
+                <polygon id="hom-poly-img" fill="rgba(124, 58, 237, 0.18)" stroke="#7c3aed" stroke-width="2.3"></polygon>
+                <g id="hom-labels"></g>
+                <!-- Assinatura obrigatória -->
+                <text x="396" y="390" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Original (ABC)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Homotética (A'B'C')</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> Centro O(0, 0)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 44 a 46 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 44 a 46 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfTn75ouogERkevgMboaz4BOcJb3RyU1JFqCTtjuJ_wCR0m2g/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 4</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 4?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-04.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 4 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-homotetia.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Proporção (Livro 1 • Grupo 1 • Módulos 3 e 4)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-1/mod-03-04.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>Módulos 3–4</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 1 • Grupo 1</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 1 — Razão e proporção</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 1 • Grupo 1 • Módulos 3 e 4</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Proporção</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Igualdade entre razões equivalentes, termos de uma proporção (meios e extremos), propriedade fundamental das proporções e resolução de termos desconhecidos em grandezas proporcionais.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Definição</span>
+              <h2 class="card-title">Igualdade entre Duas Razões</h2>
+              <p class="text-sec">Quando duas razões são equivalentes, a igualdade entre elas forma uma <strong>proporção</strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num m-var">c</span><span class="den m-var">d</span></span>
+                  <span style="font-size:0.9rem; color:var(--text-sec); margin-left:0.45rem;">(com <span class="m-var">b</span> ≠ 0 e <span class="m-var">d</span> ≠ 0)</span>
+                </div>
+                <div class="formula-nota">Lê-se: “<span class="m-var">a</span> está para <span class="m-var">b</span> assim como <span class="m-var">c</span> está para <span class="m-var">d</span>”.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplo das avaliações:</strong> Acertar 32 de 40 testes ou 24 de 30 testes gera a mesma nota <strong>8,0</strong> na escala de 0 a 10, pois
+                <span class="m-expr"><span class="frac"><span class="num">32</span><span class="den">40</span></span> = <span class="frac"><span class="num">24</span><span class="den">30</span></span> = <span class="frac"><span class="num">4</span><span class="den">5</span></span> = <span class="frac"><span class="num">8</span><span class="den">10</span></span></span>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Nomenclatura Oficial</span>
+              <h2 class="card-title">Termos de uma Proporção (Meios e Extremos)</h2>
+              <p class="text-sec">Ao escrever a proporção na forma linear <span class="m-inline"><span class="m-var">a</span> : <span class="m-var">b</span> = <span class="m-var">c</span> : <span class="m-var">d</span></span>, identificamos claramente a posição de cada termo:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <strong style="color:var(--blue);"><span class="m-var">a</span></strong>
+                  <span>:</span>
+                  <strong style="color:var(--purple);"><span class="m-var">b</span></strong>
+                  <span>=</span>
+                  <strong style="color:var(--purple);"><span class="m-var">c</span></strong>
+                  <span>:</span>
+                  <strong style="color:var(--blue);"><span class="m-var">d</span></strong>
+                </div>
+                <div class="formula-nota">
+                  <strong style="color:var(--blue);"><span class="m-var">a</span> e <span class="m-var">d</span></strong> são os <strong>extremos</strong> •
+                  <strong style="color:var(--purple);"><span class="m-var">b</span> e <span class="m-var">c</span></strong> são os <strong>meios</strong>.
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>No exemplo 32 : 40 = 24 : 30:</strong> os extremos são <strong>32</strong> e <strong>30</strong>; os meios são <strong>40</strong> e <strong>24</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Propriedade Fundamental</span>
+              <h2 class="card-title">Produto dos Meios = Produto dos Extremos</h2>
+              <p class="text-sec">Em toda proporção, o produto dos extremos é sempre igual ao produto dos meios:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num m-var">c</span><span class="den m-var">d</span></span>
+                  <span style="margin:0 0.45rem; color:var(--text-muted);">⇔</span>
+                  <span class="m-var">a</span><span>·</span><span class="m-var">d</span>
+                  <span>=</span>
+                  <span class="m-var">b</span><span>·</span><span class="m-var">c</span>
+                </div>
+                <div class="formula-nota">Verificação: <span class="m-inline">32 · 30 = 40 · 24 ⇔ 960 = 960</span>.</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Aplicação direta:</strong> quando um dos quatro termos é desconhecido (<span class="m-var">x</span>), aplicamos a propriedade fundamental para montar uma equação do 1º grau e determinar seu valor — base direta da <strong>regra de três</strong>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Objeto Digital de Aprendizagem • Jornada COC</span>
+              <h2 class="card-title">ODA — Painel das proporções</h2>
+              <p class="text-sec">Além das atividades em sala na CMAT, o <strong>Livro 1 • Grupo 1 • Módulos 3 e 4</strong> conta com o recurso interativo oficial no <strong>Jornada COC</strong>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <strong style="color:var(--purple); font-size:0.96rem;">ODA: Painel das proporções</strong>
+                <div class="formula-nota">Explore diferentes combinações de grandezas proporcionais e verifique visualmente a equivalência entre razões diretamente na plataforma <strong>Jornada COC</strong>.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Dica de estudo:</strong> utilize primeiro o <em>Laboratório Interativo</em> na aba 2 desta tela para testar a propriedade fundamental e depois complemente sua prática no ODA do Jornada COC.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo • Proporção no Trabalho</span>
+                <h2 class="card-title" style="margin-bottom:0;">Diluição de Tinta com a Propriedade Fundamental</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um pintor precisa diluir tinta seguindo a orientação do fabricante: <strong>5 partes de tinta</strong> para <strong>2 partes de água</strong>. Se ele dispõe de <strong>18 litros de tinta</strong>, quantos litros de água deve misturar para manter exatamente essa proporção?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Definir a incógnita e montar a proporção mantendo a mesma ordem (tinta / água):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">Porção de tinta</span><span class="den">Porção de água</span></span> = <span class="frac"><span class="num">5</span><span class="den">2</span></span> = <span class="frac"><span class="num">18</span><span class="den m-var">x</span></span></span></div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Aplicar a propriedade fundamental (produto dos extremos = produto dos meios):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;">5 · <span class="m-var">x</span> = 18 · 2 &nbsp;⇒&nbsp; 5 · <span class="m-var">x</span> = 36</span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Isolar a incógnita <span class="m-var">x</span> dividindo ambos os membros por 5:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">x</span> = <span class="frac"><span class="num">36</span><span class="den">5</span></span> = 7,2</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta final:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;">O pintor deve misturar 7,2 litros de água</span> para manter a proporção recomendada de 5 : 2.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 3 e 4</span>
+          <h2 class="card-title">Explorador da Propriedade Fundamental das Proporções</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Ajuste os quatro termos <span class="m-var">a</span>, <span class="m-var">b</span>, <span class="m-var">c</span> e <span class="m-var">d</span> para testar quando duas razões formam uma proporção e acompanhar o produto dos extremos (<span class="m-inline"><span class="m-var">a</span>·<span class="m-var">d</span></span>) versus o produto dos meios (<span class="m-inline"><span class="m-var">b</span>·<span class="m-var">c</span></span>).
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-prop-modo ativo" data-modo="explorar">Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-prop-modo" data-modo="desafio">Desafio: Encontre x</button>
+              </div>
+
+              <!-- PAINEL EXPLORAÇÃO LIVRE -->
+              <div id="painel-prop-explorar">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Exemplos Rápidos</div>
+                <div class="atalhos-row">
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-prop" data-a="32" data-b="40" data-c="24" data-d="30">Avaliações (32/40 = 24/30)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-prop" data-a="5" data-b="2" data-c="15" data-d="6">Tinta (5/2 = 15/6)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-prop" data-a="3" data-b="4" data-c="9" data-d="10">Não proporção</button>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Extremo <span class="m-var">a</span></span><span class="ctrl-val" id="val-prop-a">32</span></div>
+                  <input type="range" id="rng-prop-a" min="1" max="40" step="1" value="32" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Meio <span class="m-var">b</span></span><span class="ctrl-val purple" id="val-prop-b">40</span></div>
+                  <input type="range" id="rng-prop-b" class="range-purple" min="1" max="40" step="1" value="40" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Meio <span class="m-var">c</span></span><span class="ctrl-val purple" id="val-prop-c">24</span></div>
+                  <input type="range" id="rng-prop-c" class="range-purple" min="1" max="40" step="1" value="24" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Extremo <span class="m-var">d</span></span><span class="ctrl-val" id="val-prop-d">30</span></div>
+                  <input type="range" id="rng-prop-d" min="1" max="40" step="1" value="30" />
+                </div>
+
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                  <button id="btn-ajustar-d" type="button" class="btn btn-blue btn-sm" style="flex:1;">Ajustar <span class="m-var" style="margin:0 0.2rem;">d</span> para formar proporção</button>
+                  <button id="btn-revelar-d" type="button" class="btn btn-outline btn-sm">Revelar <span class="m-var" style="margin:0 0.15rem;">d</span> ideal</button>
+                </div>
+              </div>
+
+              <!-- PAINEL DESAFIO: ENCONTRE X -->
+              <div id="painel-prop-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
+                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Desafio • Propriedade Fundamental</span>
+                  <button id="btn-prop-sortear" type="button" class="btn btn-outline btn-sm">Sortear Novo</button>
+                </div>
+                <p class="text-sec" style="font-size:0.85rem; margin-bottom:0.65rem;">Use <span class="m-inline"><span class="m-var">a</span> · <span class="m-var">d</span> = <span class="m-var">b</span> · <span class="m-var">c</span></span> no caderno para descobrir o termo desconhecido <strong><span class="m-var">x</span></strong>:</p>
+                <div style="display:flex; gap:0.45rem; align-items:center;">
+                  <input id="inp-prop-x" type="text" inputmode="decimal" placeholder="Digite o valor de x..." style="flex:1; padding:0.52rem 0.72rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); font-size:0.9rem; color:var(--text-main); background:var(--bg-page);" />
+                  <button id="btn-prop-conferir" type="button" class="btn btn-green btn-sm">Conferir</button>
+                </div>
+                <div style="margin-top:0.5rem;">
+                  <button id="btn-prop-revelar-x" type="button" class="btn btn-outline btn-sm">Revelar Resolução</button>
+                </div>
+                <div id="prop-desafio-fb" style="font-size:0.84rem; font-weight:700; margin-top:0.6rem;"></div>
+              </div>
+
+              <div class="telemetria-card">
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem; display:flex; justify-content:center;">
+                  <div id="prop-equacao" class="m-expr m-expr-lg"></div>
+                </div>
+                <div id="prop-produtos" style="font-size:0.84rem; color:var(--text-main);"></div>
+                <div id="prop-status" style="padding:0.65rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border); font-size:0.83rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg width="460" height="310" viewBox="0 0 460 310" style="max-width:100%; height:auto;" role="img" aria-label="Comparação visual das duas razões e dos produtos dos meios e extremos">
+                <rect x="0" y="0" width="460" height="310" rx="10" fill="#ffffff"></rect>
+
+                <rect id="svg-prop-badge" x="40" y="18" width="380" height="32" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"></rect>
+                <text id="svg-prop-badge-txt" x="230" y="34" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#15803d">PROPORÇÃO VÁLIDA (a · d = b · c)</text>
+
+                <!-- Barra 1: a/b -->
+                <text x="40" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">1ª Razão (a / b)</text>
+                <text id="svg-prop-txt1" x="420" y="82" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#2563eb">32 / 40 = 0,8 (4:5)</text>
+                <rect x="40" y="92" width="380" height="28" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"></rect>
+                <rect id="svg-prop-bar1" x="40" y="92" width="220" height="28" rx="6" fill="#2563eb"></rect>
+
+                <!-- Barra 2: c/d -->
+                <text x="40" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">2ª Razão (c / d)</text>
+                <text id="svg-prop-txt2" x="420" y="152" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#16a34a">24 / 30 = 0,8 (4:5)</text>
+                <rect x="40" y="162" width="380" height="28" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"></rect>
+                <rect id="svg-prop-bar2" x="40" y="162" width="220" height="28" rx="6" fill="#16a34a"></rect>
+
+                <!-- Cartões de Produtos Cruzados -->
+                <rect x="40" y="216" width="182" height="54" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"></rect>
+                <text x="131" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">PRODUTO DOS EXTREMOS</text>
+                <text id="svg-prop-ext" x="131" y="255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800" fill="#0f172a">Extremos: 32 · 30 = 960</text>
+
+                <rect x="238" y="216" width="182" height="54" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.4"></rect>
+                <text x="329" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#7c3aed">PRODUTO DOS MEIOS</text>
+                <text id="svg-prop-mei" x="329" y="255" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="800" fill="#0f172a">Meios: 40 · 24 = 960</text>
+
+                <text x="448" y="300" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.68">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem;"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 3 e 4 — Exercícios de Aplicação</strong></div>
+              <div class="exemplo-box" style="margin-top:0;">
+                <strong>Recurso digital associado:</strong> explore também o <strong>ODA Painel das proporções</strong> no <strong>Jornada COC</strong> para consolidar a propriedade fundamental.
+              </div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 3 e 4 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdMwVu6DAzq7V7Ba3K6YRO4J70j1YrSap0sVitLNswkCUC0GQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-proporcao.js"></script>
+</body>
+</html>

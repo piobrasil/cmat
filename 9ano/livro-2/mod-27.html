@@ -1,0 +1,189 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Simplificação de radicais (Livro 2 • Grupo 2 • Módulo 27)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/mod-27.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>Módulo 27</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 3 — Radiciação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulo 27</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Simplificação de radicais</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Decomposição do radicando em fatores primos e aplicação das propriedades da radiciação para obter radicandos menores ou raízes exatas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Método da Fatoração Prima</span>
+              <h2 class="card-title">Reduzindo o Radicando</h2>
+              <p class="text-sec">Quando uma raiz não é exata, decompomos o radicando em <strong>fatores primos</strong> agrupando potências com expoente igual ao índice do radical (1ª e 2ª propriedades):</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.35rem;">
+                  <span><span class="rad"><span class="rad-val">50</span></span> = <span class="rad"><span class="rad-val">5<sup>2</sup> · 2</span></span> = <span class="rad"><span class="rad-val">5<sup>2</sup></span></span> · <span class="rad"><span class="rad-val">2</span></span> = 5 · <span class="rad"><span class="rad-val">2</span></span> =</span>
+                  <strong>5<span class="rad"><span class="rad-val">2</span></span></strong>
+                </div>
+                <div class="formula-nota">A escrita <strong>5<span class="rad"><span class="rad-val">2</span></span></strong> (sem sinal de multiplicação) representa sempre o produto 5 · <span class="rad"><span class="rad-val">2</span></span>.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Por que simplificar?</strong> Obter um radicando menor facilita comparações e é indispensável para somar e subtrair radicais nos próximos módulos.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Raízes Exatas por Decomposição</span>
+              <h2 class="card-title">Quando Todos os Fatores Saem do Radical</h2>
+              <p class="text-sec">A mesma técnica de fatoração em números primos permite calcular <strong>raízes exatas</strong> de radicandos maiores sem depender da calculadora:</p>
+              <div class="formula-box" style="border-left-color:var(--green);">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.35rem;">
+                  <span><span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">216</span></span> = <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">2<sup>3</sup> · 3<sup>3</sup></span></span> = <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">2<sup>3</sup></span></span> · <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">3<sup>3</sup></span></span> = 2 · 3 =</span>
+                  <strong>6</strong>
+                </div>
+                <div class="formula-nota">Verificação: 6<sup>3</sup> = 6 · 6 · 6 = 216.</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Dica prática:</strong> para índice <span class="m-var">n</span>, cada fator primo com expoente múltiplo de <span class="m-var">n</span> sai do radical dividindo seu expoente por <span class="m-var">n</span> (4ª propriedade).
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Simplificando <span class="rad"><span class="rad-val">72</span></span> e <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">54</span></span> por Fatores Primos</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Simplifique ao máximo os radicais <strong>a) <span class="rad"><span class="rad-val">72</span></span></strong> e <strong>b) <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">54</span></span></strong> utilizando decomposição em fatores primos.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Fatorar 72 em números primos (índice 2):</strong><br/>72 = 2 · 36 = 2 · 2 · 2 · 3 · 3 = <strong>2<sup>3</sup> · 3<sup>2</sup></strong> = <strong>2<sup>2</sup> · 2 · 3<sup>2</sup></strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Extrair os quadrados perfeitos de <span class="rad"><span class="rad-val">72</span></span>:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="rad"><span class="rad-val">72</span></span> = <span class="rad"><span class="rad-val">2<sup>2</sup> · 3<sup>2</sup> · 2</span></span> = 2 · 3 · <span class="rad"><span class="rad-val">2</span></span> = <strong>6<span class="rad"><span class="rad-val">2</span></span></strong></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Fatorar 54 em números primos (índice 3):</strong><br/>54 = 2 · 27 = <strong>2 · 3<sup>3</sup></strong>. O fator 3<sup>3</sup> tem expoente igual ao índice 3.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Extrair o cubo perfeito de <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">54</span></span>:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">54</span></span> = <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">3<sup>3</sup> · 2</span></span> = 3 · <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">2</span></span> = 3<span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">2</span></span></span> &nbsp;(e em <strong>a)</strong>: <strong style="color:var(--green);">6<span class="rad"><span class="rad-val">2</span></span></strong>).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulo 27 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulo 27 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdqjXlY-W9gQEr_m-2qEkb6pyXqBkG0aheyQZkIkD9suUVCcA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

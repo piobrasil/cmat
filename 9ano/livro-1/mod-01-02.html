@@ -1,0 +1,338 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Razão (Livro 1 • Grupo 1 • Módulos 1 e 2)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-1/mod-01-02.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>Módulos 1–2</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 1 • Grupo 1</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 1 — Razão e proporção</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 1 • Grupo 1 • Módulos 1 e 2</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Razão</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Números racionais, definição e termos da razão, razões equivalentes, razão entre grandezas de mesma espécie (escala) e de espécies diferentes.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Conjuntos Numéricos</span>
+              <h2 class="card-title">Números Racionais (ℚ)</h2>
+              <p class="text-sec">Todo número que pode ser escrito como razão (quociente) entre dois inteiros, com denominador diferente de zero, pertence ao conjunto dos racionais:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span>ℚ = &#123;</span>
+                  <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
+                  <span>| <span class="m-var">a</span> ∈ ℤ , <span class="m-var">b</span> ∈ ℤ* &#125;</span>
+                </div>
+                <div class="formula-nota">O símbolo ℤ* representa os números inteiros sem o zero (<span class="m-var">b</span> ≠ 0).</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplos:</strong>
+                <span class="m-expr"><span>5 =</span><span class="frac"><span class="num">5</span><span class="den">1</span></span><span>; 0,4 =</span><span class="frac"><span class="num">2</span><span class="den">5</span></span><span>; 0,333... =</span><span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Definição e Equivalência</span>
+              <h2 class="card-title">Razão, Termos e Forma Irredutível</h2>
+              <p class="text-sec">A razão entre <span class="m-var">a</span> e <span class="m-var">b</span> (<span class="m-var">b</span> ≠ 0) compara duas quantidades por meio de divisão:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
+                  <span>=</span><span class="m-var">a</span><span>:</span><span class="m-var">b</span>
+                </div>
+                <div class="formula-nota"><strong><span class="m-var">a</span></strong> = antecedente • <strong><span class="m-var">b</span></strong> = consequente • Lê-se “<span class="m-var">a</span> está para <span class="m-var">b</span>”.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Razões equivalentes e forma irredutível:</strong> Dividindo ambos os termos pelo MDC,
+                <span class="m-expr"><span class="frac"><span class="num">200</span><span class="den">500</span></span> = <span class="frac"><span class="num">20</span><span class="den">50</span></span> = <span class="frac"><span class="num">2</span><span class="den">5</span></span></span>.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Grandezas de Mesma Espécie</span>
+              <h2 class="card-title">Escala (Medida no Desenho / Medida Real)</h2>
+              <p class="text-sec">Ao comparar grandezas de mesma espécie, ambas devem estar na <strong>mesma unidade de medida</strong>. O resultado é um número puro (sem unidade):</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span>Escala (<span class="m-var">E</span>) =</span>
+                  <span class="frac"><span class="num">Medida no desenho</span><span class="den">Medida real</span></span>
+                </div>
+                <div class="formula-nota">Na escala 1 : 250 000, cada 1 cm no mapa corresponde a 250 000 cm (2,5 km) na realidade.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Grandezas de Espécies Diferentes</span>
+              <h2 class="card-title">Velocidade, Densidade e Consumo</h2>
+              <p class="text-sec">Quando as grandezas têm naturezas diferentes, o quociente preserva a <strong>unidade composta</strong> entre elas:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span>Velocidade média =</span>
+                  <span class="frac"><span class="num">300 km</span><span class="den">4 h</span></span>
+                  <span>= 75 km/h</span>
+                </div>
+                <div class="formula-nota">Outros exemplos: <strong>densidade demográfica</strong> (hab./km<sup>2</sup>) e <strong>consumo de combustível</strong> (km/L).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Distância Real a partir da Escala de um Mapa</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Em um mapa desenhado na escala <strong>1 : 250 000</strong>, a distância em linha reta entre dois municípios mede <strong>4 cm</strong>. Qual é a distância real entre eles, em quilômetros?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Interpretar a escala 1 : 250 000:</strong><br/>Cada <strong>1 cm</strong> no mapa equivale a <strong>250 000 cm</strong> na superfície real.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Montar a razão da escala:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">1</span><span class="den">250 000</span></span> = <span class="frac"><span class="num">4 cm</span><span class="den m-var">D</span></span></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a distância real em centímetros:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">D</span> = 4 · 250 000 cm = 1 000 000 cm</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Converter centímetros para quilômetros (dividir por 100 000):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="m-var">D</span> = <span class="frac"><span class="num">1 000 000</span><span class="den">100 000</span></span> = 10 km</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 1 e 2</span>
+          <h2 class="card-title">Misturador de Razão e Diluição</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Ajuste os volumes de <strong>Suco concentrado</strong> e <strong>Água</strong> para visualizar as duas camadas empilhadas no frasco graduado e acompanhar a simplificação automática da razão.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.7rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo ativo" data-modo="explorar">Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo" data-modo="desafio">Desafio: Alvo de Mistura</button>
+              </div>
+
+              <div id="painel-jarra-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.8rem; margin-bottom:0.8rem; background:var(--bg-card);">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
+                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Meta da Mistura</span>
+                  <button type="button" id="btn-jarra-sortear" class="btn btn-outline btn-sm">Sortear Nova Meta</button>
+                </div>
+                <p id="jarra-desafio-meta" style="font-size:0.86rem; color:var(--text-main); margin-bottom:0.6rem;"></p>
+                <button type="button" id="btn-jarra-conferir" class="btn btn-green btn-sm">Conferir Minha Mistura</button>
+                <div id="jarra-desafio-fb" style="font-size:0.83rem; font-weight:700; margin-top:0.5rem;"></div>
+              </div>
+
+              <div id="wrap-atalhos-jarra">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Proporções Rápidas</div>
+                <div class="atalhos-row">
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="200" data-a="500">2 : 5</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="300" data-a="300">1 : 1</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="150" data-a="450">1 : 3</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="300" data-a="200">3 : 2</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="200" data-a="500">Redefinir</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Suco concentrado (mL)</span>
+                  <span class="ctrl-val purple" id="val-suco">200 mL</span>
+                </div>
+                <input type="range" id="rng-suco" class="range-purple" min="50" max="500" step="50" value="200" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:#0284c7;">Água (mL)</span>
+                  <span class="ctrl-val" id="val-agua">500 mL</span>
+                </div>
+                <input type="range" id="rng-agua" min="50" max="500" step="50" value="500" />
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Painel de Telemetria em Tempo Real</div>
+                <div class="formula-box" style="margin:0; padding:0.75rem 0.95rem;">
+                  <div id="jarra-fracao" class="m-expr m-expr-md"></div>
+                </div>
+                <div id="jarra-mdc" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                <div id="jarra-decimal" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                <div id="jarra-pct" style="font-size:0.84rem; font-weight:700; color:var(--purple);"></div>
+                <div id="jarra-leitura" style="font-size:0.88rem; font-weight:700; color:var(--text-main);"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-jarra" width="440" height="350" viewBox="0 0 440 350" style="max-width:100%; height:auto;" role="img" aria-label="Frasco graduado de 0 a 1000 mL em duas camadas">
+                <defs>
+                  <clipPath id="clip-jarra">
+                    <rect x="108" y="30" width="132" height="260" rx="4"></rect>
+                  </clipPath>
+                </defs>
+
+                <rect x="108" y="30" width="132" height="260" fill="#ffffff"></rect>
+
+                <g clip-path="url(#clip-jarra)">
+                  <rect id="camada-agua" x="108" y="108" width="132" height="130" fill="#38bdf8" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+                  <rect id="camada-suco" x="108" y="238" width="132" height="52" fill="#7c3aed" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+                  <line id="linha-div-camadas" x1="108" y1="238" x2="240" y2="238" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                  <text id="txt-interno-agua" x="174" y="173" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0c4a6e">Água</text>
+                  <text id="txt-interno-suco" x="174" y="264" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Suco</text>
+                </g>
+
+                <path d="M106 24 L106 288 Q106 292 111 292 L237 292 Q242 292 242 288 L242 24" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"></path>
+                <line x1="100" y1="24" x2="248" y2="24" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"></line>
+
+                <g id="escala-jarra"></g>
+
+                <g id="marcador-total">
+                  <line id="linha-total" x1="244" y1="108" x2="262" y2="108" stroke="#2563eb" stroke-width="1.8"></line>
+                  <rect id="box-total" x="262" y="94" width="166" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"></rect>
+                  <text id="txt-marc-total" x="345" y="108" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#2563eb">Volume Total: 700 mL</text>
+                </g>
+
+                <g id="marcador-suco">
+                  <line id="linha-suco" x1="244" y1="238" x2="262" y2="238" stroke="#7c3aed" stroke-width="1.8"></line>
+                  <rect id="box-suco" x="262" y="224" width="166" height="28" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"></rect>
+                  <text id="txt-marc-suco" x="345" y="238" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed">Concentrado: 200 mL</text>
+                </g>
+
+                <text x="432" y="342" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.68">Prof. Pedro Ivo Brasil</text>
+              </svg>
+
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Suco concentrado</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#38bdf8;"></span> Água</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 1 e 2 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 1 e 2 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSd-ikUNP365S_hRllvoFg1Zl4G4j48C-tRrVLTlZGsDcYZE2Q/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-razao.js"></script>
+</body>
+</html>

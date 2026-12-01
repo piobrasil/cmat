@@ -1,0 +1,368 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Notação científica (Livro 2 • Grupo 2 • Módulos 22 e 23)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/mod-22-23.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>Módulos 22–23</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 2 — Números reais e potenciação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulos 22 e 23</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Notação científica</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Potências de base 10 com expoente inteiro positivo e negativo, escrita padronizada de medidas muito grandes ou muito pequenas e operações em notação científica.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Definição Padrão</span>
+              <h2 class="card-title">Escrita em Notação Científica</h2>
+              <p class="text-sec">Baseada na estrutura de base 10 do sistema de numeração decimal (ex.: 2 345 = 2 · 10<sup>3</sup> + 3 · 10<sup>2</sup> + 4 · 10<sup>1</sup> + 5 · 10<sup>0</sup>), a <strong>notação científica</strong> expressa qualquer número positivo como:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <strong><span class="m-var">a</span> · 10<sup><span class="m-var">n</span></sup></strong>
+                  <span style="font-size:0.88rem; color:var(--text-sec); margin-left:0.55rem;">com <strong>1 ≤ <span class="m-var">a</span> &lt; 10</strong> e <strong><span class="m-var">n</span> ∈ ℤ</strong></span>
+                </div>
+                <div class="formula-nota">O fator <span class="m-var">a</span> (mantissa) apresenta <strong>apenas um algarismo não nulo</strong> na parte inteira.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplos válidos:</strong> 4 · 10<sup>5</sup> &nbsp;|&nbsp; 5,6 · 10<sup>7</sup> &nbsp;|&nbsp; 3,05 · 10<sup>−8</sup> &nbsp;|&nbsp; 1,1 · 10<sup>−6</sup>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Potências de Base 10</span>
+              <h2 class="card-title">Expoentes Positivos e Negativos</h2>
+              <p class="text-sec">A conversão de números decimais para notação científica apoia-se na leitura direta das potências de base 10:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div><strong>Expoente positivo:</strong> indica a quantidade de zeros após o 1.<br/>1 000 = 10<sup>3</sup> &nbsp;|&nbsp; 100 000 = 10<sup>5</sup></div>
+                  <div><strong>Expoente negativo:</strong> o valor absoluto indica o número de casas decimais (ou de zeros antes do 1).<br/>0,001 = 10<sup>−3</sup> &nbsp;|&nbsp; 0,000 01 = 10<sup>−5</sup></div>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Transformações:</strong> 430 000 = 4,3 · 10<sup>5</sup> &nbsp;|&nbsp; 0,000 045 = 4,5 · 10<sup>−5</sup>.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Operações com Notação Científica</span>
+              <h2 class="card-title">Adição, Subtração, Multiplicação e Divisão</h2>
+              <p class="text-sec">Operar com notação científica segue lógica semelhante à dos monômios (fator comum na soma e subtração) e usa as propriedades da potenciação no produto e quociente:</p>
+              <div class="formula-box">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.45rem;">
+                  <div><strong>Adição (mesmo expoente):</strong> 6 · 10<sup>5</sup> + 7 · 10<sup>5</sup> = (6 + 7) · 10<sup>5</sup> = 13 · 10<sup>5</sup> = <strong>1,3 · 10<sup>6</sup></strong></div>
+                  <div><strong>Subtração (mesmo expoente):</strong> 8 · 10<sup>−2</sup> − 5 · 10<sup>−2</sup> = (8 − 5) · 10<sup>−2</sup> = <strong>3 · 10<sup>−2</sup></strong></div>
+                  <div><strong>Multiplicação:</strong> (3 · 10<sup>−8</sup>) · (2 · 10<sup>15</sup>) = (3 · 2) · 10<sup>−8 + 15</sup> = <strong>6 · 10<sup>7</sup></strong></div>
+                  <div><strong>Divisão:</strong> (8 · 10<sup>17</sup>) ÷ (2 · 10<sup>15</sup>) = <span class="m-expr"><span class="frac"><span class="num">8</span><span class="den">2</span></span></span> · 10<sup>17 − 15</sup> = <strong>4 · 10<sup>2</sup></strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Na Prática • Ciência e Escalas</span>
+              <h2 class="card-title">Do Universo à Nanociência</h2>
+              <p class="text-sec">Na <strong>Astronomia</strong> (telescópios como o Hubble) e na <strong>Biologia/Nanociência</strong> (microscópios eletrônicos), lidamos com números extensos demais para leitura manual ou calculadoras comuns.</p>
+              <div class="formula-box" style="border-left-color:var(--green);">
+                <div style="font-size:0.9rem;">
+                  <strong>Massa de um átomo de hidrogênio:</strong><br/>
+                  0,00000000000000000000000166 g = <strong>1,66 · 10<sup>−24</sup> g</strong>
+                </div>
+                <div class="formula-nota">Unidades submúltiplas frequentes: <strong>micrômetro</strong> (1 µm = 10<sup>−6</sup> m) e <strong>nanômetro</strong> (1 nm = 10<sup>−9</sup> m).</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Ajuste final:</strong> se o resultado de uma operação produzir <span class="m-var">a</span> ≥ 10 ou <span class="m-var">a</span> &lt; 1 (como 13 · 10<sup>5</sup>), ajuste a vírgula e compense no expoente para retornar ao intervalo <strong>1 ≤ <span class="m-var">a</span> &lt; 10</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Operação e Ajuste Final em Notação Científica</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Uma amostra laboratorial contém <strong>450 000</strong> microrganismos por mililitro, e cada microrganismo tem massa aproximada de <strong>0,000 002 g</strong>. Escreva ambos os valores em notação científica e determine, também em notação científica, a massa total de microrganismos em <strong>10 mL</strong> dessa amostra.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Converter cada medida para notação científica (1 ≤ <span class="m-var">a</span> &lt; 10):</strong><br/>• Quantidade em 1 mL: 450 000 = <strong>4,5 · 10<sup>5</sup></strong> (vírgula deslocada 5 casas para a esquerda).<br/>• Massa unitária: 0,000 002 g = <strong>2 · 10<sup>−6</sup> g</strong> (vírgula deslocada 6 casas para a direita).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular a quantidade total em 10 mL (10 = 10<sup>1</sup>):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;">(4,5 · 10<sup>5</sup>) · 10<sup>1</sup> = 4,5 · 10<sup>5 + 1</sup> = <strong>4,5 · 10<sup>6</sup> microrganismos</strong></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Multiplicar pela massa de cada microrganismo:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;">(4,5 · 10<sup>6</sup>) · (2 · 10<sup>−6</sup>) = (4,5 · 2) · 10<sup>6 + (−6)</sup> = <strong>9 · 10<sup>0</sup> g</strong></span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conferir a forma padrão (1 ≤ <span class="m-var">a</span> &lt; 10):</strong><br/>Como 9 já está entre 1 e 10 e 10<sup>0</sup> = 1, a massa total em 10 mL é <strong style="color:var(--green);">9 · 10<sup>0</sup> g</strong> (ou seja, <strong>9 g</strong>).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 2 • Grupo 2 • Módulos 22 e 23</span>
+          <h2 class="card-title">Conversor e Explorador de Notação Científica</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Ajuste a mantissa (<span class="m-var">a</span>) e o expoente (<span class="m-var">n</span>), escolha exemplos científicos reais ou digite um número decimal positivo para acompanhar a conversão automática, o deslocamento da vírgula e a posição na escala de potências de 10.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-not-modo ativo" data-modo="explorar">Conversor &amp; Escala</button>
+                <button type="button" class="btn btn-outline btn-sm btn-not-modo" data-modo="operacoes">Operações (+, −, ×, ÷)</button>
+              </div>
+
+              <!-- PAINEL CONVERSOR E EXPLORADOR -->
+              <div id="painel-not-explorar">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Escalas Científicas Reais</div>
+                <div class="atalhos-row">
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-notacao" data-a="1.66" data-n="-24" data-nome="Massa do átomo de hidrogênio (g)">Átomo H</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-notacao" data-a="1" data-n="-9" data-nome="1 nanômetro em metros (m)">Nanômetro</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-notacao" data-a="4.5" data-n="-5" data-nome="Exemplo do livro: 0,000 045">0,000 045</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-notacao" data-a="4.3" data-n="5" data-nome="Exemplo do livro: 430 000">430 000</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-notacao" data-a="3" data-n="8" data-nome="Velocidade da luz no vácuo (m/s)">Luz (m/s)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-notacao" data-a="1.5" data-n="11" data-nome="Distância média Terra–Sol (m)">Terra–Sol</button>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--blue);">Mantissa (<span class="m-var">a</span>) — condição 1 ≤ <span class="m-var">a</span> &lt; 10</span>
+                    <span class="ctrl-val" id="val-not-a">4,30</span>
+                  </div>
+                  <input type="range" id="rng-not-a" min="1" max="9.99" step="0.01" value="4.3" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Expoente da base 10 (<span class="m-var">n</span> ∈ ℤ)</span>
+                    <span class="ctrl-val purple" id="val-not-n">5</span>
+                  </div>
+                  <input type="range" id="rng-not-n" class="range-purple" min="-12" max="12" step="1" value="5" />
+                </div>
+
+                <div class="ctrl-group" style="margin-top:0.85rem;">
+                  <label for="inp-not-decimal" style="display:block; font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Converter número decimal positivo</label>
+                  <div style="display:flex; gap:0.5rem;">
+                    <input id="inp-not-decimal" type="text" inputmode="decimal" placeholder="Ex.: 430000 ou 0,000045" style="flex:1; padding:0.55rem 0.75rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); font-size:0.9rem; color:var(--text-main); background:var(--bg-card);" />
+                    <button id="btn-converter-decimal" type="button" class="btn btn-blue btn-sm">Converter</button>
+                  </div>
+                  <div id="msg-not-erro" style="display:none; font-size:0.78rem; color:var(--red); margin-top:0.35rem; font-weight:600;"></div>
+                </div>
+              </div>
+
+              <!-- PAINEL OPERAÇÕES EM NOTAÇÃO CIENTÍFICA -->
+              <div id="painel-not-operacoes" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem; margin-bottom:0.85rem; background:var(--bg-card);">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--purple); margin-bottom:0.45rem;">Escolha a Operação</div>
+                <div class="atalhos-row" style="margin-bottom:0.65rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-not-op ativo" data-op="mul">Multiplicação (×)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-not-op" data-op="div">Divisão (÷)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-not-op" data-op="add">Adição (+)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-not-op" data-op="sub">Subtração (−)</button>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; margin-bottom:0.6rem;">
+                  <div class="ctrl-group" style="margin:0;">
+                    <div class="ctrl-header" style="font-size:0.76rem;"><span>1º fator <span class="m-var">a</span><sub>1</sub></span><span class="ctrl-val" id="val-op-a1">6,0</span></div>
+                    <input type="range" id="rng-op-a1" min="1" max="9.5" step="0.5" value="6" />
+                  </div>
+                  <div class="ctrl-group" style="margin:0;">
+                    <div class="ctrl-header" style="font-size:0.76rem;"><span>Expoente <span class="m-var">n</span><sub>1</sub></span><span class="ctrl-val purple" id="val-op-n1">5</span></div>
+                    <input type="range" id="rng-op-n1" class="range-purple" min="-8" max="8" step="1" value="5" />
+                  </div>
+                  <div class="ctrl-group" style="margin:0;">
+                    <div class="ctrl-header" style="font-size:0.76rem;"><span>2º fator <span class="m-var">a</span><sub>2</sub></span><span class="ctrl-val" id="val-op-a2">7,0</span></div>
+                    <input type="range" id="rng-op-a2" min="1" max="9.5" step="0.5" value="7" />
+                  </div>
+                  <div class="ctrl-group" style="margin:0;">
+                    <div class="ctrl-header" style="font-size:0.76rem;"><span>Expoente <span class="m-var">n</span><sub>2</sub></span><span class="ctrl-val purple" id="val-op-n2">5</span></div>
+                    <input type="range" id="rng-op-n2" class="range-purple" min="-8" max="8" step="1" value="5" />
+                  </div>
+                </div>
+
+                <div id="not-op-passos" style="font-size:0.83rem; color:var(--text-main); background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.65rem 0.8rem; line-height:1.5;"></div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Painel de Telemetria em Tempo Real</div>
+                <div class="formula-box" style="margin:0; padding:0.75rem 0.95rem;">
+                  <div id="not-forma-cientifica" class="m-expr m-expr-lg" style="color:var(--blue); font-weight:800;"></div>
+                </div>
+                <div id="not-contexto" style="font-size:0.82rem; font-weight:700; color:var(--purple);"></div>
+                <div id="not-forma-decimal" style="font-size:0.86rem; color:var(--text-main); word-break:break-all;"></div>
+                <div id="not-deslocamento" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                <div id="not-condicao" style="font-size:0.82rem; font-weight:700; color:var(--green);"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-notacao" width="460" height="360" viewBox="0 0 460 360" style="max-width:100%; height:auto;" role="img" aria-label="Escala logarítmica de potências de base 10 e painel de deslocamento da vírgula">
+                <!-- Fundo branco do gráfico -->
+                <rect x="14" y="14" width="432" height="316" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"></rect>
+
+                <!-- Malha quadriculada fina -->
+                <g id="svg-not-malha"></g>
+
+                <!-- Título interno do gráfico -->
+                <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">Escala de Ordens de Grandeza (Potências de 10)</text>
+                <text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">Cada divisão principal multiplica ou divide o número por 10³ (mil vezes)</text>
+
+                <!-- Eixo horizontal da escala log10 -->
+                <line x1="36" y1="150" x2="424" y2="150" stroke="#0f172a" stroke-width="2.2"></line>
+                <g id="svg-not-ticks"></g>
+
+                <!-- Marcador dinâmico da posição log10(x) -->
+                <g id="svg-not-marcador">
+                  <line id="svg-not-haste" x1="230" y1="84" x2="230" y2="150" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"></line>
+                  <circle id="svg-not-ponto" cx="230" cy="150" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"></circle>
+                  <rect id="svg-not-pill" x="155" y="64" width="150" height="26" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"></rect>
+                  <text id="svg-not-pill-txt" x="230" y="81" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">4,3 · 10⁵</text>
+                </g>
+
+                <!-- Painel visual do deslocamento da vírgula -->
+                <rect x="28" y="206" width="404" height="106" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <text x="42" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#475569">REGRA DO DESLOCAMENTO DA VÍRGULA</text>
+                <text id="svg-not-regra-1" x="42" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0f172a"></text>
+                <text id="svg-not-regra-2" x="42" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#7c3aed"></text>
+                <text id="svg-not-regra-3" x="42" y="296" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#15803d"></text>
+
+                <!-- Assinatura obrigatória -->
+                <text x="444" y="348" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 22 e 23 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 22 e 23 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdwExfNn5K2PQS6IaHpRdGagApdn4QF6NFuP7e-ml6L2cc-pQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 2</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 2?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-02.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 2 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-notacao.js"></script>
+</body>
+</html>

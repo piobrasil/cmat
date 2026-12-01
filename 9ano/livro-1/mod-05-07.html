@@ -1,0 +1,332 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Regra de três (Livro 1 • Grupo 1 • Módulos 5 a 7)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-1/mod-05-07.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>Módulos 5–7</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 1 • Grupo 1</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 1 — Razão e proporção</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 1 • Grupo 1 • Módulos 5 a 7</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Regra de três</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Conceito de grandeza, grandezas diretamente proporcionais, grandezas inversamente proporcionais e resolução de problemas por regra de três simples com análise de flechas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Relação Direta (Flechas no Mesmo Sentido ↑ ↑)</span>
+              <h2 class="card-title">Grandezas Diretamente Proporcionais</h2>
+              <p class="text-sec"><strong>Grandeza</strong> é tudo que pode ser medido, mensurado ou contado. Duas grandezas são <strong>diretamente proporcionais</strong> quando a razão entre valores da primeira é igual à razão entre os valores correspondentes da segunda:</p>
+              <div class="table-wrap">
+                <table class="cmat-table center">
+                  <thead>
+                    <tr><th>Ovos</th><th>3</th><th>6</th><th>9</th><th>30</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Número de bolos</th><td>1</td><td>2</td><td>3</td><td>10</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="exemplo-box">
+                <strong>Propriedade:</strong> duplicando o número de ovos, duplica-se o número de bolos; triplicando um, triplica-se o outro. A razão mantém-se constante (<span class="m-inline">3 : 1</span>).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Relação Inversa (Flechas em Sentidos Contrários ↑ ↓)</span>
+              <h2 class="card-title">Grandezas Inversamente Proporcionais</h2>
+              <p class="text-sec">Duas grandezas são <strong>inversamente proporcionais</strong> quando a razão entre valores da primeira é igual ao <strong>inverso</strong> da razão entre os valores correspondentes da segunda:</p>
+              <div class="table-wrap">
+                <table class="cmat-table center">
+                  <thead>
+                    <tr><th>Ganhadores</th><th>1</th><th>2</th><th>3</th><th>8</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Prêmio individual (R$)</th><td>24 000</td><td>12 000</td><td>8 000</td><td>3 000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="exemplo-box">
+                <strong>Propriedade:</strong> dobrando o número de ganhadores, o prêmio individual cai pela <strong>metade</strong>; triplicando, reduz-se à terça parte. O produto permanece constante (<span class="m-inline">24 000</span>).
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Método Oficial em 3 Passos</span>
+            <h2 class="card-title">Roteiro para Aplicar a Regra de Três Simples</h2>
+            <div class="grid-3" style="margin-top:0.65rem;">
+              <div class="formula-box" style="margin:0;">
+                <strong>1. Organizar a tabela</strong>
+                <div class="formula-nota">Agrupe em colunas as grandezas de mesma espécie e mantenha na mesma linha os valores correspondentes.</div>
+              </div>
+              <div class="formula-box" style="margin:0; border-left-color:var(--purple);">
+                <strong>2. Analisar com flechas</strong>
+                <div class="formula-nota">Compare as grandezas: <strong>mesmo sentido</strong> = diretamente proporcionais; <strong>sentidos contrários</strong> = inversamente proporcionais.</div>
+              </div>
+              <div class="formula-box" style="margin:0; border-left-color:var(--green);">
+                <strong>3. Montar e resolver</strong>
+                <div class="formula-nota">Escreva a proporção — <strong>invertendo uma das razões</strong> quando forem inversamente proporcionais — e aplique a propriedade fundamental.</div>
+              </div>
+            </div>
+            <div class="alerta-conceitual">
+              <strong>Atenção no caso inverso:</strong> nunca multiplique em cruz antes de verificar o sentido das flechas! Na proporcionalidade inversa, inverter uma das razões é indispensável para obter a equação correta.
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo • Grandezas Inversamente Proporcionais</span>
+                <h2 class="card-title" style="margin-bottom:0;">Velocidade e Tempo de um Trem no Mesmo Trajeto</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Com velocidade constante de <strong>60 km/h</strong>, um trem percorre certo trajeto entre duas estações em <strong>5 horas</strong>. Quanto tempo levará para percorrer exatamente a mesma distância diminuindo a velocidade para <strong>40 km/h</strong>?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Organizar as grandezas na tabela:</strong><br/>Velocidade (km/h): <strong>60</strong> e <strong>40</strong> &nbsp;|&nbsp; Tempo (h): <strong>5</strong> e <strong><span class="m-var">x</span></strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Identificar a proporcionalidade com flechas:</strong><br/>Diminuindo a velocidade para o mesmo trajeto, o tempo de viagem <strong>aumenta</strong>. As flechas têm <strong>sentidos contrários (↓ ↑)</strong> ⇒ grandezas <strong>inversamente proporcionais</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Montar a proporção invertendo uma das razões e resolver a equação:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">60</span><span class="den">40</span></span> = <span class="frac"><span class="num m-var">x</span><span class="den">5</span></span> &nbsp;⇒&nbsp; 40 · <span class="m-var">x</span> = 60 · 5 &nbsp;⇒&nbsp; 40 · <span class="m-var">x</span> = 300 &nbsp;⇒&nbsp; <span class="m-var">x</span> = <span class="frac"><span class="num">300</span><span class="den">40</span></span> = 7,5</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta final:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;">O trem percorrerá o mesmo trajeto em 7,5 horas</span> (7 horas e 30 minutos).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 5 a 7</span>
+          <h2 class="card-title">Simulador de Análise de Flechas e Regra de Três Simples</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Alterne entre os cenários <strong>Diretamente Proporcional</strong> (esteira industrial) e <strong>Inversamente Proporcional</strong> (velocidade e tempo do trem) para observar o sentido das flechas e a montagem da proporção em tempo real.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-rt-modo ativo" data-modo="explorar">Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-rt-modo" data-modo="desafio">Desafio: Oriente as Flechas</button>
+              </div>
+
+              <!-- MODO EXPLORAÇÃO -->
+              <div id="painel-rt-explorar">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.45rem;">Tipo de Relação</div>
+                <div class="model-grid" style="margin-bottom:1rem;">
+                  <button type="button" class="model-btn btn-tipo-rt ativo" data-tipo="direta">Diretamente Proporcional<span class="m-sub">Flechas no mesmo sentido</span><span class="m-mod">Ex.: Esteira (m × s)</span></button>
+                  <button type="button" class="model-btn btn-tipo-rt" data-tipo="inversa">Inversamente Proporcional<span class="m-sub">Flechas opostas (inverte)</span><span class="m-mod">Ex.: Trem (km/h × h)</span></button>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span id="lbl-rt-1">Distância inicial (m)</span><span class="ctrl-val" id="val-rt-1">8 m</span></div>
+                  <input type="range" id="rng-rt-1" min="2" max="40" step="1" value="8" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span id="lbl-rt-2">Tempo inicial (s)</span><span class="ctrl-val purple" id="val-rt-2">5 s</span></div>
+                  <input type="range" id="rng-rt-2" class="range-purple" min="1" max="20" step="1" value="5" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span id="lbl-rt-3">Novo tempo (s)</span><span class="ctrl-val red" id="val-rt-3">9 s</span></div>
+                  <input type="range" id="rng-rt-3" class="range-red" min="1" max="25" step="1" value="9" />
+                </div>
+
+                <button id="btn-redefinir-rt" type="button" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:0.85rem;">Redefinir exemplo oficial</button>
+              </div>
+
+              <!-- MODO DESAFIO: ORIENTE AS FLECHAS -->
+              <div id="painel-rt-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Situação-Problema</span>
+                  <button id="btn-rt-sortear" type="button" class="btn btn-outline btn-sm">Sortear Novo</button>
+                </div>
+                <p id="rt-desafio-enunciado" style="font-size:0.86rem; color:var(--text-main); background:var(--bg-page); padding:0.7rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:0.75rem;"></p>
+
+                <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">1º) Fixando a 1ª flecha (↓), como aponta a 2ª flecha?</div>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.7rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-rt-flecha" data-dir="direta" style="flex:1;">↓ Mesmo sentido (Direta)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-rt-flecha" data-dir="inversa" style="flex:1;">↑ Sentido oposto (Inversa)</button>
+                </div>
+
+                <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">2º) Calcule e informe o valor de <span class="m-var">x</span>:</div>
+                <div style="display:flex; gap:0.45rem;">
+                  <input id="inp-rt-x" type="text" inputmode="decimal" placeholder="Digite x..." style="flex:1; padding:0.52rem 0.72rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); font-size:0.9rem; color:var(--text-main); background:var(--bg-page);" />
+                  <button id="btn-rt-conferir" type="button" class="btn btn-green btn-sm">Conferir</button>
+                </div>
+                <div style="margin-top:0.5rem;">
+                  <button id="btn-rt-revelar" type="button" class="btn btn-outline btn-sm">Revelar Resolução</button>
+                </div>
+                <div id="rt-desafio-fb" style="font-size:0.84rem; font-weight:700; margin-top:0.6rem;"></div>
+              </div>
+
+              <div class="telemetria-card">
+                <div id="rt-desc-cenario" style="font-size:0.83rem; color:var(--text-sec);"></div>
+                <div class="formula-box" id="rt-equacao-box" style="margin:0; padding:0.75rem 0.9rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg width="440" height="270" viewBox="0 0 440 270" style="max-width:100%; height:auto;" role="img" aria-label="Esquema da regra de três simples com tabela de grandezas e flechas de proporcionalidade">
+                <rect x="0" y="0" width="440" height="270" rx="10" fill="#ffffff"></rect>
+
+                <rect id="svg-rt-badge" x="30" y="16" width="380" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"></rect>
+                <text id="svg-rt-badge-txt" x="220" y="32" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#1d4ed8">MESMO SENTIDO → DIRETAMENTE PROPORCIONAIS</text>
+
+                <!-- Cabeçalho da tabela -->
+                <rect x="86" y="64" width="134" height="36" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <rect x="220" y="64" width="134" height="36" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <text id="svg-rt-col1" x="153" y="82" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Distância (m)</text>
+                <text id="svg-rt-col2" x="287" y="82" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Tempo (s)</text>
+
+                <!-- Linha 1 -->
+                <rect x="86" y="100" width="134" height="46" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <rect x="220" y="100" width="134" height="46" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <text id="svg-rt-r1c1" x="153" y="123" text-anchor="middle" dominant-baseline="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="800" fill="#0f172a">8</text>
+                <text id="svg-rt-r1c2" x="287" y="123" text-anchor="middle" dominant-baseline="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="800" fill="#0f172a">5</text>
+
+                <!-- Linha 2 -->
+                <rect x="86" y="146" width="134" height="46" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <rect x="220" y="146" width="134" height="46" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"></rect>
+                <text id="svg-rt-r2c1" x="153" y="169" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, serif" font-style="italic" font-size="17" font-weight="700" fill="#2563eb">x</text>
+                <text id="svg-rt-r2c2" x="287" y="169" text-anchor="middle" dominant-baseline="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="800" fill="#0f172a">9</text>
+
+                <!-- Flechas laterais -->
+                <path id="svg-seta-esq" d="M56 88 L56 176 M48 166 L56 176 L64 166" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path id="svg-seta-dir" d="M384 88 L384 176 M376 166 L384 176 L392 166" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <text x="220" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#475569">Compare sempre o sentido das flechas antes de montar a proporção.</text>
+                <text x="428" y="258" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.68">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 5 a 7 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 5 a 7 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSc9qEquphLqLVIaizJUuMSIQokUe3eeGA3Za33d-LNM78h1mA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-regra-tres.js"></script>
+</body>
+</html>

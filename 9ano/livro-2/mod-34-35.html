@@ -1,0 +1,194 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Expressões com radicais (Livro 2 • Grupo 2 • Módulos 34 e 35)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/mod-34-35.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>Módulos 34–35</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 3 — Radiciação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulos 34 e 35</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Expressões com radicais</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Ordem de resolução das operações em expressões numéricas com radicais, expressões dentro do radicando e radicais aninhados.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Precedência das Operações</span>
+              <h2 class="card-title">Mesma Ordem dos Números Reais</h2>
+              <p class="text-sec">Todo radical representa um <strong>número real exato</strong>. Por isso, respeitamos rigorosamente a ordem das expressões numéricas:</p>
+              <div class="formula-box">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.35rem;">
+                  <div><strong>1º)</strong> Sinais de associação: parênteses <strong>( )</strong>, colchetes <strong>[ ]</strong> e chaves <strong>&#123; &#125;</strong> (além das expressões sob o radical).</div>
+                  <div><strong>2º)</strong> Potenciações e radiciações (de dentro para fora nos radicais aninhados).</div>
+                  <div><strong>3º)</strong> Multiplicações e divisões, na ordem em que aparecem.</div>
+                  <div><strong>4º)</strong> Adições e subtrações de termos semelhantes.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Casos Clássicos do Capítulo</span>
+              <h2 class="card-title">Produto antes da Subtração &amp; Expressão no Radicando</h2>
+              <div class="formula-box" style="border-left-color:var(--purple); margin-top:0.4rem;">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.55rem;">
+                  <div>
+                    <strong>a) Multiplicação antes da subtração:</strong><br/>
+                    <span class="rad"><span class="rad-val">5</span></span> − <span class="rad"><span class="rad-val">3</span></span> · <span class="rad"><span class="rad-val">15</span></span> = <span class="rad"><span class="rad-val">5</span></span> − <span class="rad"><span class="rad-val">45</span></span> = <span class="rad"><span class="rad-val">5</span></span> − 3<span class="rad"><span class="rad-val">5</span></span> = <strong>−2<span class="rad"><span class="rad-val">5</span></span></strong>
+                  </div>
+                  <div>
+                    <strong>b) Expressão dentro do radicando:</strong><br/>
+                    <span class="rad"><span class="rad-val">9 + 4 · 3 − 10 ÷ 2</span></span> = <span class="rad"><span class="rad-val">9 + 12 − 5</span></span> = <span class="rad"><span class="rad-val">16</span></span> = <strong>4</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção:</strong> só extraia a raiz externa depois de simplificar completamente a expressão que está dentro do radicando!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Expressão com Produto Notável e Radical Aninhado</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Calcule o valor simplificado da expressão:
+              <span class="m-expr m-expr-md" style="margin-left:0.5rem;">
+                <strong>(<span class="rad"><span class="rad-val">2</span></span> + <span class="rad"><span class="rad-val">3</span></span>)<sup>2</sup> + <span class="rad"><span class="rad-val">7 + <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">8</span></span></span></span></strong>
+              </span>
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Desenvolver o quadrado da soma nos parênteses:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;">(<span class="rad"><span class="rad-val">2</span></span> + <span class="rad"><span class="rad-val">3</span></span>)<sup>2</sup> = (<span class="rad"><span class="rad-val">2</span></span>)<sup>2</sup> + 2 · <span class="rad"><span class="rad-val">2</span></span> · <span class="rad"><span class="rad-val">3</span></span> + (<span class="rad"><span class="rad-val">3</span></span>)<sup>2</sup> = 2 + 2<span class="rad"><span class="rad-val">6</span></span> + 3 = <strong>5 + 2<span class="rad"><span class="rad-val">6</span></span></strong></span></div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Resolver o radical interno do radicando (de dentro para fora):</strong><br/>Como 2<sup>3</sup> = 8, temos <strong><span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">8</span></span> = 2</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Resolver o radical externo com o resultado obtido:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="rad"><span class="rad-val">7 + 2</span></span> = <span class="rad"><span class="rad-val">9</span></span> = <strong>3</strong></span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Somar as duas parcelas e reduzir os termos racionais:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;">(5 + 2<span class="rad"><span class="rad-val">6</span></span>) + 3 = 8 + 2<span class="rad"><span class="rad-val">6</span></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 34 e 35 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 34 e 35 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSeVfbucc8zwcEaef3V1VyJ8bIvGeEAG7bOncHYPrn_rlPeGrg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

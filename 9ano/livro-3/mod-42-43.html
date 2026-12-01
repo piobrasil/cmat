@@ -1,0 +1,227 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Semelhança (Livro 3 • Grupo 3 • Módulos 42 e 43)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-3/mod-42-43.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 3</span><span>›</span><strong>Módulos 42–43</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 3 • Grupo 3</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 4 — Segmentos proporcionais</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 3 • Grupo 3 • Módulos 42 e 43</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Semelhança</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Condições simultâneas para semelhança de polígonos (ângulos correspondentes congruentes e lados correspondentes proporcionais) e razão de semelhança <span class="m-var">k</span>.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Definição Formal</span>
+              <h2 class="card-title">Polígonos Semelhantes</h2>
+              <p class="text-sec">Dois polígonos são <strong>semelhantes</strong> quando satisfazem, <strong>simultaneamente</strong>, duas condições:</p>
+              <div class="formula-box">
+                <div style="font-size:0.92rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div><strong>1ª condição:</strong> os <strong>ângulos correspondentes</strong> são congruentes (mesma medida).</div>
+                  <div><strong>2ª condição:</strong> as medidas dos <strong>lados correspondentes</strong> são proporcionais.</div>
+                </div>
+                <div class="formula-nota">Ambas as condições precisam ocorrer juntas — apenas uma delas não garante semelhança!</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Exemplo das telas de TV:</strong> uma TV de tubo e uma TV de tela plana têm todos os ângulos de 90°, mas seus lados não têm a mesma proporção — por isso os retângulos <strong>não são semelhantes</strong> e ocorre corte nas laterais da imagem.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Razão de Semelhança (<span class="m-var">k</span>)</span>
+              <h2 class="card-title">Constante de Proporcionalidade entre Lados</h2>
+              <p class="text-sec">Quando ABCD e EFGH são semelhantes, todas as razões entre lados correspondentes resultam na mesma constante <strong><span class="m-var">k</span></strong> (chamada <strong>razão de semelhança</strong>):</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.4rem;">
+                  <span class="frac"><span class="num">AB</span><span class="den">EF</span></span> =
+                  <span class="frac"><span class="num">BC</span><span class="den">FG</span></span> =
+                  <span class="frac"><span class="num">CD</span><span class="den">GH</span></span> =
+                  <span class="frac"><span class="num">DA</span><span class="den">HE</span></span> =
+                  <strong><span class="m-var">k</span></strong>
+                </div>
+                <div class="formula-nota">Para retângulos de 3 × 2 cm e 6 × 4 cm, <span class="m-var">k</span> = 3/6 = 2/4 = <strong>1/2</strong> (ou 0,5).</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Atenção à ordem:</strong> do menor para o maior, <span class="m-var">k</span> = 1/2; do maior para o menor, <span class="m-var">k</span> = 2.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Comparação Visual</span>
+            <h2 class="card-title">Retângulos Semelhantes × Retângulos Não Semelhantes</h2>
+            <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem; display:flex; justify-content:center;">
+              <svg viewBox="0 0 660 165" width="660" height="165" style="max-width:100%; height:auto;" role="img" aria-label="Comparação entre retângulos semelhantes 3x2 e 6x4 (k=1/2) e retângulo não semelhante 6x2">
+                <!-- Retângulo 1: 3x2 -->
+                <rect x="40" y="60" width="75" height="50" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"></rect>
+                <text x="77.5" y="52" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">3 cm</text>
+                <text x="32" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">2 cm</text>
+                <text x="77.5" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#334155">ABCD</text>
+
+                <!-- Símbolo ~ -->
+                <text x="150" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#16a34a">∼</text>
+                <text x="150" y="108" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#15803d">k = 1/2</text>
+
+                <!-- Retângulo 2: 6x4 -->
+                <rect x="190" y="26" width="150" height="100" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.2"></rect>
+                <text x="265" y="18" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#15803d">6 cm</text>
+                <text x="182" y="80" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#15803d">4 cm</text>
+                <text x="265" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#15803d">EFGH (Semelhante)</text>
+
+                <!-- Separador -->
+                <line x1="390" y1="20" x2="390" y2="146" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"></line>
+
+                <!-- Retângulo 3: 6x2 (não semelhante) -->
+                <rect x="445" y="60" width="150" height="50" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"></rect>
+                <text x="520" y="52" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#b91c1c">6 cm</text>
+                <text x="437" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#b91c1c">2 cm</text>
+                <text x="520" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Não semelhante (3/6 ≠ 2/2)</text>
+
+                <text x="650" y="158" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Verificando Semelhança e Calculando Medida Correspondente</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Dois retângulos são semelhantes. O primeiro mede <strong>4 cm de largura</strong> por <strong>6 cm de comprimento</strong>. Se o segundo tem <strong>15 cm de comprimento</strong>, qual é a razão de semelhança (do menor para o maior) e qual deve ser a sua largura?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Confirmar a congruência dos ângulos:</strong><br/>Como ambos são retângulos, todos os ângulos correspondentes medem <strong>90°</strong> (1ª condição satisfeita).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular a razão de semelhança <span class="m-var">k</span> usando os comprimentos correspondentes:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">k</span> = <span class="frac"><span class="num">6</span><span class="den">15</span></span> = <strong><span class="frac"><span class="num">2</span><span class="den">5</span></span></strong> = 0,4</span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Montar a proporção para a largura desconhecida <span class="m-var">x</span>:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">4</span><span class="den m-var">x</span></span> = <span class="frac"><span class="num">2</span><span class="den">5</span></span> &nbsp;⇒&nbsp; 2<span class="m-var">x</span> = 20</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Determinar a largura:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="m-var">x</span> = 10 cm</span> &nbsp;(razão de semelhança <span class="m-var">k</span> = 2/5 = 0,4).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 42 e 43 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 42 e 43 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSczZ3pdDjA-9at4kr579pyOBYNhks5VnJHrfKDEiSxr7NgRcA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Triângulos semelhantes (Livro 3 • Grupo 3 • Módulos 47 e 48)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-3/mod-47-48.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 3</span><span>›</span><strong>Módulos 47–48</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 3 • Grupo 3</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 5 — Triângulos semelhantes</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 3 • Grupo 3 • Módulos 47 e 48</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Triângulos semelhantes</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Critério de semelhança por dois ângulos congruentes (AA), lados e ângulos homólogos, razão de semelhança e medições indiretas na Engenharia e Topografia.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Caso AA (Ângulo-Ângulo)</span>
+              <h2 class="card-title">Basta Dois Pares de Ângulos Congruentes</h2>
+              <p class="text-sec">Diferente dos quadriláteros, em triângulos a soma dos ângulos internos é sempre <strong>180°</strong>. Por isso, se dois triângulos tiverem <strong>dois ângulos correspondentes congruentes</strong>, o terceiro também será congruente — e a semelhança já está garantida!</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <strong>ΔABC ∼ ΔDEF</strong>
+                </div>
+                <div class="formula-nota">O símbolo <strong>∼</strong> lê-se “é semelhante a”. Lados e ângulos correspondentes recebem o nome de <strong>homólogos</strong>.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Lados Homólogos e Razão <span class="m-var">k</span></span>
+              <h2 class="card-title">Proporção entre Lados Opostos a Ângulos Iguais</h2>
+              <p class="text-sec">Em dois triângulos semelhantes, a razão entre quaisquer dois lados homólogos é constante (razão de semelhança <span class="m-var">k</span>):</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.4rem;">
+                  <span class="frac"><span class="num">AB</span><span class="den">DE</span></span> =
+                  <span class="frac"><span class="num">BC</span><span class="den">EF</span></span> =
+                  <span class="frac"><span class="num">AC</span><span class="den">DF</span></span> =
+                  <strong><span class="m-var">k</span></strong>
+                </div>
+                <div class="formula-nota">Para ΔABC (lados 3, 5 e 7) e ΔDEF (lados 6, 10 e 14), temos <span class="m-var">k</span> = 1/2 (do menor para o maior) ou <span class="m-var">k</span> = 2 (do maior para o menor).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Representação Geométrica</span>
+            <h2 class="card-title">Triângulos Semelhantes e Lados Homólogos (ΔABC ∼ ΔDEF)</h2>
+            <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem; display:flex; justify-content:center;">
+              <svg viewBox="0 0 640 185" width="640" height="185" style="max-width:100%; height:auto;" role="img" aria-label="Triângulos semelhantes ABC (lados 3, 5, 7) e DEF (lados 6, 10, 14) com razão de semelhança 1/2">
+                <!-- Triângulo ABC -->
+                <polygon points="48,148 188,148 92,76" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"></polygon>
+                <text x="38" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">A</text>
+                <text x="92" y="66" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">B</text>
+                <text x="196" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">C</text>
+                <text x="60" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">3</text>
+                <text x="148" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">5</text>
+                <text x="118" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">7</text>
+
+                <!-- Símbolo ~ -->
+                <text x="242" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#16a34a">∼</text>
+                <text x="242" y="134" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" fill="#15803d">k = 1/2</text>
+
+                <!-- Triângulo DEF -->
+                <polygon points="300,154 580,154 388,24" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"></polygon>
+                <text x="288" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#6d28d9">D</text>
+                <text x="388" y="16" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#6d28d9">E</text>
+                <text x="590" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#6d28d9">F</text>
+                <text x="332" y="84" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">6</text>
+                <text x="496" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">10</text>
+                <text x="440" y="172" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">14</text>
+
+                <text x="630" y="178" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo • Na Prática (Topografia)</span>
+                <h2 class="card-title" style="margin-bottom:0;">Largura de um Rio por Semelhança de Triângulos</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Para medir a largura <span class="m-var">x</span> (segmento AC) de um rio sem atravessá-lo, um engenheiro mediu no terreno <strong>AB = 100 m</strong> e os ângulos <strong>Â = 98°</strong> e <strong>B̂ = 32°</strong>. No escritório, desenhou um triângulo semelhante com os mesmos ângulos e mediu no papel <strong>AB = 5,7 cm</strong> e <strong>AC = 4 cm</strong>. Qual é a largura aproximada do rio, em metros?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Justificar a semelhança pelo caso AA:</strong><br/>O triângulo real no terreno e o triângulo desenhado no papel possuem dois ângulos congruentes (98° e 32°); logo, são semelhantes.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Converter as unidades para a mesma base (centímetros):</strong><br/>100 m = <strong>10 000 cm</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Montar a proporção entre os lados homólogos (desenho / real):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">4 cm</span><span class="den">5,7 cm</span></span> = <span class="frac"><span class="num m-var">x</span><span class="den">10 000 cm</span></span> &nbsp;⇒&nbsp; 5,7<span class="m-var">x</span> = 40 000</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular <span class="m-var">x</span> e converter para metros:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="m-var">x</span> = <span class="frac"><span class="num">40 000</span><span class="den">5,7</span></span> ≈ 7 017,5 cm ≈ 70,18 m</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 47 e 48 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 47 e 48 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSeIbVu_M4ViVnT-Q0UTH_tIV5T7MSihWlSJrvz7dJa7fRr1KA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

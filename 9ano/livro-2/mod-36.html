@@ -1,0 +1,206 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Racionalização de denominador (Livro 2 • Grupo 2 • Módulo 36)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/mod-36.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>Módulo 36</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 3 — Radiciação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulo 36</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Racionalização de denominador</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Transformação de frações com denominador irracional em frações equivalentes de denominador racional, tanto para radicais simples quanto para binômios com conjugado.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">1º Caso • Raiz Quadrada Simples</span>
+              <h2 class="card-title">Fração Equivalente Multiplicando por <span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span></h2>
+              <p class="text-sec">Quando o denominador contém apenas uma raiz quadrada, multiplicamos numerador e denominador por essa mesma raiz (pois <span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> · <span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> = <span class="m-var">a</span>):</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.4rem;">
+                  <span class="frac"><span class="num">2</span><span class="den"><span class="rad"><span class="rad-val">2</span></span></span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num">2 · <span class="rad"><span class="rad-val">2</span></span></span><span class="den"><span class="rad"><span class="rad-val">2</span></span> · <span class="rad"><span class="rad-val">2</span></span></span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num">2<span class="rad"><span class="rad-val">2</span></span></span><span class="den">2</span></span>
+                  <span>=</span>
+                  <strong><span class="rad"><span class="rad-val">2</span></span></strong>
+                </div>
+                <div class="formula-nota">Multiplicar por <span class="m-expr"><span class="frac"><span class="num"><span class="rad"><span class="rad-val">2</span></span></span><span class="den"><span class="rad"><span class="rad-val">2</span></span></span></span> = 1</span> não altera o valor da fração — apenas elimina o radical do denominador.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Outros exemplos:</strong> <span class="m-expr"><span class="frac"><span class="num">1</span><span class="den"><span class="rad"><span class="rad-val">3</span></span></span></span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">3</span></span></span><span class="den">3</span></span></span> &nbsp;|&nbsp; <span class="m-expr"><span class="frac"><span class="num"><span class="rad"><span class="rad-val">5</span></span></span><span class="den"><span class="rad"><span class="rad-val">2</span></span></span></span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">10</span></span></span><span class="den">2</span></span></span>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">2º Caso • Binômio com Raízes Quadradas</span>
+              <h2 class="card-title">Multiplicação pelo Conjugado</h2>
+              <p class="text-sec">Quando o denominador é uma soma ou diferença com raízes quadradas, multiplicamos numerador e denominador pelo seu <strong>conjugado</strong>, aplicando o produto notável da soma pela diferença:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md">
+                  <span>(<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> + <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>) · (<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> − <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>) = (<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span>)<sup>2</sup> − (<span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>)<sup>2</sup> =</span>
+                  <strong><span class="m-var">a</span> − <span class="m-var">b</span></strong>
+                </div>
+                <div class="formula-nota">O conjugado de (<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> + <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>) é (<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> − <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>), e vice-versa.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplo:</strong> <span class="m-expr"><span class="frac"><span class="num">4</span><span class="den"><span class="rad"><span class="rad-val">3</span></span> + <span class="rad"><span class="rad-val">2</span></span></span></span> = <span class="frac"><span class="num">4(<span class="rad"><span class="rad-val">3</span></span> − <span class="rad"><span class="rad-val">2</span></span>)</span><span class="den">3 − 2</span></span> = <strong>4(<span class="rad"><span class="rad-val">3</span></span> − <span class="rad"><span class="rad-val">2</span></span>)</strong></span>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Racionalizando um Denominador Binômio com Simplificação</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Racionalize o denominador e simplifique ao máximo a fração:
+              <span class="m-expr m-expr-lg" style="margin-left:0.5rem;">
+                <span class="frac"><span class="num">6</span><span class="den">6 + <span class="rad"><span class="rad-val">3</span></span></span></span>
+              </span>
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar o fator racionalizante (conjugado do denominador):</strong><br/>O conjugado de <strong>(6 + <span class="rad"><span class="rad-val">3</span></span>)</strong> é <strong>(6 − <span class="rad"><span class="rad-val">3</span></span>)</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Multiplicar numerador e denominador pelo conjugado:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">6 · (6 − <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">(6 + <span class="rad"><span class="rad-val">3</span></span>) · (6 − <span class="rad"><span class="rad-val">3</span></span>)</span></span></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar o produto da soma pela diferença no denominador:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">6 · (6 − <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">6<sup>2</sup> − (<span class="rad"><span class="rad-val">3</span></span>)<sup>2</sup></span></span> = <span class="frac"><span class="num">6 · (6 − <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">36 − 3</span></span> = <span class="frac"><span class="num">6 · (6 − <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">33</span></span></span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Simplificar a fração dividindo numerador e denominador por 3:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="frac"><span class="num">2 · (6 − <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">11</span></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulo 36 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulo 36 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSf0K2jER2rr9aCeIg5oItn-Qi-XBsbpWUOU9DMl-kOn378myw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 3</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 3?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-03.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 3 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

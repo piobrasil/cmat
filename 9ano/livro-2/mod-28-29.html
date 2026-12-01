@@ -1,0 +1,223 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Aplicando conhecimentos (Livro 2 • Grupo 2 • Módulos 28 e 29)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/mod-28-29.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>Módulos 28–29</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 3 — Radiciação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulos 28 e 29</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Aplicando conhecimentos</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Aplicações práticas e geométricas da radiciação: área do quadrado, volume do cubo, tempo de queda livre e altura do triângulo equilátero pelo Teorema de Pitágoras.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Geometria Plana e Espacial</span>
+              <h2 class="card-title">Lado do Quadrado e Aresta do Cubo</h2>
+              <p class="text-sec">Quando conhecemos a área de um quadrado ou o volume de um cubo, a radiciação permite recuperar diretamente a medida linear:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-direction:column; align-items:flex-start; gap:0.45rem;">
+                  <div><strong>Quadrado:</strong> <span class="m-var">A</span> = <span class="m-var">x</span><sup>2</sup> &nbsp;⇒&nbsp; <strong><span class="m-var">x</span> = <span class="rad"><span class="rad-val"><span class="m-var">A</span></span></span></strong></div>
+                  <div><strong>Cubo:</strong> <span class="m-var">V</span> = <span class="m-var">x</span><sup>3</sup> &nbsp;⇒&nbsp; <strong><span class="m-var">x</span> = <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val"><span class="m-var">V</span></span></span></strong></div>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplos:</strong> <span class="m-var">A</span> = 81 m<sup>2</sup> ⇒ <span class="m-var">x</span> = <span class="rad"><span class="rad-val">81</span></span> = <strong>9 m</strong> &nbsp;|&nbsp; <span class="m-var">V</span> = 27 m<sup>3</sup> ⇒ <span class="m-var">x</span> = <span class="rad"><sup class="rad-idx">3</sup><span class="rad-val">27</span></span> = <strong>3 m</strong>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Física • Queda Livre</span>
+              <h2 class="card-title">Tempo de Queda em Função da Altura</h2>
+              <p class="text-sec">Em um movimento de queda livre, o tempo <span class="m-var">t</span> (em segundos) e a altura <span class="m-var">a</span> (em metros) não são diretamente proporcionais — eles se relacionam por um radical:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-lg">
+                  <span class="m-var">t</span> =
+                  <span class="frac"><span class="num"><span class="rad"><span class="rad-val">5<span class="m-var">a</span></span></span></span><span class="den">5</span></span>
+                </div>
+                <div class="formula-nota"><span class="m-var">t</span> = tempo de queda (s) • <span class="m-var">a</span> = altura percorrida (m).</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Para <span class="m-var">a</span> = 20 m:</strong> <span class="m-expr"><span class="m-var">t</span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">5 · 20</span></span></span><span class="den">5</span></span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">100</span></span></span><span class="den">5</span></span> = <span class="frac"><span class="num">10</span><span class="den">5</span></span> = <strong>2 s</strong></span>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Teorema de Pitágoras &amp; Radiciação</span>
+            <h2 class="card-title">Altura do Triângulo Equilátero</h2>
+            <div class="grid-2" style="align-items:center;">
+              <div>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Em um triângulo equilátero de lado <span class="m-var">L</span>, a altura <span class="m-var">h</span> divide a base ao meio (<span class="m-var">L</span>/2). Aplicando o Teorema de Pitágoras e as propriedades da radiciação:</p>
+                <div class="formula-box" style="border-left-color:var(--green);">
+                  <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.4rem;">
+                    <span><span class="m-var">h</span><sup>2</sup> + (<span class="frac"><span class="num m-var">L</span><span class="den">2</span></span>)<sup>2</sup> = <span class="m-var">L</span><sup>2</sup></span>
+                    <span style="color:var(--text-muted);">⇒</span>
+                    <span><span class="m-var">h</span><sup>2</sup> = <span class="frac"><span class="num">3<span class="m-var">L</span><sup>2</sup></span><span class="den">4</span></span></span>
+                    <span style="color:var(--text-muted);">⇒</span>
+                    <strong><span class="m-var">h</span> = <span class="frac"><span class="num"><span class="m-var">L</span><span class="rad"><span class="rad-val">3</span></span></span><span class="den">2</span></span></strong>
+                  </div>
+                  <div class="formula-nota">Propriedades usadas: raiz do quociente (3ª), raiz do produto (2ª) e <span class="rad"><span class="rad-val"><span class="m-var">L</span><sup>2</sup></span></span> = <span class="m-var">L</span> (1ª).</div>
+                </div>
+              </div>
+              <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.75rem; display:flex; justify-content:center;">
+                <svg viewBox="0 0 320 205" width="320" height="205" style="max-width:100%; height:auto;" role="img" aria-label="Triângulo equilátero ABC de lado L, altura h e meia base L/2">
+                  <polygon points="160,22 52,172 268,172" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"></polygon>
+                  <line x1="160" y1="22" x2="160" y2="172" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3"></line>
+                  <rect x="160" y="160" width="12" height="12" fill="none" stroke="#7c3aed" stroke-width="1.5"></rect>
+                  <text x="160" y="15" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">A</text>
+                  <text x="40" y="177" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">C</text>
+                  <text x="280" y="177" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#0f172a">B</text>
+                  <text x="160" y="188" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed">M</text>
+                  <text x="226" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#1d4ed8">L</text>
+                  <text x="148" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#6d28d9">h</text>
+                  <text x="214" y="188" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">L / 2</text>
+                  <text x="312" y="199" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Altura de um Triângulo Equilátero com Lado Irracional</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Calcule a altura <strong><span class="m-var">h</span></strong> de um triângulo equilátero cujo lado mede <strong><span class="m-var">L</span> = <span class="rad"><span class="rad-val">6</span></span> cm</strong>. Apresente o resultado na forma radical simplificada e depois em valor aproximado, adotando <strong><span class="rad"><span class="rad-val">2</span></span> ≈ 1,41</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Substituir <span class="m-var">L</span> = <span class="rad"><span class="rad-val">6</span></span> na fórmula da altura:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">h</span> = <span class="frac"><span class="num"><span class="m-var">L</span><span class="rad"><span class="rad-val">3</span></span></span><span class="den">2</span></span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">6</span></span> · <span class="rad"><span class="rad-val">3</span></span></span><span class="den">2</span></span></span></div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Aplicar a recíproca da 2ª propriedade no numerador:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">h</span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">6 · 3</span></span></span><span class="den">2</span></span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">18</span></span></span><span class="den">2</span></span></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Simplificar <span class="rad"><span class="rad-val">18</span></span> por fatores primos (18 = 3<sup>2</sup> · 2):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">h</span> = <span class="frac"><span class="num"><span class="rad"><span class="rad-val">3<sup>2</sup> · 2</span></span></span><span class="den">2</span></span> = <strong><span class="frac"><span class="num">3<span class="rad"><span class="rad-val">2</span></span></span><span class="den">2</span></span> cm</strong></span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular a aproximação decimal com <span class="rad"><span class="rad-val">2</span></span> ≈ 1,41:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="m-var">h</span> ≈ <span class="frac"><span class="num">3 · 1,41</span><span class="den">2</span></span> = <span class="frac"><span class="num">4,23</span><span class="den">2</span></span> = 2,115 cm</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 28 e 29 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 28 e 29 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScAZFkyw-nJ2ikgZdsaZnRnIvC1yU4XNzOP7FsV89vg5YxTyw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

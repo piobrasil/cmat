@@ -1,0 +1,380 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Variações e Gráficos (Livro 1 • Grupo 1 • Módulos 11 a 18)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-1/mod-11-18.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>Módulos 11–18</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 1 • Grupo 1</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 1 — Razão e proporção</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 1 • Grupo 1 • Módulos 11 a 18</span>
+          <span class="badge badge-green">8 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Variações e Gráficos</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Proporção direta, representação gráfica, taxa de variação, variação linear, variação do quadrado, variação do cubo, proporção inversa e variação com o inverso do quadrado.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Módulo 11 • Proporção direta</span>
+              <h2 class="card-title">Constante de Proporcionalidade (<span class="m-var">k</span>)</h2>
+              <p class="text-sec">Duas grandezas são diretamente proporcionais quando a razão entre seus valores correspondentes é constante:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span class="frac"><span class="num m-var">y</span><span class="den m-var">x</span></span>
+                  <span>=</span><span class="m-var">k</span>
+                  <span style="margin:0 0.45rem; color:var(--text-muted);">⇔</span>
+                  <span class="m-var">y</span><span>=</span><span class="m-var">k</span><span>·</span><span class="m-var">x</span>
+                </div>
+                <div class="formula-nota">Dobrar <span class="m-var">x</span> dobra <span class="m-var">y</span>; triplicar <span class="m-var">x</span> triplica <span class="m-var">y</span>.</div>
+              </div>
+              <div class="exemplo-box"><strong>Exemplo:</strong> Se 1 litro de combustível custa R$ 6,00 (<span class="m-inline"><span class="m-var">k</span> = 6</span>), então <span class="m-inline"><span class="m-var">y</span> = 6·<span class="m-var">x</span></span>. Para 5 L paga-se R$ 30,00; dobrando para 10 L, o custo dobra para R$ 60,00.</div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Módulo 12 • Representação gráfica de proporção direta</span>
+              <h2 class="card-title">Semirreta Partindo da Origem (0, 0)</h2>
+              <p class="text-sec">No 1º quadrante do plano cartesiano, a proporção direta forma uma <strong>semirreta com início na origem (0, 0)</strong>.</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span class="m-var">x</span> = 0 ⇒ <span class="m-var">y</span> = 0 &nbsp;|&nbsp; <span class="m-var">k</span> maior ⇒ reta mais inclinada</div>
+                <div class="formula-nota">A inclinação da reta em relação ao eixo horizontal cresce conforme a constante <span class="m-var">k</span> aumenta.</div>
+              </div>
+              <div class="exemplo-box"><strong>Comparação:</strong> O gráfico de <span class="m-inline"><span class="m-var">y</span> = 4·<span class="m-var">x</span></span> sobe mais rapidamente do que o de <span class="m-inline"><span class="m-var">y</span> = 1,5·<span class="m-var">x</span></span>, ambos partindo de (0, 0).</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Módulo 13 • Taxa de variação</span>
+              <h2 class="card-title">Razão entre Variações (Δ<span class="m-var">y</span> / Δ<span class="m-var">x</span>)</h2>
+              <p class="text-sec">A taxa de variação indica quanto a grandeza <span class="m-var">y</span> varia para cada aumento de <strong>1 unidade</strong> na grandeza <span class="m-var">x</span>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span><span class="m-var">k</span> =</span>
+                  <span class="frac"><span class="num">Δ<span class="m-var">y</span></span><span class="den">Δ<span class="m-var">x</span></span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num"><span class="m-var">y</span><sub>2</sub> − <span class="m-var">y</span><sub>1</sub></span><span class="den"><span class="m-var">x</span><sub>2</sub> − <span class="m-var">x</span><sub>1</sub></span></span>
+                </div>
+                <div class="formula-nota">Em qualquer reta, a taxa de variação permanece constante entre quaisquer dois pontos escolhidos.</div>
+              </div>
+              <div class="exemplo-box"><strong>Exemplo:</strong> Entre (2; 7) e (5; 16), tem-se <span class="m-expr"><span class="frac"><span class="num">16 − 7</span><span class="den">5 − 2</span></span> = <span class="frac"><span class="num">9</span><span class="den">3</span></span> = 3</span> (aumento de 3 unidades em <span class="m-var">y</span> por unidade em <span class="m-var">x</span>).</div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Módulo 14 • Variação linear</span>
+              <h2 class="card-title">Reta com Valor Inicial (<span class="m-var">b</span> ≠ 0)</h2>
+              <p class="text-sec">Quando existe uma parcela fixa inicial <span class="m-var">b</span> ≠ 0, a reta cruza o eixo vertical em <strong>(0, <span class="m-var">b</span>)</strong> e não passa pela origem:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg"><span class="m-var">y</span><span>=</span><span class="m-var">k</span><span>·</span><span class="m-var">x</span><span>+</span><span class="m-var">b</span></div>
+                <div class="formula-nota"><strong class="m-var">k</strong> = taxa de variação • <strong class="m-var">b</strong> = valor inicial quando <span class="m-var">x</span> = 0.</div>
+              </div>
+              <div class="alerta-conceitual"><strong>Atenção:</strong> Com <span class="m-var">b</span> ≠ 0, dobrar <span class="m-var">x</span> <strong>não dobra</strong> <span class="m-var">y</span>. Exemplo: corrida com bandeirada de R$ 5,00 + R$ 2,50 por km (<span class="m-inline"><span class="m-var">y</span> = 2,5·<span class="m-var">x</span> + 5</span>): em 2 km custa R$ 10,00; em 4 km custa R$ 15,00 (e não R$ 20,00).</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Módulo 15 • Variação do quadrado</span>
+              <h2 class="card-title">Curva Parabólica (<span class="m-var">y</span> = <span class="m-var">k</span>·<span class="m-var">x</span><sup>2</sup>)</h2>
+              <p class="text-sec">A grandeza <span class="m-var">y</span> é diretamente proporcional ao <strong>quadrado</strong> de <span class="m-var">x</span>, gerando um arco de parábola crescente partindo da origem:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg"><span class="m-var">y</span><span>=</span><span class="m-var">k</span><span>·</span><span class="m-var">x</span><sup>2</sup></div>
+                <div class="formula-nota">Ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span> é multiplicado por <strong>2<sup>2</sup> = 4</strong>.</div>
+              </div>
+              <div class="exemplo-box"><strong>Exemplo:</strong> A área de um quadrado de lado <span class="m-var">x</span> é <span class="m-inline"><span class="m-var">A</span> = <span class="m-var">x</span><sup>2</sup></span> (<span class="m-inline"><span class="m-var">k</span> = 1</span>). Para <span class="m-inline"><span class="m-var">x</span> = 2 m</span>, <span class="m-inline"><span class="m-var">A</span> = 4 m<sup>2</sup></span>; para <span class="m-inline"><span class="m-var">x</span> = 4 m</span>, <span class="m-inline"><span class="m-var">A</span> = 16 m<sup>2</sup></span> (quádruplo).</div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Módulo 16 • Variação do cubo</span>
+              <h2 class="card-title">Curva Cúbica (<span class="m-var">y</span> = <span class="m-var">k</span>·<span class="m-var">x</span><sup>3</sup>)</h2>
+              <p class="text-sec">A grandeza <span class="m-var">y</span> é diretamente proporcional ao <strong>cubo</strong> de <span class="m-var">x</span>, produzindo uma curva cúbica de crescimento acelerado a partir da origem:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg"><span class="m-var">y</span><span>=</span><span class="m-var">k</span><span>·</span><span class="m-var">x</span><sup>3</sup></div>
+                <div class="formula-nota">Ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span> é multiplicado por <strong>2<sup>3</sup> = 8</strong>.</div>
+              </div>
+              <div class="exemplo-box"><strong>Exemplo:</strong> O volume de um cubo de aresta <span class="m-var">x</span> é <span class="m-inline"><span class="m-var">V</span> = <span class="m-var">x</span><sup>3</sup></span> (<span class="m-inline"><span class="m-var">k</span> = 1</span>). Para <span class="m-inline"><span class="m-var">x</span> = 2 m</span>, <span class="m-inline"><span class="m-var">V</span> = 8 m<sup>3</sup></span>; dobrando para <span class="m-inline"><span class="m-var">x</span> = 4 m</span>, <span class="m-inline"><span class="m-var">V</span> = 64 m<sup>3</sup></span> (8 vezes maior).</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Módulo 17 • Proporção inversa</span>
+              <h2 class="card-title">Hipérbole no 1º Quadrante (<span class="m-var">x</span> &gt; 0)</h2>
+              <p class="text-sec">Duas grandezas são inversamente proporcionais quando o <strong>produto</strong> <span class="m-inline"><span class="m-var">x</span>·<span class="m-var">y</span> = <span class="m-var">k</span></span> é constante. A curva se aproxima dos eixos sem jamais tocá-los:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg"><span class="m-var">y</span><span>=</span><span class="frac"><span class="num m-var">k</span><span class="den m-var">x</span></span></div>
+                <div class="formula-nota">Ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span> cai pela <strong>metade</strong> (divide por 2).</div>
+              </div>
+              <div class="exemplo-box"><strong>Exemplo:</strong> Para percorrer 240 km, o tempo é <span class="m-expr"><span class="m-var">t</span> = <span class="frac"><span class="num">240</span><span class="den m-var">v</span></span></span>. A 60 km/h leva 4 h; dobrando para 120 km/h, cai para 2 h.</div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Módulo 18 • Variação com o inverso do quadrado</span>
+              <h2 class="card-title">Decaimento Quadrático (<span class="m-var">x</span> &gt; 0)</h2>
+              <p class="text-sec">A grandeza <span class="m-var">y</span> varia inversamente com o <strong>quadrado</strong> de <span class="m-var">x</span>, apresentando um decaimento muito mais acentuado no 1º quadrante:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg"><span class="m-var">y</span><span>=</span><span class="frac"><span class="num m-var">k</span><span class="den"><span class="m-var">x</span><sup>2</sup></span></span></div>
+                <div class="formula-nota">Ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span> é dividido por <strong>2<sup>2</sup> = 4</strong> (cai para um quarto).</div>
+              </div>
+              <div class="exemplo-box"><strong>Exemplo:</strong> Intensidade luminosa ou sonora em função da distância <span class="m-var">d</span>: se a 1 m a intensidade vale 12 unidades, a 2 m cai para 3 unidades (12 ÷ 4).</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="kicker">Quadro Comparativo Síntese</span>
+            <h2 class="card-title">Resumo dos 6 Modelos — Livro 1 • Grupo 1 • Módulos 11 a 18</h2>
+            <div class="table-wrap">
+              <table class="cmat-table">
+                <thead>
+                  <tr><th>Modelo</th><th>Módulos</th><th>Lei Algébrica</th><th>Formato do Gráfico (1º Quadrante)</th><th>Efeito de Dobrar <span class="m-var">x</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Proporção direta</strong></td><td>11 e 12</td><td><span class="m-expr"><span class="m-var">y</span> = <span class="m-var">k</span>·<span class="m-var">x</span></span></td><td>Semirreta partindo da origem (0, 0)</td><td>Multiplica <span class="m-var">y</span> por <strong>2</strong></td></tr>
+                  <tr><td><strong>Variação linear</strong></td><td>13 e 14</td><td><span class="m-expr"><span class="m-var">y</span> = <span class="m-var">k</span>·<span class="m-var">x</span> + <span class="m-var">b</span></span></td><td>Semirreta partindo de (0, <span class="m-var">b</span>), fora da origem</td><td><strong>Não</strong> dobra <span class="m-var">y</span> (quando <span class="m-var">b</span> ≠ 0)</td></tr>
+                  <tr><td><strong>Variação do quadrado</strong></td><td>15</td><td><span class="m-expr"><span class="m-var">y</span> = <span class="m-var">k</span>·<span class="m-var">x</span><sup>2</sup></span></td><td>Arco de parábola crescente partindo de (0, 0)</td><td>Multiplica <span class="m-var">y</span> por <strong>4</strong> (2<sup>2</sup>)</td></tr>
+                  <tr><td><strong>Variação do cubo</strong></td><td>16</td><td><span class="m-expr"><span class="m-var">y</span> = <span class="m-var">k</span>·<span class="m-var">x</span><sup>3</sup></span></td><td>Curva cúbica acelerada partindo de (0, 0)</td><td>Multiplica <span class="m-var">y</span> por <strong>8</strong> (2<sup>3</sup>)</td></tr>
+                  <tr><td><strong>Proporção inversa</strong></td><td>17</td><td><span class="m-expr"><span class="m-var">y</span> = <span class="frac"><span class="num m-var">k</span><span class="den m-var">x</span></span></span></td><td>Ramo de hipérbole (não toca os eixos)</td><td>Divide <span class="m-var">y</span> por <strong>2</strong> (metade)</td></tr>
+                  <tr><td><strong>Inverso do quadrado</strong></td><td>18</td><td><span class="m-expr"><span class="m-var">y</span> = <span class="frac"><span class="num m-var">k</span><span class="den"><span class="m-var">x</span><sup>2</sup></span></span></span></td><td>Curva decrescente acentuada (não toca os eixos)</td><td>Divide <span class="m-var">y</span> por <strong>4</strong> (2<sup>2</sup>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo • Módulo 16</span>
+                <h2 class="card-title" style="margin-bottom:0;">Capacidade de um Reservatório Cúbico (Variação do Cubo)</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um reservatório cúbico de aresta interna <strong><span class="m-var">x</span> = 2 m</strong> comporta exatamente <strong>8 000 litros</strong> de água. Mantendo o formato cúbico, se a aresta dobrar para <strong>4 m</strong>, qual será a nova capacidade em litros?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar a lei matemática da variação do cubo:</strong><br/>A capacidade <span class="m-var">V</span> é proporcional ao cubo da aresta <span class="m-var">x</span>:<br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">V</span> = <span class="m-var">k</span> · <span class="m-var">x</span><sup>3</sup></span></div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Determinar a constante <span class="m-var">k</span> com o dado inicial (<span class="m-var">x</span> = 2 m e <span class="m-var">V</span> = 8 000 L):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;">8 000 = <span class="m-var">k</span> · 2<sup>3</sup> &nbsp;⇒&nbsp; 8 000 = 8·<span class="m-var">k</span> &nbsp;⇒&nbsp; <span class="m-var">k</span> = <span class="frac"><span class="num">8 000</span><span class="den">8</span></span> = 1 000 L/m<sup>3</sup></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar o fator de escala (dobrar a aresta multiplica o volume por 2<sup>3</sup> = 8):</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="m-var">V</span>(4) = 1 000 · 4<sup>3</sup> = 1 000 · 64 &nbsp;&nbsp;(ou diretamente: 8 000 · 2<sup>3</sup> = 8 000 · 8)</span></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta final:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem; color:var(--green); font-weight:700;"><span class="m-var">V</span> = 64 000 litros</span> — dobrar a aresta do cubo multiplica sua capacidade por <strong>8</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <div style="margin-bottom:1.1rem;">
+            <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 11 a 18</span>
+            <h2 class="card-title" style="margin-bottom:0.2rem;">Laboratório de Variações e Gráficos</h2>
+            <p class="text-sec" style="font-size:0.87rem;">Selecione um dos 6 modelos, ajuste os parâmetros e mova o ponto de inspeção (<span class="m-inline"><span class="m-var">x</span><sub>0</sub></span>) para analisar a curva, a tabela e o Teste do Dobro.</p>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.45rem;">Selecione a Lei de Variação</div>
+              <div class="model-grid">
+                <button type="button" class="model-btn" data-mod="direta">Proporção direta<span class="m-sub">y = k · x</span><span class="m-mod">Mód. 11–12</span></button>
+                <button type="button" class="model-btn" data-mod="linear">Variação linear<span class="m-sub">y = k · x + b</span><span class="m-mod">Mód. 13–14</span></button>
+                <button type="button" class="model-btn" data-mod="quadrado">Variação do quadrado<span class="m-sub">y = k · x<sup>2</sup></span><span class="m-mod">Mód. 15</span></button>
+                <button type="button" class="model-btn ativo" data-mod="cubo">Variação do cubo<span class="m-sub">y = k · x<sup>3</sup></span><span class="m-mod">Mód. 16</span></button>
+                <button type="button" class="model-btn" data-mod="inversa">Proporção inversa<span class="m-sub">y = k / x</span><span class="m-mod">Mód. 17</span></button>
+                <button type="button" class="model-btn" data-mod="invquad">Inverso do quadrado<span class="m-sub">y = k / x<sup>2</sup></span><span class="m-mod">Mód. 18</span></button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header"><span>Constante (<span class="m-var">k</span>)</span><span class="ctrl-val" id="val-param-k">1,0</span></div>
+                <input type="range" id="rng-k" min="0.5" max="12" step="0.5" value="1" />
+              </div>
+
+              <div class="ctrl-group" id="wrap-param-b" style="display:none;">
+                <div class="ctrl-header"><span>Termo inicial (<span class="m-var">b</span>)</span><span class="ctrl-val" id="val-param-b">3,0</span></div>
+                <input type="range" id="rng-b" min="0" max="10" step="0.5" value="3" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header"><span>Ponto de inspeção (<span class="m-inline"><span class="m-var">x</span><sub>0</sub></span>)</span><span class="ctrl-val red" id="val-x0">2,0</span></div>
+                <input type="range" id="rng-x0" class="range-red" min="0.5" max="5" step="0.5" value="2" />
+              </div>
+
+              <div class="telemetria-card" style="margin-bottom:0.85rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.86rem;">
+                  <strong>Ponto inspecionado (<span class="m-inline"><span class="m-var">x</span><sub>0</sub> ; <span class="m-var">y</span><sub>0</sub></span>):</strong>
+                  <span id="tel-coord" style="font-family:var(--font-mono); font-weight:800; color:var(--red);"></span>
+                </div>
+                <div id="tel-resumo-modelo" style="font-size:0.82rem; color:var(--text-sec);"></div>
+              </div>
+
+              <div class="ctrl-group">
+                <label for="sel-var-comp" style="display:block; font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple); margin-bottom:0.35rem;">Comparar com 2ª curva (tracejada roxa)</label>
+                <select id="sel-var-comp" style="width:100%; padding:0.5rem 0.65rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); font-size:0.84rem; font-weight:600; color:var(--text-main); background:var(--bg-card);">
+                  <option value="nenhuma">Nenhuma (apenas curva principal)</option>
+                  <option value="direta">Proporção direta (y = k · x)</option>
+                  <option value="quadrado">Variação do quadrado (y = k · x²)</option>
+                  <option value="cubo">Variação do cubo (y = k · x³)</option>
+                  <option value="inversa">Proporção inversa (y = k / x)</option>
+                  <option value="invquad">Inverso do quadrado (y = k / x²)</option>
+                </select>
+              </div>
+
+              <button id="btn-redefinir-var" type="button" class="btn btn-outline btn-sm" style="width:100%;">Redefinir valores</button>
+            </div>
+
+            <div class="lab-visual">
+              <div class="canvas-container" id="canvas-wrap">
+                <canvas id="canvas-variacoes"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="analise-stack">
+            <div>
+              <span class="kicker">1. Tabela de Valores Sincronizada</span>
+              <div class="table-wrap">
+                <table class="cmat-table center" aria-label="Tabela de valores sincronizada para x de 1 a 5">
+                  <thead><tr id="tab-var-x"></tr></thead>
+                  <tbody><tr id="tab-var-y"></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dobro-card">
+              <span class="kicker" style="color:var(--red); margin-bottom:0;">2. Teste do Dobro (<span class="m-inline"><span class="m-var">x</span><sub>0</sub> → 2·<span class="m-var">x</span><sub>0</sub></span>)</span>
+              <div id="tel-dobro-metricas" class="dobro-metrics"></div>
+              <div id="tel-dobro-conclusao" class="dobro-conclusao"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 11 a 18 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 11 a 18 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScHU2RvJqKUtFNBe7TyM8X7gZEHED09lUFVeWVGtwXEKNioWg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 1</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 1?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-01.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 1 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-variacoes.js"></script>
+</body>
+</html>
