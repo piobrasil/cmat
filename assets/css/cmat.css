@@ -1687,6 +1687,52 @@ a.nav-item {
   color: var(--blue);
 }
 
+.badge-muted {
+  background-color: var(--bg-subtle);
+  color: #94a3b8;
+  border-color: var(--border);
+}
+
+.livro-card.indisponivel {
+  background-color: #f8fafc;
+  border-color: var(--border);
+  opacity: 0.72;
+}
+
+.livro-card.indisponivel .card-title,
+.livro-card.indisponivel .cap-bloco-titulo {
+  color: #94a3b8;
+}
+
+.link-mod.indisponivel {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: default;
+  pointer-events: none;
+}
+
+.link-mod.indisponivel strong {
+  color: #94a3b8;
+}
+
+.nav-item.indisponivel {
+  color: #94a3b8;
+  background-color: #f8fafc;
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.nav-item.indisponivel .nav-item-top,
+.nav-item.indisponivel .nav-item-sub {
+  color: #94a3b8;
+}
+
+.gaveta-grupo.indisponivel summary {
+  color: #94a3b8;
+}
+
 .cap-bloco {
   border-top: 1px solid var(--border);
   padding-top: 0.8rem;

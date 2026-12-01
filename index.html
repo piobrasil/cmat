@@ -119,37 +119,51 @@
         livrosOrdenados.forEach(function (livro) {
           var totalBlocos = 0;
           var totalProntos = 0;
+          var totalModulos = 0;
           var primeiroArquivo = '';
           livro.capitulos.forEach(function (cap) {
             cap.blocos.forEach(function (b) {
-              if (!primeiroArquivo && b.arquivo) primeiroArquivo = b.arquivo;
+              var qtdMod = (Array.isArray(b.modulos) && b.modulos.length) ? b.modulos.length : 1;
+              totalModulos += qtdMod;
               totalBlocos++;
-              if (b.status === 'pronto') totalProntos++;
+              if (b.status === 'pronto') {
+                totalProntos++;
+                if (!primeiroArquivo && b.arquivo) primeiroArquivo = b.arquivo;
+              }
             });
             if (cap.revisao) {
-              if (!primeiroArquivo && cap.revisao.arquivo) primeiroArquivo = cap.revisao.arquivo;
               totalBlocos++;
-              if (cap.revisao.status === 'pronto') totalProntos++;
+              if (cap.revisao.status === 'pronto') {
+                totalProntos++;
+                if (!primeiroArquivo && cap.revisao.arquivo) primeiroArquivo = cap.revisao.arquivo;
+              }
             }
           });
 
-          var seloLivro = primeiroArquivo
-            ? '<a class="badge badge-blue badge-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</a>'
-            : '<span class="badge badge-blue">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>';
+          var livroPronto = totalProntos > 0;
+          var rotuloModulos = totalModulos + (totalModulos === 1 ? ' módulo' : ' módulos');
 
-          var tituloGrupo = primeiroArquivo
+          var seloLivro = (livroPronto && primeiroArquivo)
+            ? '<a class="badge badge-blue badge-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</a>'
+            : '<span class="badge ' + (livroPronto ? 'badge-blue' : 'badge-muted') + '">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>';
+
+          var seloModulos = totalModulos > 0
+            ? '<span class="badge ' + (livroPronto ? 'badge-green' : 'badge-muted') + '">' + rotuloModulos + '</span>'
+            : '';
+
+          var tituloGrupo = (livroPronto && primeiroArquivo)
             ? '<a class="livro-titulo-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo + '</a>'
             : ('Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo);
 
           html +=
-            '<article class="livro-card">' +
+            '<article class="livro-card' + (livroPronto ? '' : ' indisponivel') + '">' +
               '<div>' +
                 '<div class="badges" style="margin-bottom:0.4rem;">' +
                   seloLivro +
-                  (totalProntos > 0 ? '<span class="badge badge-green">' + totalProntos + ' pronto(s)</span>' : '') +
+                  seloModulos +
                 '</div>' +
                 '<h2 class="card-title" style="margin-bottom:0.2rem;">' + tituloGrupo + '</h2>' +
-                '<p class="text-sec" style="font-size:0.83rem;">' + livro.capitulos.length + ' capítulo(s) • ' + totalBlocos + ' telas disponíveis</p>' +
+                '<p class="text-sec" style="font-size:0.83rem;">' + livro.capitulos.length + ' capítulo(s) • ' + totalBlocos + ' telas</p>' +
               '</div>';
 
           livro.capitulos.forEach(function (cap) {
@@ -159,26 +173,31 @@
                 '<div class="lista-links-mod">';
 
             cap.blocos.forEach(function (bloco) {
-              var selo = (bloco.status === 'pronto')
-                ? '<span class="nav-item-status pronto">Pronto</span>'
-                : '<span class="nav-item-status esqueleto">Em preparo</span>';
-
-              html +=
-                '<a class="link-mod" href="' + bloco.arquivo + '">' +
-                  '<span><strong>' + bloco.trilha_modulos + '</strong> • ' + bloco.titulo + '</span>' +
-                  selo +
-                '</a>';
+              if (bloco.status === 'pronto' && bloco.arquivo) {
+                html +=
+                  '<a class="link-mod" href="' + bloco.arquivo + '">' +
+                    '<span><strong>' + bloco.trilha_modulos + '</strong> • ' + bloco.titulo + '</span>' +
+                  '</a>';
+              } else {
+                html +=
+                  '<span class="link-mod indisponivel" aria-disabled="true">' +
+                    '<span><strong>' + bloco.trilha_modulos + '</strong> • ' + bloco.titulo + '</span>' +
+                  '</span>';
+              }
             });
 
             if (cap.revisao) {
-              var seloRev = (cap.revisao.status === 'pronto')
-                ? '<span class="nav-item-status pronto">Pronto</span>'
-                : '<span class="nav-item-status esqueleto" style="background:#1e293b; color:#94a3b8; border-color:#334155;">Em preparo</span>';
-              html +=
-                '<a class="link-mod revisao" href="' + cap.revisao.arquivo + '">' +
-                  '<span>★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
-                  seloRev +
-                '</a>';
+              if (cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
+                html +=
+                  '<a class="link-mod revisao" href="' + cap.revisao.arquivo + '">' +
+                    '<span>★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                  '</a>';
+              } else {
+                html +=
+                  '<span class="link-mod indisponivel" aria-disabled="true">' +
+                    '<span>★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                  '</span>';
+              }
             }
 
             html += '</div></div>';

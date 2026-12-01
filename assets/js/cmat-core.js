@@ -167,17 +167,22 @@
 
     livrosOrdenados.forEach(function (livro, idxLivro) {
       var contemAtual = false;
+      var temPronto = false;
       livro.capitulos.forEach(function (cap) {
-        if (cap.revisao && cap.revisao.arquivo === paginaAtual) contemAtual = true;
+        if (cap.revisao) {
+          if (cap.revisao.arquivo === paginaAtual) contemAtual = true;
+          if (cap.revisao.status === 'pronto') temPronto = true;
+        }
         cap.blocos.forEach(function (b) {
           if (b.arquivo === paginaAtual) contemAtual = true;
+          if (b.status === 'pronto') temPronto = true;
         });
       });
 
-      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0)) ? ' open' : '';
+      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0 && temPronto)) ? ' open' : '';
 
       html +=
-        '<details class="gaveta-grupo"' + abertoAttr + '>' +
+        '<details class="gaveta-grupo' + (temPronto ? '' : ' indisponivel') + '"' + abertoAttr + '>' +
           '<summary>' +
             '<span>Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>' +
           '</summary>' +
@@ -188,31 +193,40 @@
 
         cap.blocos.forEach(function (bloco) {
           var isAtivo = (bloco.arquivo === paginaAtual);
-          var statusTag = (bloco.status === 'pronto')
-            ? '<span class="nav-item-status pronto">Pronto</span>'
-            : '<span class="nav-item-status esqueleto">Em preparo</span>';
           var sub = bloco.conteudo_digital
             ? 'Inclui ' + bloco.conteudo_digital
             : (bloco.subtitulo_curto || ('Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero));
 
-          html +=
-            '<a class="nav-item' + (isAtivo ? ' ativo' : '') + '" href="' + base + bloco.arquivo + '">' +
-              '<span class="nav-item-top">' + bloco.rotulo_modulos + ' • ' + bloco.titulo + statusTag + '</span>' +
-              '<span class="nav-item-sub">' + sub + '</span>' +
-            '</a>';
+          if (bloco.status === 'pronto' && bloco.arquivo) {
+            html +=
+              '<a class="nav-item' + (isAtivo ? ' ativo' : '') + '" href="' + base + bloco.arquivo + '">' +
+                '<span class="nav-item-top">' + bloco.rotulo_modulos + ' • ' + bloco.titulo + '</span>' +
+                '<span class="nav-item-sub">' + sub + '</span>' +
+              '</a>';
+          } else {
+            html +=
+              '<div class="nav-item indisponivel" aria-disabled="true">' +
+                '<span class="nav-item-top">' + bloco.rotulo_modulos + ' • ' + bloco.titulo + '</span>' +
+                '<span class="nav-item-sub">' + sub + '</span>' +
+              '</div>';
+          }
         });
 
         if (cap.revisao) {
           var isRevAtivo = (cap.revisao.arquivo === paginaAtual);
-          var revTag = (cap.revisao.status === 'pronto')
-            ? '<span class="nav-item-status pronto">Pronto</span>'
-            : '<span class="nav-item-status esqueleto">Em preparo</span>';
-
-          html +=
-            '<a class="nav-item' + (isRevAtivo ? ' ativo' : '') + '" href="' + base + cap.revisao.arquivo + '">' +
-              '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + revTag + '</span>' +
-              '<span class="nav-item-sub">Arena Kahoot! (45 q.), Estudo Guiado e Jornada</span>' +
-            '</a>';
+          if (cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
+            html +=
+              '<a class="nav-item' + (isRevAtivo ? ' ativo' : '') + '" href="' + base + cap.revisao.arquivo + '">' +
+                '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                '<span class="nav-item-sub">Arena Kahoot! (45 q.), Estudo Guiado e Jornada</span>' +
+              '</a>';
+          } else {
+            html +=
+              '<div class="nav-item indisponivel" aria-disabled="true">' +
+                '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                '<span class="nav-item-sub">Arena Kahoot! (45 q.), Estudo Guiado e Jornada</span>' +
+              '</div>';
+          }
         }
       });
 
