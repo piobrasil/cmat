@@ -104,12 +104,19 @@
     (function () {
       'use strict';
 
+      var estruturaAtual = null;
+
       function montarGradeLivros(estrutura) {
         var grade = document.getElementById('grade-livros');
         if (!grade || !estrutura || !estrutura.livros) return;
+        estruturaAtual = estrutura;
+
+        var livrosOrdenados = (window.CMAT && typeof window.CMAT.ordenarLivros === 'function')
+          ? window.CMAT.ordenarLivros(estrutura.livros)
+          : estrutura.livros;
 
         var html = '';
-        estrutura.livros.forEach(function (livro) {
+        livrosOrdenados.forEach(function (livro) {
           var totalBlocos = 0;
           var totalProntos = 0;
           livro.capitulos.forEach(function (cap) {
@@ -171,6 +178,12 @@
 
         grade.innerHTML = html;
       }
+
+      document.addEventListener('cmat:ordem-livros', function () {
+        if (estruturaAtual) {
+          montarGradeLivros(estruturaAtual);
+        }
+      });
 
       document.addEventListener('DOMContentLoaded', function () {
         if (window.CMAT_ESTRUTURA) {

@@ -11,6 +11,72 @@
 
   var URL_KAHOOT_B64 = 'aHR0cHM6Ly9rYWhvb3QuaXQv'; // https://kahoot.it/
   var SENHA_PROF_B64 = 'Q01BVDIwMjc=';             // CMAT2027
+  var URL_CONFIG_ORDEM = '';                       // URL /exec do Google Apps Script
+  var CHAVE_CACHE_ORDEM = 'cmat_livro_inicial_v1';
+  var livroInicialAtual = lerLivroInicialCache();
+
+  function lerLivroInicialCache() {
+    try {
+      var salvo = parseInt(window.localStorage.getItem(CHAVE_CACHE_ORDEM), 10);
+      if (!isNaN(salvo) && salvo >= 1 && salvo <= 9) return salvo;
+    } catch (e) {}
+    return 1;
+  }
+
+  function salvarLivroInicialCache(n) {
+    try {
+      window.localStorage.setItem(CHAVE_CACHE_ORDEM, String(n));
+    } catch (e) {}
+  }
+
+  function ordenarLivros(livros, livroInicial) {
+    if (!Array.isArray(livros) || !livros.length) return [];
+    var inicio = parseInt(typeof livroInicial === 'number' ? livroInicial : livroInicialAtual, 10);
+    if (isNaN(inicio) || inicio < 1 || inicio > 9) inicio = 1;
+
+    var ordenados = livros.slice().sort(function (a, b) {
+      return (a.numero || 0) - (b.numero || 0);
+    });
+
+    var aPartir = [];
+    var antes = [];
+    ordenados.forEach(function (livro) {
+      if ((livro.numero || 0) >= inicio) {
+        aPartir.push(livro);
+      } else {
+        antes.push(livro);
+      }
+    });
+    return aPartir.concat(antes);
+  }
+
+  function aplicarNovoLivroInicial(novoInicio, salvarCache) {
+    var n = parseInt(novoInicio, 10);
+    if (isNaN(n) || n < 1 || n > 9) return;
+    livroInicialAtual = n;
+    if (salvarCache !== false) {
+      salvarLivroInicialCache(n);
+    }
+    if (window.CMAT_ESTRUTURA) {
+      renderizarMenuLateral(window.CMAT_ESTRUTURA);
+    }
+    document.dispatchEvent(new CustomEvent('cmat:ordem-livros', { detail: { livroInicial: n } }));
+  }
+
+  function sincronizarOrdemRemota() {
+    if (!URL_CONFIG_ORDEM || typeof fetch !== 'function') return;
+    var sep = URL_CONFIG_ORDEM.indexOf('?') === -1 ? '?' : '&';
+    fetch(URL_CONFIG_ORDEM + sep + 't=' + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (dados) {
+        if (!dados) return;
+        var n = parseInt(dados.livro_inicial, 10);
+        if (!isNaN(n) && n >= 1 && n <= 9 && n !== livroInicialAtual) {
+          aplicarNovoLivroInicial(n, true);
+        }
+      })
+      .catch(function () {});
+  }
 
   function byId(id) {
     return document.getElementById(id);
@@ -97,7 +163,9 @@
       '</a>' +
       '<div class="gaveta-separador"></div>';
 
-    estrutura.livros.forEach(function (livro) {
+    var livrosOrdenados = ordenarLivros(estrutura.livros, livroInicialAtual);
+
+    livrosOrdenados.forEach(function (livro, idxLivro) {
       var contemAtual = false;
       livro.capitulos.forEach(function (cap) {
         if (cap.revisao && cap.revisao.arquivo === paginaAtual) contemAtual = true;
@@ -106,7 +174,7 @@
         });
       });
 
-      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && livro.numero === 1)) ? ' open' : '';
+      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0)) ? ' open' : '';
 
       html +=
         '<details class="gaveta-grupo"' + abertoAttr + '>' +
@@ -527,6 +595,209 @@
   }
 
   /* =======================================================================
+     REORGANIZAÇÃO CIRCULAR DOS LIVROS (BOTÃO NO TOPO + MODAL COM SENHA)
+     ======================================================================= */
+  function textoPreviaOrdem(inicio) {
+    var n = parseInt(inicio, 10);
+    if (isNaN(n) || n < 1 || n > 9) return 'Informe um número inteiro de 1 a 9.';
+    var seq = [];
+    for (var i = n; i <= 9; i++) seq.push(i);
+    for (var j = 1; j < n; j++) seq.push(j);
+    return 'Ordem dos livros: ' + seq.join(', ');
+  }
+
+  function abrirModalOrdem() {
+    var fundo = byId('modal-ordem-fundo');
+    var inputNum = byId('campo-livro-inicial');
+    var inputSenha = byId('campo-senha-ordem');
+    var erro = byId('erro-ordem-livros');
+    var previa = byId('previa-ordem-livros');
+    var btnSalvar = byId('btn-salvar-ordem');
+    if (inputNum) inputNum.value = String(livroInicialAtual);
+    if (inputSenha) inputSenha.value = '';
+    if (erro) {
+      erro.textContent = '';
+      erro.style.display = 'none';
+    }
+    if (previa) previa.textContent = textoPreviaOrdem(livroInicialAtual);
+    if (btnSalvar) {
+      btnSalvar.disabled = false;
+      btnSalvar.textContent = 'Aplicar ordem';
+    }
+    if (fundo) fundo.classList.add('aberto');
+    if (inputNum) {
+      setTimeout(function () {
+        inputNum.focus();
+        inputNum.select();
+      }, 60);
+    }
+  }
+
+  function fecharModalOrdem() {
+    var fundo = byId('modal-ordem-fundo');
+    var inputSenha = byId('campo-senha-ordem');
+    if (inputSenha) inputSenha.value = '';
+    if (fundo) fundo.classList.remove('aberto');
+  }
+
+  function mostrarErroOrdem(msg) {
+    var erro = byId('erro-ordem-livros');
+    if (!erro) return;
+    erro.textContent = msg;
+    erro.style.display = 'block';
+  }
+
+  function enviarAlteracaoOrdem(ev) {
+    ev.preventDefault();
+    var inputNum = byId('campo-livro-inicial');
+    var inputSenha = byId('campo-senha-ordem');
+    var erro = byId('erro-ordem-livros');
+    var btnSalvar = byId('btn-salvar-ordem');
+    if (!inputNum || !inputSenha) return;
+
+    var numero = parseInt(inputNum.value, 10);
+    var senha = inputSenha.value.trim();
+
+    if (isNaN(numero) || numero < 1 || numero > 9) {
+      mostrarErroOrdem('Digite um número inteiro entre 1 e 9.');
+      inputNum.focus();
+      return;
+    }
+
+    if (!senha) {
+      mostrarErroOrdem('Digite a senha do professor para confirmar.');
+      inputSenha.focus();
+      return;
+    }
+
+    if (erro) erro.style.display = 'none';
+
+    if (URL_CONFIG_ORDEM && typeof fetch === 'function') {
+      if (btnSalvar) {
+        btnSalvar.disabled = true;
+        btnSalvar.textContent = 'Salvando...';
+      }
+      fetch(URL_CONFIG_ORDEM, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ senha: senha, livro_inicial: numero })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (resp) {
+          if (resp && resp.ok) {
+            aplicarNovoLivroInicial(resp.livro_inicial || numero, true);
+            fecharModalOrdem();
+            mostrarAviso('Ordem salva permanentemente: iniciando pelo Livro ' + (resp.livro_inicial || numero) + '.');
+          } else {
+            mostrarErroOrdem((resp && resp.erro) ? resp.erro : 'Senha incorreta ou falha ao salvar.');
+            inputSenha.value = '';
+            inputSenha.focus();
+          }
+        })
+        .catch(function () {
+          mostrarErroOrdem('Não foi possível conectar ao servidor de configuração. Verifique sua internet.');
+        })
+        .finally(function () {
+          if (btnSalvar) {
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = 'Aplicar ordem';
+          }
+        });
+      return;
+    }
+
+    // Fallback local enquanto a URL do Google Apps Script não for configurada
+    var senhaEsperada = '';
+    try {
+      senhaEsperada = atob(SENHA_PROF_B64);
+    } catch (e) {
+      senhaEsperada = 'CMAT2027';
+    }
+
+    if (senha === senhaEsperada) {
+      aplicarNovoLivroInicial(numero, true);
+      fecharModalOrdem();
+      mostrarAviso('Ordem salva neste navegador: iniciando pelo Livro ' + numero + '.');
+    } else {
+      mostrarErroOrdem('Senha incorreta.');
+      inputSenha.value = '';
+      inputSenha.focus();
+    }
+  }
+
+  function iniciarControleOrdemLivros() {
+    var trilha = byId('trilha-topo');
+    if (trilha && trilha.parentNode && !byId('btn-ordem-livros')) {
+      var btn = document.createElement('button');
+      btn.id = 'btn-ordem-livros';
+      btn.type = 'button';
+      btn.className = 'btn-ordem-livros';
+      btn.title = 'Reorganizar ordem dos livros (a partir do livro em andamento)';
+      btn.setAttribute('aria-label', 'Reorganizar ordem dos livros');
+      btn.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>' +
+          '<path d="M3 3v5h5"></path>' +
+          '<path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>' +
+          '<path d="M16 16h5v5"></path>' +
+        '</svg>';
+      btn.addEventListener('click', abrirModalOrdem);
+      if (trilha.nextSibling) {
+        trilha.parentNode.insertBefore(btn, trilha.nextSibling);
+      } else {
+        trilha.parentNode.appendChild(btn);
+      }
+    }
+
+    if (!byId('modal-ordem-fundo')) {
+      var fundo = document.createElement('div');
+      fundo.id = 'modal-ordem-fundo';
+      fundo.className = 'modal-fundo';
+      fundo.innerHTML =
+        '<div id="modal-ordem-caixa" class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-ordem-titulo">' +
+          '<span class="kicker">Organização dos Livros</span>' +
+          '<h3 class="card-title" id="modal-ordem-titulo" style="font-size: 1.15rem;">Definir livro inicial</h3>' +
+          '<p class="text-sec" style="margin-top: 0.45rem; font-size: 0.88rem;">' +
+            'Escolha o número do livro em andamento (1 a 9) para reorganizar a exibição na página inicial e no menu <strong>☰ Índice</strong> sem alterar a numeração.' +
+          '</p>' +
+          '<form id="form-ordem-livros" novalidate>' +
+            '<div class="ordem-form-grupo">' +
+              '<label for="campo-livro-inicial">Livro inicial (1 a 9)</label>' +
+              '<input id="campo-livro-inicial" class="ordem-input" type="number" min="1" max="9" step="1" required />' +
+            '</div>' +
+            '<div id="previa-ordem-livros" class="ordem-previa"></div>' +
+            '<div class="ordem-form-grupo">' +
+              '<label for="campo-senha-ordem">Senha do professor</label>' +
+              '<input id="campo-senha-ordem" class="ordem-input" type="password" autocomplete="off" placeholder="Digite a senha" required />' +
+            '</div>' +
+            '<div id="erro-ordem-livros" class="ordem-erro" role="alert"></div>' +
+            '<div class="ordem-acoes">' +
+              '<button id="btn-cancelar-ordem" type="button" class="btn btn-outline">Cancelar</button>' +
+              '<button id="btn-salvar-ordem" type="submit" class="btn btn-blue">Aplicar ordem</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+      document.body.appendChild(fundo);
+
+      var caixa = byId('modal-ordem-caixa');
+      var form = byId('form-ordem-livros');
+      var btnCanc = byId('btn-cancelar-ordem');
+      var inputNum = byId('campo-livro-inicial');
+      var previa = byId('previa-ordem-livros');
+
+      fundo.addEventListener('click', fecharModalOrdem);
+      if (caixa) caixa.addEventListener('click', function (e) { e.stopPropagation(); });
+      if (btnCanc) btnCanc.addEventListener('click', fecharModalOrdem);
+      if (form) form.addEventListener('submit', enviarAlteracaoOrdem);
+      if (inputNum && previa) {
+        inputNum.addEventListener('input', function () {
+          previa.textContent = textoPreviaOrdem(inputNum.value);
+        });
+      }
+    }
+  }
+
+  /* =======================================================================
      API PÚBLICA E INICIALIZAÇÃO GLOBAL
      ======================================================================= */
   window.CMAT = {
@@ -541,11 +812,17 @@
     abrirModalInfo: abrirModalInfo,
     fecharModalInfo: fecharModalInfo,
     abrirModalSenha: abrirModalSenha,
-    fecharModalSenha: fecharModalSenha
+    fecharModalSenha: fecharModalSenha,
+    ordenarLivros: ordenarLivros,
+    getLivroInicial: function () { return livroInicialAtual; },
+    abrirModalOrdem: abrirModalOrdem,
+    fecharModalOrdem: fecharModalOrdem
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     carregarEstruturaMenu();
+    iniciarControleOrdemLivros();
+    sincronizarOrdemRemota();
     iniciarAbas();
     iniciarPassos();
     iniciarEventosComuns();
@@ -581,6 +858,7 @@
         fecharGaveta();
         fecharModalSenha();
         fecharModalInfo();
+        fecharModalOrdem();
       }
     });
   });
