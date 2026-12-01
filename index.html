@@ -119,25 +119,36 @@
         livrosOrdenados.forEach(function (livro) {
           var totalBlocos = 0;
           var totalProntos = 0;
+          var primeiroArquivo = '';
           livro.capitulos.forEach(function (cap) {
             cap.blocos.forEach(function (b) {
+              if (!primeiroArquivo && b.arquivo) primeiroArquivo = b.arquivo;
               totalBlocos++;
               if (b.status === 'pronto') totalProntos++;
             });
             if (cap.revisao) {
+              if (!primeiroArquivo && cap.revisao.arquivo) primeiroArquivo = cap.revisao.arquivo;
               totalBlocos++;
               if (cap.revisao.status === 'pronto') totalProntos++;
             }
           });
 
+          var seloLivro = primeiroArquivo
+            ? '<a class="badge badge-blue badge-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</a>'
+            : '<span class="badge badge-blue">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>';
+
+          var tituloGrupo = primeiroArquivo
+            ? '<a class="livro-titulo-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo + '</a>'
+            : ('Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo);
+
           html +=
             '<article class="livro-card">' +
               '<div>' +
                 '<div class="badges" style="margin-bottom:0.4rem;">' +
-                  '<span class="badge badge-blue">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>' +
+                  seloLivro +
                   (totalProntos > 0 ? '<span class="badge badge-green">' + totalProntos + ' pronto(s)</span>' : '') +
                 '</div>' +
-                '<h2 class="card-title" style="margin-bottom:0.2rem;">Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo + '</h2>' +
+                '<h2 class="card-title" style="margin-bottom:0.2rem;">' + tituloGrupo + '</h2>' +
                 '<p class="text-sec" style="font-size:0.83rem;">' + livro.capitulos.length + ' capítulo(s) • ' + totalBlocos + ' telas disponíveis</p>' +
               '</div>';
 
