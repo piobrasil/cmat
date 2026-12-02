@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Produto da soma pela diferença de dois termos (Livro 4 • Grupo 4 • Módulos 57 e 58)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-4/mod-57-58.html" data-aba-inicial="sintese">
 
@@ -144,6 +145,13 @@
 
           <div class="lab-split">
             <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-sd-labmodo ativo" data-labmodo="explorar">1. Simulador</button>
+                <button type="button" class="btn btn-outline btn-sm btn-sd-labmodo" data-labmodo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-sd-explorar">
               <div class="ctrl-group">
                 <div class="ctrl-header">
                   <span style="color:var(--blue);">Lado do quadrado maior (<span class="m-var">a</span>)</span>
@@ -182,6 +190,12 @@
                 </div>
                 <div id="sd-contas" style="font-size:0.88rem; color:var(--text-main); line-height:1.55;"></div>
                 <div id="sd-mental" class="exemplo-box" style="margin:0; font-size:0.82rem;"></div>
+              </div>
+              </div>
+
+              <div id="painel-sd-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="sd-desafio-box"></div>
+                <div id="sd-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -252,6 +266,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-soma-diferenca.js"></script>
 </body>
 </html>

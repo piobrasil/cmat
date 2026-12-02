@@ -207,8 +207,205 @@
       });
     }
 
+    var desafioMontado = false;
+
+    var BANCO_T2 = {
+      nivel1: [
+        {
+          enunciado: 'Fatore o trinômio <strong><span class="m-var">x</span><sup>2</sup> + 5<span class="m-var">x</span> + 6</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 3)', '(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> + 6)', '(<span class="m-var">x</span> − 2)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> + 5)(<span class="m-var">x</span> + 1)'],
+          correta: 0,
+          explicacao: 'Soma S = 2 + 3 = 5 e Produto P = 2 · 3 = 6.'
+        },
+        {
+          enunciado: 'Fatore o trinômio <strong><span class="m-var">x</span><sup>2</sup> + 7<span class="m-var">x</span> + 12</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> + 4)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 6)', '(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> + 12)', '(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> − 4)'],
+          correta: 0,
+          explicacao: '3 + 4 = 7 e 3 · 4 = 12.'
+        },
+        {
+          enunciado: 'Fatore o trinômio <strong><span class="m-var">x</span><sup>2</sup> − 5<span class="m-var">x</span> + 6</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 2)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> − 6)(<span class="m-var">x</span> + 1)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 3)'],
+          correta: 0,
+          explicacao: '(−2) + (−3) = −5 e (−2)·(−3) = +6.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + 6<span class="m-var">x</span> + 9</strong> (Trinômio Quadrado Perfeito):',
+          opcoes: ['(<span class="m-var">x</span> + 3)<sup>2</sup>', '(<span class="m-var">x</span> + 9)(<span class="m-var">x</span> + 1)', '(<span class="m-var">x</span> − 3)<sup>2</sup>', '(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> − 3)'],
+          correta: 0,
+          explicacao: '3 + 3 = 6 e 3 · 3 = 9 ⇒ (x + 3)<sup>2</sup>.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + 8<span class="m-var">x</span> + 15</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> + 5)', '(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> + 15)', '(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> − 5)', '(<span class="m-var">x</span> + 4)<sup>2</sup>'],
+          correta: 0,
+          explicacao: '3 + 5 = 8 e 3 · 5 = 15.'
+        },
+        {
+          enunciado: 'No trinômio <strong><span class="m-var">x</span><sup>2</sup> + <span class="m-var">Sx</span> + <span class="m-var">P</span></strong>, se <strong><span class="m-var">P</span> &gt; 0</strong> e <strong><span class="m-var">S</span> &lt; 0</strong>, os dois números <span class="m-var">m</span> e <span class="m-var">n</span> são:',
+          opcoes: ['Ambos negativos', 'Ambos positivos', 'Um positivo e um negativo', 'Ambos iguais a zero'],
+          correta: 0,
+          explicacao: 'Produto positivo indica sinais iguais; soma negativa indica que ambos são negativos.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> − 8<span class="m-var">x</span> + 12</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 2)(<span class="m-var">x</span> − 6)', '(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> − 4)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> − 6)', '(<span class="m-var">x</span> − 12)(<span class="m-var">x</span> + 1)'],
+          correta: 0,
+          explicacao: '(−2) + (−6) = −8 e (−2)·(−6) = +12.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> − 10<span class="m-var">x</span> + 25</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 5)<sup>2</sup>', '(<span class="m-var">x</span> + 5)<sup>2</sup>', '(<span class="m-var">x</span> − 5)(<span class="m-var">x</span> + 5)', '(<span class="m-var">x</span> − 25)(<span class="m-var">x</span> + 1)'],
+          correta: 0,
+          explicacao: '(−5) + (−5) = −10 e (−5)·(−5) = 25 ⇒ (x − 5)<sup>2</sup>.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + 9<span class="m-var">x</span> + 20</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 4)(<span class="m-var">x</span> + 5)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 10)', '(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> + 20)', '(<span class="m-var">x</span> − 4)(<span class="m-var">x</span> − 5)'],
+          correta: 0,
+          explicacao: '4 + 5 = 9 e 4 · 5 = 20.'
+        }
+      ],
+      nivel2: [
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> − 2<span class="m-var">x</span> − 15</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> − 5)', '(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> + 5)', '(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> − 5)', '(<span class="m-var">x</span> + 15)(<span class="m-var">x</span> − 1)'],
+          correta: 0,
+          explicacao: '3 + (−5) = −2 e 3 · (−5) = −15.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + 5<span class="m-var">x</span> − 14</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 7)(<span class="m-var">x</span> − 2)', '(<span class="m-var">x</span> − 7)(<span class="m-var">x</span> + 2)', '(<span class="m-var">x</span> + 7)(<span class="m-var">x</span> + 2)', '(<span class="m-var">x</span> + 14)(<span class="m-var">x</span> − 1)'],
+          correta: 0,
+          explicacao: '7 + (−2) = +5 e 7 · (−2) = −14.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> − <span class="m-var">x</span> − 12</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 4)(<span class="m-var">x</span> + 3)', '(<span class="m-var">x</span> + 4)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> − 6)(<span class="m-var">x</span> + 2)', '(<span class="m-var">x</span> − 4)(<span class="m-var">x</span> − 3)'],
+          correta: 0,
+          explicacao: '(−4) + 3 = −1 e (−4)·3 = −12.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + 3<span class="m-var">x</span> − 18</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 6)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> − 6)(<span class="m-var">x</span> + 3)', '(<span class="m-var">x</span> + 9)(<span class="m-var">x</span> − 2)', '(<span class="m-var">x</span> + 6)(<span class="m-var">x</span> + 3)'],
+          correta: 0,
+          explicacao: '6 + (−3) = +3 e 6 · (−3) = −18.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> − 4<span class="m-var">x</span> − 21</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 7)(<span class="m-var">x</span> + 3)', '(<span class="m-var">x</span> + 7)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> − 7)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> − 21)(<span class="m-var">x</span> + 1)'],
+          correta: 0,
+          explicacao: '(−7) + 3 = −4 e (−7)·3 = −21.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + <span class="m-var">x</span> − 20</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 5)(<span class="m-var">x</span> − 4)', '(<span class="m-var">x</span> − 5)(<span class="m-var">x</span> + 4)', '(<span class="m-var">x</span> + 10)(<span class="m-var">x</span> − 2)', '(<span class="m-var">x</span> + 5)(<span class="m-var">x</span> + 4)'],
+          correta: 0,
+          explicacao: '5 + (−4) = +1 e 5 · (−4) = −20.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> − 9<span class="m-var">x</span> + 18</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> − 6)', '(<span class="m-var">x</span> − 2)(<span class="m-var">x</span> − 9)', '(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> − 6)', '(<span class="m-var">x</span> − 3)(<span class="m-var">x</span> + 6)'],
+          correta: 0,
+          explicacao: '(−3) + (−6) = −9 e (−3)·(−6) = +18.'
+        },
+        {
+          enunciado: 'Fatore <strong><span class="m-var">x</span><sup>2</sup> + 2<span class="m-var">x</span> − 24</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 6)(<span class="m-var">x</span> − 4)', '(<span class="m-var">x</span> − 6)(<span class="m-var">x</span> + 4)', '(<span class="m-var">x</span> + 8)(<span class="m-var">x</span> − 3)', '(<span class="m-var">x</span> + 12)(<span class="m-var">x</span> − 2)'],
+          correta: 0,
+          explicacao: '6 + (−4) = +2 e 6 · (−4) = −24.'
+        },
+        {
+          enunciado: 'Um retângulo tem área expressa por <strong><span class="m-var">x</span><sup>2</sup> + 7<span class="m-var">x</span> + 10</strong>. Quais podem ser suas dimensões?',
+          opcoes: ['(<span class="m-var">x</span> + 2) e (<span class="m-var">x</span> + 5)', '(<span class="m-var">x</span> + 1) e (<span class="m-var">x</span> + 10)', '(<span class="m-var">x</span> + 3) e (<span class="m-var">x</span> + 4)', '(<span class="m-var">x</span> + 7) e (<span class="m-var">x</span> + 10)'],
+          correta: 0,
+          explicacao: '2 + 5 = 7 e 2 · 5 = 10 ⇒ (x + 2)(x + 5).'
+        }
+      ],
+      nivel3: [
+        {
+          enunciado: 'Fatore completamente em 2 etapas: <strong>2<span class="m-var">x</span><sup>2</sup> + 10<span class="m-var">x</span> + 12</strong>:',
+          opcoes: ['2(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 3)', '2(<span class="m-var">x</span><sup>2</sup> + 5<span class="m-var">x</span> + 6)', '(2<span class="m-var">x</span> + 4)(<span class="m-var">x</span> + 3)', '2(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> + 6)'],
+          correta: 0,
+          explicacao: 'Primeiro o fator comum 2: 2(x<sup>2</sup> + 5x + 6) = 2(x + 2)(x + 3).'
+        },
+        {
+          enunciado: 'Simplifique a fração algébrica <strong><span class="frac"><span class="num"><span class="m-var">x</span><sup>2</sup> − 2<span class="m-var">x</span> − 15</span><span class="den"><span class="m-var">x</span> − 5</span></span></strong> (para <span class="m-var">x</span> ≠ 5):',
+          opcoes: ['<span class="m-var">x</span> + 3', '<span class="m-var">x</span> − 3', '<span class="m-var">x</span> + 5', '<span class="m-var">x</span> − 10'],
+          correta: 0,
+          explicacao: '(x + 3)(x − 5) / (x − 5) = x + 3.'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>3<span class="m-var">x</span><sup>2</sup> − 3<span class="m-var">x</span> − 36</strong>:',
+          opcoes: ['3(<span class="m-var">x</span> − 4)(<span class="m-var">x</span> + 3)', '3(<span class="m-var">x</span> + 4)(<span class="m-var">x</span> − 3)', '3(<span class="m-var">x</span> − 6)(<span class="m-var">x</span> + 2)', '3(<span class="m-var">x</span><sup>2</sup> − <span class="m-var">x</span> − 12)'],
+          correta: 0,
+          explicacao: '3(x<sup>2</sup> − x − 12) = 3(x − 4)(x + 3).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong><span class="m-var">x</span><sup>3</sup> + 4<span class="m-var">x</span><sup>2</sup> − 12<span class="m-var">x</span></strong>:',
+          opcoes: ['<span class="m-var">x</span>(<span class="m-var">x</span> + 6)(<span class="m-var">x</span> − 2)', '<span class="m-var">x</span>(<span class="m-var">x</span> − 6)(<span class="m-var">x</span> + 2)', '<span class="m-var">x</span>(<span class="m-var">x</span> + 4)(<span class="m-var">x</span> − 3)', '<span class="m-var">x</span>(<span class="m-var">x</span><sup>2</sup> + 4<span class="m-var">x</span> − 12)'],
+          correta: 0,
+          explicacao: 'x(x<sup>2</sup> + 4x − 12) = x(x + 6)(x − 2).'
+        },
+        {
+          enunciado: 'Simplifique <strong><span class="frac"><span class="num"><span class="m-var">x</span><sup>2</sup> + 5<span class="m-var">x</span> + 6</span><span class="den"><span class="m-var">x</span><sup>2</sup> − 9</span></span></strong> (para <span class="m-var">x</span> ≠ ±3):',
+          opcoes: ['<span class="frac"><span class="num"><span class="m-var">x</span> + 2</span><span class="den"><span class="m-var">x</span> − 3</span></span>', '<span class="frac"><span class="num"><span class="m-var">x</span> + 3</span><span class="den"><span class="m-var">x</span> − 3</span></span>', '<span class="frac"><span class="num"><span class="m-var">x</span> + 2</span><span class="den"><span class="m-var">x</span> + 3</span></span>', '<span class="frac"><span class="num">2</span><span class="den">−3</span></span>'],
+          correta: 0,
+          explicacao: '(x + 2)(x + 3) / [(x + 3)(x − 3)] = (x + 2) / (x − 3).'
+        },
+        {
+          enunciado: 'Quais são as raízes da equação <strong><span class="m-var">x</span><sup>2</sup> − 7<span class="m-var">x</span> + 10 = 0</strong> (usando fatoração)?',
+          opcoes: ['2 e 5', '−2 e −5', '−2 e 5', '1 e 10'],
+          correta: 0,
+          explicacao: '(x − 2)(x − 5) = 0 ⇒ x = 2 ou x = 5.'
+        },
+        {
+          enunciado: 'Fatore o trinômio com duas variáveis: <strong><span class="m-var">x</span><sup>2</sup> + 5<span class="m-var">xy</span> + 6<span class="m-var">y</span><sup>2</sup></strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 2<span class="m-var">y</span>)(<span class="m-var">x</span> + 3<span class="m-var">y</span>)', '(<span class="m-var">x</span> + <span class="m-var">y</span>)(<span class="m-var">x</span> + 6<span class="m-var">y</span>)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 3)', '(<span class="m-var">x</span> − 2<span class="m-var">y</span>)(<span class="m-var">x</span> − 3<span class="m-var">y</span>)'],
+          correta: 0,
+          explicacao: '2y + 3y = 5y e (2y)(3y) = 6y<sup>2</sup>.'
+        },
+        {
+          enunciado: 'Se <strong>(<span class="m-var">x</span> + <span class="m-var">m</span>)(<span class="m-var">x</span> − 6) = <span class="m-var">x</span><sup>2</sup> − 2<span class="m-var">x</span> − 24</strong>, qual é o valor de <span class="m-var">m</span>?',
+          opcoes: ['4', '−4', '8', '−8'],
+          correta: 0,
+          explicacao: 'm + (−6) = −2 ⇒ m = 4 (e 4 · (−6) = −24).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong><span class="m-var">x</span><sup>4</sup> − 5<span class="m-var">x</span><sup>2</sup> + 4</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> − 2)(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> − 1)', '(<span class="m-var">x</span><sup>2</sup> − 4)(<span class="m-var">x</span><sup>2</sup> − 1)', '(<span class="m-var">x</span><sup>2</sup> + 4)(<span class="m-var">x</span><sup>2</sup> + 1)', '(<span class="m-var">x</span> − 2)<sup>2</sup>(<span class="m-var">x</span> − 1)<sup>2</sup>'],
+          correta: 0,
+          explicacao: '(x<sup>2</sup> − 4)(x<sup>2</sup> − 1) = (x + 2)(x − 2)(x + 1)(x − 1).'
+        }
+      ]
+    };
+
+    document.querySelectorAll('.btn-t2-labmodo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var m = btn.getAttribute('data-labmodo');
+        document.querySelectorAll('.btn-t2-labmodo').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+        var pExp = byId('painel-t2-explorar');
+        var pDes = byId('painel-t2-desafio');
+        if (pExp) pExp.style.display = (m === 'explorar') ? 'block' : 'none';
+        if (pDes) pDes.style.display = (m === 'desafio') ? 'block' : 'none';
+        if (m === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
+          desafioMontado = true;
+          window.CMAT_DESAFIO.montar({
+            containerId: 't2-desafio-box',
+            top5ContainerId: 't2-top5-box',
+            idAtividade: 'lab-mod-69-70-trinomio-2grau',
+            titulo: 'Desafio: Trinômio do 2º Grau (Soma e Produto)',
+            tituloTop5: 'Desafio do Trinômio (Mód. 69–70)',
+            banco: BANCO_T2,
+            tema: 'claro'
+          });
+        }
+      });
+    });
+
     btnsAtalho.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        btnsAtalho.forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         estado.m = parseInt(btn.getAttribute('data-m') || '3', 10);
         estado.n = parseInt(btn.getAttribute('data-n') || '4', 10);
         if (rngM) rngM.value = String(estado.m);
@@ -218,6 +415,7 @@
     });
 
     render();
+    window.CMAT_LAB_T2 = { BANCO_T2: BANCO_T2 };
   }
 
   document.addEventListener('DOMContentLoaded', iniciar);

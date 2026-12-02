@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Trinômio do 2º grau (Livro 4 • Grupo 4 • Módulos 69 e 70)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-4/mod-69-70.html" data-aba-inicial="sintese">
 
@@ -145,6 +146,13 @@
 
           <div class="lab-split">
             <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-t2-labmodo ativo" data-labmodo="explorar">1. Simulador</button>
+                <button type="button" class="btn btn-outline btn-sm btn-t2-labmodo" data-labmodo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-t2-explorar">
               <div class="ctrl-group">
                 <div class="ctrl-header">
                   <span style="color:var(--green);">Primeiro termo constante (<span class="m-var">m</span>)</span>
@@ -178,6 +186,12 @@
                 <div id="t2-fatorado" style="font-size:0.86rem; color:var(--text-main); line-height:1.5;"></div>
                 <div id="t2-sinais" class="exemplo-box" style="margin:0; font-size:0.82rem;"></div>
                 <div id="t2-pares" style="font-size:0.81rem; color:var(--text-sec); line-height:1.5;"></div>
+              </div>
+              </div>
+
+              <div id="painel-t2-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="t2-desafio-box"></div>
+                <div id="t2-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -249,6 +263,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-trinomio-2grau.js"></script>
 </body>
 </html>

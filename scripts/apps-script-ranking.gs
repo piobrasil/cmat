@@ -40,11 +40,19 @@ function codinomeEhValido(nome) {
   );
 }
 
-function ordenarTop5(lista) {
-  return (lista || [])
-    .slice()
+function ordenarRanking(lista) {
+  const mapa = {};
+  (lista || []).forEach(item => {
+    const chave = item.nome + '|' + item.turma;
+    const prev = mapa[chave];
+    if (!prev || item.pontos > prev.pontos || (item.pontos === prev.pontos && item.acertos > prev.acertos)) {
+      mapa[chave] = item;
+    }
+  });
+  return Object.keys(mapa)
+    .map(k => mapa[k])
     .sort((a, b) => (b.pontos - a.pontos) || (b.acertos - a.acertos) || (b.ts - a.ts))
-    .slice(0, 5);
+    .slice(0, 100);
 }
 
 function doGet(e) {
@@ -143,10 +151,10 @@ function doPost(e) {
       ts: Date.now()
     });
 
-    const top5 = ordenarTop5(lista);
-    props.setProperty(chave, JSON.stringify(top5));
+    const ranking = ordenarRanking(lista);
+    props.setProperty(chave, JSON.stringify(ranking));
 
-    return responderJson({ ok: true, atividade: atividade, top5: top5 });
+    return responderJson({ ok: true, atividade: atividade, top5: ranking.slice(0, 5), geral: ranking });
   } catch (err) {
     return responderJson({ ok: false, erro: 'Erro ao registrar pontuação.' });
   }

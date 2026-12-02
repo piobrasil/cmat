@@ -662,171 +662,195 @@
     }
 
     /* =====================================================================
-       MODO 3: DESAFIO "CAÇADOR DE FATORES" (PRÁTICA COM PONTUAÇÃO)
+       MODO 3: DESAFIO UNIVERSAL (FATOR COMUM & AGRUPAMENTO) + TOP 5
        ===================================================================== */
-    var bancoDesafios = [
-      {
-        nivel: 'Nível 1 • Fator Comum',
-        expr: '15x + 25y',
-        correta: '5(3x + 5y)',
-        opcoes: ['5(3x + 5y)', '15(x + 25y)', '5x(3 + 5y)', '5(3x + 25y)'],
-        dica: 'MDC(15, 25) = 5. As letras x e y não se repetem nos dois termos.'
-      },
-      {
-        nivel: 'Nível 1 • Fator Comum',
-        expr: '8a² − 12a',
-        correta: '4a(2a − 3)',
-        opcoes: ['2a(4a − 6)', '4a(2a − 3)', '4a²(2 − 3a)', '4(2a² − 3a)'],
-        dica: 'MDC(8, 12) = 4 e menor potência de a é a¹. Atenção: 2a(4a − 6) é apenas fatoração parcial!'
-      },
-      {
-        nivel: 'Nível 2 • Potências & 3 Termos',
-        expr: '12x³ − 18x² + 6x',
-        correta: '6x(2x² − 3x + 1)',
-        opcoes: ['6x(2x² − 3x)', '6x(2x² − 3x + 1)', '3x(4x² − 6x + 2)', '6x²(2x − 3 + 1)'],
-        dica: 'Ao dividir 6x por 6x, sobra o termo +1 dentro dos parênteses (nunca desaparece!).'
-      },
-      {
-        nivel: 'Nível 2 • Duas Variáveis',
-        expr: '14x²y³ + 21x³y²',
-        correta: '7x²y²(2y + 3x)',
-        opcoes: ['7xy(2xy² + 3x²y)', '7x²y²(2y + 3x)', '7x³y³(2 + 3)', '7x²y²(2x + 3y)'],
-        dica: 'MDC(14, 21) = 7; menor expoente de x é 2 e menor expoente de y é 2.'
-      },
-      {
-        nivel: 'Nível 3 • Agrupamento',
-        expr: '3ax + 3ay + bx + by',
-        correta: '(x + y)(3a + b)',
-        opcoes: ['(x + y)(3a + b)', '(x + b)(3a + y)', '3a(x + y + b)', '(3x + y)(a + b)'],
-        dica: '1º par: 3a(x + y). 2º par: b(x + y). Colocando (x + y) em evidência: (x + y)(3a + b).'
-      },
-      {
-        nivel: 'Nível 3 • Agrupamento com Sinal',
-        expr: '5mx − 10m − nx + 2n',
-        correta: '(x − 2)(5m − n)',
-        opcoes: ['(x − 2)(5m + n)', '(x + 2)(5m − n)', '(x − 2)(5m − n)', '(5m − 2)(x − n)'],
-        dica: '5m(x − 2) − n(x − 2) = (x − 2)(5m − n). Note o −n em evidência para transformar −nx + 2n em −n(x − 2).'
-      },
-      {
-        nivel: 'Nível 3 • Agrupamento Cúbico',
-        expr: 'x³ − 2x² + 5x − 10',
-        correta: '(x − 2)(x² + 5)',
-        opcoes: ['(x − 2)(x² + 5)', '(x + 2)(x² − 5)', '(x − 5)(x² + 2)', 'x²(x − 2) + 5'],
-        dica: 'x²(x − 2) + 5(x − 2) = (x − 2)(x² + 5).'
-      },
-      {
-        nivel: 'Nível 3 • Agrupamento Numérico',
-        expr: '4ab + 6a − 2b − 3',
-        correta: '(2b + 3)(2a − 1)',
-        opcoes: ['(2b + 3)(2a + 1)', '(2b − 3)(2a − 1)', '(2b + 3)(2a − 1)', '2a(2b + 3) − 3'],
-        dica: '2a(2b + 3) − 1(2b + 3) = (2b + 3)(2a − 1). Lembre do fator −1 explícito!'
-      }
-    ];
+    var desafioMontado = false;
 
-    var m3 = {
-      idx: 0,
-      acertos: 0,
-      tentativas: 0,
-      sequencia: 0,
-      respondido: false,
-      ultimoAcerto: null
+    var BANCO_FATOR_COMUM = {
+      nivel1: [
+        {
+          enunciado: 'Fatore completamente: <strong>15<span class="m-var">x</span> + 25<span class="m-var">y</span></strong>:',
+          opcoes: ['5(3<span class="m-var">x</span> + 5<span class="m-var">y</span>)', '15(<span class="m-var">x</span> + 25<span class="m-var">y</span>)', '5<span class="m-var">x</span>(3 + 5<span class="m-var">y</span>)', '5(3<span class="m-var">x</span> + 25<span class="m-var">y</span>)'],
+          correta: 0,
+          explicacao: 'MDC(15, 25) = 5. As letras x e y não se repetem nos dois termos.'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>8<span class="m-var">a</span><sup>2</sup> − 12<span class="m-var">a</span></strong>:',
+          opcoes: ['4<span class="m-var">a</span>(2<span class="m-var">a</span> − 3)', '2<span class="m-var">a</span>(4<span class="m-var">a</span> − 6)', '4<span class="m-var">a</span><sup>2</sup>(2 − 3<span class="m-var">a</span>)', '4(2<span class="m-var">a</span><sup>2</sup> − 3<span class="m-var">a</span>)'],
+          correta: 0,
+          explicacao: 'MDC(8, 12) = 4 e menor potência de a é a. 2a(4a − 6) é apenas fatoração parcial.'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>6<span class="m-var">x</span> + 18</strong>:',
+          opcoes: ['6(<span class="m-var">x</span> + 3)', '3(2<span class="m-var">x</span> + 6)', '6(<span class="m-var">x</span> + 18)', '2(3<span class="m-var">x</span> + 9)'],
+          correta: 0,
+          explicacao: 'MDC(6, 18) = 6 ⇒ 6(x + 3).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong><span class="m-var">x</span><sup>3</sup> + <span class="m-var">x</span><sup>2</sup></strong>:',
+          opcoes: ['<span class="m-var">x</span><sup>2</sup>(<span class="m-var">x</span> + 1)', '<span class="m-var">x</span>(<span class="m-var">x</span><sup>2</sup> + <span class="m-var">x</span>)', '<span class="m-var">x</span><sup>2</sup>(<span class="m-var">x</span>)', '<span class="m-var">x</span><sup>3</sup>(1 + <span class="m-var">x</span>)'],
+          correta: 0,
+          explicacao: 'Colocando x<sup>2</sup> em evidência, x<sup>2</sup> ÷ x<sup>2</sup> = +1.'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>9<span class="m-var">m</span> − 3</strong>:',
+          opcoes: ['3(3<span class="m-var">m</span> − 1)', '3(3<span class="m-var">m</span>)', '9(<span class="m-var">m</span> − 3)', '3(3<span class="m-var">m</span> − 3)'],
+          correta: 0,
+          explicacao: 'MDC(9, 3) = 3; −3 ÷ 3 = −1 ⇒ 3(3m − 1).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>10<span class="m-var">ab</span> + 15<span class="m-var">ac</span></strong>:',
+          opcoes: ['5<span class="m-var">a</span>(2<span class="m-var">b</span> + 3<span class="m-var">c</span>)', '5(2<span class="m-var">ab</span> + 3<span class="m-var">ac</span>)', '5<span class="m-var">ab</span>(2 + 3<span class="m-var">c</span>)', '10<span class="m-var">a</span>(<span class="m-var">b</span> + 15<span class="m-var">c</span>)'],
+          correta: 0,
+          explicacao: 'MDC(10, 15) = 5 e o fator literal comum é a ⇒ 5a(2b + 3c).'
+        },
+        {
+          enunciado: 'Qual é o fator comum completo de <strong>24<span class="m-var">x</span><sup>4</sup> − 36<span class="m-var">x</span><sup>2</sup></strong>?',
+          opcoes: ['12<span class="m-var">x</span><sup>2</sup>', '6<span class="m-var">x</span><sup>2</sup>', '12<span class="m-var">x</span><sup>4</sup>', '4<span class="m-var">x</span>'],
+          correta: 0,
+          explicacao: 'MDC(24, 36) = 12 e menor expoente de x é 2 ⇒ 12x<sup>2</sup>.'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>7<span class="m-var">p</span><sup>2</sup> + 7<span class="m-var">p</span></strong>:',
+          opcoes: ['7<span class="m-var">p</span>(<span class="m-var">p</span> + 1)', '7<span class="m-var">p</span>(<span class="m-var">p</span>)', '7(<span class="m-var">p</span><sup>2</sup> + <span class="m-var">p</span>)', '7<span class="m-var">p</span><sup>2</sup>(1 + <span class="m-var">p</span>)'],
+          correta: 0,
+          explicacao: '7p(p + 1).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>14<span class="m-var">y</span> − 21</strong>:',
+          opcoes: ['7(2<span class="m-var">y</span> − 3)', '7(2<span class="m-var">y</span> + 3)', '14(<span class="m-var">y</span> − 7)', '7(7<span class="m-var">y</span> − 3)'],
+          correta: 0,
+          explicacao: 'MDC(14, 21) = 7 ⇒ 7(2y − 3).'
+        }
+      ],
+      nivel2: [
+        {
+          enunciado: 'Fatore completamente: <strong>12<span class="m-var">x</span><sup>3</sup> − 18<span class="m-var">x</span><sup>2</sup> + 6<span class="m-var">x</span></strong>:',
+          opcoes: ['6<span class="m-var">x</span>(2<span class="m-var">x</span><sup>2</sup> − 3<span class="m-var">x</span> + 1)', '6<span class="m-var">x</span>(2<span class="m-var">x</span><sup>2</sup> − 3<span class="m-var">x</span>)', '3<span class="m-var">x</span>(4<span class="m-var">x</span><sup>2</sup> − 6<span class="m-var">x</span> + 2)', '6<span class="m-var">x</span><sup>2</sup>(2<span class="m-var">x</span> − 3 + 1)'],
+          correta: 0,
+          explicacao: 'MDC = 6x. Ao dividir 6x por 6x, sobra o termo +1 dentro dos parênteses.'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>14<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span><sup>3</sup> + 21<span class="m-var">x</span><sup>3</sup><span class="m-var">y</span><sup>2</sup></strong>:',
+          opcoes: ['7<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span><sup>2</sup>(2<span class="m-var">y</span> + 3<span class="m-var">x</span>)', '7<span class="m-var">xy</span>(2<span class="m-var">xy</span><sup>2</sup> + 3<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span>)', '7<span class="m-var">x</span><sup>3</sup><span class="m-var">y</span><sup>3</sup>(2 + 3)', '7<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span><sup>2</sup>(2<span class="m-var">x</span> + 3<span class="m-var">y</span>)'],
+          correta: 0,
+          explicacao: 'MDC(14, 21) = 7; menor expoente de x é 2 e de y é 2 ⇒ 7x<sup>2</sup>y<sup>2</sup>(2y + 3x).'
+        },
+        {
+          enunciado: 'Fatore por agrupamento: <strong><span class="m-var">ax</span> + <span class="m-var">ay</span> + <span class="m-var">bx</span> + <span class="m-var">by</span></strong>:',
+          opcoes: ['(<span class="m-var">x</span> + <span class="m-var">y</span>)(<span class="m-var">a</span> + <span class="m-var">b</span>)', '(<span class="m-var">x</span> + <span class="m-var">b</span>)(<span class="m-var">a</span> + <span class="m-var">y</span>)', '<span class="m-var">ab</span>(<span class="m-var">x</span> + <span class="m-var">y</span>)', '(<span class="m-var">a</span> + <span class="m-var">x</span>)(<span class="m-var">b</span> + <span class="m-var">y</span>)'],
+          correta: 0,
+          explicacao: 'a(x + y) + b(x + y) = (x + y)(a + b).'
+        },
+        {
+          enunciado: 'Fatore por agrupamento: <strong>3<span class="m-var">ax</span> + 3<span class="m-var">ay</span> + <span class="m-var">bx</span> + <span class="m-var">by</span></strong>:',
+          opcoes: ['(<span class="m-var">x</span> + <span class="m-var">y</span>)(3<span class="m-var">a</span> + <span class="m-var">b</span>)', '(<span class="m-var">x</span> + <span class="m-var">b</span>)(3<span class="m-var">a</span> + <span class="m-var">y</span>)', '3<span class="m-var">a</span>(<span class="m-var">x</span> + <span class="m-var">y</span> + <span class="m-var">b</span>)', '(3<span class="m-var">x</span> + <span class="m-var">y</span>)(<span class="m-var">a</span> + <span class="m-var">b</span>)'],
+          correta: 0,
+          explicacao: '3a(x + y) + b(x + y) = (x + y)(3a + b).'
+        },
+        {
+          enunciado: 'Fatore: <strong><span class="m-var">x</span>(<span class="m-var">a</span> + 2) + 5(<span class="m-var">a</span> + 2)</strong>:',
+          opcoes: ['(<span class="m-var">a</span> + 2)(<span class="m-var">x</span> + 5)', '5<span class="m-var">x</span>(<span class="m-var">a</span> + 2)', '(<span class="m-var">a</span> + 2)<sup>2</sup>(<span class="m-var">x</span> + 5)', '(<span class="m-var">a</span> + 5)(<span class="m-var">x</span> + 2)'],
+          correta: 0,
+          explicacao: 'O binômio (a + 2) já é fator comum: (a + 2)(x + 5).'
+        },
+        {
+          enunciado: 'Fatore por agrupamento: <strong><span class="m-var">x</span><sup>3</sup> + <span class="m-var">x</span><sup>2</sup> + <span class="m-var">x</span> + 1</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 1)(<span class="m-var">x</span><sup>2</sup> + 1)', '(<span class="m-var">x</span> + 1)<sup>3</sup>', '<span class="m-var">x</span><sup>2</sup>(<span class="m-var">x</span> + 1) + 1', '(<span class="m-var">x</span> − 1)(<span class="m-var">x</span><sup>2</sup> + 1)'],
+          correta: 0,
+          explicacao: 'x<sup>2</sup>(x + 1) + 1(x + 1) = (x + 1)(x<sup>2</sup> + 1).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>12<span class="m-var">x</span><sup>3</sup><span class="m-var">y</span> + 18<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span><sup>2</sup></strong>:',
+          opcoes: ['6<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span>(2<span class="m-var">x</span> + 3<span class="m-var">y</span>)', '6<span class="m-var">xy</span>(2<span class="m-var">x</span><sup>2</sup> + 3<span class="m-var">xy</span>)', '3<span class="m-var">x</span><sup>2</sup><span class="m-var">y</span>(4<span class="m-var">x</span> + 6<span class="m-var">y</span>)', '6<span class="m-var">x</span><sup>3</sup><span class="m-var">y</span><sup>2</sup>(2 + 3)'],
+          correta: 0,
+          explicacao: 'MDC(12, 18) = 6; menor potência de x é x<sup>2</sup> e de y é y ⇒ 6x<sup>2</sup>y(2x + 3y).'
+        },
+        {
+          enunciado: 'Fatore por agrupamento: <strong>6<span class="m-var">xy</span> − 4<span class="m-var">x</span> + 9<span class="m-var">y</span> − 6</strong>:',
+          opcoes: ['(3<span class="m-var">y</span> − 2)(2<span class="m-var">x</span> + 3)', '(3<span class="m-var">y</span> + 2)(2<span class="m-var">x</span> − 3)', '(2<span class="m-var">y</span> − 3)(3<span class="m-var">x</span> + 2)', '(3<span class="m-var">y</span> − 2)(2<span class="m-var">x</span> − 3)'],
+          correta: 0,
+          explicacao: '2x(3y − 2) + 3(3y − 2) = (3y − 2)(2x + 3).'
+        },
+        {
+          enunciado: 'Fatore por agrupamento: <strong><span class="m-var">x</span><sup>3</sup> − 2<span class="m-var">x</span><sup>2</sup> + 5<span class="m-var">x</span> − 10</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 2)(<span class="m-var">x</span><sup>2</sup> + 5)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span><sup>2</sup> − 5)', '(<span class="m-var">x</span> − 5)(<span class="m-var">x</span><sup>2</sup> + 2)', '<span class="m-var">x</span><sup>2</sup>(<span class="m-var">x</span> − 2) + 5'],
+          correta: 0,
+          explicacao: 'x<sup>2</sup>(x − 2) + 5(x − 2) = (x − 2)(x<sup>2</sup> + 5).'
+        }
+      ],
+      nivel3: [
+        {
+          enunciado: 'Fatore ajustando o sinal do 2º par: <strong>2<span class="m-var">ax</span> − 6<span class="m-var">a</span> − <span class="m-var">bx</span> + 3<span class="m-var">b</span></strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 3)(2<span class="m-var">a</span> − <span class="m-var">b</span>)', '(<span class="m-var">x</span> − 3)(2<span class="m-var">a</span> + <span class="m-var">b</span>)', '(<span class="m-var">x</span> + 3)(2<span class="m-var">a</span> − <span class="m-var">b</span>)', '(2<span class="m-var">a</span> − 3)(<span class="m-var">x</span> − <span class="m-var">b</span>)'],
+          correta: 0,
+          explicacao: '2a(x − 3) − b(x − 3) = (x − 3)(2a − b).'
+        },
+        {
+          enunciado: 'Fatore: <strong>5<span class="m-var">mx</span> − 10<span class="m-var">m</span> − <span class="m-var">nx</span> + 2<span class="m-var">n</span></strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 2)(5<span class="m-var">m</span> − <span class="m-var">n</span>)', '(<span class="m-var">x</span> − 2)(5<span class="m-var">m</span> + <span class="m-var">n</span>)', '(<span class="m-var">x</span> + 2)(5<span class="m-var">m</span> − <span class="m-var">n</span>)', '(5<span class="m-var">m</span> − 2)(<span class="m-var">x</span> − <span class="m-var">n</span>)'],
+          correta: 0,
+          explicacao: '5m(x − 2) − n(x − 2) = (x − 2)(5m − n).'
+        },
+        {
+          enunciado: 'Fatore: <strong>4<span class="m-var">ab</span> + 6<span class="m-var">a</span> − 2<span class="m-var">b</span> − 3</strong>:',
+          opcoes: ['(2<span class="m-var">b</span> + 3)(2<span class="m-var">a</span> − 1)', '(2<span class="m-var">b</span> + 3)(2<span class="m-var">a</span> + 1)', '(2<span class="m-var">b</span> − 3)(2<span class="m-var">a</span> − 1)', '2<span class="m-var">a</span>(2<span class="m-var">b</span> + 3) − 3'],
+          correta: 0,
+          explicacao: '2a(2b + 3) − 1(2b + 3) = (2b + 3)(2a − 1).'
+        },
+        {
+          enunciado: 'Fatore completamente em 2 etapas: <strong><span class="m-var">x</span><sup>3</sup> + 2<span class="m-var">x</span><sup>2</sup> − <span class="m-var">x</span> − 2</strong>:',
+          opcoes: ['(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> − 1)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span><sup>2</sup> − 1)', '(<span class="m-var">x</span> − 2)(<span class="m-var">x</span> + 1)(<span class="m-var">x</span> − 1)', '(<span class="m-var">x</span> + 2)(<span class="m-var">x</span><sup>2</sup> + 1)'],
+          correta: 0,
+          explicacao: 'x<sup>2</sup>(x + 2) − 1(x + 2) = (x + 2)(x<sup>2</sup> − 1) = (x + 2)(x + 1)(x − 1).'
+        },
+        {
+          enunciado: 'Se <strong><span class="m-var">a</span> + <span class="m-var">b</span> = 7</strong> e <strong><span class="m-var">x</span> + <span class="m-var">y</span> = 4</strong>, qual é o valor numérico de <strong><span class="m-var">ax</span> + <span class="m-var">ay</span> + <span class="m-var">bx</span> + <span class="m-var">by</span></strong>?',
+          opcoes: ['28', '11', '14', '21'],
+          correta: 0,
+          explicacao: 'Fatorando: (a + b)(x + y) = 7 × 4 = 28.'
+        },
+        {
+          enunciado: 'Fatore reorganizando os termos: <strong><span class="m-var">ac</span> − 2<span class="m-var">bd</span> − 2<span class="m-var">ad</span> + <span class="m-var">bc</span></strong>:',
+          opcoes: ['(<span class="m-var">c</span> − 2<span class="m-var">d</span>)(<span class="m-var">a</span> + <span class="m-var">b</span>)', '(<span class="m-var">c</span> + 2<span class="m-var">d</span>)(<span class="m-var">a</span> − <span class="m-var">b</span>)', '(<span class="m-var">a</span> − 2<span class="m-var">d</span>)(<span class="m-var">c</span> + <span class="m-var">b</span>)', '(<span class="m-var">c</span> − 2<span class="m-var">d</span>)(<span class="m-var">a</span> − <span class="m-var">b</span>)'],
+          correta: 0,
+          explicacao: 'a(c − 2d) + b(c − 2d) = (c − 2d)(a + b).'
+        },
+        {
+          enunciado: 'Fatore completamente: <strong>2<span class="m-var">x</span><sup>3</sup> − 8<span class="m-var">x</span></strong>:',
+          opcoes: ['2<span class="m-var">x</span>(<span class="m-var">x</span> + 2)(<span class="m-var">x</span> − 2)', '2<span class="m-var">x</span>(<span class="m-var">x</span><sup>2</sup> − 4)', '2(<span class="m-var">x</span><sup>3</sup> − 4<span class="m-var">x</span>)', '2<span class="m-var">x</span>(<span class="m-var">x</span> − 2)<sup>2</sup>'],
+          correta: 0,
+          explicacao: '2x(x<sup>2</sup> − 4) = 2x(x + 2)(x − 2).'
+        },
+        {
+          enunciado: 'Calcule rapidamente fatorando o fator comum: <strong>37 × 64 + 37 × 36</strong>:',
+          opcoes: ['3 700', '3 600', '3 764', '3 736'],
+          correta: 0,
+          explicacao: '37 · (64 + 36) = 37 × 100 = 3 700.'
+        },
+        {
+          enunciado: 'Fatore: <strong><span class="m-var">a</span>(<span class="m-var">x</span> − 1) + <span class="m-var">b</span>(1 − <span class="m-var">x</span>)</strong>:',
+          opcoes: ['(<span class="m-var">x</span> − 1)(<span class="m-var">a</span> − <span class="m-var">b</span>)', '(<span class="m-var">x</span> − 1)(<span class="m-var">a</span> + <span class="m-var">b</span>)', '(1 − <span class="m-var">x</span>)(<span class="m-var">a</span> + <span class="m-var">b</span>)', '(<span class="m-var">x</span> + 1)(<span class="m-var">a</span> − <span class="m-var">b</span>)'],
+          correta: 0,
+          explicacao: 'Como (1 − x) = −(x − 1), temos a(x − 1) − b(x − 1) = (x − 1)(a − b).'
+        }
+      ]
     };
 
-    var outM3Nivel = byId('fc-m3-nivel');
-    var outM3Expr = byId('fc-m3-expr');
-    var boxM3Opcoes = byId('fc-m3-opcoes');
-    var outM3Feedback = byId('fc-m3-feedback');
-    var outM3Placar = byId('fc-m3-placar');
-    var btnM3Prox = byId('btn-fc-m3-prox');
-
     function renderModo3() {
-      var q = bancoDesafios[m3.idx];
-      if (outM3Nivel) outM3Nivel.textContent = q.nivel + ' (' + (m3.idx + 1) + '/' + bancoDesafios.length + ')';
-      if (outM3Expr) outM3Expr.textContent = q.expr;
-      if (outM3Placar) {
-        outM3Placar.innerHTML = 'Acertos: <strong style="color:var(--green);">' + m3.acertos + '</strong>/' + m3.tentativas +
-          ' &nbsp;|&nbsp; Sequência atual: <strong style="color:var(--blue);">' + m3.sequencia + '</strong>';
-      }
-
-      if (boxM3Opcoes) {
-        boxM3Opcoes.innerHTML = '';
-        q.opcoes.forEach(function (op) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'btn btn-outline';
-          b.style.justifyContent = 'flex-start';
-          b.style.fontWeight = '700';
-          b.textContent = op;
-          b.disabled = m3.respondido;
-          if (m3.respondido) {
-            if (op === q.correta) {
-              b.style.borderColor = '#16a34a';
-              b.style.background = '#ecfdf5';
-              b.style.color = '#14532d';
-            }
-          }
-          b.addEventListener('click', function () {
-            if (m3.respondido) return;
-            m3.respondido = true;
-            m3.tentativas++;
-            var acertou = (op === q.correta);
-            m3.ultimoAcerto = acertou;
-            if (acertou) {
-              m3.acertos++;
-              m3.sequencia++;
-            } else {
-              m3.sequencia = 0;
-            }
-            if (outM3Feedback) {
-              outM3Feedback.style.display = 'block';
-              outM3Feedback.className = acertou ? 'exemplo-box' : 'alerta-conceitual';
-              outM3Feedback.innerHTML = (acertou ? '<strong>Correto!</strong> ' : '<strong>Quase!</strong> A fatoração completa é <strong>' + q.correta + '</strong>. ') + q.dica;
-            }
-            renderModo3();
-          });
-          boxM3Opcoes.appendChild(b);
+      if (!desafioMontado && window.CMAT_DESAFIO) {
+        desafioMontado = true;
+        window.CMAT_DESAFIO.montar({
+          containerId: 'fc-desafio-box',
+          top5ContainerId: 'fc-top5-box',
+          idAtividade: 'lab-mod-63-64-fator-comum',
+          titulo: 'Desafio: Fator Comum e Agrupamento',
+          tituloTop5: 'Desafio de Fatoração (Mód. 63–64)',
+          banco: BANCO_FATOR_COMUM,
+          tema: 'claro'
         });
       }
-
-      // SVG do Modo 3: Cartão Visual de Diagnóstico do Desafio
-      limpar(gCena);
-      textoSvg(gCena, 220, 36, 'DESAFIO CAÇADOR DE FATORES', '#475569', 11.5, 800);
-
-      gCena.appendChild(elSvg('rect', {
-        x: 34, y: 58, width: 372, height: 102, rx: 12,
-        fill: '#f8fafc', stroke: '#2563eb', 'stroke-width': 2
-      }));
-      textoSvg(gCena, 220, 86, q.nivel.toUpperCase(), '#2563eb', 10.5, 800);
-      textoSvg(gCena, 220, 128, q.expr, '#0f172a', 24, 800);
-
-      // Seta e caixa de resultado
-      textoSvg(gCena, 220, 192, '↓', '#64748b', 22, 800);
-
-      var fillRes = !m3.respondido ? '#f8fafc' : (m3.ultimoAcerto ? '#ecfdf5' : '#fef2f2');
-      var strokeRes = !m3.respondido ? '#cbd5e1' : (m3.ultimoAcerto ? '#16a34a' : '#dc2626');
-      var txtRes = !m3.respondido ? 'Escolha a fatoração completa ao lado' : q.correta;
-      var corRes = !m3.respondido ? '#64748b' : (m3.ultimoAcerto ? '#15803d' : '#b91c1c');
-
-      gCena.appendChild(elSvg('rect', {
-        x: 34, y: 206, width: 372, height: 86, rx: 12,
-        fill: fillRes, stroke: strokeRes, 'stroke-width': 2,
-        'stroke-dasharray': m3.respondido ? 'none' : '6 4'
-      }));
-      textoSvg(gCena, 220, 256, txtRes, corRes, m3.respondido ? 20 : 13, 800);
-
-      // Barra de progresso dos 8 desafios
-      var bx = 34;
-      var by = 312;
-      var bw = 372;
-      gCena.appendChild(elSvg('rect', { x: bx, y: by, width: bw, height: 10, rx: 5, fill: '#e2e8f0' }));
-      var progW = Math.round(bw * ((m3.idx + (m3.respondido ? 1 : 0)) / bancoDesafios.length));
-      gCena.appendChild(elSvg('rect', { x: bx, y: by, width: Math.max(12, progW), height: 10, rx: 5, fill: '#2563eb' }));
-
-      if (legendaBox) {
-        legendaBox.innerHTML =
-          '<span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Expressão proposta</span>' +
-          '<span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Fatoração completa verificada</span>';
-      }
+      renderModo1();
     }
 
     /* =====================================================================
@@ -955,19 +979,9 @@
       });
     }
 
-    // Eventos Modo 3
-    if (btnM3Prox) {
-      btnM3Prox.addEventListener('click', function () {
-        m3.idx = (m3.idx + 1) % bancoDesafios.length;
-        m3.respondido = false;
-        m3.ultimoAcerto = null;
-        if (outM3Feedback) outM3Feedback.style.display = 'none';
-        renderModo3();
-      });
-    }
-
     atualizarSeletoresM1(true);
     trocarEstacao('m1');
+    window.CMAT_LAB_FATOR_COMUM = { BANCO_FATOR_COMUM: BANCO_FATOR_COMUM };
   }
 
   document.addEventListener('DOMContentLoaded', iniciar);

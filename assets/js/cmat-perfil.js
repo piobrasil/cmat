@@ -397,8 +397,28 @@
       lista.push(registro);
     }
 
-    rankings[atividadeId] = ordenarRegistros(lista).slice(0, 5);
+    // Mantém lista geral deduplicada (até 100 alunos) para calcular posição fora do TOP 5
+    rankings[atividadeId] = ordenarRegistros(lista).slice(0, 100);
     salvarJSON(CHAVE_RANKINGS, rankings);
+
+    // Salva também nas 5 melhores marcas pessoais deste jogador nesta atividade
+    var CHAVE_PESSOAL = 'cmat_meus_top5_v1';
+    var pessoais = lerJSON(CHAVE_PESSOAL, {});
+    var chaveP = meuNome + '|' + perfil.turma + '|' + atividadeId;
+    var listaP = Array.isArray(pessoais[chaveP]) ? pessoais[chaveP] : [];
+    listaP.push({
+      nome: meuNome,
+      turma: perfil.turma,
+      skin: perfil.skin,
+      cor: perfil.cor,
+      pontos: pontos,
+      acertos: acertos,
+      total: total,
+      estrelas: estrelas,
+      ts: Date.now()
+    });
+    pessoais[chaveP] = ordenarRegistros(listaP).slice(0, 5);
+    salvarJSON(CHAVE_PESSOAL, pessoais);
 
     if (URL_RANKING_REMOTO && typeof fetch === 'function') {
       fetch(URL_RANKING_REMOTO, {
@@ -411,14 +431,51 @@
     return {
       estrelas: estrelas,
       desbloqueios: desbloqueios,
-      top5: rankings[atividadeId],
+      top5: rankings[atividadeId].slice(0, 5),
       perfil: perfil
     };
   }
 
-  function obterTop5(atividadeId) {
+  function obterRankingGeral(atividadeId) {
     var rankings = lerRankings();
-    return ordenarRegistros(rankings[atividadeId] || []).slice(0, 5);
+    return ordenarRegistros(rankings[atividadeId] || []);
+  }
+
+  function obterTop5(atividadeId) {
+    return obterRankingGeral(atividadeId).slice(0, 5);
+  }
+
+  function obterMinhasMarcas(atividadeId) {
+    var perfil = carregarPerfil();
+    var meuNome = getCodinome(perfil);
+    var pessoais = lerJSON('cmat_meus_top5_v1', {});
+    var chaveP = meuNome + '|' + perfil.turma + '|' + atividadeId;
+    var lista = Array.isArray(pessoais[chaveP]) ? pessoais[chaveP] : [];
+    // Compatibilidade: se houver registro no ranking geral anterior à atualização, aproveita como 1ª marca pessoal
+    if (!lista.length) {
+      var geral = obterRankingGeral(atividadeId);
+      for (var i = 0; i < geral.length; i++) {
+        if (geral[i].nome === meuNome && geral[i].turma === perfil.turma) {
+          lista = [geral[i]];
+          break;
+        }
+      }
+    }
+    return ordenarRegistros(lista).slice(0, 5);
+  }
+
+  var modoVisaoTop5 = {};
+
+  function formatarDataCurta(ts) {
+    if (!ts) return '';
+    try {
+      var d = new Date(ts);
+      var dd = String(d.getDate()).padStart(2, '0');
+      var mm = String(d.getMonth() + 1).padStart(2, '0');
+      return dd + '/' + mm;
+    } catch (e) {
+      return '';
+    }
   }
 
   function renderizarTop5(containerEl, atividadeId, opcoes) {
@@ -426,41 +483,86 @@
     if (!el) return;
     var opts = opcoes || {};
     var escuro = opts.tema === 'escuro';
-    var lista = obterTop5(atividadeId);
     var perfil = carregarPerfil();
     var meuNome = getCodinome(perfil);
+    var modo = modoVisaoTop5[atividadeId] || 'geral';
 
     var medalhas = ['🥇', '🥈', '🥉', '4º', '5º'];
     var itensHtml = '';
-    if (!lista.length) {
-      itensHtml = '<div style="font-size:0.8rem; opacity:0.78; padding:0.35rem 0;">Nenhum placar registrado ainda. Complete a rodada para inaugurar o pódio!</div>';
+
+    function montarLinha(item, posTxt, ehEu, mostrarData) {
+      var estItem = typeof item.estrelas === 'number' ? (' • ' + item.estrelas + '★') : '';
+      var dataTxt = mostrarData ? (formatarDataCurta(item.ts) ? (' • ' + formatarDataCurta(item.ts)) : '') : '';
+      var tagEu = (ehEu && modo === 'geral') ? '<span class="top5-tag-eu">Você</span>' : '';
+      return '<div class="top5-item' + (ehEu ? ' eu' : '') + '">' +
+        '<div class="top5-esq">' +
+          '<span class="top5-pos">' + posTxt + '</span>' +
+          '<span class="btn-perfil-avatar" style="width:22px; height:22px;">' + svgAvatar(item.skin, item.cor, 20) + '</span>' +
+          '<div style="min-width:0;">' +
+            '<div class="top5-nome">' + item.nome + tagEu + '</div>' +
+            '<div class="top5-turma">' + item.turma + ' • ' + item.acertos + '/' + item.total + ' acertos' + estItem + dataTxt + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="top5-pts">' + item.pontos + ' pts</div>' +
+      '</div>';
+    }
+
+    if (modo === 'pessoal') {
+      var minhas = obterMinhasMarcas(atividadeId);
+      if (!minhas.length) {
+        itensHtml = '<div style="font-size:0.8rem; opacity:0.78; padding:0.35rem 0;">Você ainda não registrou marcas nesta atividade. Complete uma rodada para começar!</div>';
+      } else {
+        minhas.forEach(function (item, idx) {
+          itensHtml += montarLinha(item, medalhas[idx], true, true);
+        });
+      }
     } else {
-      lista.forEach(function (item, idx) {
-        var ehEu = item.nome === meuNome && item.turma === perfil.turma;
-        var estItem = typeof item.estrelas === 'number' ? (' • ' + item.estrelas + '★') : '';
-        itensHtml +=
-          '<div class="top5-item' + (ehEu ? ' eu' : '') + '">' +
-            '<div class="top5-esq">' +
-              '<span class="top5-pos">' + medalhas[idx] + '</span>' +
-              '<span class="btn-perfil-avatar" style="width:22px; height:22px;">' + svgAvatar(item.skin, item.cor, 20) + '</span>' +
-              '<div style="min-width:0;">' +
-                '<div class="top5-nome">' + item.nome + '</div>' +
-                '<div class="top5-turma">' + item.turma + ' • ' + item.acertos + '/' + item.total + ' acertos' + estItem + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="top5-pts">' + item.pontos + ' pts</div>' +
-          '</div>';
-      });
+      var listaGeral = obterRankingGeral(atividadeId);
+      var top5 = listaGeral.slice(0, 5);
+      if (!top5.length) {
+        itensHtml = '<div style="font-size:0.8rem; opacity:0.78; padding:0.35rem 0;">Nenhum placar registrado ainda. Complete a rodada para inaugurar o pódio!</div>';
+      } else {
+        var estouNoTop5 = false;
+        top5.forEach(function (item, idx) {
+          var ehEu = item.nome === meuNome && item.turma === perfil.turma;
+          if (ehEu) estouNoTop5 = true;
+          itensHtml += montarLinha(item, medalhas[idx], ehEu, false);
+        });
+
+        // Se o aluno não está no TOP 5, exibe uma 6ª linha com a posição real dele em dourado
+        if (!estouNoTop5) {
+          for (var j = 5; j < listaGeral.length; j++) {
+            if (listaGeral[j].nome === meuNome && listaGeral[j].turma === perfil.turma) {
+              itensHtml += '<div class="top5-sep">• • •</div>';
+              itensHtml += montarLinha(listaGeral[j], (j + 1) + 'º', true, false);
+              break;
+            }
+          }
+        }
+      }
     }
 
     el.innerHTML =
       '<div class="top5-card' + (escuro ? ' escuro' : '') + '">' +
         '<div class="top5-header">' +
-          '<span class="top5-titulo">🏆 TOP 5 — ' + (opts.titulo || 'Ranking Local') + '</span>' +
+          '<span class="top5-titulo">🏆 TOP 5 — ' + (opts.titulo || 'Ranking') + '</span>' +
           '<span style="font-size:0.72rem; opacity:0.75;">' + totalEstrelas(perfil) + ' ★ no perfil</span>' +
+        '</div>' +
+        '<div class="top5-tabs" role="tablist" aria-label="Modo de visualização do ranking">' +
+          '<button type="button" class="top5-tab' + (modo === 'geral' ? ' ativo' : '') + '" data-top5-modo="geral">Geral</button>' +
+          '<button type="button" class="top5-tab' + (modo === 'pessoal' ? ' ativo' : '') + '" data-top5-modo="pessoal">Minhas Marcas</button>' +
         '</div>' +
         '<div class="top5-lista">' + itensHtml + '</div>' +
       '</div>';
+
+    if (el.querySelectorAll) {
+      el.querySelectorAll('.top5-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modoVisaoTop5[atividadeId] = btn.getAttribute('data-top5-modo') || 'geral';
+          renderizarTop5(el, atividadeId, opts);
+        });
+      });
+    }
   }
 
   /* ---------- Integração com Easter Eggs & Insígnias da Jornada ---------- */
@@ -490,25 +592,28 @@
     var cat = (window.CMAT_EASTER_EGGS && Array.isArray(window.CMAT_EASTER_EGGS.eggs)) ? window.CMAT_EASTER_EGGS.eggs : [];
     var encontrados = 0;
     var pontos = 0;
-    var temLab = false;
-    var temBonus = false;
+    var qtdLab = 0;
+    var totalLab = 0;
+    var qtdBonus = 0;
     cat.forEach(function (egg) {
+      if (egg.classe === 'laboratorio') totalLab++;
       var r = desc[egg.id];
       if (r) {
         encontrados++;
         pontos += Number(r.pontos || 0);
-        if (egg.classe === 'laboratorio') temLab = true;
-        if (r.bonusOk) temBonus = true;
+        if (egg.classe === 'laboratorio') qtdLab++;
+        if (r.bonusOk) qtdBonus++;
       }
     });
     if (!cat.length) {
       Object.keys(desc).forEach(function (id) {
         encontrados++;
         pontos += Number((desc[id] && desc[id].pontos) || 0);
-        if (desc[id] && desc[id].bonusOk) temBonus = true;
+        if (desc[id] && desc[id].bonusOk) qtdBonus++;
       });
     }
     var total = cat.length || 100;
+    if (!totalLab) totalLab = 53;
     var pct = total > 0 ? Math.round((encontrados / total) * 100) : 0;
     return {
       catalogo: cat,
@@ -517,61 +622,64 @@
       total: total,
       pct: pct,
       pontos: pontos,
-      temLab: temLab,
-      temBonus: temBonus
+      qtdLab: qtdLab,
+      totalLab: totalLab,
+      qtdBonus: qtdBonus
     };
   }
 
   function calcularInsignias(p, ee) {
     var estrelas = totalEstrelas(p);
     var numAtiv = Object.keys(p.progresso || {}).length;
+    var meta25 = Math.ceil(ee.total * 0.25);
+    var meta50 = Math.ceil(ee.total * 0.50);
     return [
       {
         ico: '🌱',
-        nome: 'Primeiro Passo',
+        nome: 'Primeiro Passo (' + (numAtiv + ee.encontrados) + '/1)',
         desc: 'Completou uma atividade ou encontrou seu primeiro segredo.',
         ok: (numAtiv >= 1 || ee.encontrados >= 1)
       },
       {
         ico: '🔎',
-        nome: 'Caçador de Segredos',
-        desc: 'Descobriu pelo menos 1 Easter Egg na CMAT.',
-        ok: ee.encontrados >= 1
+        nome: 'Caçador de Segredos (' + ee.encontrados + '/' + ee.total + ')',
+        desc: 'Descobriu pelo menos 12 Easter Eggs na CMAT.',
+        ok: ee.encontrados >= 12
       },
       {
         ico: '🧪',
-        nome: 'Cientista de Laboratório',
-        desc: 'Encontrou uma descoberta secreta dentro de um laboratório.',
-        ok: ee.temLab
+        nome: 'Cientista de Laboratório (' + ee.qtdLab + '/' + ee.totalLab + ')',
+        desc: 'Encontrou ao menos 5 descobertas secretas em laboratórios.',
+        ok: ee.qtdLab >= 5
       },
       {
         ico: '🎯',
-        nome: 'Mente Afiada',
-        desc: 'Acertou o mini-desafio bônus de uma relíquia.',
-        ok: ee.temBonus
+        nome: 'Mente Afiada (' + ee.qtdBonus + '/' + ee.total + ')',
+        desc: 'Acertou ao menos 7 mini-desafios bônus de relíquias.',
+        ok: ee.qtdBonus >= 7
       },
       {
         ico: '⭐',
-        nome: 'Colecionador de Estrelas',
-        desc: 'Acumulou 3 ou mais estrelas nos desafios e jogos.',
-        ok: estrelas >= 3
+        nome: 'Colecionador de Estrelas (' + estrelas + '/10)',
+        desc: 'Acumulou 10 ou mais estrelas nos desafios e jogos.',
+        ok: estrelas >= 10
       },
       {
         ico: '🧭',
-        nome: 'Explorador 25%',
+        nome: 'Explorador 25% (' + ee.encontrados + '/' + meta25 + ')',
         desc: 'Descobriu pelo menos 25% das relíquias da série.',
         ok: ee.pct >= 25
       },
       {
         ico: '🏆',
-        nome: 'Lenda 50%',
+        nome: 'Lenda 50% (' + ee.encontrados + '/' + meta50 + ')',
         desc: 'Alcançou metade (50%) de todos os Easter Eggs!',
         ok: ee.pct >= 50
       },
       {
         ico: '👑',
-        nome: 'Mestre das Relíquias',
-        desc: 'Descobriu 100% (' + ee.total + '/' + ee.total + ') dos segredos da série!',
+        nome: 'Mestre das Relíquias (' + ee.encontrados + '/' + ee.total + ')',
+        desc: 'Descobriu 100% dos segredos da série!',
         ok: (ee.total > 0 && ee.encontrados >= ee.total)
       }
     ];
@@ -989,7 +1097,9 @@
     registrarPontuacao: registrarPontuacao,
     obterStatusConsecutivas: obterStatusConsecutivas,
     registrarPartidaConsecutiva: registrarPartidaConsecutiva,
+    obterRankingGeral: obterRankingGeral,
     obterTop5: obterTop5,
+    obterMinhasMarcas: obterMinhasMarcas,
     renderizarTop5: renderizarTop5,
     abrirModalPerfil: abrirModalPerfil,
     fecharModalPerfil: fecharModalPerfil

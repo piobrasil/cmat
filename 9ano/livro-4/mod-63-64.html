@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Fator comum e agrupamento (Livro 4 • Grupo 4 • Módulos 63 e 64)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-4/mod-63-64.html" data-aba-inicial="sintese">
 
@@ -144,7 +145,7 @@
           <div class="atalhos-row" style="margin-bottom:1rem;">
             <button type="button" class="btn btn-outline btn-sm btn-fc-estacao ativo" data-estacao="m1">1. Raio-X do Fator Comum</button>
             <button type="button" class="btn btn-outline btn-sm btn-fc-estacao" data-estacao="m2">2. Oficina de Agrupamento (4 termos)</button>
-            <button type="button" class="btn btn-outline btn-sm btn-fc-estacao" data-estacao="m3">3. Desafio Caçador de Fatores</button>
+            <button type="button" class="btn btn-outline btn-sm btn-fc-estacao" data-estacao="m3">3. Desafio</button>
           </div>
 
           <div class="lab-split">
@@ -262,23 +263,10 @@
                 </div>
               </div>
 
-              <!-- ===== PAINEL MODO 3: DESAFIO CAÇADOR DE FATORES ===== -->
-              <div id="fc-painel-m3" style="display:none;">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
-                  <span id="fc-m3-nivel" class="badge badge-blue">Nível 1 • Fator Comum</span>
-                  <span id="fc-m3-placar" style="font-size:0.82rem; font-weight:700; color:var(--text-sec);"></span>
-                </div>
-
-                <div class="formula-box" style="margin:0 0 0.75rem; padding:0.78rem 0.95rem;">
-                  <div style="font-size:0.76rem; color:var(--text-sec); margin-bottom:0.2rem;">Fatore completamente a expressão:</div>
-                  <div id="fc-m3-expr" style="font-size:1.18rem; font-weight:800; color:var(--text-main);"></div>
-                </div>
-
-                <div id="fc-m3-opcoes" style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; margin-bottom:0.75rem;"></div>
-
-                <div id="fc-m3-feedback" class="exemplo-box" style="display:none; margin:0 0 0.75rem; font-size:0.83rem;"></div>
-
-                <button type="button" id="btn-fc-m3-prox" class="btn btn-blue btn-sm">Próximo Desafio →</button>
+              <!-- ===== PAINEL MODO 3: DESAFIO + TOP 5 ===== -->
+              <div id="fc-painel-m3" style="display:none; margin-bottom:0.85rem;">
+                <div id="fc-desafio-box"></div>
+                <div id="fc-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -345,6 +333,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-fator-comum.js"></script>
 </body>
 </html>
