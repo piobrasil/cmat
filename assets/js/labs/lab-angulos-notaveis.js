@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function textoSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -146,18 +146,23 @@
       gCena.appendChild(elSvg('rect', { x: 24, y: 24, width: 372, height: 296, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
       textoSvg(gCena, 210, 48, 'PROBLEMA CLÁSSICO DE DUPLA VISADA (30° → 60°)', '#1e293b', 11, 800);
 
-      var soloY = 266, tx = 316, topY = 92;
-      var p1x = 56, p2x = 216;
-      gCena.appendChild(elSvg('line', { x1: 40, y1: soloY, x2: 375, y2: soloY, stroke: '#475569', 'stroke-width': 2 }));
-      gCena.appendChild(elSvg('rect', { x: tx, y: topY, width: 22, height: soloY - topY, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 2 }));
+      // Geometria exata (30° e 60°, com d = 2x e h = x√3)
+      var soloY = 266, tx = 304, hPx = 148;
+      var xPx = hPx / Math.sqrt(3); // ~85.45 px -> atan(h/x) = 60.0°
+      var dPx = 2 * xPx;            // ~170.9 px -> atan(h/(x+d)) = 30.0°
+      var topY = soloY - hPx;
+      var p2x = tx - xPx;
+      var p1x = p2x - dPx;
+      gCena.appendChild(elSvg('line', { x1: 36, y1: soloY, x2: 382, y2: soloY, stroke: '#475569', 'stroke-width': 2 }));
+      gCena.appendChild(elSvg('rect', { x: tx, y: topY, width: 20, height: soloY - topY, fill: '#dbeafe', stroke: '#2563eb', 'stroke-width': 2 }));
       gCena.appendChild(elSvg('line', { x1: p1x, y1: soloY, x2: tx, y2: topY, stroke: '#7c3aed', 'stroke-width': 2.2 }));
       gCena.appendChild(elSvg('line', { x1: p2x, y1: soloY, x2: tx, y2: topY, stroke: '#dc2626', 'stroke-width': 2.2 }));
 
-      textoSvg(gCena, p1x + 30, soloY - 8, '30°', '#6d28d9', 11.5, 800);
-      textoSvg(gCena, p2x + 24, soloY - 8, '60°', '#dc2626', 11.5, 800);
+      textoSvg(gCena, p1x + 34, soloY - 7, '30°', '#6d28d9', 11.5, 800);
+      textoSvg(gCena, p2x + 22, soloY - 7, '60°', '#dc2626', 11.5, 800);
       textoSvg(gCena, (p1x + p2x) / 2, soloY + 18, 'd = ' + d + ' m', '#1d4ed8', 11.5, 800);
       textoSvg(gCena, (p2x + tx) / 2, soloY + 18, 'x = ' + fmt(xPerto, 1) + ' m', '#15803d', 11, 800);
-      textoSvg(gCena, tx + 30, (topY + soloY) / 2, 'h=' + fmt(hExata, 1) + '√3', '#dc2626', 10.5, 800, 'start');
+      textoSvg(gCena, tx + 26, (topY + soloY) / 2, 'h=' + fmt(hExata, 1) + '√3', '#dc2626', 10.2, 800, 'start');
     }
 
     /* ===================================================================

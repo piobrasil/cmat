@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function fmtS(n, c) {
     var v = Math.abs(n) < 1e-9 ? 0 : n;
@@ -125,11 +125,13 @@
       // Ramo real +sqrt(mx+n) e ramo fantasma -sqrt(mx+n)
       var xStart = Math.max(cfg.xMin, -n / m);
       var ptsPos = [], ptsNeg = [];
-      for (var i = 0; i <= 140; i++) {
-        var xv = xStart + (i / 140) * (cfg.xMax - xStart);
-        var val = Math.sqrt(Math.max(0, m * xv + n));
-        ptsPos.push(px(xv).toFixed(1) + ',' + py(val).toFixed(1));
-        ptsNeg.push(px(xv).toFixed(1) + ',' + py(-val).toFixed(1));
+      if (xStart < cfg.xMax) {
+        for (var i = 0; i <= 140; i++) {
+          var xv = xStart + (i / 140) * (cfg.xMax - xStart);
+          var val = Math.sqrt(Math.max(0, m * xv + n));
+          ptsPos.push(px(xv).toFixed(1) + ',' + py(val).toFixed(1));
+          ptsNeg.push(px(xv).toFixed(1) + ',' + py(-val).toFixed(1));
+        }
       }
       if (mostrarFantasma && ptsNeg.length > 1) {
         gClip.appendChild(elSvg('polyline', { points: ptsNeg.join(' '), fill: 'none', stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
@@ -149,8 +151,11 @@
         var yPlot = c.rhs;
         if (c.x >= cfg.xMin && c.x <= cfg.xMax && yPlot >= cfg.yMin && yPlot <= cfg.yMax) {
           var cor = c.valida ? '#16a34a' : '#dc2626';
-          gClip.appendChild(elSvg('circle', { cx: px(c.x), cy: py(yPlot), r: 6.5, fill: cor, stroke: '#ffffff', 'stroke-width': 1.8 }));
-          textoSvg(gClip, px(c.x), py(yPlot) - 11, (c.valida ? 'Real: ' : 'Estranha: ') + fmtS(c.x, 2), cor, 10, 800);
+          var cxP = px(c.x), cyP = py(yPlot);
+          gClip.appendChild(elSvg('circle', { cx: cxP, cy: cyP, r: 6.5, fill: cor, stroke: '#ffffff', 'stroke-width': 1.8 }));
+          var lblX = Math.max(cfg.x0 + 46, Math.min(cfg.x0 + cfg.w - 46, cxP));
+          var lblY = cyP - 11 < cfg.y0 + 14 ? cyP + 18 : cyP - 11;
+          textoSvg(gClip, lblX, lblY, (c.valida ? 'Real: ' : 'Estranha: ') + fmtS(c.x, 2), cor, 10, 800);
         }
       });
 
@@ -224,9 +229,11 @@
       var cands = resolverCasos(m, n, q);
 
       if (outM2Card) {
+        var lhsSq = (m === 1 ? '' : m) + '<span class="m-var">x</span>' + (n === 0 ? '' : (n > 0 ? ' + ' + n : ' − ' + Math.abs(n)));
+        var rhsSq = q === 0 ? '<span class="m-var">x</span><sup>2</sup>' : '(<span class="m-var">x</span> ' + (q > 0 ? '+ ' + q : '− ' + Math.abs(q)) + ')<sup>2</sup>';
         var textos = [
           '<strong>Etapa 1 — Radical isolado:</strong><br/>' + eqTxtHtml(m, n, q) + ' &nbsp;(Condição: 2º membro ≥ 0)',
-          '<strong>Etapa 2 — Elevar ao quadrado:</strong><br/>' + m + '<span class="m-var">x</span> ' + (n >= 0 ? '+ ' + n : '− ' + Math.abs(n)) + ' = (<span class="m-var">x</span> ' + (q >= 0 ? '+ ' + q : '− ' + Math.abs(q)) + ')<sup>2</sup>',
+          '<strong>Etapa 2 — Elevar ao quadrado:</strong><br/>' + lhsSq + ' = ' + rhsSq,
           '<strong>Etapa 3 — Equação do 2º grau obtida:</strong><br/><span class="m-var">x</span><sup>2</sup> ' + (b === 0 ? '' : (b > 0 ? '+ ' + b : '− ' + Math.abs(b)) + '<span class="m-var">x</span> ') + (c === 0 ? '' : (c > 0 ? '+ ' + c : '− ' + Math.abs(c))) + ' = 0 ⇒ candidatas: ' + (cands.length ? cands.map(function (k) { return fmtS(k.x, 2); }).join(' e ') : 'nenhuma'),
           '<strong>Etapa 4 — Resultado do Scanner:</strong><br/>' + (cands.length ? cands.map(function (k) { return 'x = ' + fmtS(k.x, 2) + ': ' + (k.valida ? '<strong style="color:var(--green);">ACEITA ✓</strong>' : '<strong style="color:var(--red);">DESCARTADA ✕</strong>'); }).join(' &nbsp;|&nbsp; ') : 'S = ∅')
         ];

@@ -45,22 +45,22 @@
   function fmtNum(v, casas) {
     if (!isFinite(v)) return '—';
     var c = typeof casas === 'number' ? casas : 1;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function lerDadosTexto(txt) {
-    var partes = (txt || '').split(/[;\s]+|,(?=\s*-?\d+(?:[.,]\d+)?(?:\s|,|;|$))|\s+/);
-    // Melhor: dividir por ponto e vírgula, espaços ou vírgula quando o usuário usa vírgula como separador
-    var tokens = (txt || '').trim().split(/[;\n]+/);
-    if (tokens.length <= 1) {
-      // Se contém ponto decimal, vírgula é separador; senão, se tem várias vírgulas entre inteiros, vírgula também separa
-      if (txt.indexOf(';') !== -1) {
-        tokens = txt.split(';');
-      } else if (/\d\.\d/.test(txt) || !/,\d\s*[,;]/.test(txt)) {
-        tokens = txt.split(',');
-      } else {
-        tokens = txt.split(/\s+/);
-      }
+    var bruto = (txt || '').trim();
+    if (!bruto) return [];
+    var tokens;
+    if (/[;\n]/.test(bruto)) {
+      tokens = bruto.split(/[;\n]+/);
+    } else if (/\d,\d/.test(bruto) && /\s+/.test(bruto)) {
+      // Números decimais com vírgula separados por espaço (ex.: "1,5 3,0 4,5")
+      tokens = bruto.split(/\s+/);
+    } else if (bruto.indexOf(',') !== -1) {
+      tokens = bruto.split(',');
+    } else {
+      tokens = bruto.split(/\s+/);
     }
     var nums = [];
     tokens.forEach(function (t) {
@@ -178,10 +178,16 @@
       b += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + cor + '" stroke="' + borda + '" stroke-width="1.2" opacity="0.9"></rect>';
       var fr = total > 0 ? (item.fa / total) * 100 : 0;
       if (item.fa > 0) {
-        b += '<text x="' + cx.toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="' + (destaque ? '#6d28d9' : '#0f172a') + '">' + item.fa + ' (' + fmtNum(fr, 0) + '%)</text>';
+        var txtTop = colW < 48 ? String(item.fa) : (item.fa + ' (' + fmtNum(fr, 0) + '%)');
+        b += '<text x="' + cx.toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="' + (colW < 36 ? '8.5' : '9.5') + '" font-weight="800" fill="' + (destaque ? '#6d28d9' : '#0f172a') + '">' + txtTop + '</text>';
       }
       b += '<line x1="' + cx.toFixed(1) + '" y1="' + y0 + '" x2="' + cx.toFixed(1) + '" y2="' + (y0 + 4) + '" stroke="#334155" stroke-width="1.2"></line>';
-      b += '<text x="' + cx.toFixed(1) + '" y="' + (y0 + 16) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="' + (linhas.length > 8 ? '8.2' : '9.2') + '" font-weight="700" fill="#334155">' + item.rotuloCurto + '</text>';
+      if (linhas.length > 7) {
+        var yRot = (idx % 2 === 0) ? (y0 + 15) : (y0 + 27);
+        b += '<text x="' + cx.toFixed(1) + '" y="' + yRot + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="' + (linhas.length > 11 ? '7.4' : '8.2') + '" font-weight="700" fill="#334155">' + item.rotuloCurto + '</text>';
+      } else {
+        b += '<text x="' + cx.toFixed(1) + '" y="' + (y0 + 16) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.2" font-weight="700" fill="#334155">' + item.rotuloCurto + '</text>';
+      }
     });
     gBarras.innerHTML = b;
   }

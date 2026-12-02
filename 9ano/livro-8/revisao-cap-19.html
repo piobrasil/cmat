@@ -6,14 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Jogo, Kahoot &amp; Revisão • Capítulo 19 (Matemática financeira)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-8/revisao-cap-19.html">
 
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
-        <span aria-hidden="true">☰</span> Índice
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
 
       <div class="brand-group">
@@ -68,6 +69,29 @@
         <div class="arena-header-limpo">
           <h1 class="arena-titulo">Jogo, Kahoot &amp; Revisão • Capítulo 19</h1>
         </div>
+
+        <section>
+          <div class="arena-secao-titulo">
+            <h2>Jogo do Grupo 10 • Super Trunfo Financeiro &amp; Estatístico (2D)</h2>
+            <span class="arena-selo">Capítulos 18 e 19</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="base-card">
+              <div>
+                <span class="fase-tag ciano">Jogo de Cartas 2D • Grupo 10</span>
+                <h3 class="fase-titulo">Super Trunfo: Estatística, Lucro &amp; Juros</h3>
+                <p class="fase-desc">Vença 8 duelos de cartas analisando tabelas, gráficos, descontos sucessivos, juros simples e juros compostos.</p>
+                <div id="rev-grp10-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <a href="jogo-grupo-10.html" class="btn-arena ciano" style="flex:1;">Abrir Super Trunfo (2D) →</a>
+              </div>
+            </div>
+
+            <div id="rev-grp10-top5"></div>
+          </div>
+        </section>
 
         <section>
           <div class="arena-secao-titulo">
@@ -211,5 +235,27 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script>
+    (function () {
+      function atualizarCardJogo() {
+        if (!window.CMAT_PERFIL) return;
+        window.CMAT_PERFIL.renderizarTop5('rev-grp10-top5', 'jogo-grupo-10', {
+          titulo: 'Super Trunfo (Grupo 10)',
+          tema: 'escuro'
+        });
+        var elProg = document.getElementById('rev-grp10-progresso');
+        if (elProg) {
+          var p = window.CMAT_PERFIL.carregarPerfil();
+          var reg = p.progresso && p.progresso['jogo-grupo-10'];
+          elProg.textContent = reg
+            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' duelos • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
+            : 'Seu perfil ainda não registrou partida neste jogo.';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', atualizarCardJogo);
+      document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
+    })();
+  </script>
 </body>
 </html>

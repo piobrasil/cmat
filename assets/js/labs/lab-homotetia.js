@@ -190,7 +190,10 @@
 
   var CX = 210;
   var CY = 194;
-  var STEP = 21;
+  var HALF_SPAN = 168;
+  var RANGE = 8;
+  var STEP = HALF_SPAN / RANGE;
+  var ultimoK = 2;
 
   function byId(id) {
     return document.getElementById(id);
@@ -205,7 +208,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) r = 0;
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -214,12 +217,14 @@
     var gEixos = byId('hom-eixos');
     if (!gMalha || !gEixos) return;
 
-    var xMin = toSvgX(-8), xMax = toSvgX(8), yTop = toSvgY(8), yBot = toSvgY(-8);
+    var xMin = toSvgX(-RANGE), xMax = toSvgX(RANGE), yTop = toSvgY(RANGE), yBot = toSvgY(-RANGE);
+    var gridStep = (RANGE <= 10) ? 1 : 2;
+    var labelStep = (RANGE <= 10) ? 2 : 4;
     var mHtml = '';
-    for (var i = -8; i <= 8; i++) {
-      var x = toSvgX(i), y = toSvgY(i), prin = (i % 2 === 0);
-      mHtml += '<line x1="' + x + '" y1="' + yTop + '" x2="' + x + '" y2="' + yBot + '" stroke="' + (prin ? '#e2e8f0' : '#f1f5f9') + '" stroke-width="' + (prin ? '1' : '0.75') + '"></line>';
-      mHtml += '<line x1="' + xMin + '" y1="' + y + '" x2="' + xMax + '" y2="' + y + '" stroke="' + (prin ? '#e2e8f0' : '#f1f5f9') + '" stroke-width="' + (prin ? '1' : '0.75') + '"></line>';
+    for (var i = -RANGE; i <= RANGE; i += gridStep) {
+      var x = toSvgX(i), y = toSvgY(i), prin = (i % labelStep === 0);
+      mHtml += '<line x1="' + x.toFixed(1) + '" y1="' + yTop + '" x2="' + x.toFixed(1) + '" y2="' + yBot + '" stroke="' + (prin ? '#e2e8f0' : '#f1f5f9') + '" stroke-width="' + (prin ? '1' : '0.75') + '"></line>';
+      mHtml += '<line x1="' + xMin + '" y1="' + y.toFixed(1) + '" x2="' + xMax + '" y2="' + y.toFixed(1) + '" stroke="' + (prin ? '#e2e8f0' : '#f1f5f9') + '" stroke-width="' + (prin ? '1' : '0.75') + '"></line>';
     }
     gMalha.innerHTML = mHtml;
 
@@ -232,13 +237,13 @@
     eHtml += '<polygon points="' + CX + ',' + (yTop - 12) + ' ' + (CX - 4) + ',' + (yTop - 4) + ' ' + (CX + 4) + ',' + (yTop - 4) + '" fill="#0f172a"></polygon>';
     eHtml += '<text x="' + (CX + 8) + '" y="' + (yTop - 6) + '" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="11" font-weight="800" fill="#0f172a">y</text>';
 
-    for (var t = -8; t <= 8; t += 2) {
+    for (var t = -RANGE; t <= RANGE; t += labelStep) {
       if (t === 0) continue;
       var tx = toSvgX(t), ty = toSvgY(t), lbl = t < 0 ? ('−' + Math.abs(t)) : String(t);
-      eHtml += '<line x1="' + tx + '" y1="' + (CY - 3) + '" x2="' + tx + '" y2="' + (CY + 3) + '" stroke="#334155" stroke-width="1.2"></line>';
-      eHtml += '<line x1="' + (CX - 3) + '" y1="' + ty + '" x2="' + (CX + 3) + '" y2="' + ty + '" stroke="#334155" stroke-width="1.2"></line>';
-      eHtml += '<text x="' + tx + '" y="' + (CY + 14) + '" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.2" font-weight="700" fill="#475569">' + lbl + '</text>';
-      eHtml += '<text x="' + (CX - 7) + '" y="' + (ty + 3.2) + '" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.2" font-weight="700" fill="#475569">' + lbl + '</text>';
+      eHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (CY - 3) + '" x2="' + tx.toFixed(1) + '" y2="' + (CY + 3) + '" stroke="#334155" stroke-width="1.2"></line>';
+      eHtml += '<line x1="' + (CX - 3) + '" y1="' + ty.toFixed(1) + '" x2="' + (CX + 3) + '" y2="' + ty.toFixed(1) + '" stroke="#334155" stroke-width="1.2"></line>';
+      eHtml += '<text x="' + tx.toFixed(1) + '" y="' + (CY + 14) + '" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.2" font-weight="700" fill="#475569">' + lbl + '</text>';
+      eHtml += '<text x="' + (CX - 7) + '" y="' + (ty + 3.2).toFixed(1) + '" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.2" font-weight="700" fill="#475569">' + lbl + '</text>';
     }
     eHtml += '<text x="' + (CX - 7) + '" y="' + (CY + 13) + '" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">0</text>';
     gEixos.innerHTML = eHtml;
@@ -250,9 +255,10 @@
 
     var k = parseFloat(rng.value);
     if (Math.abs(k) < 0.01) {
-      k = 0.25;
-      rng.value = '0.25';
+      k = (ultimoK > 0) ? -0.25 : 0.25;
+      rng.value = String(k);
     }
+    ultimoK = k;
     byId('val-hom-k').textContent = fmtNum(k, 2);
 
     var img = ORIG.map(function (p) {
@@ -263,11 +269,24 @@
       };
     });
 
+    // Escala isotrópica adaptativa para manter A'B'C' e O sempre dentro do viewBox
+    var maxAbs = Math.max(8, Math.abs(ox), Math.abs(oy));
+    ORIG.concat(img).forEach(function (p) {
+      maxAbs = Math.max(maxAbs, Math.abs(p.x), Math.abs(p.y));
+    });
+    var novoRange = (maxAbs <= 8) ? 8 : Math.ceil((maxAbs + 0.5) / 2) * 2;
+    if (novoRange !== RANGE) {
+      RANGE = novoRange;
+      STEP = HALF_SPAN / RANGE;
+      desenharPlano();
+    }
+
     var sxO = toSvgX(ox);
     var syO = toSvgY(oy);
     var mostrarCompasso = byId('chk-hom-compasso') ? byId('chk-hom-compasso').checked : true;
 
-    var raiosHtml = '';
+    var xMinP = toSvgX(-RANGE), yTopP = toSvgY(RANGE), ladoP = HALF_SPAN * 2;
+    var raiosHtml = '<defs><clipPath id="clip-hom-plano"><rect x="' + (xMinP - 6) + '" y="' + (yTopP - 6) + '" width="' + (ladoP + 12) + '" height="' + (ladoP + 12) + '"></rect></clipPath></defs><g clip-path="url(#clip-hom-plano)">';
     for (var i = 0; i < 3; i++) {
       var p = ORIG[i], q = img[i];
       raiosHtml += '<line x1="' + sxO.toFixed(1) + '" y1="' + syO.toFixed(1) + '" x2="' + toSvgX(p.x).toFixed(1) + '" y2="' + toSvgY(p.y).toFixed(1) + '" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"></line>';
@@ -289,10 +308,11 @@
           var my = syO + sinalK * s * vy;
           raiosHtml += '<line x1="' + (mx - ux * 5).toFixed(1) + '" y1="' + (my - uy * 5).toFixed(1) + '" x2="' + (mx + ux * 5).toFixed(1) + '" y2="' + (my + uy * 5).toFixed(1) + '" stroke="#16a34a" stroke-width="2"></line>';
         }
-        // Arco discreto de raio OB em torno de O
+        // Arco discreto de raio OB em torno de O (recortado na área do plano)
         raiosHtml += '<circle cx="' + sxO.toFixed(1) + '" cy="' + syO.toFixed(1) + '" r="' + distPx.toFixed(1) + '" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="2 4" opacity="0.45"></circle>';
       }
     }
+    raiosHtml += '</g>';
     byId('hom-raios').innerHTML = raiosHtml;
 
     byId('hom-poly-orig').setAttribute('points', ORIG.map(function (p) { return toSvgX(p.x).toFixed(1) + ',' + toSvgY(p.y).toFixed(1); }).join(' '));
@@ -358,6 +378,11 @@
       var pt = clientParaSvg(ev);
       ox = Math.max(-4, Math.min(4, Math.round(fromSvgX(pt.x) * 2) / 2));
       oy = Math.max(-4, Math.min(4, Math.round(fromSvgY(pt.y) * 2) / 2));
+      document.querySelectorAll('.btn-hom-centro').forEach(function (b) {
+        var bx = parseFloat(b.getAttribute('data-ox'));
+        var by = parseFloat(b.getAttribute('data-oy'));
+        b.classList.toggle('ativo', Math.abs(bx - ox) < 0.01 && Math.abs(by - oy) < 0.01);
+      });
       atualizarLabHomotetia();
     }
 

@@ -30,7 +30,7 @@
       return window.CMAT.fmtBr(n, casas);
     }
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(n).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function fmtSinal(n, casas) {
@@ -225,18 +225,21 @@
       }
 
       var r1 = null, r2 = null;
+      if (delta === 0) {
+        r1 = -b / (2 * a);
+      } else if (delta > 0) {
+        var sq = Math.sqrt(delta);
+        r1 = (-b - sq) / (2 * a);
+        r2 = (-b + sq) / (2 * a);
+      }
       if (outRaizes) {
         if (delta < 0) {
           outRaizes.innerHTML = 'Como <strong>Δ &lt; 0</strong>, a parábola não cruza o eixo <span class="m-var">x</span> ⇒ <strong>S = ∅</strong> (em ℝ).';
         } else if (delta === 0) {
-          r1 = -b / (2 * a);
           outRaizes.innerHTML =
             '<strong>Raiz dupla:</strong> <span class="m-var">x</span><sub>1</sub> = <span class="m-var">x</span><sub>2</sub> = ' +
             fracaoExataHtml(-b, 2 * a) + (Math.abs(r1 - Math.round(r1)) > 1e-6 ? ' ≈ ' + fmtSinal(r1, 2) : '');
         } else {
-          var sq = Math.sqrt(delta);
-          r1 = (-b - sq) / (2 * a);
-          r2 = (-b + sq) / (2 * a);
           var sim = simplificarRadical(delta);
           if (sim.exato) {
             var xA = (-b + sim.fora) / (2 * a);
@@ -308,12 +311,15 @@
       // Raízes no eixo x
       if (delta >= 0) {
         var listaR = delta === 0 ? [r1] : [Math.min(r1, r2), Math.max(r1, r2)];
+        var proximas = listaR.length === 2 && Math.abs(listaR[1] - listaR[0]) < 1.8;
         listaR.forEach(function (rv, i) {
           if (rv >= cfg.xMin && rv <= cfg.xMax) {
             var rx = map.px(rv), ry = map.py(0);
             gClip.appendChild(elSvg('circle', { cx: rx, cy: ry, r: 6, fill: '#16a34a', stroke: '#ffffff', 'stroke-width': 1.8 }));
             var tag = delta === 0 ? 'x₁=x₂' : ('x' + (i === 0 ? '₁' : '₂'));
-            textoSvg(gClip, rx, ry - 11, tag + ' (' + fmtSinal(rv, 2) + ')', '#15803d', 10.2, 800);
+            var lblX = Math.max(cfg.x0 + 36, Math.min(cfg.x0 + cfg.w - 36, rx));
+            var lblY = (proximas && i === 1) ? (ry + 22) : (ry - 11);
+            textoSvg(gClip, lblX, lblY, tag + ' (' + fmtSinal(rv, 2) + ')', '#15803d', 10.2, 800);
           }
         });
       }
@@ -362,7 +368,9 @@
           '(<span class="m-var">x</span> + ' + metade + ')<sup>2</sup> = <strong>' + fmtSinal(N, 0) + '</strong>',
           N < 0
             ? '(<span class="m-var">x</span> + ' + metade + ')<sup>2</sup> = ' + fmtSinal(N, 0) + ' &lt; 0 ⇒ <strong style="color:var(--red);">Sem raízes reais (S = ∅)</strong>'
-            : '<span class="m-var">x</span> + ' + metade + ' = ±' + radicalHtml(N) + ' ⇒ <strong style="color:var(--green);">x = −' + metade + ' ± ' + radicalHtml(N) + '</strong>'
+            : (N === 0
+              ? '(<span class="m-var">x</span> + ' + metade + ')<sup>2</sup> = 0 ⇒ <strong style="color:var(--green);">x = −' + metade + ' (raiz dupla)</strong>'
+              : '<span class="m-var">x</span> + ' + metade + ' = ±' + radicalHtml(N) + ' ⇒ <strong style="color:var(--green);">x = −' + metade + ' ± ' + radicalHtml(N) + '</strong>')
         ];
         outM2Linha.innerHTML = linhas[et];
       }

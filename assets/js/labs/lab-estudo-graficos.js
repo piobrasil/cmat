@@ -27,7 +27,7 @@
       categorias: ['2/set', '7/set', '12/set', '27/set', '7/out'],
       dias: [0, 5, 10, 25, 35],
       valores: [24, 26, 28, 28, 35],
-      cores: ['#2563eb', '#2563eb', '#2563eb', '#2563eb', '#2563eb']
+      cores: ['#2563eb', '#0891b2', '#16a34a', '#7c3aed', '#f59e0b']
     }
   };
 
@@ -53,7 +53,7 @@
 
   function fmtNum(v, casas) {
     var c = typeof casas === 'number' ? casas : 1;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function polarParaCart(cx, cy, r, angDeg) {
@@ -114,7 +114,7 @@
       e += '<text x="' + (x0 - 7) + '" y="' + (ty + 3.5).toFixed(1) + '" text-anchor="end" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="' + (baseY > 0 && t === 0 ? '#dc2626' : '#475569') + '">' + fmtNum(vTick, 1) + '%</text>';
     }
     if (baseY > 0) {
-      e += '<text x="' + (x0 + 10) + '" y="' + (y0 - 8) + '" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">⚠ Eixo truncado em ' + fmtNum(baseY, 0) + '% (não começa em 0%)</text>';
+      e += '<text x="' + (x0 + w / 2) + '" y="' + (y0 + 34) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">⚠ Eixo truncado em ' + fmtNum(baseY, 0) + '% (não começa em 0%)</text>';
     }
     gEixos.innerHTML = e;
 
@@ -168,7 +168,7 @@
     byId('eg-malha').innerHTML = '';
     byId('eg-eixos').innerHTML = '<text x="230" y="42" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">' + cen.titulo + ' — Setores (360°)</text>';
     var soma = cen.valores.reduce(function (acc, v) { return acc + v; }, 0) || 1;
-    var cx = 175, cy = 212, r = 118;
+    var cx = 158, cy = 206, r = 110;
     var ang = 0;
     var g = '';
     cen.valores.forEach(function (v, idx) {
@@ -181,12 +181,19 @@
         g += '<text x="' + mid.x.toFixed(1) + '" y="' + (mid.y + 3).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#ffffff">' + fmtNum(deg, 0) + '°</text>';
       }
       // Legenda lateral
-      var ly = 115 + idx * 42;
-      g += '<rect x="315" y="' + ly + '" width="14" height="14" rx="3" fill="' + cen.cores[idx] + '"></rect>';
-      g += '<text x="335" y="' + (ly + 11) + '" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#0f172a">' + cen.categorias[idx] + '</text>';
-      g += '<text x="335" y="' + (ly + 24) + '" font-family="-apple-system, sans-serif" font-size="9.2" font-weight="600" fill="#475569">' + fmtNum(v, 1) + '% → ' + fmtNum(deg, 1) + '°</text>';
+      var ly = 108 + idx * 42;
+      var pctRel = frac * 100;
+      var txtSub = Math.abs(soma - 100) > 0.5
+        ? (fmtNum(v, 1) + '% (' + fmtNum(pctRel, 1) + '%) → ' + fmtNum(deg, 1) + '°')
+        : (fmtNum(v, 1) + '% → ' + fmtNum(deg, 1) + '°');
+      g += '<rect x="288" y="' + ly + '" width="13" height="13" rx="3" fill="' + cen.cores[idx] + '"></rect>';
+      g += '<text x="306" y="' + (ly + 10.5) + '" font-family="-apple-system, sans-serif" font-size="9.8" font-weight="800" fill="#0f172a">' + cen.categorias[idx] + '</text>';
+      g += '<text x="306" y="' + (ly + 23) + '" font-family="-apple-system, sans-serif" font-size="8.6" font-weight="600" fill="#475569">' + txtSub + '</text>';
       ang += deg;
     });
+    if (Math.abs(soma - 100) > 0.5) {
+      g += '<text x="230" y="356" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.6" font-weight="700" fill="#b45309">Série temporal (soma = ' + fmtNum(soma, 1) + '%): setores aplicam-se a partes de um todo (100%).</text>';
+    }
     byId('eg-grafico').innerHTML = g;
   }
 

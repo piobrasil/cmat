@@ -208,7 +208,7 @@
     if (!isFinite(n)) return '—';
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
-    if (c > 0) fix = fix.replace(/\.?0+$/, '');
+    if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     return fix.replace('.', ',');
   }
 
@@ -287,7 +287,7 @@
       }
     }
 
-    var maxBar = 280;
+    var maxBar = 370;
     var maxVal = Math.max(r1, r2, 1.2);
     var w1 = Math.max(6, Math.min(maxBar, (r1 / maxVal) * maxBar));
     var w2 = Math.max(6, Math.min(maxBar, (r2 / maxVal) * maxBar));
@@ -297,8 +297,8 @@
     byId('svg-prop-bar2').setAttribute('fill', ehProp ? '#16a34a' : '#7c3aed');
     byId('svg-prop-txt1').textContent = a + ' / ' + b + ' = ' + fmtBr(r1, 2) + ' (' + (a / g1) + ':' + (b / g1) + ')';
     byId('svg-prop-txt2').textContent = c + ' / ' + d + ' = ' + fmtBr(r2, 2) + ' (' + (c / g2) + ':' + (d / g2) + ')';
-    byId('svg-prop-ext').textContent = 'Extremos: ' + a + ' · ' + d + ' = ' + prodExt;
-    byId('svg-prop-mei').textContent = 'Meios: ' + b + ' · ' + c + ' = ' + prodMei;
+    byId('svg-prop-ext').textContent = a + ' · ' + d + ' = ' + prodExt;
+    byId('svg-prop-mei').textContent = b + ' · ' + c + ' = ' + prodMei;
 
     byId('svg-prop-badge').setAttribute('fill', ehProp ? '#f0fdf4' : '#fef2f2');
     byId('svg-prop-badge').setAttribute('stroke', ehProp ? '#86efac' : '#fecaca');
@@ -356,7 +356,7 @@
     }
 
     var r1 = d.a / d.b;
-    var w = Math.max(24, Math.min(280, (r1 / Math.max(r1, 1.5)) * 240));
+    var w = Math.max(24, Math.min(370, (r1 / Math.max(r1, 1.5)) * 340));
     byId('svg-prop-badge').setAttribute('fill', desafioResolvido ? '#f0fdf4' : '#eff6ff');
     byId('svg-prop-badge').setAttribute('stroke', desafioResolvido ? '#86efac' : '#bfdbfe');
     byId('svg-prop-badge-txt').setAttribute('fill', desafioResolvido ? '#15803d' : '#1d4ed8');
@@ -377,8 +377,8 @@
       byId('svg-prop-bar2').setAttribute('fill', '#7c3aed');
       byId('svg-prop-txt1').textContent = conhece1 ? (fmtBr(d.a, 2) + ' / ' + fmtBr(d.b, 2) + ' = ' + fmtBr(r1, 2)) : (tA + ' / ' + tB + ' = ?');
       byId('svg-prop-txt2').textContent = conhece1 ? (tC + ' / ' + tD + ' = ?') : (fmtBr(d.c, 2) + ' / ' + fmtBr(d.d, 2) + ' = ' + fmtBr(r1, 2));
-      byId('svg-prop-ext').textContent = 'Extremos: ' + tA + ' · ' + tD;
-      byId('svg-prop-mei').textContent = 'Meios: ' + tB + ' · ' + tC;
+      byId('svg-prop-ext').textContent = tA + ' · ' + tD;
+      byId('svg-prop-mei').textContent = tB + ' · ' + tC;
     }
   }
 
@@ -449,6 +449,7 @@
       var el = byId(id);
       if (el) el.addEventListener('input', function () {
         dIdealRevelado = false;
+        document.querySelectorAll('.btn-atalho-prop').forEach(function (b) { b.classList.remove('ativo'); });
         renderizarExplorar();
       });
     });

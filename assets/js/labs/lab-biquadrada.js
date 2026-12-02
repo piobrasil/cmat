@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function fmtS(n, c) {
     var v = Math.abs(n) < 1e-9 ? 0 : n;
@@ -158,7 +158,12 @@
           if (y === 0) return '• <strong>' + nome + ' = 0</strong> ⇒ x² = 0 ⇒ <span style="color:var(--purple); font-weight:700;">x = 0</span>';
           return '• <strong>' + nome + ' = ' + fmtS(y, 0) + ' &lt; 0</strong> ⇒ <span style="color:var(--red); font-weight:700;">Sem raiz real em ℝ</span>';
         }
-        outFluxo.innerHTML = '<div><strong>Substituição y = x²:</strong> (y − (' + fmtS(y1, 0) + '))(y − (' + fmtS(y2, 0) + ')) = 0</div>' + linhaY('y₁', y1) + '<br/>' + linhaY('y₂', y2);
+        function fatY(y) {
+          if (y === 0) return 'y';
+          return y > 0 ? '(y − ' + y + ')' : '(y + ' + Math.abs(y) + ')';
+        }
+        var exprY = (y1 === 0 && y2 === 0) ? 'y² = 0' : (fatY(y1) + (y1 === 0 || y2 === 0 ? ' · ' : '') + fatY(y2) + ' = 0');
+        outFluxo.innerHTML = '<div><strong>Substituição y = x²:</strong> ' + exprY + '</div>' + linhaY('y₁', y1) + '<br/>' + linhaY('y₂', y2);
       }
 
       var raizes = extrairRaizesBiq(y1, y2);
@@ -166,7 +171,8 @@
         if (raizes.length === 0) outSol.innerHTML = '<strong>Conjunto Solução:</strong> <span style="color:var(--red);">S = ∅</span> (0 raízes reais)';
         else {
           var strs = raizes.map(function (v) { return fmtS(v, 2); });
-          outSol.innerHTML = '<strong>Conjunto Solução (' + raizes.length + ' raízes):</strong> S = { ' + strs.join('; ') + ' }';
+          var plur = raizes.length === 1 ? '1 raiz' : (raizes.length + ' raízes');
+          outSol.innerHTML = '<strong>Conjunto Solução (' + plur + '):</strong> S = { ' + strs.join('; ') + ' }';
         }
       }
       desenharGrafico(y1, y2);

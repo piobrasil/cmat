@@ -259,9 +259,12 @@
     if (acertou) {
       acertos++;
       sequencia++;
+      var ancA = sxAlvo > 335 ? 'end' : 'start';
+      var dxA = sxAlvo > 335 ? -10 : 10;
+      var dyA = syAlvo < 52 ? 16 : -10;
       html += '<circle cx="' + sxAlvo + '" cy="' + syAlvo + '" r="14" fill="rgba(22, 163, 74, 0.18)"></circle>';
       html += '<circle cx="' + sxAlvo + '" cy="' + syAlvo + '" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"></circle>';
-      html += '<text x="' + (sxAlvo + 10) + '" y="' + (syAlvo - 10) + '" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#15803d">Q(' + fmtNum(alvoX) + '; ' + fmtNum(alvoY) + ') ✓</text>';
+      html += '<text x="' + (sxAlvo + dxA) + '" y="' + (syAlvo + dyA) + '" text-anchor="' + ancA + '" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#15803d">Q(' + fmtNum(alvoX) + '; ' + fmtNum(alvoY) + ') ✓</text>';
       if (elFb) {
         var inf = classificarPosicao(alvoX, alvoY);
         elFb.innerHTML = '<strong>Perfeito!</strong> Você acertou <strong>Q(' + fmtNum(alvoX) + '; ' + fmtNum(alvoY) + ')</strong> — ' + inf.local + '.';
@@ -269,13 +272,19 @@
       }
     } else {
       sequencia = 0;
+      var ancClick = sxClick > 315 ? 'end' : 'start';
+      var dxClick = sxClick > 315 ? -8 : 8;
+      var dyClick = syClick > 382 ? -10 : 14;
+      var ancAlvo = sxAlvo > 335 ? 'end' : 'start';
+      var dxAlvo = sxAlvo > 335 ? -8 : 8;
+      var dyAlvo = syAlvo < 52 ? 15 : -9;
       // Marca onde clicou e onde era o alvo
       html += '<line x1="' + sxClick + '" y1="' + syClick + '" x2="' + sxAlvo + '" y2="' + syAlvo + '" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"></line>';
       html += '<circle cx="' + sxClick + '" cy="' + syClick + '" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>';
-      html += '<text x="' + (sxClick + 8) + '" y="' + (syClick + 14) + '" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#dc2626">Seu clique (' + fmtNum(gx) + '; ' + fmtNum(gy) + ')</text>';
+      html += '<text x="' + (sxClick + dxClick) + '" y="' + (syClick + dyClick) + '" text-anchor="' + ancClick + '" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#dc2626">Seu clique (' + fmtNum(gx) + '; ' + fmtNum(gy) + ')</text>';
       html += '<circle cx="' + sxAlvo + '" cy="' + syAlvo + '" r="12" fill="rgba(37, 99, 235, 0.16)"></circle>';
       html += '<circle cx="' + sxAlvo + '" cy="' + syAlvo + '" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"></circle>';
-      html += '<text x="' + (sxAlvo + 8) + '" y="' + (syAlvo - 9) + '" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">Alvo (' + fmtNum(alvoX) + '; ' + fmtNum(alvoY) + ')</text>';
+      html += '<text x="' + (sxAlvo + dxAlvo) + '" y="' + (syAlvo + dyAlvo) + '" text-anchor="' + ancAlvo + '" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">Alvo (' + fmtNum(alvoX) + '; ' + fmtNum(alvoY) + ')</text>';
       if (elFb) {
         elFb.innerHTML = 'Você clicou em <strong>(' + fmtNum(gx) + '; ' + fmtNum(gy) + ')</strong>. O alvo era <strong>(' + fmtNum(alvoX) + '; ' + fmtNum(alvoY) + ')</strong>: x = ' + fmtNum(alvoX) + ' (horizontal) e y = ' + fmtNum(alvoY) + ' (vertical).';
         elFb.style.color = 'var(--red)';

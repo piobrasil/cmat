@@ -6,14 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Jogo, Kahoot &amp; Revisão • Capítulo 23 (Volume)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-9/revisao-cap-23.html">
 
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
-        <span aria-hidden="true">☰</span> Índice
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
 
       <div class="brand-group">
@@ -68,6 +69,29 @@
         <div class="arena-header-limpo">
           <h1 class="arena-titulo">Jogo, Kahoot &amp; Revisão • Capítulo 23</h1>
         </div>
+
+        <section>
+          <div class="arena-secao-titulo">
+            <h2>Jogo do Grupo 12 • Construtor 3D Isométrico</h2>
+            <span class="arena-selo">Capítulos 22 e 23</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="base-card">
+              <div>
+                <span class="fase-tag ciano">Jogo 3D Isométrico • Grupo 12</span>
+                <h3 class="fase-titulo">Construtor 3D Isométrico: Áreas, Volumes &amp; Vistas</h3>
+                <p class="fase-desc">Erga sua estrutura em 3D isométrico camada por camada resolvendo desafios de áreas de polígonos e círculos, volumes de prismas e cilindros e projeções ortogonais.</p>
+                <div id="rev-grp12-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <a href="jogo-grupo-12.html" class="btn-arena ciano" style="flex:1;">Abrir Construtor 3D Isométrico →</a>
+              </div>
+            </div>
+
+            <div id="rev-grp12-top5"></div>
+          </div>
+        </section>
 
         <section>
           <div class="arena-secao-titulo">
@@ -211,5 +235,27 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script>
+    (function () {
+      function atualizarCardJogo() {
+        if (!window.CMAT_PERFIL) return;
+        window.CMAT_PERFIL.renderizarTop5('rev-grp12-top5', 'jogo-grupo-12', {
+          titulo: 'Construtor 3D Isométrico (Grupo 12)',
+          tema: 'escuro'
+        });
+        var elProg = document.getElementById('rev-grp12-progresso');
+        if (elProg) {
+          var p = window.CMAT_PERFIL.carregarPerfil();
+          var reg = p.progresso && p.progresso['jogo-grupo-12'];
+          elProg.textContent = reg
+            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' blocos • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
+            : 'Seu perfil ainda não registrou partida neste jogo.';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', atualizarCardJogo);
+      document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
+    })();
+  </script>
 </body>
 </html>

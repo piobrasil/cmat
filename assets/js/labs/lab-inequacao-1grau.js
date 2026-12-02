@@ -20,7 +20,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -219,8 +219,9 @@
       }
       if (Math.abs(x0) <= LIM) {
         var srx = toSvgX(x0);
+        var lblX0 = Math.max(66, Math.min(394, srx));
         pHtml += '<circle cx="' + srx.toFixed(1) + '" cy="' + CY + '" r="6" fill="' + (inclusa ? '#2563eb' : '#ffffff') + '" stroke="#2563eb" stroke-width="2.5"></circle>';
-        pHtml += '<text x="' + srx.toFixed(1) + '" y="' + (CY + 24) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">x₀ = ' + fmtNum(x0, 2) + '</text>';
+        pHtml += '<text x="' + lblX0.toFixed(1) + '" y="' + (CY + 24) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">x₀ = ' + fmtNum(x0, 2) + '</text>';
       }
       gPontos.innerHTML = pHtml;
     }

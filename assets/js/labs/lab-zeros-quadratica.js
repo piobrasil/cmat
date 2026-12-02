@@ -21,7 +21,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -101,7 +101,8 @@
 
     var a = parseFloat(rngA.value);
     if (Math.abs(a) < 0.05) {
-      a = ultimoSinalA > 0 ? 0.5 : -0.5;
+      a = ultimoSinalA > 0 ? -0.5 : 0.5;
+      ultimoSinalA = a > 0 ? 1 : -1;
       rngA.value = String(a);
     } else {
       ultimoSinalA = a > 0 ? 1 : -1;
@@ -144,17 +145,19 @@
         raizes.forEach(function (rx, idx) {
           if (rx >= X_MIN && rx <= X_MAX) {
             var srx = toSvgX(rx);
+            var lblX = Math.max(58, Math.min(402, srx));
             var dyLbl = idx === 0 ? -10 : 17;
             pHtml += '<circle cx="' + srx.toFixed(1) + '" cy="' + CY + '" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2"></circle>';
-            pHtml += '<text x="' + srx.toFixed(1) + '" y="' + (CY + dyLbl) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#15803d">x' + (idx + 1) + ' = ' + fmtNum(rx, 2) + '</text>';
+            pHtml += '<text x="' + lblX.toFixed(1) + '" y="' + (CY + dyLbl) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#15803d">x' + (idx + 1) + ' = ' + fmtNum(rx, 2) + '</text>';
           }
         });
       } else if (Math.abs(delta) <= 0.0001) {
         var rx0 = -b / (2 * a);
         if (rx0 >= X_MIN && rx0 <= X_MAX) {
           var srx0 = toSvgX(rx0);
+          var lblX0 = Math.max(76, Math.min(384, srx0));
           pHtml += '<circle cx="' + srx0.toFixed(1) + '" cy="' + CY + '" r="6.5" fill="#d97706" stroke="#ffffff" stroke-width="2"></circle>';
-          pHtml += '<text x="' + srx0.toFixed(1) + '" y="' + (a > 0 ? (CY + 18) : (CY - 11)) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.4" font-weight="800" fill="#b45309">x₁ = x₂ = ' + fmtNum(rx0, 2) + '</text>';
+          pHtml += '<text x="' + lblX0.toFixed(1) + '" y="' + (a > 0 ? (CY + 18) : (CY - 11)) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.4" font-weight="800" fill="#b45309">x₁ = x₂ = ' + fmtNum(rx0, 2) + '</text>';
         }
       }
       gPontos.innerHTML = pHtml;

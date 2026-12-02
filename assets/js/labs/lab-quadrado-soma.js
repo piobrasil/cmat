@@ -266,12 +266,14 @@
     if (rngA) {
       rngA.addEventListener('input', function () {
         estado.a = parseFloat(rngA.value);
+        btnsAtalho.forEach(function (b) { b.classList.remove('ativo'); });
         render();
       });
     }
     if (rngB) {
       rngB.addEventListener('input', function () {
         estado.b = parseFloat(rngB.value);
+        btnsAtalho.forEach(function (b) { b.classList.remove('ativo'); });
         render();
       });
     }

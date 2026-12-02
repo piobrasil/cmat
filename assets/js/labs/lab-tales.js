@@ -207,7 +207,7 @@
 
   function fmtBr(n, casas) {
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(n).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function desenharMalha() {
@@ -248,16 +248,8 @@
     var xCentroU = (disp === 'cruzadas') ? 240 : 310;
     var yRef = (disp === 'cruzadas') ? yB : 170;
 
-    // Em cruzadas garantimos ângulos opostos bem visíveis se estiverem muito próximos
-    var efAngT = angT;
-    var efAngU = angU;
-    if (disp === 'cruzadas' && Math.abs(efAngT - efAngU) < 20) {
-      efAngT = 26;
-      efAngU = -26;
-    }
-
-    var radT = (efAngT * Math.PI) / 180;
-    var radU = (efAngU * Math.PI) / 180;
+    var radT = (angT * Math.PI) / 180;
+    var radU = (angU * Math.PI) / 180;
     var tanT = Math.tan(radT);
     var tanU = Math.tan(radU);
 
@@ -273,17 +265,21 @@
     var trHtml = '';
     trHtml += '<line x1="' + tTopX.toFixed(1) + '" y1="28" x2="' + tBotX.toFixed(1) + '" y2="312" stroke="#7c3aed" stroke-width="2.3"></line>';
     trHtml += '<line x1="' + uTopX.toFixed(1) + '" y1="28" x2="' + uBotX.toFixed(1) + '" y2="312" stroke="#16a34a" stroke-width="2.3"></line>';
-    trHtml += '<text x="' + (tTopX - 10).toFixed(1) + '" y="36" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="12" font-weight="800" fill="#6d28d9">t</text>';
-    trHtml += '<text x="' + (uTopX + 8).toFixed(1) + '" y="36" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="12" font-weight="800" fill="#15803d">u</text>';
+    var tTopLblDx = (tTopX <= uTopX) ? -12 : 12;
+    var uTopLblDx = (uTopX >= tTopX) ? 12 : -12;
+    trHtml += '<text x="' + (tTopX + tTopLblDx).toFixed(1) + '" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="12" font-weight="800" fill="#6d28d9">t</text>';
+    trHtml += '<text x="' + (uTopX + uTopLblDx).toFixed(1) + '" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="12" font-weight="800" fill="#15803d">u</text>';
     byId('tales-transversais').innerHTML = trHtml;
 
+    var xA = xNaLinha(xCentroT, tanT, yA), xB = xNaLinha(xCentroT, tanT, yB), xC = xNaLinha(xCentroT, tanT, yC);
+    var xD = xNaLinha(xCentroU, tanU, yA), xE = xNaLinha(xCentroU, tanU, yB), xF = xNaLinha(xCentroU, tanU, yC);
     var pts = [
-      { nome: 'A', x: xNaLinha(xCentroT, tanT, yA), y: yA, cor: '#7c3aed', dx: -14 },
-      { nome: 'B', x: xNaLinha(xCentroT, tanT, yB), y: yB, cor: '#7c3aed', dx: -16 },
-      { nome: 'C', x: xNaLinha(xCentroT, tanT, yC), y: yC, cor: '#7c3aed', dx: -14 },
-      { nome: 'D', x: xNaLinha(xCentroU, tanU, yA), y: yA, cor: '#16a34a', dx: 14 },
-      { nome: 'E', x: xNaLinha(xCentroU, tanU, yB), y: yB, cor: '#16a34a', dx: 16 },
-      { nome: 'F', x: xNaLinha(xCentroU, tanU, yC), y: yC, cor: '#16a34a', dx: 14 }
+      { nome: 'A', x: xA, y: yA, cor: '#7c3aed', dx: (xA <= xD) ? -14 : 14 },
+      { nome: 'B', x: xB, y: yB, cor: '#7c3aed', dx: -16 },
+      { nome: 'C', x: xC, y: yC, cor: '#7c3aed', dx: (xC <= xF) ? -14 : 14 },
+      { nome: 'D', x: xD, y: yA, cor: '#16a34a', dx: (xD >= xA) ? 14 : -14 },
+      { nome: 'E', x: xE, y: yB, cor: '#16a34a', dx: 16 },
+      { nome: 'F', x: xF, y: yC, cor: '#16a34a', dx: (xF >= xC) ? 14 : -14 }
     ];
 
     var ptHtml = '';
@@ -292,13 +288,19 @@
       ptHtml += '<text x="' + (p.x + p.dx).toFixed(1) + '" y="' + (p.y - 6).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="11" font-weight="800" fill="' + p.cor + '">' + p.nome + '</text>';
     });
 
-    var mABx = (pts[0].x + pts[1].x) / 2 - 22;
+    // Posiciona rótulos sempre pelo lado externo de cada transversal (inclusive abaixo do X)
+    var midABx = (pts[0].x + pts[1].x) / 2;
+    var midDEx = (pts[3].x + pts[4].x) / 2;
+    var midBCx = (pts[1].x + pts[2].x) / 2;
+    var midEFx = (pts[4].x + pts[5].x) / 2;
+
+    var mABx = midABx + (midABx <= midDEx ? -24 : 24);
     var mABy = (pts[0].y + pts[1].y) / 2 + 4;
-    var mBCx = (pts[1].x + pts[2].x) / 2 - 22;
+    var mBCx = midBCx + (midBCx <= midEFx ? -24 : 24);
     var mBCy = (pts[1].y + pts[2].y) / 2 + 4;
-    var mDEx = (pts[3].x + pts[4].x) / 2 + 24;
+    var mDEx = midDEx + (midDEx >= midABx ? 24 : -24);
     var mDEy = (pts[3].y + pts[4].y) / 2 + 4;
-    var mEFx = (pts[4].x + pts[5].x) / 2 + 24;
+    var mEFx = midEFx + (midEFx >= midBCx ? 24 : -24);
     var mEFy = (pts[4].y + pts[5].y) / 2 + 4;
 
     function desenharRotulo(x, y, txt, cor) {
@@ -320,26 +322,29 @@
   }
 
   function renderizarExplorar() {
-    var posB = parseFloat(byId('rng-tales-b').value);
-    var angT = parseFloat(byId('rng-tales-t').value);
-    var angU = parseFloat(byId('rng-tales-u').value);
+    var rB = byId('rng-tales-b');
+    var rT = byId('rng-tales-t');
+    var rU = byId('rng-tales-u');
+    var posB = parseFloat(rB.value);
+    var angT = parseFloat(rT.value);
+    var angU = parseFloat(rU.value);
+
+    // No modo cruzadas, manter separação angular mínima sincronizada com os próprios sliders
+    if (dispAtual === 'cruzadas' && Math.abs(angT - angU) < 12) {
+      angU = (angT >= 0) ? Math.max(-32, angT - 16) : Math.min(32, angT + 16);
+      rU.value = String(angU);
+    }
 
     byId('val-tales-b').textContent = fmtBr(posB, 1);
     byId('val-tales-t').textContent = (angT < 0 ? '−' + Math.abs(angT) : String(angT)) + '°';
     byId('val-tales-u').textContent = (angU < 0 ? '−' + Math.abs(angU) : String(angU)) + '°';
 
-    var efAngT = angT, efAngU = angU;
-    if (dispAtual === 'cruzadas' && Math.abs(efAngT - efAngU) < 20) {
-      efAngT = 26;
-      efAngU = -26;
-    }
-
     var h1 = posB;
     var h2 = 10 - posB;
-    var lenAB = h1 / Math.cos((efAngT * Math.PI) / 180);
-    var lenBC = h2 / Math.cos((efAngT * Math.PI) / 180);
-    var lenDE = h1 / Math.cos((efAngU * Math.PI) / 180);
-    var lenEF = h2 / Math.cos((efAngU * Math.PI) / 180);
+    var lenAB = h1 / Math.cos((angT * Math.PI) / 180);
+    var lenBC = h2 / Math.cos((angT * Math.PI) / 180);
+    var lenDE = h1 / Math.cos((angU * Math.PI) / 180);
+    var lenEF = h2 / Math.cos((angU * Math.PI) / 180);
     var lenAC = lenAB + lenBC;
     var lenDF = lenDE + lenEF;
 
@@ -478,13 +483,24 @@
       btn.addEventListener('click', function () {
         dispAtual = btn.getAttribute('data-disp');
         document.querySelectorAll('.btn-tales-disp').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+        if (dispAtual === 'cruzadas') {
+          var tVal = parseFloat(byId('rng-tales-t').value);
+          var uVal = parseFloat(byId('rng-tales-u').value);
+          if (Math.abs(tVal - uVal) < 16) {
+            byId('rng-tales-t').value = '26';
+            byId('rng-tales-u').value = '-26';
+          }
+        }
         renderizarExplorar();
       });
     });
 
     ['rng-tales-b', 'rng-tales-t', 'rng-tales-u'].forEach(function (id) {
       var el = byId(id);
-      if (el) el.addEventListener('input', renderizarExplorar);
+      if (el) el.addEventListener('input', function () {
+        document.querySelectorAll('.btn-tales-preset').forEach(function (b) { b.classList.remove('ativo'); });
+        renderizarExplorar();
+      });
     });
 
     document.querySelectorAll('.btn-tales-preset').forEach(function (btn) {

@@ -10,6 +10,8 @@
   var opNot = 'mul';
   var mantissaAtual = 4.3;
   var expoenteAtual = 5;
+  var sinalAtual = '';
+  var ehZeroAtual = false;
   var contextoAtual = 'Exemplo do livro: 430 000';
   var desafioNotInstancia = null;
 
@@ -221,7 +223,7 @@
     if (!isFinite(n)) return '—';
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
-    if (c > 0) fix = fix.replace(/\.?0+$/, '');
+    if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     return fix.replace('.', ',');
   }
 
@@ -250,7 +252,7 @@
 
   /* Converte a * 10^n para forma decimal exata em PT-BR usando aritmética de dígitos */
   function expandirDecimal(a, n) {
-    var fix = Number(a).toFixed(4).replace(/\.?0+$/, '');
+    var fix = Number(a).toFixed(4).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     var partes = fix.split('.');
     var inteiro = partes[0];
     var frac = partes[1] || '';
@@ -322,19 +324,34 @@
   function atualizarLabNotacao() {
     var a = mantissaAtual;
     var n = expoenteAtual;
+    var marc = byId('svg-not-marcador');
 
     var elValA = byId('val-not-a');
     var elValN = byId('val-not-n');
     if (elValA) elValA.textContent = fmtBr(a, 2);
     if (elValN) elValN.textContent = (n < 0 ? '−' + Math.abs(n) : String(n));
 
+    if (ehZeroAtual) {
+      if (byId('not-forma-cientifica')) byId('not-forma-cientifica').innerHTML = '<span>0</span>';
+      if (byId('not-contexto')) byId('not-contexto').textContent = contextoAtual ? ('Referência: ' + contextoAtual) : 'Valor nulo';
+      if (byId('not-forma-decimal')) byId('not-forma-decimal').innerHTML = '<strong>Forma decimal:</strong> 0';
+      if (byId('not-deslocamento')) byId('not-deslocamento').innerHTML = '<strong>Observação:</strong> O número 0 não possui escrita em notação científica (1 ≤ a &lt; 10).';
+      if (byId('not-condicao')) byId('not-condicao').textContent = 'Escala logarítmica indisponível para 0 (log₁₀(0) não existe).';
+      if (byId('svg-not-regra-1')) byId('svg-not-regra-1').textContent = 'Resultado nulo (0): as duas parcelas se cancelaram.';
+      if (byId('svg-not-regra-2')) byId('svg-not-regra-2').textContent = 'O zero não pode ser escrito na forma a · 10ⁿ com 1 ≤ a < 10.';
+      if (byId('svg-not-regra-3')) byId('svg-not-regra-3').textContent = 'Altere um dos valores para visualizar o resultado na escala.';
+      if (marc) marc.style.display = 'none';
+      return;
+    }
+    if (marc) marc.style.display = 'block';
+
     var aStr = fmtBr(a, 3);
     var nStr = (n < 0 ? '−' + Math.abs(n) : String(n));
-    var decimalExp = expandirDecimal(a, n);
+    var decimalExp = sinalAtual + expandirDecimal(a, n);
 
     var elCient = byId('not-forma-cientifica');
     if (elCient) {
-      elCient.innerHTML = '<span>' + aStr + ' · 10<sup>' + nStr + '</sup></span>';
+      elCient.innerHTML = '<span>' + sinalAtual + aStr + ' · 10<sup>' + nStr + '</sup></span>';
     }
 
     var elCtx = byId('not-contexto');
@@ -352,18 +369,18 @@
     var textoDesl2 = '';
     var textoDesl3 = '';
     if (n > 0) {
-      textoDesl1 = 'Número grande (≥ 10): expoente positivo (+' + n + ').';
-      textoDesl2 = 'Da forma decimal para científica: vírgula anda ' + n + (n === 1 ? ' casa' : ' casas') + ' para a esquerda.';
-      textoDesl3 = 'Da científica para decimal: multiplique por 10' + paraSobrescrito(n) + ' (vírgula ' + n + (n === 1 ? ' casa' : ' casas') + ' à direita).';
+      textoDesl1 = 'Número grande (|x| ≥ 10): expoente positivo (+' + n + ').';
+      textoDesl2 = 'Decimal → científica: vírgula anda ' + n + (n === 1 ? ' casa' : ' casas') + ' para a esquerda.';
+      textoDesl3 = 'Científica → decimal: × 10' + paraSobrescrito(n) + ' (vírgula ' + n + (n === 1 ? ' casa' : ' casas') + ' à direita).';
     } else if (n < 0) {
       var absN = Math.abs(n);
-      textoDesl1 = 'Número pequeno (entre 0 e 1): expoente negativo (−' + absN + ').';
-      textoDesl2 = 'Da forma decimal para científica: vírgula anda ' + absN + (absN === 1 ? ' casa' : ' casas') + ' para a direita.';
-      textoDesl3 = 'Da científica para decimal: divida por 10' + paraSobrescrito(absN) + ' (vírgula ' + absN + (absN === 1 ? ' casa' : ' casas') + ' à esquerda).';
+      textoDesl1 = 'Número pequeno (0 < |x| < 1): expoente negativo (−' + absN + ').';
+      textoDesl2 = 'Decimal → científica: vírgula anda ' + absN + (absN === 1 ? ' casa' : ' casas') + ' para a direita.';
+      textoDesl3 = 'Científica → decimal: ÷ 10' + paraSobrescrito(absN) + ' (vírgula ' + absN + (absN === 1 ? ' casa' : ' casas') + ' à esquerda).';
     } else {
       textoDesl1 = 'Expoente nulo (n = 0): 10⁰ = 1.';
-      textoDesl2 = 'A vírgula não se desloca: o número já está no intervalo 1 ≤ a < 10.';
-      textoDesl3 = 'Forma científica e forma decimal têm exatamente o mesmo valor (' + aStr + ').';
+      textoDesl2 = 'A vírgula não se desloca: 1 ≤ |a| < 10.';
+      textoDesl3 = 'Forma científica e forma decimal coincidem (' + sinalAtual + aStr + ').';
     }
 
     if (elDesl) {
@@ -411,7 +428,7 @@
       ponto.setAttribute('fill', cor);
     }
 
-    var pillW = (foraEsq || foraDir) ? 182 : 146;
+    var pillW = (foraEsq || foraDir) ? 186 : 152;
     var pillX = Math.max(24, Math.min(436 - pillW, px - pillW / 2));
     if (pill) {
       pill.setAttribute('x', pillX.toFixed(1));
@@ -422,7 +439,7 @@
     if (pillTxt) {
       pillTxt.setAttribute('x', (pillX + pillW / 2).toFixed(1));
       pillTxt.setAttribute('fill', cor);
-      var rotulo = aStr + ' · 10' + paraSobrescrito(n);
+      var rotulo = sinalAtual + aStr + ' · 10' + paraSobrescrito(n);
       if (foraEsq) rotulo = '← ' + rotulo + ' (< 10⁻¹²)';
       if (foraDir) rotulo = rotulo + ' (> 10¹²) →';
       pillTxt.textContent = rotulo;
@@ -466,7 +483,13 @@
     }
 
     mantissaAtual = Math.round(mant * 1000) / 1000;
+    if (mantissaAtual >= 10) {
+      mantissaAtual = mantissaAtual / 10;
+      exp += 1;
+    }
     expoenteAtual = exp;
+    sinalAtual = '';
+    ehZeroAtual = false;
     contextoAtual = 'Conversão digitada pelo aluno';
 
     var rngA = byId('rng-not-a');
@@ -516,8 +539,8 @@
     // Normalizar para 1 <= a < 10
     if (Math.abs(brutoA) < 1e-12) {
       byId('not-op-passos').innerHTML = passos + '<br/><strong style="color:var(--green);">Resultado exato: 0</strong>';
-      mantissaAtual = 1;
-      expoenteAtual = 0;
+      ehZeroAtual = true;
+      sinalAtual = '';
       contextoAtual = 'Resultado igual a zero';
       atualizarLabNotacao();
       return;
@@ -530,16 +553,20 @@
     var normN = brutoN + shift;
     if (normA >= 10) { normA /= 10; normN += 1; }
     if (normA < 1) { normA *= 10; normN -= 1; }
+    normA = Math.round(normA * 1000) / 1000;
+    if (normA >= 10) { normA /= 10; normN += 1; }
 
-    var ajusteTxt = (shift !== 0)
+    var ajusteTxt = (normN !== brutoN)
       ? ('<br/><strong style="color:var(--green);">3) Ajuste da mantissa (1 ≤ a &lt; 10):</strong> ' + sinal + fmtBr(normA, 3) + ' · 10<sup>' + (normN < 0 ? '−' + Math.abs(normN) : normN) + '</sup>')
       : ('<br/><strong style="color:var(--green);">3) Já está na forma padrão:</strong> ' + sinal + fmtBr(normA, 3) + ' · 10<sup>' + (normN < 0 ? '−' + Math.abs(normN) : normN) + '</sup>');
 
     byId('not-op-passos').innerHTML = passos + ajusteTxt;
 
-    mantissaAtual = Math.round(normA * 1000) / 1000;
+    mantissaAtual = normA;
     expoenteAtual = normN;
-    contextoAtual = 'Resultado da operação (' + (sinal ? 'valor negativo em módulo na escala' : 'forma padrão') + ')';
+    sinalAtual = sinal;
+    ehZeroAtual = false;
+    contextoAtual = 'Resultado da operação (' + (sinal ? 'valor negativo — módulo na escala' : 'forma padrão') + ')';
     atualizarLabNotacao();
   }
 
@@ -577,6 +604,8 @@
                 if (q && q.visual) {
                   mantissaAtual = q.visual.a;
                   expoenteAtual = q.visual.n;
+                  sinalAtual = '';
+                  ehZeroAtual = false;
                   contextoAtual = q.visual.ctx || 'Referência da questão';
                   atualizarLabNotacao();
                 }
@@ -591,6 +620,8 @@
         } else {
           mantissaAtual = parseFloat(rngA.value);
           expoenteAtual = parseInt(rngN.value, 10);
+          sinalAtual = '';
+          ehZeroAtual = false;
           contextoAtual = '';
           atualizarLabNotacao();
         }
@@ -612,12 +643,16 @@
 
     rngA.addEventListener('input', function () {
       mantissaAtual = parseFloat(rngA.value);
+      sinalAtual = '';
+      ehZeroAtual = false;
       contextoAtual = '';
       atualizarLabNotacao();
     });
 
     rngN.addEventListener('input', function () {
       expoenteAtual = parseInt(rngN.value, 10);
+      sinalAtual = '';
+      ehZeroAtual = false;
       contextoAtual = '';
       atualizarLabNotacao();
     });
@@ -630,6 +665,8 @@
         if (isFinite(a) && isFinite(n)) {
           mantissaAtual = a;
           expoenteAtual = n;
+          sinalAtual = '';
+          ehZeroAtual = false;
           contextoAtual = nome;
           rngA.value = Math.min(9.99, Math.max(1, a)).toFixed(2);
           rngN.value = Math.max(-12, Math.min(12, n));

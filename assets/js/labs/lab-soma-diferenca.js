@@ -202,13 +202,13 @@
 
         gCena.appendChild(elSvg('line', { x1: ox, y1: oy + wDiff + 18, x2: ox + wa + wb, y2: oy + wDiff + 18, stroke: '#0f172a', 'stroke-width': 1.6 }));
         gCena.appendChild(elSvg('text', {
-          x: ox + (wa + wb) / 2, y: oy + wDiff + 34, 'text-anchor': 'middle',
+          x: 220, y: oy + wDiff + 34, 'text-anchor': 'middle',
           'font-family': "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           'font-size': 12, 'font-weight': 800, fill: '#0f172a'
         }, 'Base final: a + b = ' + fmt(a + b) + '   |   Altura: a − b = ' + fmt(a - b)));
       } else {
         gCena.appendChild(elSvg('text', {
-          x: ox + wa / 2, y: oy + wa + 26, 'text-anchor': 'middle',
+          x: 220, y: oy + wa + 26, 'text-anchor': 'middle',
           'font-family': "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           'font-size': 11.8, 'font-weight': 700, fill: '#475569'
         }, 'Área restante após retirar b²: ' + fmt(a * a) + ' − ' + fmt(b * b) + ' = ' + fmt(a * a - b * b)));
@@ -266,17 +266,23 @@
     if (rngA) {
       rngA.addEventListener('input', function () {
         estado.a = parseFloat(rngA.value);
+        btnsAtalho.forEach(function (b) { b.classList.remove('ativo'); });
         render();
       });
     }
     if (rngB) {
       rngB.addEventListener('input', function () {
         estado.b = parseFloat(rngB.value);
+        btnsAtalho.forEach(function (b) { b.classList.remove('ativo'); });
         render();
       });
     }
     if (rngT) {
       rngT.addEventListener('input', function () {
+        if (estado.animId) {
+          cancelAnimationFrame(estado.animId);
+          estado.animId = null;
+        }
         estado.t = parseFloat(rngT.value) / 100;
         render();
       });

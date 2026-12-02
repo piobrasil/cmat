@@ -205,7 +205,7 @@
     if (!isFinite(n)) return '—';
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
-    if (c > 0) fix = fix.replace(/\.?0+$/, '');
+    if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     return fix.replace('.', ',');
   }
 

@@ -34,7 +34,7 @@
 
   function fmtNum(v, casas) {
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function fmtProb(num, den) {
@@ -100,7 +100,14 @@
     });
     g.innerHTML = html;
 
-    var etapaTxt = estado.sorteios.length === 0 ? 'Antes do 1º sorteio' : ('Após 1º sorteio (' + (estado.sorteios[0] === 'V' ? 'Vermelha' : 'Azul') + ')');
+    var etapaTxt;
+    if (estado.sorteios.length === 0) {
+      etapaTxt = 'Antes do 1º sorteio';
+    } else if (estado.sorteios.length === 1) {
+      etapaTxt = 'Após 1º sorteio (' + (estado.sorteios[0] === 'V' ? 'Vermelha' : 'Azul') + ')';
+    } else {
+      etapaTxt = 'Após 2º sorteio (' + (estado.sorteios[0] === 'V' ? 'Vermelha' : 'Azul') + ' e ' + (estado.sorteios[1] === 'V' ? 'Vermelha' : 'Azul') + ')';
+    }
     byId('pr-resultado').innerHTML =
       '<strong>' + etapaTxt + ':</strong> n(U) = ' + totRest + ' bolas (' + vRest + ' vermelhas e ' + aRest + ' azuis)<br/>' +
       '• P(Vermelha) = <strong>' + fmtProb(vRest, totRest) + '</strong><br/>' +
@@ -166,7 +173,15 @@
     var x0 = 66, y0 = 328, w = 360, h = 258;
     var yTop = y0 - h;
     var tot = estado.totalLancamentos;
-    var yMaxPct = 40;
+    var maxObsPct = 0;
+    if (tot > 0) {
+      for (var k = 0; k < 6; k++) {
+        var pObs = (estado.contagens[k] / tot) * 100;
+        if (pObs > maxObsPct) maxObsPct = pObs;
+      }
+    }
+    var yMaxPct = maxObsPct <= 36 ? 40 : (maxObsPct <= 55 ? 60 : (maxObsPct <= 75 ? 80 : 100));
+    var passoPct = yMaxPct <= 40 ? 10 : 20;
 
     var html = '';
     for (var s = 0; s <= 8; s++) {
@@ -175,9 +190,9 @@
     }
     html += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w + 8) + '" y2="' + y0 + '" stroke="#0f172a" stroke-width="1.8"></line>';
     html += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (yTop - 10) + '" stroke="#0f172a" stroke-width="1.8"></line>';
-    html += '<text x="' + (x0 + 8) + '" y="' + (yTop - 12) + '" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#0f172a">Frequência Relativa (%) × Teórica (16,7%) — N = ' + tot + '</text>';
+    html += '<text x="' + (x0 + 8) + '" y="' + (yTop - 16) + '" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#0f172a">Frequência Relativa (%) × Teórica (16,7%) — N = ' + tot + '</text>';
 
-    for (var tv = 0; tv <= yMaxPct; tv += 10) {
+    for (var tv = 0; tv <= yMaxPct; tv += passoPct) {
       var ty = y0 - (tv / yMaxPct) * h;
       html += '<line x1="' + (x0 - 4) + '" y1="' + ty.toFixed(1) + '" x2="' + x0 + '" y2="' + ty.toFixed(1) + '" stroke="#334155" stroke-width="1.2"></line>';
       html += '<text x="' + (x0 - 7) + '" y="' + (ty + 3.5).toFixed(1) + '" text-anchor="end" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#475569">' + tv + '%</text>';

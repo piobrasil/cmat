@@ -21,7 +21,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -101,7 +101,8 @@
 
     var a = parseFloat(rngA.value);
     if (Math.abs(a) < 0.05) {
-      a = ultimoSinalA > 0 ? 0.5 : -0.5;
+      a = ultimoSinalA > 0 ? -0.5 : 0.5;
+      ultimoSinalA = a > 0 ? 1 : -1;
       rngA.value = String(a);
     } else {
       ultimoSinalA = a > 0 ? 1 : -1;
@@ -172,10 +173,13 @@
       if (xv >= X_MIN && xv <= X_MAX && yv >= Y_MIN && yv <= Y_MAX) {
         var sxV = toSvgX(xv);
         var syV = toSvgY(yv);
+        var lblVX = Math.max(76, Math.min(384, sxV));
+        var dyV = a > 0 ? 18 : -11;
+        if (syV + dyV > 406) dyV = -12;
+        if (syV + dyV < 24) dyV = 18;
         pHtml += '<circle cx="' + sxV.toFixed(1) + '" cy="' + syV.toFixed(1) + '" r="11" fill="rgba(220, 38, 38, 0.16)"></circle>';
         pHtml += '<circle cx="' + sxV.toFixed(1) + '" cy="' + syV.toFixed(1) + '" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"></circle>';
-        var dyV = a > 0 ? 18 : -11;
-        pHtml += '<text x="' + sxV.toFixed(1) + '" y="' + (syV + dyV).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">V(' + fmtNum(xv, 2) + '; ' + fmtNum(yv, 2) + ')</text>';
+        pHtml += '<text x="' + lblVX.toFixed(1) + '" y="' + (syV + dyV).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">V(' + fmtNum(xv, 2) + '; ' + fmtNum(yv, 2) + ')</text>';
       }
       gPontos.innerHTML = pHtml;
     }

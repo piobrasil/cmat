@@ -194,7 +194,7 @@
     if (!isFinite(n)) return '—';
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
-    if (c > 0) fix = fix.replace(/\.?0+$/, '');
+    if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     return fix.replace('.', ',');
   }
 
@@ -307,6 +307,7 @@
     ajustarBarra('svg-bar-v2', 'svg-lbl-v2', v2);
 
     var yRefV0 = toY(v0);
+    var yV2 = toY(v2);
     var refLine = byId('svg-ref-v0');
     var refTxt = byId('svg-ref-v0-txt');
     if (refLine) {
@@ -314,7 +315,10 @@
       refLine.setAttribute('y2', yRefV0.toFixed(1));
     }
     if (refTxt) {
-      refTxt.setAttribute('y', Math.max(22, yRefV0 - 5).toFixed(1));
+      var colideV2 = Math.abs(yRefV0 - yV2) < 22;
+      var yRefLbl = colideV2 ? Math.min(baseY - 4, yRefV0 + 12) : Math.max(22, yRefV0 - 5);
+      refTxt.setAttribute('x', '442');
+      refTxt.setAttribute('y', yRefLbl.toFixed(1));
     }
 
     var b1 = byId('svg-bar-v1');
@@ -400,6 +404,7 @@
         var tmpOp = op1;
         op1 = op2;
         op2 = tmpOp;
+        document.querySelectorAll('.btn-atalho-pct').forEach(function (b) { b.classList.remove('ativo'); });
         atualizarBotoesOp();
         atualizarLabPorcentagem();
         if (window.CMAT) window.CMAT.mostrarAviso('Ordem invertida! Observe que V₁ muda, mas o valor final V₂ permanece idêntico (f₁ · f₂ = f₂ · f₁).');

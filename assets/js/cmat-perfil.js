@@ -8,7 +8,8 @@
 
   var CHAVE_PERFIL = 'cmat_perfil_v1';
   var CHAVE_RANKINGS = 'cmat_rankings_v1';
-  var URL_RANKING_REMOTO = ''; // Opcional: URL /exec de scripts/apps-script-ranking.gs
+  var URL_RANKING_REMOTO = 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
+  var cacheSyncRemoto = {}; // { atividadeId: timestampUltimoFetch }
 
   var TITULOS = [
     'Explorador', 'Piloto', 'Mestre', 'Guardião', 'Estrategista', 'Navegador',
@@ -425,7 +426,14 @@
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ acao: 'registrar', atividade: atividadeId, registro: registro })
-      }).catch(function () {});
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (dados) {
+          if (dados && dados.ok) {
+            mesclarRankingRemoto(atividadeId, dados.geral || dados.top5);
+          }
+        })
+        .catch(function () {});
     }
 
     return {
@@ -434,6 +442,41 @@
       top5: rankings[atividadeId].slice(0, 5),
       perfil: perfil
     };
+  }
+
+  function mesclarRankingRemoto(atividadeId, listaRemota) {
+    if (!Array.isArray(listaRemota) || !listaRemota.length) return false;
+    var rankings = lerRankings();
+    var local = Array.isArray(rankings[atividadeId]) ? rankings[atividadeId] : [];
+    var mapa = {};
+    local.concat(listaRemota).forEach(function (item) {
+      if (!item || !item.nome) return;
+      var chave = item.nome + '|' + (item.turma || '');
+      var prev = mapa[chave];
+      if (!prev || (item.pontos || 0) > (prev.pontos || 0) ||
+          ((item.pontos || 0) === (prev.pontos || 0) && (item.acertos || 0) > (prev.acertos || 0))) {
+        mapa[chave] = item;
+      }
+    });
+    var mesclada = ordenarRegistros(Object.keys(mapa).map(function (k) { return mapa[k]; })).slice(0, 100);
+    rankings[atividadeId] = mesclada;
+    salvarJSON(CHAVE_RANKINGS, rankings);
+    return true;
+  }
+
+  function sincronizarRankingRemoto(atividadeId, aoAtualizar) {
+    if (!URL_RANKING_REMOTO || typeof fetch !== 'function' || !atividadeId) return;
+    var agora = Date.now();
+    if (cacheSyncRemoto[atividadeId] && (agora - cacheSyncRemoto[atividadeId]) < 15000) return;
+    cacheSyncRemoto[atividadeId] = agora;
+    fetch(URL_RANKING_REMOTO + '?atividade=' + encodeURIComponent(atividadeId))
+      .then(function (r) { return r.json(); })
+      .then(function (dados) {
+        if (dados && dados.ok && mesclarRankingRemoto(atividadeId, dados.geral || dados.top5)) {
+          if (typeof aoAtualizar === 'function') aoAtualizar();
+        }
+      })
+      .catch(function () {});
   }
 
   function obterRankingGeral(atividadeId) {
@@ -561,6 +604,15 @@
           modoVisaoTop5[atividadeId] = btn.getAttribute('data-top5-modo') || 'geral';
           renderizarTop5(el, atividadeId, opts);
         });
+      });
+    }
+
+    if (!opts._semSync && modo === 'geral') {
+      sincronizarRankingRemoto(atividadeId, function () {
+        var optsRe = {};
+        Object.keys(opts).forEach(function (k) { optsRe[k] = opts[k]; });
+        optsRe._semSync = true;
+        renderizarTop5(el, atividadeId, optsRe);
       });
     }
   }

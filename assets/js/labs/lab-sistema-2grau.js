@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function fmtS(n, c) {
     var v = Math.abs(n) < 1e-9 ? 0 : n;
@@ -139,27 +139,35 @@
           x1: px(cfg.xMin), y1: py(st.S - cfg.xMin), x2: px(cfg.xMax), y2: py(st.S - cfg.xMax),
           stroke: '#7c3aed', 'stroke-width': 2.3
         }));
-        // Hipérbole xy = P (dois ramos)
-        var ptsNeg = [], ptsPos = [];
-        for (var j = 0; j <= 120; j++) {
-          var xn = cfg.xMin + (j / 120) * (-0.18 - cfg.xMin);
-          ptsNeg.push(px(xn).toFixed(1) + ',' + py(st.P / xn).toFixed(1));
-          var xp = 0.18 + (j / 120) * (cfg.xMax - 0.18);
-          ptsPos.push(px(xp).toFixed(1) + ',' + py(st.P / xp).toFixed(1));
-        }
+        // Hipérbole xy = P (dois ramos) ou par de eixos quando P = 0
         if (st.P !== 0) {
+          var eps = Math.max(0.05, Math.min(0.18, Math.abs(st.P) / 10));
+          var ptsNeg = [], ptsPos = [];
+          for (var j = 0; j <= 160; j++) {
+            var u = j / 160;
+            // Amostragem mais densa perto de 0 para alcançar as bordas verticais
+            var xn = -eps - (1 - u) * (1 - u) * (Math.abs(cfg.xMin) - eps);
+            ptsNeg.push(px(xn).toFixed(1) + ',' + py(st.P / xn).toFixed(1));
+            var xp = eps + u * u * (cfg.xMax - eps);
+            ptsPos.push(px(xp).toFixed(1) + ',' + py(st.P / xp).toFixed(1));
+          }
           gClip.appendChild(elSvg('polyline', { points: ptsNeg.join(' '), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5 }));
           gClip.appendChild(elSvg('polyline', { points: ptsPos.join(' '), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.5 }));
         } else {
-          gClip.appendChild(elSvg('line', { x1: cfg.xMin, y1: py(0), x2: cfg.xMax, y2: py(0), stroke: '#2563eb', 'stroke-width': 2.5 }));
+          // xy = 0 equivale à união dos dois eixos: y = 0 e x = 0
+          gClip.appendChild(elSvg('line', { x1: px(cfg.xMin), y1: py(0), x2: px(cfg.xMax), y2: py(0), stroke: '#2563eb', 'stroke-width': 2.6 }));
+          gClip.appendChild(elSvg('line', { x1: px(0), y1: py(cfg.yMin), x2: px(0), y2: py(cfg.yMax), stroke: '#2563eb', 'stroke-width': 2.6 }));
         }
       }
 
       var res = calcularIntersecoes(st);
       res.pares.forEach(function (p, idx) {
         if (p.x >= cfg.xMin && p.x <= cfg.xMax && p.y >= cfg.yMin && p.y <= cfg.yMax) {
-          gClip.appendChild(elSvg('circle', { cx: px(p.x), cy: py(p.y), r: 6, fill: '#16a34a', stroke: '#ffffff', 'stroke-width': 1.8 }));
-          textoSvg(gClip, px(p.x), py(p.y) - 10, 'P' + (idx + 1) + '(' + fmtS(p.x, 2) + '; ' + fmtS(p.y, 2) + ')', '#15803d', 9.8, 800);
+          var cxP = px(p.x), cyP = py(p.y);
+          gClip.appendChild(elSvg('circle', { cx: cxP, cy: cyP, r: 6, fill: '#16a34a', stroke: '#ffffff', 'stroke-width': 1.8 }));
+          var lblX = Math.max(cfg.x0 + 48, Math.min(cfg.x0 + cfg.w - 48, cxP));
+          var lblY = cyP - 10 < cfg.y0 + 14 ? cyP + 18 : cyP - 10;
+          textoSvg(gClip, lblX, lblY, 'P' + (idx + 1) + '(' + fmtS(p.x, 2) + '; ' + fmtS(p.y, 2) + ')', '#15803d', 9.8, 800);
         }
       });
       gCena.appendChild(gClip);
@@ -212,12 +220,14 @@
       var res = calcularIntersecoes(st);
       var eq2 = 'x² ' + (res.b === 0 ? '' : (res.b > 0 ? '+ ' + res.b : '− ' + Math.abs(res.b)) + 'x ') + (res.c === 0 ? '' : (res.c > 0 ? '+ ' + res.c : '− ' + Math.abs(res.c))) + ' = 0';
       if (outM2Texto) {
+        var lPar = 'y = x²' + (st.c === 0 ? '' : (st.c > 0 ? ' + ' + st.c : ' − ' + Math.abs(st.c)));
+        var lRet = 'y = ' + (st.m === 0 ? '' : (st.m === 1 ? 'x' : (st.m === -1 ? '−x' : fmtS(st.m, 0) + 'x'))) + (st.n === 0 ? (st.m === 0 ? '0' : '') : (st.n > 0 ? (st.m === 0 ? st.n : ' + ' + st.n) : ' − ' + Math.abs(st.n)));
         var passos = [
           st.modo === 'parabola'
-            ? '<strong>Sistema ativo:</strong> y = x² + (' + fmtS(st.c, 0) + ') e y = ' + fmtS(st.m, 0) + 'x + (' + fmtS(st.n, 0) + ').'
+            ? '<strong>Sistema ativo:</strong> ' + lPar + ' e ' + lRet + '.'
             : '<strong>Sistema ativo:</strong> x + y = ' + fmtS(st.S, 0) + ' e x · y = ' + fmtS(st.P, 0) + '.',
           st.modo === 'parabola'
-            ? '<strong>Isolamento já pronto:</strong> y = ' + fmtS(st.m, 0) + 'x + (' + fmtS(st.n, 0) + ').'
+            ? '<strong>Isolamento já pronto:</strong> ' + lRet + '.'
             : '<strong>Isolando y na 1ª equação:</strong> y = ' + fmtS(st.S, 0) + ' − x.',
           '<strong>Substituindo na 2ª equação:</strong><br/>' + eq2 + ' &nbsp;(Δ = ' + fmtS(res.delta, 0) + ')',
           '<strong>Pares ordenados encontrados:</strong><br/>' + (res.pares.length ? res.pares.map(function (p) { return '(' + fmtS(p.x, 2) + '; ' + fmtS(p.y, 2) + ')'; }).join(' e ') : 'S = ∅ (nenhum par real)')

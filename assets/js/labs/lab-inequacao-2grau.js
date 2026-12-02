@@ -21,7 +21,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -101,7 +101,8 @@
 
     var a = parseFloat(rngA.value);
     if (Math.abs(a) < 0.05) {
-      a = ultimoSinalA > 0 ? 0.5 : -0.5;
+      a = ultimoSinalA > 0 ? -0.5 : 0.5;
+      ultimoSinalA = a > 0 ? 1 : -1;
       rngA.value = String(a);
     } else {
       ultimoSinalA = a > 0 ? 1 : -1;
@@ -228,16 +229,18 @@
         [x1, x2].forEach(function (rx, idx) {
           if (Math.abs(rx) <= LIM) {
             var sx = toSvgX(rx);
+            var lblX = Math.max(58, Math.min(402, sx));
             var dy = idx === 0 ? -11 : 19;
             pHtml += '<circle cx="' + sx.toFixed(1) + '" cy="' + CY + '" r="5.8" fill="' + (inclusa ? '#2563eb' : '#ffffff') + '" stroke="#2563eb" stroke-width="2.4"></circle>';
-            pHtml += '<text x="' + sx.toFixed(1) + '" y="' + (CY + dy) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.8" font-weight="800" fill="#1d4ed8">' + fmtNum(rx, 2) + '</text>';
+            pHtml += '<text x="' + lblX.toFixed(1) + '" y="' + (CY + dy) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.8" font-weight="800" fill="#1d4ed8">' + fmtNum(rx, 2) + '</text>';
           }
         });
       } else if (Math.abs(delta) <= 0.0001 && Math.abs(x1) <= LIM) {
         var sx0 = toSvgX(x1);
+        var lblX0 = Math.max(66, Math.min(394, sx0));
         var preenchido = inclusa;
         pHtml += '<circle cx="' + sx0.toFixed(1) + '" cy="' + CY + '" r="6" fill="' + (preenchido ? '#2563eb' : '#ffffff') + '" stroke="#2563eb" stroke-width="2.5"></circle>';
-        pHtml += '<text x="' + sx0.toFixed(1) + '" y="' + (a > 0 ? (CY + 20) : (CY - 12)) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.8" font-weight="800" fill="#1d4ed8">x₀ = ' + fmtNum(x1, 2) + '</text>';
+        pHtml += '<text x="' + lblX0.toFixed(1) + '" y="' + (a > 0 ? (CY + 20) : (CY - 12)) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.8" font-weight="800" fill="#1d4ed8">x₀ = ' + fmtNum(x1, 2) + '</text>';
       }
       gPontos.innerHTML = pHtml;
     }
@@ -255,7 +258,7 @@
       var colEntre = corEntre === '+' ? '#16a34a' : '#dc2626';
 
       if (delta > 0.0001) {
-        var rx1 = Math.max(96, Math.min(340, toSvgX(x1)));
+        var rx1 = Math.max(96, Math.min(332, toSvgX(x1)));
         var rx2 = Math.max(rx1 + 36, Math.min(368, toSvgX(x2)));
         if (entreRaizes) {
           rr += '<line x1="' + rx1.toFixed(1) + '" y1="406" x2="' + rx2.toFixed(1) + '" y2="406" stroke="#2563eb" stroke-width="6" stroke-linecap="round"></line>';

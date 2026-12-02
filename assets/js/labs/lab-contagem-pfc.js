@@ -173,10 +173,10 @@
       var op4 = parseInt(byId('rng-pfc-4').value, 10);
 
       byId('val-pfc-etapas').textContent = nEt + ' etapas';
-      byId('val-pfc-1').textContent = op1;
-      byId('val-pfc-2').textContent = op2;
-      byId('val-pfc-3').textContent = op3;
-      byId('val-pfc-4').textContent = op4;
+      byId('val-pfc-1').textContent = String(op1);
+      byId('val-pfc-2').textContent = rep ? String(op2) : (op2 + ' → ' + Math.max(0, op2 - 1));
+      byId('val-pfc-3').textContent = rep ? String(op3) : (op3 + ' → ' + Math.max(0, op3 - 2));
+      byId('val-pfc-4').textContent = rep ? String(op4) : (op4 + ' → ' + Math.max(0, op4 - 3));
 
       byId('wrap-pfc-3').style.display = nEt >= 3 ? 'block' : 'none';
       byId('wrap-pfc-4').style.display = nEt >= 4 ? 'block' : 'none';

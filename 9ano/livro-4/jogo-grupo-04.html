@@ -1,0 +1,223 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Memória Algébrica • Grupo 4 (Produtos Notáveis e Fatoração)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
+  <style>
+    .mem-board-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #0b1120 0%, #111827 100%);
+      border: 1px solid #334155;
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      min-height: 390px;
+    }
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    @media (max-width: 640px) {
+      .mem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .mem-card {
+      min-height: 86px;
+      border-radius: var(--radius-md);
+      border: 2px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.45rem;
+      text-align: center;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      user-select: none;
+    }
+    .mem-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+    }
+    .mem-card.virada.lado-a {
+      background: #0c4a6e;
+      border-color: #38bdf8;
+      color: #f0f9ff;
+    }
+    .mem-card.virada.lado-b {
+      background: #3b0764;
+      border-color: #c084fc;
+      color: #faf5ff;
+    }
+    .mem-card.casada {
+      background: #064e3b;
+      border-color: #34d399;
+      color: #ecfdf5;
+      cursor: default;
+    }
+    .mem-card.erro {
+      background: #7f1d1d;
+      border-color: #f87171;
+      color: #fef2f2;
+    }
+    .mem-card-verso {
+      font-size: 1.2rem;
+      color: #64748b;
+      letter-spacing: 0.04em;
+    }
+    .mem-card-tag {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.78;
+      margin-bottom: 0.22rem;
+    }
+    .mem-assinatura {
+      text-align: right;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(203, 213, 225, 0.55);
+      margin-top: 0.65rem;
+    }
+  </style>
+</head>
+<body data-base="../../" data-pagina="9ano/livro-4/jogo-grupo-04.html">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 4</span><span>›</span><a href="revisao-cap-08.html" style="color:var(--blue); text-decoration:none; font-weight:700;">Revisão Cap. 8</a><span>›</span><strong>Memória Algébrica</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 4 • Grupo 4</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Jogo do Grupo 4 — Memória Algébrica</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <div class="jogo-shell">
+        <div class="jogo-hud-topo">
+          <div>
+            <span class="fase-tag ciano">Jogo do Grupo 4 • Livro 4 • Capítulos 7 e 8</span>
+            <h1 class="arena-titulo" style="font-size:1.45rem; margin-top:0.2rem;">Memória Algébrica: Produtos Notáveis &amp; Fatoração</h1>
+          </div>
+
+          <div class="jogo-stats-row">
+            <span id="jogo-hud-pares" class="jogo-stat-pill">0 / 8 pares</span>
+            <span id="jogo-hud-tempo" class="jogo-stat-pill">⏱ 120s</span>
+            <span id="jogo-hud-pontos" class="jogo-stat-pill" style="color:#34d399;">0 pts</span>
+          </div>
+        </div>
+
+        <div class="jogo-missao-bar">
+          <div style="flex:1; min-width:240px;">
+            <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#22d3ee;">Equivalência Algébrica</div>
+            <div id="jogo-missao-texto" class="jogo-missao-texto">Forme os 8 pares ligando cada forma fatorada ao seu desenvolvimento equivalente!</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+            <label class="jogo-vel-wrap" for="rng-jogo-vel" title="Ajuste o ritmo do cronômetro (1 a 5)">
+              <span>Ritmo</span>
+              <input id="rng-jogo-vel" type="range" min="1" max="5" step="1" value="2" />
+              <span id="val-jogo-vel" class="jogo-vel-val">2 — Calmo • Bônus ×1,25</span>
+            </label>
+            <button id="btn-jogo-som" type="button" class="btn btn-outline btn-sm" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Som: ON</button>
+            <button id="btn-jogo-pausa" type="button" class="btn btn-outline btn-sm" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Pausar</button>
+          </div>
+        </div>
+
+        <div class="mem-board-wrap">
+          <div id="mem-grid" class="mem-grid" aria-label="Tabuleiro 4 por 4 da Memória Algébrica"></div>
+          <div class="mem-assinatura">Prof. Pedro Ivo Brasil</div>
+          <div id="jogo-overlay" class="jogo-overlay">
+            <div id="jogo-overlay-card" class="jogo-overlay-card"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div id="jogo-top5-box"></div>
+          <div class="base-card" style="justify-content:space-between;">
+            <div>
+              <span class="fase-tag esmeralda">Retorno ao Grupo 4</span>
+              <h3 class="fase-titulo">Continuar Jogo, Kahoot &amp; Revisão</h3>
+              <p class="fase-desc">Cada partida sorteia novos pares equivalentes entre Produtos Notáveis, Fator Comum, Agrupamento, Diferença de Quadrados e Trinômios.</p>
+            </div>
+            <a href="revisao-cap-08.html" class="btn-arena ciano" style="margin-top:0.5rem;">← Voltar para Jogo, Kahoot &amp; Revisão • Cap. 8</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/jogos/jogo-grupo-04-memoria.js"></script>
+</body>
+</html>

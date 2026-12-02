@@ -12,8 +12,8 @@
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
-        <span aria-hidden="true">☰</span> Índice
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
 
       <div class="brand-group">
@@ -82,14 +82,14 @@
             <div class="card">
               <span class="kicker">Fator Conjugado</span>
               <h2 class="card-title">Eliminando Raízes em Denominadores Binomiais</h2>
-              <p class="text-sec">Quando o denominador é uma soma ou diferença com radicais quadráticos — como √<span class="m-var">a</span> + √<span class="m-var">b</span> ou <span class="m-var">a</span> − √<span class="m-var">b</span> —, multiplicamos numerador e denominador pelo <strong>fator conjugado</strong> (trocando o sinal entre os dois termos):</p>
+              <p class="text-sec">Quando o denominador é uma soma ou diferença com radicais quadráticos — como <span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> + <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span> ou <span class="m-var">a</span> − <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span> —, multiplicamos numerador e denominador pelo <strong>fator conjugado</strong> (trocando o sinal entre os dois termos):</p>
               <div class="formula-box">
                 <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.4rem;">
-                  <span class="frac"><span class="num"><span class="m-var">k</span></span><span class="den">√<span class="m-var">a</span> + √<span class="m-var">b</span></span></span> ·
-                  <span class="frac"><span class="num">√<span class="m-var">a</span> − √<span class="m-var">b</span></span><span class="den">√<span class="m-var">a</span> − √<span class="m-var">b</span></span></span> =
-                  <strong><span class="frac"><span class="num"><span class="m-var">k</span>(√<span class="m-var">a</span> − √<span class="m-var">b</span>)</span><span class="den"><span class="m-var">a</span> − <span class="m-var">b</span></span></span></strong>
+                  <span class="frac"><span class="num"><span class="m-var">k</span></span><span class="den"><span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> + <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span></span></span> ·
+                  <span class="frac"><span class="num"><span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> − <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span></span><span class="den"><span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> − <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span></span></span> =
+                  <strong><span class="frac"><span class="num"><span class="m-var">k</span>(<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span> − <span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>)</span><span class="den"><span class="m-var">a</span> − <span class="m-var">b</span></span></span></strong>
                 </div>
-                <div class="formula-nota">Como (√<span class="m-var">a</span>)<sup>2</sup> − (√<span class="m-var">b</span>)<sup>2</sup> = <span class="m-var">a</span> − <span class="m-var">b</span>, os radicais desaparecem completamente do denominador!</div>
+                <div class="formula-nota">Como (<span class="rad"><span class="rad-val"><span class="m-var">a</span></span></span>)<sup>2</sup> − (<span class="rad"><span class="rad-val"><span class="m-var">b</span></span></span>)<sup>2</sup> = <span class="m-var">a</span> − <span class="m-var">b</span>, os radicais desaparecem completamente do denominador!</div>
               </div>
             </div>
 
@@ -99,9 +99,9 @@
               <p class="text-sec">Observe como o conjugado depende apenas do sinal que separa os dois termos do denominador:</p>
               <div class="formula-box" style="border-left-color:var(--purple);">
                 <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.4rem;">
-                  <div>• Denominador <strong>√5 + √2</strong> → conjugado: <strong>√5 − √2</strong> &nbsp;(produto = 5 − 2 = <strong>3</strong>)</div>
-                  <div>• Denominador <strong>√7 − 2</strong> → conjugado: <strong>√7 + 2</strong> &nbsp;(produto = 7 − 4 = <strong>3</strong>)</div>
-                  <div>• Denominador <strong>3 + √6</strong> → conjugado: <strong>3 − √6</strong> &nbsp;(produto = 9 − 6 = <strong>3</strong>)</div>
+                  <div>• Denominador <strong><span class="rad"><span class="rad-val">5</span></span> + <span class="rad"><span class="rad-val">2</span></span></strong> → conjugado: <strong><span class="rad"><span class="rad-val">5</span></span> − <span class="rad"><span class="rad-val">2</span></span></strong> &nbsp;(produto = 5 − 2 = <strong>3</strong>)</div>
+                  <div>• Denominador <strong><span class="rad"><span class="rad-val">7</span></span> − 2</strong> → conjugado: <strong><span class="rad"><span class="rad-val">7</span></span> + 2</strong> &nbsp;(produto = 7 − 4 = <strong>3</strong>)</div>
+                  <div>• Denominador <strong>3 + <span class="rad"><span class="rad-val">6</span></span></strong> → conjugado: <strong>3 − <span class="rad"><span class="rad-val">6</span></span></strong> &nbsp;(produto = 9 − 6 = <strong>3</strong>)</div>
                 </div>
               </div>
               <div class="alerta-conceitual">
@@ -123,12 +123,12 @@
             </div>
             <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
               Racionalize o denominador e simplifique ao máximo a fração:
-              <span class="m-expr m-expr-md" style="margin-left:0.4rem;"><span class="frac"><span class="num">12</span><span class="den">√7 − √3</span></span></span>
+              <span class="m-expr m-expr-md" style="margin-left:0.4rem;"><span class="frac"><span class="num">12</span><span class="den"><span class="rad"><span class="rad-val">7</span></span> − <span class="rad"><span class="rad-val">3</span></span></span></span></span>
             </p>
-            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar o fator conjugado do denominador:</strong><br/>O conjugado de <strong>√7 − √3</strong> é <strong>√7 + √3</strong>.</div>
-            <div id="passo-2" class="passo"><strong>Passo 2 — Multiplicar numerador e denominador pelo conjugado:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">12(√7 + √3)</span><span class="den">(√7 − √3)(√7 + √3)</span></span></span></div>
-            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar (<span class="m-var">a</span> − <span class="m-var">b</span>)(<span class="m-var">a</span> + <span class="m-var">b</span>) = <span class="m-var">a</span><sup>2</sup> − <span class="m-var">b</span><sup>2</sup> no denominador:</strong><br/>(√7)<sup>2</sup> − (√3)<sup>2</sup> = 7 − 3 = <strong>4</strong>. Assim, obtemos <span class="m-expr m-expr-md"><span class="frac"><span class="num">12(√7 + √3)</span><span class="den">4</span></span></span>.</div>
-            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Simplificar 12 por 4:</strong><br/><strong style="color:var(--green);">3(√7 + √3) = 3√7 + 3√3</strong>.</div>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar o fator conjugado do denominador:</strong><br/>O conjugado de <strong><span class="rad"><span class="rad-val">7</span></span> − <span class="rad"><span class="rad-val">3</span></span></strong> é <strong><span class="rad"><span class="rad-val">7</span></span> + <span class="rad"><span class="rad-val">3</span></span></strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Multiplicar numerador e denominador pelo conjugado:</strong><br/><span class="m-expr m-expr-md" style="margin-top:0.25rem;"><span class="frac"><span class="num">12(<span class="rad"><span class="rad-val">7</span></span> + <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">(<span class="rad"><span class="rad-val">7</span></span> − <span class="rad"><span class="rad-val">3</span></span>)(<span class="rad"><span class="rad-val">7</span></span> + <span class="rad"><span class="rad-val">3</span></span>)</span></span></span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar (<span class="m-var">a</span> − <span class="m-var">b</span>)(<span class="m-var">a</span> + <span class="m-var">b</span>) = <span class="m-var">a</span><sup>2</sup> − <span class="m-var">b</span><sup>2</sup> no denominador:</strong><br/>(<span class="rad"><span class="rad-val">7</span></span>)<sup>2</sup> − (<span class="rad"><span class="rad-val">3</span></span>)<sup>2</sup> = 7 − 3 = <strong>4</strong>. Assim, obtemos <span class="m-expr m-expr-md"><span class="frac"><span class="num">12(<span class="rad"><span class="rad-val">7</span></span> + <span class="rad"><span class="rad-val">3</span></span>)</span><span class="den">4</span></span></span>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Simplificar 12 por 4:</strong><br/><strong style="color:var(--green);">3(<span class="rad"><span class="rad-val">7</span></span> + <span class="rad"><span class="rad-val">3</span></span>) = 3<span class="rad"><span class="rad-val">7</span></span> + 3<span class="rad"><span class="rad-val">3</span></span></strong>.</div>
           </div>
         </div>
       </section>

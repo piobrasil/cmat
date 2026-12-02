@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function textoSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -273,6 +273,12 @@
         renderM1();
       }
     });
+    svg.addEventListener('pointercancel', function () {
+      if (m1.arrastando) {
+        m1.arrastando = null;
+        renderM1();
+      }
+    });
 
     /* ===================================================================
        ESTAÇÃO 2: PROVA ANIMADA DE BHASKARA / ÁREA (b+c)²
@@ -442,6 +448,7 @@
     }
 
     function trocarEstacao(est) {
+      if (m2.timer) { clearInterval(m2.timer); m2.timer = null; }
       btnsEst.forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-estacao') === est); });
       if (pM1) pM1.style.display = est === 'm1' ? 'block' : 'none';
       if (pM2) pM2.style.display = est === 'm2' ? 'block' : 'none';

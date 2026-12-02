@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function textoSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -38,7 +38,7 @@
     var pM3 = byId('rm-painel-m3');
     var legBox = byId('rm-legenda');
 
-    var m1 = { m: 9, n: 16, sep: 0, formula: 'h2' };
+    var m1 = { m: 9, n: 16, sep: 100, formula: 'h2' };
     var rngM = byId('rng-rm-m');
     var rngN = byId('rng-rm-n');
     var valM = byId('val-rm-m');
@@ -95,8 +95,10 @@
 
       // Altura h tracejada destacada
       gCena.appendChild(elSvg('line', { x1: ax, y1: ay, x2: hx, y2: hy, stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }));
-      // Ângulo reto em H
-      gCena.appendChild(elSvg('rect', { x: hx, y: hy - 12, width: 12, height: 12, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.4 }));
+      // Ângulo reto em H (posicionado no lado de maior projeção para nunca vazar fora do triângulo)
+      var sqH = Math.min(12, Math.max(6, Math.min(t.m, t.n) * esc * 0.45));
+      var sqHx = (t.m > t.n) ? (hx - sqH) : hx;
+      gCena.appendChild(elSvg('rect', { x: sqHx, y: hy - sqH, width: sqH, height: sqH, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.4 }));
 
       // Projeções m e n na base
       gCena.appendChild(elSvg('line', { x1: bx, y1: by + 18, x2: hx - 2, y2: by + 18, stroke: '#2563eb', 'stroke-width': 2.5 }));
@@ -161,10 +163,12 @@
         points: mx + ',' + my + ' ' + (mx + 86) + ',' + my + ' ' + mx + ',' + (my - 65),
         fill: 'rgba(124,58,237,0.14)', stroke: '#7c3aed', 'stroke-width': 2
       }));
-      textoSvg(gCena, mx + 34, my - 14, '△HAC', '#6d28d9', 10.5, 800);
-      textoSvg(gCena, mx - 10, my - 32, 'h', m1.formula === 'h2' || m1.formula === 'ah' ? '#dc2626' : '#475569', 11, 800);
-      textoSvg(gCena, mx + 43, my + 14, 'n', m1.formula === 'h2' || m1.formula === 'b2' ? '#7c3aed' : '#475569', 11, 800);
-      textoSvg(gCena, mx + 52, my - 38, 'b', m1.formula === 'b2' ? '#7c3aed' : '#475569', 11, 800);
+      if (p >= 20) {
+        textoSvg(gCena, mx + 34, my - 14, '△HAC', '#6d28d9', 10.5, 800);
+        textoSvg(gCena, mx - 10, my - 32, 'h', m1.formula === 'h2' || m1.formula === 'ah' ? '#dc2626' : '#475569', 11, 800);
+        textoSvg(gCena, mx + 43, my + 14, 'n', m1.formula === 'h2' || m1.formula === 'b2' ? '#7c3aed' : '#475569', 11, 800);
+        textoSvg(gCena, mx + 52, my - 38, 'b', m1.formula === 'b2' ? '#7c3aed' : '#475569', 11, 800);
+      }
 
       // Pequeno HBA (desliza para direita)
       var px2 = 36 + t * 252, py2 = 186 + t * 76;
@@ -172,10 +176,12 @@
         points: px2 + ',' + py2 + ' ' + (px2 + 68) + ',' + py2 + ' ' + px2 + ',' + (py2 - 52),
         fill: 'rgba(37,99,235,0.14)', stroke: '#2563eb', 'stroke-width': 2
       }));
-      textoSvg(gCena, px2 + 26, py2 - 12, '△HBA', '#1d4ed8', 10.5, 800);
-      textoSvg(gCena, px2 - 10, py2 - 26, 'm', m1.formula === 'h2' || m1.formula === 'c2' ? '#2563eb' : '#475569', 11, 800);
-      textoSvg(gCena, px2 + 34, py2 + 14, 'h', m1.formula === 'h2' ? '#dc2626' : '#475569', 11, 800);
-      textoSvg(gCena, px2 + 42, py2 - 31, 'c', m1.formula === 'c2' ? '#2563eb' : '#475569', 11, 800);
+      if (p >= 20) {
+        textoSvg(gCena, px2 + 26, py2 - 12, '△HBA', '#1d4ed8', 10.5, 800);
+        textoSvg(gCena, px2 - 10, py2 - 26, 'm', m1.formula === 'h2' || m1.formula === 'c2' ? '#2563eb' : '#475569', 11, 800);
+        textoSvg(gCena, px2 + 34, py2 + 14, 'h', m1.formula === 'h2' ? '#dc2626' : '#475569', 11, 800);
+        textoSvg(gCena, px2 + 42, py2 - 31, 'c', m1.formula === 'c2' ? '#2563eb' : '#475569', 11, 800);
+      }
 
       textoSvg(gCena, 210, 314, 'Todos possuem os mesmos ângulos: 90°, α e β!', '#15803d', 11.5, 700);
     }

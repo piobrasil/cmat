@@ -6,14 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Área das regiões circulares (Livro 9 • Grupo 12 • Módulos 174 e 175)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-9/mod-174-175.html" data-aba-inicial="sintese">
 
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
-        <span aria-hidden="true">☰</span> Índice
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
 
       <div class="brand-group">
@@ -207,6 +208,10 @@
             </div>
           </div>
         </div>
+      
+        <div class="card" style="margin-top:1rem;">
+          <div id="l9-painel-cir"></div>
+        </div>
       </section>
 
       <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
@@ -237,10 +242,10 @@
           <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
             <div>
               <span class="fase-tag ouro">Fechamento do Capítulo 22</span>
-              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 22?</h3>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para o Kahoot &amp; Revisão do Capítulo 22?</h3>
               <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
             </div>
-            <a href="revisao-cap-22.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 22 →</a>
+            <a href="revisao-cap-22.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Kahoot &amp; Revisão • Capítulo 22 →</a>
           </div>
         </div>
       </section>
@@ -270,5 +275,8 @@
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
   <script src="../../assets/js/labs/lab-regioes-circulares.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/desafios-livro-9-g12.js"></script>
 </body>
 </html>

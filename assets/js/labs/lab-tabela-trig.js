@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function textoSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -84,16 +84,19 @@
       gCena.appendChild(elSvg('rect', { x: 24, y: 24, width: 372, height: 296, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
       textoSvg(gCena, 210, 50, 'TRIÂNGULO RETÂNGULO EM ESCALA (' + a + '°)', '#1d4ed8', 12, 800);
 
-      // Hipotenusa normalizada visualmente para caber no quadro
-      var ox = 72, oy = 264, maxW = 250, maxH = 175;
-      var scale = Math.min(maxW / Math.max(0.15, v.cos), maxH / Math.max(0.15, v.sen));
+      // Hipotenusa normalizada visualmente para caber no quadro sem cortar rótulos
+      var ox = 66, oy = 264, maxW = 215, maxH = 175;
+      var scale = Math.min(maxW / Math.max(0.08, v.cos), maxH / Math.max(0.08, v.sen));
       var wT = v.cos * scale, hT = v.sen * scale;
 
       gCena.appendChild(elSvg('polygon', {
         points: ox + ',' + oy + ' ' + (ox + wT) + ',' + oy + ' ' + (ox + wT) + ',' + (oy - hT),
         fill: 'rgba(37,99,235,0.14)', stroke: '#2563eb', 'stroke-width': 2.5
       }));
-      gCena.appendChild(elSvg('rect', { x: ox + wT - 11, y: oy - 11, width: 11, height: 11, fill: 'none', stroke: '#334155', 'stroke-width': 1.4 }));
+      var sqR = Math.min(11, wT * 0.35, hT * 0.35);
+      if (sqR >= 4) {
+        gCena.appendChild(elSvg('rect', { x: ox + wT - sqR, y: oy - sqR, width: sqR, height: sqR, fill: 'none', stroke: '#334155', 'stroke-width': 1.4 }));
+      }
       textoSvg(gCena, ox + 36, oy - 8, a + '°', '#6d28d9', 12, 800);
       textoSvg(gCena, ox + wT / 2, oy + 18, 'CA ≈ ' + v.cos.toFixed(4).replace('.', ','), '#15803d', 11, 800);
       textoSvg(gCena, ox + wT + 6, oy - hT / 2, 'CO ≈ ' + v.sen.toFixed(4).replace('.', ','), '#dc2626', 10.5, 800, 'start');
@@ -147,9 +150,16 @@
       gCena.appendChild(elSvg('rect', { x: 24, y: 24, width: 372, height: 296, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
       textoSvg(gCena, 210, 48, 'MEDIÇÃO INDIRETA COM TEODOLITO', '#1e293b', 12, 800);
 
-      var soloY = 278, obsX = 76, predX = 304, predW = 46;
-      var hObsPx = 28;
-      var topoY = Math.max(66, soloY - hObsPx - Math.min(165, Math.max(30, tgA * 110)));
+      var soloY = 278, predX = 304, predW = 46;
+      var hObsPx = Math.round(18 + (ho - 1.2) * 14);
+      var olhoY = soloY - hObsPx;
+      // Escala isotrópica: observador se aproxima/afasta conforme d (10..60 m) preservando o ângulo real α
+      var baseAlvo = 68 + ((d - 10) / 50) * 156;
+      var maxAltPx = olhoY - 76;
+      var basePx = Math.min(baseAlvo, maxAltPx / Math.max(0.05, tgA));
+      var altPx = basePx * tgA;
+      var obsX = predX - basePx;
+      var topoY = olhoY - altPx;
 
       // Solo
       gCena.appendChild(elSvg('line', { x1: 40, y1: soloY, x2: 380, y2: soloY, stroke: '#475569', 'stroke-width': 2 }));
@@ -160,7 +170,6 @@
       gCena.appendChild(elSvg('circle', { cx: obsX, cy: soloY - hObsPx - 5, r: 5, fill: '#7c3aed' }));
 
       // Linha horizontal dos olhos e visada
-      var olhoY = soloY - hObsPx;
       gCena.appendChild(elSvg('line', { x1: obsX, y1: olhoY, x2: predX, y2: olhoY, stroke: '#16a34a', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
       gCena.appendChild(elSvg('line', { x1: obsX, y1: olhoY, x2: predX, y2: topoY, stroke: '#dc2626', 'stroke-width': 2.2 }));
 

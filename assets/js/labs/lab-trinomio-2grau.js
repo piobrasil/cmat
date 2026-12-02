@@ -89,28 +89,30 @@
         return 'Como P = 0, um dos números é <strong>0</strong> e o outro é <strong>' + sinalNum(S) + '</strong> (fator comum em evidência!).';
       }
       var absP = Math.abs(P);
-      var itens = [];
+      var certos = [];
+      var outros = [];
       for (var d = 1; d * d <= absP; d++) {
         if (absP % d === 0) {
           var q = absP / d;
           if (P > 0) {
-            // Mesmo sinal: ambos positivos se S >= 0, ambos negativos se S < 0
             var sgn = S >= 0 ? 1 : -1;
             var a = sgn * d;
             var b = sgn * q;
             var ok = (a + b === S);
-            itens.push((ok ? '<strong style="color:var(--green);">✓ (' + sinalNum(a) + ', ' + sinalNum(b) + ') → soma = ' + sinalNum(a + b) + '</strong>' : '(' + sinalNum(a) + ', ' + sinalNum(b) + ') → soma = ' + sinalNum(a + b)));
+            if (ok) certos.push('<strong style="color:var(--green);">✓ (' + sinalNum(a) + ', ' + sinalNum(b) + ') → soma = ' + sinalNum(a + b) + '</strong>');
+            else outros.push('(' + sinalNum(a) + ', ' + sinalNum(b) + ') → soma = ' + sinalNum(a + b));
           } else {
-            // Sinais opostos
             var cands = [[d, -q], [-d, q]];
             cands.forEach(function (par) {
               var ok2 = (par[0] + par[1] === S);
-              itens.push((ok2 ? '<strong style="color:var(--green);">✓ (' + sinalNum(par[0]) + ', ' + sinalNum(par[1]) + ') → soma = ' + sinalNum(par[0] + par[1]) + '</strong>' : '(' + sinalNum(par[0]) + ', ' + sinalNum(par[1]) + ') → soma = ' + sinalNum(par[0] + par[1])));
+              if (ok2) certos.push('<strong style="color:var(--green);">✓ (' + sinalNum(par[0]) + ', ' + sinalNum(par[1]) + ') → soma = ' + sinalNum(par[0] + par[1]) + '</strong>');
+              else outros.push('(' + sinalNum(par[0]) + ', ' + sinalNum(par[1]) + ') → soma = ' + sinalNum(par[0] + par[1]));
             });
           }
         }
       }
-      return '<strong>Pares candidatos com produto P = ' + sinalNum(P) + ':</strong> ' + itens.slice(0, 6).join(' &nbsp;|&nbsp; ');
+      var exibidos = certos.concat(outros.slice(0, Math.max(0, 6 - certos.length)));
+      return '<strong>Pares candidatos com produto P = ' + sinalNum(P) + ':</strong> ' + exibidos.join(' &nbsp;|&nbsp; ');
     }
 
     function render() {
@@ -169,7 +171,8 @@
 
       // Telemetria
       if (outTrinomio) {
-        outTrinomio.innerHTML = trinomioHtml(S, P) + ' &nbsp;=&nbsp; <strong style="color:var(--green);">' + fatorStr(m) + fatorStr(n) + '</strong>';
+        var fatFinal = (m === 0 && n === 0) ? 'x · x = x<sup>2</sup>' : (m === 0 ? 'x' + fatorStr(n) : (n === 0 ? 'x' + fatorStr(m) : fatorStr(m) + fatorStr(n)));
+        outTrinomio.innerHTML = trinomioHtml(S, P) + ' &nbsp;=&nbsp; <strong style="color:var(--green);">' + fatFinal + '</strong>';
       }
       if (outFatorado) {
         outFatorado.innerHTML =
@@ -197,12 +200,14 @@
     if (rngM) {
       rngM.addEventListener('input', function () {
         estado.m = parseInt(rngM.value, 10);
+        btnsAtalho.forEach(function (b) { b.classList.remove('ativo'); });
         render();
       });
     }
     if (rngN) {
       rngN.addEventListener('input', function () {
         estado.n = parseInt(rngN.value, 10);
+        btnsAtalho.forEach(function (b) { b.classList.remove('ativo'); });
         render();
       });
     }

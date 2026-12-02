@@ -362,11 +362,12 @@
       gReal.style.display = 'none';
     }
 
+    var casasPot = (indiceAtual === 3) ? 3 : 2;
     var rel = estPot < alvoN ? 'abaixo de ' + alvoN + ' (tente à direita →)' : (estPot > alvoN ? 'acima de ' + alvoN + ' (tente à esquerda ←)' : 'exatamente igual!');
-    byId('svg-raiz-comp-1').textContent = 'Teste atual: (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(estPot, 2) + '   |   Alvo: N = ' + alvoN;
+    byId('svg-raiz-comp-1').textContent = 'Teste atual: (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(estPot, casasPot) + '   |   Alvo: N = ' + alvoN;
     byId('svg-raiz-comp-2').textContent = revelado
-      ? ('Valor na calculadora: ' + fmtDec(raizExataReal(alvoN), 4) + '   •   Melhor aproximação (1 casa): ' + fmtDec(calcularMelhorDecimo(alvoN), 1))
-      : ('Comparação: (' + fmtDec(est, 1) + ')' + expS + ' está ' + rel);
+      ? ('Calculadora: ' + fmtDec(raizExataReal(alvoN), 4) + '   •   Melhor décimo: ' + fmtDec(calcularMelhorDecimo(alvoN), 1))
+      : ('(' + fmtDec(est, 1) + ')' + expS + ' está ' + rel);
   }
 
   function atualizarEtapa1Label() {
@@ -472,17 +473,18 @@
       tentativas.sort(function (a, b) { return a.x - b.x; });
     }
 
+    var casasPot = (indiceAtual === 3) ? 3 : 2;
     var fb = byId('feedback-etapa-2');
     if (valPot < alvoN) {
       fb.style.color = 'var(--blue)';
-      fb.textContent = 'Registrado: (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(valPot, 2) + ' < ' + alvoN + ' (a raiz está à direita).';
+      fb.textContent = 'Registrado: (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(valPot, casasPot) + ' < ' + alvoN + ' (a raiz está à direita).';
     } else {
       fb.style.color = 'var(--purple)';
-      fb.textContent = 'Registrado: (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(valPot, 2) + ' > ' + alvoN + ' (a raiz está à esquerda).';
+      fb.textContent = 'Registrado: (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(valPot, casasPot) + ' > ' + alvoN + ' (a raiz está à esquerda).';
     }
 
     byId('raiz-historico').innerHTML = '<strong>Tentativas testadas:</strong> ' + tentativas.map(function (t) {
-      return '(' + fmtDec(t.x, 1) + ')' + expS + ' = ' + fmtDec(t.valPot, 2);
+      return '(' + fmtDec(t.x, 1) + ')' + expS + ' = ' + fmtDec(t.valPot, casasPot);
     }).join('  •  ');
     renderizarSVG();
   }
@@ -492,17 +494,18 @@
     var est = Math.round(parseFloat(byId('rng-raiz-est').value) * 10) / 10;
     var melhor = calcularMelhorDecimo(alvoN);
     var expS = expSimbolo();
+    var casasPot = (indiceAtual === 3) ? 3 : 2;
     var fb = byId('feedback-etapa-2');
 
     if (Math.abs(est - melhor) < 0.01) {
       fb.style.color = 'var(--green)';
-      fb.innerHTML = 'Parabéns! ' + fmtDec(est, 1) + ' é a melhor aproximação de ' + radHtml(alvoN) + ' com 1 casa decimal (' + fmtDec(est, 1) + expS + ' = ' + fmtDec(potencia(est), 2) + '). Se quiser, clique em "Revelar Calculadora".';
+      fb.innerHTML = 'Parabéns! ' + fmtDec(est, 1) + ' é a melhor aproximação de ' + radHtml(alvoN) + ' com 1 casa decimal (' + fmtDec(est, 1) + expS + ' = ' + fmtDec(potencia(est), casasPot) + '). Se quiser, clique em "Revelar Calculadora".';
     } else if (potencia(est) < alvoN) {
       fb.style.color = 'var(--blue)';
-      fb.textContent = 'Ainda dá para melhorar! (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(potencia(est), 2) + ' está abaixo de ' + alvoN + '. Teste um décimo maior.';
+      fb.textContent = 'Ainda dá para melhorar! (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(potencia(est), casasPot) + ' está abaixo de ' + alvoN + '. Teste um décimo maior.';
     } else {
       fb.style.color = 'var(--purple)';
-      fb.textContent = 'Ainda dá para melhorar! (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(potencia(est), 2) + ' passou de ' + alvoN + '. Teste um décimo menor.';
+      fb.textContent = 'Ainda dá para melhorar! (' + fmtDec(est, 1) + ')' + expS + ' = ' + fmtDec(potencia(est), casasPot) + ' passou de ' + alvoN + '. Teste um décimo menor.';
     }
   }
 

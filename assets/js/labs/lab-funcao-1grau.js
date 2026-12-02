@@ -19,7 +19,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -130,8 +130,9 @@
       var pHtml = '';
       // Corte eixo y: B(0; b)
       var sby = toSvgY(b);
+      var byLblY = sby < 44 ? (sby + 15) : (sby - 7);
       pHtml += '<circle cx="' + CX + '" cy="' + sby.toFixed(1) + '" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="2"></circle>';
-      pHtml += '<text x="' + (CX + 8) + '" y="' + (sby - 7).toFixed(1) + '" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#6d28d9">B(0; ' + fmtNum(b, 0) + ')</text>';
+      pHtml += '<text x="' + (CX + 8) + '" y="' + byLblY.toFixed(1) + '" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#6d28d9">B(0; ' + fmtNum(b, 0) + ')</text>';
 
       // Zero da função: x0 = -b / a
       if (Math.abs(a) >= 0.01) {
@@ -139,8 +140,9 @@
         if (Math.abs(raiz) <= LIM) {
           var srx = toSvgX(raiz);
           if (Math.abs(raiz) > 0.05) {
+            var lblRx = Math.max(66, Math.min(394, srx));
             pHtml += '<circle cx="' + srx.toFixed(1) + '" cy="' + CY + '" r="5.5" fill="#16a34a" stroke="#ffffff" stroke-width="2"></circle>';
-            pHtml += '<text x="' + srx.toFixed(1) + '" y="' + (CY - 9) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#15803d">R(' + fmtNum(raiz, 2) + '; 0)</text>';
+            pHtml += '<text x="' + lblRx.toFixed(1) + '" y="' + (CY - 9) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#15803d">R(' + fmtNum(raiz, 2) + '; 0)</text>';
           } else {
             // Passa exatamente pela origem (0; 0)
             pHtml += '<circle cx="' + CX + '" cy="' + CY + '" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="2"></circle>';
@@ -171,7 +173,9 @@
         : '<strong>Zero da função:</strong> não existe (reta paralela ao eixo x, nunca o intercepta).';
     } else {
       var x0 = -b / a;
-      zeroHtml = '<strong>Zero da função (y = 0):</strong> ' + fmtNum(a, 1) + 'x ' + (b >= 0 ? '+ ' + fmtNum(b, 0) : '− ' + fmtNum(Math.abs(b), 0)) + ' = 0 ⇒ <strong>x = ' + fmtNum(x0, 2) + '</strong> • Corte no eixo y: <strong>(0; ' + fmtNum(b, 0) + ')</strong>.';
+      var termA = Math.abs(a - 1) < 0.01 ? 'x' : (Math.abs(a + 1) < 0.01 ? '−x' : fmtNum(a, 1) + 'x');
+      var termB = Math.abs(b) < 0.01 ? '' : (b > 0 ? ' + ' + fmtNum(b, 0) : ' − ' + fmtNum(Math.abs(b), 0));
+      zeroHtml = '<strong>Zero da função (y = 0):</strong> ' + termA + termB + ' = 0 ⇒ <strong>x = ' + fmtNum(x0, 2) + '</strong> • Corte no eixo y: <strong>(0; ' + fmtNum(b, 0) + ')</strong>.';
     }
     byId('f1-zero').innerHTML = zeroHtml;
 

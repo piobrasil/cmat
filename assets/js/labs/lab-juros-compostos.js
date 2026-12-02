@@ -20,7 +20,7 @@
 
   function fmtNum(v, casas) {
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function atualizar() {

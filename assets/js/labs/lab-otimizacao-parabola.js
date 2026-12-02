@@ -30,7 +30,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -58,22 +58,25 @@
     var gCena = byId('ot-cena');
     if (!gCena) return;
 
-    // 1) Área esquerda: diagrama do canteiro (x = 24..186, y = 42..290)
+    // 1) Área esquerda: diagrama do canteiro (x = 12..188, y = 42..290)
     var html = '';
-    html += '<text x="105" y="34" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">CANTEIRO (P = ' + perimetro + ' m)</text>';
-    var boxMax = 128;
+    var cxRect = 114;
+    html += '<text x="102" y="34" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#475569">CANTEIRO (P = ' + perimetro + ' m)</text>';
+    var boxMax = 112;
     var scaleRect = boxMax / semi;
     var rw = Math.max(12, ladoX * scaleRect);
     var rh = Math.max(12, ladoY * scaleRect);
-    var rx = 105 - rw / 2;
-    var ry = 165 - rh / 2;
+    var rx = cxRect - rw / 2;
+    var ry = 168 - rh / 2;
 
     html += '<rect x="' + rx.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" rx="4" fill="' + (ehMax ? 'rgba(22, 163, 74, 0.22)' : 'rgba(37, 99, 235, 0.16)') + '" stroke="' + (ehMax ? '#16a34a' : '#2563eb') + '" stroke-width="2.4"></rect>';
-    html += '<text x="105" y="' + (ry + rh + 16).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#1d4ed8">x = ' + fmtNum(ladoX, 2) + ' m</text>';
-    html += '<text x="' + (rx - 6).toFixed(1) + '" y="' + (ry + rh / 2 + 3).toFixed(1) + '" text-anchor="end" font-family="-apple-system, sans-serif" font-size="9.8" font-weight="700" fill="#6d28d9">' + fmtNum(ladoY, 2) + ' m</text>';
-    html += '<text x="105" y="' + (ry + rh / 2 + 4).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.8" font-weight="800" fill="' + (ehMax ? '#15803d' : '#0f172a') + '">' + fmtNum(area, 2) + ' m²</text>';
+    html += '<text x="' + cxRect + '" y="' + (ry + rh + 16).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.2" font-weight="800" fill="#1d4ed8">x = ' + fmtNum(ladoX, 2) + ' m</text>';
+    html += '<text x="' + (rx - 6).toFixed(1) + '" y="' + (ry + rh / 2 + 3).toFixed(1) + '" text-anchor="end" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#6d28d9">' + fmtNum(ladoY, 2) + ' m</text>';
+    var areaCabeDentro = (rw >= 62 && rh >= 24);
+    var areaY = areaCabeDentro ? (ry + rh / 2 + 4) : (ry - 8);
+    html += '<text x="' + cxRect + '" y="' + areaY.toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.4" font-weight="800" fill="' + (ehMax ? '#15803d' : '#0f172a') + '">' + fmtNum(area, 2) + ' m²</text>';
     if (ehMax) {
-      html += '<text x="105" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#16a34a">Quadrado: Área Máxima!</text>';
+      html += '<text x="102" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#16a34a">Quadrado: Área Máxima!</text>';
     }
 
     // Separador vertical

@@ -51,7 +51,7 @@
 
   function fmtNum(v, casas) {
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function calcularMedias(itens) {
@@ -117,7 +117,10 @@
       var ehMeta = metaInfo && idx === itens.length - 1;
       var cor = ehMeta ? (metaInfo.possivel ? '#16a34a' : '#dc2626') : '#2563eb';
       b += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="' + cor + '" opacity="0.88"></rect>';
-      b += '<text x="' + cx.toFixed(1) + '" y="' + (by - 6).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">' + fmtNum(it.valor, 1) + '</text>';
+      var txtVal = (ehMeta && it.valor > escalaMax) ? (fmtNum(it.valor, 1) + ' (>10!)') : fmtNum(it.valor, 1);
+      var yVal = (ehMeta && it.valor > escalaMax) ? (by + 14) : (by - 6);
+      var corVal = (ehMeta && it.valor > escalaMax) ? '#ffffff' : '#0f172a';
+      b += '<text x="' + cx.toFixed(1) + '" y="' + yVal.toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="' + corVal + '">' + txtVal + '</text>';
       b += '<text x="' + cx.toFixed(1) + '" y="' + (y0 + 15) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.6" font-weight="700" fill="#334155">' + it.nome + '</text>';
       b += '<text x="' + cx.toFixed(1) + '" y="' + (y0 + 27) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8" font-weight="700" fill="#64748b">peso ' + it.peso + '</text>';
     });
@@ -125,7 +128,8 @@
     if (metaInfo) {
       var yMeta = y0 - (Math.min(escalaMax, metaInfo.alvo) / escalaMax) * h;
       b += '<line x1="' + x0 + '" y1="' + yMeta.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + yMeta.toFixed(1) + '" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6 3"></line>';
-      b += '<text x="' + (x0 + w - 4) + '" y="' + (yMeta - 5).toFixed(1) + '" text-anchor="end" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">Média-alvo = ' + fmtNum(metaInfo.alvo, 1) + '</text>';
+      var yMetaLbl = yMeta < yTop + 18 ? (yMeta + 13) : (yMeta - 5);
+      b += '<text x="' + (x0 + 6) + '" y="' + yMetaLbl.toFixed(1) + '" text-anchor="start" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">Média-alvo = ' + fmtNum(metaInfo.alvo, 1) + '</text>';
     } else {
       var yMa = y0 - (Math.min(escalaMax, ma) / escalaMax) * h;
       var yMp = y0 - (Math.min(escalaMax, mp) / escalaMax) * h;
@@ -162,6 +166,8 @@
       inp.addEventListener('input', function () {
         var i = parseInt(inp.getAttribute('data-idx'), 10);
         estado.itens[i].valor = parseFloat(inp.value) || 0;
+        var spanVal = inp.nextElementSibling ? inp.nextElementSibling.querySelector('span') : null;
+        if (spanVal) spanVal.textContent = fmtNum(estado.itens[i].valor, 1);
         atualizar();
       });
     });

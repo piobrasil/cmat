@@ -19,7 +19,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 1;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -51,13 +51,13 @@
     if (grpP) grpP.style.display = modoAtual === 'central' ? '' : 'none';
     if (grpCD) grpCD.style.display = modoAtual === 'central' ? 'none' : '';
 
-    if (modoAtual === 'exc_ext' && arcoCD >= arcoAB - 20) {
-      arcoCD = Math.max(20, arcoAB - 20);
-      rngCD.value = String(arcoCD);
-    }
     if (modoAtual !== 'central' && arcoAB > 150) {
       arcoAB = 150;
       rngAB.value = '150';
+    }
+    if (modoAtual === 'exc_ext' && arcoCD > arcoAB - 20) {
+      arcoCD = Math.max(20, arcoAB - 20);
+      rngCD.value = String(arcoCD);
     }
 
     byId('val-ac-ab').textContent = arcoAB + '°';
@@ -160,23 +160,22 @@
       // Excêntrico exterior: AB à esquerda (180° ± α/2), CD à direita (0° ± β/2)
       var dA = 180 + arcoAB / 2, dB = 180 - arcoAB / 2;
       var dC = -arcoCD / 2, dD = arcoCD / 2;
-      // Reduzir visualmente o raio para caber P à direita
-      var rExt = 88;
-      var cxExt = 160;
+      // Escala isotrópica dinâmica para que P e o círculo caibam com geometria 100% exata
+      var halfA = (arcoAB * Math.PI) / 360;
+      var halfC = (arcoCD * Math.PI) / 360;
+      var distRatio = Math.sin(halfA + halfC) / Math.max(0.05, Math.sin(halfA) - Math.sin(halfC));
+      var rExt = Math.min(88, Math.max(36, 360 / (1 + distRatio)));
+      var cxExt = Math.round(34 + rExt);
       function ptE(deg, r) {
         var rad = (deg * Math.PI) / 180;
         return { x: cxExt + (r || rExt) * Math.cos(rad), y: CY + (r || rExt) * Math.sin(rad) };
       }
-      html = '<circle cx="' + cxExt + '" cy="' + CY + '" r="' + rExt + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"></circle>';
+      html = '<circle cx="' + cxExt + '" cy="' + CY + '" r="' + rExt.toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"></circle>';
       var pAe = ptE(dA), pBe = ptE(dB), pCe = ptE(dC), pDe = ptE(dD);
       var pPext = intersecaoRetas(pAe, pCe, pBe, pDe);
-      if (pPext && pPext.x > 425) {
-        // clamp visualmente se ângulos quase paralelos
-        pPext = { x: 416, y: CY };
-      }
 
-      html += '<path d="M ' + pBe.x.toFixed(1) + ' ' + pBe.y.toFixed(1) + ' A ' + rExt + ' ' + rExt + ' 0 0 1 ' + pAe.x.toFixed(1) + ' ' + pAe.y.toFixed(1) + '" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"></path>';
-      html += '<path d="M ' + pCe.x.toFixed(1) + ' ' + pCe.y.toFixed(1) + ' A ' + rExt + ' ' + rExt + ' 0 0 1 ' + pDe.x.toFixed(1) + ' ' + pDe.y.toFixed(1) + '" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"></path>';
+      html += '<path d="M ' + pBe.x.toFixed(1) + ' ' + pBe.y.toFixed(1) + ' A ' + rExt.toFixed(1) + ' ' + rExt.toFixed(1) + ' 0 0 1 ' + pAe.x.toFixed(1) + ' ' + pAe.y.toFixed(1) + '" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"></path>';
+      html += '<path d="M ' + pCe.x.toFixed(1) + ' ' + pCe.y.toFixed(1) + ' A ' + rExt.toFixed(1) + ' ' + rExt.toFixed(1) + ' 0 0 1 ' + pDe.x.toFixed(1) + ' ' + pDe.y.toFixed(1) + '" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"></path>';
 
       if (pPext) {
         html += '<line x1="' + pAe.x.toFixed(1) + '" y1="' + pAe.y.toFixed(1) + '" x2="' + pPext.x.toFixed(1) + '" y2="' + pPext.y.toFixed(1) + '" stroke="#0f172a" stroke-width="2.1"></line>';

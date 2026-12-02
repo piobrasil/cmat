@@ -20,7 +20,7 @@
 
   function fmtPct(v, casas) {
     var c = typeof casas === 'number' ? casas : 1;
-    var s = Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−') + '%';
   }
 
@@ -108,6 +108,7 @@
 
     var e = '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w + 8) + '" y2="' + y0 + '" stroke="#0f172a" stroke-width="1.8"></line>';
     e += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (yTop - 10) + '" stroke="#0f172a" stroke-width="1.8"></line>';
+    e += '<polygon points="' + x0 + ',' + (yTop - 14) + ' ' + (x0 - 4) + ',' + (yTop - 6) + ' ' + (x0 + 4) + ',' + (yTop - 6) + '" fill="#0f172a"></polygon>';
     e += '<text x="' + (x0 + 8) + '" y="' + (yTop - 12) + '" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">Remarcações Sucessivas sobre P₀</text>';
     for (var tv = 0; tv <= yMax; tv += passo) {
       var ty = y0 - (tv / yMax) * h;

@@ -203,7 +203,7 @@
     if (!isFinite(n)) return '—';
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
-    if (c > 0) fix = fix.replace(/\.?0+$/, '');
+    if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     return fix.replace('.', ',');
   }
 
@@ -296,8 +296,12 @@
       var preInv = 'y = ';
       ctx.font = fontBase;
       var wPreInv = ctx.measureText(preInv).width;
-      var fracW = 38;
+      ctx.font = fontNorm;
+      var wK = ctx.measureText(kStr).width;
+      var fracW = Math.max(38, wK + 12);
+      var halfBar = Math.max(15, wK / 2 + 4);
       var startXInv = xCenter - (wPreInv + fracW) / 2;
+      ctx.font = fontBase;
       ctx.fillText(preInv, startXInv, baseY);
 
       var fx = startXInv + wPreInv + fracW / 2;
@@ -308,8 +312,8 @@
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(fx - 15, baseY);
-      ctx.lineTo(fx + 15, baseY);
+      ctx.moveTo(fx - halfBar, baseY);
+      ctx.lineTo(fx + halfBar, baseY);
       ctx.stroke();
 
       if (modelo === 'inversa') {

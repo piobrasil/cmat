@@ -20,7 +20,7 @@
 
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function fmtS(n, c) {
@@ -148,7 +148,7 @@
         outFator.innerHTML =
           '<strong>Forma Fatorada:</strong> ' + pref + f1 + f2 + ' = 0' +
           '<br/><strong>Mônica:</strong> <span class="m-var">x</span><sup>2</sup> ' +
-          (Math.abs(S) < 1e-9 ? '' : (S > 0 ? '− ' + fmt(S, 1) : '+ ' + fmt(Math.abs(S), 1)) + '<span class="m-var">x</span> ') +
+          (Math.abs(S) < 1e-9 ? '' : (S > 0 ? '− ' + (Math.abs(S - 1) < 1e-9 ? '' : fmt(S, 1)) : '+ ' + (Math.abs(S + 1) < 1e-9 ? '' : fmt(Math.abs(S), 1))) + '<span class="m-var">x</span> ') +
           (Math.abs(P) < 1e-9 ? '' : (P > 0 ? '+ ' + fmt(P, 2) : '− ' + fmt(Math.abs(P), 2))) + ' = 0';
       }
 
@@ -211,7 +211,7 @@
     /* ===================================================================
        ESTAÇÃO 2: ROLETA DAS RAÍZES (ODA • CÁLCULO MENTAL)
        =================================================================== */
-    var m2 = { r1: 2, r2: 5, ang: 0, pontos: 0, tentativas: 0, resolvido: false };
+    var m2 = { r1: 2, r2: 5, ang: 0, animId: null, pontos: 0, tentativas: 0, resolvido: false };
     var btnGirar = byId('btn-sp-girar');
     var btnConferir = byId('btn-sp-conferir');
     var inpR1 = byId('inp-sp-r1');
@@ -220,28 +220,48 @@
     var outM2Bussola = byId('sp-m2-bussola');
     var outM2Feed = byId('sp-m2-feed');
 
+    function animarRoleta(angIni, angFim) {
+      if (m2.animId) { cancelAnimationFrame(m2.animId); m2.animId = null; }
+      var dur = 680;
+      var t0 = performance.now();
+      function step(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var ease = 1 - Math.pow(1 - p, 3);
+        var cur = angIni + (angFim - angIni) * ease;
+        var gW = byId('sp-roleta-wheel');
+        if (gW) gW.setAttribute('transform', 'rotate(' + cur.toFixed(1) + ' 210 186)');
+        if (p < 1) m2.animId = requestAnimationFrame(step);
+        else { m2.animId = null; }
+      }
+      m2.animId = requestAnimationFrame(step);
+    }
+
     function sortearRoleta() {
       var pool = [-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8];
       var a = pool[Math.floor(Math.random() * pool.length)];
       var b = pool[Math.floor(Math.random() * pool.length)];
+      var angAnterior = m2.ang;
       m2.r1 = a; m2.r2 = b;
       m2.ang += 360 + Math.floor(Math.random() * 240);
       m2.resolvido = false;
       if (inpR1) inpR1.value = '';
       if (inpR2) inpR2.value = '';
       if (outM2Feed) { outM2Feed.style.display = 'none'; outM2Feed.innerHTML = ''; }
-      renderM2();
+      renderM2(angAnterior);
+      animarRoleta(angAnterior, m2.ang);
       if (inpR1) inpR1.focus();
     }
 
-    function renderM2() {
+    function renderM2(angInicial) {
       var S = m2.r1 + m2.r2;
       var P = m2.r1 * m2.r2;
       if (outM2Eq) outM2Eq.innerHTML = polyHtml(1, -S, P);
       if (outM2Bussola) {
         var diagSinal = P > 0
           ? (S >= 0 ? 'Produto <strong>P &gt; 0</strong> e Soma <strong>S &gt; 0</strong> → duas raízes <strong>positivas</strong>.' : 'Produto <strong>P &gt; 0</strong> e Soma <strong>S &lt; 0</strong> → duas raízes <strong>negativas</strong>.')
-          : 'Produto <strong>P &lt; 0</strong> → sinais <strong>opostos</strong> (+ e −), e a de maior módulo tem o sinal de <strong>S = ' + fmtS(S, 0) + '</strong>.';
+          : (S === 0
+            ? 'Produto <strong>P &lt; 0</strong> e Soma <strong>S = 0</strong> → raízes opostas com o <strong>mesmo módulo</strong> (+r e −r).'
+            : 'Produto <strong>P &lt; 0</strong> → sinais <strong>opostos</strong> (+ e −), e a de maior módulo tem o sinal de <strong>S = ' + fmtS(S, 0) + '</strong>.');
         outM2Bussola.innerHTML =
           '<strong>Bússola Mental:</strong> S = <strong style="color:var(--blue);">' + fmtS(S, 0) + '</strong> &nbsp;|&nbsp; P = <strong style="color:var(--purple);">' + fmtS(P, 0) + '</strong><br/>' + diagSinal;
       }
@@ -251,9 +271,10 @@
       textoSvg(gCena, 210, 50, 'ROLETA DAS RAÍZES • SOMA E PRODUTO', '#1d4ed8', 12, 800);
 
       var cx = 210, cy = 186, rad = 104;
+      var angRender = (typeof angInicial === 'number') ? angInicial : m2.ang;
       var gWheel = elSvg('g', {
-        transform: 'rotate(' + m2.ang + ' ' + cx + ' ' + cy + ')',
-        style: 'transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);'
+        id: 'sp-roleta-wheel',
+        transform: 'rotate(' + angRender + ' ' + cx + ' ' + cy + ')'
       });
 
       var cores = ['#dbeafe', '#ede9fe', '#dcfce7', '#fef3c7', '#e0f2fe', '#fce7f3', '#f1f5f9', '#dcfce7'];

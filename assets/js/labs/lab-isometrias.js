@@ -199,10 +199,12 @@
     ]
   };
 
-  // Plano cartesiano [-6, 6] x [-6, 6]
+  // Plano cartesiano isotrópico adaptativo (padrão [-6, 6] x [-6, 6])
   var CX = 210;
   var CY = 194;
-  var STEP = 28;
+  var HALF_SPAN = 168;
+  var RANGE = 6;
+  var STEP = HALF_SPAN / RANGE;
 
   function byId(id) {
     return document.getElementById(id);
@@ -246,17 +248,19 @@
     var gEixos = byId('iso-eixos');
     if (!gMalha || !gEixos) return;
 
-    var xMin = toSvgX(-6);
-    var xMax = toSvgX(6);
-    var yTop = toSvgY(6);
-    var yBot = toSvgY(-6);
+    var xMin = toSvgX(-RANGE);
+    var xMax = toSvgX(RANGE);
+    var yTop = toSvgY(RANGE);
+    var yBot = toSvgY(-RANGE);
+    var gridStep = (RANGE <= 8) ? 1 : 2;
+    var labelStep = (RANGE <= 6) ? 2 : (RANGE <= 10 ? 2 : 4);
 
     var mHtml = '';
-    for (var i = -6; i <= 6; i++) {
+    for (var i = -RANGE; i <= RANGE; i += gridStep) {
       var x = toSvgX(i);
       var y = toSvgY(i);
-      mHtml += '<line x1="' + x + '" y1="' + yTop + '" x2="' + x + '" y2="' + yBot + '" stroke="' + (i === 0 ? '#cbd5e1' : '#f1f5f9') + '" stroke-width="1"></line>';
-      mHtml += '<line x1="' + xMin + '" y1="' + y + '" x2="' + xMax + '" y2="' + y + '" stroke="' + (i === 0 ? '#cbd5e1' : '#f1f5f9') + '" stroke-width="1"></line>';
+      mHtml += '<line x1="' + x.toFixed(1) + '" y1="' + yTop + '" x2="' + x.toFixed(1) + '" y2="' + yBot + '" stroke="' + (i === 0 ? '#cbd5e1' : '#f1f5f9') + '" stroke-width="1"></line>';
+      mHtml += '<line x1="' + xMin + '" y1="' + y.toFixed(1) + '" x2="' + xMax + '" y2="' + y.toFixed(1) + '" stroke="' + (i === 0 ? '#cbd5e1' : '#f1f5f9') + '" stroke-width="1"></line>';
     }
     gMalha.innerHTML = mHtml;
 
@@ -269,16 +273,16 @@
     eHtml += '<polygon points="' + CX + ',' + (yTop - 12) + ' ' + (CX - 4) + ',' + (yTop - 4) + ' ' + (CX + 4) + ',' + (yTop - 4) + '" fill="#0f172a"></polygon>';
     eHtml += '<text x="' + (CX + 8) + '" y="' + (yTop - 6) + '" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="11" font-weight="800" fill="#0f172a">y</text>';
 
-    for (var t = -6; t <= 6; t++) {
+    for (var t = -RANGE; t <= RANGE; t += gridStep) {
       if (t === 0) continue;
       var tx = toSvgX(t);
       var ty = toSvgY(t);
-      eHtml += '<line x1="' + tx + '" y1="' + (CY - 3) + '" x2="' + tx + '" y2="' + (CY + 3) + '" stroke="#334155" stroke-width="1.2"></line>';
-      eHtml += '<line x1="' + (CX - 3) + '" y1="' + ty + '" x2="' + (CX + 3) + '" y2="' + ty + '" stroke="#334155" stroke-width="1.2"></line>';
-      if (t % 2 === 0) {
+      eHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (CY - 3) + '" x2="' + tx.toFixed(1) + '" y2="' + (CY + 3) + '" stroke="#334155" stroke-width="1.2"></line>';
+      eHtml += '<line x1="' + (CX - 3) + '" y1="' + ty.toFixed(1) + '" x2="' + (CX + 3) + '" y2="' + ty.toFixed(1) + '" stroke="#334155" stroke-width="1.2"></line>';
+      if (t % labelStep === 0) {
         var lbl = t < 0 ? ('−' + Math.abs(t)) : String(t);
-        eHtml += '<text x="' + tx + '" y="' + (CY + 14) + '" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.5" font-weight="700" fill="#475569">' + lbl + '</text>';
-        eHtml += '<text x="' + (CX - 8) + '" y="' + (ty + 3.5) + '" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.5" font-weight="700" fill="#475569">' + lbl + '</text>';
+        eHtml += '<text x="' + tx.toFixed(1) + '" y="' + (CY + 14) + '" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.5" font-weight="700" fill="#475569">' + lbl + '</text>';
+        eHtml += '<text x="' + (CX - 8) + '" y="' + (ty + 3.5).toFixed(1) + '" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.5" font-weight="700" fill="#475569">' + lbl + '</text>';
       }
     }
     eHtml += '<text x="' + (CX - 6) + '" y="' + (CY + 13) + '" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">0</text>';
@@ -319,6 +323,7 @@
     byId('val-iso-oy').textContent = fmtCoord(oy);
 
     var img = [];
+    var interm = [];
     var regra = '';
     var auxHtml = '';
 
@@ -327,11 +332,6 @@
       img = orig.map(function (p) {
         return { nome: p.nome + "'", x: p.x + dx, y: p.y + dy };
       });
-      if (mostrarGuias) {
-        for (var i = 0; i < orig.length; i++) {
-          auxHtml += '<line x1="' + toSvgX(orig[i].x).toFixed(1) + '" y1="' + toSvgY(orig[i].y).toFixed(1) + '" x2="' + toSvgX(img[i].x).toFixed(1) + '" y2="' + toSvgY(img[i].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.85"></line>';
-        }
-      }
     } else if (modoAtual === 'reflexao-y') {
       regra = (rx === 0)
         ? 'Reflexão no eixo y (x = 0): (x, y) → (−x, y)'
@@ -339,15 +339,6 @@
       img = orig.map(function (p) {
         return { nome: p.nome + "'", x: 2 * rx - p.x, y: p.y };
       });
-      var sxR = toSvgX(rx);
-      auxHtml += '<line x1="' + sxR.toFixed(1) + '" y1="' + toSvgY(6) + '" x2="' + sxR.toFixed(1) + '" y2="' + toSvgY(-6) + '" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"></line>';
-      auxHtml += '<text x="' + (sxR + 6).toFixed(1) + '" y="' + (toSvgY(5.4)).toFixed(1) + '" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">r (x=' + fmtCoord(rx) + ')</text>';
-      if (mostrarGuias) {
-        for (var j = 0; j < orig.length; j++) {
-          auxHtml += '<line x1="' + toSvgX(orig[j].x).toFixed(1) + '" y1="' + toSvgY(orig[j].y).toFixed(1) + '" x2="' + toSvgX(img[j].x).toFixed(1) + '" y2="' + toSvgY(img[j].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"></line>';
-          auxHtml += '<circle cx="' + sxR.toFixed(1) + '" cy="' + toSvgY(orig[j].y).toFixed(1) + '" r="2.6" fill="#dc2626"></circle>';
-        }
-      }
     } else if (modoAtual === 'reflexao-x') {
       regra = (ry === 0)
         ? 'Reflexão no eixo x (y = 0): (x, y) → (x, −y)'
@@ -355,28 +346,12 @@
       img = orig.map(function (p) {
         return { nome: p.nome + "'", x: p.x, y: 2 * ry - p.y };
       });
-      var syR = toSvgY(ry);
-      auxHtml += '<line x1="' + toSvgX(-6) + '" y1="' + syR.toFixed(1) + '" x2="' + toSvgX(6) + '" y2="' + syR.toFixed(1) + '" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"></line>';
-      auxHtml += '<text x="' + (toSvgX(-5.7)).toFixed(1) + '" y="' + (syR - 6).toFixed(1) + '" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">r (y=' + fmtCoord(ry) + ')</text>';
-      if (mostrarGuias) {
-        for (var m = 0; m < orig.length; m++) {
-          auxHtml += '<line x1="' + toSvgX(orig[m].x).toFixed(1) + '" y1="' + toSvgY(orig[m].y).toFixed(1) + '" x2="' + toSvgX(img[m].x).toFixed(1) + '" y2="' + toSvgY(img[m].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"></line>';
-          auxHtml += '<circle cx="' + toSvgX(orig[m].x).toFixed(1) + '" cy="' + syR.toFixed(1) + '" r="2.6" fill="#dc2626"></circle>';
-        }
-      }
     } else if (modoAtual === 'deslizamento') {
       var dDesl = parseFloat(byId('rng-iso-desl').value);
       byId('val-iso-desl').textContent = (dDesl > 0 ? '+' : '') + fmtCoord(dDesl);
       regra = 'Reflexão c/ deslizamento (eixo x): (x, y) → (x ' + (dDesl >= 0 ? '+ ' + fmtCoord(dDesl) : '− ' + fmtCoord(Math.abs(dDesl))) + ', −y)';
-      var interm = orig.map(function (p) { return { x: p.x + dDesl, y: p.y }; });
+      interm = orig.map(function (p) { return { x: p.x + dDesl, y: p.y }; });
       img = interm.map(function (p, idx) { return { nome: orig[idx].nome + "'", x: p.x, y: -p.y }; });
-      auxHtml += '<line x1="' + toSvgX(-6) + '" y1="' + CY + '" x2="' + toSvgX(6) + '" y2="' + CY + '" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"></line>';
-      if (mostrarGuias) {
-        var ptsInt = interm.map(function (p) { return toSvgX(p.x).toFixed(1) + ',' + toSvgY(p.y).toFixed(1); }).join(' ');
-        auxHtml += '<polygon points="' + ptsInt + '" fill="rgba(22, 163, 74, 0.08)" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4 3"></polygon>';
-        auxHtml += '<line x1="' + toSvgX(orig[0].x).toFixed(1) + '" y1="' + toSvgY(orig[0].y).toFixed(1) + '" x2="' + toSvgX(interm[0].x).toFixed(1) + '" y2="' + toSvgY(interm[0].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"></line>';
-        auxHtml += '<line x1="' + toSvgX(interm[0].x).toFixed(1) + '" y1="' + toSvgY(interm[0].y).toFixed(1) + '" x2="' + toSvgX(img[0].x).toFixed(1) + '" y2="' + toSvgY(img[0].y).toFixed(1) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"></line>';
-      }
     } else {
       var angAssinado = sentidoRot * ang;
       var nomeSent = sentidoRot > 0 ? 'anti-horária' : 'horária';
@@ -393,11 +368,61 @@
           y: oy + vx * s + vy * c
         };
       });
+    }
 
+    // Escala isotrópica adaptativa para nunca cortar a imagem fora do viewBox
+    var maxAbs = 6;
+    orig.concat(img, interm).forEach(function (p) {
+      maxAbs = Math.max(maxAbs, Math.abs(p.x), Math.abs(p.y));
+    });
+    if (modoAtual === 'rotacao') maxAbs = Math.max(maxAbs, Math.abs(ox), Math.abs(oy));
+    if (modoAtual === 'reflexao-y') maxAbs = Math.max(maxAbs, Math.abs(rx));
+    if (modoAtual === 'reflexao-x') maxAbs = Math.max(maxAbs, Math.abs(ry));
+    var novoRange = (maxAbs <= 6) ? 6 : Math.ceil((maxAbs + 0.5) / 2) * 2;
+    if (novoRange !== RANGE) {
+      RANGE = novoRange;
+      STEP = HALF_SPAN / RANGE;
+      desenharPlano();
+    }
+
+    if (modoAtual === 'translacao') {
+      if (mostrarGuias) {
+        for (var i = 0; i < orig.length; i++) {
+          auxHtml += '<line x1="' + toSvgX(orig[i].x).toFixed(1) + '" y1="' + toSvgY(orig[i].y).toFixed(1) + '" x2="' + toSvgX(img[i].x).toFixed(1) + '" y2="' + toSvgY(img[i].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.85"></line>';
+        }
+      }
+    } else if (modoAtual === 'reflexao-y') {
+      var sxR = toSvgX(rx);
+      auxHtml += '<line x1="' + sxR.toFixed(1) + '" y1="' + toSvgY(RANGE) + '" x2="' + sxR.toFixed(1) + '" y2="' + toSvgY(-RANGE) + '" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"></line>';
+      auxHtml += '<text x="' + (sxR + 6).toFixed(1) + '" y="' + (toSvgY(RANGE) + 16).toFixed(1) + '" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">r (x=' + fmtCoord(rx) + ')</text>';
+      if (mostrarGuias) {
+        for (var j = 0; j < orig.length; j++) {
+          auxHtml += '<line x1="' + toSvgX(orig[j].x).toFixed(1) + '" y1="' + toSvgY(orig[j].y).toFixed(1) + '" x2="' + toSvgX(img[j].x).toFixed(1) + '" y2="' + toSvgY(img[j].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"></line>';
+          auxHtml += '<circle cx="' + sxR.toFixed(1) + '" cy="' + toSvgY(orig[j].y).toFixed(1) + '" r="2.6" fill="#dc2626"></circle>';
+        }
+      }
+    } else if (modoAtual === 'reflexao-x') {
+      var syR = toSvgY(ry);
+      auxHtml += '<line x1="' + toSvgX(-RANGE) + '" y1="' + syR.toFixed(1) + '" x2="' + toSvgX(RANGE) + '" y2="' + syR.toFixed(1) + '" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"></line>';
+      auxHtml += '<text x="' + (toSvgX(-RANGE) + 8).toFixed(1) + '" y="' + (syR - 6).toFixed(1) + '" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">r (y=' + fmtCoord(ry) + ')</text>';
+      if (mostrarGuias) {
+        for (var m = 0; m < orig.length; m++) {
+          auxHtml += '<line x1="' + toSvgX(orig[m].x).toFixed(1) + '" y1="' + toSvgY(orig[m].y).toFixed(1) + '" x2="' + toSvgX(img[m].x).toFixed(1) + '" y2="' + toSvgY(img[m].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"></line>';
+          auxHtml += '<circle cx="' + toSvgX(orig[m].x).toFixed(1) + '" cy="' + syR.toFixed(1) + '" r="2.6" fill="#dc2626"></circle>';
+        }
+      }
+    } else if (modoAtual === 'deslizamento') {
+      auxHtml += '<line x1="' + toSvgX(-RANGE) + '" y1="' + CY + '" x2="' + toSvgX(RANGE) + '" y2="' + CY + '" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"></line>';
+      if (mostrarGuias) {
+        var ptsInt = interm.map(function (p) { return toSvgX(p.x).toFixed(1) + ',' + toSvgY(p.y).toFixed(1); }).join(' ');
+        auxHtml += '<polygon points="' + ptsInt + '" fill="rgba(22, 163, 74, 0.08)" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4 3"></polygon>';
+        auxHtml += '<line x1="' + toSvgX(orig[0].x).toFixed(1) + '" y1="' + toSvgY(orig[0].y).toFixed(1) + '" x2="' + toSvgX(interm[0].x).toFixed(1) + '" y2="' + toSvgY(interm[0].y).toFixed(1) + '" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"></line>';
+        auxHtml += '<line x1="' + toSvgX(interm[0].x).toFixed(1) + '" y1="' + toSvgY(interm[0].y).toFixed(1) + '" x2="' + toSvgX(img[0].x).toFixed(1) + '" y2="' + toSvgY(img[0].y).toFixed(1) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"></line>';
+      }
+    } else {
       var sxO = toSvgX(ox);
       var syO = toSvgY(oy);
       if (mostrarGuias) {
-        // Raios OA e OA' + arco circular de A até A'
         var sxA = toSvgX(orig[0].x);
         var syA = toSvgY(orig[0].y);
         var sxAp = toSvgX(img[0].x);
@@ -407,7 +432,6 @@
         auxHtml += '<line x1="' + sxO.toFixed(1) + '" y1="' + syO.toFixed(1) + '" x2="' + sxAp.toFixed(1) + '" y2="' + syAp.toFixed(1) + '" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"></line>';
         if (raioPx > 4 && ang > 0 && ang < 360) {
           var largeArc = ang > 180 ? 1 : 0;
-          // No SVG o eixo y aponta para baixo: anti-horário matemático = sweep 0; horário = sweep 1
           var sweep = sentidoRot > 0 ? 0 : 1;
           auxHtml += '<path d="M ' + sxA.toFixed(1) + ' ' + syA.toFixed(1) + ' A ' + raioPx.toFixed(1) + ' ' + raioPx.toFixed(1) + ' 0 ' + largeArc + ' ' + sweep + ' ' + sxAp.toFixed(1) + ' ' + syAp.toFixed(1) + '" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 3"></path>';
         }
@@ -445,7 +469,13 @@
 
     var dAB = Math.hypot(img[1].x - img[0].x, img[1].y - img[0].y);
     var dBC = Math.hypot(img[2].x - img[1].x, img[2].y - img[1].y);
-    byId('iso-congruencia').textContent = 'Congruência preservada: A\'B\' = AB = ' + fmtCoord(dAB) + ' u • B\'C\' = BC = ' + fmtCoord(dBC) + ' u (razão = 1).';
+    if (img.length >= 4) {
+      var dCD = Math.hypot(img[3].x - img[2].x, img[3].y - img[2].y);
+      var dDA = Math.hypot(img[0].x - img[3].x, img[0].y - img[3].y);
+      byId('iso-congruencia').textContent = 'Congruência preservada: A\'B\' = ' + fmtCoord(dAB) + ' • B\'C\' = ' + fmtCoord(dBC) + ' • C\'D\' = ' + fmtCoord(dCD) + ' • D\'A\' = ' + fmtCoord(dDA) + ' u (razão = 1).';
+    } else {
+      byId('iso-congruencia').textContent = 'Congruência preservada: A\'B\' = AB = ' + fmtCoord(dAB) + ' u • B\'C\' = BC = ' + fmtCoord(dBC) + ' u (razão = 1).';
+    }
   }
 
   function configurarArraste() {
@@ -562,9 +592,21 @@
       atualizarLabIsometrias();
     });
 
+    function sincronizarPresetsIso() {
+      var rxVal = byId('rng-iso-rx').value;
+      var ryVal = byId('rng-iso-ry').value;
+      var angVal = byId('rng-iso-ang').value;
+      document.querySelectorAll('.btn-iso-rx').forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-v') === rxVal); });
+      document.querySelectorAll('.btn-iso-ry').forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-v') === ryVal); });
+      document.querySelectorAll('.btn-iso-ang').forEach(function (b) { b.classList.toggle('ativo', b.getAttribute('data-ang') === angVal); });
+    }
+
     ['rng-iso-dx', 'rng-iso-dy', 'rng-iso-rx', 'rng-iso-ry', 'rng-iso-ang', 'rng-iso-ox', 'rng-iso-oy', 'rng-iso-desl'].forEach(function (id) {
       var el = byId(id);
-      if (el) el.addEventListener('input', atualizarLabIsometrias);
+      if (el) el.addEventListener('input', function () {
+        sincronizarPresetsIso();
+        atualizarLabIsometrias();
+      });
     });
 
     document.querySelectorAll('.btn-iso-rx').forEach(function (btn) {

@@ -17,7 +17,7 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(n).toFixed(c || 2).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function textoSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -112,10 +112,19 @@
       }
 
       limpar(gCena);
+      // Malha 100% isotrópica (1:1 em X e Y) para preservar o ângulo θ real sem distorção
+      var xMaxIso = Math.max(13, Math.ceil(caBase + 3.2));
+      var yMaxIso = Math.max(11, Math.ceil(coVert + 1.5));
+      var wPlot = 356, hPlot = 292;
+      var escIso = Math.min(wPlot / (xMaxIso + 1), hPlot / (yMaxIso + 1));
+      var xSpan = wPlot / escIso;
+      var ySpan = hPlot / escIso;
       var cfg = {
-        x0: 42, y0: 26, w: 356, h: 292, xMin: -1, xMax: 13, yMin: -1, yMax: 11,
-        px: function (x) { return 42 + ((x + 1) / 14) * 356; },
-        py: function (y) { return 26 + 292 - ((y + 1) / 12) * 292; }
+        x0: 42, y0: 26, w: wPlot, h: hPlot,
+        xMin: -1, xMax: Math.floor(xSpan - 1),
+        yMin: -1, yMax: Math.floor(ySpan - 1),
+        px: function (x) { return 42 + (x + 1) * escIso; },
+        py: function (y) { return 26 + hPlot - (y + 1) * escIso; }
       };
       desenharMalhaTri(cfg);
 
@@ -188,14 +197,14 @@
       gCena.appendChild(elSvg('rect', { x: 24, y: 26, width: 372, height: 292, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
       textoSvg(gCena, 210, 52, 'RAMPA DE ACESSIBILIDADE • INCLINAÇÃO = tg(α)', '#1e293b', 11.5, 800);
 
-      var x0 = 56, y0 = 252, wMax = 300, hEsc = Math.min(140, Math.max(18, (h / b) * wMax * 1.3));
+      var x0 = 52, y0 = 252, wMax = 248, hEsc = Math.min(140, Math.max(18, (h / b) * wMax * 1.3));
       gCena.appendChild(elSvg('polygon', {
         points: x0 + ',' + y0 + ' ' + (x0 + wMax) + ',' + y0 + ' ' + (x0 + wMax) + ',' + (y0 - hEsc),
         fill: incl <= 8.335 ? 'rgba(22,163,74,0.18)' : 'rgba(220,38,38,0.18)',
         stroke: incl <= 8.335 ? '#16a34a' : '#dc2626', 'stroke-width': 2.5
       }));
       textoSvg(gCena, x0 + wMax / 2, y0 + 20, 'Base = ' + fmt(b, 1) + ' m', '#334155', 11.5, 800);
-      textoSvg(gCena, x0 + wMax + 8, y0 - hEsc / 2 + 4, 'h = ' + fmt(h, 2) + ' m', '#dc2626', 11, 800, 'start');
+      textoSvg(gCena, x0 + wMax + 8, y0 - hEsc / 2 + 4, 'h = ' + fmt(h, 2) + ' m', '#dc2626', 10.8, 800, 'start');
       textoSvg(gCena, x0 + wMax / 2 - 14, y0 - hEsc / 2 - 10, 'Rampa = ' + fmt(hip, 2) + ' m', '#1d4ed8', 11, 800);
       textoSvg(gCena, x0 + 48, y0 - 8, 'α ≈ ' + fmt(ang, 1) + '°', '#6d28d9', 11, 800);
     }
@@ -255,7 +264,7 @@
       gCena.appendChild(elSvg('rect', { x: 26, y: 26, width: 368, height: 292, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
       textoSvg(gCena, 210, 58, 'SOH-CAH-TOA • ESCOLHA A RAZÃO CERTA', '#1d4ed8', 11.5, 800);
       gCena.appendChild(elSvg('polygon', { points: '110,166 295,120 265,180', fill: '#ede9fe', stroke: '#6d28d9', 'stroke-width': 2 }));
-      textoSvg(gCena, 210, 212, d.info, '#0f172a', 11.5, 800);
+      textoSvg(gCena, 210, 212, d.info, '#0f172a', d.info.length > 52 ? 9.8 : 11.2, 800);
       gCena.appendChild(elSvg('rect', { x: 65, y: 238, width: 290, height: 14, rx: 7, fill: '#e2e8f0' }));
       if (dAc > 0) gCena.appendChild(elSvg('rect', { x: 65, y: 238, width: Math.max(14, (290 * dAc) / desafios.length), height: 14, rx: 7, fill: '#16a34a' }));
       textoSvg(gCena, 210, 276, 'Acertos: ' + dAc + ' / ' + desafios.length, '#334155', 12, 700);

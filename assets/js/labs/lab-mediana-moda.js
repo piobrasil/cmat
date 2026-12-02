@@ -39,7 +39,7 @@
 
   function fmtNum(v, casas) {
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function lerDados(txt) {
@@ -148,15 +148,17 @@
 
     // Marcador Mediana
     var xMd = toRx(md);
+    var xMdLbl = Math.max(74, Math.min(386, xMd));
     rHtml += '<line x1="' + xMd.toFixed(1) + '" y1="' + (yReta - 34) + '" x2="' + xMd.toFixed(1) + '" y2="' + yReta + '" stroke="#7c3aed" stroke-width="2"></line>';
     rHtml += '<circle cx="' + xMd.toFixed(1) + '" cy="' + yReta + '" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"></circle>';
-    rHtml += '<text x="' + xMd.toFixed(1) + '" y="' + (yReta - 39) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">Md=' + fmtNum(md, 2) + '</text>';
+    rHtml += '<text x="' + xMdLbl.toFixed(1) + '" y="' + (yReta - 39) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">Md=' + fmtNum(md, 2) + '</text>';
 
     // Marcador Média
     var xMa = toRx(ma);
+    var xMaLbl = Math.max(74, Math.min(386, xMa));
     rHtml += '<line x1="' + xMa.toFixed(1) + '" y1="' + yReta + '" x2="' + xMa.toFixed(1) + '" y2="' + (yReta + 32) + '" stroke="#2563eb" stroke-width="2"></line>';
     rHtml += '<circle cx="' + xMa.toFixed(1) + '" cy="' + yReta + '" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"></circle>';
-    rHtml += '<text x="' + xMa.toFixed(1) + '" y="' + (yReta + 43) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#1d4ed8">Ma=' + fmtNum(ma, 2) + '</text>';
+    rHtml += '<text x="' + xMaLbl.toFixed(1) + '" y="' + (yReta + 43) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#1d4ed8">Ma=' + fmtNum(ma, 2) + '</text>';
 
     // Marcador Moda(s)
     infoModa.modas.forEach(function (mv) {
@@ -201,7 +203,12 @@
       : infoModa.tipo;
 
     if (rngExt) {
-      byId('val-mm-extremo').textContent = fmtNum(parseFloat(rngExt.value), 1);
+      var maiorAtual = rol[rol.length - 1];
+      if (maiorAtual > parseFloat(rngExt.max)) {
+        rngExt.max = Math.ceil(maiorAtual * 1.5);
+      }
+      rngExt.value = String(maiorAtual);
+      byId('val-mm-extremo').textContent = fmtNum(maiorAtual, 1);
     }
 
     byId('mm-mediana-box').innerHTML = passoMd;

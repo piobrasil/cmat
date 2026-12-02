@@ -16,7 +16,7 @@
 
   function fmtNum(v, casas) {
     var c = typeof casas === 'number' ? casas : 2;
-    return Number(v).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    return Number(v).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
 
   function atualizar() {
@@ -109,7 +109,8 @@
     var yCap = syV(C);
     // Linha de base do Capital C
     cHtml += '<line x1="' + x0 + '" y1="' + yCap.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + yCap.toFixed(1) + '" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"></line>';
-    cHtml += '<text x="' + (x0 + 6) + '" y="' + (yCap + 12).toFixed(1) + '" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#475569">Capital C = ' + fmtMoeda(C) + '</text>';
+    var yCapLbl = yCap > y0 - 20 ? (yCap - 6) : (yCap + 12);
+    cHtml += '<text x="' + (x0 + 6) + '" y="' + yCapLbl.toFixed(1) + '" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#475569">Capital C = ' + fmtMoeda(C) + '</text>';
 
     // Área sombreada dos juros
     cHtml += '<polygon points="' + x0 + ',' + yCap.toFixed(1) + ' ' + sxT(tMeses).toFixed(1) + ',' + syV(M).toFixed(1) + ' ' + sxT(tMeses).toFixed(1) + ',' + yCap.toFixed(1) + '" fill="#16a34a" opacity="0.14"></polygon>';
@@ -163,8 +164,9 @@
       btn.addEventListener('click', function () {
         byId('rng-js-c').value = btn.getAttribute('data-c');
         byId('rng-js-i').value = btn.getAttribute('data-i');
-        byId('sel-js-unid').value = btn.getAttribute('data-u');
-        byId('rng-js-t').max = (btn.getAttribute('data-u') === 'meses') ? 24 : 8;
+        var uPreset = btn.getAttribute('data-u');
+        byId('sel-js-unid').value = uPreset;
+        byId('rng-js-t').max = (uPreset === 'meses') ? 24 : (uPreset === 'trimestres' ? 8 : 4);
         byId('rng-js-t').value = btn.getAttribute('data-t');
         atualizar();
       });

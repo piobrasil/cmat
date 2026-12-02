@@ -17,7 +17,7 @@
     var r = Math.round(v * 100) / 100;
     if (Math.abs(r) < 0.005) return '0';
     var c = typeof casas === 'number' ? casas : 2;
-    var s = Number(r).toFixed(c).replace(/\.?0+$/, '').replace('.', ',');
+    var s = Number(r).toFixed(c).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
     return s.replace('-', '−');
   }
 
@@ -72,25 +72,45 @@
     var rad1, rad2;
 
     if (modoAtual === 'cordas') {
+      rngT1.step = '5';
+      rngT2.step = '5';
+      rngT1.min = '-55';
+      rngT1.max = '55';
+      rngT2.min = '-55';
+      rngT2.max = '55';
       px = -d;
+      t1Deg = Math.max(-55, Math.min(55, Math.round(t1Deg / 5) * 5));
+      t2Deg = Math.max(-55, Math.min(55, Math.round(t2Deg / 5) * 5));
+      if (Math.abs(t1Deg - t2Deg) < 15) {
+        t2Deg = t1Deg <= 25 ? (t1Deg + 25) : (t1Deg - 25);
+      }
+      rngT1.value = String(t1Deg);
+      rngT2.value = String(t2Deg);
+      t1Deg = parseInt(rngT1.value, 10);
+      t2Deg = parseInt(rngT2.value, 10);
       rad1 = (t1Deg * Math.PI) / 180;
       rad2 = (t2Deg * Math.PI) / 180;
-      if (Math.abs(t1Deg - t2Deg) < 12) {
-        t2Deg = t1Deg + 35;
-        rad2 = (t2Deg * Math.PI) / 180;
-      }
     } else {
       px = -d;
-      // Ângulo máximo para secante cruzar o círculo: arcsin(R / d)
-      var maxAng = (Math.asin((R - 0.5) / d) * 180) / Math.PI;
-      var a1 = Math.max(-maxAng, Math.min(maxAng, t1Deg * 0.45));
-      var a2 = Math.max(-maxAng, Math.min(maxAng, -t2Deg * 0.45));
-      if (Math.abs(a1 - a2) < 8) {
-        a1 = maxAng * 0.55;
-        a2 = -maxAng * 0.55;
+      // Ângulo máximo real para a secante cruzar a circunferência: arcsin((R - 0.5) / d)
+      var maxAng = Math.max(10, Math.floor((Math.asin((R - 0.5) / d) * 180) / Math.PI));
+      rngT1.step = '1';
+      rngT2.step = '1';
+      rngT1.min = String(-maxAng);
+      rngT1.max = String(maxAng);
+      rngT2.min = String(-maxAng);
+      rngT2.max = String(maxAng);
+      t1Deg = Math.max(-maxAng, Math.min(maxAng, t1Deg));
+      t2Deg = Math.max(-maxAng, Math.min(maxAng, t2Deg));
+      if (modoAtual === 'secantes' && Math.abs(t1Deg - t2Deg) < 8) {
+        t2Deg = t1Deg >= 0 ? Math.max(-maxAng, t1Deg - 12) : Math.min(maxAng, t1Deg + 12);
       }
-      rad1 = (a1 * Math.PI) / 180;
-      rad2 = (a2 * Math.PI) / 180;
+      rngT1.value = String(t1Deg);
+      rngT2.value = String(t2Deg);
+      t1Deg = parseInt(rngT1.value, 10);
+      t2Deg = parseInt(rngT2.value, 10);
+      rad1 = (t1Deg * Math.PI) / 180;
+      rad2 = (t2Deg * Math.PI) / 180;
     }
 
     byId('val-rmc-t1').textContent = t1Deg + '°';
@@ -160,7 +180,9 @@
       html += '<line x1="' + pP.x.toFixed(1) + '" y1="' + pP.y.toFixed(1) + '" x2="' + ptB.x.toFixed(1) + '" y2="' + ptB.y.toFixed(1) + '" stroke="#2563eb" stroke-width="2.6"></line>';
       html += '<line x1="' + pP.x.toFixed(1) + '" y1="' + pP.y.toFixed(1) + '" x2="' + ptD.x.toFixed(1) + '" y2="' + ptD.y.toFixed(1) + '" stroke="#7c3aed" stroke-width="2.6"></line>';
 
-      [{ p: ptA, t: 'A', c: '#2563eb', dy: -11 }, { p: ptB, t: 'B', c: '#2563eb', dy: -11 }, { p: ptC, t: 'C', c: '#7c3aed', dy: 17 }, { p: ptD, t: 'D', c: '#7c3aed', dy: 17 }].forEach(function (v) {
+      var dy1 = rad1 >= rad2 ? -11 : 17;
+      var dy2 = rad1 >= rad2 ? 17 : -11;
+      [{ p: ptA, t: 'A', c: '#2563eb', dy: dy1 }, { p: ptB, t: 'B', c: '#2563eb', dy: dy1 }, { p: ptC, t: 'C', c: '#7c3aed', dy: dy2 }, { p: ptD, t: 'D', c: '#7c3aed', dy: dy2 }].forEach(function (v) {
         html += '<circle cx="' + v.p.x.toFixed(1) + '" cy="' + v.p.y.toFixed(1) + '" r="4.5" fill="' + v.c + '" stroke="#ffffff" stroke-width="1.5"></circle>';
         html += '<text x="' + v.p.x.toFixed(1) + '" y="' + (v.p.y + v.dy).toFixed(1) + '" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="' + v.c + '">' + v.t + '</text>';
       });

@@ -267,7 +267,7 @@
     if (!isFinite(n)) return '—';
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
-    if (c > 0) fix = fix.replace(/\.?0+$/, '');
+    if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
     return fix.replace('.', ',');
   }
 
@@ -300,7 +300,25 @@
       badge.setAttribute('fill', '#f8fafc');
       badge.setAttribute('stroke', '#cbd5e1');
       badgeTxt.setAttribute('fill', '#475569');
-      badgeTxt.textContent = 'DESAFIO ATIVO — ORIENTE A 2ª FLECHA ANTES DE CALCULAR';
+      badgeTxt.textContent = 'DESAFIO: ORIENTE A 2ª FLECHA ANTES DE CALCULAR';
+    }
+  }
+
+  function estilizarCelulaTabela(el, val) {
+    if (!el) return;
+    el.textContent = String(val);
+    if (String(val) === 'x') {
+      el.setAttribute('font-family', 'Georgia, serif');
+      el.setAttribute('font-style', 'italic');
+      el.setAttribute('font-size', '17');
+      el.setAttribute('font-weight', '700');
+      el.setAttribute('fill', '#2563eb');
+    } else {
+      el.setAttribute('font-family', 'ui-monospace, Menlo, monospace');
+      el.setAttribute('font-style', 'normal');
+      el.setAttribute('font-size', '16');
+      el.setAttribute('font-weight', '800');
+      el.setAttribute('fill', '#0f172a');
     }
   }
 
@@ -319,8 +337,8 @@
     byId('svg-rt-col2').textContent = cfg.g2Nome + ' (' + cfg.g2Un + ')';
     byId('svg-rt-r1c1').textContent = fmtBr(a, 1);
     byId('svg-rt-r1c2').textContent = fmtBr(b, 1);
-    byId('svg-rt-r2c1').textContent = (tipoAtivo === 'direta') ? 'x' : fmtBr(c, 1);
-    byId('svg-rt-r2c2').textContent = (tipoAtivo === 'direta') ? fmtBr(c, 1) : 'x';
+    estilizarCelulaTabela(byId('svg-rt-r2c1'), (tipoAtivo === 'direta') ? 'x' : fmtBr(c, 1));
+    estilizarCelulaTabela(byId('svg-rt-r2c2'), (tipoAtivo === 'direta') ? fmtBr(c, 1) : 'x');
 
     desenharFlechas(tipoAtivo);
 
@@ -372,8 +390,8 @@
     byId('svg-rt-col2').textContent = d.col2;
     byId('svg-rt-r1c1').textContent = String(d.r1c1);
     byId('svg-rt-r1c2').textContent = String(d.r1c2);
-    byId('svg-rt-r2c1').textContent = String(d.r2c1);
-    byId('svg-rt-r2c2').textContent = String(d.r2c2);
+    estilizarCelulaTabela(byId('svg-rt-r2c1'), d.r2c1);
+    estilizarCelulaTabela(byId('svg-rt-r2c2'), d.r2c2);
 
     desenharFlechas(desafioRevelado ? d.tipo : flechaEscolhida);
 
