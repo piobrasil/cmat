@@ -482,6 +482,9 @@ def gerar_html_bloco(livro, cap, bloco) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — {html.escape(bloco["titulo"])} ({html.escape(bloco["referencia_oficial"])})</title>
+  <link rel="icon" type="image/svg+xml" href="{base}favicon.svg" />
+  <link rel="icon" type="image/png" href="{base}favicon.png" />
+  <link rel="apple-touch-icon" href="{base}apple-touch-icon.png" />
   <link rel="stylesheet" href="{base}assets/css/cmat.css" />
 </head>
 <body data-base="{base}" data-pagina="{html.escape(bloco["arquivo"])}" data-aba-inicial="sintese">
@@ -641,6 +644,9 @@ def gerar_html_revisao(livro, cap) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Revisão &amp; Desafios • Capítulo {cap["numero"]} ({html.escape(cap["titulo"])})</title>
+  <link rel="icon" type="image/svg+xml" href="{base}favicon.svg" />
+  <link rel="icon" type="image/png" href="{base}favicon.png" />
+  <link rel="apple-touch-icon" href="{base}apple-touch-icon.png" />
   <link rel="stylesheet" href="{base}assets/css/cmat.css" />
 </head>
 <body data-base="{base}" data-pagina="{html.escape(cap["revisao"]["arquivo"])}">

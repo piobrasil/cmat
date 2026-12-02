@@ -17,7 +17,8 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    var casas = typeof c === 'number' ? c : 2;
+    return Number(n).toFixed(casas).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function txtSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -116,21 +117,21 @@
       limpar(gCena);
       desenharGrade();
 
-      var cx = verPlan ? 124 : 230;
-      var rx = Math.min(68, Math.max(20, r * 11));
+      var cx = verPlan ? 114 : 230;
+      var rx = verPlan ? Math.min(54, Math.max(18, r * 9)) : Math.min(68, Math.max(20, r * 11));
       var hPx = Math.min(165, Math.max(40, h * 16.5));
       var cyBot = 264;
 
       desenharCilindro3D(cx, cyBot, rx, hPx, 'rgba(37,99,235,0.22)', '#2563eb', 'r=' + fmt(r, 1), 'h=' + h, ehSemi);
-      txtSvg(gCena, cx, 306, ehSemi ? 'Semicilindro (d = ' + fmt(2 * r, 1) + ' ' + uni + ')' : 'Cilindro (d = ' + fmt(2 * r, 1) + ' ' + uni + ')', '#1e293b', 10, 700);
+      txtSvg(gCena, cx, 308, ehSemi ? 'Semicilindro (d = ' + fmt(2 * r, 1) + ' ' + uni + ')' : 'Cilindro (d = ' + fmt(2 * r, 1) + ' ' + uni + ')', '#1e293b', 10, 700);
 
       if (verPlan) {
-        // Planificação ao lado direito
+        // Planificação ao lado direito (ajustada para nunca colidir com o rótulo inferior)
         var pxRet = 236;
         var wPlan = Math.min(168, Math.max(72, (ehSemi ? Math.PI : 2 * Math.PI) * r * 4.5));
-        var hPlan = Math.min(130, hPx * 0.8);
-        var pyRet = 182 - hPlan / 2;
-        var rCirc = Math.min(34, Math.max(13, r * 5.6));
+        var hPlan = Math.min(108, hPx * 0.68);
+        var pyRet = 166 - hPlan / 2;
+        var rCirc = Math.min(28, Math.max(12, r * 4.6));
 
         gCena.appendChild(elSvg('rect', {
           x: pxRet, y: pyRet, width: wPlan, height: hPlan,
@@ -153,7 +154,7 @@
           gCena.appendChild(elSvg('circle', { cx: pxRet + wPlan / 2, cy: pyRet - rCirc, r: rCirc, fill: 'rgba(22,163,74,0.2)', stroke: '#16a34a', 'stroke-width': 1.8 }));
           gCena.appendChild(elSvg('circle', { cx: pxRet + wPlan / 2, cy: pyRet + hPlan + rCirc, r: rCirc, fill: 'rgba(22,163,74,0.2)', stroke: '#16a34a', 'stroke-width': 1.8 }));
         }
-        txtSvg(gCena, pxRet + wPlan / 2, 306, 'Planificação', '#6d28d9', 10, 700);
+        txtSvg(gCena, pxRet + wPlan / 2, 308, 'Planificação', '#6d28d9', 10, 700);
       }
 
       var fator = ehSemi ? 0.5 : 1;
@@ -191,18 +192,18 @@
 
       // 1) Original
       desenharCilindro3D(86, cyBot, rx1, h1, 'rgba(100,116,139,0.22)', '#475569', 'r', 'h', false);
-      txtSvg(gCena, 86, 286, 'Original (1×)', '#334155', 10.5, 800);
-      txtSvg(gCena, 86, 302, 'V = πr²h', '#475569', 9.5, 600);
+      txtSvg(gCena, 86, 294, 'Original (1×)', '#334155', 10.5, 800);
+      txtSvg(gCena, 86, 310, 'V = πr²h', '#475569', 9.5, 600);
 
       // 2) Dobro de altura (r, 2h)
       desenharCilindro3D(206, cyBot, rx1, h1 * 2, 'rgba(124,58,237,0.24)', '#7c3aed', 'r', '2h', false);
-      txtSvg(gCena, 206, 286, 'Dobrar h (2×)', '#6d28d9', 10.5, 800);
-      txtSvg(gCena, 206, 302, 'V = 2·πr²h', '#6d28d9', 9.5, 700);
+      txtSvg(gCena, 206, 294, 'Dobrar h (2×)', '#6d28d9', 10.5, 800);
+      txtSvg(gCena, 206, 310, 'V = 2·πr²h', '#6d28d9', 9.5, 700);
 
       // 3) Dobro de raio (2r, h)
       desenharCilindro3D(348, cyBot, rx1 * 2, h1, 'rgba(22,163,74,0.26)', '#16a34a', '2r', 'h', false);
-      txtSvg(gCena, 348, 286, 'Dobrar r (4×)', '#15803d', 10.5, 800);
-      txtSvg(gCena, 348, 302, 'V = 4·πr²h', '#15803d', 9.5, 700);
+      txtSvg(gCena, 348, 294, 'Dobrar r (4×)', '#15803d', 10.5, 800);
+      txtSvg(gCena, 348, 310, 'V = 4·πr²h', '#15803d', 9.5, 700);
 
       var v1 = r * r * h;
       var v2 = v1 * 2;

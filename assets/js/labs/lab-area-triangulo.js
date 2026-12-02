@@ -17,7 +17,8 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    var casas = typeof c === 'number' ? c : 2;
+    return Number(n).toFixed(casas).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function txtSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -113,7 +114,11 @@
         x1: cfg.x0, y1: py(yTop), x2: cfg.x0 + cfg.w, y2: py(yTop),
         stroke: '#94a3b8', 'stroke-width': 1.2, 'stroke-dasharray': '5 4'
       }));
-      txtSvg(gCena, cfg.x0 + cfg.w - 6, py(yTop) - 6, 'Trilho paralelo (h = ' + h + ')', '#64748b', 9.2, 600, 'end');
+      if (xc >= 9.5) {
+        txtSvg(gCena, cfg.x0 + 6, py(yTop) - 6, 'Trilho paralelo (h = ' + h + ')', '#64748b', 9.2, 600, 'start');
+      } else {
+        txtSvg(gCena, cfg.x0 + cfg.w - 6, py(yTop) - 6, 'Trilho paralelo (h = ' + h + ')', '#64748b', 9.2, 600, 'end');
+      }
 
       // Prolongamento da base caso vértice C saia fora de [xA, xB]
       if (xc < xA) {
@@ -133,8 +138,8 @@
         x1: px(xc), y1: py(yTop), x2: px(xc), y2: py(yBase),
         stroke: '#dc2626', 'stroke-width': 2, 'stroke-dasharray': '4 3'
       }));
-      gCena.appendChild(elSvg('rect', { x: px(xc), y: py(yBase) - 8, width: 8, height: 8, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.2 }));
-      txtSvg(gCena, px(xc) + 7, py(yBase + h / 2), 'h = ' + h, '#dc2626', 10.5, 800, 'start');
+      gCena.appendChild(elSvg('rect', { x: px(xc) - (xc >= 12.5 ? 8 : 0), y: py(yBase) - 8, width: 8, height: 8, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.2 }));
+      txtSvg(gCena, px(xc) + (xc >= 12.5 ? -8 : 7), py(yBase + h / 2), 'h = ' + h, '#dc2626', 10.5, 800, xc >= 12.5 ? 'end' : 'start');
 
       // Base
       gCena.appendChild(elSvg('line', { x1: px(xA), y1: py(yBase), x2: px(xB), y2: py(yBase), stroke: '#1d4ed8', 'stroke-width': 3.2 }));
@@ -146,7 +151,8 @@
         style: 'cursor: ew-resize;'
       });
       gCena.appendChild(handle);
-      txtSvg(gCena, px(xc), py(yTop) - 11, 'C (arraste)', '#6d28d9', 10, 800);
+      var lblCx = Math.max(cfg.x0 + 34, Math.min(cfg.x0 + cfg.w - 34, px(xc)));
+      txtSvg(gCena, lblCx, py(yTop) - 11, 'C (arraste)', '#6d28d9', 10, 800);
 
       // Classificação angular pelo quadrado dos lados
       var l1_2 = (xc - xA) * (xc - xA) + h * h;
@@ -203,13 +209,22 @@
       var yBase = 1.2;
       var yTop = yBase + h;
 
-      // Caso o vértice fique muito à esquerda/direita ou alto, ajustar escala da malha suavemente
-      var maxNeededX = Math.max(14, Math.ceil(Math.max(xB, xC) + 1.5));
-      var maxNeededY = Math.max(12, Math.ceil(yTop + 1.5));
-      if (maxNeededX > 14 || maxNeededY > 12) {
-        limpar(gCena);
-        desenharMalha(maxNeededX, maxNeededY);
+      // Garante que xC não saia pela borda esquerda
+      if (xC < 1) {
+        var shiftX = 1 - xC;
+        xA += shiftX;
+        xB += shiftX;
+        xC += shiftX;
       }
+
+      // Escala isotrópica (1:1) para que triângulos equiláteros e ângulos sejam visualmente fiéis
+      var ratioWH = cfg.w / cfg.h;
+      var minSpanX = Math.max(14, Math.ceil(Math.max(xB, xC) + 1.5));
+      var minSpanY = Math.max(10, Math.ceil(yTop + 1.5));
+      var isoX = Math.max(minSpanX, Math.ceil(minSpanY * ratioWH));
+      var isoY = Math.max(minSpanY, Math.ceil(isoX / ratioWH));
+      limpar(gCena);
+      desenharMalha(isoX, isoY);
 
       if (xC < xA) {
         gCena.appendChild(elSvg('line', { x1: px(xC), y1: py(yBase), x2: px(xA), y2: py(yBase), stroke: '#94a3b8', 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }));

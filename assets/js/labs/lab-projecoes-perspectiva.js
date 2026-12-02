@@ -214,13 +214,13 @@
       },
       {
         titulo: 'Missão 3 — Máximo com Cubo Oculto',
-        perg: 'Com essas mesmas 3 projeções (base 3×3 em L com torres de altura 2 na coluna esquerda e na fileira de trás), qual é o MÁXIMO de cubos que cabem sem alterar nenhuma vista?',
+        perg: 'Com estas 3 projeções (base 2×2 na Superior, e altura 2 em ambas as colunas da Frontal e fileiras da Lateral), qual é o MÁXIMO de cubos que cabem sem alterar nenhuma vista?',
         mat: [[2, 2, 0], [2, 1, 0], [0, 0, 0]],
         tipo: 'vistas_max',
         opcoes: ['6 cubos', '7 cubos', '8 cubos', '9 cubos'],
-        correta: 1,
-        dica: 'As 4 posições da base têm teto dado pelo menor valor entre a Frontal e a Lateral.',
-        explicacao: 'As 3 casas que enxergam altura 2 tanto na Frontal quanto na Lateral podem ter altura 2 (3×2 = 6), mais 1 cubo na casa (1,1) de altura 1 = 7 cubos.'
+        correta: 2,
+        dica: 'Cada posição da base 2×2 tem teto dado pelo menor valor entre sua coluna na Frontal e sua fileira na Lateral.',
+        explicacao: 'As 4 casas da base 2×2 enxergam altura 2 tanto na Frontal quanto na Lateral — portanto todas as 4 podem ter altura 2 (4 × 2 = 8 cubos) sem alterar nenhuma vista!'
       },
       {
         titulo: 'Missão 4 — Escada Completa',

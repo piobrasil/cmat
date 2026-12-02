@@ -17,7 +17,8 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    var casas = typeof c === 'number' ? c : 2;
+    return Number(n).toFixed(casas).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function txtSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -162,11 +163,12 @@
         }));
         gCena.appendChild(elSvg('line', { x1: cx, y1: cy, x2: vDir[0], y2: vDir[1], stroke: '#7c3aed', 'stroke-width': 2.1 }));
         gCena.appendChild(elSvg('line', { x1: cx, y1: cy, x2: mx, y2: my, stroke: '#dc2626', 'stroke-width': 2.4 }));
-        gCena.appendChild(elSvg('rect', { x: mx, y: my - 8, width: 8, height: 8, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.2 }));
+        var sq = Math.min(8, Math.max(4, (vDir[0] - mx) * 0.45));
+        gCena.appendChild(elSvg('rect', { x: mx, y: my - sq, width: sq, height: sq, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.2 }));
 
         txtSvg(gCena, cx - 8, (cy + my) / 2 + 4, 'a', '#dc2626', 11.5, 800, 'end');
-        txtSvg(gCena, (cx + vDir[0]) / 2 + 10, (cy + vDir[1]) / 2, 'R', '#6d28d9', 10.5, 800, 'start');
-        txtSvg(gCena, (mx + vDir[0]) / 2, my + 14, 'ℓ/2', '#1d4ed8', 9.5, 800);
+        txtSvg(gCena, (cx + vDir[0]) / 2 + 12, (cy + vDir[1]) / 2, 'R', '#6d28d9', 10.5, 800, 'start');
+        txtSvg(gCena, Math.max(mx + 12, (mx + vDir[0]) / 2), my + 14, 'ℓ/2', '#1d4ed8', 9.5, 800);
       }
 
       gCena.appendChild(elSvg('circle', { cx: cx, cy: cy, r: 3.8, fill: '#0f172a' }));

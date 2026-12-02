@@ -17,7 +17,8 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    var casas = typeof c === 'number' ? c : 2;
+    return Number(n).toFixed(casas).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function txtSvg(parent, x, y, txt, cor, tam, peso, anc) {
     parent.appendChild(elSvg('text', {
@@ -164,7 +165,11 @@
         stroke: '#dc2626', 'stroke-width': 2, 'stroke-dasharray': '4 3'
       }));
       gCena.appendChild(elSvg('rect', { x: px(xH), y: py(yBase) - 9, width: 9, height: 9, fill: 'none', stroke: '#dc2626', 'stroke-width': 1.2 }));
-      txtSvg(gCena, px(xH) - 10, py(yBase + h / 2) + 4, 'h = ' + h, '#dc2626', 10.5, 800, 'end');
+      if (s === 0) {
+        txtSvg(gCena, px(xH) + 8, py(yBase + h / 2) + 4, 'h = ' + h, '#dc2626', 10.5, 800, 'start');
+      } else {
+        txtSvg(gCena, px(xH) - 10, py(yBase + h / 2) + 4, 'h = ' + h, '#dc2626', 10.5, 800, 'end');
+      }
 
       // Cota da base b
       txtSvg(gCena, px(xBase + (s <= b ? b / 2 : s + b / 2)), py(yBase) + 17, 'b = ' + b + ' u', '#1d4ed8', 11, 800);
@@ -253,7 +258,10 @@
     });
 
     [rngB, rngH, rngS, rngProg, rngD, rngd].forEach(function (r) {
-      if (r) r.addEventListener('input', atualizar);
+      if (r) r.addEventListener('input', function () {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+        atualizar();
+      });
     });
     if (chkComp) chkComp.addEventListener('change', atualizar);
 

@@ -17,7 +17,8 @@
   function limpar(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function fmt(n, c) {
     if (window.CMAT && typeof window.CMAT.fmtBr === 'function') return window.CMAT.fmtBr(n, c);
-    return Number(n).toFixed(c || 2).replace(/\.?0+$/, '').replace('.', ',');
+    var casas = typeof c === 'number' ? c : 2;
+    return Number(n).toFixed(casas).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1').replace('.', ',');
   }
   function mdc(a, b) {
     if (window.CMAT && typeof window.CMAT.mdc === 'function') return window.CMAT.mdc(a, b);
@@ -93,6 +94,7 @@
     function renderCoroa() {
       var R = parseInt(rngR.value, 10);
       var r = parseInt(rngr.value, 10);
+      rngr.max = String(Math.max(1, R - 1));
       if (r >= R) {
         r = R - 1;
         rngr.value = String(r);
@@ -128,8 +130,8 @@
       gCena.appendChild(elSvg('line', { x1: cx, y1: cy, x2: cx + pxr * Math.cos(angR), y2: cy + pxr * Math.sin(angR), stroke: '#dc2626', 'stroke-width': 2.2 }));
       gCena.appendChild(elSvg('circle', { cx: cx, cy: cy, r: 3.8, fill: '#0f172a' }));
 
-      txtSvg(gCena, cx + pxR * 0.68, cy - 7, 'R = ' + R, '#1d4ed8', 10.5, 800);
-      txtSvg(gCena, cx + pxr * 0.55 - 4, cy + pxr * Math.sin(angR) * 0.65 - 6, 'r = ' + r, '#dc2626', 10.5, 800);
+      txtSvg(gCena, cx + pxR * 0.68, cy + 14, 'R = ' + R, '#1d4ed8', 10.5, 800);
+      txtSvg(gCena, cx + pxr * 0.55 - 6, cy + pxr * Math.sin(angR) * 0.65 - 7, 'r = ' + r, '#dc2626', 10.5, 800);
 
       var diffQ = R * R - r * r;
       var areaApprox = diffQ * 3.14;
@@ -198,14 +200,16 @@
       var areaApprox = coefPi * 3.14;
       var compArcoApprox = (ang / 360) * 2 * 3.14 * r;
 
-      outEq.innerHTML = '<span class="m-var">A</span><sub>setor</sub> = <span class="frac"><span class="num">' + numF + '</span><span class="den">' + denF + '</span></span> · ' + (r * r) + 'π = <strong>' + fmt(coefPi, 2) + 'π u<sup>2</sup></strong> ≈ <strong>' + fmt(areaApprox, 2) + ' u<sup>2</sup></strong>';
+      var fracHtml = denF === 1 ? '1' : '<span class="frac"><span class="num">' + numF + '</span><span class="den">' + denF + '</span></span>';
+      var fracTxt = denF === 1 ? 'círculo inteiro' : (numF + '/' + denF);
+      outEq.innerHTML = '<span class="m-var">A</span><sub>setor</sub> = ' + fracHtml + ' · ' + (r * r) + 'π = <strong>' + fmt(coefPi, 2) + 'π u<sup>2</sup></strong> ≈ <strong>' + fmt(areaApprox, 2) + ' u<sup>2</sup></strong>';
       outDet.innerHTML =
-        '<div>• <strong>Fração do círculo:</strong> ' + ang + '° / 360° = <strong>' + numF + '/' + denF + '</strong> (' + fmt((ang / 360) * 100, 1) + '% da volta).</div>' +
+        '<div>• <strong>Fração do círculo:</strong> ' + ang + '° / 360° = <strong>' + fracTxt + '</strong> (' + fmt((ang / 360) * 100, 1) + '% da volta).</div>' +
         '<div>• <strong>Área do círculo inteiro:</strong> ' + (r * r) + 'π u<sup>2</sup> ≈ ' + fmt(r * r * 3.14, 2) + ' u<sup>2</sup>.</div>' +
         '<div>• <strong>Comprimento do arco:</strong> ≈ ' + fmt(compArcoApprox, 2) + ' u (usando π ≈ 3,14).</div>';
 
       legBox.innerHTML =
-        '<span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Setor circular (' + numF + '/' + denF + ' do círculo)</span>' +
+        '<span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Setor circular (' + (denF === 1 ? 'círculo inteiro' : (numF + '/' + denF + ' do círculo')) + ')</span>' +
         '<span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> Ângulo central α = ' + ang + '°</span>';
     }
 
