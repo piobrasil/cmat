@@ -357,7 +357,11 @@
     var btn = byId('btn-projetor');
     var lbl = byId('lbl-projetor');
     if (ativo) {
-      if (btn) btn.classList.add('ativo');
+      if (btn) {
+        btn.classList.add('ativo');
+        btn.title = 'Sair do Modo Projetor';
+        btn.setAttribute('aria-label', 'Sair do Modo Projetor');
+      }
       if (lbl) lbl.textContent = 'Sair Projetor';
       try {
         if (document.documentElement.requestFullscreen) {
@@ -366,7 +370,11 @@
       } catch (e) {}
       mostrarAviso('Modo Projetor ativado (tipografia ampliada para projeção).');
     } else {
-      if (btn) btn.classList.remove('ativo');
+      if (btn) {
+        btn.classList.remove('ativo');
+        btn.title = 'Amplia a tipografia e ativa tela cheia para projeção em sala';
+        btn.setAttribute('aria-label', 'Modo Projetor');
+      }
       if (lbl) lbl.textContent = 'Modo Projetor';
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
