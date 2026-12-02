@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAT — Revisão &amp; Desafios • Capítulo 3 (Radiciação)</title>
+  <title>CMAT — Jogo, Kahoot &amp; Revisão • Capítulo 3 (Radiciação)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-2/revisao-cap-03.html">
 
@@ -30,7 +31,7 @@
         <span class="trilha-sep" aria-hidden="true">|</span>
 
         <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
-          <span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>★ Revisão &amp; Desafios • Cap. 3</strong>
+          <span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>★ Jogo, Kahoot &amp; Revisão • Cap. 3</strong>
         </nav>
       </div>
     </div>
@@ -66,8 +67,31 @@
     <div class="container">
       <div class="arena-shell">
         <div class="arena-header-limpo">
-          <h1 class="arena-titulo">Revisão &amp; Desafios • Capítulo 3</h1>
+          <h1 class="arena-titulo">Jogo, Kahoot &amp; Revisão • Capítulo 3</h1>
         </div>
+
+        <section>
+          <div class="arena-secao-titulo">
+            <h2>Jogo do Grupo 2 • Corrida de Portais (2D)</h2>
+            <span class="arena-selo">Capítulos 2 e 3</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="base-card">
+              <div>
+                <span class="fase-tag ciano">Arcade Matemático • Grupo 2</span>
+                <h3 class="fase-titulo">Corrida de Portais: Reais, Potências &amp; Radicais</h3>
+                <p class="fase-desc">Escolha seu personagem no perfil do topo e pilote pelas 3 faixas atravessando o portal correto em Números Reais, Potenciação, Notação Científica e Radiciação.</p>
+                <div id="rev-grp02-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <a href="jogo-grupo-02.html" class="btn-arena ciano" style="flex:1;">Abrir Corrida de Portais →</a>
+              </div>
+            </div>
+
+            <div id="rev-grp02-top5"></div>
+          </div>
+        </section>
 
         <section>
           <div class="arena-secao-titulo">
@@ -211,5 +235,27 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script>
+    (function () {
+      function atualizarCardJogo() {
+        if (!window.CMAT_PERFIL) return;
+        window.CMAT_PERFIL.renderizarTop5('rev-grp02-top5', 'jogo-grupo-02', {
+          titulo: 'Corrida de Portais (Grupo 2)',
+          tema: 'escuro'
+        });
+        var elProg = document.getElementById('rev-grp02-progresso');
+        if (elProg) {
+          var p = window.CMAT_PERFIL.carregarPerfil();
+          var reg = p.progresso && p.progresso['jogo-grupo-02'];
+          elProg.textContent = reg
+            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' portais • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
+            : 'Seu perfil ainda não registrou partida neste jogo.';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', atualizarCardJogo);
+      document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
+    })();
+  </script>
 </body>
 </html>

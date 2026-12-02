@@ -215,17 +215,20 @@
 
         if (cap.revisao) {
           var isRevAtivo = (cap.revisao.arquivo === paginaAtual);
+          var temJogo = !!cap.revisao.tem_jogo;
+          var tituloRevHtml = (temJogo ? '★ Jogo, Kahoot &amp; Revisão • Cap. ' : '★ Kahoot &amp; Revisão • Cap. ') + cap.numero;
+          var subRevHtml = temJogo ? 'Jogo do Grupo, Kahoot!, Estudo Guiado e Jornada' : 'Arena Kahoot!, Estudo Guiado e Jornada';
           if (cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
             html +=
               '<a class="nav-item' + (isRevAtivo ? ' ativo' : '') + '" href="' + base + cap.revisao.arquivo + '">' +
-                '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
-                '<span class="nav-item-sub">Arena Kahoot!, Estudo Guiado e Jornada</span>' +
+                '<span class="nav-item-top">' + tituloRevHtml + '</span>' +
+                '<span class="nav-item-sub">' + subRevHtml + '</span>' +
               '</a>';
           } else {
             html +=
               '<div class="nav-item indisponivel" aria-disabled="true">' +
-                '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
-                '<span class="nav-item-sub">Arena Kahoot!, Estudo Guiado e Jornada</span>' +
+                '<span class="nav-item-top">' + tituloRevHtml + '</span>' +
+                '<span class="nav-item-sub">' + subRevHtml + '</span>' +
               '</div>';
           }
         }
@@ -235,6 +238,13 @@
     });
 
     container.innerHTML = html;
+    var gaveta = byId('gaveta');
+    if (gaveta && !gaveta.querySelector('.gaveta-assinatura')) {
+      var ass = document.createElement('div');
+      ass.className = 'gaveta-assinatura';
+      ass.innerHTML = 'CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>';
+      gaveta.appendChild(ass);
+    }
     renderizarNavegacaoSequencial(estrutura);
   }
 
@@ -259,7 +269,7 @@
         if (cap.revisao) {
           sequencia.push({
             arquivo: cap.revisao.arquivo,
-            rotulo: '★ Revisão & Desafios • Cap. ' + cap.numero
+            rotulo: (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero
           });
         }
       });
@@ -835,6 +845,34 @@
     fecharModalOrdem: fecharModalOrdem
   };
 
+  function carregarPerfilGlobal() {
+    if (!document.body || window.CMAT_PERFIL) return;
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    var sc = document.createElement('script');
+    sc.src = base + 'assets/js/cmat-perfil.js';
+    sc.async = false;
+    document.body.appendChild(sc);
+  }
+
+  function carregarEasterEggs() {
+    if (!document.body) return;
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    function carregarScript(src, onLoad) {
+      var sc = document.createElement('script');
+      sc.src = src;
+      sc.async = false;
+      if (typeof onLoad === 'function') sc.onload = onLoad;
+      document.body.appendChild(sc);
+    }
+    if (window.CMAT_EASTER_EGGS) {
+      if (!window.CMAT_EGGS) carregarScript(base + 'assets/js/cmat-easter-eggs.js');
+      return;
+    }
+    carregarScript(base + 'dados/easter-eggs-9ano.js', function () {
+      if (!window.CMAT_EGGS) carregarScript(base + 'assets/js/cmat-easter-eggs.js');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();
@@ -842,6 +880,8 @@
     iniciarAbas();
     iniciarPassos();
     iniciarEventosComuns();
+    carregarPerfilGlobal();
+    carregarEasterEggs();
 
     var btnAbrirInd = byId('btn-abrir-indice');
     var btnFecharInd = byId('btn-fechar-indice');

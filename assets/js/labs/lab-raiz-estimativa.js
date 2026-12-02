@@ -13,9 +13,189 @@
   var etapa1Ok = false;
   var revelado = false;
   var tentativas = [];
+  var desafioMontado = false;
 
   var NAO_QUADRADOS = [2, 3, 5, 6, 7, 8, 10, 12, 15, 18, 20, 22, 27, 30, 32, 40, 45, 50, 55, 60, 72, 80, 82, 90, 95];
   var NAO_CUBOS = [10, 15, 20, 30, 40, 50, 75, 100, 150, 200, 250, 300, 400, 500, 600, 800];
+
+  function r(val, idx) {
+    if (idx) {
+      return '<span class="rad"><sup class="rad-idx">' + idx + '</sup><span class="rad-val">' + val + '</span></span>';
+    }
+    return '<span class="rad"><span class="rad-val">' + val + '</span></span>';
+  }
+
+  /* Banco de 27 questões do Módulo 24 (Radiciação & Estimativa): 9 Nível 1 + 9 Nível 2 + 9 Nível 3 */
+  var BANCO_RAIZ = {
+    nivel1: [
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('169') + '</strong>?',
+        opcoes: ['13', '14', '16', '84,5'],
+        correta: 0,
+        explicacao: 'Como 13<sup>2</sup> = 169 e a raiz quadrada real é não negativa, ' + r('169') + ' = 13.'
+      },
+      {
+        enunciado: 'Na expressão <strong>' + r('64', '3') + ' = 4</strong>, os valores <strong>3</strong> e <strong>64</strong> são chamados, respectivamente, de:',
+        opcoes: ['índice e radicando', 'radicando e índice', 'expoente e base', 'raiz e radicando'],
+        correta: 0,
+        explicacao: 'Em ' + r('a', 'n') + ' = b, n é o índice, a é o radicando e b é a raiz.'
+      },
+      {
+        enunciado: 'Qual é o valor da raiz cúbica <strong>' + r('125', '3') + '</strong>?',
+        opcoes: ['5', '15', '25', '3'],
+        correta: 0,
+        explicacao: 'Pois 5<sup>3</sup> = 5 · 5 · 5 = 125, portanto ' + r('125', '3') + ' = 5.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('−8', '3') + '</strong> em ℝ?',
+        opcoes: ['−2', '+2', '−4', 'Não existe em ℝ'],
+        correta: 0,
+        explicacao: 'Índice ímpar (3) admite radicando negativo: (−2)<sup>3</sup> = −8, logo ' + r('−8', '3') + ' = −2.'
+      },
+      {
+        enunciado: 'Em relação à existência em ℝ, o valor de <strong>' + r('−25') + '</strong> é:',
+        opcoes: ['não existe em ℝ', '−5', '+5', '±5'],
+        correta: 0,
+        explicacao: 'Nenhum número real elevado ao quadrado resulta em −25; raiz de índice par com radicando negativo não existe em ℝ.'
+      },
+      {
+        enunciado: 'Quanto vale <strong>' + r('81', '4') + '</strong>?',
+        opcoes: ['3', '9', '27', '4'],
+        correta: 0,
+        explicacao: 'Pois 3<sup>4</sup> = 3 · 3 · 3 · 3 = 81, então ' + r('81', '4') + ' = 3.'
+      },
+      {
+        enunciado: 'Por definição em ℝ, qual é o valor de <strong>' + r('49') + '</strong>?',
+        opcoes: ['apenas +7', '−7 e +7', 'apenas −7', '24,5'],
+        correta: 0,
+        explicacao: 'Para radicando não negativo e índice par, a raiz principal é sempre o número real não negativo: ' + r('49') + ' = +7.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('−32', '5') + '</strong>?',
+        opcoes: ['−2', '+2', '−16', 'Não existe em ℝ'],
+        correta: 0,
+        explicacao: 'Como o índice 5 é ímpar e (−2)<sup>5</sup> = −32, temos ' + r('−32', '5') + ' = −2.'
+      },
+      {
+        enunciado: 'Quanto vale <strong>−' + r('36') + '</strong>?',
+        opcoes: ['−6', '+6', 'Não existe em ℝ', '−18'],
+        correta: 0,
+        explicacao: 'O sinal negativo está fora do radical: calculamos ' + r('36') + ' = 6 e aplicamos o sinal, obtendo −6.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Entre quais números inteiros consecutivos está localizada <strong>' + r('20') + '</strong>?',
+        opcoes: ['4 e 5', '3 e 4', '5 e 6', '9 e 10'],
+        correta: 0,
+        explicacao: 'Como 4<sup>2</sup> = 16 &lt; 20 &lt; 25 = 5<sup>2</sup>, concluímos que 4 &lt; ' + r('20') + ' &lt; 5.'
+      },
+      {
+        enunciado: 'Entre quais números inteiros consecutivos está localizada <strong>' + r('42') + '</strong>?',
+        opcoes: ['6 e 7', '5 e 6', '7 e 8', '20 e 21'],
+        correta: 0,
+        explicacao: 'Pois 6<sup>2</sup> = 36 &lt; 42 &lt; 49 = 7<sup>2</sup>, logo 6 &lt; ' + r('42') + ' &lt; 7.'
+      },
+      {
+        enunciado: 'Entre quais inteiros consecutivos está localizada a raiz cúbica <strong>' + r('50', '3') + '</strong>?',
+        opcoes: ['3 e 4', '2 e 3', '4 e 5', '7 e 8'],
+        correta: 0,
+        explicacao: 'Como 3<sup>3</sup> = 27 &lt; 50 &lt; 64 = 4<sup>3</sup>, temos 3 &lt; ' + r('50', '3') + ' &lt; 4.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('0,64') + '</strong>?',
+        opcoes: ['0,8', '0,08', '0,32', '8'],
+        correta: 0,
+        explicacao: 'Pois (0,8)<sup>2</sup> = 0,64, portanto ' + r('0,64') + ' = 0,8.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('0,09') + '</strong>?',
+        opcoes: ['0,3', '0,03', '0,45', '3'],
+        correta: 0,
+        explicacao: 'Como (0,3)<sup>2</sup> = 0,09, temos ' + r('0,09') + ' = 0,3.'
+      },
+      {
+        enunciado: 'Entre quais inteiros consecutivos está localizada <strong>' + r('90') + '</strong>?',
+        opcoes: ['9 e 10', '8 e 9', '10 e 11', '44 e 45'],
+        correta: 0,
+        explicacao: 'Pois 9<sup>2</sup> = 81 &lt; 90 &lt; 100 = 10<sup>2</sup>, logo 9 &lt; ' + r('90') + ' &lt; 10.'
+      },
+      {
+        enunciado: 'Entre quais inteiros consecutivos está localizada <strong>' + r('100', '3') + '</strong>?',
+        opcoes: ['4 e 5', '3 e 4', '5 e 6', '9 e 10'],
+        correta: 0,
+        explicacao: 'Como 4<sup>3</sup> = 64 &lt; 100 &lt; 125 = 5<sup>3</sup>, temos 4 &lt; ' + r('100', '3') + ' &lt; 5.'
+      },
+      {
+        enunciado: 'Qual das opções apresenta uma raiz <strong>EXATA</strong> (número racional)?',
+        opcoes: [r('225'), r('200'), r('150'), r('75')],
+        correta: 0,
+        explicacao: '15<sup>2</sup> = 225, logo ' + r('225') + ' = 15 (exata). As demais não são quadrados perfeitos.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('−1 000', '3') + '</strong>?',
+        opcoes: ['−10', '+10', '−100', 'Não existe em ℝ'],
+        correta: 0,
+        explicacao: 'Como (−10)<sup>3</sup> = −1 000 e o índice 3 é ímpar, ' + r('−1 000', '3') + ' = −10.'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Sabendo que (5,4)<sup>2</sup> = 29,16 e (5,5)<sup>2</sup> = 30,25, qual é a melhor aproximação de <strong>' + r('30') + '</strong> com 1 casa decimal?',
+        opcoes: ['5,5', '5,4', '5,6', '5,3'],
+        correta: 0,
+        explicacao: 'A distância de 30,25 para 30 é 0,25, bem menor que 0,84 (de 29,16 para 30); logo ' + r('30') + ' ≈ 5,5.'
+      },
+      {
+        enunciado: 'Sabendo que (4,4)<sup>2</sup> = 19,36 e (4,5)<sup>2</sup> = 20,25, qual é a melhor aproximação de <strong>' + r('20') + '</strong> com 1 casa decimal?',
+        opcoes: ['4,5', '4,4', '4,6', '4,2'],
+        correta: 0,
+        explicacao: '20,25 está a 0,25 de 20, enquanto 19,36 está a 0,64; portanto ' + r('20') + ' ≈ 4,5.'
+      },
+      {
+        enunciado: 'Sabendo que (3,1)<sup>2</sup> = 9,61 e (3,2)<sup>2</sup> = 10,24, qual é a melhor aproximação de <strong>' + r('10') + '</strong> com 1 casa decimal?',
+        opcoes: ['3,2', '3,1', '3,3', '3,5'],
+        correta: 0,
+        explicacao: '10,24 dista 0,24 de 10 e 9,61 dista 0,39; assim a melhor aproximação com 1 casa é 3,2.'
+      },
+      {
+        enunciado: 'Um terreno quadrado tem área de <strong>50 m<sup>2</sup></strong>. Qual é a melhor estimativa (1 casa decimal) para a medida do seu lado?',
+        opcoes: ['7,1 m', '7,5 m', '6,9 m', '7,4 m'],
+        correta: 0,
+        explicacao: 'O lado mede ' + r('50') + '. Como 7,0<sup>2</sup> = 49 e (7,1)<sup>2</sup> = 50,41, o lado é aproximadamente 7,1 m.'
+      },
+      {
+        enunciado: 'Uma caixa cúbica tem volume de <strong>216 cm<sup>3</sup></strong>. Quanto mede cada aresta dessa caixa?',
+        opcoes: ['6 cm', '8 cm', '12 cm', '36 cm'],
+        correta: 0,
+        explicacao: 'A aresta é ' + r('216', '3') + '. Como 6<sup>3</sup> = 216, cada aresta mede 6 cm.'
+      },
+      {
+        enunciado: 'Qual destes números é o <strong>MAIOR</strong>?',
+        opcoes: [r('30'), '5,3', r('27'), r('125', '3')],
+        correta: 0,
+        explicacao: r('125', '3') + ' = 5; ' + r('27') + ' ≈ 5,20; 5,30; e ' + r('30') + ' ≈ 5,48, que é o maior.'
+      },
+      {
+        enunciado: 'Quantos números inteiros existem entre <strong>' + r('10') + '</strong> e <strong>' + r('50') + '</strong>?',
+        opcoes: ['4', '3', '5', '6'],
+        correta: 0,
+        explicacao: 'Como ' + r('10') + ' ≈ 3,16 e ' + r('50') + ' ≈ 7,07, os inteiros entre eles são 4, 5, 6 e 7 (4 inteiros).'
+      },
+      {
+        enunciado: 'Quanto vale a expressão <strong>' + r('49') + ' + ' + r('−27', '3') + ' + ' + r('16', '4') + '</strong>?',
+        opcoes: ['6', '12', '8', '2'],
+        correta: 0,
+        explicacao: r('49') + ' = 7, ' + r('−27', '3') + ' = −3 e ' + r('16', '4') + ' = 2; somando: 7 − 3 + 2 = 6.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>' + r('(' + '−6)<sup>2</sup>') + '</strong>?',
+        opcoes: ['+6', '−6', '36', 'Não existe em ℝ'],
+        correta: 0,
+        explicacao: 'Primeiro calculamos (−6)<sup>2</sup> = 36, e depois ' + r('36') + ' = +6 (a raiz quadrada real é sempre não negativa).'
+      }
+    ]
+  };
 
   function byId(id) {
     return document.getElementById(id);
@@ -233,7 +413,7 @@
     byId('raiz-historico').textContent = '';
 
     var btnTestar = byId('btn-testar-est');
-    if (btnTestar) btnTestar.textContent = 'Testar x' + expSimbolo() + ' na Reta';
+    if (btnTestar) btnTestar.innerHTML = 'Testar <span class="m-var">x</span><sup>' + indiceAtual + '</sup> na Reta';
 
     byId('painel-etapa-2').style.opacity = '0.55';
     byId('rng-raiz-est').disabled = true;
@@ -241,6 +421,10 @@
     byId('btn-conferir-est').disabled = true;
     byId('btn-revelar-calc').disabled = true;
     byId('val-raiz-est').textContent = '—';
+
+    document.querySelectorAll('.btn-atalho-raiz').forEach(function (b) {
+      b.classList.toggle('ativo', parseInt(b.getAttribute('data-n'), 10) === alvoN);
+    });
 
     atualizarEtapa1Label();
   }
@@ -322,8 +506,37 @@
     }
   }
 
+  function alternarModo(modo) {
+    document.querySelectorAll('.btn-raiz-modo').forEach(function (b) {
+      b.classList.toggle('ativo', b.getAttribute('data-modo') === modo);
+    });
+    var pExp = byId('painel-raiz-explorar');
+    var pDes = byId('painel-raiz-desafio');
+    if (pExp) pExp.style.display = (modo === 'explorar') ? 'block' : 'none';
+    if (pDes) pDes.style.display = (modo === 'desafio') ? 'block' : 'none';
+
+    if (modo === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
+      desafioMontado = true;
+      window.CMAT_DESAFIO.montar({
+        containerId: 'raiz-desafio-box',
+        top5ContainerId: 'raiz-top5-box',
+        idAtividade: 'lab-mod-24-raiz',
+        titulo: 'Desafio: Radiciação & Estimativa',
+        tituloTop5: 'Desafio de Radiciação (Mód. 24)',
+        banco: BANCO_RAIZ,
+        tema: 'claro'
+      });
+    }
+  }
+
   function iniciarLabRaiz() {
     if (!byId('svg-raiz-reta')) return;
+
+    document.querySelectorAll('.btn-raiz-modo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        alternarModo(btn.getAttribute('data-modo'));
+      });
+    });
 
     document.querySelectorAll('.btn-raiz-indice').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -365,4 +578,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabRaiz);
+
+  window.CMAT_LAB_RAIZ = {
+    BANCO_RAIZ: BANCO_RAIZ
+  };
 })();

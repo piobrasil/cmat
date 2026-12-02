@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Porcentagem (Livro 1 • Grupo 1 • Módulos 8 a 10)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-1/mod-08-10.html" data-aba-inicial="sintese">
 
@@ -202,9 +203,16 @@
 
           <div class="lab-split">
             <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-pct-modo ativo" data-modo="explorar">1. Simulador</button>
+                <button type="button" class="btn btn-outline btn-sm btn-pct-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-pct-explorar">
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Cenários Rápidos</div>
               <div class="atalhos-row">
-                <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="200" data-op1="aumento" data-p1="20" data-op2="desconto" data-p2="20">+20% e −20%</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-pct ativo" data-v0="200" data-op1="aumento" data-p1="20" data-op2="desconto" data-p2="20">+20% e −20%</button>
                 <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="200" data-op1="aumento" data-p1="20" data-op2="desconto" data-p2="15">+20% e −15%</button>
                 <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="100" data-op1="aumento" data-p1="10" data-op2="aumento" data-p2="10">+10% e +10%</button>
                 <button type="button" class="btn btn-outline btn-sm btn-atalho-pct" data-v0="100" data-op1="desconto" data-p1="30" data-op2="desconto" data-p2="20">−30% e −20%</button>
@@ -241,6 +249,12 @@
                 <div id="pct-f2" style="font-size:0.84rem; color:var(--text-sec);"></div>
                 <div id="pct-ftotal" style="font-size:0.86rem; color:var(--text-main);"></div>
                 <div id="pct-resumo-final" style="font-size:0.9rem; color:var(--text-main); padding-top:0.3rem; border-top:1px solid var(--border);"></div>
+              </div>
+              </div>
+
+              <div id="painel-pct-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="pct-desafio-box"></div>
+                <div id="pct-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -331,6 +345,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-porcentagem.js"></script>
 </body>
 </html>

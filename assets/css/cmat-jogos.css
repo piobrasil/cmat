@@ -189,6 +189,15 @@
   font-weight: 700;
 }
 
+.m-rad-idx {
+  font-size: 0.62em;
+  line-height: 1;
+  align-self: flex-start;
+  margin-right: -0.22em;
+  transform: translateY(-0.08em);
+  font-weight: 800;
+}
+
 .m-rad-s {
   display: inline-block;
   line-height: 1.05;
@@ -511,15 +520,19 @@
 }
 
 .jogo-missao-bar {
-  background-color: #0f172a;
-  border: 1px solid rgba(34, 211, 238, 0.45);
+  position: sticky;
+  top: calc(var(--header-h, 60px) + 6px);
+  z-index: 35;
+  background-color: rgba(15, 23, 42, 0.97);
+  border: 1.5px solid rgba(34, 211, 238, 0.6);
   border-radius: var(--radius-md);
-  padding: 0.85rem 1.05rem;
+  padding: 0.75rem 1.05rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.65);
 }
 
 .jogo-missao-texto {
@@ -555,6 +568,10 @@
   justify-content: center;
   padding: 1.1rem;
   z-index: 5;
+}
+
+.jogo-overlay.oculto {
+  display: none;
 }
 
 .jogo-overlay-card {

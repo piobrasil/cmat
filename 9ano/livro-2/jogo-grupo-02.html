@@ -1,0 +1,149 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Corrida de Portais • Grupo 2 (Reais, Potências e Radicais)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-2/jogo-grupo-02.html">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><a href="revisao-cap-03.html" style="color:var(--blue); text-decoration:none; font-weight:700;">Revisão Cap. 3</a><span>›</span><strong>Corrida de Portais</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Jogo do Grupo 2 — Corrida de Portais</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <div class="jogo-shell">
+        <div class="jogo-hud-topo">
+          <div>
+            <span class="fase-tag ciano">Jogo do Grupo 2 • Livro 2 • Capítulos 2 e 3</span>
+            <h1 class="arena-titulo" style="font-size:1.45rem; margin-top:0.2rem;">Corrida de Portais: Reais, Potências &amp; Radicais</h1>
+          </div>
+
+          <div class="jogo-stats-row">
+            <span id="jogo-hud-portal" class="jogo-stat-pill">1 / 8</span>
+            <span id="jogo-hud-escudos" class="jogo-stat-pill">🛡️ 3/3</span>
+            <span id="jogo-hud-pontos" class="jogo-stat-pill" style="color:#34d399;">0 pts</span>
+          </div>
+        </div>
+
+        <div class="jogo-missao-bar">
+          <div style="flex:1; min-width:240px;">
+            <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#22d3ee;">Desafio do Portal Atual</div>
+            <div id="jogo-missao-texto" class="jogo-missao-texto"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+            <label class="jogo-vel-wrap" for="rng-jogo-vel" title="Ajuste a velocidade dos portais (1 a 5)">
+              <span>Velocidade</span>
+              <input id="rng-jogo-vel" type="range" min="1" max="5" step="1" value="2" />
+              <span id="val-jogo-vel" class="jogo-vel-val">2 — Calma • Bônus ×1,25</span>
+            </label>
+            <button id="btn-jogo-som" type="button" class="btn btn-outline btn-sm" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Som: ON</button>
+            <button id="btn-jogo-pausa" type="button" class="btn btn-outline btn-sm" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Pausar</button>
+          </div>
+        </div>
+
+        <div class="jogo-canvas-wrap">
+          <canvas id="canvas-corrida-portais" aria-label="Corrida de Portais 2D do Grupo 2"></canvas>
+          <div id="jogo-overlay" class="jogo-overlay">
+            <div id="jogo-overlay-card" class="jogo-overlay-card"></div>
+          </div>
+        </div>
+
+        <div class="jogo-controles-row">
+          <button type="button" class="btn-faixa" data-faixa="0">Faixa 1 (Tecla 1 / ↑)</button>
+          <button type="button" class="btn-faixa ativa" data-faixa="1">Faixa 2 (Tecla 2)</button>
+          <button type="button" class="btn-faixa" data-faixa="2">Faixa 3 (Tecla 3 / ↓)</button>
+          <button id="btn-jogo-confirmar" type="button" class="btn-arena esmeralda btn-confirmar-faixa" style="width:auto; padding:0.65rem 1.1rem;">Confirmar Faixa Agora →</button>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div id="jogo-top5-box"></div>
+          <div class="base-card" style="justify-content:space-between;">
+            <div>
+              <span class="fase-tag esmeralda">Retorno ao Grupo 2</span>
+              <h3 class="fase-titulo">Continuar Jogo, Kahoot &amp; Revisão</h3>
+              <p class="fase-desc">Cada partida traz uma nova sequência de portais sorteados sobre Números Reais, Potenciação, Notação Científica e Radiciação.</p>
+            </div>
+            <a href="revisao-cap-03.html" class="btn-arena ciano" style="margin-top:0.5rem;">← Voltar para Jogo, Kahoot &amp; Revisão • Cap. 3</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/jogos/jogo-grupo-02-portais.js"></script>
+</body>
+</html>

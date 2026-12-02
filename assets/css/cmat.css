@@ -735,6 +735,20 @@ main {
   border-color: var(--text-muted);
 }
 
+.btn-outline.ativo,
+.atalhos-row .btn.ativo:not(.btn-blue):not(.btn-green) {
+  background-color: var(--green-soft);
+  color: #14532d;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px rgba(22, 163, 74, 0.25);
+}
+
+.btn-outline.ativo:hover,
+.atalhos-row .btn.ativo:not(.btn-blue):not(.btn-green):hover {
+  background-color: #dcfce7;
+  border-color: var(--green-hover);
+}
+
 .tela-header {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
@@ -1805,4 +1819,740 @@ a.nav-item {
   padding: 1.25rem;
   color: var(--text-sec);
   font-size: 0.9rem;
+}
+
+/* =========================================================================
+   EASTER EGGS — RELÍQUIAS DISCRETAS (OCULTAS NO MODO PROJETOR)
+   ========================================================================= */
+body.modo-projetor .ee-trigger,
+body.modo-projetor .ee-modal-fundo {
+  display: none !important;
+}
+
+.ee-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  opacity: 0.24;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ee-trigger:hover {
+  opacity: 1;
+  color: var(--blue);
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  transform: scale(1.12);
+}
+
+.ee-trigger.ee-classe-mescla:hover,
+.ee-trigger.encontrado {
+  opacity: 0.85;
+  color: #b45309;
+  background-color: #fef3c7;
+  border-color: #fcd34d;
+}
+
+.ee-modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ee-modal-fundo.aberto {
+  display: flex;
+}
+
+.ee-modal-caixa {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  text-align: left;
+}
+
+.ee-modal-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ee-selo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.ee-fechar {
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text-sec);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ee-fechar:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.ee-modal-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ee-icone-grande {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ee-icone-grande svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ee-titulo {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.ee-subpontos {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 0.15rem;
+}
+
+.ee-pilula {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+}
+
+.ee-pilula-titulo {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.32rem;
+}
+
+.ee-pilula-texto {
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.55;
+}
+
+.ee-desafio-box {
+  background: #f8fafc;
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ee-desafio-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--blue);
+}
+
+.ee-desafio-pergunta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.ee-desafio-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ee-opcao {
+  padding: 0.44rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ee-opcao:hover:not(:disabled) {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.ee-opcao.correta {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-hover);
+}
+
+.ee-opcao.errada {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red);
+  opacity: 0.75;
+}
+
+.ee-desafio-fb {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-sec);
+}
+
+.ee-desafio-fb.ok {
+  color: var(--green-hover);
+}
+
+.ee-desafio-fb.erro {
+  color: var(--red);
+}
+
+.ee-progresso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-sec);
+}
+
+.ee-trigger.ee-pos-canto {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.75rem;
+  margin-left: 0;
+  z-index: 4;
+}
+
+.cmat-assinatura-modal {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.perfil-modal-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.gaveta-assinatura {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ee-progresso-pts {
+  font-weight: 800;
+  color: var(--blue);
+}
+
+/* =========================================================================
+   PERFIL GLOBAL NA BARRA SUPERIOR & PASSAPORTE DE CONQUISTAS
+   ========================================================================= */
+body.modo-projetor .btn-perfil-topo {
+  display: none !important;
+}
+
+.btn-perfil-topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.72rem 0.34rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 0.55rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  max-width: 260px;
+}
+
+.btn-perfil-topo:hover {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+}
+
+.btn-perfil-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f172a;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.btn-perfil-nome {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-perfil-estrelas {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  flex-shrink: 0;
+}
+
+.perfil-modal-caixa {
+  max-width: 640px !important;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.perfil-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  margin: 0.65rem 0 0.85rem;
+  border: 1px solid #334155;
+}
+
+.perfil-preview-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: #0b1120;
+  border: 2px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perfil-tabs {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.perfil-tab-btn {
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-sec);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.perfil-tab-btn:hover {
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+.perfil-tab-btn.ativo {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.perfil-tab-painel {
+  display: none;
+}
+
+.perfil-tab-painel.ativo {
+  display: block;
+}
+
+.perfil-sec-titulo {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-sec);
+  margin: 0.15rem 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.perfil-sec-esq {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.perfil-saiba-btn {
+  padding: 0.15rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--blue-border);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.perfil-saiba-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.perfil-saiba-box {
+  display: none;
+  padding: 0.68rem 0.85rem;
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-sec);
+  line-height: 1.48;
+}
+
+.perfil-saiba-box.aberto {
+  display: block;
+}
+
+.perfil-medalhas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.perfil-medalha {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--green-border);
+  background: var(--green-soft);
+}
+
+.perfil-medalha.bloqueada {
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-page);
+  opacity: 0.62;
+}
+
+.perfil-medalha-ico {
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.perfil-medalha-nome {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.perfil-medalha-desc {
+  font-size: 0.72rem;
+  color: var(--text-sec);
+  line-height: 1.35;
+}
+
+.perfil-reliquias-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.perfil-prog-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 0.55rem;
+}
+
+.perfil-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), #16a34a);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.perfil-filtros-row {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.perfil-filtro-btn {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-sec);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.perfil-filtro-btn.ativo {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.perfil-reliquia-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #fcd34d;
+  background: #fffbeb;
+}
+
+.perfil-reliquia-item.bloqueada {
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-page);
+  opacity: 0.72;
+}
+
+.perfil-reliquia-info {
+  min-width: 0;
+}
+
+.perfil-reliquia-tit {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.perfil-reliquia-sub {
+  font-size: 0.73rem;
+  color: var(--text-sec);
+}
+
+.perfil-reliquia-btn {
+  padding: 0.3rem 0.62rem;
+  border-radius: 6px;
+  border: 1px solid #f59e0b;
+  background: #ffffff;
+  color: #b45309;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.perfil-reliquia-btn:hover {
+  background: #fef3c7;
+}
+
+.perfil-ativ-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.perfil-ativ-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  font-size: 0.82rem;
+}
+
+.perfil-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.perfil-select {
+  width: 100%;
+  padding: 0.56rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.perfil-skins-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.perfil-skin-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.perfil-skin-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+}
+
+.perfil-skin-btn.ativo {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.perfil-skin-btn.bloqueada {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.perfil-cores-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.perfil-cor-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1.5px var(--border-strong);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.perfil-cor-btn.ativo {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2.5px #0f172a;
+}
+
+.passaporte-nota {
+  margin-top: 0.9rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .btn-perfil-nome {
+    display: none;
+  }
+  .perfil-medalhas-grid,
+  .perfil-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .perfil-skins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

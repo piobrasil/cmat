@@ -11,6 +11,178 @@
   var desafioAtual = null;
   var flechaEscolhida = null; // 'direta' | 'inversa' | null
   var desafioRevelado = false;
+  var desafioQuizMontado = false;
+
+  var BANCO_REGRA_TRES = {
+    nivel1: [
+      {
+        enunciado: 'Uma padaria usa <strong>3 kg</strong> de farinha para produzir <strong>60 pães</strong>. Quantos pães produzirá com <strong>5 kg</strong> de farinha?',
+        opcoes: ['100 pães', '90 pães', '120 pães', '80 pães'],
+        correta: 0,
+        explicacao: 'Grandezas diretamente proporcionais: 3/5 = 60/x ⇒ x = (60 × 5) ÷ 3 = 100 pães.'
+      },
+      {
+        enunciado: 'Para percorrer um trajeto fixo, a <strong>velocidade média</strong> e o <strong>tempo de viagem</strong> são grandezas:',
+        opcoes: ['Inversamente proporcionais', 'Diretamente proporcionais', 'Sempre iguais', 'Não relacionadas'],
+        correta: 0,
+        explicacao: 'Para a mesma distância, quanto maior a velocidade, menor o tempo gasto (flechas em sentidos opostos).'
+      },
+      {
+        enunciado: 'Se <strong>4 cadernos</strong> custam <strong>R$ 56,00</strong>, quanto custarão <strong>7 cadernos</strong> iguais?',
+        opcoes: ['R$ 98,00', 'R$ 84,00', 'R$ 112,00', 'R$ 91,00'],
+        correta: 0,
+        explicacao: 'Cada caderno custa 56 ÷ 4 = R$ 14,00. Logo, 7 × 14 = R$ 98,00.'
+      },
+      {
+        enunciado: 'Duas torneiras iguais enchem uma caixa d’água em <strong>6 horas</strong>. Em quantas horas <strong>4 torneiras</strong> idênticas encherão a mesma caixa?',
+        opcoes: ['3 horas', '12 horas', '4 horas', '2 horas'],
+        correta: 0,
+        explicacao: 'Grandezas inversamente proporcionais: dobrando o número de torneiras, o tempo cai pela metade (6 ÷ 2 = 3 h).'
+      },
+      {
+        enunciado: 'Uma impressora imprime <strong>30 páginas</strong> em <strong>2 minutos</strong>. Quantas páginas imprimirá em <strong>9 minutos</strong> no mesmo ritmo?',
+        opcoes: ['135 páginas', '120 páginas', '150 páginas', '90 páginas'],
+        correta: 0,
+        explicacao: 'Diretamente proporcionais: 15 páginas/min × 9 min = 135 páginas.'
+      },
+      {
+        enunciado: 'Se <strong>3 operários</strong> fazem um muro em <strong>10 dias</strong>, em quantos dias <strong>6 operários</strong> no mesmo ritmo farão o mesmo muro?',
+        opcoes: ['5 dias', '20 dias', '6 dias', '4 dias'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 3 × 10 = 6 × x ⇒ x = 5 dias.'
+      },
+      {
+        enunciado: 'Um carro percorre <strong>120 km</strong> com <strong>10 litros</strong> de combustível. Quantos litros gastará para percorrer <strong>300 km</strong>?',
+        opcoes: ['25 litros', '20 litros', '30 litros', '18 litros'],
+        correta: 0,
+        explicacao: 'Diretamente proporcionais: 120/300 = 10/x ⇒ x = 3 000 ÷ 120 = 25 L.'
+      },
+      {
+        enunciado: 'Ao comparar <strong>número de pessoas</strong> e <strong>tempo que dura um estoque fixo de alimentos</strong> (mesmo consumo por pessoa), essas grandezas são:',
+        opcoes: ['Inversamente proporcionais', 'Diretamente proporcionais', 'Constantes', 'Lineares crescentes'],
+        correta: 0,
+        explicacao: 'Com mais pessoas consumindo o mesmo estoque, os alimentos duram menos tempo.'
+      },
+      {
+        enunciado: 'Uma máquina fabrica <strong>80 peças</strong> em <strong>4 horas</strong>. Quantas peças fabrica em <strong>7 horas</strong>?',
+        opcoes: ['140 peças', '120 peças', '160 peças', '110 peças'],
+        correta: 0,
+        explicacao: '20 peças por hora × 7 horas = 140 peças.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Uma equipe de <strong>6 operários</strong> conclui uma tarefa em <strong>12 dias</strong>. Em quantos dias <strong>9 operários</strong> no mesmo ritmo concluirão a mesma tarefa?',
+        opcoes: ['8 dias', '18 dias', '9 dias', '6 dias'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 6 × 12 = 9 × x ⇒ 9x = 72 ⇒ x = 8 dias.'
+      },
+      {
+        enunciado: 'A <strong>80 km/h</strong>, um ônibus faz uma viagem em <strong>6 horas</strong>. Se a velocidade passar para <strong>100 km/h</strong>, qual será o tempo de viagem?',
+        opcoes: ['4,8 horas', '7,5 horas', '5,0 horas', '4,5 horas'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 80 × 6 = 100 × x ⇒ x = 480 ÷ 100 = 4,8 h (4 h 48 min).'
+      },
+      {
+        enunciado: 'Para pintar uma parede de <strong>36 m<sup>2</sup></strong>, um pintor gasta <strong>4,5 litros</strong> de tinta. Quantos litros gastará em uma parede de <strong>60 m<sup>2</sup></strong>?',
+        opcoes: ['7,5 litros', '6,0 litros', '8,0 litros', '9,0 litros'],
+        correta: 0,
+        explicacao: 'Diretamente proporcionais: 36/60 = 4,5/x ⇒ x = (60 × 4,5) ÷ 36 = 7,5 L.'
+      },
+      {
+        enunciado: 'Cinco bombas idênticas esvaziam uma piscina em <strong>12 horas</strong>. Se uma bomba quebrar (restando 4), em quantas horas a piscina será esvaziada?',
+        opcoes: ['15 horas', '9,6 horas', '14 horas', '16 horas'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 5 × 12 = 4 × x ⇒ x = 60 ÷ 4 = 15 horas.'
+      },
+      {
+        enunciado: 'Uma esteira percorre <strong>14 m</strong> em <strong>5 segundos</strong>. Mantendo a velocidade constante, quantos metros percorrerá em <strong>18 segundos</strong>?',
+        opcoes: ['50,4 m', '48,0 m', '54,0 m', '45,2 m'],
+        correta: 0,
+        explicacao: 'Diretamente proporcionais: x = (14 × 18) ÷ 5 = 252 ÷ 5 = 50,4 m.'
+      },
+      {
+        enunciado: 'Um criador tem ração para alimentar <strong>15 cavalos</strong> durante <strong>24 dias</strong>. Se comprar mais <strong>3 cavalos</strong> (total 18), quantos dias durará a mesma ração?',
+        opcoes: ['20 dias', '28,8 dias', '18 dias', '21 dias'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 15 × 24 = 18 × x ⇒ x = 360 ÷ 18 = 20 dias.'
+      },
+      {
+        enunciado: 'Em uma gráfica, <strong>3 máquinas</strong> produzem um lote em <strong>8 horas</strong>. Quantas máquinas iguais são necessárias para produzir o mesmo lote em <strong>6 horas</strong>?',
+        opcoes: ['4 máquinas', '2 máquinas', '5 máquinas', '6 máquinas'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 3 × 8 = x × 6 ⇒ x = 24 ÷ 6 = 4 máquinas.'
+      },
+      {
+        enunciado: 'Um relógio atrasa <strong>12 segundos</strong> a cada <strong>4 horas</strong>. Quantos segundos atrasará em um dia inteiro (<strong>24 horas</strong>)?',
+        opcoes: ['72 segundos', '48 segundos', '60 segundos', '96 segundos'],
+        correta: 0,
+        explicacao: 'Diretamente proporcionais: 24 ÷ 4 = 6 períodos; 6 × 12 = 72 segundos.'
+      },
+      {
+        enunciado: 'Um trem a <strong>60 km/h</strong> percorre certo trajeto em <strong>5 horas</strong>. A <strong>40 km/h</strong>, quanto tempo levará no mesmo trajeto?',
+        opcoes: ['7,5 horas', '3,3 horas', '7,0 horas', '8,0 horas'],
+        correta: 0,
+        explicacao: 'Inversamente proporcionais: 60 × 5 = 40 × x ⇒ x = 300 ÷ 40 = 7,5 horas.'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 4 máquinas trabalhando 6 h/dia produzem <strong>240 peças</strong>. Quantas peças produzirão <strong>6 máquinas</strong> trabalhando <strong>5 h/dia</strong>?',
+        opcoes: ['300 peças', '360 peças', '280 peças', '432 peças'],
+        correta: 0,
+        explicacao: 'Peças são diretamente proporcionais a máquinas e horas/dia: 240/x = (4/6) · (6/5) = 24/30 = 4/5 ⇒ x = 300 peças.'
+      },
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 6 operários, trabalhando 8 h/dia, concluem uma obra em <strong>10 dias</strong>. Em quantos dias <strong>8 operários</strong> trabalhando <strong>6 h/dia</strong> concluirão a mesma obra?',
+        opcoes: ['10 dias', '8 dias', '12 dias', '15 dias'],
+        correta: 0,
+        explicacao: 'Total de horas-homem = 6 × 8 × 10 = 480. No novo cenário: 8 × 6 × x = 480 ⇒ 48x = 480 ⇒ x = 10 dias.'
+      },
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 3 impressoras imprimem <strong>900 páginas</strong> em <strong>2 horas</strong>. Em quantas horas <strong>5 impressoras</strong> imprimirão <strong>3 000 páginas</strong>?',
+        opcoes: ['4 horas', '3 horas', '5 horas', '6 horas'],
+        correta: 0,
+        explicacao: 'Cada impressora faz 150 pág/h. 5 impressoras fazem 750 pág/h. Tempo = 3 000 ÷ 750 = 4 horas.'
+      },
+      {
+        enunciado: 'Um grupo de <strong>12 operários</strong> faz uma obra em <strong>15 dias</strong>. Após <strong>5 dias</strong> de trabalho, 2 operários saem. Em quantos dias os <strong>10 restantes</strong> terminarão o que falta?',
+        opcoes: ['12 dias', '10 dias', '14 dias', '15 dias'],
+        correta: 0,
+        explicacao: 'Faltavam 10 dias para 12 operários (120 dias-operário). Com 10 operários: 120 ÷ 10 = 12 dias.'
+      },
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 5 costureiras fazem <strong>20 uniformes</strong> em <strong>4 dias</strong>. Quantas costureiras farão <strong>48 uniformes</strong> em <strong>6 dias</strong>?',
+        opcoes: ['8 costureiras', '6 costureiras', '10 costureiras', '9 costureiras'],
+        correta: 0,
+        explicacao: 'Cada costureira faz 1 uniforme/dia (20 ÷ (5×4)). Para 48 uniformes em 6 dias, precisam-se 48 ÷ 6 = 8 costureiras.'
+      },
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 2 caminhões transportam <strong>16 toneladas</strong> em <strong>4 viagens</strong> cada. Quantas viagens cada caminhão fará se forem <strong>4 caminhões</strong> para <strong>24 toneladas</strong>?',
+        opcoes: ['3 viagens', '6 viagens', '4 viagens', '2 viagens'],
+        correta: 0,
+        explicacao: 'Cada viagem de 1 caminhão leva 16 ÷ (2×4) = 2 t. 4 caminhões levam 8 t por rodada ⇒ 24 ÷ 8 = 3 viagens.'
+      },
+      {
+        enunciado: 'Um carro a <strong>75 km/h</strong> percorre uma distância em <strong>4 horas</strong>. Qual deve ser a velocidade para percorrer a mesma distância em <strong>3 horas e 20 minutos</strong>?',
+        opcoes: ['90 km/h', '85 km/h', '95 km/h', '100 km/h'],
+        correta: 0,
+        explicacao: 'Distância = 75 × 4 = 300 km. Tempo = 3 h 20 min = 10/3 h. Velocidade = 300 ÷ (10/3) = 90 km/h.'
+      },
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 8 lâmpadas ligadas 5 h/dia consomem <strong>40 kWh</strong> em 10 dias. Quanto consomem <strong>6 lâmpadas</strong> ligadas <strong>4 h/dia</strong> em <strong>15 dias</strong>?',
+        opcoes: ['36 kWh', '32 kWh', '45 kWh', '48 kWh'],
+        correta: 0,
+        explicacao: '8×5×10 = 400 lâmpada-horas → 40 kWh (0,1 kWh cada). 6×4×15 = 360 lâmpada-horas → 36 kWh.'
+      },
+      {
+        enunciado: '<strong>Regra de três composta:</strong> 5 digitadores digitam <strong>150 páginas</strong> trabalhando <strong>3 horas</strong>. Quantas páginas <strong>4 digitadores</strong> digitarão em <strong>5 horas</strong>?',
+        opcoes: ['200 páginas', '180 páginas', '240 páginas', '160 páginas'],
+        correta: 0,
+        explicacao: 'Cada digitador faz 150 ÷ (5×3) = 10 pág/h. Logo, 4 × 5 × 10 = 200 páginas.'
+      }
+    ]
+  };
 
   var cenarios = {
     direta: {
@@ -277,13 +449,30 @@
   }
 
   function atualizarModo() {
-    byId('painel-rt-explorar').style.display = (modoAtual === 'explorar') ? 'block' : 'none';
-    byId('painel-rt-desafio').style.display = (modoAtual === 'desafio') ? 'block' : 'none';
+    var pExp = byId('painel-rt-explorar');
+    var pFle = byId('painel-rt-flechas');
+    var pTel = byId('painel-rt-telemetria');
+    var pDes = byId('painel-rt-desafio');
+    if (pExp) pExp.style.display = (modoAtual === 'explorar') ? 'block' : 'none';
+    if (pFle) pFle.style.display = (modoAtual === 'flechas') ? 'block' : 'none';
+    if (pTel) pTel.style.display = (modoAtual === 'desafio') ? 'none' : 'block';
+    if (pDes) pDes.style.display = (modoAtual === 'desafio') ? 'block' : 'none';
     if (modoAtual === 'explorar') {
       renderizarExplorar();
-    } else {
+    } else if (modoAtual === 'flechas') {
       if (!desafioAtual) sortearDesafio();
       else renderizarDesafio();
+    } else if (modoAtual === 'desafio' && !desafioQuizMontado && window.CMAT_DESAFIO) {
+      desafioQuizMontado = true;
+      window.CMAT_DESAFIO.montar({
+        containerId: 'rt-desafio-box',
+        top5ContainerId: 'rt-top5-box',
+        idAtividade: 'lab-mod-05-07-regra-tres',
+        titulo: 'Desafio: Regra de Três Simples e Composta',
+        tituloTop5: 'Desafio de Regra de Três (Mód. 5–7)',
+        banco: BANCO_REGRA_TRES,
+        tema: 'claro'
+      });
     }
   }
 
@@ -334,4 +523,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabRegraTres);
+
+  window.CMAT_LAB_REGRA_TRES = {
+    BANCO_REGRA_TRES: BANCO_REGRA_TRES
+  };
 })();

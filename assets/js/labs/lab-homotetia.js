@@ -15,6 +15,178 @@
 
   var ox = 0;
   var oy = 0;
+  var desafioMontado = false;
+
+  var BANCO_HOMOTETIA = {
+    nivel1: [
+      {
+        enunciado: 'Uma homotetia com razão <strong><span class="m-var">k</span> = 2</strong> produz uma figura:',
+        opcoes: ['Ampliada (dobro dos lados) e no mesmo sentido', 'Reduzida à metade e invertida', 'Congruente e invertida', 'Com o dobro dos ângulos internos'],
+        correta: 0,
+        explicacao: 'Para k > 1, temos homotetia direta com ampliação: os lados multiplicam por k = 2 e os ângulos permanecem iguais.'
+      },
+      {
+        enunciado: 'Uma homotetia com razão <strong><span class="m-var">k</span> = 0,5</strong> produz uma:',
+        opcoes: ['Homotetia direta com redução à metade', 'Homotetia inversa com ampliação', 'Congruência exata', 'Reflexão no eixo x'],
+        correta: 0,
+        explicacao: 'Quando 0 < k < 1, a figura é reduzida mantendo o mesmo lado em relação ao centro O.'
+      },
+      {
+        enunciado: 'Com centro na origem <strong>O(0, 0)</strong> e razão <strong><span class="m-var">k</span> = 3</strong>, qual é a imagem do ponto <strong>A(2, 1)</strong>?',
+        opcoes: ['A\'(6, 3)', 'A\'(5, 4)', 'A\'(6, 1)', 'A\'(2, 3)'],
+        correta: 0,
+        explicacao: 'Com centro em O(0, 0), multiplicamos cada coordenada por k: (3·2, 3·1) = (6, 3).'
+      },
+      {
+        enunciado: 'Em uma homotetia, o que acontece com as medidas dos <strong>ângulos internos</strong> de um polígono?',
+        opcoes: ['Permanecem exatamente iguais', 'Multiplicam por k', 'Multiplicam por k<sup>2</sup>', 'Ficam invertidos'],
+        correta: 0,
+        explicacao: 'Figuras homotéticas são semelhantes: os ângulos correspondentes são sempre congruentes.'
+      },
+      {
+        enunciado: 'Quando <strong><span class="m-var">k</span> &lt; 0</strong>, dizemos que a homotetia é:',
+        opcoes: ['Inversa (a imagem fica do lado oposto ao centro O)', 'Direta (no mesmo lado do centro O)', 'Nula', 'Apenas uma translação'],
+        correta: 0,
+        explicacao: 'Razão negativa (k < 0) inverte a figura para o lado oposto em relação ao centro de homotetia O.'
+      },
+      {
+        enunciado: 'Com centro em <strong>O(0, 0)</strong> e razão <strong><span class="m-var">k</span> = −1</strong>, qual é a imagem de <strong>P(4, −2)</strong>?',
+        opcoes: ['P\'(−4, 2)', 'P\'(4, 2)', 'P\'(−4, −2)', 'P\'(2, −4)'],
+        correta: 0,
+        explicacao: 'Multiplicando por k = −1: (−4, +2). Equivalente a uma rotação de 180° em torno de O.'
+      },
+      {
+        enunciado: 'Um segmento AB mede <strong>6 cm</strong>. Após uma homotetia de razão <strong><span class="m-var">k</span> = 2,5</strong>, quanto mede A\'B\'?',
+        opcoes: ['15 cm', '8,5 cm', '12 cm', '2,4 cm'],
+        correta: 0,
+        explicacao: 'A\'B\' = |k| · AB = 2,5 × 6 = 15 cm.'
+      },
+      {
+        enunciado: 'Se <strong><span class="m-var">k</span> = 1</strong>, a figura homotética:',
+        opcoes: ['Coincide exatamente com a figura original', 'Fica invertida do outro lado de O', 'Tem área dobrada', 'Reduz à metade'],
+        correta: 0,
+        explicacao: 'Para k = 1, cada ponto permanece na mesma posição (transformação identidade).'
+      },
+      {
+        enunciado: 'Na homotetia, os lados correspondentes da figura original e da figura imagem são sempre:',
+        opcoes: ['Paralelos (ou colineares) e proporcionais', 'Perpendiculares entre si', 'De mesmo comprimento sempre', 'Sem relação geométrica'],
+        correta: 0,
+        explicacao: 'A homotetia preserva o paralelismo entre lados correspondentes e mantém razão constante |k|.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Um triângulo tem <strong>área de 10 cm<sup>2</sup></strong>. Sob uma homotetia de razão <strong><span class="m-var">k</span> = 3</strong>, qual será a área da imagem?',
+        opcoes: ['90 cm<sup>2</sup>', '30 cm<sup>2</sup>', '60 cm<sup>2</sup>', '100 cm<sup>2</sup>'],
+        correta: 0,
+        explicacao: 'A razão entre as áreas é k<sup>2</sup> = 3<sup>2</sup> = 9. Logo, Área\' = 10 × 9 = 90 cm<sup>2</sup>.'
+      },
+      {
+        enunciado: 'Um polígono tem <strong>perímetro de 24 cm</strong>. Sob uma homotetia de razão <strong><span class="m-var">k</span> = −0,5</strong>, qual será o perímetro da imagem?',
+        opcoes: ['12 cm', '6 cm', '48 cm', '18 cm'],
+        correta: 0,
+        explicacao: 'O perímetro é uma medida linear, logo multiplica por |k| = 0,5: 24 × 0,5 = 12 cm.'
+      },
+      {
+        enunciado: 'Com centro em <strong>O(0, 0)</strong>, o ponto <strong>A(2, 6)</strong> foi levado em <strong>A\'(−1, −3)</strong>. Qual foi a razão de homotetia <span class="m-var">k</span>?',
+        opcoes: ['<span class="m-var">k</span> = −0,5', '<span class="m-var">k</span> = 0,5', '<span class="m-var">k</span> = −2', '<span class="m-var">k</span> = 2'],
+        correta: 0,
+        explicacao: 'k = −1 ÷ 2 = −0,5 (confere em y: −3 ÷ 6 = −0,5).'
+      },
+      {
+        enunciado: 'Um retângulo de área <strong>48 cm<sup>2</sup></strong> sofre homotetia de razão <strong><span class="m-var">k</span> = −0,5</strong>. Qual é a área da imagem?',
+        opcoes: ['12 cm<sup>2</sup>', '24 cm<sup>2</sup>', '16 cm<sup>2</sup>', '96 cm<sup>2</sup>'],
+        correta: 0,
+        explicacao: 'A razão das áreas é k<sup>2</sup> = (−0,5)<sup>2</sup> = 0,25. Logo, 48 × 0,25 = 12 cm<sup>2</sup>.'
+      },
+      {
+        enunciado: 'Se a distância do centro O ao vértice A é <strong>OP = 4 cm</strong> e a razão de homotetia é <strong><span class="m-var">k</span> = −2</strong>, qual é a distância <strong>OP\'</strong>?',
+        opcoes: ['8 cm, no sentido oposto a P', '8 cm, no mesmo sentido de P', '2 cm, no sentido oposto a P', '6 cm, no mesmo sentido de P'],
+        correta: 0,
+        explicacao: 'OP\' = |k| · OP = 2 × 4 = 8 cm, e o sinal negativo indica sentido oposto em relação a O.'
+      },
+      {
+        enunciado: 'Qual razão de homotetia produz uma figura <strong>congruente e invertida</strong> em relação ao centro O?',
+        opcoes: ['<span class="m-var">k</span> = −1', '<span class="m-var">k</span> = 1', '<span class="m-var">k</span> = −2', '<span class="m-var">k</span> = 0,5'],
+        correta: 0,
+        explicacao: 'Para k = −1, |k| = 1 (mesmo tamanho, congruente) e k < 0 (invertida).'
+      },
+      {
+        enunciado: 'A área de um triângulo passou de <strong>8 cm<sup>2</sup></strong> para <strong>32 cm<sup>2</sup></strong> após uma homotetia direta. Qual foi a razão <span class="m-var">k</span>?',
+        opcoes: ['<span class="m-var">k</span> = 2', '<span class="m-var">k</span> = 4', '<span class="m-var">k</span> = 16', '<span class="m-var">k</span> = 3'],
+        correta: 0,
+        explicacao: 'k<sup>2</sup> = 32 ÷ 8 = 4 ⇒ como é direta (k > 0), k = 2.'
+      },
+      {
+        enunciado: 'Se o centro de homotetia <strong>O coincide com o vértice A</strong> do triângulo ABC, o que ocorre com a imagem A\'?',
+        opcoes: ['A\' coincide com o próprio vértice A (ponto fixo)', 'A\' vai para a origem (0, 0)', 'A\' desaparece', 'A\' se afasta k unidades'],
+        correta: 0,
+        explicacao: 'O centro de homotetia é sempre um ponto fixo: OA = 0 ⇒ OA\' = k · 0 = 0.'
+      },
+      {
+        enunciado: 'Classifique a homotetia de razão <strong><span class="m-var">k</span> = −2,5</strong>:',
+        opcoes: ['Homotetia inversa com ampliação', 'Homotetia direta com ampliação', 'Homotetia inversa com redução', 'Homotetia direta com redução'],
+        correta: 0,
+        explicacao: 'Como k < −1, é inversa (k < 0) e de ampliação (|k| = 2,5 > 1).'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Com centro em <strong>O(1, 1)</strong> e razão <strong><span class="m-var">k</span> = 2</strong>, qual é a imagem do ponto <strong>B(4, 3)</strong>?',
+        opcoes: ['B\'(7, 5)', 'B\'(8, 6)', 'B\'(6, 4)', 'B\'(5, 4)'],
+        correta: 0,
+        explicacao: 'OB = (4 − 1, 3 − 1) = (3, 2). Multiplicando por 2: (6, 4). Somando a O(1, 1): B\'(7, 5).'
+      },
+      {
+        enunciado: 'Com centro em <strong>O(2, 1)</strong> e razão <strong><span class="m-var">k</span> = −1</strong>, qual é a imagem do ponto <strong>P(5, 3)</strong>?',
+        opcoes: ['P\'(−1, −1)', 'P\'(−5, −3)', 'P\'(−3, −2)', 'P\'(1, 1)'],
+        correta: 0,
+        explicacao: 'OP = (3, 2). Com k = −1: (−3, −2). Somando a O(2, 1): (2 − 3, 1 − 2) = (−1, −1).'
+      },
+      {
+        enunciado: 'Um quadrado de lado <strong>4 cm</strong> sofre homotetia e passa a ter <strong>área de 36 cm<sup>2</sup></strong>. Qual é o valor de <strong>|<span class="m-var">k</span>|</strong>?',
+        opcoes: ['1,5', '2,25', '2', '3'],
+        correta: 0,
+        explicacao: 'Área original = 16 cm<sup>2</sup>. k<sup>2</sup> = 36/16 = 9/4 ⇒ |k| = 3/2 = 1,5.'
+      },
+      {
+        enunciado: 'Duas homotetias sucessivas com mesmo centro O e razões <strong><span class="m-var">k</span><sub>1</sub> = 2</strong> e <strong><span class="m-var">k</span><sub>2</sub> = −1,5</strong> equivalem a uma única homotetia de razão:',
+        opcoes: ['<span class="m-var">k</span> = −3', '<span class="m-var">k</span> = 0,5', '<span class="m-var">k</span> = 3', '<span class="m-var">k</span> = −0,5'],
+        correta: 0,
+        explicacao: 'Na composição com o mesmo centro, multiplicam-se as razões: 2 · (−1,5) = −3.'
+      },
+      {
+        enunciado: 'O segmento AB tem vértices A(2, 0) e B(2, 4). Após homotetia de centro O(0, 0) e razão <strong><span class="m-var">k</span> = 1,5</strong>, qual é o comprimento de A\'B\'?',
+        opcoes: ['6 unidades', '4 unidades', '9 unidades', '5,5 unidades'],
+        correta: 0,
+        explicacao: 'AB = 4 unidades ⇒ A\'B\' = 1,5 × 4 = 6 unidades.'
+      },
+      {
+        enunciado: 'Um prisma tem volume de <strong>20 cm<sup>3</sup></strong>. Se todas as suas dimensões forem ampliadas por um fator <strong><span class="m-var">k</span> = 2</strong>, qual será o novo volume?',
+        opcoes: ['160 cm<sup>3</sup>', '80 cm<sup>3</sup>', '40 cm<sup>3</sup>', '120 cm<sup>3</sup>'],
+        correta: 0,
+        explicacao: 'O volume escala pelo cubo da razão: k<sup>3</sup> = 2<sup>3</sup> = 8 ⇒ 20 × 8 = 160 cm<sup>3</sup>.'
+      },
+      {
+        enunciado: 'Com centro em <strong>O(0, 0)</strong>, a imagem do triângulo de vértices (0,0), (4,0), (0,3) por uma homotetia tem <strong>hipotenusa igual a 15</strong>. Qual é |<span class="m-var">k</span>|?',
+        opcoes: ['3', '5', '2,5', '4'],
+        correta: 0,
+        explicacao: 'A hipotenusa original é 5 (triângulo 3-4-5). Logo, |k| = 15 ÷ 5 = 3.'
+      },
+      {
+        enunciado: 'Se uma homotetia leva o segmento de área <strong>S</strong> em uma imagem de área <strong>25S</strong>, por quanto foi multiplicado o <strong>perímetro</strong>?',
+        opcoes: ['Por 5', 'Por 25', 'Por 12,5', 'Por 10'],
+        correta: 0,
+        explicacao: 'Se k<sup>2</sup> = 25, então |k| = 5, que é o fator multiplicativo do perímetro.'
+      },
+      {
+        enunciado: 'Em uma projeção de cinema (homotetia 3D), a tela fica <strong>4 vezes mais distante</strong> da lente do que o filme. A imagem projetada tem área quantas vezes maior?',
+        opcoes: ['16 vezes maior', '4 vezes maior', '8 vezes maior', '64 vezes maior'],
+        correta: 0,
+        explicacao: 'Razão linear k = 4 ⇒ razão das áreas k<sup>2</sup> = 4<sup>2</sup> = 16 vezes maior.'
+      }
+    ]
+  };
 
   var CX = 210;
   var CY = 194;
@@ -205,12 +377,43 @@
 
     desenharPlano();
     configurarArrasteO();
-    rng.addEventListener('input', atualizarLabHomotetia);
+
+    document.querySelectorAll('.btn-hom-modo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var modo = btn.getAttribute('data-modo');
+        document.querySelectorAll('.btn-hom-modo').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+        var pExp = byId('painel-hom-explorar');
+        var pDes = byId('painel-hom-desafio');
+        if (pExp) pExp.style.display = (modo === 'explorar') ? 'block' : 'none';
+        if (pDes) pDes.style.display = (modo === 'desafio') ? 'block' : 'none';
+        if (modo === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
+          desafioMontado = true;
+          window.CMAT_DESAFIO.montar({
+            containerId: 'hom-desafio-box',
+            top5ContainerId: 'hom-top5-box',
+            idAtividade: 'lab-mod-44-46-homotetia',
+            titulo: 'Desafio: Homotetia e Razão de Semelhança',
+            tituloTop5: 'Desafio de Homotetia (Mód. 44–46)',
+            banco: BANCO_HOMOTETIA,
+            tema: 'claro'
+          });
+        }
+      });
+    });
+
+    function sincronizarBotoesK() {
+      var val = parseFloat(rng.value);
+      document.querySelectorAll('.btn-hom-k').forEach(function (b) {
+        b.classList.toggle('ativo', Math.abs(parseFloat(b.getAttribute('data-k')) - val) < 0.001);
+      });
+    }
+
+    rng.addEventListener('input', function () { atualizarLabHomotetia(); sincronizarBotoesK(); });
 
     document.querySelectorAll('.btn-hom-k').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var val = btn.getAttribute('data-k');
-        if (val !== null) { rng.value = val; atualizarLabHomotetia(); }
+        if (val !== null) { rng.value = val; atualizarLabHomotetia(); sincronizarBotoesK(); }
       });
     });
 
@@ -227,7 +430,12 @@
     if (chk) chk.addEventListener('change', atualizarLabHomotetia);
 
     atualizarLabHomotetia();
+    sincronizarBotoesK();
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabHomotetia);
+
+  window.CMAT_LAB_HOMOTETIA = {
+    BANCO_HOMOTETIA: BANCO_HOMOTETIA
+  };
 })();

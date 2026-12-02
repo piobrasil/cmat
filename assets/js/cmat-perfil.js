@@ -463,24 +463,151 @@
       '</div>';
   }
 
-  /* ---------- UI da Topbar + Modal de Perfil ---------- */
+  /* ---------- Integração com Easter Eggs & Insígnias da Jornada ---------- */
+  var CHAVE_EGGS = 'cmat_easter_eggs_v1';
+  var filtroReliquiasAtual = 'todos';
+  var ROTULO_CLASSE_EE = {
+    gatilho: 'Gatilho Secreto',
+    laboratorio: 'Descoberta em Laboratório',
+    visual: 'Símbolo Escondido',
+    mescla: 'Relíquia & Desafio'
+  };
+
+  function pistaDaPagina(pagina) {
+    if (!pagina || pagina === 'index.html') return 'Página Inicial';
+    var mLiv = pagina.match(/livro-(\d+)/);
+    var mMod = pagina.match(/mod-(\d+(?:-\d+)?)/);
+    var mRev = pagina.match(/revisao-cap-(\d+)/);
+    var pref = mLiv ? ('Livro ' + parseInt(mLiv[1], 10)) : '9º Ano';
+    if (mRev) return pref + ' • Revisão Cap. ' + parseInt(mRev[1], 10);
+    if (mMod) return pref + ' • Mód. ' + mMod[1].replace('-', '–');
+    return pref;
+  }
+
+  function lerDadosEggs() {
+    var est = lerJSON(CHAVE_EGGS, { descobertos: {} });
+    var desc = (est && est.descobertos && typeof est.descobertos === 'object') ? est.descobertos : {};
+    var cat = (window.CMAT_EASTER_EGGS && Array.isArray(window.CMAT_EASTER_EGGS.eggs)) ? window.CMAT_EASTER_EGGS.eggs : [];
+    var encontrados = 0;
+    var pontos = 0;
+    var temLab = false;
+    var temBonus = false;
+    cat.forEach(function (egg) {
+      var r = desc[egg.id];
+      if (r) {
+        encontrados++;
+        pontos += Number(r.pontos || 0);
+        if (egg.classe === 'laboratorio') temLab = true;
+        if (r.bonusOk) temBonus = true;
+      }
+    });
+    if (!cat.length) {
+      Object.keys(desc).forEach(function (id) {
+        encontrados++;
+        pontos += Number((desc[id] && desc[id].pontos) || 0);
+        if (desc[id] && desc[id].bonusOk) temBonus = true;
+      });
+    }
+    var total = cat.length || 100;
+    var pct = total > 0 ? Math.round((encontrados / total) * 100) : 0;
+    return {
+      catalogo: cat,
+      descobertos: desc,
+      encontrados: encontrados,
+      total: total,
+      pct: pct,
+      pontos: pontos,
+      temLab: temLab,
+      temBonus: temBonus
+    };
+  }
+
+  function calcularInsignias(p, ee) {
+    var estrelas = totalEstrelas(p);
+    var numAtiv = Object.keys(p.progresso || {}).length;
+    return [
+      {
+        ico: '🌱',
+        nome: 'Primeiro Passo',
+        desc: 'Completou uma atividade ou encontrou seu primeiro segredo.',
+        ok: (numAtiv >= 1 || ee.encontrados >= 1)
+      },
+      {
+        ico: '🔎',
+        nome: 'Caçador de Segredos',
+        desc: 'Descobriu pelo menos 1 Easter Egg na CMAT.',
+        ok: ee.encontrados >= 1
+      },
+      {
+        ico: '🧪',
+        nome: 'Cientista de Laboratório',
+        desc: 'Encontrou uma descoberta secreta dentro de um laboratório.',
+        ok: ee.temLab
+      },
+      {
+        ico: '🎯',
+        nome: 'Mente Afiada',
+        desc: 'Acertou o mini-desafio bônus de uma relíquia.',
+        ok: ee.temBonus
+      },
+      {
+        ico: '⭐',
+        nome: 'Colecionador de Estrelas',
+        desc: 'Acumulou 3 ou mais estrelas nos desafios e jogos.',
+        ok: estrelas >= 3
+      },
+      {
+        ico: '🧭',
+        nome: 'Explorador 25%',
+        desc: 'Descobriu pelo menos 25% das relíquias da série.',
+        ok: ee.pct >= 25
+      },
+      {
+        ico: '🏆',
+        nome: 'Lenda 50%',
+        desc: 'Alcançou metade (50%) de todos os Easter Eggs!',
+        ok: ee.pct >= 50
+      },
+      {
+        ico: '👑',
+        nome: 'Mestre das Relíquias',
+        desc: 'Descobriu 100% (' + ee.total + '/' + ee.total + ') dos segredos da série!',
+        ok: (ee.total > 0 && ee.encontrados >= ee.total)
+      }
+    ];
+  }
+
+  /* ---------- UI da Topbar + Modal de Perfil & Conquistas ---------- */
   function atualizarBotaoTopo(p) {
     var btn = document.getElementById('btn-perfil-cmat');
     if (!btn) return;
     var perfil = p || carregarPerfil();
+    var ee = lerDadosEggs();
+    var estrelas = totalEstrelas(perfil);
+    btn.title = getCodinome(perfil) + ' (' + perfil.turma + ') • ' + estrelas + ' ★ • ' + ee.encontrados + '/' + ee.total + ' relíquias • Clique para abrir Conquistas & Perfil';
     btn.innerHTML =
       '<span class="btn-perfil-avatar">' + svgAvatar(perfil.skin, perfil.cor, 22) + '</span>' +
       '<span class="btn-perfil-nome">' + getCodinome(perfil) + '</span>' +
-      '<span class="btn-perfil-estrelas">' + totalEstrelas(perfil) + ' ★</span>';
+      '<span class="btn-perfil-estrelas">' + estrelas + ' ★</span>';
   }
 
-  function abrirModalPerfil() {
+  function selecionarAbaPerfil(aba) {
+    document.querySelectorAll('.perfil-tab-btn').forEach(function (b) {
+      b.classList.toggle('ativo', b.getAttribute('data-ptab') === aba);
+    });
+    document.querySelectorAll('.perfil-tab-painel').forEach(function (p) {
+      p.classList.toggle('ativo', p.getAttribute('data-ppanel') === aba);
+    });
+  }
+
+  function abrirModalPerfil(abaInicial) {
     var fundo = document.getElementById('modal-perfil-fundo');
     if (!fundo) {
       criarModalPerfil();
       fundo = document.getElementById('modal-perfil-fundo');
     }
     preencherModalPerfil();
+    selecionarAbaPerfil(typeof abaInicial === 'string' ? abaInicial : 'conquistas');
     fundo.classList.add('aberto');
   }
 
@@ -491,6 +618,9 @@
 
   function preencherModalPerfil() {
     var p = carregarPerfil();
+    var ee = lerDadosEggs();
+    var estrelas = totalEstrelas(p);
+
     var selT = document.getElementById('cmat-perfil-t');
     var selS = document.getElementById('cmat-perfil-s');
     var selU = document.getElementById('cmat-perfil-turma');
@@ -503,8 +633,108 @@
     if (selU) selU.value = p.turma;
     if (prevAv) prevAv.innerHTML = svgAvatar(p.skin, p.cor, 50);
     if (prevNome) prevNome.textContent = getCodinome(p);
-    if (prevSub) prevSub.textContent = p.turma + ' • ' + totalEstrelas(p) + ' ★ acumuladas na CMAT';
+    if (prevSub) {
+      prevSub.textContent = p.turma + ' • ' + estrelas + ' ★ • ' + ee.encontrados + '/' + ee.total + ' relíquias (' + ee.pct + '%) • +' + ee.pontos + ' pts Explorador';
+    }
 
+    // Aba 1: Insígnias + Relíquias (Easter Eggs)
+    var elMed = document.getElementById('cmat-perfil-medalhas');
+    var elMedCont = document.getElementById('cmat-perfil-medalhas-cont');
+    if (elMed) {
+      var ins = calcularInsignias(p, ee);
+      var qtdOk = ins.filter(function (i) { return i.ok; }).length;
+      if (elMedCont) elMedCont.textContent = qtdOk + ' / ' + ins.length;
+      elMed.innerHTML = ins.map(function (m) {
+        return '<div class="perfil-medalha' + (m.ok ? '' : ' bloqueada') + '">' +
+          '<span class="perfil-medalha-ico" aria-hidden="true">' + (m.ok ? m.ico : '🔒') + '</span>' +
+          '<div>' +
+            '<div class="perfil-medalha-nome">' + m.nome + '</div>' +
+            '<div class="perfil-medalha-desc">' + m.desc + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    var elRel = document.getElementById('cmat-perfil-reliquias');
+    var elRelCont = document.getElementById('cmat-perfil-reliquias-cont');
+    var elRelBar = document.getElementById('cmat-perfil-rel-bar');
+    if (elRel) {
+      if (elRelCont) elRelCont.textContent = ee.encontrados + ' / ' + ee.total + ' (' + ee.pct + '%) • +' + ee.pontos + ' pts';
+      if (elRelBar) elRelBar.style.width = ee.pct + '%';
+      document.querySelectorAll('.perfil-filtro-btn').forEach(function (fb) {
+        fb.classList.toggle('ativo', fb.getAttribute('data-rel-filtro') === filtroReliquiasAtual);
+      });
+      if (!ee.catalogo.length) {
+        elRel.innerHTML = '<div style="font-size:0.82rem; color:var(--text-sec);">Explore as páginas e laboratórios da CMAT para encontrar segredos escondidos!</div>';
+      } else {
+        var filtrados = ee.catalogo.filter(function (egg) {
+          var tem = !!ee.descobertos[egg.id];
+          if (filtroReliquiasAtual === 'descobertos') return tem;
+          if (filtroReliquiasAtual === 'faltando') return !tem;
+          return true;
+        });
+        if (!filtrados.length) {
+          elRel.innerHTML = '<div style="font-size:0.82rem; color:var(--text-sec); padding:0.4rem 0;">Nenhum item neste filtro ainda.</div>';
+        } else {
+          elRel.innerHTML = filtrados.map(function (egg) {
+            var reg = ee.descobertos[egg.id];
+            if (reg) {
+              return '<div class="perfil-reliquia-item">' +
+                '<div class="perfil-reliquia-info">' +
+                  '<div class="perfil-reliquia-tit">✓ ' + egg.titulo + '</div>' +
+                  '<div class="perfil-reliquia-sub">' + pistaDaPagina(egg.pagina) + ' • ' + (ROTULO_CLASSE_EE[egg.classe] || egg.classe) + ' • +' + reg.pontos + ' pts' + (reg.bonusOk ? ' (bônus ok!)' : '') + '</div>' +
+                '</div>' +
+                '<button type="button" class="perfil-reliquia-btn" data-ver-egg="' + egg.id + '">Ver pílula</button>' +
+              '</div>';
+            }
+            return '<div class="perfil-reliquia-item bloqueada">' +
+              '<div class="perfil-reliquia-info">' +
+                '<div class="perfil-reliquia-tit">🔒 Segredo não descoberto (???)</div>' +
+                '<div class="perfil-reliquia-sub">Pista: ' + pistaDaPagina(egg.pagina) + ' • ' + (ROTULO_CLASSE_EE[egg.classe] || egg.classe) + '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          elRel.querySelectorAll('[data-ver-egg]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-ver-egg');
+              fecharModalPerfil();
+              if (window.CMAT_EGGS && typeof window.CMAT_EGGS.abrir === 'function') {
+                window.CMAT_EGGS.abrir(id);
+              }
+            });
+          });
+        }
+      }
+    }
+
+    // Aba 2: Atividades & Pontuação
+    var elAtiv = document.getElementById('cmat-perfil-atividades');
+    if (elAtiv) {
+      var chaves = Object.keys(p.progresso || {});
+      var htmlAtiv =
+        '<div class="perfil-ativ-item" style="background:#eff6ff; border-color:#bfdbfe;">' +
+          '<div><strong>🔎 Pontos de Explorador (Easter Eggs)</strong><div style="font-size:0.74rem; color:var(--text-sec);">' + ee.encontrados + ' de ' + ee.total + ' relíquias descobertas</div></div>' +
+          '<strong style="color:var(--blue);">+' + ee.pontos + ' pts</strong>' +
+        '</div>';
+
+      if (!chaves.length) {
+        htmlAtiv += '<div style="font-size:0.82rem; color:var(--text-sec); padding:0.4rem 0.2rem;">Nenhuma rodada de jogo ou desafio concluída ainda. Complete os desafios dos capítulos para acumular estrelas ★!</div>';
+      } else {
+        chaves.forEach(function (k) {
+          var item = p.progresso[k] || {};
+          var label = k.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          htmlAtiv +=
+            '<div class="perfil-ativ-item">' +
+              '<div><strong>' + label + '</strong><div style="font-size:0.74rem; color:var(--text-sec);">Melhor marca: ' + (item.melhorAcertos || 0) + '/' + (item.total || 8) + ' acertos • ' + (item.melhorPts || 0) + ' pts</div></div>' +
+              '<span class="btn-perfil-estrelas">' + (item.estrelas || 0) + ' ★</span>' +
+            '</div>';
+        });
+      }
+      elAtiv.innerHTML = htmlAtiv;
+    }
+
+    // Aba 3: Skins & Cores
     document.querySelectorAll('.perfil-skin-btn').forEach(function (btn) {
       var sid = btn.getAttribute('data-skin');
       var lib = skinDesbloqueada(sid, p);
@@ -542,8 +772,8 @@
 
     fundo.innerHTML =
       '<div id="modal-perfil-caixa" class="modal-caixa perfil-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-perfil">' +
-        '<span class="kicker">Identidade do Aluno • CMAT</span>' +
-        '<h3 id="titulo-modal-perfil" class="card-title" style="font-size:1.15rem;">Seu Perfil &amp; Evolução</h3>' +
+        '<span class="kicker">Passaporte do Aluno • CMAT</span>' +
+        '<h3 id="titulo-modal-perfil" class="card-title" style="font-size:1.15rem;">Conquistas, Relíquias &amp; Perfil</h3>' +
         '<div class="perfil-preview-box">' +
           '<div id="cmat-perfil-preview-av" class="perfil-preview-avatar"></div>' +
           '<div>' +
@@ -551,27 +781,70 @@
             '<div id="cmat-perfil-preview-sub" style="font-size:0.8rem; color:#cbd5e1; margin-top:0.15rem;"></div>' +
           '</div>' +
         '</div>' +
-        '<div class="perfil-grid-2">' +
-          '<div><label for="cmat-perfil-t" style="font-size:0.78rem; font-weight:700;">Título</label><select id="cmat-perfil-t" class="perfil-select">' + optT + '</select></div>' +
-          '<div><label for="cmat-perfil-s" style="font-size:0.78rem; font-weight:700;">Complemento</label><select id="cmat-perfil-s" class="perfil-select">' + optS + '</select></div>' +
+
+        '<div class="perfil-tabs" role="tablist">' +
+          '<button type="button" class="perfil-tab-btn ativo" data-ptab="conquistas">🏅 Conquistas &amp; Relíquias</button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="atividades">🏆 Desafios &amp; Pontos</button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="perfil">🎨 Perfil &amp; Skins</button>' +
         '</div>' +
-        '<div style="margin-top:0.65rem;">' +
-          '<label for="cmat-perfil-turma" style="font-size:0.78rem; font-weight:700;">Turma</label>' +
-          '<select id="cmat-perfil-turma" class="perfil-select">' + optU + '</select>' +
+
+        '<div class="perfil-tab-painel ativo" data-ppanel="conquistas">' +
+          '<div class="perfil-sec-titulo">' +
+            '<span class="perfil-sec-esq">Insígnias da Jornada <button type="button" class="perfil-saiba-btn" data-saiba-alvo="saiba-conquistas" aria-expanded="false">Saiba mais</button></span>' +
+            '<span id="cmat-perfil-medalhas-cont"></span>' +
+          '</div>' +
+          '<div id="saiba-conquistas" class="perfil-saiba-box">' +
+            'Reúne suas insígnias da jornada e os segredos (Easter Eggs) escondidos pela CMAT. Para evoluir aqui, explore os laboratórios interativos, teste casos matemáticos curiosos e fique atento a detalhes discretos nas páginas — cada segredo libera uma pílula de conhecimento e um mini-desafio bônus.' +
+          '</div>' +
+          '<div id="cmat-perfil-medalhas" class="perfil-medalhas-grid"></div>' +
+          '<div class="perfil-sec-titulo"><span>Easter Eggs (Relíquias)</span><span id="cmat-perfil-reliquias-cont"></span></div>' +
+          '<div class="perfil-prog-track"><div id="cmat-perfil-rel-bar" class="perfil-prog-fill" style="width:0%;"></div></div>' +
+          '<div class="perfil-filtros-row">' +
+            '<button type="button" class="perfil-filtro-btn ativo" data-rel-filtro="todos">Todos</button>' +
+            '<button type="button" class="perfil-filtro-btn" data-rel-filtro="descobertos">Descobertos</button>' +
+            '<button type="button" class="perfil-filtro-btn" data-rel-filtro="faltando">Faltando</button>' +
+          '</div>' +
+          '<div id="cmat-perfil-reliquias" class="perfil-reliquias-lista"></div>' +
         '</div>' +
-        '<div style="margin-top:0.85rem;">' +
-          '<div style="font-size:0.78rem; font-weight:700;">Personagem (Skin)</div>' +
-          '<div class="perfil-skins-grid">' + skinsHtml + '</div>' +
+
+        '<div class="perfil-tab-painel" data-ppanel="atividades">' +
+          '<div class="perfil-sec-titulo">' +
+            '<span class="perfil-sec-esq">Resumo de Atividades <button type="button" class="perfil-saiba-btn" data-saiba-alvo="saiba-atividades" aria-expanded="false">Saiba mais</button></span>' +
+          '</div>' +
+          '<div id="saiba-atividades" class="perfil-saiba-box">' +
+            'Mostra suas estrelas (★) e melhores marcas nos jogos e desafios dos capítulos, além dos pontos de Explorador. Para aumentar suas estrelas e pontuação, complete as atividades nos módulos e páginas de revisão buscando o máximo de acertos.' +
+          '</div>' +
+          '<div id="cmat-perfil-atividades" class="perfil-ativ-lista"></div>' +
         '</div>' +
-        '<div style="margin-top:0.85rem;">' +
-          '<div style="font-size:0.78rem; font-weight:700;">Cor de Destaque</div>' +
-          '<div class="perfil-cores-row">' + coresHtml + '</div>' +
+
+        '<div class="perfil-tab-painel" data-ppanel="perfil">' +
+          '<div class="perfil-saiba-box aberto" style="margin-bottom:0.8rem;">' +
+            'Personalize sua identidade na CMAT escolhendo um codinome seguro, turma, cor de destaque e personagem. Skins especiais (como Dragão Fractal e Fênix Quântica) são desbloqueadas automaticamente conforme você acumula estrelas e conclui atividades.' +
+          '</div>' +
+          '<div class="perfil-grid-2">' +
+            '<div><label for="cmat-perfil-t" style="font-size:0.78rem; font-weight:700;">Título</label><select id="cmat-perfil-t" class="perfil-select">' + optT + '</select></div>' +
+            '<div><label for="cmat-perfil-s" style="font-size:0.78rem; font-weight:700;">Complemento</label><select id="cmat-perfil-s" class="perfil-select">' + optS + '</select></div>' +
+          '</div>' +
+          '<div style="margin-top:0.65rem;">' +
+            '<label for="cmat-perfil-turma" style="font-size:0.78rem; font-weight:700;">Turma</label>' +
+            '<select id="cmat-perfil-turma" class="perfil-select">' + optU + '</select>' +
+          '</div>' +
+          '<div style="margin-top:0.85rem;">' +
+            '<div style="font-size:0.78rem; font-weight:700;">Personagem (Skin)</div>' +
+            '<div class="perfil-skins-grid">' + skinsHtml + '</div>' +
+          '</div>' +
+          '<div style="margin-top:0.85rem;">' +
+            '<div style="font-size:0.78rem; font-weight:700;">Cor de Destaque</div>' +
+            '<div class="perfil-cores-row">' + coresHtml + '</div>' +
+          '</div>' +
+          '<div class="passaporte-nota">' +
+            '<strong>Salvamento automático:</strong> seu codinome, suas estrelas, conquistas e relíquias ficam gravados neste navegador e são recuperados automaticamente nos próximos acessos.' +
+          '</div>' +
         '</div>' +
-        '<div class="passaporte-nota">' +
-          '<strong>Salvamento automático:</strong> seu codinome, suas estrelas e os personagens desbloqueados ficam gravados neste navegador e são recuperados automaticamente nos próximos acessos.' +
-        '</div>' +
-        '<div style="display:flex; justify-content:flex-end; margin-top:1rem;">' +
-          '<button id="btn-fechar-perfil" type="button" class="btn btn-blue">Concluir</button>' +
+
+        '<div class="perfil-modal-rodape">' +
+          '<span class="cmat-assinatura-modal">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></span>' +
+          '<button id="btn-fechar-perfil" type="button" class="btn btn-blue">Fechar</button>' +
         '</div>' +
       '</div>';
 
@@ -580,6 +853,30 @@
     fundo.addEventListener('click', fecharModalPerfil);
     document.getElementById('modal-perfil-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('btn-fechar-perfil').addEventListener('click', fecharModalPerfil);
+
+    fundo.querySelectorAll('.perfil-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selecionarAbaPerfil(btn.getAttribute('data-ptab'));
+      });
+    });
+
+    fundo.querySelectorAll('.perfil-saiba-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var alvoId = btn.getAttribute('data-saiba-alvo');
+        var box = alvoId ? document.getElementById(alvoId) : null;
+        if (!box) return;
+        var aberto = box.classList.toggle('aberto');
+        btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        btn.textContent = aberto ? 'Ocultar' : 'Saiba mais';
+      });
+    });
+
+    fundo.querySelectorAll('.perfil-filtro-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filtroReliquiasAtual = btn.getAttribute('data-rel-filtro') || 'todos';
+        preencherModalPerfil();
+      });
+    });
 
     function aplicarSelecoes() {
       var p = carregarPerfil();
@@ -623,8 +920,7 @@
     btn.id = 'btn-perfil-cmat';
     btn.type = 'button';
     btn.className = 'btn-perfil-topo';
-    btn.title = 'Personalizar codinome, personagem e ver evolução na CMAT';
-    btn.addEventListener('click', abrirModalPerfil);
+    btn.addEventListener('click', function () { abrirModalPerfil('conquistas'); });
     if (btnProj && btnProj.parentNode === topbar) {
       topbar.insertBefore(btn, btnProj);
     } else {
@@ -633,10 +929,46 @@
     atualizarBotaoTopo();
   }
 
-  document.addEventListener('DOMContentLoaded', injetarBotaoTopo);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injetarBotaoTopo);
+  } else {
+    injetarBotaoTopo();
+  }
+  document.addEventListener('cmat:easter-egg-atualizado', function () {
+    atualizarBotaoTopo();
+    var fundo = document.getElementById('modal-perfil-fundo');
+    if (fundo && fundo.classList.contains('aberto')) {
+      preencherModalPerfil();
+    }
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') fecharModalPerfil();
   });
+
+  var LIMITE_CONSECUTIVAS = 3;
+  var partidasConsecutivas = {};
+
+  function chaveConsecutiva(idJogo) {
+    var p = carregarPerfil();
+    return getCodinome(p) + '|' + (p.turma || '') + '|' + String(idJogo || 'jogo');
+  }
+
+  function obterStatusConsecutivas(idJogo) {
+    var chave = chaveConsecutiva(idJogo);
+    var jogadas = partidasConsecutivas[chave] || 0;
+    return {
+      jogadas: jogadas,
+      limite: LIMITE_CONSECUTIVAS,
+      restantes: Math.max(0, LIMITE_CONSECUTIVAS - jogadas),
+      bloqueado: jogadas >= LIMITE_CONSECUTIVAS
+    };
+  }
+
+  function registrarPartidaConsecutiva(idJogo) {
+    var chave = chaveConsecutiva(idJogo);
+    partidasConsecutivas[chave] = (partidasConsecutivas[chave] || 0) + 1;
+    return obterStatusConsecutivas(idJogo);
+  }
 
   window.CMAT_PERFIL = {
     TITULOS: TITULOS,
@@ -644,6 +976,7 @@
     TURMAS: TURMAS,
     CORES: CORES,
     SKINS: SKINS,
+    LIMITE_CONSECUTIVAS: LIMITE_CONSECUTIVAS,
     carregarPerfil: carregarPerfil,
     salvarPerfil: salvarPerfil,
     getCodinome: getCodinome,
@@ -654,6 +987,8 @@
     exportarPassaporte: exportarPassaporte,
     importarPassaporte: importarPassaporte,
     registrarPontuacao: registrarPontuacao,
+    obterStatusConsecutivas: obterStatusConsecutivas,
+    registrarPartidaConsecutiva: registrarPartidaConsecutiva,
     obterTop5: obterTop5,
     renderizarTop5: renderizarTop5,
     abrirModalPerfil: abrirModalPerfil,

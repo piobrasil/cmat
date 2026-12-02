@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Feixe de paralelas – Teorema de Tales (Livro 3 • Grupo 3 • Módulos 51 a 53)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-3/mod-51-53.html" data-aba-inicial="sintese">
 
@@ -145,8 +146,9 @@
             <div>
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.75rem;">
-                <button type="button" class="btn btn-outline btn-sm btn-tales-modo ativo" data-modo="explorar">Exploração Livre</button>
-                <button type="button" class="btn btn-outline btn-sm btn-tales-modo" data-modo="desafio">Desafio: Calcule x</button>
+                <button type="button" class="btn btn-outline btn-sm btn-tales-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-tales-modo" data-modo="calculex">2. Calcule x</button>
+                <button type="button" class="btn btn-outline btn-sm btn-tales-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
               <!-- MODO EXPLORAÇÃO -->
@@ -190,10 +192,10 @@
                 </div>
               </div>
 
-              <!-- MODO DESAFIO: CALCULE X -->
-              <div id="painel-tales-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
+              <!-- MODO CALCULE X -->
+              <div id="painel-tales-calculex" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
-                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Desafio • Teorema de Tales</span>
+                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Calcule x • Teorema de Tales</span>
                   <button id="btn-tales-sortear" type="button" class="btn btn-outline btn-sm">Sortear Novo</button>
                 </div>
                 <p id="tales-desafio-texto" style="font-size:0.85rem; color:var(--text-sec); margin-bottom:0.65rem;"></p>
@@ -207,7 +209,7 @@
                 <div id="tales-desafio-fb" style="font-size:0.84rem; font-weight:700; margin-top:0.6rem;"></div>
               </div>
 
-              <div class="telemetria-card">
+              <div id="painel-tales-telemetria" class="telemetria-card">
                 <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Verificação do Teorema de Tales em Tempo Real</div>
                 <div class="formula-box" style="margin:0; padding:0.72rem 0.9rem;">
                   <div id="tales-proporcao" class="m-expr m-expr-md"></div>
@@ -216,6 +218,12 @@
                 <div id="tales-medidas-t" style="font-size:0.84rem; color:var(--purple); font-weight:700;"></div>
                 <div id="tales-medidas-u" style="font-size:0.84rem; color:var(--green); font-weight:700;"></div>
                 <div id="tales-conclusao" style="font-size:0.83rem; color:var(--text-sec);"></div>
+              </div>
+
+              <!-- MODO DESAFIO + TOP 5 -->
+              <div id="painel-tales-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="tales-desafio-box"></div>
+                <div id="tales-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -290,6 +298,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-tales.js"></script>
 </body>
 </html>

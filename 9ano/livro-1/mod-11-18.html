@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Variações e Gráficos (Livro 1 • Grupo 1 • Módulos 11 a 18)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-1/mod-11-18.html" data-aba-inicial="sintese">
 
@@ -240,6 +241,13 @@
 
           <div class="lab-split">
             <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-var-modo ativo" data-modo="explorar">1. Simulador Gráfico</button>
+                <button type="button" class="btn btn-outline btn-sm btn-var-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-var-explorar">
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.45rem;">Selecione a Lei de Variação</div>
               <div class="model-grid">
                 <button type="button" class="model-btn" data-mod="direta">Proporção direta<span class="m-sub">y = k · x</span><span class="m-mod">Mód. 11–12</span></button>
@@ -286,6 +294,12 @@
               </div>
 
               <button id="btn-redefinir-var" type="button" class="btn btn-outline btn-sm" style="width:100%;">Redefinir valores</button>
+              </div>
+
+              <div id="painel-var-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="var-desafio-box"></div>
+                <div id="var-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
             </div>
 
             <div class="lab-visual">
@@ -343,10 +357,10 @@
           <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
             <div>
               <span class="fase-tag ouro">Fechamento do Capítulo 1</span>
-              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 1?</h3>
-              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para Jogo, Kahoot &amp; Revisão do Capítulo 1?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse o Laboratório de Misturas (2D) com TOP 5, os 3 blocos da Arena Kahoot!, o Estudo Guiado e o direcionamento para o Jornada COC.</p>
             </div>
-            <a href="revisao-cap-01.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 1 →</a>
+            <a href="revisao-cap-01.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Jogo, Kahoot &amp; Revisão • Capítulo 1 →</a>
           </div>
         </div>
       </section>
@@ -375,6 +389,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-variacoes.js"></script>
 </body>
 </html>

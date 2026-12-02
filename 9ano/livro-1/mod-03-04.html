@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Proporção (Livro 1 • Grupo 1 • Módulos 3 e 4)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-1/mod-03-04.html" data-aba-inicial="sintese">
 
@@ -197,8 +198,9 @@
             <div>
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.8rem;">
-                <button type="button" class="btn btn-outline btn-sm btn-prop-modo ativo" data-modo="explorar">Exploração Livre</button>
-                <button type="button" class="btn btn-outline btn-sm btn-prop-modo" data-modo="desafio">Desafio: Encontre x</button>
+                <button type="button" class="btn btn-outline btn-sm btn-prop-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-prop-modo" data-modo="encontrex">2. Encontre x</button>
+                <button type="button" class="btn btn-outline btn-sm btn-prop-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
               <!-- PAINEL EXPLORAÇÃO LIVRE -->
@@ -236,10 +238,10 @@
                 </div>
               </div>
 
-              <!-- PAINEL DESAFIO: ENCONTRE X -->
-              <div id="painel-prop-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
+              <!-- PAINEL ENCONTRE X -->
+              <div id="painel-prop-encontrex" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
-                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Desafio • Propriedade Fundamental</span>
+                  <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Encontre x • Propriedade Fundamental</span>
                   <button id="btn-prop-sortear" type="button" class="btn btn-outline btn-sm">Sortear Novo</button>
                 </div>
                 <p class="text-sec" style="font-size:0.85rem; margin-bottom:0.65rem;">Use <span class="m-inline"><span class="m-var">a</span> · <span class="m-var">d</span> = <span class="m-var">b</span> · <span class="m-var">c</span></span> no caderno para descobrir o termo desconhecido <strong><span class="m-var">x</span></strong>:</p>
@@ -253,12 +255,18 @@
                 <div id="prop-desafio-fb" style="font-size:0.84rem; font-weight:700; margin-top:0.6rem;"></div>
               </div>
 
-              <div class="telemetria-card">
+              <div id="painel-prop-telemetria" class="telemetria-card">
                 <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem; display:flex; justify-content:center;">
                   <div id="prop-equacao" class="m-expr m-expr-lg"></div>
                 </div>
                 <div id="prop-produtos" style="font-size:0.84rem; color:var(--text-main);"></div>
                 <div id="prop-status" style="padding:0.65rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border); font-size:0.83rem;"></div>
+              </div>
+
+              <!-- PAINEL DESAFIO + TOP 5 -->
+              <div id="painel-prop-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="prop-desafio-box"></div>
+                <div id="prop-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -351,6 +359,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-proporcao.js"></script>
 </body>
 </html>

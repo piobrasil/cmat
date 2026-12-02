@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Regra de três (Livro 1 • Grupo 1 • Módulos 5 a 7)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-1/mod-05-07.html" data-aba-inicial="sintese">
 
@@ -178,8 +179,9 @@
             <div>
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.85rem;">
-                <button type="button" class="btn btn-outline btn-sm btn-rt-modo ativo" data-modo="explorar">Exploração Livre</button>
-                <button type="button" class="btn btn-outline btn-sm btn-rt-modo" data-modo="desafio">Desafio: Oriente as Flechas</button>
+                <button type="button" class="btn btn-outline btn-sm btn-rt-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-rt-modo" data-modo="flechas">2. Oriente as Flechas</button>
+                <button type="button" class="btn btn-outline btn-sm btn-rt-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
               <!-- MODO EXPLORAÇÃO -->
@@ -208,8 +210,8 @@
                 <button id="btn-redefinir-rt" type="button" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:0.85rem;">Redefinir exemplo oficial</button>
               </div>
 
-              <!-- MODO DESAFIO: ORIENTE AS FLECHAS -->
-              <div id="painel-rt-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
+              <!-- MODO ORIENTE AS FLECHAS -->
+              <div id="painel-rt-flechas" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.9rem; margin-bottom:0.85rem; background:var(--bg-card);">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
                   <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Situação-Problema</span>
                   <button id="btn-rt-sortear" type="button" class="btn btn-outline btn-sm">Sortear Novo</button>
@@ -233,9 +235,15 @@
                 <div id="rt-desafio-fb" style="font-size:0.84rem; font-weight:700; margin-top:0.6rem;"></div>
               </div>
 
-              <div class="telemetria-card">
+              <div id="painel-rt-telemetria" class="telemetria-card">
                 <div id="rt-desc-cenario" style="font-size:0.83rem; color:var(--text-sec);"></div>
                 <div class="formula-box" id="rt-equacao-box" style="margin:0; padding:0.75rem 0.9rem;"></div>
+              </div>
+
+              <!-- MODO DESAFIO + TOP 5 -->
+              <div id="painel-rt-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="rt-desafio-box"></div>
+                <div id="rt-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -327,6 +335,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-regra-tres.js"></script>
 </body>
 </html>

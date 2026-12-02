@@ -53,37 +53,74 @@
     var outClass = byId('pit-m1-class');
     var btnsAtalho = document.querySelectorAll('.btn-pit-atalho');
 
-    // Plano cartesiano auxiliar para arrastar vértices B e C
-    var cfg = { x0: 44, y0: 26, w: 352, h: 296, xMin: -5, xMax: 13, yMin: -5, yMax: 11 };
-    function px(x) { return cfg.x0 + ((x - cfg.xMin) / (cfg.xMax - cfg.xMin)) * cfg.w; }
-    function py(y) { return cfg.y0 + cfg.h - ((y - cfg.yMin) / (cfg.yMax - cfg.yMin)) * cfg.h; }
+    // Plano cartesiano auxiliar isotrópico (1:1) com enquadramento dinâmico para caber todos os quadrados (incluindo 6-8-10)
+    var cfg = { x0: 44, y0: 24, w: 352, h: 296, xMin: -5, xMax: 10, yMin: -5, yMax: 9, scale: 20, ox: 44, oy: 24 };
+    function ajustarEnquadramento(pontos) {
+      var minX = -4, maxX = 8, minY = -4, maxY = 8;
+      pontos.forEach(function (p) {
+        if (p[0] < minX) minX = p[0];
+        if (p[0] > maxX) maxX = p[0];
+        if (p[1] < minY) minY = p[1];
+        if (p[1] > maxY) maxY = p[1];
+      });
+      minX = Math.floor(minX - 1.2);
+      maxX = Math.ceil(maxX + 1.2);
+      minY = Math.floor(minY - 1.2);
+      maxY = Math.ceil(maxY + 1.2);
+
+      var spanX = Math.max(10, maxX - minX);
+      var spanY = Math.max(10, maxY - minY);
+      var scale = Math.min(cfg.w / spanX, cfg.h / spanY);
+      var realW = cfg.w / scale;
+      var realH = cfg.h / scale;
+      var cx = (minX + maxX) / 2;
+      var cy = (minY + maxY) / 2;
+
+      cfg.scale = scale;
+      cfg.xMin = cx - realW / 2;
+      cfg.xMax = cx + realW / 2;
+      cfg.yMin = cy - realH / 2;
+      cfg.yMax = cy + realH / 2;
+    }
+    function px(x) { return cfg.x0 + (x - cfg.xMin) * cfg.scale; }
+    function py(y) { return cfg.y0 + cfg.h - (y - cfg.yMin) * cfg.scale; }
 
     function desenharMalha() {
       gCena.appendChild(elSvg('rect', { x: cfg.x0, y: cfg.y0, width: cfg.w, height: cfg.h, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1 }));
-      for (var gx = cfg.xMin; gx <= cfg.xMax; gx++) {
+      var stepGrid = (cfg.xMax - cfg.xMin) > 20 ? 2 : 1;
+      var stepTick = (cfg.xMax - cfg.xMin) > 20 ? 4 : 2;
+      var gxStart = Math.ceil(cfg.xMin / stepGrid) * stepGrid;
+      for (var gx = gxStart; gx <= cfg.xMax; gx += stepGrid) {
         gCena.appendChild(elSvg('line', {
           x1: px(gx), y1: cfg.y0, x2: px(gx), y2: cfg.y0 + cfg.h,
           stroke: gx === 0 ? '#64748b' : '#e2e8f0', 'stroke-width': gx === 0 ? 1.4 : 0.85
         }));
       }
-      for (var gy = cfg.yMin; gy <= cfg.yMax; gy++) {
+      var gyStart = Math.ceil(cfg.yMin / stepGrid) * stepGrid;
+      for (var gy = gyStart; gy <= cfg.yMax; gy += stepGrid) {
         gCena.appendChild(elSvg('line', {
           x1: cfg.x0, y1: py(gy), x2: cfg.x0 + cfg.w, y2: py(gy),
           stroke: gy === 0 ? '#64748b' : '#e2e8f0', 'stroke-width': gy === 0 ? 1.4 : 0.85
         }));
       }
       var ay = py(0), ax = px(0);
-      gCena.appendChild(elSvg('line', { x1: cfg.x0, y1: ay, x2: cfg.x0 + cfg.w, y2: ay, stroke: '#334155', 'stroke-width': 1.5 }));
-      gCena.appendChild(elSvg('line', { x1: ax, y1: cfg.y0 + cfg.h, x2: ax, y2: cfg.y0, stroke: '#334155', 'stroke-width': 1.5 }));
-      for (var tx = -4; tx <= 12; tx += 2) {
-        if (tx === 0) continue;
-        gCena.appendChild(elSvg('line', { x1: px(tx), y1: ay - 3, x2: px(tx), y2: ay + 3, stroke: '#475569', 'stroke-width': 1.1 }));
-        textoSvg(gCena, px(tx), ay + 13, String(tx).replace('-', '−'), '#475569', 9, 600);
+      if (ay >= cfg.y0 && ay <= cfg.y0 + cfg.h) {
+        gCena.appendChild(elSvg('line', { x1: cfg.x0, y1: ay, x2: cfg.x0 + cfg.w, y2: ay, stroke: '#334155', 'stroke-width': 1.5 }));
+        var txStart = Math.ceil(cfg.xMin / stepTick) * stepTick;
+        for (var tx = txStart; tx <= cfg.xMax; tx += stepTick) {
+          if (tx === 0) continue;
+          gCena.appendChild(elSvg('line', { x1: px(tx), y1: ay - 3, x2: px(tx), y2: ay + 3, stroke: '#475569', 'stroke-width': 1.1 }));
+          textoSvg(gCena, px(tx), ay + 12, String(tx).replace('-', '−'), '#475569', 8.8, 600);
+        }
       }
-      for (var ty = -4; ty <= 10; ty += 2) {
-        if (ty === 0) continue;
-        gCena.appendChild(elSvg('line', { x1: ax - 3, y1: py(ty), x2: ax + 3, y2: py(ty), stroke: '#475569', 'stroke-width': 1.1 }));
-        textoSvg(gCena, ax - 5, py(ty) + 3, String(ty).replace('-', '−'), '#475569', 9, 600, 'end');
+      if (ax >= cfg.x0 && ax <= cfg.x0 + cfg.w) {
+        gCena.appendChild(elSvg('line', { x1: ax, y1: cfg.y0 + cfg.h, x2: ax, y2: cfg.y0, stroke: '#334155', 'stroke-width': 1.5 }));
+        var tyStart = Math.ceil(cfg.yMin / stepTick) * stepTick;
+        for (var ty = tyStart; ty <= cfg.yMax; ty += stepTick) {
+          if (ty === 0) continue;
+          gCena.appendChild(elSvg('line', { x1: ax - 3, y1: py(ty), x2: ax + 3, y2: py(ty), stroke: '#475569', 'stroke-width': 1.1 }));
+          textoSvg(gCena, ax - 5, py(ty) + 3, String(ty).replace('-', '−'), '#475569', 8.8, 600, 'end');
+        }
       }
     }
 
@@ -118,6 +155,11 @@
       var Cx = b, Cy = 0;
       var Bx = c * Math.cos(rad), By = c * Math.sin(rad);
       var a2 = b * b + c * c - 2 * b * c * Math.cos(rad);
+      if (b === 8 && c === 6 && ang === 90) {
+        if (window.CMAT_EGGS && typeof window.CMAT_EGGS.disparar === 'function') {
+          window.CMAT_EGGS.disparar('ee-lab-pitagoras-terna');
+        }
+      }
       var a = Math.sqrt(a2);
       var b2 = b * b, c2 = c * c;
 
@@ -143,6 +185,15 @@
         }
       }
 
+      // Calcula os três quadrados externos aos lados do triângulo
+      var qB = quadSobreSegmento(Ax, Ay, Cx, Cy, -1); // abaixo de AC
+      var qC = quadSobreSegmento(Ax, Ay, Bx, By, 1);  // à esquerda de AB
+      var qA = quadSobreSegmento(Cx, Cy, Bx, By, -1); // à direita/fora da hipotenusa BC
+
+      if (!m1.arrastando) {
+        ajustarEnquadramento(qB.concat(qC, qA));
+      }
+
       limpar(gCena);
       desenharMalha();
 
@@ -154,17 +205,14 @@
       var gClip = elSvg('g', { 'clip-path': 'url(#pit-clip)' });
 
       // Quadrado sobre b (abaixo de AC)
-      var qB = quadSobreSegmento(Ax, Ay, Cx, Cy, -1);
       gClip.appendChild(elSvg('polygon', { points: ptsStr(qB), fill: 'rgba(22, 163, 74, 0.18)', stroke: '#16a34a', 'stroke-width': 1.7 }));
       textoSvg(gClip, px((qB[0][0] + qB[2][0]) / 2), py((qB[0][1] + qB[2][1]) / 2) + 4, 'b²=' + fmt(b2, 1), '#15803d', 10.5, 800);
 
       // Quadrado sobre c (à esquerda de AB)
-      var qC = quadSobreSegmento(Ax, Ay, Bx, By, 1);
       gClip.appendChild(elSvg('polygon', { points: ptsStr(qC), fill: 'rgba(124, 58, 237, 0.18)', stroke: '#7c3aed', 'stroke-width': 1.7 }));
       textoSvg(gClip, px((qC[0][0] + qC[2][0]) / 2), py((qC[0][1] + qC[2][1]) / 2) + 4, 'c²=' + fmt(c2, 1), '#6d28d9', 10.5, 800);
 
-      // Quadrado sobre a (fora de BC)
-      var qA = quadSobreSegmento(Cx, Cy, Bx, By, 1);
+      // Quadrado sobre a (fora/à direita de BC)
       gClip.appendChild(elSvg('polygon', { points: ptsStr(qA), fill: 'rgba(37, 99, 235, 0.18)', stroke: '#2563eb', 'stroke-width': 1.9 }));
       textoSvg(gClip, px((qA[0][0] + qA[2][0]) / 2), py((qA[0][1] + qA[2][1]) / 2) + 4, 'a²=' + fmt(a2, 1), '#1d4ed8', 11, 800);
 
@@ -219,7 +267,12 @@
       }
       renderM1();
     });
-    svg.addEventListener('pointerup', function () { m1.arrastando = null; });
+    svg.addEventListener('pointerup', function () {
+      if (m1.arrastando) {
+        m1.arrastando = null;
+        renderM1();
+      }
+    });
 
     /* ===================================================================
        ESTAÇÃO 2: PROVA ANIMADA DE BHASKARA / ÁREA (b+c)²
@@ -231,53 +284,83 @@
     var outM2Nota = byId('pit-m2-nota');
 
     function renderM2() {
-      var t = m2.prog / 100;
+      var t = Math.max(0, Math.min(1, m2.prog / 100));
       if (valProg) valProg.textContent = Math.round(m2.prog) + '%';
       if (rngProg) rngProg.value = String(Math.round(m2.prog));
 
+      // Animação em 2 fases sem nenhuma sobreposição entre os 4 triângulos congruentes (catetos b e c):
+      // Fase 1 (0% -> 50%): T4 desliza perpendicularmente à hipotenusa (+b, -c) e encaixa em T2 (retângulo c × b)
+      // Fase 2 (50% -> 100%): T1 desce (0, +b) e T3 desliza à esquerda (-c, 0) formando o segundo retângulo b × c
+      var s1 = Math.min(1, t * 2);
+      var s2 = Math.max(0, (t - 0.5) * 2);
+
       if (outM2Nota) {
-        if (t < 0.25) outM2Nota.innerHTML = '<strong>Início (0%):</strong> dentro do quadrado de lado <strong>(b + c)</strong>, os 4 triângulos retângulos deixam um quadrado central inclinado de área <strong>a²</strong>.';
-        else if (t < 0.85) outM2Nota.innerHTML = '<strong>Deslizando os triângulos (' + Math.round(m2.prog) + '%):</strong> a área ocupada pelos 4 triângulos NÃO muda! Apenas reagrupamos o espaço livre.';
-        else outM2Nota.innerHTML = '<strong>Conclusão (100%):</strong> o espaço livre que antes era <strong>a²</strong> agora forma exatamente dois quadrados: <strong>b² + c²</strong> ⇒ <strong>a² = b² + c²</strong>!';
+        if (t < 0.15) outM2Nota.innerHTML = '<strong>Início (0%):</strong> dentro do quadrado de lado <strong>(b + c)</strong>, os 4 triângulos retângulos congruentes deixam um quadrado central inclinado de área <strong>a<sup>2</sup></strong>.';
+        else if (t < 0.88) outM2Nota.innerHTML = '<strong>Deslizando os triângulos (' + Math.round(m2.prog) + '%):</strong> apenas transladamos os 4 triângulos sem girar nem sobrepor — a área livre permanece exatamente a mesma!';
+        else outM2Nota.innerHTML = '<strong>Conclusão (100%):</strong> o espaço livre que antes era <strong>a<sup>2</sup></strong> agora forma exatamente dois quadrados: <strong>b<sup>2</sup> + c<sup>2</sup></strong> ⇒ <strong>a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup></strong>!';
       }
 
       limpar(gCena);
       var ox = 85, oy = 46, L = 250;
-      var bLen = 155, cLen = L - bLen; // b=155, c=95
+      var bLen = 155, cLen = L - bLen; // b = 155, c = 95, L = b + c = 250
+
+      // Quadrado externo de lado (b + c)
       gCena.appendChild(elSvg('rect', { x: ox, y: oy, width: L, height: L, fill: '#eff6ff', stroke: '#1e293b', 'stroke-width': 2 }));
 
-      // Quando t = 1, mostramos os quadrados b² (superior esquerdo) e c² (inferior direito)
-      if (t > 0.7) {
-        var op = Math.min(1, (t - 0.7) / 0.3);
-        gCena.appendChild(elSvg('rect', { x: ox, y: oy, width: bLen, height: bLen, fill: 'rgba(22,163,74,' + (0.28 * op) + ')', stroke: '#16a34a', 'stroke-width': 1.5 }));
-        gCena.appendChild(elSvg('rect', { x: ox + bLen, y: oy + bLen, width: cLen, height: cLen, fill: 'rgba(124,58,237,' + (0.28 * op) + ')', stroke: '#7c3aed', 'stroke-width': 1.5 }));
-        if (op > 0.5) {
-          textoSvg(gCena, ox + bLen / 2, oy + bLen / 2 + 5, 'b²', '#15803d', 20, 800);
-          textoSvg(gCena, ox + bLen + cLen / 2, oy + bLen + cLen / 2 + 5, 'c²', '#6d28d9', 18, 800);
-        }
-      }
+      // Destaque do quadrado inclinado a² no início (t < 0.35)
       if (t < 0.35) {
         var opA = 1 - t / 0.35;
-        textoSvg(gCena, ox + L / 2, oy + L / 2 + 6, 'a²', 'rgba(29,78,216,' + opA.toFixed(2) + ')', 24, 800);
+        var quadA =
+          (ox + bLen) + ',' + oy + ' ' +
+          (ox + L) + ',' + (oy + bLen) + ' ' +
+          (ox + cLen) + ',' + (oy + L) + ' ' +
+          ox + ',' + (oy + cLen);
+        gCena.appendChild(elSvg('polygon', {
+          points: quadA,
+          fill: 'rgba(37,99,235,' + (0.16 * opA).toFixed(2) + ')',
+          stroke: 'rgba(29,78,216,' + (0.75 * opA).toFixed(2) + ')',
+          'stroke-width': 1.6
+        }));
+        textoSvg(gCena, ox + L / 2, oy + L / 2 + 7, 'a²', 'rgba(29,78,216,' + opA.toFixed(2) + ')', 24, 800);
       }
 
-      // 4 triângulos retângulos que se agrupam em 2 retângulos b×c
-      // T1: canto superior esquerdo -> desliza para direita (+cLen, 0)
-      var t1x = ox + t * cLen, t1y = oy;
-      gCena.appendChild(elSvg('polygon', { points: t1x + ',' + t1y + ' ' + (t1x + bLen) + ',' + t1y + ' ' + t1x + ',' + (t1y + cLen), fill: '#fcd34d', stroke: '#b45309', 'stroke-width': 1.6 }));
+      // Destaque dos quadrados livres b² (superior esquerdo) e c² (inferior direito) ao final (t > 0.7)
+      if (t > 0.7) {
+        var op = Math.min(1, (t - 0.7) / 0.3);
+        gCena.appendChild(elSvg('rect', { x: ox, y: oy, width: bLen, height: bLen, fill: 'rgba(22,163,74,' + (0.24 * op).toFixed(2) + ')', stroke: '#16a34a', 'stroke-width': 1.6 }));
+        gCena.appendChild(elSvg('rect', { x: ox + bLen, y: oy + bLen, width: cLen, height: cLen, fill: 'rgba(124,58,237,' + (0.24 * op).toFixed(2) + ')', stroke: '#7c3aed', 'stroke-width': 1.6 }));
+        if (op > 0.45) {
+          textoSvg(gCena, ox + bLen / 2, oy + bLen / 2 + 6, 'b²', '#15803d', 22, 800);
+          textoSvg(gCena, ox + bLen + cLen / 2, oy + bLen + cLen / 2 + 6, 'c²', '#6d28d9', 19, 800);
+        }
+      }
 
-      // T2: canto superior direito -> desliza para baixo (0, +bLen)
-      var t2x = ox + bLen, t2y = oy + t * bLen;
-      gCena.appendChild(elSvg('polygon', { points: t2x + ',' + t2y + ' ' + (t2x + cLen) + ',' + t2y + ' ' + (t2x + cLen) + ',' + (t2y + bLen), fill: '#fed7aa', stroke: '#c2410c', 'stroke-width': 1.6 }));
+      function poly(pts, fill, stroke) {
+        var str = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+        gCena.appendChild(elSvg('polygon', { points: str, fill: fill, stroke: stroke, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+      }
 
-      // T3: canto inferior direito -> desliza para esquerda (-bLen, 0)
-      var t3x = ox + L - t * bLen, t3y = oy + L;
-      gCena.appendChild(elSvg('polygon', { points: t3x + ',' + t3y + ' ' + (t3x - cLen) + ',' + t3y + ' ' + t3x + ',' + (t3y - bLen), fill: '#fde68a', stroke: '#b45309', 'stroke-width': 1.6 }));
+      // T1 (canto superior esquerdo: catetos b horiz, c vert) -> desce (0, +bLen) na Fase 2
+      var dy1 = s2 * bLen;
+      poly([[ox, oy + dy1], [ox + bLen, oy + dy1], [ox, oy + cLen + dy1]], '#fcd34d', '#b45309');
 
-      // T4: canto inferior esquerdo -> fixo no canto inferior esquerdo!
-      gCena.appendChild(elSvg('polygon', { points: ox + ',' + (oy + L) + ' ' + ox + ',' + (oy + cLen) + ' ' + (ox + bLen) + ',' + (oy + L), fill: '#fdba74', stroke: '#c2410c', 'stroke-width': 1.6 }));
+      // T2 (canto superior direito: catetos c horiz, b vert) -> FIXO
+      poly([[ox + L, oy], [ox + bLen, oy], [ox + L, oy + bLen]], '#fed7aa', '#c2410c');
 
-      textoSvg(gCena, ox + L / 2, oy - 12, 'Quadrado de lado (b + c) • Área total constante', '#334155', 11.5, 800);
+      // T3 (canto inferior direito: catetos b horiz, c vert) -> desliza à esquerda (-cLen, 0) na Fase 2
+      var dx3 = -s2 * cLen;
+      poly([[ox + L + dx3, oy + L], [ox + L + dx3, oy + bLen], [ox + cLen + dx3, oy + L]], '#fde68a', '#b45309');
+
+      // T4 (canto inferior esquerdo: catetos c horiz, b vert) -> desliza (+bLen, -cLen) na Fase 1
+      var dx4 = s1 * bLen, dy4 = -s1 * cLen;
+      poly([[ox + dx4, oy + L + dy4], [ox + dx4, oy + cLen + dy4], [ox + cLen + dx4, oy + L + dy4]], '#fdba74', '#c2410c');
+
+      // Rótulos externos das medidas b e c nos lados do quadrado (b + c)
+      textoSvg(gCena, ox + bLen / 2, oy - 7, 'b', '#15803d', 11.5, 800);
+      textoSvg(gCena, ox + bLen + cLen / 2, oy - 7, 'c', '#6d28d9', 11.5, 800);
+      textoSvg(gCena, ox - 10, oy + (t > 0.5 ? bLen / 2 : cLen / 2) + 4, t > 0.5 ? 'b' : 'c', t > 0.5 ? '#15803d' : '#6d28d9', 11.5, 800);
+      textoSvg(gCena, ox - 10, oy + (t > 0.5 ? bLen + cLen / 2 : cLen + bLen / 2) + 4, t > 0.5 ? 'c' : 'b', t > 0.5 ? '#6d28d9' : '#15803d', 11.5, 800);
+      textoSvg(gCena, ox + L / 2, oy - 24, 'Quadrado de lado (b + c) • Área total constante', '#334155', 11.5, 800);
     }
 
     function animarProva() {

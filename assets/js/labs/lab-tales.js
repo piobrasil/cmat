@@ -11,10 +11,186 @@
   var Y_C = 290;
   var PX_UNIT = 24;
 
-  var modoAtual = 'explorar'; // 'explorar' | 'desafio'
+  var modoAtual = 'explorar'; // 'explorar' | 'calculex' | 'desafio'
   var dispAtual = 'separadas'; // 'separadas' | 'cruzadas'
   var desafioAtual = null;
   var desafioResolvido = false;
+  var desafioQuizMontado = false;
+
+  function fr(n, d) {
+    return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+  }
+
+  var BANCO_TALES = {
+    nivel1: [
+      {
+        enunciado: 'Um feixe de três retas paralelas é cortado por duas transversais, formando segmentos <strong>4 e 6</strong> numa transversal e <strong>6 e <span class="m-var">x</span></strong> na outra. Quanto vale <span class="m-var">x</span>?',
+        opcoes: ['9', '8', '10', '4'],
+        correta: 0,
+        explicacao: '4/6 = 6/x ⇒ 4x = 36 ⇒ x = 9.'
+      },
+      {
+        enunciado: 'Segundo o <strong>Teorema de Tales</strong>, um feixe de retas paralelas determina sobre quaisquer duas transversais segmentos:',
+        opcoes: ['Proporcionais', 'Sempre congruentes', 'Perpendiculares', 'De soma constante'],
+        correta: 0,
+        explicacao: 'Retas paralelas cortadas por transversais determinam segmentos correspondentes proporcionais.'
+      },
+      {
+        enunciado: 'Em um feixe de paralelas, <strong>AB = 3</strong>, <strong>BC = 6</strong> e <strong>DE = 5</strong>. Quanto mede <strong>EF</strong>?',
+        opcoes: ['10', '8', '12', '7,5'],
+        correta: 0,
+        explicacao: '3/6 = 5/EF ⇒ EF = 10.'
+      },
+      {
+        enunciado: 'Em um triângulo ABC, uma reta paralela à base BC corta AB em D e AC em E. Se <strong>AD = 4</strong>, <strong>DB = 2</strong> e <strong>AE = 6</strong>, quanto mede <strong>EC</strong>?',
+        opcoes: ['3', '4', '2', '8'],
+        correta: 0,
+        explicacao: '4/2 = 6/EC ⇒ 4·EC = 12 ⇒ EC = 3.'
+      },
+      {
+        enunciado: 'Num feixe de paralelas, <strong>AB = 5</strong>, <strong>BC = 5</strong> e <strong>DE = 8</strong>. Quanto mede <strong>EF</strong>?',
+        opcoes: ['8', '5', '10', '4'],
+        correta: 0,
+        explicacao: 'Como AB = BC (razão 1 : 1), então DE = EF = 8.'
+      },
+      {
+        enunciado: 'Se <strong>AB = 2</strong>, <strong>BC = 8</strong> e <strong>EF = 12</strong> em um feixe de paralelas, quanto mede <strong>DE</strong>?',
+        opcoes: ['3', '4', '6', '2'],
+        correta: 0,
+        explicacao: '2/8 = DE/12 ⇒ 8·DE = 24 ⇒ DE = 3.'
+      },
+      {
+        enunciado: 'Uma paralela à base de um triângulo divide um lado em partes de <strong>6 cm e 9 cm</strong>. Na outra lateral, a parte correspondente a 6 cm mede <strong>4 cm</strong>. Quanto mede a outra parte?',
+        opcoes: ['6 cm', '7 cm', '5 cm', '8 cm'],
+        correta: 0,
+        explicacao: '6/9 = 4/x ⇒ 6x = 36 ⇒ x = 6 cm.'
+      },
+      {
+        enunciado: 'Se alterarmos apenas a <strong>inclinação</strong> de uma transversal num feixe de paralelas, a razão ' + fr('AB', 'BC') + ':',
+        opcoes: ['Permanece exatamente a mesma', 'Aumenta', 'Diminui', 'Passa a valer 1'],
+        correta: 0,
+        explicacao: 'Os comprimentos AB e BC mudam, mas sua razão AB/BC depende apenas da distância entre as paralelas.'
+      },
+      {
+        enunciado: 'Num feixe de paralelas, <strong>AB = 10</strong>, <strong>BC = 15</strong> e <strong>DE = 6</strong>. Qual é o valor de <strong>EF</strong>?',
+        opcoes: ['9', '10', '8', '12'],
+        correta: 0,
+        explicacao: '10/15 = 6/EF ⇒ 10·EF = 90 ⇒ EF = 9.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: '<strong>Parte / Todo:</strong> Num feixe de paralelas, <strong>AB = 4</strong>, <strong>BC = 6</strong> e o segmento total <strong>DF = 25</strong>. Quanto mede <strong>DE</strong>?',
+        opcoes: ['10', '15', '12', '8'],
+        correta: 0,
+        explicacao: 'AC = 4 + 6 = 10. Pela relação parte/todo: 4/10 = DE/25 ⇒ DE = 10.'
+      },
+      {
+        enunciado: 'Duas transversais se <strong>cruzam em X</strong> entre paralelas, formando segmentos <strong>3 e 4,5</strong> numa e <strong>4 e <span class="m-var">x</span></strong> na outra. Quanto vale <span class="m-var">x</span>?',
+        opcoes: ['6', '5', '7,5', '8'],
+        correta: 0,
+        explicacao: 'Mesmo cruzadas, o Teorema de Tales vale: 3/4,5 = 4/x ⇒ 3x = 18 ⇒ x = 6.'
+      },
+      {
+        enunciado: 'Um poste projeta sombra de <strong>6 m</strong> no mesmo instante em que uma vara de <strong>1,5 m</strong> projeta sombra de <strong>0,9 m</strong>. Qual é a altura do poste?',
+        opcoes: ['10 m', '9 m', '12 m', '8,5 m'],
+        correta: 0,
+        explicacao: 'h/6 = 1,5/0,9 ⇒ 0,9h = 9 ⇒ h = 10 m.'
+      },
+      {
+        enunciado: 'Num feixe de paralelas, os segmentos de uma transversal medem <strong><span class="m-var">x</span></strong> e <strong><span class="m-var">x</span> + 2</strong>, e os correspondentes na outra medem <strong>4</strong> e <strong>6</strong>. Quanto vale <span class="m-var">x</span>?',
+        opcoes: ['4', '3', '5', '6'],
+        correta: 0,
+        explicacao: 'x/(x + 2) = 4/6 ⇒ 6x = 4x + 8 ⇒ 2x = 8 ⇒ x = 4.'
+      },
+      {
+        enunciado: 'Em um triângulo ABC, DE // BC, com <strong>AD = 6</strong>, <strong>DB = 4</strong> e <strong>BC = 15</strong>. Quanto mede a base menor <strong>DE</strong>?',
+        opcoes: ['9', '10', '6', '7,5'],
+        correta: 0,
+        explicacao: 'Triângulos ADE e ABC são semelhantes: AD/AB = DE/BC ⇒ 6/10 = DE/15 ⇒ DE = 9.'
+      },
+      {
+        enunciado: 'Três terrenos paralelos têm frentes para a Rua A medindo <strong>12 m, 18 m e 30 m</strong>. Se a frente total para a Rua B mede <strong>90 m</strong>, quanto mede a frente do menor terreno na Rua B?',
+        opcoes: ['18 m', '24 m', '15 m', '20 m'],
+        correta: 0,
+        explicacao: 'Total Rua A = 60 m. 12/60 = x/90 ⇒ x = 18 m.'
+      },
+      {
+        enunciado: 'Em um feixe de paralelas, <strong>AB = 8</strong>, <strong>AC = 20</strong> e <strong>DE = 10</strong>. Quanto mede <strong>EF</strong>?',
+        opcoes: ['15', '25', '12', '18'],
+        correta: 0,
+        explicacao: 'BC = 20 − 8 = 12. Então 8/12 = 10/EF ⇒ 8·EF = 120 ⇒ EF = 15.'
+      },
+      {
+        enunciado: 'Um prédio projeta sombra de <strong>18 m</strong> enquanto uma pessoa de <strong>1,60 m</strong> projeta sombra de <strong>1,20 m</strong>. Qual é a altura do prédio?',
+        opcoes: ['24 m', '22 m', '27 m', '20 m'],
+        correta: 0,
+        explicacao: 'h/18 = 1,6/1,2 = 4/3 ⇒ h = 24 m.'
+      },
+      {
+        enunciado: 'Num triângulo, a paralela à base divide um lado em <strong>5 cm</strong> e <strong>15 cm</strong>. Se a base do triângulo mede <strong>24 cm</strong>, quanto mede o segmento paralelo?',
+        opcoes: ['6 cm', '8 cm', '10 cm', '12 cm'],
+        correta: 0,
+        explicacao: 'Razão parte/todo = 5 / (5 + 15) = 5/20 = 1/4. Segmento paralelo = 24 ÷ 4 = 6 cm.'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Num feixe de paralelas, os segmentos de uma transversal são <strong>2<span class="m-var">x</span> − 2</strong> e <strong><span class="m-var">x</span> + 4</strong>, e os correspondentes na outra são <strong>4</strong> e <strong>6</strong>. Qual é o valor de <span class="m-var">x</span>?',
+        opcoes: ['<span class="m-var">x</span> = 3,5', '<span class="m-var">x</span> = 4', '<span class="m-var">x</span> = 5', '<span class="m-var">x</span> = 2,5'],
+        correta: 0,
+        explicacao: '6(2x − 2) = 4(x + 4) ⇒ 12x − 12 = 4x + 16 ⇒ 8x = 28 ⇒ x = 3,5.'
+      },
+      {
+        enunciado: '<strong>Teorema da Bissetriz Interna:</strong> No triângulo ABC, a bissetriz interna de A corta BC em D. Se <strong>AB = 8</strong>, <strong>AC = 12</strong> e <strong>BD = 6</strong>, quanto mede <strong>DC</strong>?',
+        opcoes: ['9', '8', '10', '4'],
+        correta: 0,
+        explicacao: 'AB/BD = AC/DC ⇒ 8/6 = 12/DC ⇒ 8·DC = 72 ⇒ DC = 9.'
+      },
+      {
+        enunciado: 'No triângulo ABC, a bissetriz interna de A divide o lado oposto BC (de medida <strong>15 cm</strong>) em BD e DC. Se <strong>AB = 10 cm</strong> e <strong>AC = 20 cm</strong>, quanto mede <strong>BD</strong>?',
+        opcoes: ['5 cm', '7,5 cm', '10 cm', '6 cm'],
+        correta: 0,
+        explicacao: 'BD/10 = DC/20 ⇒ DC = 2·BD. Como BD + DC = 15, temos 3·BD = 15 ⇒ BD = 5 cm.'
+      },
+      {
+        enunciado: 'Num feixe de paralelas, <strong>AB = <span class="m-var">x</span></strong>, <strong>BC = 9</strong>, <strong>DE = 4</strong> e <strong>EF = <span class="m-var">x</span></strong> (com <span class="m-var">x</span> &gt; 0). Qual é o valor de <span class="m-var">x</span>?',
+        opcoes: ['6', '6,5', '5', '12'],
+        correta: 0,
+        explicacao: 'x/9 = 4/x ⇒ x<sup>2</sup> = 36 ⇒ x = 6.'
+      },
+      {
+        enunciado: 'Em um triângulo ABC de área <strong>100 cm<sup>2</sup></strong>, traça-se DE // BC com <strong>AD / AB = 3 / 5</strong>. Qual é a área do triângulo menor <strong>ADE</strong>?',
+        opcoes: ['36 cm<sup>2</sup>', '60 cm<sup>2</sup>', '40 cm<sup>2</sup>', '64 cm<sup>2</sup>'],
+        correta: 0,
+        explicacao: 'A razão das áreas é (3/5)<sup>2</sup> = 9/25 ⇒ Área(ADE) = (9/25) × 100 = 36 cm<sup>2</sup>.'
+      },
+      {
+        enunciado: 'Em uma ponte em forma de X (ampulheta) entre duas margens paralelas, os trechos de uma diagonal medem <strong>6 m e 9 m</strong>. Se a base menor mede <strong>8 m</strong>, quanto mede a base maior?',
+        opcoes: ['12 m', '11 m', '14 m', '15 m'],
+        correta: 0,
+        explicacao: 'Triângulos semelhantes: 6/9 = 8/B ⇒ 6B = 72 ⇒ B = 12 m.'
+      },
+      {
+        enunciado: 'Um segmento de <strong>28 cm</strong> foi dividido internamente na razão <strong>3 : 4</strong> por um feixe de paralelas. Qual é a diferença entre as duas partes?',
+        opcoes: ['4 cm', '6 cm', '7 cm', '8 cm'],
+        correta: 0,
+        explicacao: '3k + 4k = 28 ⇒ k = 4. Partes: 12 cm e 16 cm; diferença = 16 − 12 = 4 cm.'
+      },
+      {
+        enunciado: 'Num feixe de 4 paralelas, uma transversal tem segmentos <strong>3, 5 e 7</strong>. Na outra transversal, o segmento do meio mede <strong>15</strong>. Qual é o comprimento <strong>total</strong> nessa 2ª transversal?',
+        opcoes: ['45', '35', '50', '40'],
+        correta: 0,
+        explicacao: 'Fator de escala = 15 ÷ 5 = 3. Total da 1ª = 3 + 5 + 7 = 15 ⇒ Total da 2ª = 15 × 3 = 45.'
+      },
+      {
+        enunciado: 'Dois triângulos são semelhantes com razão de semelhança <strong>2 : 5</strong>. Se o menor tem área <strong>16 cm<sup>2</sup></strong>, qual é a área do maior?',
+        opcoes: ['100 cm<sup>2</sup>', '40 cm<sup>2</sup>', '80 cm<sup>2</sup>', '64 cm<sup>2</sup>'],
+        correta: 0,
+        explicacao: 'Razão das áreas = (5/2)<sup>2</sup> = 25/4 ⇒ 16 × (25/4) = 100 cm<sup>2</sup>.'
+      }
+    ]
+  };
 
   var BANCO_DESAFIOS = [
     { disp: 'separadas', posB: 4, angT: 14, angU: -22, ab: 4, bc: 6, de: 6, ef: 9, oculto: 'ef' },
@@ -259,12 +435,30 @@
   }
 
   function atualizarModo() {
-    byId('painel-tales-explorar').style.display = (modoAtual === 'explorar') ? 'block' : 'none';
-    byId('painel-tales-desafio').style.display = (modoAtual === 'desafio') ? 'block' : 'none';
-    if (modoAtual === 'explorar') renderizarExplorar();
-    else {
+    var pExp = byId('painel-tales-explorar');
+    var pCalc = byId('painel-tales-calculex');
+    var pTel = byId('painel-tales-telemetria');
+    var pDes = byId('painel-tales-desafio');
+    if (pExp) pExp.style.display = (modoAtual === 'explorar') ? 'block' : 'none';
+    if (pCalc) pCalc.style.display = (modoAtual === 'calculex') ? 'block' : 'none';
+    if (pTel) pTel.style.display = (modoAtual === 'desafio') ? 'none' : 'block';
+    if (pDes) pDes.style.display = (modoAtual === 'desafio') ? 'block' : 'none';
+    if (modoAtual === 'explorar') {
+      renderizarExplorar();
+    } else if (modoAtual === 'calculex') {
       if (!desafioAtual) sortearDesafio();
       else renderizarDesafio();
+    } else if (modoAtual === 'desafio' && !desafioQuizMontado && window.CMAT_DESAFIO) {
+      desafioQuizMontado = true;
+      window.CMAT_DESAFIO.montar({
+        containerId: 'tales-desafio-box',
+        top5ContainerId: 'tales-top5-box',
+        idAtividade: 'lab-mod-51-53-tales',
+        titulo: 'Desafio: Teorema de Tales & Semelhança',
+        tituloTop5: 'Desafio de Tales (Mód. 51–53)',
+        banco: BANCO_TALES,
+        tema: 'claro'
+      });
     }
   }
 
@@ -295,6 +489,7 @@
 
     document.querySelectorAll('.btn-tales-preset').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-tales-preset').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         byId('rng-tales-b').value = btn.getAttribute('data-b');
         byId('rng-tales-t').value = btn.getAttribute('data-t');
         byId('rng-tales-u').value = btn.getAttribute('data-u');
@@ -319,4 +514,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabTales);
+
+  window.CMAT_LAB_TALES = {
+    BANCO_TALES: BANCO_TALES
+  };
 })();

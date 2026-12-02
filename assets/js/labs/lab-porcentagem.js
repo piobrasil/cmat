@@ -8,6 +8,178 @@
 
   var op1 = 'aumento';
   var op2 = 'desconto';
+  var desafioMontado = false;
+
+  var BANCO_PORCENTAGEM = {
+    nivel1: [
+      {
+        enunciado: 'Quanto vale <strong>25% de R$ 240,00</strong>?',
+        opcoes: ['R$ 60,00', 'R$ 48,00', 'R$ 50,00', 'R$ 72,00'],
+        correta: 0,
+        explicacao: '25% equivale a 1/4: 240 ÷ 4 = R$ 60,00.'
+      },
+      {
+        enunciado: 'Qual é o <strong>fator multiplicativo</strong> correspondente a um <strong>aumento de 18%</strong>?',
+        opcoes: ['1,18', '0,18', '0,82', '1,80'],
+        correta: 0,
+        explicacao: 'Para aumento de i%, o fator é 1 + i/100 = 1 + 0,18 = 1,18.'
+      },
+      {
+        enunciado: 'Qual é o <strong>fator multiplicativo</strong> correspondente a um <strong>desconto de 15%</strong>?',
+        opcoes: ['0,85', '0,15', '1,15', '0,75'],
+        correta: 0,
+        explicacao: 'Para desconto de i%, o fator é 1 − i/100 = 1 − 0,15 = 0,85.'
+      },
+      {
+        enunciado: 'Um tênis de <strong>R$ 300,00</strong> está com <strong>20% de desconto</strong>. Qual é o preço promocional?',
+        opcoes: ['R$ 240,00', 'R$ 280,00', 'R$ 260,00', 'R$ 60,00'],
+        correta: 0,
+        explicacao: '300 · 0,80 = R$ 240,00.'
+      },
+      {
+        enunciado: 'Uma camiseta de <strong>R$ 80,00</strong> teve um <strong>aumento de 10%</strong>. Qual passou a ser seu preço?',
+        opcoes: ['R$ 88,00', 'R$ 90,00', 'R$ 72,00', 'R$ 84,00'],
+        correta: 0,
+        explicacao: '80 · 1,10 = R$ 88,00.'
+      },
+      {
+        enunciado: 'O fator multiplicativo <strong>0,72</strong> representa qual variação percentual?',
+        opcoes: ['Desconto de 28%', 'Desconto de 72%', 'Aumento de 28%', 'Aumento de 72%'],
+        correta: 0,
+        explicacao: '0,72 = 1 − 0,28, logo corresponde a um desconto de 28%.'
+      },
+      {
+        enunciado: 'Em uma turma de <strong>40 alunos</strong>, <strong>14</strong> preferem futebol. Que porcentagem da turma prefere futebol?',
+        opcoes: ['35%', '28%', '40%', '30%'],
+        correta: 0,
+        explicacao: '14 ÷ 40 = 0,35 = 35%.'
+      },
+      {
+        enunciado: 'O fator multiplicativo <strong>1,35</strong> representa:',
+        opcoes: ['Aumento de 35%', 'Desconto de 35%', 'Aumento de 135%', 'Desconto de 65%'],
+        correta: 0,
+        explicacao: '1,35 = 1 + 0,35 ⇒ aumento de 35%.'
+      },
+      {
+        enunciado: 'Quanto é <strong>12% de 500</strong>?',
+        opcoes: ['60', '50', '72', '48'],
+        correta: 0,
+        explicacao: '0,12 × 500 = 60.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Um produto sofre um <strong>aumento de 20%</strong> e depois um <strong>desconto de 20%</strong>. Qual é a variação acumulada real?',
+        opcoes: ['Redução de 4%', '0% (volta ao original)', 'Aumento de 4%', 'Redução de 2%'],
+        correta: 0,
+        explicacao: '1,20 · 0,80 = 0,96 ⇒ redução acumulada de 4%.'
+      },
+      {
+        enunciado: 'Dois <strong>aumentos sucessivos de 10%</strong> equivalem a um único aumento de:',
+        opcoes: ['21%', '20%', '22%', '19%'],
+        correta: 0,
+        explicacao: '1,10 · 1,10 = 1,21 ⇒ aumento total de 21%.'
+      },
+      {
+        enunciado: 'Dois <strong>descontos sucessivos de 20% e 10%</strong> equivalem a um único desconto de:',
+        opcoes: ['28%', '30%', '32%', '26%'],
+        correta: 0,
+        explicacao: '0,80 · 0,90 = 0,72 = 1 − 0,28 ⇒ desconto único de 28%.'
+      },
+      {
+        enunciado: 'Uma mochila de <strong>R$ 200,00</strong> sofreu aumento de <strong>20%</strong> e depois desconto de <strong>15%</strong>. Qual é o preço final?',
+        opcoes: ['R$ 204,00', 'R$ 210,00', 'R$ 200,00', 'R$ 196,00'],
+        correta: 0,
+        explicacao: 'Fator combinado: 1,20 · 0,85 = 1,02. Preço final: 200 · 1,02 = R$ 204,00.'
+      },
+      {
+        enunciado: 'O preço de um livro subiu de <strong>R$ 50,00</strong> para <strong>R$ 65,00</strong>. Qual foi a taxa percentual de aumento?',
+        opcoes: ['30%', '15%', '23%', '25%'],
+        correta: 0,
+        explicacao: 'Aumento de R$ 15,00 sobre R$ 50,00: 15 ÷ 50 = 0,30 = 30%.'
+      },
+      {
+        enunciado: 'Após um <strong>desconto de 20%</strong>, uma jaqueta passou a custar <strong>R$ 160,00</strong>. Qual era o preço original?',
+        opcoes: ['R$ 200,00', 'R$ 192,00', 'R$ 180,00', 'R$ 210,00'],
+        correta: 0,
+        explicacao: 'V<sub>0</sub> · 0,80 = 160 ⇒ V<sub>0</sub> = 160 ÷ 0,80 = R$ 200,00.'
+      },
+      {
+        enunciado: 'Um produto teve <strong>aumento de 25%</strong> e passou a custar <strong>R$ 250,00</strong>. Qual era o valor antes do aumento?',
+        opcoes: ['R$ 200,00', 'R$ 187,50', 'R$ 225,00', 'R$ 190,00'],
+        correta: 0,
+        explicacao: 'V<sub>0</sub> · 1,25 = 250 ⇒ V<sub>0</sub> = 250 ÷ 1,25 = R$ 200,00.'
+      },
+      {
+        enunciado: 'Um item de <strong>R$ 100,00</strong> recebe desconto de <strong>30%</strong> e depois outro desconto de <strong>20%</strong>. Quanto passa a custar?',
+        opcoes: ['R$ 56,00', 'R$ 50,00', 'R$ 60,00', 'R$ 54,00'],
+        correta: 0,
+        explicacao: '100 · 0,70 · 0,80 = 100 · 0,56 = R$ 56,00.'
+      },
+      {
+        enunciado: 'Se invertermos a ordem de um aumento de 25% e um desconto de 10%, o valor final:',
+        opcoes: ['Permanece exatamente igual (f<sub>1</sub> · f<sub>2</sub> = f<sub>2</sub> · f<sub>1</sub>)', 'Fica maior se o aumento vier primeiro', 'Fica menor se o desconto vier primeiro', 'Diminui 5%'],
+        correta: 0,
+        explicacao: 'A multiplicação de fatores é comutativa: 1,25 · 0,90 = 0,90 · 1,25 = 1,125.'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Um produto sofreu um <strong>aumento de 25%</strong>. Qual <strong>desconto percentual</strong> deve ser aplicado sobre o novo preço para voltar exatamente ao preço inicial?',
+        opcoes: ['20%', '25%', '15%', '22%'],
+        correta: 0,
+        explicacao: '1,25 · f = 1 ⇒ f = 1 ÷ 1,25 = 0,80 ⇒ desconto de 20%.'
+      },
+      {
+        enunciado: 'Um produto teve <strong>desconto de 20%</strong>. Qual <strong>aumento percentual</strong> sobre o preço promocional faz retornar ao valor original?',
+        opcoes: ['25%', '20%', '30%', '18%'],
+        correta: 0,
+        explicacao: '0,80 · f = 1 ⇒ f = 1 ÷ 0,80 = 1,25 ⇒ aumento de 25%.'
+      },
+      {
+        enunciado: 'Um salário recebeu dois aumentos sucessivos: <strong>+20%</strong> e depois <strong>+25%</strong>. Qual foi o aumento acumulado total?',
+        opcoes: ['50%', '45%', '48%', '55%'],
+        correta: 0,
+        explicacao: '1,20 · 1,25 = 1,50 ⇒ aumento acumulado de 50%.'
+      },
+      {
+        enunciado: 'Um quadrado teve cada lado aumentado em <strong>10%</strong>. Em quantos por cento aumentou sua <strong>área</strong>?',
+        opcoes: ['21%', '10%', '20%', '100%'],
+        correta: 0,
+        explicacao: 'Nova área = (1,10 · L)<sup>2</sup> = 1,21 · L<sup>2</sup> ⇒ aumento de 21%.'
+      },
+      {
+        enunciado: 'Uma loja vende um celular com <strong>10% de desconto à vista</strong> por <strong>R$ 1 620,00</strong>. Se o cliente parcelar, paga <strong>+5%</strong> sobre o preço original. Quanto pagará parcelado?',
+        opcoes: ['R$ 1 890,00', 'R$ 1 800,00', 'R$ 1 701,00', 'R$ 1 920,00'],
+        correta: 0,
+        explicacao: 'Preço original = 1 620 ÷ 0,90 = R$ 1 800,00. Com +5%: 1 800 · 1,05 = R$ 1 890,00.'
+      },
+      {
+        enunciado: 'Um retângulo teve a base aumentada em <strong>20%</strong> e a altura reduzida em <strong>10%</strong>. O que ocorreu com sua <strong>área</strong>?',
+        opcoes: ['Aumentou 8%', 'Aumentou 10%', 'Diminuiu 8%', 'Permaneceu igual'],
+        correta: 0,
+        explicacao: 'Nova área = (1,20b) · (0,90h) = 1,08 · b · h ⇒ aumento de 8%.'
+      },
+      {
+        enunciado: 'Três <strong>aumentos sucessivos de 10%</strong> correspondem a um aumento acumulado de:',
+        opcoes: ['33,1%', '30%', '31%', '36,3%'],
+        correta: 0,
+        explicacao: '1,10<sup>3</sup> = 1,331 ⇒ aumento acumulado de 33,1%.'
+      },
+      {
+        enunciado: 'Um comerciante comprou uma mercadoria por <strong>R$ 80,00</strong> e vendeu por <strong>R$ 100,00</strong>. Qual foi seu lucro percentual sobre o <strong>preço de custo</strong>?',
+        opcoes: ['25%', '20%', '18%', '30%'],
+        correta: 0,
+        explicacao: 'Lucro = R$ 20,00. Sobre o custo de R$ 80,00: 20 ÷ 80 = 0,25 = 25%.'
+      },
+      {
+        enunciado: 'Uma fatura sofreu desconto de <strong>10%</strong> e, em seguida, novo desconto de <strong>10%</strong>, resultando em <strong>R$ 405,00</strong>. Qual era o valor inicial?',
+        opcoes: ['R$ 500,00', 'R$ 486,00', 'R$ 495,00', 'R$ 520,00'],
+        correta: 0,
+        explicacao: 'Fator = 0,90 · 0,90 = 0,81. Valor inicial = 405 ÷ 0,81 = R$ 500,00.'
+      }
+    ]
+  };
 
   function byId(id) {
     return document.getElementById(id);
@@ -157,6 +329,29 @@
   function iniciarLabPorcentagem() {
     if (!byId('rng-pct-v0')) return;
 
+    document.querySelectorAll('.btn-pct-modo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var modo = btn.getAttribute('data-modo');
+        document.querySelectorAll('.btn-pct-modo').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+        var pExp = byId('painel-pct-explorar');
+        var pDes = byId('painel-pct-desafio');
+        if (pExp) pExp.style.display = (modo === 'explorar') ? 'block' : 'none';
+        if (pDes) pDes.style.display = (modo === 'desafio') ? 'block' : 'none';
+        if (modo === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
+          desafioMontado = true;
+          window.CMAT_DESAFIO.montar({
+            containerId: 'pct-desafio-box',
+            top5ContainerId: 'pct-top5-box',
+            idAtividade: 'lab-mod-08-10-porcentagem',
+            titulo: 'Desafio: Porcentagem & Fatores Sucessivos',
+            tituloTop5: 'Desafio de Porcentagem (Mód. 8–10)',
+            banco: BANCO_PORCENTAGEM,
+            tema: 'claro'
+          });
+        }
+      });
+    });
+
     document.querySelectorAll('.btn-op-1').forEach(function (b) {
       b.addEventListener('click', function () {
         op1 = b.getAttribute('data-op');
@@ -175,11 +370,15 @@
 
     ['rng-pct-v0', 'rng-pct-p1', 'rng-pct-p2'].forEach(function (id) {
       var el = byId(id);
-      if (el) el.addEventListener('input', atualizarLabPorcentagem);
+      if (el) el.addEventListener('input', function () {
+        document.querySelectorAll('.btn-atalho-pct').forEach(function (b) { b.classList.remove('ativo'); });
+        atualizarLabPorcentagem();
+      });
     });
 
     document.querySelectorAll('.btn-atalho-pct').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-atalho-pct').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         byId('rng-pct-v0').value = btn.getAttribute('data-v0');
         byId('rng-pct-p1').value = btn.getAttribute('data-p1');
         byId('rng-pct-p2').value = btn.getAttribute('data-p2');
@@ -212,4 +411,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabPorcentagem);
+
+  window.CMAT_LAB_PORCENTAGEM = {
+    BANCO_PORCENTAGEM: BANCO_PORCENTAGEM
+  };
 })();

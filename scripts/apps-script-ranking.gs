@@ -48,8 +48,16 @@ function ordenarTop5(lista) {
 }
 
 function doGet(e) {
-  const atividade = String((e && e.parameter && e.parameter.atividade) || '').trim();
+  const tipo = String((e && e.parameter && e.parameter.tipo) || '').trim();
   const props = PropertiesService.getScriptProperties();
+
+  if (tipo === 'easter_eggs') {
+    const bruto = props.getProperty('EE_CONTADORES');
+    const contadores = bruto ? JSON.parse(bruto) : {};
+    return responderJson({ ok: true, tipo: 'easter_eggs', contadores: contadores });
+  }
+
+  const atividade = String((e && e.parameter && e.parameter.atividade) || '').trim();
   if (!atividade) {
     return responderJson({ ok: false, erro: 'Parâmetro atividade obrigatório.' });
   }
@@ -58,9 +66,53 @@ function doGet(e) {
   return responderJson({ ok: true, atividade: atividade, top5: lista });
 }
 
+function registrarEasterEgg(corpo) {
+  const eggId = String(corpo.egg_id || '').trim();
+  if (!eggId || !/^[a-z0-9\-]+$/i.test(eggId)) {
+    return responderJson({ ok: false, erro: 'Identificador de easter egg inválido.' });
+  }
+  const classe = String(corpo.classe || '').slice(0, 30);
+  const pagina = String(corpo.pagina || '').slice(0, 120);
+  const codinome = String(corpo.codinome || 'Visitante').slice(0, 60);
+  const turma = String(corpo.turma || '9º Ano').slice(0, 20);
+  const acertouBonus = Boolean(corpo.acertou_bonus);
+  const pontos = Math.max(0, Math.min(200, Math.round(Number(corpo.pontos || 0))));
+
+  const props = PropertiesService.getScriptProperties();
+  const bruto = props.getProperty('EE_CONTADORES');
+  const contadores = bruto ? JSON.parse(bruto) : {};
+  if (!contadores[eggId]) {
+    contadores[eggId] = { descobertas: 0, bonus: 0 };
+  }
+  if (acertouBonus) {
+    contadores[eggId].bonus += 1;
+  } else {
+    contadores[eggId].descobertas += 1;
+  }
+  props.setProperty('EE_CONTADORES', JSON.stringify(contadores));
+
+  // Se o script estiver vinculado a uma Planilha Google, registra também na aba "EasterEggs"
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (ss) {
+      let aba = ss.getSheetByName('EasterEggs');
+      if (!aba) {
+        aba = ss.insertSheet('EasterEggs');
+        aba.appendRow(['Data/Hora', 'Egg ID', 'Classe', 'Página', 'Codinome', 'Turma', 'Acertou Bônus', 'Pontos']);
+      }
+      aba.appendRow([new Date(), eggId, classe, pagina, codinome, turma, acertouBonus ? 'Sim' : 'Não', pontos]);
+    }
+  } catch (errSheet) {}
+
+  return responderJson({ ok: true, tipo: 'easter_egg', egg_id: eggId, contadores: contadores[eggId] });
+}
+
 function doPost(e) {
   try {
     const corpo = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    if (corpo.tipo === 'easter_egg') {
+      return registrarEasterEgg(corpo);
+    }
     const atividade = String(corpo.atividade || '').trim();
     const reg = corpo.registro || {};
 

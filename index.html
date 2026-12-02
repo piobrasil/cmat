@@ -188,15 +188,16 @@
             });
 
             if (cap.revisao) {
+              var rotuloRev = (cap.revisao.tem_jogo ? '★ Jogo, Kahoot &amp; Revisão • Cap. ' : '★ Kahoot &amp; Revisão • Cap. ') + cap.numero;
               if (cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
                 html +=
                   '<a class="link-mod revisao" href="' + cap.revisao.arquivo + '">' +
-                    '<span>★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                    '<span>' + rotuloRev + '</span>' +
                   '</a>';
               } else {
                 html +=
                   '<span class="link-mod indisponivel" aria-disabled="true">' +
-                    '<span>★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
+                    '<span>' + rotuloRev + '</span>' +
                   '</span>';
               }
             }

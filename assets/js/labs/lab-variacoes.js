@@ -8,6 +8,182 @@
 
   var modeloAtivo = 'cubo';
   var canvasResizeObs = null;
+  var desafioMontado = false;
+
+  function fr(n, d) {
+    return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+  }
+
+  var BANCO_VARIACOES = {
+    nivel1: [
+      {
+        enunciado: 'Qual lei algébrica representa uma <strong>proporção direta</strong> cujo gráfico é uma semirreta passando pela origem (0, 0)?',
+        opcoes: ['<span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span>', '<span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span> + <span class="m-var">b</span> (<span class="m-var">b</span> ≠ 0)', '<span class="m-var">y</span> = ' + fr('<span class="m-var">k</span>', '<span class="m-var">x</span>'), '<span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span><sup>2</sup>'],
+        correta: 0,
+        explicacao: 'Na proporção direta, y = k · x e o gráfico parte da origem (0, 0).'
+      },
+      {
+        enunciado: 'Na lei <strong><span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span><sup>2</sup></strong> (variação do quadrado), o que acontece com <span class="m-var">y</span> quando <strong>dobramos <span class="m-var">x</span></strong>?',
+        opcoes: ['Multiplica por 4', 'Multiplica por 2', 'Multiplica por 8', 'Cai pela metade'],
+        correta: 0,
+        explicacao: 'Como 2<sup>2</sup> = 4, dobrar x multiplica y por 4.'
+      },
+      {
+        enunciado: 'Na lei <strong><span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span><sup>3</sup></strong> (variação do cubo), o que acontece com <span class="m-var">y</span> quando <strong>dobramos <span class="m-var">x</span></strong>?',
+        opcoes: ['Multiplica por 8', 'Multiplica por 6', 'Multiplica por 4', 'Divide por 8'],
+        correta: 0,
+        explicacao: 'Como 2<sup>3</sup> = 8, dobrar x multiplica y por 8.'
+      },
+      {
+        enunciado: 'Qual é o formato do gráfico de uma <strong>proporção inversa</strong> (<span class="m-var">y</span> = ' + fr('<span class="m-var">k</span>', '<span class="m-var">x</span>') + ', <span class="m-var">x</span> &gt; 0)?',
+        opcoes: ['Ramo de hipérbole (não toca os eixos)', 'Semirreta passando pela origem', 'Parábola crescente', 'Reta horizontal'],
+        correta: 0,
+        explicacao: 'Na proporção inversa, x · y = k (constante) gera um ramo de hipérbole no 1º quadrante.'
+      },
+      {
+        enunciado: 'Na <strong>proporção inversa</strong>, ao <strong>dobrar <span class="m-var">x</span></strong>, o valor de <span class="m-var">y</span>:',
+        opcoes: ['Cai pela metade (divide por 2)', 'Dobra', 'Divide por 4', 'Permanece igual'],
+        correta: 0,
+        explicacao: 'Como x · y = k, dobrar x exige dividir y por 2.'
+      },
+      {
+        enunciado: 'Na <strong>variação linear</strong> <span class="m-var">y</span> = 3<span class="m-var">x</span> + 5, qual é o ponto em que a reta corta o eixo vertical (<span class="m-var">x</span> = 0)?',
+        opcoes: ['(0 ; 5)', '(0 ; 3)', '(5 ; 0)', '(0 ; 0)'],
+        correta: 0,
+        explicacao: 'Substituindo x = 0: y = 3(0) + 5 = 5 ⇒ ponto (0 ; 5).'
+      },
+      {
+        enunciado: 'Na variação com o <strong>inverso do quadrado</strong> (<span class="m-var">y</span> = ' + fr('<span class="m-var">k</span>', '<span class="m-var">x</span><sup>2</sup>') + '), ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span>:',
+        opcoes: ['É dividido por 4 (cai para um quarto)', 'Cai pela metade', 'Multiplica por 4', 'É dividido por 8'],
+        correta: 0,
+        explicacao: 'Como 2<sup>2</sup> = 4 está no denominador, y é dividido por 4.'
+      },
+      {
+        enunciado: 'Se <strong><span class="m-var">y</span> = 2 · <span class="m-var">x</span><sup>2</sup></strong>, qual é o valor de <span class="m-var">y</span> quando <strong><span class="m-var">x</span> = 3</strong>?',
+        opcoes: ['18', '12', '36', '9'],
+        correta: 0,
+        explicacao: 'y = 2 · 3<sup>2</sup> = 2 · 9 = 18.'
+      },
+      {
+        enunciado: 'Se <strong><span class="m-var">y</span> = ' + fr('24', '<span class="m-var">x</span>') + '</strong>, qual é o valor de <span class="m-var">y</span> quando <strong><span class="m-var">x</span> = 6</strong>?',
+        opcoes: ['4', '6', '144', '3'],
+        correta: 0,
+        explicacao: 'y = 24 ÷ 6 = 4.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Na variação linear <strong><span class="m-var">y</span> = 2<span class="m-var">x</span> + 4</strong>, ao dobrar <span class="m-var">x</span> de 2 para 4, o valor de <span class="m-var">y</span> passa de 8 para 12. Por que <span class="m-var">y</span> não dobrou?',
+        opcoes: ['Porque há o termo inicial fixo b = 4 ≠ 0', 'Porque k = 2 é pequeno', 'Porque é uma proporção inversa', 'Porque o gráfico é uma parábola'],
+        correta: 0,
+        explicacao: 'Apenas a parcela k·x dobra; o termo fixo b = 4 permanece constante, então y não dobra.'
+      },
+      {
+        enunciado: 'Um reservatório cúbico de aresta <strong>2 m</strong> comporta <strong>8 000 L</strong>. Se a aresta dobrar para <strong>4 m</strong>, qual será a nova capacidade?',
+        opcoes: ['64 000 L', '16 000 L', '32 000 L', '24 000 L'],
+        correta: 0,
+        explicacao: 'O volume varia com o cubo da aresta: dobrar a aresta multiplica o volume por 2<sup>3</sup> = 8 ⇒ 8 000 × 8 = 64 000 L.'
+      },
+      {
+        enunciado: 'A intensidade luminosa varia com o <strong>inverso do quadrado</strong> da distância. Se a <strong>1 m</strong> vale <strong>36 unidades</strong>, quanto vale a <strong>3 m</strong>?',
+        opcoes: ['4 unidades', '12 unidades', '9 unidades', '6 unidades'],
+        correta: 0,
+        explicacao: 'Triplicando a distância, divide-se por 3<sup>2</sup> = 9: 36 ÷ 9 = 4 unidades.'
+      },
+      {
+        enunciado: 'Em uma tabela de <strong>proporção inversa</strong>, quando <span class="m-var">x</span> = 3 temos <span class="m-var">y</span> = 12. Qual é o valor de <span class="m-var">y</span> quando <span class="m-var">x</span> = 9?',
+        opcoes: ['4', '36', '6', '3'],
+        correta: 0,
+        explicacao: 'Constante k = x · y = 3 · 12 = 36. Para x = 9: y = 36 ÷ 9 = 4.'
+      },
+      {
+        enunciado: 'Uma corrida de táxi cobra <strong>R$ 6,00 fixos</strong> mais <strong>R$ 3,50 por km</strong>. Essa relação corresponde a qual modelo?',
+        opcoes: ['Variação linear (y = 3,5x + 6)', 'Proporção direta (y = 9,5x)', 'Proporção inversa (y = 6/x)', 'Variação do quadrado'],
+        correta: 0,
+        explicacao: 'Há taxa fixa b = 6 (não passa pela origem) e taxa constante k = 3,5 por km: variação linear.'
+      },
+      {
+        enunciado: 'A área de um círculo varia com o <strong>quadrado do raio</strong> (<span class="m-var">A</span> = π · <span class="m-var">r</span><sup>2</sup>). Se o raio for <strong>triplicado</strong>, a área fica multiplicada por:',
+        opcoes: ['9', '3', '6', '27'],
+        correta: 0,
+        explicacao: '3<sup>2</sup> = 9.'
+      },
+      {
+        enunciado: 'Para a lei <strong><span class="m-var">y</span> = 0,5 · <span class="m-var">x</span><sup>3</sup></strong>, qual é o valor de <span class="m-var">y</span> quando <span class="m-var">x</span> = 4?',
+        opcoes: ['32', '64', '16', '8'],
+        correta: 0,
+        explicacao: 'y = 0,5 · 4<sup>3</sup> = 0,5 · 64 = 32.'
+      },
+      {
+        enunciado: 'Qual tabela representa uma <strong>proporção direta</strong>?',
+        opcoes: ['(1; 4), (2; 8), (3; 12)', '(1; 5), (2; 7), (3; 9)', '(1; 12), (2; 6), (3; 4)', '(1; 2), (2; 8), (3; 18)'],
+        correta: 0,
+        explicacao: 'Em (1;4), (2;8), (3;12), a razão y/x é sempre constante igual a 4.'
+      },
+      {
+        enunciado: 'Se <strong><span class="m-var">y</span> = ' + fr('48', '<span class="m-var">x</span><sup>2</sup>') + '</strong>, qual é o valor de <span class="m-var">y</span> quando <span class="m-var">x</span> = 4?',
+        opcoes: ['3', '12', '6', '4'],
+        correta: 0,
+        explicacao: 'y = 48 ÷ 4<sup>2</sup> = 48 ÷ 16 = 3.'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Uma tabela mostra os pares <strong>(1 ; 3)</strong>, <strong>(2 ; 12)</strong> e <strong>(3 ; 27)</strong>. Qual lei descreve essa variação?',
+        opcoes: ['<span class="m-var">y</span> = 3 · <span class="m-var">x</span><sup>2</sup>', '<span class="m-var">y</span> = 3 · <span class="m-var">x</span><sup>3</sup>', '<span class="m-var">y</span> = 3 · <span class="m-var">x</span>', '<span class="m-var">y</span> = 6 · <span class="m-var">x</span> − 3'],
+        correta: 0,
+        explicacao: 'Testando y = 3x<sup>2</sup>: 3(1) = 3, 3(4) = 12, 3(9) = 27.'
+      },
+      {
+        enunciado: 'Uma esfera de raio <strong>2 cm</strong> tem massa de <strong>40 g</strong>. Outra esfera do mesmo material com raio <strong>6 cm</strong> (triplo) terá qual massa?',
+        opcoes: ['1 080 g', '360 g', '120 g', '320 g'],
+        correta: 0,
+        explicacao: 'A massa é proporcional ao volume (cubo do raio): 3<sup>3</sup> = 27 ⇒ 40 × 27 = 1 080 g.'
+      },
+      {
+        enunciado: 'A intensidade de um sinal varia com o inverso do quadrado da distância. Se a <strong>2 m</strong> ela vale <strong>25 W/m<sup>2</sup></strong>, quanto vale a <strong>5 m</strong>?',
+        opcoes: ['4 W/m<sup>2</sup>', '10 W/m<sup>2</sup>', '5 W/m<sup>2</sup>', '2 W/m<sup>2</sup>'],
+        correta: 0,
+        explicacao: 'k = y · x<sup>2</sup> = 25 · 4 = 100. A 5 m: y = 100 ÷ 25 = 4 W/m<sup>2</sup>.'
+      },
+      {
+        enunciado: 'Na tabela <strong>(2 ; 16)</strong>, <strong>(3 ; 54)</strong>, <strong>(4 ; 128)</strong>, qual é o valor da constante <span class="m-var">k</span> em <span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span><sup>3</sup>?',
+        opcoes: ['<span class="m-var">k</span> = 2', '<span class="m-var">k</span> = 4', '<span class="m-var">k</span> = 8', '<span class="m-var">k</span> = 3'],
+        correta: 0,
+        explicacao: 'Para x = 2: 16 = k · 2<sup>3</sup> = 8k ⇒ k = 2 (confere: 2·27 = 54 e 2·64 = 128).'
+      },
+      {
+        enunciado: 'Na lei <strong><span class="m-var">y</span> = <span class="m-var">k</span> · <span class="m-var">x</span><sup>2</sup></strong>, se o valor de <span class="m-var">x</span> for reduzido à <strong>metade</strong>, o valor de <span class="m-var">y</span>:',
+        opcoes: ['Cai para um quarto (divide por 4)', 'Cai pela metade', 'Multiplica por 4', 'Cai para um oitavo'],
+        correta: 0,
+        explicacao: '(x/2)<sup>2</sup> = x<sup>2</sup> / 4 ⇒ y cai para 1/4 do valor original.'
+      },
+      {
+        enunciado: 'Um gráfico no 1º quadrante passa por <strong>(2 ; 10)</strong> e <strong>(4 ; 16)</strong> em linha reta. Qual é a lei dessa variação linear?',
+        opcoes: ['<span class="m-var">y</span> = 3<span class="m-var">x</span> + 4', '<span class="m-var">y</span> = 4<span class="m-var">x</span> + 2', '<span class="m-var">y</span> = 5<span class="m-var">x</span>', '<span class="m-var">y</span> = 2<span class="m-var">x</span> + 6'],
+        correta: 0,
+        explicacao: 'Taxa k = (16 − 10) ÷ (4 − 2) = 3. Com (2;10): 10 = 3(2) + b ⇒ b = 4. Lei: y = 3x + 4.'
+      },
+      {
+        enunciado: 'Em <span class="m-var">y</span> = ' + fr('<span class="m-var">k</span>', '<span class="m-var">x</span><sup>2</sup>') + ', se <span class="m-var">x</span> for reduzido à <strong>metade</strong>, o valor de <span class="m-var">y</span>:',
+        opcoes: ['É multiplicado por 4', 'Cai para um quarto', 'É multiplicado por 2', 'Cai pela metade'],
+        correta: 0,
+        explicacao: 'k / (x/2)<sup>2</sup> = 4 · (k / x<sup>2</sup>) ⇒ y fica 4 vezes maior.'
+      },
+      {
+        enunciado: 'A distância de frenagem de um veículo varia com o <strong>quadrado da velocidade</strong>. Se a 40 km/h precisa de <strong>12 m</strong>, quanto precisará a <strong>80 km/h</strong>?',
+        opcoes: ['48 m', '24 m', '36 m', '96 m'],
+        correta: 0,
+        explicacao: 'Dobrando a velocidade, a distância de frenagem multiplica por 2<sup>2</sup> = 4 ⇒ 12 × 4 = 48 m.'
+      },
+      {
+        enunciado: 'Qual par de curvas <strong>NUNCA</strong> toca os eixos coordenados (<span class="m-var">x</span> &gt; 0, <span class="m-var">k</span> &gt; 0)?',
+        opcoes: ['Proporção inversa e Inverso do quadrado', 'Proporção direta e Variação linear', 'Variação do quadrado e do cubo', 'Variação linear e Proporção inversa'],
+        correta: 0,
+        explicacao: 'Em y = k/x e y = k/x<sup>2</sup>, x não pode ser zero e y nunca se anula para k &gt; 0.'
+      }
+    ]
+  };
 
   var padroesModelo = {
     direta:   { k: 2,  b: 3, x0: 2 },
@@ -542,6 +718,31 @@
   function iniciarLabVariacoes() {
     if (!byId('canvas-variacoes')) return;
 
+    document.querySelectorAll('.btn-var-modo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var modo = btn.getAttribute('data-modo');
+        document.querySelectorAll('.btn-var-modo').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+        var pExp = byId('painel-var-explorar');
+        var pDes = byId('painel-var-desafio');
+        if (pExp) pExp.style.display = (modo === 'explorar') ? 'block' : 'none';
+        if (pDes) pDes.style.display = (modo === 'desafio') ? 'block' : 'none';
+        if (modo === 'explorar') {
+          setTimeout(desenharCanvasVariacoes, 30);
+        } else if (modo === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
+          desafioMontado = true;
+          window.CMAT_DESAFIO.montar({
+            containerId: 'var-desafio-box',
+            top5ContainerId: 'var-top5-box',
+            idAtividade: 'lab-mod-11-18-variacoes',
+            titulo: 'Desafio: Variações e Gráficos',
+            tituloTop5: 'Desafio de Variações (Mód. 11–18)',
+            banco: BANCO_VARIACOES,
+            tema: 'claro'
+          });
+        }
+      });
+    });
+
     document.querySelectorAll('.model-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var m = btn.getAttribute('data-mod');
@@ -586,4 +787,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabVariacoes);
+
+  window.CMAT_LAB_VARIACOES = {
+    BANCO_VARIACOES: BANCO_VARIACOES
+  };
 })();

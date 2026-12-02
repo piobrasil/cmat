@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAT — Corrida de Portais • Capítulo 2 (Números reais e potenciação)</title>
+  <title>CMAT — Sombras e Escalas (2D) • Grupo 3 (Semelhança e Tales)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
   <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
-<body data-base="../../" data-pagina="9ano/livro-2/revisao-cap-02.html">
+<body data-base="../../" data-pagina="9ano/livro-3/jogo-grupo-03.html">
 
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
@@ -31,7 +31,7 @@
         <span class="trilha-sep" aria-hidden="true">|</span>
 
         <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
-          <span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>🎮 Corrida de Portais • Cap. 2</strong>
+          <span>9º Ano</span><span>›</span><span>Livro 3</span><span>›</span><a href="revisao-cap-06.html" style="color:var(--blue); text-decoration:none; font-weight:700;">Revisão Cap. 6</a><span>›</span><strong>Sombras e Escalas</strong>
         </nav>
       </div>
     </div>
@@ -45,17 +45,16 @@
     </button>
   </header>
 
-  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <!-- ==================== GAVETA LATERAL RETRÁTIL ==================== -->
   <div id="gaveta-fundo" class="gaveta-fundo"></div>
   <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
     <div class="gaveta-topo">
       <div>
-        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 2 • Grupo 2</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 2 — Números reais e potenciação</span>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 3 • Grupo 3</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Jogo do Grupo 3 — Sombras e Escalas</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
-
     <div>
       <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
       <div id="gaveta-lista"></div>
@@ -68,24 +67,24 @@
       <div class="jogo-shell">
         <div class="jogo-hud-topo">
           <div>
-            <span class="fase-tag ciano">Jogo do Capítulo 2 • Livro 2 • Grupo 2 • Módulos 19 a 23</span>
-            <h1 class="arena-titulo" style="font-size:1.45rem; margin-top:0.2rem;">Corrida de Portais: Números Reais &amp; Potências</h1>
+            <span class="fase-tag ciano">Jogo do Grupo 3 • Livro 3 • Capítulos 4, 5 e 6</span>
+            <h1 class="arena-titulo" style="font-size:1.45rem; margin-top:0.2rem;">Sombras e Escalas: Isometrias, Semelhança &amp; Tales</h1>
           </div>
 
           <div class="jogo-stats-row">
-            <span id="jogo-hud-portal" class="jogo-stat-pill">1 / 8</span>
-            <span id="jogo-hud-escudos" class="jogo-stat-pill">🛡️ 3/3</span>
+            <span id="jogo-hud-etapa" class="jogo-stat-pill">1 / 8</span>
+            <span id="jogo-hud-vidas" class="jogo-stat-pill">📐 3/3</span>
             <span id="jogo-hud-pontos" class="jogo-stat-pill" style="color:#34d399;">0 pts</span>
           </div>
         </div>
 
         <div class="jogo-missao-bar">
           <div style="flex:1; min-width:240px;">
-            <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#22d3ee;">Desafio do Portal Atual</div>
+            <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#22d3ee;">Medição Atual</div>
             <div id="jogo-missao-texto" class="jogo-missao-texto"></div>
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
-            <label class="jogo-vel-wrap" for="rng-jogo-vel" title="Ajuste a velocidade dos portais (1 a 5)">
+            <label class="jogo-vel-wrap" for="rng-jogo-vel" title="Ajuste a velocidade do sol (1 a 5)">
               <span>Velocidade</span>
               <input id="rng-jogo-vel" type="range" min="1" max="5" step="1" value="2" />
               <span id="val-jogo-vel" class="jogo-vel-val">2 — Calma • Bônus ×1,25</span>
@@ -96,28 +95,28 @@
         </div>
 
         <div class="jogo-canvas-wrap">
-          <canvas id="canvas-corrida-portais" aria-label="Corrida de Portais 2D do Capítulo 2"></canvas>
+          <canvas id="canvas-sombras-escalas" aria-label="Jogo 2D Sombras e Escalas do Grupo 3"></canvas>
           <div id="jogo-overlay" class="jogo-overlay">
             <div id="jogo-overlay-card" class="jogo-overlay-card"></div>
           </div>
         </div>
 
         <div class="jogo-controles-row">
-          <button type="button" class="btn-faixa" data-faixa="0">Faixa 1 (Tecla 1 / ↑)</button>
-          <button type="button" class="btn-faixa ativa" data-faixa="1">Faixa 2 (Tecla 2)</button>
-          <button type="button" class="btn-faixa" data-faixa="2">Faixa 3 (Tecla 3 / ↓)</button>
-          <button id="btn-jogo-confirmar" type="button" class="btn-arena esmeralda btn-confirmar-faixa" style="width:auto; padding:0.65rem 1.1rem;">Confirmar Faixa Agora →</button>
+          <button type="button" class="btn-faixa" data-alvo="0">Alvo 1 (Tecla 1 / ←)</button>
+          <button type="button" class="btn-faixa ativa" data-alvo="1">Alvo 2 (Tecla 2)</button>
+          <button type="button" class="btn-faixa" data-alvo="2">Alvo 3 (Tecla 3 / →)</button>
+          <button id="btn-jogo-medir" type="button" class="btn-arena esmeralda btn-confirmar-faixa" style="width:auto; padding:0.65rem 1.1rem;">Confirmar Medição →</button>
         </div>
 
         <div class="grid-2" style="align-items:start;">
           <div id="jogo-top5-box"></div>
           <div class="base-card" style="justify-content:space-between;">
             <div>
-              <span class="fase-tag esmeralda">Retorno ao Capítulo 2</span>
-              <h3 class="fase-titulo">Continuar Revisão &amp; Desafios</h3>
-              <p class="fase-desc">Cada partida traz uma nova sequência de portais sorteados sobre Números Reais, Potenciação e Notação Científica.</p>
+              <span class="fase-tag esmeralda">Retorno ao Grupo 3</span>
+              <h3 class="fase-titulo">Continuar Jogo, Kahoot &amp; Revisão</h3>
+              <p class="fase-desc">Cada partida traz novos desafios sorteados sobre Isometrias, Homotetia, Semelhança de Triângulos, Teorema de Tales e Sombras.</p>
             </div>
-            <a href="revisao-cap-02.html" class="btn-arena ciano" style="margin-top:0.5rem;">← Voltar para Revisão &amp; Desafios • Cap. 2</a>
+            <a href="revisao-cap-06.html" class="btn-arena ciano" style="margin-top:0.5rem;">← Voltar para Jogo, Kahoot &amp; Revisão • Cap. 6</a>
           </div>
         </div>
       </div>
@@ -136,10 +135,8 @@
     </div>
   </div>
 
-  <!-- ==================== AVISO FLUTUANTE ==================== -->
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
-  <!-- ==================== RODAPÉ FIXO ==================== -->
   <footer>
     CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
   </footer>
@@ -147,6 +144,6 @@
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
-  <script src="../../assets/js/jogos/jogo-cap-02-portais.js"></script>
+  <script src="../../assets/js/jogos/jogo-grupo-03-sombras.js"></script>
 </body>
 </html>

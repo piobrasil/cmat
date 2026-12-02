@@ -12,6 +12,178 @@
   var sentidoRot = 1; // +1 anti-horário, -1 horário
   var offsetX = 0;
   var offsetY = 0;
+  var desafioMontado = false;
+
+  var BANCO_ISOMETRIAS = {
+    nivel1: [
+      {
+        enunciado: 'Uma <strong>isometria</strong> é uma transformação geométrica que preserva sempre:',
+        opcoes: ['As medidas dos lados e dos ângulos (congruência)', 'Apenas a área, mas altera os ângulos', 'Apenas o perímetro, mas dobra os lados', 'A posição exata dos pontos sem movê-los'],
+        correta: 0,
+        explicacao: 'Toda isometria (translação, reflexão, rotação) gera figuras congruentes: preserva distâncias e ângulos.'
+      },
+      {
+        enunciado: 'Qual é a imagem do ponto <strong>P(3, 5)</strong> após uma <strong>reflexão no eixo y</strong>?',
+        opcoes: ['P\'(−3, 5)', 'P\'(3, −5)', 'P\'(−3, −5)', 'P\'(5, 3)'],
+        correta: 0,
+        explicacao: 'Na reflexão pelo eixo y, troca-se o sinal da abscissa: (x, y) → (−x, y).'
+      },
+      {
+        enunciado: 'Qual é a imagem do ponto <strong>A(4, −2)</strong> após uma <strong>reflexão no eixo x</strong>?',
+        opcoes: ['A\'(4, 2)', 'A\'(−4, −2)', 'A\'(−4, 2)', 'A\'(−2, 4)'],
+        correta: 0,
+        explicacao: 'Na reflexão pelo eixo x, troca-se o sinal da ordenada: (x, y) → (x, −y).'
+      },
+      {
+        enunciado: 'O ponto <strong>B(2, 1)</strong> sofre uma <strong>translação</strong> de (+3, −4). Quais são as coordenadas de B\'?',
+        opcoes: ['B\'(5, −3)', 'B\'(−1, 5)', 'B\'(5, 5)', 'B\'(6, −4)'],
+        correta: 0,
+        explicacao: 'Somamos o vetor de translação: (2 + 3, 1 − 4) = (5, −3).'
+      },
+      {
+        enunciado: 'Qual transformação move todos os pontos de uma figura na <strong>mesma direção, sentido e distância</strong>, sem girar nem espelhar?',
+        opcoes: ['Translação', 'Reflexão', 'Rotação', 'Homotetia'],
+        correta: 0,
+        explicacao: 'A translação desloca todos os pontos pelo mesmo vetor (dx, dy).'
+      },
+      {
+        enunciado: 'Qual é a imagem do ponto <strong>C(3, 2)</strong> após uma <strong>rotação de 180°</strong> em torno da origem O(0, 0)?',
+        opcoes: ['C\'(−3, −2)', 'C\'(−3, 2)', 'C\'(3, −2)', 'C\'(2, 3)'],
+        correta: 0,
+        explicacao: 'A rotação de 180° em torno da origem inverte os dois sinais: (x, y) → (−x, −y).'
+      },
+      {
+        enunciado: 'Um triângulo tem área de <strong>12 cm<sup>2</sup></strong>. Após sofrer uma reflexão no eixo x, qual será sua nova área?',
+        opcoes: ['12 cm<sup>2</sup>', '24 cm<sup>2</sup>', '6 cm<sup>2</sup>', '−12 cm<sup>2</sup>'],
+        correta: 0,
+        explicacao: 'Isometrias preservam todas as medidas e, portanto, a área permanece 12 cm<sup>2</sup>.'
+      },
+      {
+        enunciado: 'O ponto <strong>M(−5, 4)</strong> sofre uma translação de (+5, −4). Onde ele vai parar?',
+        opcoes: ['Na origem (0, 0)', 'Em (−10, 8)', 'Em (5, −4)', 'Em (0, 8)'],
+        correta: 0,
+        explicacao: '(−5 + 5, 4 − 4) = (0, 0).'
+      },
+      {
+        enunciado: 'Se girarmos um polígono em <strong>360°</strong> em torno da origem, a imagem obtida:',
+        opcoes: ['Coincide exatamente com a figura original', 'Fica refletida no eixo x', 'Fica no quadrante oposto', 'Dobra de tamanho'],
+        correta: 0,
+        explicacao: 'Um giro completo de 360° traz cada ponto de volta à posição inicial.'
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Qual é a imagem do ponto <strong>P(4, 1)</strong> após uma <strong>rotação de 90° no sentido anti-horário</strong> em torno de O(0, 0)?',
+        opcoes: ['P\'(−1, 4)', 'P\'(1, −4)', 'P\'(−4, −1)', 'P\'(4, −1)'],
+        correta: 0,
+        explicacao: 'A rotação de +90° (anti-horário) em torno da origem segue a regra (x, y) → (−y, x). Logo, (4, 1) → (−1, 4).'
+      },
+      {
+        enunciado: 'Qual é a imagem do ponto <strong>Q(3, 2)</strong> após uma <strong>rotação de 90° no sentido horário</strong> em torno de O(0, 0)?',
+        opcoes: ['Q\'(2, −3)', 'Q\'(−2, 3)', 'Q\'(−3, −2)', 'Q\'(3, −2)'],
+        correta: 0,
+        explicacao: 'A rotação de 90° no sentido horário segue (x, y) → (y, −x). Logo, (3, 2) → (2, −3).'
+      },
+      {
+        enunciado: 'O ponto <strong>A(2, 5)</strong> é refletido em relação à reta vertical <strong>x = 4</strong>. Quais são as coordenadas de A\'?',
+        opcoes: ['A\'(6, 5)', 'A\'(−2, 5)', 'A\'(4, 5)', 'A\'(8, 5)'],
+        correta: 0,
+        explicacao: 'A distância de x = 2 até x = 4 é 2 unidades; refletindo 2 unidades à direita de 4: x\' = 4 + 2 = 6 ⇒ (6, 5).'
+      },
+      {
+        enunciado: 'Qual vetor de translação leva o ponto <strong>A(−2, 3)</strong> até <strong>A\'(4, −1)</strong>?',
+        opcoes: ['(dx = +6, dy = −4)', '(dx = +2, dy = +2)', '(dx = −6, dy = +4)', '(dx = +6, dy = +4)'],
+        correta: 0,
+        explicacao: 'dx = 4 − (−2) = +6 e dy = −1 − 3 = −4.'
+      },
+      {
+        enunciado: 'O ponto <strong>B(3, 1)</strong> é refletido na reta horizontal <strong>y = 3</strong>. Quais são as coordenadas de B\'?',
+        opcoes: ['B\'(3, 5)', 'B\'(3, −1)', 'B\'(3, 4)', 'B\'(5, 3)'],
+        correta: 0,
+        explicacao: 'B está 2 unidades abaixo de y = 3; sua imagem fica 2 unidades acima: y\' = 3 + 2 = 5 ⇒ (3, 5).'
+      },
+      {
+        enunciado: 'Uma <strong>reflexão com deslizamento</strong> combina:',
+        opcoes: ['Uma translação paralela a um eixo seguida de reflexão nesse eixo', 'Duas rotações de 90°', 'Uma ampliação seguida de rotação', 'Duas translações perpendiculares'],
+        correta: 0,
+        explicacao: 'Na reflexão com deslizamento, a figura desliza paralelamente ao eixo e é espelhada em relação a ele.'
+      },
+      {
+        enunciado: 'Aplicando primeiro uma reflexão no eixo x e depois uma reflexão no eixo y ao ponto <strong>(2, 5)</strong>, obtemos:',
+        opcoes: ['(−2, −5), equivalente a uma rotação de 180°', '(2, 5), voltando ao ponto inicial', '(−5, 2), equivalente a +90°', '(5, −2), equivalente a −90°'],
+        correta: 0,
+        explicacao: '(2, 5) → (2, −5) → (−2, −5), que coincide com a rotação de 180° em torno de O(0, 0).'
+      },
+      {
+        enunciado: 'Qual das transformações abaixo <strong>inverte a orientação</strong> (sentido horário/anti-horário dos vértices) de uma figura?',
+        opcoes: ['Reflexão', 'Translação', 'Rotação de 90°', 'Rotação de 180°'],
+        correta: 0,
+        explicacao: 'A reflexão produz uma imagem espelhada (isometria inversa), trocando o sentido de leitura dos vértices.'
+      },
+      {
+        enunciado: 'Um ponto <strong>P(−3, 4)</strong> sofre rotação de <strong>270° no sentido anti-horário</strong> em torno de O(0, 0). Isso equivale a:',
+        opcoes: ['Rotação de 90° no sentido horário ⇒ P\'(4, 3)', 'Rotação de 90° no sentido anti-horário ⇒ P\'(−4, −3)', 'Reflexão no eixo x ⇒ P\'(−3, −4)', 'Rotação de 180° ⇒ P\'(3, −4)'],
+        correta: 0,
+        explicacao: '+270° equivale a −90°: (x, y) → (y, −x) ⇒ (−3, 4) → (4, 3).'
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Um ponto <strong>P(4, 2)</strong> gira <strong>180°</strong> em torno do centro <strong>C(1, 1)</strong>. Quais são as coordenadas da imagem P\'?',
+        opcoes: ['P\'(−2, 0)', 'P\'(−4, −2)', 'P\'(−3, −1)', 'P\'(2, 0)'],
+        correta: 0,
+        explicacao: 'Em relação a C(1, 1), o deslocamento é (+3, +1). Invertendo o sinal: C − (3, 1) = (1 − 3, 1 − 1) = (−2, 0).'
+      },
+      {
+        enunciado: 'Duas reflexões sucessivas em relação a duas retas paralelas <strong>x = 0</strong> e <strong>x = 3</strong> equivalem a qual única isometria?',
+        opcoes: ['Translação horizontal de +6 unidades', 'Translação horizontal de +3 unidades', 'Rotação de 180°', 'Reflexão na reta x = 1,5'],
+        correta: 0,
+        explicacao: 'Duas reflexões em retas paralelas separadas por distância d = 3 equivalem a uma translação de 2d = 6 unidades.'
+      },
+      {
+        enunciado: 'O ponto <strong>A(1, 3)</strong> sofre uma reflexão com deslizamento: desliza <strong>dx = −4</strong> e reflete no <strong>eixo x</strong>. Qual é A\'?',
+        opcoes: ['A\'(−3, −3)', 'A\'(−3, 3)', 'A\'(3, −3)', 'A\'(5, −3)'],
+        correta: 0,
+        explicacao: 'Deslizando dx = −4: (1 − 4, 3) = (−3, 3). Refletindo no eixo x: (−3, −3).'
+      },
+      {
+        enunciado: 'Quantos <strong>eixos de simetria</strong> possui um quadrado?',
+        opcoes: ['4 eixos', '2 eixos', '1 eixo', '8 eixos'],
+        correta: 0,
+        explicacao: 'O quadrado tem 4 eixos de simetria: 2 mediatrizes dos lados opostos e 2 diagonais.'
+      },
+      {
+        enunciado: 'Qual é o <strong>menor ângulo de rotação</strong> (diferente de 0°) que leva um hexágono regular sobre si mesmo?',
+        opcoes: ['60°', '90°', '45°', '120°'],
+        correta: 0,
+        explicacao: '360° ÷ 6 = 60°.'
+      },
+      {
+        enunciado: 'O ponto <strong>P(5, 2)</strong> é rotacionado em <strong>+90° (anti-horário)</strong> em torno do centro <strong>C(2, 2)</strong>. Quais são as coordenadas de P\'?',
+        opcoes: ['P\'(2, 5)', 'P\'(−2, 5)', 'P\'(2, −1)', 'P\'(5, 5)'],
+        correta: 0,
+        explicacao: 'Vetor CP = (3, 0). Girando +90°: (0, 3). Somando ao centro C(2, 2): (2, 5).'
+      },
+      {
+        enunciado: 'Qual é a imagem do ponto <strong>M(2, −3)</strong> refletido em relação à bissetriz <strong>y = x</strong>?',
+        opcoes: ['M\'(−3, 2)', 'M\'(−2, 3)', 'M\'(3, −2)', 'M\'(2, 3)'],
+        correta: 0,
+        explicacao: 'A reflexão na reta y = x troca as coordenadas entre si: (x, y) → (y, x).'
+      },
+      {
+        enunciado: 'Um triângulo tem vértices A(1, 1), B(4, 1) e C(1, 3). Após uma translação de (−2, +4), qual é o <strong>perímetro</strong> do triângulo imagem?',
+        opcoes: ['5 + <span class="rad"><span class="rad-val">13</span></span>', '10 + 2<span class="rad"><span class="rad-val">13</span></span>', '6', '13'],
+        correta: 0,
+        explicacao: 'A translação preserva os lados (3, 2 e <span class="rad"><span class="rad-val">13</span></span>), logo o perímetro é 3 + 2 + <span class="rad"><span class="rad-val">13</span></span> = 5 + <span class="rad"><span class="rad-val">13</span></span>.'
+      },
+      {
+        enunciado: 'Se duas translações consecutivas têm vetores <strong>(3, −2)</strong> e <strong>(−5, 6)</strong>, qual única translação produz o mesmo resultado?',
+        opcoes: ['(−2, 4)', '(8, −8)', '(−15, −12)', '(2, −4)'],
+        correta: 0,
+        explicacao: 'A composição de translações soma os vetores: (3 − 5, −2 + 6) = (−2, 4).'
+      }
+    ]
+  };
 
   var FIGURAS = {
     triangulo: [
@@ -339,6 +511,29 @@
     desenharPlano();
     configurarArraste();
 
+    document.querySelectorAll('.btn-iso-lab-modo').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var m = btn.getAttribute('data-labmodo');
+        document.querySelectorAll('.btn-iso-lab-modo').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+        var pExp = byId('painel-iso-explorar');
+        var pDes = byId('painel-iso-desafio');
+        if (pExp) pExp.style.display = (m === 'explorar') ? 'block' : 'none';
+        if (pDes) pDes.style.display = (m === 'desafio') ? 'block' : 'none';
+        if (m === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
+          desafioMontado = true;
+          window.CMAT_DESAFIO.montar({
+            containerId: 'iso-desafio-box',
+            top5ContainerId: 'iso-top5-box',
+            idAtividade: 'lab-mod-40-41-isometrias',
+            titulo: 'Desafio: Isometrias no Plano Cartesiano',
+            tituloTop5: 'Desafio de Isometrias (Mód. 40–41)',
+            banco: BANCO_ISOMETRIAS,
+            tema: 'claro'
+          });
+        }
+      });
+    });
+
     document.querySelectorAll('.btn-iso-modo').forEach(function (btn) {
       btn.addEventListener('click', function () {
         modoAtual = btn.getAttribute('data-modo');
@@ -374,6 +569,7 @@
 
     document.querySelectorAll('.btn-iso-rx').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-iso-rx').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         byId('rng-iso-rx').value = btn.getAttribute('data-v');
         atualizarLabIsometrias();
       });
@@ -381,6 +577,7 @@
 
     document.querySelectorAll('.btn-iso-ry').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-iso-ry').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         byId('rng-iso-ry').value = btn.getAttribute('data-v');
         atualizarLabIsometrias();
       });
@@ -388,6 +585,7 @@
 
     document.querySelectorAll('.btn-iso-ang').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        document.querySelectorAll('.btn-iso-ang').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         byId('rng-iso-ang').value = btn.getAttribute('data-ang');
         atualizarLabIsometrias();
       });
@@ -415,4 +613,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', iniciarLabIsometrias);
+
+  window.CMAT_LAB_ISOMETRIAS = {
+    BANCO_ISOMETRIAS: BANCO_ISOMETRIAS
+  };
 })();

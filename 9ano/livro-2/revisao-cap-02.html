@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAT — Revisão &amp; Desafios • Capítulo 2 (Números reais e potenciação)</title>
+  <title>CMAT — Kahoot &amp; Revisão • Capítulo 2 (Números reais e potenciação)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
   <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
@@ -31,7 +31,7 @@
         <span class="trilha-sep" aria-hidden="true">|</span>
 
         <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
-          <span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>★ Revisão &amp; Desafios • Cap. 2</strong>
+          <span>9º Ano</span><span>›</span><span>Livro 2</span><span>›</span><strong>★ Kahoot &amp; Revisão • Cap. 2</strong>
         </nav>
       </div>
     </div>
@@ -67,31 +67,8 @@
     <div class="container">
       <div class="arena-shell">
         <div class="arena-header-limpo">
-          <h1 class="arena-titulo">Revisão &amp; Desafios • Capítulo 2</h1>
+          <h1 class="arena-titulo">Kahoot &amp; Revisão • Capítulo 2</h1>
         </div>
-
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Jogo do Capítulo 2 • Corrida de Portais (2D)</h2>
-            <span class="arena-selo">Arcade 2D</span>
-          </div>
-
-          <div class="grid-2">
-            <div class="base-card">
-              <div>
-                <span class="fase-tag ciano">Arcade Matemático</span>
-                <h3 class="fase-titulo">Corrida de Portais: Números Reais &amp; Potências</h3>
-                <p class="fase-desc">Escolha seu personagem no perfil do topo e pilote pelas 3 faixas atravessando o portal correto em Reais, Potenciação e Notação Científica.</p>
-                <div id="rev-cap02-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-                <a href="jogo-cap-02.html" class="btn-arena ciano" style="flex:1;">Abrir Corrida de Portais →</a>
-              </div>
-            </div>
-
-            <div id="rev-cap02-top5"></div>
-          </div>
-        </section>
 
         <section>
           <div class="arena-secao-titulo">
@@ -236,26 +213,5 @@
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
-  <script>
-    (function () {
-      function atualizarCardJogo() {
-        if (!window.CMAT_PERFIL) return;
-        window.CMAT_PERFIL.renderizarTop5('rev-cap02-top5', 'jogo-cap-02', {
-          titulo: 'Corrida de Portais (Cap. 2)',
-          tema: 'escuro'
-        });
-        var elProg = document.getElementById('rev-cap02-progresso');
-        if (elProg) {
-          var p = window.CMAT_PERFIL.carregarPerfil();
-          var reg = p.progresso && p.progresso['jogo-cap-02'];
-          elProg.textContent = reg
-            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' portais • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
-            : 'Seu perfil ainda não registrou partida neste jogo.';
-        }
-      }
-      document.addEventListener('DOMContentLoaded', atualizarCardJogo);
-      document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
-    })();
-  </script>
 </body>
 </html>

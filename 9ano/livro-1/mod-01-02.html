@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Razão (Livro 1 • Grupo 1 • Módulos 1 e 2)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-1/mod-01-02.html" data-aba-inicial="sintese">
 
@@ -182,11 +183,13 @@
             <div>
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.7rem;">
-                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo ativo" data-modo="explorar">Exploração Livre</button>
-                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo" data-modo="desafio">Desafio: Alvo de Mistura</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo" data-modo="alvo">2. Alvo de Mistura</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jarra-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
-              <div id="painel-jarra-desafio" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.8rem; margin-bottom:0.8rem; background:var(--bg-card);">
+              <div id="painel-jarra-controles">
+              <div id="painel-jarra-alvo" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.8rem; margin-bottom:0.8rem; background:var(--bg-card);">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
                   <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Meta da Mistura</span>
                   <button type="button" id="btn-jarra-sortear" class="btn btn-outline btn-sm">Sortear Nova Meta</button>
@@ -199,11 +202,11 @@
               <div id="wrap-atalhos-jarra">
                 <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Proporções Rápidas</div>
                 <div class="atalhos-row">
-                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="200" data-a="500">2 : 5</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra ativo" data-s="200" data-a="500">2 : 5</button>
                   <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="300" data-a="300">1 : 1</button>
                   <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="150" data-a="450">1 : 3</button>
                   <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="300" data-a="200">3 : 2</button>
-                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="200" data-a="500">Redefinir</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="200" data-a="500" data-reset="1">Redefinir</button>
                 </div>
               </div>
 
@@ -232,6 +235,12 @@
                 <div id="jarra-decimal" style="font-size:0.84rem; color:var(--text-sec);"></div>
                 <div id="jarra-pct" style="font-size:0.84rem; font-weight:700; color:var(--purple);"></div>
                 <div id="jarra-leitura" style="font-size:0.88rem; font-weight:700; color:var(--text-main);"></div>
+              </div>
+              </div>
+
+              <div id="painel-jarra-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="razao-desafio-box"></div>
+                <div id="razao-top5-box" style="margin-top:0.85rem;"></div>
               </div>
             </div>
 
@@ -333,6 +342,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-razao.js"></script>
 </body>
 </html>
