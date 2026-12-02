@@ -1,0 +1,258 @@
+/* =========================================================================
+   CMAT — Motor Universal de Desafios (3 Nível 1 + 3 Nível 2 + 2 Nível 3 = 8)
+   Sorteio sem repetição imediata na sessão • Embaralhamento de alternativas
+   Prof. Pedro Ivo Brasil
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  var historicoSessao = {}; // { idAtividade: { n1: [], n2: [], n3: [] } }
+
+  function embaralhar(arr) {
+    var copia = arr.slice();
+    for (var i = copia.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copia[i];
+      copia[i] = copia[j];
+      copia[j] = tmp;
+    }
+    return copia;
+  }
+
+  function sortearIndices(idAtiv, chaveNivel, totalItens, qtd) {
+    if (!historicoSessao[idAtiv]) {
+      historicoSessao[idAtiv] = { nivel1: [], nivel2: [], nivel3: [] };
+    }
+    var usados = historicoSessao[idAtiv][chaveNivel] || [];
+    var disponiveis = [];
+    for (var i = 0; i < totalItens; i++) {
+      if (usados.indexOf(i) === -1) disponiveis.push(i);
+    }
+
+    var escolhidos = [];
+    if (disponiveis.length >= qtd) {
+      escolhidos = embaralhar(disponiveis).slice(0, qtd);
+      historicoSessao[idAtiv][chaveNivel] = usados.concat(escolhidos);
+    } else {
+      // Usa todos os restantes e reinicia o ciclo sem repetir na mesma rodada
+      escolhidos = embaralhar(disponiveis);
+      var faltam = qtd - escolhidos.length;
+      var poolNovo = [];
+      for (var k = 0; k < totalItens; k++) {
+        if (escolhidos.indexOf(k) === -1) poolNovo.push(k);
+      }
+      var extras = embaralhar(poolNovo).slice(0, faltam);
+      escolhidos = escolhidos.concat(extras);
+      historicoSessao[idAtiv][chaveNivel] = extras.slice();
+    }
+    return escolhidos;
+  }
+
+  function montarRodada(idAtiv, banco) {
+    var n1Idx = sortearIndices(idAtiv, 'nivel1', banco.nivel1.length, 3);
+    var n2Idx = sortearIndices(idAtiv, 'nivel2', banco.nivel2.length, 3);
+    var n3Idx = sortearIndices(idAtiv, 'nivel3', banco.nivel3.length, 2);
+
+    var lista = [];
+    n1Idx.forEach(function (i) { lista.push({ nivel: 1, item: banco.nivel1[i] }); });
+    n2Idx.forEach(function (i) { lista.push({ nivel: 2, item: banco.nivel2[i] }); });
+    n3Idx.forEach(function (i) { lista.push({ nivel: 3, item: banco.nivel3[i] }); });
+
+    return lista.map(function (entry) {
+      var q = entry.item;
+      var ordem = embaralhar([0, 1, 2, 3]);
+      var novasOpcoes = ordem.map(function (idx) { return q.opcoes[idx]; });
+      var novaCorreta = ordem.indexOf(q.correta);
+      return {
+        nivel: entry.nivel,
+        enunciado: q.enunciado,
+        opcoes: novasOpcoes,
+        correta: novaCorreta,
+        explicacao: q.explicacao,
+        visual: q.visual || null
+      };
+    });
+  }
+
+  function rotuloNivel(n) {
+    if (n === 1) return { pts: 100 };
+    if (n === 2) return { pts: 150 };
+    return { pts: 200 };
+  }
+
+  function montar(cfg) {
+    var container = typeof cfg.containerId === 'string' ? document.getElementById(cfg.containerId) : cfg.containerId;
+    if (!container || !cfg.banco) return null;
+
+    var state = {
+      rodada: montarRodada(cfg.idAtividade, cfg.banco),
+      indice: 0,
+      pontos: 0,
+      acertos: 0,
+      combo: 0,
+      respondida: false
+    };
+
+    function atualizarTop5() {
+      if (cfg.top5ContainerId && window.CMAT_PERFIL) {
+        window.CMAT_PERFIL.renderizarTop5(cfg.top5ContainerId, cfg.idAtividade, {
+          titulo: cfg.tituloTop5 || cfg.titulo,
+          tema: cfg.tema || 'claro'
+        });
+      }
+    }
+
+    function renderQuestao() {
+      var q = state.rodada[state.indice];
+      var infoNiv = rotuloNivel(q.nivel);
+      var pct = ((state.indice) / state.rodada.length) * 100;
+      var letras = ['A', 'B', 'C', 'D'];
+
+      if (typeof cfg.onQuestao === 'function') {
+        cfg.onQuestao(q, state.indice);
+      }
+
+      var opHtml = q.opcoes.map(function (op, idx) {
+        return '<button type="button" class="desafio-op-btn" data-idx="' + idx + '">' +
+          '<span class="desafio-op-letra">' + letras[idx] + '</span>' +
+          '<span>' + op + '</span>' +
+        '</button>';
+      }).join('');
+
+      container.innerHTML =
+        '<div class="desafio-wrap">' +
+          '<div class="desafio-topo">' +
+            '<span class="kicker" style="margin:0;">Desafio • Questão ' + (state.indice + 1) + ' de ' + state.rodada.length + '</span>' +
+            '<span style="font-size:0.78rem; font-weight:800; color:var(--text-sec);">' + state.pontos + ' pts' + (state.combo >= 2 ? ' • 🔥 ' + state.combo + 'x' : '') + '</span>' +
+          '</div>' +
+          '<div class="desafio-progresso-bar"><div class="desafio-progresso-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="desafio-enunciado">' + q.enunciado + '</div>' +
+          '<div class="desafio-opcoes">' + opHtml + '</div>' +
+          '<div id="cmat-des-fb" class="desafio-feedback"></div>' +
+          '<div style="display:flex; justify-content:flex-end;">' +
+            '<button id="cmat-des-prox" type="button" class="btn btn-blue btn-sm" style="display:none;">' +
+              (state.indice + 1 < state.rodada.length ? 'Próxima Questão →' : 'Ver Resultado e Ranking →') +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      state.respondida = false;
+      var botoes = container.querySelectorAll('.desafio-op-btn');
+      var fb = document.getElementById('cmat-des-fb');
+      var btnProx = document.getElementById('cmat-des-prox');
+
+      botoes.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (state.respondida) return;
+          state.respondida = true;
+          var esc = parseInt(btn.getAttribute('data-idx'), 10);
+          var acertou = (esc === q.correta);
+
+          botoes.forEach(function (b, bi) {
+            b.disabled = true;
+            if (bi === q.correta) b.classList.add('correta');
+            else if (bi === esc && !acertou) b.classList.add('errada');
+          });
+
+          if (acertou) {
+            state.acertos += 1;
+            state.combo += 1;
+            var ganho = infoNiv.pts + 25 * (state.combo - 1);
+            state.pontos += ganho;
+            fb.className = 'desafio-feedback ok';
+            fb.innerHTML = '<strong>Correto! (+' + ganho + ' pts)</strong> ' + q.explicacao;
+          } else {
+            state.combo = 0;
+            fb.className = 'desafio-feedback erro';
+            fb.innerHTML = '<strong>Quase!</strong> ' + q.explicacao;
+          }
+          if (btnProx) btnProx.style.display = 'inline-flex';
+        });
+      });
+
+      if (btnProx) {
+        btnProx.addEventListener('click', function () {
+          state.indice += 1;
+          if (state.indice < state.rodada.length) renderQuestao();
+          else renderFim();
+        });
+      }
+    }
+
+    function renderFim() {
+      var resPerfil = window.CMAT_PERFIL
+        ? window.CMAT_PERFIL.registrarPontuacao(cfg.idAtividade, {
+            acertos: state.acertos,
+            total: state.rodada.length,
+            pontos: state.pontos
+          })
+        : { estrelas: 0, desbloqueios: [] };
+
+      var estHtml = '';
+      for (var i = 0; i < 3; i++) {
+        estHtml += i < resPerfil.estrelas ? '⭐' : '☆';
+      }
+
+      var perfil = window.CMAT_PERFIL ? window.CMAT_PERFIL.carregarPerfil() : null;
+      var codinome = window.CMAT_PERFIL ? window.CMAT_PERFIL.getCodinome(perfil) : 'Aluno';
+      var avHtml = window.CMAT_PERFIL ? window.CMAT_PERFIL.svgAvatar(perfil.skin, perfil.cor, 36) : '';
+      var desbHtml = (resPerfil.desbloqueios && resPerfil.desbloqueios.length)
+        ? '<div class="exemplo-box" style="margin:0; text-align:left;"><strong>Nova skin desbloqueada:</strong> ' + resPerfil.desbloqueios.join(', ') + '! Confira no seu perfil no topo.</div>'
+        : '';
+
+      container.innerHTML =
+        '<div class="desafio-wrap">' +
+          '<div class="desafio-resumo">' +
+            '<div style="display:flex; align-items:center; justify-content:center; gap:0.55rem;">' +
+              '<span class="btn-perfil-avatar" style="width:38px; height:38px;">' + avHtml + '</span>' +
+              '<strong style="font-size:0.96rem;">' + codinome + '</strong>' +
+            '</div>' +
+            '<div class="desafio-estrelas-row">' + estHtml + '</div>' +
+            '<div style="font-size:1.18rem; font-weight:900; color:var(--blue);">' + state.acertos + ' / ' + state.rodada.length + ' acertos • ' + state.pontos + ' pontos</div>' +
+            desbHtml +
+            '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem; margin-top:0.25rem;">' +
+              '<button id="cmat-des-nova" type="button" class="btn btn-blue btn-sm">Nova Rodada!</button>' +
+              '<button id="cmat-des-perfil" type="button" class="btn btn-outline btn-sm">Personalizar Perfil</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      atualizarTop5();
+
+      var btnNova = document.getElementById('cmat-des-nova');
+      var btnPerf = document.getElementById('cmat-des-perfil');
+      if (btnNova) {
+        btnNova.addEventListener('click', function () {
+          state.rodada = montarRodada(cfg.idAtividade, cfg.banco);
+          state.indice = 0;
+          state.pontos = 0;
+          state.acertos = 0;
+          state.combo = 0;
+          renderQuestao();
+        });
+      }
+      if (btnPerf && window.CMAT_PERFIL) {
+        btnPerf.addEventListener('click', window.CMAT_PERFIL.abrirModalPerfil);
+      }
+    }
+
+    atualizarTop5();
+    renderQuestao();
+
+    return {
+      reiniciar: function () {
+        state.rodada = montarRodada(cfg.idAtividade, cfg.banco);
+        state.indice = 0;
+        state.pontos = 0;
+        state.acertos = 0;
+        state.combo = 0;
+        renderQuestao();
+      }
+    };
+  }
+
+  window.CMAT_DESAFIO = {
+    montarRodada: montarRodada,
+    montar: montar
+  };
+})();

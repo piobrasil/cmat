@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Revisão &amp; Desafios • Capítulo 2 (Números reais e potenciação)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-2/revisao-cap-02.html">
 
@@ -71,8 +72,30 @@
 
         <section>
           <div class="arena-secao-titulo">
-            <h2>Arena Kahoot! • 45 Questões (10 / 15 / 20)</h2>
-            <span class="arena-selo">3 Fases Progressivas</span>
+            <h2>Jogo do Capítulo 2 • Corrida de Portais (2D)</h2>
+            <span class="arena-selo">Arcade 2D</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="base-card">
+              <div>
+                <span class="fase-tag ciano">Arcade Matemático</span>
+                <h3 class="fase-titulo">Corrida de Portais: Números Reais &amp; Potências</h3>
+                <p class="fase-desc">Escolha seu personagem no perfil do topo e pilote pelas 3 faixas atravessando o portal correto em Reais, Potenciação e Notação Científica.</p>
+                <div id="rev-cap02-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                <a href="jogo-cap-02.html" class="btn-arena ciano" style="flex:1;">Abrir Corrida de Portais →</a>
+              </div>
+            </div>
+
+            <div id="rev-cap02-top5"></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="arena-secao-titulo">
+            <h2>Arena Kahoot!</h2>
           </div>
 
           <div class="grid-3">
@@ -80,7 +103,7 @@
               <div>
                 <span class="fase-tag ouro">Fase 1 • Em Sala</span>
                 <h3 class="fase-titulo">Em Sala (10 questões)</h3>
-                <p class="fase-desc">Fechamento rápido do capítulo com pontuação dobrada nas 3 questões finais. Acesso exclusivo do professor para iniciar na projeção.</p>
+                <p class="fase-desc">Fechamento do capítulo. Acesso exclusivo do professor para iniciar na projeção.</p>
               </div>
               <button id="btn-kahoot-sala" type="button" class="btn-arena ouro">Iniciar Jogo em Sala (Acesso do Professor)</button>
             </div>
@@ -91,7 +114,7 @@
                 <h3 class="fase-titulo">Assíncrona (15 questões)</h3>
                 <p class="fase-desc">Revisão intermediária disponível desde o início para praticar em casa, no celular ou no computador, consolidando os conceitos do Capítulo 2.</p>
               </div>
-              <a href="https://kahoot.it/" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Desafio de 15 Questões</a>
+              <a href="https://create.kahoot.it/share/cmat-9ef-l02-c02-k2-treino-15q/54cb518e-1c07-422a-8085-1fb9491cb660" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Desafio de 15 Questões</a>
             </div>
 
             <div class="fase-card esmeralda">
@@ -100,7 +123,7 @@
                 <h3 class="fase-titulo">Aprofundamento (20 questões)</h3>
                 <p class="fase-desc">Revisão completa disponível desde o início, voltada para as provas internas e para as Avaliações Nacionais.</p>
               </div>
-              <a href="https://kahoot.it/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Abrir Desafio de 20 Questões</a>
+              <a href="https://create.kahoot.it/share/cmat-9ef-l02-c02-k3-desafio-20q/5463cdd2-7251-473a-9205-8c83c569d262" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Abrir Desafio de 20 Questões</a>
             </div>
           </div>
         </section>
@@ -127,8 +150,8 @@
                   <button type="button" class="btn-copiar-roteiro" data-texto="Explique as relações entre os conjuntos ℕ, ℤ, ℚ, 𝕀 e ℝ, dando exemplos de decimais exatos, dízimas periódicas e irracionais localizados na reta real.">Copiar</button>
                 </div>
                 <div class="roteiro-item">
-                  <span>“Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5²)³ e 5^(2³).”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5²)³ e 5^(2³).">Copiar</button>
+                  <span>“Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5<sup>2</sup>)<sup>3</sup> e 5<sup>2<sup>3</sup></sup>.”</span>
+                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5²)³ e 5 elevado a 2³.">Copiar</button>
                 </div>
                 <div class="roteiro-item">
                   <span>“Elabore 3 problemas inéditos envolvendo notação científica (números muito grandes e muito pequenos) e as quatro operações com potências de base 10 para revisão antes da avaliação.”</span>
@@ -173,7 +196,7 @@
         <div id="sucesso-senha" class="msg-sucesso">
           <strong>Acesso liberado!</strong> Redirecionando para o Kahoot! em nova aba.<br />
           <span style="font-size: 0.78rem; color: #a7f3d0;">Se o navegador bloquear a abertura automática, utilize o botão abaixo:</span><br />
-          <a id="link-contingencia-kahoot" href="#" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">
+          <a id="link-contingencia-kahoot" data-url="https://create.kahoot.it/share/cmat-9ef-l02-c02-k1-sala-10q/57f7c328-99e2-4521-8030-3ed2e7cbfbad" href="https://create.kahoot.it/share/cmat-9ef-l02-c02-k1-sala-10q/57f7c328-99e2-4521-8030-3ed2e7cbfbad" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">
             Abrir Jogo no Kahoot! ↗
           </a>
         </div>
@@ -212,5 +235,27 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script>
+    (function () {
+      function atualizarCardJogo() {
+        if (!window.CMAT_PERFIL) return;
+        window.CMAT_PERFIL.renderizarTop5('rev-cap02-top5', 'jogo-cap-02', {
+          titulo: 'Corrida de Portais (Cap. 2)',
+          tema: 'escuro'
+        });
+        var elProg = document.getElementById('rev-cap02-progresso');
+        if (elProg) {
+          var p = window.CMAT_PERFIL.carregarPerfil();
+          var reg = p.progresso && p.progresso['jogo-cap-02'];
+          elProg.textContent = reg
+            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' portais • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
+            : 'Seu perfil ainda não registrou partida neste jogo.';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', atualizarCardJogo);
+      document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
+    })();
+  </script>
 </body>
 </html>

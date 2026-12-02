@@ -1774,14 +1774,15 @@ a.nav-item {
 }
 
 .link-mod.revisao {
-  background-color: #0f172a;
-  border-color: #334155;
-  color: #f8fafc;
+  background-color: var(--bg-page);
+  border-color: var(--border);
+  color: var(--text-main);
 }
 
 .link-mod.revisao:hover {
-  border-color: #22d3ee;
-  color: #67e8f9;
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
 }
 
 .tag-habilidade {

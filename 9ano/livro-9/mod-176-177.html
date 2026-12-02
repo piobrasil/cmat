@@ -1,0 +1,269 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Volume dos prismas (Livro 9 • Grupo 12 • Módulos 176 e 177)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-9/mod-176-177.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 9</span><span>›</span><strong>Módulos 176–177</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 9 • Grupo 12</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 23 — Volume</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 9 • Grupo 12 • Módulos 176 e 177</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Volume dos prismas</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Empilhamento de cubos unitários, fórmula geral dos prismas retos (<span class="m-var">V</span> = <span class="m-var">A</span><sub>base</sub> · <span class="m-var">h</span>) para diversas bases poligonais e conversão entre volume e capacidade em litros.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Medindo o Espaço 3D</span>
+              <h2 class="card-title">Fórmula Geral dos Prismas Retos</h2>
+              <p class="text-sec">Em um prisma reto (arestas laterais perpendiculares às bases), imaginar o volume como camadas iguais empilhadas da base até a altura <span class="m-var">h</span> leva à regra universal:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <span><span class="m-var">V</span><sub>prisma</sub> = <span class="m-var">A</span><sub>base</sub> · <span class="m-var">h</span></span>
+                </div>
+                <div class="formula-nota">Qualquer que seja o polígono da base, basta calcular sua área no plano (Cap. 22) e multiplicar pela altura <span class="m-var">h</span> do prisma!</div>
+              </div>
+              <div class="table-wrap">
+                <table class="cmat-table">
+                  <thead>
+                    <tr><th>Tipo de Base</th><th>Área da Base (<span class="m-var">A</span><sub>base</sub>)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Retângulo / Cubo</td><td><span class="m-var">a · b</span> &nbsp;(no cubo: <span class="m-var">V</span> = <span class="m-var">a</span><sup>3</sup>)</td></tr>
+                    <tr><td>Triângulo / Equilátero</td><td>(<span class="m-var">b · h</span><sub>tri</sub>)/2 &nbsp;ou&nbsp; (<span class="m-var">ℓ</span><sup>2</sup>√3)/4</td></tr>
+                    <tr><td>Losango</td><td>(<span class="m-var">D · d</span>)/2</td></tr>
+                    <tr><td>Hexágono regular</td><td>6 · (<span class="m-var">ℓ</span><sup>2</sup>√3)/4 = (3<span class="m-var">ℓ</span><sup>2</sup>√3)/2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Volume × Capacidade</span>
+              <h2 class="card-title">Conversões para Litros e Mililitros</h2>
+              <p class="text-sec">Em problemas de piscinas, aquários e embalagens, transformamos o volume geométrico (em cm<sup>3</sup>, dm<sup>3</sup> ou m<sup>3</sup>) em litros:</p>
+              <div class="formula-box" style="border-left-color:var(--green);">
+                <div style="font-size:0.93rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>1 dm<sup>3</sup> = 1 L</strong> &nbsp;(um cubo de 10 cm de aresta comporta 1 litro!)</div>
+                  <div>• <strong>1 m<sup>3</sup> = 1 000 L</strong> &nbsp;(multiplique m<sup>3</sup> por 1 000 para obter litros)</div>
+                  <div>• <strong>1 000 cm<sup>3</sup> = 1 L</strong> &nbsp;(logo, <strong>1 cm<sup>3</sup> = 1 mL</strong>; divida cm<sup>3</sup> por 1 000)</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Armadilha clássica:</strong> se uma dimensão estiver em <strong>metros</strong> e outra em <strong>centímetros</strong>, converta todas para a <strong>mesma unidade</strong> antes de calcular o volume!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Capacidade de uma Piscina em Prisma Hexagonal Regular</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              A piscina de um clube tem a forma de um prisma reto de base <strong>hexagonal regular</strong>, cujo lado da base mede <strong>4 m</strong> e cuja profundidade é de <strong>2 m</strong>. Adotando <strong>√3 ≈ 1,73</strong> e sabendo que <strong>1 m<sup>3</sup> = 1 000 L</strong>, quantos litros de água cabem nessa piscina totalmente cheia?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Calcular a área da base hexagonal (<span class="m-var">A</span><sub>base</sub>):</strong><br/>Um hexágono regular equivale a 6 triângulos equiláteros de lado 4 m:<br/><span class="m-var">A</span><sub>base</sub> = 6 · (4<sup>2</sup> · √3) / 4 = 6 · 4 · √3 = 24√3 m<sup>2</sup>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Aproximar <span class="m-var">A</span><sub>base</sub> com √3 = 1,73:</strong><br/><span class="m-var">A</span><sub>base</sub> ≈ 24 · 1,73 = <strong>41,52 m<sup>2</sup></strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Multiplicar pela profundidade (<span class="m-var">h</span> = 2 m):</strong><br/><span class="m-var">V</span> = <span class="m-var">A</span><sub>base</sub> · <span class="m-var">h</span> ≈ 41,52 · 2 = <strong>83,04 m<sup>3</sup></strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Converter m<sup>3</sup> em litros (× 1 000):</strong><br/>Capacidade ≈ 83,04 · 1 000 = <strong style="color:var(--green);">83 040 litros</strong>!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 9 • Grupo 12 • Módulos 176 e 177</span>
+          <h2 class="card-title">Estação de Prismas Retos: Empilhamento por Camadas &amp; Capacidade</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">
+            Escolha o polígono da base, ajuste as dimensões e visualize como o volume resulta da soma de camadas sucessivas da área da base até a altura <strong><span class="m-var">h</span></strong>, com conversão imediata para litros.
+          </p>
+
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-pri-tipo ativo" data-tipo="retangular">Bloco Retangular</button>
+            <button type="button" class="btn btn-outline btn-sm btn-pri-tipo" data-tipo="triangular">Prisma Triangular (Equil.)</button>
+            <button type="button" class="btn btn-outline btn-sm btn-pri-tipo" data-tipo="hexagonal">Prisma Hexagonal Regular</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div id="pri-ctrl-ret">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Comprimento (<span class="m-var">a</span>)</span><span class="ctrl-val" id="val-pri-a">4</span></div>
+                  <input type="range" id="rng-pri-a" min="1" max="6" step="1" value="4" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--green);">Largura (<span class="m-var">b</span>)</span><span class="ctrl-val" id="val-pri-b">3</span></div>
+                  <input type="range" id="rng-pri-b" min="1" max="6" step="1" value="3" />
+                </div>
+              </div>
+
+              <div id="pri-ctrl-reg" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Lado da base (<span class="m-var">ℓ</span>)</span><span class="ctrl-val" id="val-pri-l">4</span></div>
+                  <input type="range" id="rng-pri-l" min="2" max="8" step="1" value="4" />
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header"><span style="color:var(--purple);">Altura (<span class="m-var">h</span>)</span><span class="ctrl-val purple" id="val-pri-h">3</span></div>
+                <input type="range" id="rng-pri-h" class="range-purple" min="1" max="6" step="1" value="3" />
+              </div>
+
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-pri-uni ativo" data-uni="m">Unidade: metros (m)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-pri-uni" data-uni="cm">Unidade: centímetros (cm)</button>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria do Prisma</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="pri-eq" style="font-size:0.96rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="pri-detalhes" style="font-size:0.82rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-volume-prismas" width="460" height="370" viewBox="0 0 460 370" style="max-width:100%; height:auto;" role="img" aria-label="Representação 3D em perspectiva de prisma reto com camadas empilhadas e grade de referência">
+                <rect x="12" y="12" width="436" height="346" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="pri-cena"></g>
+                <text x="438" y="349" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Base (<span class="m-var">A</span><sub>base</sub>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Camadas ao longo da altura <span class="m-var">h</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulos 176 e 177 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulos 176 e 177 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSetFQrw1kdFwBq6pYG4bz4zmEgqeLc9Arrueo9HRpLM-BN-BQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-volume-prismas.js"></script>
+</body>
+</html>

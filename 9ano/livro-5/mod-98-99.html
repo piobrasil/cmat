@@ -1,0 +1,256 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Problemas utilizando a tabela trigonométrica (Livro 5 • Grupo 6 • Módulos 98 e 99)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-98-99.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulos 98–99</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 6</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 12 — Relações trigonométricas no triângulo retângulo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 6 • Módulos 98 e 99</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Problemas utilizando a tabela trigonométrica</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Consulta à tabela trigonométrica de 1° a 89°, resolução de triângulos retângulos com aproximações decimais e medições indiretas com teodolito.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Uso da Tabela (1° a 89°)</span>
+              <h2 class="card-title">Lendo Valores Aproximados com Precisão</h2>
+              <p class="text-sec">Quando o ângulo não é notável (ex.: 23°, 38°, 52°), consultamos a tabela trigonométrica (4 casas decimais) e seguimos 3 passos:</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>1. <strong>Esboçar o triângulo retângulo</strong> e marcar o ângulo conhecido.</div>
+                  <div>2. <strong>Escolher a razão</strong> que liga o lado dado à incógnita (sen, cos ou tg).</div>
+                  <div>3. <strong>Substituir o valor da tabela</strong> e multiplicar/dividir mantendo a precisão pedida.</div>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Comportamento na tabela:</strong> de 1° a 89°, <strong>sen</strong> e <strong>tg crescem</strong> enquanto <strong>cos decresce</strong>; em 45°, sen(45°) = cos(45°) e tg(45°) = 1.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Medições Indiretas</span>
+              <h2 class="card-title">Altura do Teodolito e Ângulo de Visada</h2>
+              <p class="text-sec">Em medições de prédios, árvores ou torres usando um teodolito apoiado a uma altura <span class="m-var">h</span><sub>obs</sub> do chão:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md">
+                  <span class="m-var">H</span><sub>total</sub> = <span class="m-var">d</span> · tg(α) + <strong><span class="m-var">h</span><sub>obs</sub></strong>
+                </div>
+                <div class="formula-nota">A tangente calcula apenas o trecho <strong>acima da linha horizontal dos olhos</strong>!</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Não esqueça a altura do observador!</strong> Um erro clássico é calcular <span class="m-var">d</span> · tg(α) e esquecer de somar a altura do aparelho/pessoa.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Medindo a Altura de uma Torre</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um topógrafo com teodolito a <strong>1,60 m</strong> do solo, posicionado a <strong>40 m</strong> da base de uma torre, observa o topo sob um ângulo de elevação de <strong>35°</strong>. Dados da tabela: sen 35° ≈ 0,5736; cos 35° ≈ 0,8192; <strong>tg 35° ≈ 0,7002</strong>. Qual é a altura aproximada da torre?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Escolher a razão adequada:</strong><br/>Queremos o cateto oposto (<span class="m-var">Δh</span>) conhecendo o cateto adjacente (<span class="m-var">d</span> = 40 m) ⇒ usamos <strong>tg(35°)</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o desnível Δh acima do teodolito:</strong><br/>0,7002 = <span class="m-expr"><span class="frac"><span class="num">Δh</span><span class="den">40</span></span></span> ⇒ Δh = 40 · 0,7002 = <strong>28,008 m</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Somar a altura do teodolito (1,60 m):</strong><br/><span class="m-var">H</span> = 28,008 + 1,60 = 29,608 m.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta aproximada:</strong><br/>A torre tem aproximadamente <strong style="color:var(--green);">29,61 m</strong> de altura.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 5 • Grupo 6 • Módulos 98 e 99</span>
+          <h2 class="card-title">Estação Tabela Trigonométrica: Consulta 1°–89°, Teodolito &amp; Desafio</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">
+            Navegue pela tabela completa de 1° a 89° (ou faça busca inversa por valor decimal), opere um teodolito interativo ajustando distância e altura do observador e resolva os problemas práticos.
+          </p>
+
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-tt-estacao ativo" data-estacao="m1">1. Tabela Interativa (1°–89°)</button>
+            <button type="button" class="btn btn-outline btn-sm btn-tt-estacao" data-estacao="m2">2. Simulador de Teodolito</button>
+            <button type="button" class="btn btn-outline btn-sm btn-tt-estacao" data-estacao="m3">3. Desafio da Tabela</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div id="tt-painel-m1">
+                <div class="ctrl-group"><div class="ctrl-header"><span>Ângulo selecionado</span><span class="ctrl-val" id="val-tt-ang">35°</span></div><input type="range" id="rng-tt-ang" min="1" max="89" step="1" value="35" /></div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.65rem;">
+                  <select id="sel-tt-tipo" style="padding:0.4rem; border:1px solid var(--border); border-radius:var(--radius-sm); font-weight:700;">
+                    <option value="ang">Ângulo (°)</option>
+                    <option value="sen">sen ≈</option>
+                    <option value="cos">cos ≈</option>
+                    <option value="tg">tg ≈</option>
+                  </select>
+                  <input id="inp-tt-busca" type="text" class="ordem-input" style="width:110px;" placeholder="Ex.: 0,70" />
+                  <button type="button" id="btn-tt-buscar" class="btn btn-blue btn-sm">Localizar</button>
+                </div>
+                <div id="tt-m1-val" class="formula-box" style="margin:0 0 0.6rem; font-size:0.84rem;"></div>
+                <div id="tt-m1-tab" class="table-wrap" style="margin:0;"></div>
+              </div>
+
+              <div id="tt-painel-m2" style="display:none;">
+                <div class="ctrl-group"><div class="ctrl-header"><span>Distância horizontal <span class="m-var">d</span></span><span class="ctrl-val" id="val-tt-dist">30 m</span></div><input type="range" id="rng-tt-dist" min="10" max="60" step="2" value="30" /></div>
+                <div class="ctrl-group"><div class="ctrl-header"><span>Altura do observador <span class="m-var">h</span><sub>obs</sub></span><span class="ctrl-val" id="val-tt-obs">1,7 m</span></div><input type="range" id="rng-tt-obs" min="1.2" max="2.2" step="0.1" value="1.7" /></div>
+                <div class="ctrl-group"><div class="ctrl-header"><span style="color:var(--purple);">Ângulo de elevação α</span><span class="ctrl-val purple" id="val-tt-alpha">38°</span></div><input type="range" id="rng-tt-alpha" class="range-purple" min="12" max="72" step="1" value="38" /></div>
+                <div id="tt-m2-conta" class="telemetria-card" style="font-size:0.86rem; line-height:1.55;"></div>
+              </div>
+
+              <div id="tt-painel-m3" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+                  <span class="kicker" style="margin:0;">Desafio da Tabela</span>
+                  <span id="tt-d-placar" class="badge badge-green">Acertos: 0 / 4</span>
+                </div>
+                <div class="formula-box" style="margin:0 0 0.65rem;"><strong id="tt-d-eq" style="font-size:0.86rem;"></strong></div>
+                <p id="tt-d-perg" style="font-size:0.88rem; font-weight:700; margin-bottom:0.6rem;"></p>
+                <div id="tt-d-opcoes" style="display:flex; flex-direction:column; gap:0.42rem; margin-bottom:0.65rem;"></div>
+                <div id="tt-d-feed" style="display:none; margin-bottom:0.65rem;"></div>
+                <div style="display:flex; gap:0.5rem;">
+                  <button type="button" id="btn-tt-dica" class="btn btn-outline btn-sm">Ver Dica</button>
+                  <button type="button" id="btn-tt-prox" class="btn btn-blue btn-sm">Próximo Desafio →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-tabela-trig" width="420" height="348" viewBox="0 0 420 348" style="max-width:100%; height:auto;" role="img" aria-label="Triângulo em escala e simulador de teodolito">
+                <rect x="12" y="12" width="396" height="324" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="tt-cena"></g>
+                <text x="398" y="328" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulos 98 e 99 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulos 98 e 99 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSc0cTLREwQpzCch7pfXwxinVS79AOqfDCuB0Ey1Z6c1swpP0g/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-tabela-trig.js"></script>
+</body>
+</html>

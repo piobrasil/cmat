@@ -1,0 +1,211 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Estudo da circunferência e do círculo (Livro 7 • Grupo 9 • Módulo 133)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-133.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulo 133</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 9</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 17 — Circunferência e círculo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 9 • Módulo 133</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Estudo da circunferência e do círculo</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Diferença entre circunferência e círculo, elementos geométricos (raio, diâmetro, corda, arco) e posições relativas envolvendo retas e circunferências.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Conceitos &amp; Elementos</span>
+              <h2 class="card-title">Circunferência vs. Círculo</h2>
+              <div class="formula-box" style="margin-bottom:0.65rem;">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.36rem;">
+                  <div>• <strong>Circunferência:</strong> apenas o contorno; conjunto dos pontos <span class="m-var">P</span> tais que <span class="m-var">d</span>(<span class="m-var">P</span>, <span class="m-var">O</span>) = <span class="m-var">r</span> (tem comprimento).</div>
+                  <div>• <strong>Círculo:</strong> região interna + circunferência; <span class="m-var">d</span>(<span class="m-var">P</span>, <span class="m-var">O</span>) ≤ <span class="m-var">r</span> (tem área).</div>
+                  <div>• <strong>Corda:</strong> segmento com extremos na circunferência. O <strong>diâmetro (<span class="m-var">d</span> = 2<span class="m-var">r</span>)</strong> passa pelo centro e é a <strong>maior corda</strong> possível!</div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg width="360" height="172" viewBox="0 0 360 172" style="max-width:100%; height:auto;" role="img" aria-label="Elementos da circunferência: centro, raio, diâmetro, corda e arco">
+                  <rect x="4" y="4" width="352" height="164" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+                  <circle cx="155" cy="86" r="58" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"></circle>
+                  <!-- Diâmetro horizontal -->
+                  <line x1="97" y1="86" x2="213" y2="86" stroke="#7c3aed" stroke-width="2.2"></line>
+                  <!-- Raio -->
+                  <line x1="155" y1="86" x2="196" y2="45" stroke="#16a34a" stroke-width="2.4"></line>
+                  <!-- Corda -->
+                  <line x1="112" y1="47" x2="176" y2="32" stroke="#dc2626" stroke-width="2.2"></line>
+                  <!-- Centro -->
+                  <circle cx="155" cy="86" r="3.8" fill="#0f172a"></circle>
+                  <text x="148" y="100" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">O</text>
+                  <text x="186" y="64" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#15803d">raio (r)</text>
+                  <text x="180" y="99" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#6d28d9">diâmetro (2r)</text>
+                  <text x="136" y="34" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#dc2626">corda</text>
+                  <!-- Legenda lateral -->
+                  <text x="236" y="62" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">Contorno: circunferência</text>
+                  <text x="236" y="80" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#475569">Interior: círculo</text>
+                  <text x="236" y="98" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#475569">Maior corda = 2r</text>
+                  <text x="348" y="160" text-anchor="end" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Posições Relativas</span>
+              <h2 class="card-title">Retas e Duas Circunferências</h2>
+              <div class="formula-box" style="border-left-color:var(--purple); margin-bottom:0.75rem;">
+                <div style="font-size:0.88rem; display:flex; flex-direction:column; gap:0.36rem;">
+                  <div><strong>Reta e circunferência (distância <span class="m-var">d</span> ao centro):</strong></div>
+                  <div>• <strong>Externa (<span class="m-var">d</span> &gt; <span class="m-var">r</span>):</strong> 0 pontos em comum.</div>
+                  <div>• <strong>Tangente (<span class="m-var">d</span> = <span class="m-var">r</span>):</strong> 1 ponto; a tangente é <strong>perpendicular ao raio (90°)</strong> no ponto de tangência! E duas tangentes de <span class="m-var">P</span> externo têm medidas iguais (<strong><span class="m-var">PA</span> = <span class="m-var">PB</span></strong>).</div>
+                  <div>• <strong>Secante (<span class="m-var">d</span> &lt; <span class="m-var">r</span>):</strong> 2 pontos em comum.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual" style="margin:0;">
+                <strong>Duas circunferências de raios <span class="m-var">R</span> &gt; <span class="m-var">r</span> e centros a distância <span class="m-var">d</span>:</strong><br/>
+                • Exteriores: <span class="m-var">d</span> &gt; <span class="m-var">R</span> + <span class="m-var">r</span> &nbsp;|&nbsp; Tangentes externas: <span class="m-var">d</span> = <span class="m-var">R</span> + <span class="m-var">r</span><br/>
+                • Secantes: <span class="m-var">R</span> − <span class="m-var">r</span> &lt; <span class="m-var">d</span> &lt; <span class="m-var">R</span> + <span class="m-var">r</span> &nbsp;|&nbsp; Tangentes internas: <span class="m-var">d</span> = <span class="m-var">R</span> − <span class="m-var">r</span><br/>
+                • Internas: <span class="m-var">d</span> &lt; <span class="m-var">R</span> − <span class="m-var">r</span> &nbsp;|&nbsp; Concêntricas: <span class="m-var">d</span> = 0.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Posição Relativa e Segmento Tangente com Pitágoras</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Duas circunferências têm raios <span class="m-var">R</span> = 7 cm e <span class="m-var">r</span> = 4 cm. Classifique sua posição quando a distância entre os centros for <span class="m-var">d</span> = 3 cm e quando for <span class="m-var">d</span> = 11 cm. Em seguida, calcule o comprimento do segmento tangente <span class="m-var">PT</span> traçado a uma circunferência de raio 5 cm a partir de um ponto <span class="m-var">P</span> distante 13 cm do centro.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Comparar <span class="m-var">d</span> com <span class="m-var">R</span> + <span class="m-var">r</span> e <span class="m-var">R</span> − <span class="m-var">r</span>:</strong><br/>Temos <span class="m-var">R</span> + <span class="m-var">r</span> = 7 + 4 = 11 cm e <span class="m-var">R</span> − <span class="m-var">r</span> = 7 − 4 = 3 cm.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Classificar os dois casos:</strong><br/>• Para <span class="m-var">d</span> = 3 cm = <span class="m-var">R</span> − <span class="m-var">r</span> ⇒ <strong>tangentes internas</strong>.<br/>• Para <span class="m-var">d</span> = 11 cm = <span class="m-var">R</span> + <span class="m-var">r</span> ⇒ <strong>tangentes externas</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar o ângulo de 90° no ponto de tangência <span class="m-var">T</span>:</strong><br/>O triângulo <span class="m-var">OTP</span> é retângulo em <span class="m-var">T</span>, com hipotenusa <span class="m-var">OP</span> = 13 cm e cateto <span class="m-var">OT</span> = 5 cm.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular <span class="m-var">PT</span> por Pitágoras:</strong><br/><strong style="color:var(--green);">13<sup>2</sup> = 5<sup>2</sup> + <span class="m-var">PT</span><sup>2</sup> ⇒ 169 = 25 + <span class="m-var">PT</span><sup>2</sup> ⇒ <span class="m-var">PT</span><sup>2</sup> = 144 ⇒ <span class="m-var">PT</span> = 12 cm!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulo 133 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulo 133 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfMIeiYedS6T-DcfG0Mq_toIvwUt2WhYUu2W1QHKHGl1DthHQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

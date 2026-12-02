@@ -1,0 +1,217 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Função quadrática (Livro 6 • Grupo 7 • Módulos 110 e 111)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-6/mod-110-111.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 6</span><span>›</span><strong>Módulos 110–111</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 6 • Grupo 7</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 14 — Função polinomial do 2º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 6 • Grupo 7 • Módulos 110 e 111</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Função quadrática</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Definição da função polinomial do 2º grau <span class="m-var">y</span> = <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span> (<span class="m-var">a</span> ≠ 0), identificação rigorosa dos coeficientes <span class="m-var">a</span>, <span class="m-var">b</span> e <span class="m-var">c</span>, cálculo de valores numéricos <span class="m-var">f</span>(<span class="m-var">x</span>) e modelagem de áreas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Forma Geral e Coeficientes</span>
+              <h2 class="card-title">O Que Caracteriza uma Função do 2º Grau?</h2>
+              <p class="text-sec">É toda função real que pode ser reduzida à forma:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg" style="flex-wrap:wrap; gap:0.45rem;">
+                  <strong><span class="m-var">f</span>(<span class="m-var">x</span>) = <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span></strong> &nbsp;&nbsp;(com <span class="m-var">a</span>, <span class="m-var">b</span>, <span class="m-var">c</span> ∈ ℝ e <strong><span class="m-var">a</span> ≠ 0</strong>)
+                </div>
+                <div class="formula-nota">
+                  • <strong><span class="m-var">a</span></strong> multiplica <span class="m-var">x</span><sup>2</sup> (nunca pode ser zero!).<br/>
+                  • <strong><span class="m-var">b</span></strong> multiplica <span class="m-var">x</span> (pode ser zero).<br/>
+                  • <strong><span class="m-var">c</span></strong> é o termo independente (valor de <span class="m-var">f</span>(0)).
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Cuidado com expressões disfarçadas:</strong> em <span class="m-var">y</span> = (<span class="m-var">x</span> + 2)<sup>2</sup> − <span class="m-var">x</span><sup>2</sup> = 4<span class="m-var">x</span> + 4, o termo <span class="m-var">x</span><sup>2</sup> se anula! Como <span class="m-var">a</span> = 0, ela é do <strong>1º grau</strong>, e não quadrática.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Leitura Rápida &amp; Modelagem</span>
+              <h2 class="card-title">Identificando <span class="m-var">a</span>, <span class="m-var">b</span> e <span class="m-var">c</span> Sem Erro de Sinal</h2>
+              <p class="text-sec" style="margin-bottom:0.65rem;">Observe os coeficientes mesmo quando a função está fora de ordem ou incompleta:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Função</th>
+                      <th><span class="m-var">a</span></th>
+                      <th><span class="m-var">b</span></th>
+                      <th><span class="m-var">c</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="m-var">y</span> = −3<span class="m-var">x</span><sup>2</sup> + 4<span class="m-var">x</span> − 2</td>
+                      <td><strong>−3</strong></td>
+                      <td><strong>4</strong></td>
+                      <td><strong>−2</strong></td>
+                    </tr>
+                    <tr>
+                      <td><span class="m-var">y</span> = 5 − <span class="m-var">x</span><sup>2</sup></td>
+                      <td><strong>−1</strong></td>
+                      <td><strong>0</strong></td>
+                      <td><strong>5</strong></td>
+                    </tr>
+                    <tr>
+                      <td><span class="m-var">y</span> = <span class="m-var">x</span>(<span class="m-var">x</span> + 2) = <span class="m-var">x</span><sup>2</sup> + 2<span class="m-var">x</span></td>
+                      <td><strong>1</strong></td>
+                      <td><strong>2</strong></td>
+                      <td><strong>0</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="exemplo-box" style="margin-top:0.75rem; margin-bottom:0;">
+                <strong>Ponte geométrica:</strong> um retângulo de lados <span class="m-var">x</span> e (<span class="m-var">x</span> + 2) possui área <span class="m-var">A</span>(<span class="m-var">x</span>) = <span class="m-var">x</span>(<span class="m-var">x</span> + 2) = <strong><span class="m-var">x</span><sup>2</sup> + 2<span class="m-var">x</span></strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Calculando <span class="m-var">f</span>(<span class="m-var">x</span>) Com Valores Negativos</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Dada a função quadrática <strong><span class="m-var">f</span>(<span class="m-var">x</span>) = −3<span class="m-var">x</span><sup>2</sup> + 4<span class="m-var">x</span> − 2</strong>, calcule o valor de <strong><span class="m-var">f</span>(−3) + <span class="m-var">f</span>(5)</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Substituir <span class="m-var">x</span> = −3 usando parênteses obrigatórios:</strong><br/><span class="m-var">f</span>(−3) = −3·(−3)<sup>2</sup> + 4·(−3) − 2. Atenção: (−3)<sup>2</sup> = +9!</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Finalizar o cálculo de <span class="m-var">f</span>(−3):</strong><br/><span class="m-var">f</span>(−3) = −3·9 − 12 − 2 = −27 − 12 − 2 = <strong>−41</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular <span class="m-var">f</span>(5):</strong><br/><span class="m-var">f</span>(5) = −3·5<sup>2</sup> + 4·5 − 2 = −3·25 + 20 − 2 = −75 + 18 = <strong>−57</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Somar os dois resultados:</strong><br/><span class="m-var">f</span>(−3) + <span class="m-var">f</span>(5) = −41 + (−57) = <strong style="color:var(--green);">−98</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 110 e 111 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 110 e 111 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSek0sCoeVxXXgQJ-feOcmW6q3H95pH0LMGcQgpA32eMRhdUgA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Propriedades e relações métricas de polígonos regulares inscritos na circunferência (Livro 7 • Grupo 9 • Módulos 136 e 137)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-136-137.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 136–137</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 9</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 17 — Circunferência e círculo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 9 • Módulos 136 e 137</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Propriedades e relações métricas de polígonos regulares inscritos na circunferência</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Dedução e aplicação das medidas do lado (<span class="m-var">l</span><sub><span class="m-var">n</span></sub>) e do apótema (<span class="m-var">a</span><sub><span class="m-var">n</span></sub>) em função do raio <span class="m-var">R</span> para o triângulo equilátero, o quadrado e o hexágono regular inscritos.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Tabela Oficial em Função de R</span>
+              <h2 class="card-title">Triângulo Equilátero, Quadrado e Hexágono Regular</h2>
+              <table style="width:100%; border-collapse:collapse; font-size:0.85rem; text-align:center; margin-bottom:0.75rem;">
+                <thead>
+                  <tr style="background:var(--bg-subtle);">
+                    <th style="padding:0.45rem; border:1px solid var(--border);">Polígono Inscrito</th>
+                    <th style="padding:0.45rem; border:1px solid var(--border);">Âng. Central</th>
+                    <th style="padding:0.45rem; border:1px solid var(--border);">Lado (<span class="m-var">l</span><sub><span class="m-var">n</span></sub>)</th>
+                    <th style="padding:0.45rem; border:1px solid var(--border);">Apótema (<span class="m-var">a</span><sub><span class="m-var">n</span></sub>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:700;">Triângulo Equilátero (<span class="m-var">n</span> = 3)</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border);">120°</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:800; color:var(--blue);"><span class="m-var">R</span>√3</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:800; color:var(--green);"><span class="m-var">R</span>/2</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:700;">Quadrado (<span class="m-var">n</span> = 4)</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border);">90°</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:800; color:var(--blue);"><span class="m-var">R</span>√2</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:800; color:var(--green);">(<span class="m-var">R</span>√2)/2</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:700;">Hexágono Regular (<span class="m-var">n</span> = 6)</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border);">60°</td>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:800; color:var(--blue);"><span class="m-var">R</span></td>
+                    <td style="padding:0.45rem; border:1px solid var(--border); font-weight:800; color:var(--green);">(<span class="m-var">R</span>√3)/2</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Curiosidade fundamental:</strong> no <strong>hexágono regular</strong> inscrito, os 6 triângulos centrais são equiláteros, por isso o lado é igual ao próprio raio (<strong><span class="m-var">l</span><sub>6</sub> = <span class="m-var">R</span></strong>)!
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Sem Decoreba: Triângulo Retângulo-Chave</span>
+              <h2 class="card-title">Como Deduzir Qualquer Fórmula</h2>
+              <p class="text-sec">Em todo polígono regular inscrito, o raio <span class="m-var">R</span> (hipotenusa), o apótema <span class="m-var">a</span><sub><span class="m-var">n</span></sub> e metade do lado <span class="m-var">l</span><sub><span class="m-var">n</span></sub>/2 formam um <strong>triângulo retângulo</strong> com ângulo central dividido ao meio (<span class="frac"><span class="num">180°</span><span class="den"><span class="m-var">n</span></span></span>):</p>
+              <div class="formula-box" style="border-left-color:var(--purple); margin-bottom:0.75rem;">
+                <div class="m-expr m-expr-md">
+                  <strong><span class="m-var">R</span><sup>2</sup> = (<span class="m-var">a</span><sub><span class="m-var">n</span></sub>)<sup>2</sup> + (<span class="frac"><span class="num"><span class="m-var">l</span><sub><span class="m-var">n</span></sub></span><span class="den">2</span></span>)<sup>2</sup></strong>
+                </div>
+                <div class="formula-nota">Com ângulos de 60°, 45° e 30° no vértice central, usamos Pitágoras ou seno/cosseno!</div>
+              </div>
+              <div class="alerta-conceitual" style="margin:0;">
+                <strong>Caminho inverso nas provas:</strong> se um quadrado de lado 6 cm está inscrito num círculo, fazemos 6 = <span class="m-var">R</span>√2 ⇒ <span class="m-var">R</span> = 6/√2 = <strong>3√2 cm</strong>!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Comparando os Três Polígonos em Uma Circunferência de Raio 8 cm</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Dada uma circunferência de raio <strong><span class="m-var">R</span> = 8 cm</strong>, determine as medidas do lado e do apótema do triângulo equilátero, do quadrado e do hexágono regular inscritos nela.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Triângulo equilátero inscrito (<span class="m-var">n</span> = 3):</strong><br/><span class="m-var">l</span><sub>3</sub> = <span class="m-var">R</span>√3 = <strong>8√3 cm</strong> &nbsp;|&nbsp; <span class="m-var">a</span><sub>3</sub> = <span class="m-var">R</span>/2 = 8/2 = <strong>4 cm</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Quadrado inscrito (<span class="m-var">n</span> = 4):</strong><br/><span class="m-var">l</span><sub>4</sub> = <span class="m-var">R</span>√2 = <strong>8√2 cm</strong> &nbsp;|&nbsp; <span class="m-var">a</span><sub>4</sub> = (<span class="m-var">R</span>√2)/2 = <strong>4√2 cm</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Hexágono regular inscrito (<span class="m-var">n</span> = 6):</strong><br/><span class="m-var">l</span><sub>6</sub> = <span class="m-var">R</span> = <strong>8 cm</strong> &nbsp;|&nbsp; <span class="m-var">a</span><sub>6</sub> = (<span class="m-var">R</span>√3)/2 = <strong>4√3 cm</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Padrão de crescimento:</strong><br/><strong style="color:var(--green);">À medida que <span class="m-var">n</span> aumenta (3 → 4 → 6), o lado diminui (8√3 &gt; 8√2 &gt; 8) e o apótema cresce (4 &lt; 4√2 &lt; 4√3), aproximando-se cada vez mais do raio R = 8 cm!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 7 • Grupo 9 • Módulos 136 e 137</span>
+          <h2 class="card-title">Estação Polígonos Regulares Inscritos</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Alterne entre o triângulo equilátero, o quadrado e o hexágono regular e varie o raio <strong><span class="m-var">R</span></strong> para visualizar o triângulo retângulo de dedução (<span class="m-var">R</span>, <span class="m-var">a</span><sub><span class="m-var">n</span></sub>, <span class="m-var">l</span><sub><span class="m-var">n</span></sub>/2) e acompanhar as medidas exatas.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Escolha o Polígono Inscrito</div>
+              <div class="model-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+                <button type="button" class="model-btn btn-pi-n ativo" data-n="3">Triângulo<span class="m-sub">n = 3</span></button>
+                <button type="button" class="model-btn btn-pi-n" data-n="4">Quadrado<span class="m-sub">n = 4</span></button>
+                <button type="button" class="model-btn btn-pi-n" data-n="6">Hexágono<span class="m-sub">n = 6</span></button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Raio da circunferência (<span class="m-var">R</span>)</span>
+                  <span class="ctrl-val purple" id="val-pi-r">6 cm</span>
+                </div>
+                <input type="range" id="rng-pi-r" class="range-purple" min="2" max="12" step="1" value="6" />
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--text-sec); margin:0.35rem 0 0.85rem; cursor:pointer;">
+                <input type="checkbox" id="chk-pi-tri" checked />
+                Destacar triângulo retângulo de dedução (R, aₙ, lₙ/2)
+              </label>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Relações Métricas Calculadas</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="pi-nome" style="font-size:0.98rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="pi-lado" style="font-size:0.85rem; color:var(--text-main);"></div>
+                <div id="pi-apot" style="font-size:0.85rem; color:var(--text-main);"></div>
+                <div id="pi-area" style="font-size:0.82rem; color:var(--text-sec); line-height:1.45;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-poligonos-inscritos" width="460" height="390" viewBox="0 0 460 390" style="max-width:100%; height:auto;" role="img" aria-label="Polígono regular inscrito com raio, apótema e lado em destaque">
+                <rect x="20" y="14" width="420" height="362" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="pi-desenho"></g>
+                <text x="430" y="366" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Polígono (<span class="m-var">l</span><sub><span class="m-var">n</span></sub>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Raio (<span class="m-var">R</span>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Apótema (<span class="m-var">a</span><sub><span class="m-var">n</span></sub>)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 136 e 137 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 136 e 137 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSf9B2ULGZY6x9Kc3tSeMiTocH89RbIiy1nwmvSnyuwszzrNDQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-poligonos-inscritos.js"></script>
+</body>
+</html>

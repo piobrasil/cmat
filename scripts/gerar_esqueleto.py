@@ -377,10 +377,11 @@ def html_chrome_topo(base: str, trilha_html: str, gaveta_titulo: str, gaveta_sub
   </aside>"""
 
 
-def html_chrome_base(incluir_modal_senha: bool = False) -> str:
+def html_chrome_base(incluir_modal_senha: bool = False, url_k1: str = "#") -> str:
     modal_senha = ""
     if incluir_modal_senha:
-        modal_senha = """  <!-- ==================== MODAL ESCURO: ACESSO RESTRITO AO PROFESSOR ==================== -->
+        k1_esc = html.escape(url_k1, quote=True)
+        modal_senha = f"""  <!-- ==================== MODAL ESCURO: ACESSO RESTRITO AO PROFESSOR ==================== -->
   <div id="modal-senha-fundo" class="modal-fundo">
     <div id="modal-senha-caixa" class="modal-caixa escuro" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-senha">
       <span class="fase-tag ouro">Acesso Restrito ao Professor</span>
@@ -400,7 +401,7 @@ def html_chrome_base(incluir_modal_senha: bool = False) -> str:
         <div id="sucesso-senha" class="msg-sucesso">
           <strong>Acesso liberado!</strong> Redirecionando para o Kahoot! em nova aba.<br />
           <span style="font-size: 0.78rem; color: #a7f3d0;">Se o navegador bloquear a abertura automática, utilize o botão abaixo:</span><br />
-          <a id="link-contingencia-kahoot" href="#" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">
+          <a id="link-contingencia-kahoot" data-url="{k1_esc}" href="{k1_esc}" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">
             Abrir Jogo no Kahoot! ↗
           </a>
         </div>
@@ -615,6 +616,24 @@ def gerar_html_revisao(livro, cap) -> str:
                     caderno_url = _row[3].strip()
                     break
 
+    k1_url = "#"
+    k2_url = "https://kahoot.it/"
+    k3_url = "https://kahoot.it/"
+    csv_kahoot = Path(__file__).resolve().parent.parent / "dados" / "CMAT — Planilha-Mestre de Links - 9º Ano — Kahoot!.csv"
+    if csv_kahoot.is_file():
+        import csv as _csv_k
+        prefixo_k = f'L{int(livro["numero"]):02d}-C{int(cap["numero"]):02d}-'
+        with open(csv_kahoot, encoding="utf-8") as _fk:
+            for _row in _csv_k.reader(_fk):
+                if _row and len(_row) > 3:
+                    cod = _row[0].strip()
+                    if cod == prefixo_k + "K1":
+                        k1_url = _row[3].strip()
+                    elif cod == prefixo_k + "K2":
+                        k2_url = _row[3].strip()
+                    elif cod == prefixo_k + "K3":
+                        k3_url = _row[3].strip()
+
     return f"""<!-- STATUS: ESQUELETO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -638,8 +657,7 @@ def gerar_html_revisao(livro, cap) -> str:
 
         <section>
           <div class="arena-secao-titulo">
-            <h2>Arena Kahoot! • 45 Questões (10 / 15 / 20)</h2>
-            <span class="arena-selo">3 Fases Progressivas</span>
+            <h2>Arena Kahoot!</h2>
           </div>
 
           <div class="grid-3">
@@ -647,7 +665,7 @@ def gerar_html_revisao(livro, cap) -> str:
               <div>
                 <span class="fase-tag ouro">Fase 1 • Em Sala</span>
                 <h3 class="fase-titulo">Em Sala (10 questões)</h3>
-                <p class="fase-desc">Fechamento rápido do capítulo com pontuação dobrada nas 3 questões finais. Acesso exclusivo do professor para iniciar na projeção.</p>
+                <p class="fase-desc">Fechamento do capítulo. Acesso exclusivo do professor para iniciar na projeção.</p>
               </div>
               <button id="btn-kahoot-sala" type="button" class="btn-arena ouro">Iniciar Jogo em Sala (Acesso do Professor)</button>
             </div>
@@ -658,7 +676,7 @@ def gerar_html_revisao(livro, cap) -> str:
                 <h3 class="fase-titulo">Assíncrona (15 questões)</h3>
                 <p class="fase-desc">Revisão intermediária disponível desde o início para praticar em casa, no celular ou no computador, consolidando os conceitos do Capítulo {cap["numero"]}.</p>
               </div>
-              <a href="https://kahoot.it/" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Desafio de 15 Questões</a>
+              <a href="{html.escape(k2_url, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Desafio de 15 Questões</a>
             </div>
 
             <div class="fase-card esmeralda">
@@ -667,7 +685,7 @@ def gerar_html_revisao(livro, cap) -> str:
                 <h3 class="fase-titulo">Aprofundamento (20 questões)</h3>
                 <p class="fase-desc">Revisão completa disponível desde o início, voltada para as provas internas e para as Avaliações Nacionais.</p>
               </div>
-              <a href="https://kahoot.it/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Abrir Desafio de 20 Questões</a>
+              <a href="{html.escape(k3_url, quote=True)}" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Abrir Desafio de 20 Questões</a>
             </div>
           </div>
         </section>
@@ -709,7 +727,7 @@ def gerar_html_revisao(livro, cap) -> str:
     </div>
   </main>
 
-{html_chrome_base(incluir_modal_senha=True)}
+{html_chrome_base(incluir_modal_senha=True, url_k1=k1_url)}
 
   <script src="{base}dados/estrutura-9ano.js"></script>
   <script src="{base}assets/js/cmat-core.js"></script>

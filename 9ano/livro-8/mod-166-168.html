@@ -1,0 +1,275 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Probabilidade (Livro 8 • Grupo 11 • Módulos 166 a 168)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-166-168.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 166–168</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 11</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 21 — Contagem e Probabilidade</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 11 • Módulos 166 a 168</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Probabilidade</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Espaço amostral (<span class="m-var">U</span>), evento (<span class="m-var">E</span>), cálculo da probabilidade <span class="m-var">P</span> = <span class="m-var">n</span>(<span class="m-var">E</span>)/<span class="m-var">n</span>(<span class="m-var">U</span>) em fração, decimal e porcentagem, eventos dependentes e independentes e probabilidade experimental.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Experimento Aleatório</span>
+              <h2 class="card-title">Espaço Amostral (<span class="m-var">U</span>) e Evento (<span class="m-var">E</span>)</h2>
+              <p class="text-sec">Em um experimento aleatório equiprovável (como um dado honesto), o <strong>espaço amostral <span class="m-var">U</span></strong> reúne todos os resultados possíveis, e o <strong>evento <span class="m-var">E</span></strong> é o subconjunto dos resultados favoráveis:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <strong><span class="m-var">P</span>(<span class="m-var">E</span>)</strong> = <span class="frac"><span class="num"><span class="m-var">n</span>(<span class="m-var">E</span>)</span><span class="den"><span class="m-var">n</span>(<span class="m-var">U</span>)</span></span>
+                </div>
+                <div class="formula-nota">Sempre 0 ≤ <span class="m-var">P</span>(<span class="m-var">E</span>) ≤ 1 (ou 0% a 100%). Pode ser expressa como fração irredutível, decimal ou porcentagem.</div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Conteúdo Digital (Jornada COC):</strong> ODA - Probabilidade
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Com ou Sem Reposição</span>
+              <h2 class="card-title">Eventos Independentes × Dependentes</h2>
+              <p class="text-sec">Ao realizar sorteios sucessivos, o modo como o primeiro resultado é tratado altera o espaço amostral do segundo:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Independentes (com reposição):</strong> a bola ou carta volta para o monte; as probabilidades da 2ª etapa permanecem idênticas.</div>
+                  <div>• <strong>Dependentes (sem reposição):</strong> o item retirado <strong>não volta</strong>; o total <span class="m-var">n</span>(<span class="m-var">U</span>) diminui em 1 e <span class="m-var">n</span>(<span class="m-var">E</span>) muda conforme a 1ª retirada.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção aos números primos:</strong> O número <strong>1 não é primo</strong>! E o número <strong>2 é o único primo par</strong>. Fique atento em sorteios de cartas, dados ou bolinhas numeradas.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Comparando Lançamento de 3 Moedas e Sorteio sem Reposição</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Uma urna contém <strong>4 bolas vermelhas</strong> e <strong>6 bolas azuis</strong>. Retira-se 1 bola azul e ela <strong>não é reposta</strong> na urna. Calcule a probabilidade de sortear uma bola vermelha no 1º sorteio (antes da retirada) e a nova probabilidade de sortear uma bola vermelha no 2º sorteio.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Analisar o 1º sorteio:</strong><br/>Total inicial: <span class="m-var">n</span>(<span class="m-var">U</span>) = 4 + 6 = <strong>10 bolas</strong>. Vermelhas: <span class="m-var">n</span>(<span class="m-var">E</span>) = 4.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular <span class="m-var">P</span><sub>1</sub>(vermelha):</strong><br/><span class="m-var">P</span><sub>1</sub> = <span class="m-expr m-expr-md"><span class="frac"><span class="num">4</span><span class="den">10</span></span></span> = <span class="m-expr m-expr-md"><span class="frac"><span class="num">2</span><span class="den">5</span></span></span> = <strong>40%</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Atualizar a urna após retirar 1 bola azul sem reposição:</strong><br/>Restam 4 vermelhas e 5 azuis ⇒ novo total <span class="m-var">n</span>(<span class="m-var">U</span>') = <strong>9 bolas</strong> (eventos dependentes).</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular <span class="m-var">P</span><sub>2</sub>(vermelha):</strong><br/><strong style="color:var(--green);"><span class="m-var">P</span><sub>2</sub> = <span class="m-expr m-expr-md"><span class="frac"><span class="num">4</span><span class="den">9</span></span></span> ≈ 44,4% (maior que os 40% iniciais!).</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 11 • Módulos 166 a 168</span>
+          <h2 class="card-title">Bancada de Probabilidade (Urna, 2 Dados e Simulador)</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Explore três experimentos fundamentais: sorteios na urna com ou sem reposição, o espaço amostral completo 6×6 de dois dados e a aproximação experimental da probabilidade teórica em milhares de lançamentos.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Experimento</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-sm btn-blue btn-pr-modo" data-modo="urna">Urna (Com/Sem Rep.)</button>
+                <button type="button" class="btn btn-sm btn-outline btn-pr-modo" data-modo="dados">Quadro 6×6 (2 Dados)</button>
+                <button type="button" class="btn btn-sm btn-outline btn-pr-modo" data-modo="simulador">Simulador de Dado</button>
+              </div>
+
+              <div id="painel-pr-urna">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--red);">Bolas vermelhas</span><span class="ctrl-val red" id="val-pr-verm">4</span></div>
+                  <input type="range" id="rng-pr-verm" class="range-red" min="1" max="8" step="1" value="4" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Bolas azuis</span><span class="ctrl-val" id="val-pr-azul">4</span></div>
+                  <input type="range" id="rng-pr-azul" min="1" max="8" step="1" value="4" />
+                </div>
+                <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--purple); margin:0.25rem 0 0.75rem; cursor:pointer;">
+                  <input type="checkbox" id="chk-pr-rep" />
+                  Devolver a bola sorteada (eventos independentes)
+                </label>
+                <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                  <button type="button" id="btn-pr-sortear" class="btn btn-sm btn-blue">Sortear Bola</button>
+                  <button type="button" id="btn-pr-reiniciar" class="btn btn-sm btn-outline">Reiniciar Urna</button>
+                </div>
+              </div>
+
+              <div id="painel-pr-dados" style="display:none;">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Filtrar Evento E</div>
+                <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                  <button type="button" class="btn btn-sm btn-blue btn-pr-filtro" data-filtro="prodPar">Produto Par</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pr-filtro" data-filtro="prodImpar">Produto Ímpar</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pr-filtro" data-filtro="prodPrimo">Produto Primo</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pr-filtro" data-filtro="soma7">Soma = 7</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pr-filtro" data-filtro="somaMaior9">Soma ≥ 9</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pr-filtro" data-filtro="iguais">Faces Iguais</button>
+                </div>
+              </div>
+
+              <div id="painel-pr-sim" style="display:none;">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Lançar Dado Honesto</div>
+                <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                  <button type="button" class="btn btn-sm btn-blue btn-pr-lancar" data-qtd="1">+1</button>
+                  <button type="button" class="btn btn-sm btn-blue btn-pr-lancar" data-qtd="10">+10</button>
+                  <button type="button" class="btn btn-sm btn-blue btn-pr-lancar" data-qtd="100">+100</button>
+                  <button type="button" class="btn btn-sm btn-blue btn-pr-lancar" data-qtd="1000">+1.000</button>
+                  <button type="button" id="btn-pr-zerar" class="btn btn-sm btn-outline">Zerar</button>
+                </div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Cálculo de P(E)</div>
+                <div id="pr-resultado" style="font-size:0.86rem; line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-probabilidade" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Bancada interativa de probabilidade">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="pr-desenho"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 166 a 168 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 166 a 168 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdPvLl4Y259JMChQOJ_Ux5HNdae-sjokdZk4c9puYhMmjfA6Q/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 21</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 21?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-21.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 21 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-probabilidade.js"></script>
+</body>
+</html>

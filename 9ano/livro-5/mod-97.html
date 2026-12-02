@@ -1,0 +1,256 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Outras razões trigonométricas: seno e cosseno (Livro 5 • Grupo 6 • Módulo 97)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-97.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulo 97</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 6</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 12 — Relações trigonométricas no triângulo retângulo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 6 • Módulo 97</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Outras razões trigonométricas: seno e cosseno</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Definições de seno, cosseno e tangente (SOH-CAH-TOA), relação entre ângulos complementares e identidade fundamental sen<sup>2</sup>(α) + cos<sup>2</sup>(α) = 1.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">As Três Razões Fundamentais</span>
+              <h2 class="card-title">Seno, Cosseno e Tangente (SOH-CAH-TOA)</h2>
+              <div class="formula-box">
+                <div style="font-size:0.92rem; display:flex; flex-direction:column; gap:0.5rem;">
+                  <div>• <strong style="color:var(--red);">sen(α)</strong> = <span class="m-expr"><span class="frac"><span class="num">Cateto Oposto</span><span class="den">Hipotenusa</span></span></span> &nbsp;(<strong>SOH</strong>)</div>
+                  <div>• <strong style="color:var(--green);">cos(α)</strong> = <span class="m-expr"><span class="frac"><span class="num">Cateto Adjacente</span><span class="den">Hipotenusa</span></span></span> &nbsp;(<strong>CAH</strong>)</div>
+                  <div>• <strong style="color:var(--purple);">tg(α)</strong> = <span class="m-expr"><span class="frac"><span class="num">Cateto Oposto</span><span class="den">Cateto Adjacente</span></span></span> = <span class="m-expr"><span class="frac"><span class="num">sen(α)</span><span class="den">cos(α)</span></span></span> &nbsp;(<strong>TOA</strong>)</div>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Limites naturais:</strong> como a hipotenusa é sempre o maior lado, para qualquer ângulo agudo α vale <strong>0 &lt; sen(α) &lt; 1</strong> e <strong>0 &lt; cos(α) &lt; 1</strong>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Propriedades Essenciais</span>
+              <h2 class="card-title">Ângulos Complementares e Relação Fundamental</h2>
+              <p class="text-sec">Se α e β são os dois ângulos agudos de um triângulo retângulo (α + β = 90°), o cateto oposto a α é o adjacente a β:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.91rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>sen(α) = cos(90° − α)</strong> &nbsp;e&nbsp; <strong>cos(α) = sen(90° − α)</strong></div>
+                  <div>• <strong>Identidade Fundamental:</strong> <strong>sen<sup>2</sup>(α) + cos<sup>2</sup>(α) = 1</strong></div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Olhe para o ângulo pedido!</strong> O "cateto oposto" e o "cateto adjacente" trocam de papel se você mudar do ângulo da base para o ângulo do topo!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Usando a Identidade Fundamental</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Sabendo que α é um ângulo agudo e <strong>sen(α) = 5/13</strong>, calcule <strong>cos(α)</strong> e <strong>tg(α)</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Aplicar sen<sup>2</sup>(α) + cos<sup>2</sup>(α) = 1:</strong><br/>(5/13)<sup>2</sup> + cos<sup>2</sup>(α) = 1 ⇒ 25/169 + cos<sup>2</sup>(α) = 1.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Isolar cos<sup>2</sup>(α):</strong><br/>cos<sup>2</sup>(α) = 1 − 25/169 = 144/169.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Extrair a raiz positiva (α é agudo):</strong><br/>cos(α) = √(144/169) = <strong>12/13</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular tg(α) = sen(α) / cos(α):</strong><br/>tg(α) = (5/13) ÷ (12/13) = <strong style="color:var(--green);">5/12</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 5 • Grupo 6 • Módulo 97</span>
+          <h2 class="card-title">Estação SOH-CAH-TOA: Escala Invariante, Rampa &amp; Triângulos Rotacionados</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">
+            Amplie o triângulo com o fator de escala <span class="m-var">k</span> para comprovar que as razões não mudam, troque o ângulo de referência para ver os complementares em ação e teste rampas reais.
+          </p>
+
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-tr-estacao ativo" data-estacao="m1">1. Escala &amp; Complementares</button>
+            <button type="button" class="btn btn-outline btn-sm btn-tr-estacao" data-estacao="m2">2. Rampa &amp; Identidade</button>
+            <button type="button" class="btn btn-outline btn-sm btn-tr-estacao" data-estacao="m3">3. Desafio SOH-CAH-TOA</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div id="tr-painel-m1">
+                <div class="ctrl-group"><div class="ctrl-header"><span>Ângulo agudo θ</span><span class="ctrl-val" id="val-tr-theta">37°</span></div><input type="range" id="rng-tr-theta" min="15" max="75" step="1" value="37" /></div>
+                <div class="ctrl-group"><div class="ctrl-header"><span style="color:var(--purple);">Fator de Escala <span class="m-var">k</span></span><span class="ctrl-val purple" id="val-tr-esc">1,4×</span></div><input type="range" id="rng-tr-esc" class="range-purple" min="0.8" max="2.2" step="0.1" value="1.4" /></div>
+                <div style="margin-bottom:0.7rem;">
+                  <button type="button" id="btn-tr-comp" class="btn btn-outline btn-sm">Trocar Referência para Complementar (53°)</button>
+                </div>
+                <div class="telemetria-card">
+                  <div class="formula-box" style="margin:0; padding:0.68rem 0.9rem;"><div id="tr-m1-razoes" style="font-size:0.88rem; line-height:1.6;"></div></div>
+                  <div id="tr-m1-lados" class="exemplo-box" style="margin:0; font-size:0.82rem; line-height:1.45;"></div>
+                </div>
+              </div>
+
+              <div id="tr-painel-m2" style="display:none;">
+                <div class="ctrl-group"><div class="ctrl-header"><span>Altura (desnível) da rampa</span><span class="ctrl-val" id="val-tr-alt">1,5 m</span></div><input type="range" id="rng-tr-alt" min="0.5" max="3" step="0.1" value="1.5" /></div>
+                <div class="ctrl-group"><div class="ctrl-header"><span style="color:var(--purple);">Projeção horizontal (base)</span><span class="ctrl-val purple" id="val-tr-base">18 m</span></div><input type="range" id="rng-tr-base" class="range-purple" min="8" max="36" step="1" value="18" /></div>
+                <div id="tr-m2-rampa" style="margin-bottom:0.65rem;"></div>
+                <div id="tr-m2-ident" class="telemetria-card" style="font-size:0.85rem; line-height:1.5;"></div>
+              </div>
+
+              <div id="tr-painel-m3" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+                  <span class="kicker" style="margin:0;">Desafio SOH-CAH-TOA</span>
+                  <span id="tr-d-placar" class="badge badge-green">Acertos: 0 / 5</span>
+                </div>
+                <div class="formula-box" style="margin:0 0 0.65rem;"><strong id="tr-d-eq" style="font-size:0.9rem;"></strong></div>
+                <p id="tr-d-perg" style="font-size:0.88rem; font-weight:700; margin-bottom:0.6rem;"></p>
+                <div id="tr-d-opcoes" style="display:flex; flex-direction:column; gap:0.42rem; margin-bottom:0.65rem;"></div>
+                <div id="tr-d-feed" style="display:none; margin-bottom:0.65rem;"></div>
+                <div style="display:flex; gap:0.5rem;">
+                  <button type="button" id="btn-tr-dica" class="btn btn-outline btn-sm">Ver Dica</button>
+                  <button type="button" id="btn-tr-prox" class="btn btn-blue btn-sm">Próximo Desafio →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-trigonometria" width="420" height="348" viewBox="0 0 420 348" style="max-width:100%; height:auto;" role="img" aria-label="Triângulo retângulo em malha quadriculada com escala ajustável e ângulo complementar">
+                <rect x="12" y="12" width="396" height="324" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="tr-cena"></g>
+                <text x="398" y="328" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div id="tr-legenda" class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> Cateto Oposto (CO)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Cateto Adjacente (CA)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Hipotenusa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 97 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 97 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfWvbKh4QUy8wOcu7vZXicogEgGHEhWZX1ZnelZca_KExVKyA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-trigonometria.js"></script>
+</body>
+</html>

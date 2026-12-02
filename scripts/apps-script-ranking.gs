@@ -1,0 +1,101 @@
+/**
+ * CMAT — Ranking TOP 5 Compartilhado entre Dispositivos (Google Apps Script - Opcional)
+ *
+ * Por padrão, a CMAT opera 100% offline usando localStorage no navegador do aluno.
+ * Caso deseje compartilhar o TOP 5 entre vários dispositivos
+ * conectados à internet, publique este script seguindo os passos abaixo:
+ *
+ * 1. Acesse https://script.google.com e crie um "Novo projeto".
+ * 2. Cole todo este arquivo e salve.
+ * 3. Clique em "Implantar" -> "Nova implantação":
+ *    - Tipo: "App da Web"
+ *    - Executar como: "Eu"
+ *    - Quem pode acessar: "Qualquer pessoa"
+ * 4. Copie a URL gerada (/exec) e cole em URL_RANKING_REMOTO no arquivo
+ *    assets/js/cmat-perfil.js.
+ */
+
+const TITULOS_VALIDOS = [
+  'Explorador', 'Piloto', 'Mestre', 'Guardião', 'Estrategista', 'Navegador',
+  'Pioneiro', 'Viajante', 'Engenheiro', 'Alquimista', 'Sentinela', 'Cientista'
+];
+
+const SOBRENOMES_VALIDOS = [
+  'de Pitágoras', 'da Parábola', 'Áureo', 'do Vetor', 'Estelar', 'de Tales',
+  'dos Reais', 'da Potência', 'do Radiano', 'do Infinito', 'de Euclides', 'da Órbita'
+];
+
+const TURMAS_VALIDAS = ['9º 1', '9º 2'];
+
+function responderJson(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function codinomeEhValido(nome) {
+  const partes = String(nome || '').trim();
+  return TITULOS_VALIDOS.some(t =>
+    SOBRENOMES_VALIDOS.some(s => (t + ' ' + s) === partes)
+  );
+}
+
+function ordenarTop5(lista) {
+  return (lista || [])
+    .slice()
+    .sort((a, b) => (b.pontos - a.pontos) || (b.acertos - a.acertos) || (b.ts - a.ts))
+    .slice(0, 5);
+}
+
+function doGet(e) {
+  const atividade = String((e && e.parameter && e.parameter.atividade) || '').trim();
+  const props = PropertiesService.getScriptProperties();
+  if (!atividade) {
+    return responderJson({ ok: false, erro: 'Parâmetro atividade obrigatório.' });
+  }
+  const bruto = props.getProperty('TOP5_' + atividade);
+  const lista = bruto ? JSON.parse(bruto) : [];
+  return responderJson({ ok: true, atividade: atividade, top5: lista });
+}
+
+function doPost(e) {
+  try {
+    const corpo = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    const atividade = String(corpo.atividade || '').trim();
+    const reg = corpo.registro || {};
+
+    if (!atividade || !/^[a-z0-9\-]+$/i.test(atividade)) {
+      return responderJson({ ok: false, erro: 'Identificador de atividade inválido.' });
+    }
+    if (!codinomeEhValido(reg.nome)) {
+      return responderJson({ ok: false, erro: 'Codinome fora das listas oficiais.' });
+    }
+    const turma = TURMAS_VALIDAS.indexOf(reg.turma) !== -1 ? reg.turma : '9º 1';
+    const pontos = Math.max(0, Math.min(10000, Math.round(Number(reg.pontos || 0))));
+    const acertos = Math.max(0, Math.min(20, Math.round(Number(reg.acertos || 0))));
+    const total = Math.max(1, Math.min(20, Math.round(Number(reg.total || 8))));
+
+    const props = PropertiesService.getScriptProperties();
+    const chave = 'TOP5_' + atividade;
+    const bruto = props.getProperty(chave);
+    const lista = bruto ? JSON.parse(bruto) : [];
+
+    lista.push({
+      nome: reg.nome,
+      turma: turma,
+      skin: String(reg.skin || 'astro'),
+      cor: String(reg.cor || '#22d3ee'),
+      pontos: pontos,
+      acertos: acertos,
+      total: total,
+      ts: Date.now()
+    });
+
+    const top5 = ordenarTop5(lista);
+    props.setProperty(chave, JSON.stringify(top5));
+
+    return responderJson({ ok: true, atividade: atividade, top5: top5 });
+  } catch (err) {
+    return responderJson({ ok: false, erro: 'Erro ao registrar pontuação.' });
+  }
+}

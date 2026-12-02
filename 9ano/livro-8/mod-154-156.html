@@ -1,0 +1,293 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Juros compostos (Livro 8 • Grupo 10 • Módulos 154 a 156)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-154-156.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 154–156</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 10</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 19 — Matemática financeira</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 10 • Módulos 154 a 156</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Juros compostos</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Capitalização de juros sobre juros por multiplicações sucessivas com fatores (1 + <span class="m-var">i</span>), taxas variáveis mês a mês, contraste com juros simples e leitura crítica de crédito rotativo e parcelamentos.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Juros Sobre Juros</span>
+              <h2 class="card-title">Multiplicações Sucessivas pelo Fator (1 + <span class="m-var">i</span>)</h2>
+              <p class="text-sec">Nos <strong>juros compostos</strong>, os juros de cada período são incorporados ao saldo, passando a render juros no período seguinte. Sem precisar decorar fórmulas rígidas, multiplicamos pelo fator <strong>(1 + <span class="m-var">i</span>)</strong> a cada etapa:</p>
+              <div class="formula-box">
+                <div style="font-size:0.92rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Taxa fixa de 5% (<span class="m-var">i</span> = 0,05) por 3 meses:</strong></div>
+                  <div class="m-expr m-expr-md"><span class="m-var">M</span> = <span class="m-var">C</span> · 1,05 · 1,05 · 1,05</div>
+                  <div>• <strong>Taxas variáveis (ex.: poupança 0,65% e 0,55%):</strong></div>
+                  <div><span class="m-var">M</span> = <span class="m-var">C</span> · 1,0065 · 1,0055</div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Observação:</strong> Para prazos maiores que 1 período, os juros compostos sempre superam os juros simples de mesma taxa!
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Educação Financeira</span>
+              <h2 class="card-title">O Efeito Bola de Neve no Crédito</h2>
+              <p class="text-sec">No cartão de crédito rotativo ou no cheque especial, juros compostos mensais altos fazem a dívida crescer em ritmo acelerado:</p>
+              <div class="formula-box" style="border-left-color:var(--red);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• Dívida de R$ 1.000,00 a 13% a.m. por 12 meses:</div>
+                  <div><span class="m-var">M</span> = 1.000 · (1,13)<sup>12</sup> ≈ <strong>R$ 4.334,52</strong> (+333,5% ao ano!).</div>
+                  <div>• Em compras à vista com desconto vs. parcelado, compare o saldo mantendo o dinheiro aplicado mês a mês.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Cuidado ao arredondar:</strong> Em cálculos passo a passo de moeda, arredonde os centavos apenas ao final ou conforme indicado no enunciado.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Comparando Juros Simples × Compostos em 3 Meses</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um capital de <strong>R$ 10.000,00</strong> é aplicado por <strong>3 meses</strong> à taxa de <strong>4% ao mês</strong>. Calcule o montante nos regimes de juros simples e juros compostos e determine a diferença entre eles.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Calcular o montante a juros simples:</strong><br/><span class="m-var">j</span> = 10.000 · 0,04 · 3 = 1.200 ⇒ <span class="m-var">M</span><sub>simples</sub> = 10.000 + 1.200 = <strong>R$ 11.200,00</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular os fatores mensais para juros compostos:</strong><br/>Para 4% a.m., o fator de cada mês é 1 + 0,04 = <strong>1,04</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar as multiplicações sucessivas mês a mês:</strong><br/>1º mês: 10.000 · 1,04 = 10.400; 2º mês: 10.400 · 1,04 = 10.816; 3º mês: 10.816 · 1,04 = <strong>R$ 11.248,64</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular a diferença ("juros sobre juros"):</strong><br/><strong style="color:var(--green);">11.248,64 − 11.200,00 = R$ 48,64 a mais nos juros compostos!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 10 • Módulos 154 a 156</span>
+          <h2 class="card-title">Duelo Juros Simples × Compostos ("Bola de Neve")</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Compare a curva dos juros compostos com a reta dos juros simples ao longo dos meses, veja a cadeia de fatores (1 + <span class="m-var">i</span>) e ative o modo de taxas variáveis (como na caderneta de poupança).
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Cenários Prontos</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-jc-preset" data-var="0" data-c="10000" data-i="4" data-t="3">Aplicação 4% (3m)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jc-preset" data-var="0" data-c="5000" data-i="9.5" data-t="6">Cheque Esp. 9,5%</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jc-preset" data-var="0" data-c="1000" data-i="13" data-t="12">Cartão 13% (12m)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-jc-preset" data-var="1" data-c="10000" data-t1="0.65" data-t2="0.55" data-t3="0.70">Poupança Variável</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Capital inicial (<span class="m-var">C</span>)</span>
+                  <span class="ctrl-val" id="val-jc-c">R$ 10.000,00</span>
+                </div>
+                <input type="range" id="rng-jc-c" min="1000" max="20000" step="500" value="10000" />
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--purple); margin:0.2rem 0 0.75rem; cursor:pointer;">
+                <input type="checkbox" id="chk-jc-var" />
+                Usar taxas variáveis mês a mês (3 meses)
+              </label>
+
+              <div id="wrap-jc-fixa">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--red);">Taxa mensal (<span class="m-var">i</span>)</span>
+                    <span class="ctrl-val red" id="val-jc-i">4% a.m.</span>
+                  </div>
+                  <input type="range" id="rng-jc-i" class="range-red" min="0.5" max="15" step="0.5" value="4" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Duração (<span class="m-var">t</span>)</span>
+                    <span class="ctrl-val purple" id="val-jc-t">6 meses</span>
+                  </div>
+                  <input type="range" id="rng-jc-t" class="range-purple" min="1" max="18" step="1" value="6" />
+                </div>
+              </div>
+
+              <div id="wrap-jc-var" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Taxa 1º mês</span><span class="ctrl-val" id="val-jc-t1">0,65%</span></div>
+                  <input type="range" id="rng-jc-t1" min="0.1" max="3" step="0.05" value="0.65" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Taxa 2º mês</span><span class="ctrl-val" id="val-jc-t2">0,55%</span></div>
+                  <input type="range" id="rng-jc-t2" min="0.1" max="3" step="0.05" value="0.55" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Taxa 3º mês</span><span class="ctrl-val" id="val-jc-t3">0,70%</span></div>
+                  <input type="range" id="rng-jc-t3" min="0.1" max="3" step="0.05" value="0.70" />
+                </div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Multiplicações Sucessivas</div>
+                <div class="formula-box" style="margin:0; padding:0.55rem 0.8rem;">
+                  <div id="jc-cadeia" style="font-size:0.86rem; color:var(--red);"></div>
+                </div>
+                <div id="jc-resumo" style="font-size:0.82rem; line-height:1.45;"></div>
+                <div id="jc-tabela"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-juros-compostos" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Comparação gráfica entre juros compostos e juros simples">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="jc-malha"></g>
+                <g id="jc-eixos"></g>
+                <g id="jc-curva"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> Juros Compostos</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Juros Simples</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 10 • Módulos 154 a 156 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 10 • Módulos 154 a 156 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSe3HxaKl_6yfpV253lRQHU9C54XcUFLaGbqGANw0-U_KK2_Uw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 19</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 19?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-19.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 19 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-juros-compostos.js"></script>
+</body>
+</html>

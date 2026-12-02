@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMAT — Notação científica (Livro 2 • Grupo 2 • Módulos 22 e 23)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
 </head>
 <body data-base="../../" data-pagina="9ano/livro-2/mod-22-23.html" data-aba-inicial="sintese">
 
@@ -179,8 +180,9 @@
             <div>
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.75rem;">
-                <button type="button" class="btn btn-outline btn-sm btn-not-modo ativo" data-modo="explorar">Conversor &amp; Escala</button>
-                <button type="button" class="btn btn-outline btn-sm btn-not-modo" data-modo="operacoes">Operações (+, −, ×, ÷)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-not-modo ativo" data-modo="explorar">1. Conversor &amp; Escala</button>
+                <button type="button" class="btn btn-outline btn-sm btn-not-modo" data-modo="operacoes">2. Operações (+, −, ×, ÷)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-not-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
               <!-- PAINEL CONVERSOR E EXPLORADOR -->
@@ -253,7 +255,13 @@
                 <div id="not-op-passos" style="font-size:0.83rem; color:var(--text-main); background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.65rem 0.8rem; line-height:1.5;"></div>
               </div>
 
-              <div class="telemetria-card">
+              <!-- PAINEL DESAFIO 3-3-2 + TOP 5 -->
+              <div id="painel-not-desafio" style="display:none; margin-bottom:0.85rem;">
+                <div id="not-desafio-box"></div>
+                <div id="not-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+
+              <div id="not-telemetria-card" class="telemetria-card">
                 <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Painel de Telemetria em Tempo Real</div>
                 <div class="formula-box" style="margin:0; padding:0.75rem 0.95rem;">
                   <div id="not-forma-cientifica" class="m-expr m-expr-lg" style="color:var(--blue); font-weight:800;"></div>
@@ -363,6 +371,8 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-notacao.js"></script>
 </body>
 </html>

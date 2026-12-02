@@ -1,0 +1,300 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Fórmula de Bhaskara (Livro 5 • Grupo 5 • Módulos 75 e 76)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-75-76.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulos 75–76</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 5</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 9 — Equação do 2º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 5 • Módulos 75 e 76</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Fórmula de Bhaskara</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Dedução pelo método de completar quadrados, aplicação da fórmula resolutiva com o discriminante Δ = <span class="m-var">b</span><sup>2</sup> − 4<span class="m-var">ac</span> e simplificação de raízes irracionais.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Fórmula Resolutiva</span>
+              <h2 class="card-title">Discriminante (Δ) e Fórmula de Bhaskara</h2>
+              <p class="text-sec">Completando o quadrado em <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span> = 0 (<span class="m-var">a</span> ≠ 0), obtemos a fórmula geral:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.75rem;">
+                  <span><strong>Δ = <span class="m-var">b</span><sup>2</sup> − 4<span class="m-var">ac</span></strong></span>
+                  <span>⇒</span>
+                  <span><span class="m-var">x</span> = <span class="frac"><span class="num">−<span class="m-var">b</span> ± <span class="rad"><span class="rad-val">Δ</span></span></span><span class="den">2<span class="m-var">a</span></span></span></span>
+                </div>
+                <div class="formula-nota">Calcule sempre <strong>Δ</strong> primeiro: ele decide quantas raízes reais existem antes da divisão por 2<span class="m-var">a</span>.</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Dica de ouro:</strong> se todos os coeficientes forem múltiplos de um mesmo número, divida a equação inteira antes de aplicar Bhaskara (ex.: 2<span class="m-var">x</span><sup>2</sup> − 10<span class="m-var">x</span> + 12 = 0 ⇒ <span class="m-var">x</span><sup>2</sup> − 5<span class="m-var">x</span> + 6 = 0).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Cuidados Essenciais</span>
+              <h2 class="card-title">Armadilhas Clássicas com Sinais</h2>
+              <p class="text-sec">A maioria dos erros em provas acontece em três detalhes:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>1. <strong>Parênteses em <span class="m-var">b</span><sup>2</sup>:</strong> se <span class="m-var">b</span> = −5, então (−5)<sup>2</sup> = <strong>+25</strong> (jamais −25!).</div>
+                  <div>2. <strong>Sinal de −4<span class="m-var">ac</span>:</strong> se <span class="m-var">a</span> e <span class="m-var">c</span> têm sinais opostos, −4<span class="m-var">ac</span> torna-se <strong>positivo</strong>.</div>
+                  <div>3. <strong>Oposto −<span class="m-var">b</span>:</strong> se <span class="m-var">b</span> = −5, então −<span class="m-var">b</span> = −(−5) = <strong>+5</strong>.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Traço fracionário completo:</strong> a divisão por 2<span class="m-var">a</span> vale para <strong>−<span class="m-var">b</span></strong> e para <strong>±√Δ</strong> juntos, nunca apenas para o radical!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Resolvendo uma Equação com Sinais Negativos</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Resolva em ℝ pela Fórmula de Bhaskara: <strong>2<span class="m-var">x</span><sup>2</sup> − 3<span class="m-var">x</span> − 2 = 0</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Listar os coeficientes:</strong><br/><span class="m-var">a</span> = <strong>2</strong>, &nbsp;<span class="m-var">b</span> = <strong>−3</strong> &nbsp;e&nbsp; <span class="m-var">c</span> = <strong>−2</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o discriminante Δ:</strong><br/>Δ = (−3)<sup>2</sup> − 4 · 2 · (−2) = 9 + 16 = <strong>25</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar a Fórmula de Bhaskara:</strong><br/><span class="m-var">x</span> = <span class="frac"><span class="num">−(−3) ± <span class="rad"><span class="rad-val">25</span></span></span><span class="den">2 · 2</span></span> = <span class="frac"><span class="num">3 ± 5</span><span class="den">4</span></span>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Calcular as duas raízes:</strong><br/><span class="m-var">x</span><sub>1</sub> = <span class="frac"><span class="num">3 − 5</span><span class="den">4</span></span> = <strong style="color:var(--green);">−1/2</strong> &nbsp;e&nbsp; <span class="m-var">x</span><sub>2</sub> = <span class="frac"><span class="num">3 + 5</span><span class="den">4</span></span> = <strong style="color:var(--green);">2</strong> ⇒ S = {−1/2, 2}.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 5 • Grupo 5 • Módulos 75 e 76</span>
+          <h2 class="card-title">Estação Bhaskara: Parábola Dinâmica, Completar Quadrados &amp; Desafio</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">
+            Explore as <strong>3 estações interativas</strong>: ajuste os coeficientes <span class="m-var">a</span>, <span class="m-var">b</span> e <span class="m-var">c</span> na parábola para enxergar o significado geométrico de Δ, construa o quadrado perfeito passo a passo e teste sua precisão na Arena de Desafios.
+          </p>
+
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-bh-estacao ativo" data-estacao="m1">1. Parábola &amp; Bhaskara</button>
+            <button type="button" class="btn btn-outline btn-sm btn-bh-estacao" data-estacao="m2">2. Oficina Completar Quadrados</button>
+            <button type="button" class="btn btn-outline btn-sm btn-bh-estacao" data-estacao="m3">3. Desafio Caçador de Δ</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div id="bh-painel-m1">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">
+                  <span>Coeficiente a (a ≠ 0)</span>
+                  <span class="ctrl-val" id="val-bh-a">1</span>
+                </div>
+                <div class="atalhos-row" style="margin-bottom:0.65rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-a" data-a="-2">−2</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-a" data-a="-1">−1</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-a ativo" data-a="1">+1</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-a" data-a="2">+2</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-a" data-a="3">+3</button>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Coeficiente <span class="m-var">b</span></span><span class="ctrl-val" id="val-bh-b">−5</span></div>
+                  <input type="range" id="rng-bh-b" min="-10" max="10" step="1" value="-5" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Coeficiente <span class="m-var">c</span></span><span class="ctrl-val purple" id="val-bh-c">6</span></div>
+                  <input type="range" id="rng-bh-c" class="range-purple" min="-9" max="9" step="1" value="6" />
+                </div>
+
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin:0.4rem 0 0.35rem;">Casos Especiais</div>
+                <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-atalho" data-a="1" data-b="-5" data-c="6">Δ &gt; 0 (2 raízes)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-atalho" data-a="1" data-b="-4" data-c="4">Δ = 0 (raiz dupla)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-atalho" data-a="1" data-b="2" data-c="5">Δ &lt; 0 (vazio)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-atalho" data-a="-1" data-b="4" data-c="-3">a &lt; 0</button>
+                </div>
+
+                <div class="telemetria-card">
+                  <div class="formula-box" style="margin:0; padding:0.68rem 0.9rem;"><div id="bh-m1-eq" style="font-size:1rem; font-weight:800; color:var(--blue);"></div></div>
+                  <div id="bh-m1-delta" class="exemplo-box" style="margin:0; font-size:0.84rem;"></div>
+                  <div id="bh-m1-raizes" style="font-size:0.86rem; color:var(--text-main); line-height:1.5;"></div>
+                  <div id="bh-m1-vertice" style="font-size:0.79rem; color:var(--text-sec);"></div>
+                </div>
+              </div>
+
+              <div id="bh-painel-m2" style="display:none;">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Escolha o coeficiente b (em x² + bx = k)</div>
+                <div class="atalhos-row" style="margin-bottom:0.7rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-m2-b" data-b="2">b = 2</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-m2-b" data-b="4">b = 4</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-m2-b ativo" data-b="6">b = 6</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-bh-m2-b" data-b="8">b = 8</button>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Termo independente <span class="m-var">k</span></span><span class="ctrl-val" id="val-bh-m2-k">7</span></div>
+                  <input type="range" id="rng-bh-m2-k" min="-10" max="16" step="1" value="7" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Etapa do Completamento</span><span class="ctrl-val purple" id="val-bh-m2-etapa">0</span></div>
+                  <input type="range" id="rng-bh-m2-etapa" class="range-purple" min="0" max="4" step="1" value="0" />
+                </div>
+                <div class="telemetria-card">
+                  <div class="formula-box" style="margin:0; padding:0.72rem 0.9rem;"><div id="bh-m2-linha" style="font-size:0.96rem; font-weight:800;"></div></div>
+                  <div id="bh-m2-nota" class="exemplo-box" style="margin:0; font-size:0.83rem;"></div>
+                </div>
+              </div>
+
+              <div id="bh-painel-m3" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+                  <span class="kicker" style="margin:0;">Arena de Desafios</span>
+                  <span id="bh-d-placar" class="badge badge-green">Acertos: 0 / 8</span>
+                </div>
+                <div class="formula-box" style="margin:0 0 0.65rem;"><strong id="bh-d-eq" style="font-size:1.05rem;"></strong></div>
+                <p id="bh-d-perg" style="font-size:0.88rem; font-weight:700; margin-bottom:0.6rem;"></p>
+                <div id="bh-d-opcoes" style="display:flex; flex-direction:column; gap:0.42rem; margin-bottom:0.65rem;"></div>
+                <div id="bh-d-feed" style="display:none; margin-bottom:0.65rem;"></div>
+                <div style="display:flex; gap:0.5rem;">
+                  <button type="button" id="btn-bh-dica" class="btn btn-outline btn-sm">Ver Dica</button>
+                  <button type="button" id="btn-bh-prox" class="btn btn-blue btn-sm">Próximo Desafio →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-bhaskara" width="420" height="356" viewBox="0 0 420 356" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico interativo da parábola, raízes e completamento de quadrado">
+                <rect x="12" y="12" width="396" height="332" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="bh-cena"></g>
+                <text x="398" y="336" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div id="bh-legenda" class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Parábola</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Raízes reais</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Vértice V</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 5 • Módulos 75 e 76 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 5 • Módulos 75 e 76 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfClYvtaAo0TMgZ4XrMXFNjfZJvMkXPVetvx70-h24bDiLOXg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-bhaskara-delta.js"></script>
+</body>
+</html>

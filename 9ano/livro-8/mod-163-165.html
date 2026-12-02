@@ -1,0 +1,271 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Contagem (Livro 8 • Grupo 11 • Módulos 163 a 165)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-163-165.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 163–165</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 11</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 21 — Contagem e Probabilidade</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 11 • Módulos 163 a 165</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Contagem</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Princípio Fundamental da Contagem (PFC), tabelas de dupla entrada e diagramas de árvore, situações com e sem repetição e análise de restrições em senhas, placas e ordenações.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Princípio Multiplicativo</span>
+              <h2 class="card-title">Princípio Fundamental da Contagem (PFC)</h2>
+              <p class="text-sec">Se uma decisão ocorre em etapas independentes sucessivas com <strong><span class="m-var">n</span><sub>1</sub>, <span class="m-var">n</span><sub>2</sub>, …, <span class="m-var">n</span><sub>k</sub></strong> opções em cada etapa, o total de possibilidades é o <strong>produto</strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <strong>Total</strong> = <span class="m-var">n</span><sub>1</sub> · <span class="m-var">n</span><sub>2</sub> · … · <span class="m-var">n</span><sub>k</sub>
+                </div>
+                <div class="formula-nota">Ex.: Cadeado de 3 dígitos (0–9): 10 · 10 · 10 = 1.000 senhas. Três letras do alfabeto: 26 · 26 · 26 = 17.576.</div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Placas Mercosul (LLLNLNN):</strong> 26<sup>4</sup> · 10<sup>3</sup> = <strong>456.976.000</strong> combinações (contra 175.760.000 do padrão antigo LLL-NNNN).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Com ou Sem Repetição</span>
+              <h2 class="card-title">Restrições e Estratégia Complementar</h2>
+              <p class="text-sec">Sempre verifique no enunciado se os elementos podem se repetir e se há restrições por posição:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Com repetição:</strong> o total de opções permanece igual em cada etapa (ex.: 5 · 5 · 5 = 125).</div>
+                  <div>• <strong>Sem repetição:</strong> cada escolha reduz em 1 as opções seguintes (ex.: pódio de 3 atletas = 3 · 2 · 1 = 6; fila com 6 pessoas = 6 · 5 · 4 · 3 · 2 · 1 = 720).</div>
+                  <div>• <strong>Pelo menos uma repetição:</strong> use a contagem complementar: <em>(Total com repetição) − (Total sem repetição)</em>.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Dica de ouro:</strong> Quando houver restrição (como número par ou algarismo diferente de zero), preencha <strong>primeiro a posição mais restrita</strong> (ex.: o último dígito de um número par!).
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Contagem com Restrição de Paridade e Algarismos Disponíveis</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um pintor levou apenas os moldes dos algarismos <strong>2, 3, 5, 7 e 8</strong> e precisa numerar cadeiras com números <strong>pares entre 99 e 1.000</strong> (ou seja, de 3 algarismos, podendo repetir moldes). Quantos números distintos ele poderá pintar?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar a quantidade de algarismos:</strong><br/>Números entre 99 e 1.000 têm exatamente <strong>3 algarismos</strong> (centena, dezena e unidade).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Começar pela restrição mais forte (unidade par):</strong><br/>Dos moldes disponíveis {2, 3, 5, 7, 8}, apenas <strong>2</strong> e <strong>8</strong> são pares ⇒ <strong>2 opções</strong> para o último algarismo.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Preencher centena e dezena (pode repetir):</strong><br/>Nenhum molde é zero, logo os 5 algarismos servem na centena (<strong>5 opções</strong>) e na dezena (<strong>5 opções</strong>).</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Aplicar o PFC:</strong><br/><strong style="color:var(--green);">Total = 5 · 5 · 2 = 50 números pares entre 99 e 1.000!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 11 • Módulos 163 a 165</span>
+          <h2 class="card-title">Fábrica de Possibilidades (PFC, Árvore e Placas)</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Monte problemas de contagem por etapas (vendo o diagrama de árvore quando há até 27 ramos) ou inspecione combinações reais de senhas e placas automotivas.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-sm btn-blue btn-pfc-modo" data-modo="pfc">Construtor por Etapas</button>
+                <button type="button" class="btn btn-sm btn-outline btn-pfc-modo" data-modo="placas">Placas e Senhas</button>
+              </div>
+
+              <div id="painel-pfc-livre">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Cenários do Livro</div>
+                <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-pfc-preset" data-cenario="cadeado">3 Letras (A,B,C)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pfc-preset" data-cenario="podio">Pódio (Sem rep.)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pfc-preset" data-cenario="sanduiche">Sanduíche (4 etapas)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pfc-preset" data-cenario="danca">Casal (3 × 3)</button>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Quantidade de etapas</span><span class="ctrl-val" id="val-pfc-etapas">3 etapas</span></div>
+                  <input type="range" id="rng-pfc-etapas" min="2" max="4" step="1" value="3" />
+                </div>
+
+                <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--purple); margin:0.2rem 0 0.7rem; cursor:pointer;">
+                  <input type="checkbox" id="chk-pfc-rep" checked />
+                  Permitir repetição entre as etapas
+                </label>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Opções iniciais na 1ª etapa</span><span class="ctrl-val" id="val-pfc-1">3</span></div>
+                  <input type="range" id="rng-pfc-1" min="2" max="10" step="1" value="3" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Opções base na 2ª etapa</span><span class="ctrl-val" id="val-pfc-2">3</span></div>
+                  <input type="range" id="rng-pfc-2" min="2" max="10" step="1" value="3" />
+                </div>
+                <div id="wrap-pfc-3" class="ctrl-group">
+                  <div class="ctrl-header"><span>Opções base na 3ª etapa</span><span class="ctrl-val" id="val-pfc-3">3</span></div>
+                  <input type="range" id="rng-pfc-3" min="2" max="10" step="1" value="3" />
+                </div>
+                <div id="wrap-pfc-4" class="ctrl-group" style="display:none;">
+                  <div class="ctrl-header"><span>Opções base na 4ª etapa</span><span class="ctrl-val" id="val-pfc-4">5</span></div>
+                  <input type="range" id="rng-pfc-4" min="2" max="10" step="1" value="5" />
+                </div>
+              </div>
+
+              <div id="painel-pfc-placas" style="display:none;">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Modelos para Comparação</div>
+                <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                  <button type="button" class="btn btn-sm btn-blue btn-pfc-placa" data-placa="mercosul">Placa Mercosul (LLLNLNN)</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pfc-placa" data-placa="antiga">Placa Antiga (LLL-NNNN)</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pfc-placa" data-placa="senhaNumRep">Senha 5 díg. (c/ rep.)</button>
+                  <button type="button" class="btn btn-sm btn-outline btn-pfc-placa" data-placa="senhaNumDist">Senha 5 díg. (distintos)</button>
+                </div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Cálculo pelo PFC</div>
+                <div id="pfc-resultado" style="font-size:0.86rem; line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-contagem-pfc" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Visualização interativa do princípio fundamental da contagem">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="pfc-desenho"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 163 a 165 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 163 a 165 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfb4t7fB7CAT0SSLvB0eiyEf44h8GMGqdPyMthJMdlRr28ziw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-contagem-pfc.js"></script>
+</body>
+</html>

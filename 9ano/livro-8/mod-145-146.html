@@ -1,0 +1,268 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Organização de dados em tabelas (Livro 8 • Grupo 10 • Módulos 145 e 146)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-145-146.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 145–146</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 10</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 18 — Estatística – Tabelas e gráficos</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 10 • Módulos 145 e 146</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Organização de dados em tabelas</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">População e amostra, anatomia da tabela estatística, ordenação para identificar extremos, frequência absoluta, frequência relativa e agrupamento em intervalos de classe (<span class="m-var">a</span> ⊢ <span class="m-var">b</span>).</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Estatística e Estrutura de Tabelas</span>
+              <h2 class="card-title">População, Amostra e Frequências</h2>
+              <p class="text-sec">A <strong>Estatística</strong> coleta, organiza, representa e interpreta dados. Quando a <strong>população</strong> é muito grande, seleciona-se uma <strong>amostra</strong> representativa. Toda tabela completa traz <strong>título</strong>, organização em linhas e colunas e <strong>fonte</strong>.</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.45rem;">
+                  <div>• <strong>Rol e Extremos:</strong> ordenar os dados em ordem crescente ou decrescente evidencia o <strong>valor mínimo</strong> e o <strong>valor máximo</strong>.</div>
+                  <div>• <strong>Frequência absoluta (f<sub>a</sub>):</strong> quantidade de vezes que um valor ou intervalo aparece.</div>
+                  <div>• <strong>Frequência relativa (f<sub>r</sub>):</strong> razão percentual em relação ao total <span class="m-var">N</span>:
+                    <span class="m-expr m-expr-md"><span class="m-var">f</span><sub>r</sub> = <span class="frac"><span class="num"><span class="m-var">f</span><sub>a</sub></span><span class="den"><span class="m-var">N</span></span></span> · 100%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Exemplo:</strong> Em um prédio de 50 apartamentos, 13 possuem 2 moradores. Logo, f<sub>a</sub> = 13 e f<sub>r</sub> = 13 ÷ 50 = 0,26 = <strong>26%</strong>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Agrupamento Contínuo</span>
+              <h2 class="card-title">Intervalos de Classe (<span class="m-var">a</span> ⊢ <span class="m-var">b</span>)</h2>
+              <p class="text-sec">Quando há muitos valores distintos (como massas, alturas ou salários), agrupamos os dados em <strong>intervalos numéricos</strong>. Atenção máxima aos extremos:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.92rem; display:flex; flex-direction:column; gap:0.45rem;">
+                  <div>• <strong>Notação <span class="m-var">a</span> ⊢ <span class="m-var">b</span> ou [<span class="m-var">a</span>; <span class="m-var">b</span>[:</strong></div>
+                  <div>— Inclui o extremo esquerdo <strong><span class="m-var">a</span></strong> (traço fechado <strong>⊢</strong>);</div>
+                  <div>— <strong>Não inclui</strong> o extremo direito <strong><span class="m-var">b</span></strong> (vai até imediatamente antes de <span class="m-var">b</span>).</div>
+                  <div>• <strong>Notação [<span class="m-var">a</span>; <span class="m-var">b</span>]:</strong> inclui ambos os extremos (comum no último intervalo de notas, como [8; 10]).</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Armadilha clássica:</strong> Nos intervalos 60 ⊢ 65 e 65 ⊢ 70, o valor exatamente igual a <strong>65</strong> pertence ao <strong>segundo</strong> intervalo (65 ⊢ 70), e nunca ao primeiro!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Construindo Frequências e Intervalos de Classe</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Em uma empresa com <strong>20 funcionários</strong>, a distribuição dos salários (em reais) foi agrupada nas classes: <strong>[1.000; 1.500[</strong> (8 funcionários), <strong>[1.500; 2.000[</strong> (6), <strong>[2.000; 2.500[</strong> (3), <strong>[2.500; 3.000[</strong> (2) e <strong>[3.000; 3.500[</strong> (1). Determine em qual classe entra quem ganha R$ 2.000,00 e qual porcentagem ganha menos que R$ 2.000,00.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Verificar a fronteira R$ 2.000,00:</strong><br/>O intervalo [1.500; 2.000[ é <strong>aberto</strong> à direita (valores menores que 2.000). Portanto, quem recebe exatamente R$ 2.000,00 pertence à classe <strong>[2.000; 2.500[</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Somar a frequência absoluta abaixo de R$ 2.000,00:</strong><br/>Contamos os dois primeiros intervalos: <span class="m-var">f</span><sub>a</sub> = 8 + 6 = <strong>14 funcionários</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a frequência relativa em relação ao total (<span class="m-var">N</span> = 20):</strong><br/><span class="m-var">f</span><sub>r</sub> = <span class="m-expr m-expr-md"><span class="frac"><span class="num">14</span><span class="den">20</span></span></span> = 0,70 = <strong>70%</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conclusão:</strong><br/><strong style="color:var(--green);">Sim! Exatamente 70% dos funcionários recebem menos que R$ 2.000,00 de salário, e quem ganha R$ 2.500,00 ou mais representa (2 + 1) ÷ 20 = 15%.</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 10 • Módulos 145 e 146</span>
+          <h2 class="card-title">Construtor de Tabelas, Rol e Intervalos (<span class="m-var">a</span> ⊢ <span class="m-var">b</span>)</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Escolha um conjunto de dados ou digite seus próprios números para gerar o <strong>rol ordenado</strong>, comparar a tabela pontual com o agrupamento por <strong>classes</strong> e testar em qual intervalo cai um valor de fronteira.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Cenários Prontos</div>
+              <div class="atalhos-row" style="margin-bottom:0.65rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-tf-cenario" data-cenario="alturas">Alturas (cm)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-tf-cenario" data-cenario="moradores">Moradores/Apto</button>
+                <button type="button" class="btn btn-outline btn-sm btn-tf-cenario" data-cenario="notas">Notas (0 a 10)</button>
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Modo de Agrupamento</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-sm btn-blue btn-tf-modo" data-modo="intervalos">Por Intervalos (a ⊢ b)</button>
+                <button type="button" class="btn btn-sm btn-outline btn-tf-modo" data-modo="pontual">Valores Pontuais</button>
+              </div>
+
+              <div class="ctrl-group">
+                <label for="inp-tf-dados" style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-sec); margin-bottom:0.3rem;">Dados coletados (separados por vírgula):</label>
+                <textarea id="inp-tf-dados" rows="2" style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:0.84rem;">165, 178, 173, 174, 165, 162, 177, 174, 179, 160, 161, 175, 164, 161, 175, 166, 167, 162, 171, 172</textarea>
+              </div>
+
+              <div id="wrap-tf-amp" class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Amplitude de cada classe</span>
+                  <span class="ctrl-val" id="val-tf-amp">5</span>
+                </div>
+                <input type="range" id="rng-tf-amp" min="1" max="10" step="1" value="5" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Testar valor na fronteira (<span class="m-var">a</span> ⊢ <span class="m-var">b</span>)</span>
+                  <span class="ctrl-val purple" id="val-tf-teste">165</span>
+                </div>
+                <input type="range" id="rng-tf-teste" class="range-purple" min="160" max="185" step="1" value="165" />
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--text-sec); margin:0.25rem 0 0.75rem; cursor:pointer;">
+                <input type="checkbox" id="chk-tf-rol" checked />
+                Exibir rol ordenado (mínimo e máximo em destaque)
+              </label>
+
+              <div class="telemetria-card">
+                <div id="tf-diagnostico" style="font-size:0.82rem; line-height:1.45;"></div>
+                <div id="tf-rol" style="font-size:0.78rem; background:var(--bg-subtle); padding:0.45rem 0.6rem; border-radius:6px; line-height:1.4;"></div>
+                <div id="tf-tabela"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-tabelas-frequencia" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico interativo de frequências absolutas e relativas">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="tf-malha"></g>
+                <g id="tf-eixos"></g>
+                <g id="tf-barras"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Frequência da classe/valor</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Classe do valor testado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 10 • Módulos 145 e 146 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 10 • Módulos 145 e 146 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfzWsWuNQgTxWhoDbKrq1ZowEHckGy59Cs7WU9E40WlGNtIxw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-tabelas-frequencia.js"></script>
+</body>
+</html>

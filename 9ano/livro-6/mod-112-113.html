@@ -1,0 +1,239 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Gráfico da função polinomial do 2º grau (Livro 6 • Grupo 7 • Módulos 112 e 113)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-6/mod-112-113.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 6</span><span>›</span><strong>Módulos 112–113</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 6 • Grupo 7</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 14 — Função polinomial do 2º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 6 • Grupo 7 • Módulos 112 e 113</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Gráfico da função polinomial do 2º grau</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Construção da <strong>parábola</strong> ponto a ponto a partir de uma tabela de valores, união suave e contínua da curva e extrapolação para todo <span class="m-var">x</span> real.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Roteiro de Traçado</span>
+              <h2 class="card-title">Da Tabela à Parábola</h2>
+              <p class="text-sec">Diferente da função do 1º grau (que gera uma reta), o gráfico de uma função quadrática é uma curva simétrica chamada <strong>parábola</strong>.</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div><strong>1º passo:</strong> escolher valores para <span class="m-var">x</span> e montar uma tabela calculando <span class="m-var">y</span> = <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span>.</div>
+                  <div><strong>2º passo:</strong> marcar os pares ordenados (<span class="m-var">x</span>; <span class="m-var">y</span>) no plano cartesiano.</div>
+                  <div><strong>3º passo:</strong> unir os pontos com uma <strong>curva suave</strong> (nunca com segmentos retos em “V”!).</div>
+                  <div><strong>4º passo:</strong> extrapolar a curva além dos pontos extremos, se o domínio for ℝ.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção ao domínio contextualizado:</strong> em problemas reais (como altura × tempo ou área × lado), trace a curva apenas dentro do intervalo que faz sentido físico!
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Exemplo Visual</span>
+              <h2 class="card-title">Parábola de <span class="m-var">y</span> = <span class="m-var">x</span><sup>2</sup> − 4<span class="m-var">x</span> + 3</h2>
+              <div style="display:flex; justify-content:center; margin-bottom:0.6rem;">
+                <!-- Escala: origem em (120, 145), passo 22px por unidade -->
+                <svg width="360" height="215" viewBox="0 0 360 215" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico cartesiano da parábola y = x² − 4x + 3 com malha quadriculada e cinco pontos marcados">
+                  <rect x="6" y="6" width="348" height="203" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"></rect>
+                  <!-- Malha x=[-2..6], y=[-2..5] -->
+                  <g stroke="#f1f5f9" stroke-width="0.9">
+                    <line x1="76" y1="22" x2="76" y2="188"></line>
+                    <line x1="98" y1="22" x2="98" y2="188"></line>
+                    <line x1="142" y1="22" x2="142" y2="188"></line>
+                    <line x1="164" y1="22" x2="164" y2="188"></line>
+                    <line x1="186" y1="22" x2="186" y2="188"></line>
+                    <line x1="208" y1="22" x2="208" y2="188"></line>
+                    <line x1="230" y1="22" x2="230" y2="188"></line>
+                    <line x1="252" y1="22" x2="252" y2="188"></line>
+                    <line x1="54" y1="35" x2="274" y2="35"></line>
+                    <line x1="54" y1="57" x2="274" y2="57"></line>
+                    <line x1="54" y1="79" x2="274" y2="79"></line>
+                    <line x1="54" y1="101" x2="274" y2="101"></line>
+                    <line x1="54" y1="123" x2="274" y2="123"></line>
+                    <line x1="54" y1="167" x2="274" y2="167"></line>
+                  </g>
+                  <!-- Eixos -->
+                  <line x1="50" y1="145" x2="282" y2="145" stroke="#0f172a" stroke-width="1.6"></line>
+                  <polygon points="286,145 278,141 278,149" fill="#0f172a"></polygon>
+                  <text x="291" y="149" font-family="Georgia, serif" font-style="italic" font-size="11.5" font-weight="700" fill="#0f172a">x</text>
+
+                  <line x1="120" y1="190" x2="120" y2="20" stroke="#0f172a" stroke-width="1.6"></line>
+                  <polygon points="120,16 116,24 124,24" fill="#0f172a"></polygon>
+                  <text x="128" y="24" font-family="Georgia, serif" font-style="italic" font-size="11.5" font-weight="700" fill="#0f172a">y</text>
+
+                  <!-- Ticks numéricos -->
+                  <g font-family="-apple-system, sans-serif" font-size="9" font-weight="700" fill="#475569">
+                    <text x="114" y="156" text-anchor="end">0</text>
+                    <text x="142" y="157" text-anchor="middle">1</text>
+                    <text x="164" y="157" text-anchor="middle">2</text>
+                    <text x="186" y="157" text-anchor="middle">3</text>
+                    <text x="208" y="157" text-anchor="middle">4</text>
+                    <text x="113" y="126" text-anchor="end">1</text>
+                    <text x="113" y="104" text-anchor="end">2</text>
+                    <text x="113" y="82" text-anchor="end">3</text>
+                    <text x="113" y="170" text-anchor="end">−1</text>
+                  </g>
+
+                  <!-- Parábola y = x² - 4x + 3 de x=-0.3 a 4.3 -->
+                  <!-- x=0->(120,79), x=1->(142,145), x=2->(164,167), x=3->(186,145), x=4->(208,79) -->
+                  <path d="M 113.4 49.7 Q 164 284.3 214.6 49.7" fill="none" stroke="#2563eb" stroke-width="2.5"></path>
+
+                  <!-- Pontos da tabela -->
+                  <circle cx="120" cy="79" r="4.2" fill="#7c3aed" stroke="#fff" stroke-width="1.4"></circle>
+                  <circle cx="142" cy="145" r="4.2" fill="#16a34a" stroke="#fff" stroke-width="1.4"></circle>
+                  <circle cx="164" cy="167" r="4.8" fill="#dc2626" stroke="#fff" stroke-width="1.4"></circle>
+                  <circle cx="186" cy="145" r="4.2" fill="#16a34a" stroke="#fff" stroke-width="1.4"></circle>
+                  <circle cx="208" cy="79" r="4.2" fill="#7c3aed" stroke="#fff" stroke-width="1.4"></circle>
+
+                  <text x="342" y="198" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Pontos marcados:</strong> (0; 3), (1; 0), <strong>(2; −1)</strong>, (3; 0) e (4; 3). Observe a simetria natural em torno de <span class="m-var">x</span> = 2!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Montando a Tabela de Pontos de <span class="m-var">y</span> = −<span class="m-var">x</span><sup>2</sup> + 2<span class="m-var">x</span> + 3</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Para esboçar o gráfico de <strong><span class="m-var">y</span> = −<span class="m-var">x</span><sup>2</sup> + 2<span class="m-var">x</span> + 3</strong>, calcule os pares ordenados correspondentes a <span class="m-var">x</span> ∈ {−1, 0, 1, 2, 3}.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Cuidado com o sinal negativo na frente de <span class="m-var">x</span><sup>2</sup>:</strong><br/>Em −<span class="m-var">x</span><sup>2</sup>, primeiro elevamos <span class="m-var">x</span> ao quadrado e depois trocamos o sinal! Para <span class="m-var">x</span> = −1: −(−1)<sup>2</sup> + 2·(−1) + 3 = −1 − 2 + 3 = <strong>0</strong> ⇒ <strong>(−1; 0)</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular para <span class="m-var">x</span> = 0 e <span class="m-var">x</span> = 1:</strong><br/>• <span class="m-var">x</span> = 0 ⇒ <span class="m-var">y</span> = 0 + 0 + 3 = <strong>3</strong> ⇒ <strong>(0; 3)</strong><br/>• <span class="m-var">x</span> = 1 ⇒ <span class="m-var">y</span> = −1 + 2 + 3 = <strong>4</strong> ⇒ <strong>(1; 4)</strong></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular para <span class="m-var">x</span> = 2 e <span class="m-var">x</span> = 3:</strong><br/>• <span class="m-var">x</span> = 2 ⇒ <span class="m-var">y</span> = −4 + 4 + 3 = <strong>3</strong> ⇒ <strong>(2; 3)</strong><br/>• <span class="m-var">x</span> = 3 ⇒ <span class="m-var">y</span> = −9 + 6 + 3 = <strong>0</strong> ⇒ <strong>(3; 0)</strong></div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Ligar os 5 pontos em curva suave:</strong><br/><strong style="color:var(--green);">A parábola sobe de (−1; 0) até o pico (1; 4) e desce simetricamente passando por (2; 3) e (3; 0), extrapolando para baixo!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 112 e 113 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 112 e 113 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScrIRGkeTT5wAjHTv8PsZaCEzgB3QZ_Eb8jTwgPnc6CiJo50Q/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

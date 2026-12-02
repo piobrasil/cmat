@@ -11,6 +11,206 @@
   var mantissaAtual = 4.3;
   var expoenteAtual = 5;
   var contextoAtual = 'Exemplo do livro: 430 000';
+  var desafioNotInstancia = null;
+
+  /* Banco de 27 questões inéditas (9 Nível 1 + 10 Nível 2 + 8 Nível 3) */
+  var BANCO_NOTACAO = {
+    nivel1: [
+      {
+        enunciado: 'Qual dos números abaixo está escrito corretamente na forma padrão da notação científica (1 ≤ <span class="m-var">a</span> &lt; 10)?',
+        opcoes: ['3,4 · 10<sup>5</sup>', '34 · 10<sup>4</sup>', '0,34 · 10<sup>6</sup>', '10 · 10<sup>3</sup>'],
+        correta: 0,
+        explicacao: 'Em 3,4 · 10<sup>5</sup>, a mantissa 3,4 satisfaz 1 ≤ 3,4 &lt; 10. As demais opções têm mantissa 34, 0,34 ou 10 (fora do intervalo).',
+        visual: { a: 3.4, n: 5, ctx: 'Forma padrão: 3,4 · 10⁵' }
+      },
+      {
+        enunciado: 'Como escrevemos o número 430 000 em notação científica?',
+        opcoes: ['4,3 · 10<sup>5</sup>', '43 · 10<sup>4</sup>', '4,3 · 10<sup>4</sup>', '0,43 · 10<sup>6</sup>'],
+        correta: 0,
+        explicacao: 'Deslocando a vírgula 5 casas para a esquerda em 430 000, obtemos 4,3 · 10<sup>5</sup>.',
+        visual: { a: 4.3, n: 5, ctx: 'Conversão: 430 000' }
+      },
+      {
+        enunciado: 'A distância média da Terra ao Sol é de cerca de 150 000 000 km. Em notação científica, isso equivale a:',
+        opcoes: ['1,5 · 10<sup>8</sup> km', '15 · 10<sup>7</sup> km', '1,5 · 10<sup>7</sup> km', '1,5 · 10<sup>9</sup> km'],
+        correta: 0,
+        explicacao: 'A vírgula desloca-se 8 casas para a esquerda até ficar após o algarismo 1: 1,5 · 10<sup>8</sup> km.',
+        visual: { a: 1.5, n: 8, ctx: 'Distância Terra–Sol (km)' }
+      },
+      {
+        enunciado: 'Qual número decimal corresponde à notação científica 6,2 · 10<sup>4</sup>?',
+        opcoes: ['62 000', '6 200', '620 000', '0,00062'],
+        correta: 0,
+        explicacao: 'Expoente positivo +4 desloca a vírgula 4 casas para a direita: 6,2 → 62 000.',
+        visual: { a: 6.2, n: 4, ctx: '6,2 · 10⁴ = 62 000' }
+      },
+      {
+        enunciado: 'Qual potência de base 10 representa o número 1 000 000 (um milhão)?',
+        opcoes: ['1 · 10<sup>6</sup>', '1 · 10<sup>5</sup>', '1 · 10<sup>7</sup>', '10 · 10<sup>6</sup>'],
+        correta: 0,
+        explicacao: 'Um milhão possui 6 zeros após o 1, logo 1 000 000 = 1 · 10<sup>6</sup>.',
+        visual: { a: 1, n: 6, ctx: 'Um milhão = 10⁶' }
+      },
+      {
+        enunciado: 'A velocidade da luz no vácuo é aproximadamente 300 000 000 m/s. Em notação científica, escrevemos:',
+        opcoes: ['3 · 10<sup>8</sup> m/s', '3 · 10<sup>7</sup> m/s', '30 · 10<sup>7</sup> m/s', '0,3 · 10<sup>9</sup> m/s'],
+        correta: 0,
+        explicacao: 'São 8 zeros após o 3, portanto 300 000 000 = 3 · 10<sup>8</sup> m/s.',
+        visual: { a: 3, n: 8, ctx: 'Velocidade da luz (m/s)' }
+      },
+      {
+        enunciado: 'Qual opção mostra o número 7 050 em notação científica?',
+        opcoes: ['7,05 · 10<sup>3</sup>', '7,5 · 10<sup>3</sup>', '70,5 · 10<sup>2</sup>', '7,05 · 10<sup>4</sup>'],
+        correta: 0,
+        explicacao: 'Mantemos o algarismo zero intermediário: 7 050 = 7,05 · 10<sup>3</sup>.',
+        visual: { a: 7.05, n: 3, ctx: '7 050 = 7,05 · 10³' }
+      },
+      {
+        enunciado: 'O número 8,9 · 10<sup>0</sup> tem qual valor na forma decimal?',
+        opcoes: ['8,9', '0,89', '89', '1'],
+        correta: 0,
+        explicacao: 'Como 10<sup>0</sup> = 1, temos 8,9 · 1 = 8,9.',
+        visual: { a: 8.9, n: 0, ctx: '10⁰ = 1' }
+      },
+      {
+        enunciado: 'Em 5,6 · 10<sup>7</sup>, qual é a mantissa e qual é o expoente?',
+        opcoes: ['Mantissa 5,6 e expoente 7', 'Mantissa 7 e expoente 5,6', 'Mantissa 56 e expoente 6', 'Mantissa 10 e expoente 7'],
+        correta: 0,
+        explicacao: 'Na escrita <span class="m-var">a</span> · 10<sup><span class="m-var">n</span></sup>, o fator multiplicador <span class="m-var">a</span> = 5,6 é a mantissa e <span class="m-var">n</span> = 7 é o expoente.',
+        visual: { a: 5.6, n: 7, ctx: 'Mantissa 5,6 • Expoente 7' }
+      }
+    ],
+    nivel2: [
+      {
+        enunciado: 'Qual é a escrita em notação científica do número 0,000 045?',
+        opcoes: ['4,5 · 10<sup>−5</sup>', '4,5 · 10<sup>−4</sup>', '45 · 10<sup>−6</sup>', '4,5 · 10<sup>5</sup>'],
+        correta: 0,
+        explicacao: 'Deslocamos a vírgula 5 casas para a direita até ficar após o 4: 4,5 · 10<sup>−5</sup>.',
+        visual: { a: 4.5, n: -5, ctx: 'Conversão: 0,000 045' }
+      },
+      {
+        enunciado: 'Um nanômetro (1 nm) equivale a 0,000 000 001 m. Em notação científica, 1 nm vale:',
+        opcoes: ['1 · 10<sup>−9</sup> m', '1 · 10<sup>−6</sup> m', '1 · 10<sup>−8</sup> m', '1 · 10<sup>−10</sup> m'],
+        correta: 0,
+        explicacao: 'Há 9 casas decimais até o algarismo 1, logo 1 nm = 1 · 10<sup>−9</sup> m.',
+        visual: { a: 1, n: -9, ctx: '1 nanômetro (10⁻⁹ m)' }
+      },
+      {
+        enunciado: 'Qual é a forma decimal correspondente a 3,05 · 10<sup>−4</sup>?',
+        opcoes: ['0,000 305', '0,003 05', '0,000 0305', '30 500'],
+        correta: 0,
+        explicacao: 'Expoente −4 desloca a vírgula 4 casas para a esquerda: 3,05 → 0,000 305.',
+        visual: { a: 3.05, n: -4, ctx: '3,05 · 10⁻⁴ = 0,000 305' }
+      },
+      {
+        enunciado: 'Qual dos números abaixo é o MAIOR?',
+        opcoes: ['2,1 · 10<sup>−3</sup>', '9,8 · 10<sup>−5</sup>', '7,5 · 10<sup>−4</sup>', '9,9 · 10<sup>−6</sup>'],
+        correta: 0,
+        explicacao: 'Entre números positivos em notação científica, vence o de maior expoente: −3 &gt; −4 &gt; −5 &gt; −6.',
+        visual: { a: 2.1, n: -3, ctx: 'Maior expoente: 10⁻³' }
+      },
+      {
+        enunciado: 'Um micrômetro (1 µm) mede 1 · 10<sup>−6</sup> m. Um fio de cabelo de 70 µm mede em metros:',
+        opcoes: ['7 · 10<sup>−5</sup> m', '7 · 10<sup>−6</sup> m', '7 · 10<sup>−7</sup> m', '7 · 10<sup>−8</sup> m'],
+        correta: 0,
+        explicacao: '70 · 10<sup>−6</sup> = (7 · 10<sup>1</sup>) · 10<sup>−6</sup> = 7 · 10<sup>−5</sup> m.',
+        visual: { a: 7, n: -5, ctx: '70 µm = 7 · 10⁻⁵ m' }
+      },
+      {
+        enunciado: 'Convertendo 0,001 2 para notação científica, obtemos:',
+        opcoes: ['1,2 · 10<sup>−3</sup>', '1,2 · 10<sup>−4</sup>', '12 · 10<sup>−4</sup>', '1,2 · 10<sup>−2</sup>'],
+        correta: 0,
+        explicacao: 'A vírgula anda 3 casas para a direita: 0,001 2 = 1,2 · 10<sup>−3</sup>.',
+        visual: { a: 1.2, n: -3, ctx: '0,001 2 = 1,2 · 10⁻³' }
+      },
+      {
+        enunciado: 'Quantas vezes 4 · 10<sup>6</sup> é maior do que 4 · 10<sup>3</sup>?',
+        opcoes: ['1 000 vezes (10<sup>3</sup>)', '2 vezes', '100 vezes (10<sup>2</sup>)', '3 vezes'],
+        correta: 0,
+        explicacao: 'Dividindo (4 · 10<sup>6</sup>) ÷ (4 · 10<sup>3</sup>) = 1 · 10<sup>6 − 3</sup> = 10<sup>3</sup> = 1 000 vezes.',
+        visual: { a: 1, n: 3, ctx: 'Razão: 10³ = 1 000×' }
+      },
+      {
+        enunciado: 'A bactéria Escherichia coli mede cerca de 0,000 002 m. Em notação científica, isso é:',
+        opcoes: ['2 · 10<sup>−6</sup> m', '2 · 10<sup>−5</sup> m', '2 · 10<sup>−7</sup> m', '0,2 · 10<sup>−5</sup> m'],
+        correta: 0,
+        explicacao: 'São 6 casas decimais após a vírgula até o 2: 2 · 10<sup>−6</sup> m.',
+        visual: { a: 2, n: -6, ctx: 'Bactéria: 2 · 10⁻⁶ m' }
+      },
+      {
+        enunciado: 'Qual opção representa corretamente a metade de 8 · 10<sup>−10</sup>?',
+        opcoes: ['4 · 10<sup>−10</sup>', '4 · 10<sup>−5</sup>', '8 · 10<sup>−5</sup>', '4 · 10<sup>−11</sup>'],
+        correta: 0,
+        explicacao: 'Metade de 8 · 10<sup>−10</sup> é (8 ÷ 2) · 10<sup>−10</sup> = 4 · 10<sup>−10</sup> (o expoente não divide por 2!).',
+        visual: { a: 4, n: -10, ctx: '(8 · 10⁻¹⁰) ÷ 2' }
+      },
+      {
+        enunciado: 'Coloque em ordem CRESCENTE: I) 5 · 10<sup>−4</sup> &nbsp; II) 2 · 10<sup>−2</sup> &nbsp; III) 9 · 10<sup>−5</sup>',
+        opcoes: ['III &lt; I &lt; II', 'I &lt; II &lt; III', 'II &lt; I &lt; III', 'III &lt; II &lt; I'],
+        correta: 0,
+        explicacao: 'Comparando os expoentes: −5 &lt; −4 &lt; −2, portanto 9 · 10<sup>−5</sup> &lt; 5 · 10<sup>−4</sup> &lt; 2 · 10<sup>−2</sup>.',
+        visual: { a: 9, n: -5, ctx: 'Menor: 9 · 10⁻⁵' }
+      }
+    ],
+    nivel3: [
+      {
+        enunciado: 'Efetuando (4 · 10<sup>5</sup>) × (5 · 10<sup>−2</sup>) e ajustando para a forma padrão, obtemos:',
+        opcoes: ['2 · 10<sup>4</sup>', '20 · 10<sup>3</sup>', '2 · 10<sup>3</sup>', '9 · 10<sup>3</sup>'],
+        correta: 0,
+        explicacao: '4 · 5 = 20 e 10<sup>5 − 2</sup> = 10<sup>3</sup> ⇒ 20 · 10<sup>3</sup>. Ajustando a mantissa: 2,0 · 10<sup>4</sup>.',
+        visual: { a: 2, n: 4, ctx: '(4·10⁵) × (5·10⁻²) = 2·10⁴' }
+      },
+      {
+        enunciado: 'Qual é o resultado padronizado da divisão (8 · 10<sup>7</sup>) ÷ (2 · 10<sup>−3</sup>)?',
+        opcoes: ['4 · 10<sup>10</sup>', '4 · 10<sup>4</sup>', '6 · 10<sup>10</sup>', '4 · 10<sup>−4</sup>'],
+        correta: 0,
+        explicacao: '8 ÷ 2 = 4 e 10<sup>7 − (−3)</sup> = 10<sup>7 + 3</sup> = 10<sup>10</sup> ⇒ 4 · 10<sup>10</sup>.',
+        visual: { a: 4, n: 10, ctx: '(8·10⁷) ÷ (2·10⁻³) = 4·10¹⁰' }
+      },
+      {
+        enunciado: 'Somando 6 · 10<sup>5</sup> + 7 · 10<sup>5</sup> e ajustando à forma padrão, encontramos:',
+        opcoes: ['1,3 · 10<sup>6</sup>', '13 · 10<sup>5</sup>', '1,3 · 10<sup>10</sup>', '4,2 · 10<sup>5</sup>'],
+        correta: 0,
+        explicacao: '(6 + 7) · 10<sup>5</sup> = 13 · 10<sup>5</sup>. Como 13 ≥ 10, ajustamos para 1,3 · 10<sup>6</sup>.',
+        visual: { a: 1.3, n: 6, ctx: '6·10⁵ + 7·10⁵ = 1,3·10⁶' }
+      },
+      {
+        enunciado: 'Qual é o resultado da adição 3 · 10<sup>4</sup> + 5 · 10<sup>3</sup> em notação científica?',
+        opcoes: ['3,5 · 10<sup>4</sup>', '8 · 10<sup>7</sup>', '8 · 10<sup>4</sup>', '3,5 · 10<sup>3</sup>'],
+        correta: 0,
+        explicacao: 'Igualando expoentes: 5 · 10<sup>3</sup> = 0,5 · 10<sup>4</sup>. Então (3 + 0,5) · 10<sup>4</sup> = 3,5 · 10<sup>4</sup>.',
+        visual: { a: 3.5, n: 4, ctx: '3·10⁴ + 0,5·10⁴ = 3,5·10⁴' }
+      },
+      {
+        enunciado: 'Quanto vale (1,5 · 10<sup>−4</sup>) ÷ (3 · 10<sup>−6</sup>) em notação científica?',
+        opcoes: ['5 · 10<sup>1</sup>', '0,5 · 10<sup>2</sup>', '5 · 10<sup>2</sup>', '5 · 10<sup>−10</sup>'],
+        correta: 0,
+        explicacao: '1,5 ÷ 3 = 0,5 e 10<sup>−4 − (−6)</sup> = 10<sup>2</sup>. Ajustando 0,5 · 10<sup>2</sup> para 1 ≤ <span class="m-var">a</span> &lt; 10: 5 · 10<sup>1</sup>.',
+        visual: { a: 5, n: 1, ctx: '(1,5·10⁻⁴) ÷ (3·10⁻⁶) = 5·10¹' }
+      },
+      {
+        enunciado: 'Se <span class="m-var">A</span> = 2 · 10<sup>−5</sup>, quanto vale <span class="m-var">A</span><sup>2</sup> em notação científica?',
+        opcoes: ['4 · 10<sup>−10</sup>', '4 · 10<sup>−25</sup>', '2 · 10<sup>−10</sup>', '4 · 10<sup>−7</sup>'],
+        correta: 0,
+        explicacao: '(2 · 10<sup>−5</sup>)<sup>2</sup> = 2<sup>2</sup> · (10<sup>−5</sup>)<sup>2</sup> = 4 · 10<sup>−10</sup>.',
+        visual: { a: 4, n: -10, ctx: '(2 · 10⁻⁵)² = 4 · 10⁻¹⁰' }
+      },
+      {
+        enunciado: 'Uma amostra tem 4,5 · 10<sup>5</sup> células por mL. Quantas células há em 20 mL (2 · 10<sup>1</sup> mL)?',
+        opcoes: ['9 · 10<sup>6</sup>', '9 · 10<sup>5</sup>', '90 · 10<sup>6</sup>', '6,5 · 10<sup>6</sup>'],
+        correta: 0,
+        explicacao: '(4,5 · 10<sup>5</sup>) · (2 · 10<sup>1</sup>) = (4,5 · 2) · 10<sup>5 + 1</sup> = 9 · 10<sup>6</sup> células.',
+        visual: { a: 9, n: 6, ctx: '4,5·10⁵ × 20 = 9·10⁶' }
+      },
+      {
+        enunciado: 'Subtraindo 8 · 10<sup>−2</sup> − 7,5 · 10<sup>−2</sup> e ajustando para a forma padrão, obtemos:',
+        opcoes: ['5 · 10<sup>−3</sup>', '0,5 · 10<sup>−2</sup>', '5 · 10<sup>−2</sup>', '5 · 10<sup>−1</sup>'],
+        correta: 0,
+        explicacao: '(8 − 7,5) · 10<sup>−2</sup> = 0,5 · 10<sup>−2</sup>. Como 0,5 &lt; 1, deslocamos 1 casa: 5 · 10<sup>−3</sup>.',
+        visual: { a: 5, n: -3, ctx: '0,5·10⁻² = 5·10⁻³' }
+      }
+    ]
+  };
 
   function byId(id) {
     return document.getElementById(id);
@@ -356,8 +556,39 @@
         document.querySelectorAll('.btn-not-modo').forEach(function (b) { b.classList.toggle('ativo', b === btn); });
         byId('painel-not-explorar').style.display = (modoNot === 'explorar') ? 'block' : 'none';
         byId('painel-not-operacoes').style.display = (modoNot === 'operacoes') ? 'block' : 'none';
-        if (modoNot === 'operacoes') calcularOperacao();
-        else {
+        var painelDes = byId('painel-not-desafio');
+        var teleCard = byId('not-telemetria-card');
+        if (painelDes) painelDes.style.display = (modoNot === 'desafio') ? 'block' : 'none';
+        if (teleCard) teleCard.style.display = (modoNot === 'desafio') ? 'none' : 'flex';
+
+        if (modoNot === 'operacoes') {
+          calcularOperacao();
+        } else if (modoNot === 'desafio') {
+          if (!desafioNotInstancia && window.CMAT_DESAFIO) {
+            desafioNotInstancia = window.CMAT_DESAFIO.montar({
+              idAtividade: 'lab-notacao',
+              titulo: 'Desafio de Notação Científica',
+              tituloTop5: 'Notação Científica',
+              containerId: 'not-desafio-box',
+              top5ContainerId: 'not-top5-box',
+              tema: 'claro',
+              banco: BANCO_NOTACAO,
+              onQuestao: function (q) {
+                if (q && q.visual) {
+                  mantissaAtual = q.visual.a;
+                  expoenteAtual = q.visual.n;
+                  contextoAtual = q.visual.ctx || 'Referência da questão';
+                  atualizarLabNotacao();
+                }
+              }
+            });
+          } else if (window.CMAT_PERFIL) {
+            window.CMAT_PERFIL.renderizarTop5('not-top5-box', 'lab-notacao', {
+              titulo: 'Notação Científica',
+              tema: 'claro'
+            });
+          }
+        } else {
           mantissaAtual = parseFloat(rngA.value);
           expoenteAtual = parseInt(rngN.value, 10);
           contextoAtual = '';

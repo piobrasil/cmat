@@ -180,11 +180,12 @@
       });
 
       var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0 && temPronto)) ? ' open' : '';
+      var rotuloGrupo = livro.rotulo_grupos || ('Grupo ' + livro.grupo_numero);
 
       html +=
         '<details class="gaveta-grupo' + (temPronto ? '' : ' indisponivel') + '"' + abertoAttr + '>' +
           '<summary>' +
-            '<span>Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>' +
+            '<span>Livro ' + livro.numero + ' • ' + rotuloGrupo + '</span>' +
           '</summary>' +
           '<div class="gaveta-grupo-corpo">';
 
@@ -195,7 +196,7 @@
           var isAtivo = (bloco.arquivo === paginaAtual);
           var sub = bloco.conteudo_digital
             ? 'Inclui ' + bloco.conteudo_digital
-            : (bloco.subtitulo_curto || ('Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero));
+            : (bloco.subtitulo_curto || ('Livro ' + livro.numero + ' • ' + rotuloGrupo));
 
           if (bloco.status === 'pronto' && bloco.arquivo) {
             html +=
@@ -218,13 +219,13 @@
             html +=
               '<a class="nav-item' + (isRevAtivo ? ' ativo' : '') + '" href="' + base + cap.revisao.arquivo + '">' +
                 '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
-                '<span class="nav-item-sub">Arena Kahoot! (45 q.), Estudo Guiado e Jornada</span>' +
+                '<span class="nav-item-sub">Arena Kahoot!, Estudo Guiado e Jornada</span>' +
               '</a>';
           } else {
             html +=
               '<div class="nav-item indisponivel" aria-disabled="true">' +
                 '<span class="nav-item-top">★ Revisão &amp; Desafios • Cap. ' + cap.numero + '</span>' +
-                '<span class="nav-item-sub">Arena Kahoot! (45 q.), Estudo Guiado e Jornada</span>' +
+                '<span class="nav-item-sub">Arena Kahoot!, Estudo Guiado e Jornada</span>' +
               '</div>';
           }
         }
@@ -488,12 +489,10 @@
     var campo = byId('campo-senha-kahoot');
     var erro = byId('erro-senha');
     var sucesso = byId('sucesso-senha');
-    var link = byId('link-contingencia-kahoot');
     var fundo = byId('modal-senha-fundo');
     if (campo) campo.value = '';
     if (erro) erro.style.display = 'none';
     if (sucesso) sucesso.style.display = 'none';
-    if (link) link.setAttribute('href', '#');
     if (fundo) fundo.classList.add('aberto');
     if (campo) setTimeout(function () { campo.focus(); }, 60);
   }
@@ -527,8 +526,11 @@
     }
 
     if (link) {
+      var urlData = (link.getAttribute('data-url') || '').trim();
       var hrefCustom = (link.getAttribute('href') || '').trim();
-      if (hrefCustom.indexOf('http') === 0) {
+      if (urlData.indexOf('http') === 0) {
+        urlDestino = urlData;
+      } else if (hrefCustom.indexOf('http') === 0) {
         urlDestino = hrefCustom;
       }
     }

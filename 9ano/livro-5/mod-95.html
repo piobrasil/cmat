@@ -1,0 +1,212 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Aplicações do teorema de Pitágoras e relações métricas (Livro 5 • Grupo 6 • Módulo 95)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-95.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulo 95</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 6</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 11 — Triângulo retângulo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 6 • Módulo 95</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Aplicações do teorema de Pitágoras e relações métricas</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Dedução da diagonal do quadrado (<span class="m-var">d</span> = <span class="m-var">ℓ</span>√2), altura do triângulo equilátero (<span class="m-var">h</span> = <span class="m-var">ℓ</span>√3 / 2) e problemas em polígonos e circunferências.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Aplicação Geométrica 1</span>
+              <h2 class="card-title">Diagonal do Quadrado</h2>
+              <p class="text-sec">Traçando uma diagonal <span class="m-var">d</span> em um quadrado de lado <span class="m-var">ℓ</span>, formamos um triângulo retângulo de catetos <span class="m-var">ℓ</span> e <span class="m-var">ℓ</span>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <span class="m-var">d</span><sup>2</sup> = <span class="m-var">ℓ</span><sup>2</sup> + <span class="m-var">ℓ</span><sup>2</sup> = 2<span class="m-var">ℓ</span><sup>2</sup> &nbsp;⇒&nbsp; <strong><span class="m-var">d</span> = <span class="m-var">ℓ</span><span class="rad"><span class="rad-val">2</span></span></strong>
+                </div>
+                <div class="formula-nota">Consequência: dado <span class="m-var">d</span>, o lado vale <span class="m-var">ℓ</span> = <span class="m-var">d</span> / √2 = <span class="m-var">d</span>√2 / 2.</div>
+              </div>
+              <div style="display:flex; justify-content:center; margin-top:0.5rem;">
+                <svg width="260" height="150" viewBox="0 0 260 150" style="max-width:100%; height:auto;" role="img" aria-label="Diagonal do quadrado formando triângulo retângulo">
+                  <rect x="65" y="16" width="104" height="104" fill="#eff6ff" stroke="#2563eb" stroke-width="2"></rect>
+                  <line x1="65" y1="120" x2="169" y2="16" stroke="#dc2626" stroke-width="2.4"></line>
+                  <rect x="157" y="108" width="12" height="12" fill="none" stroke="#16a34a" stroke-width="1.5"></rect>
+                  <text x="117" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#1e293b">ℓ</text>
+                  <text x="180" y="72" text-anchor="start" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#1e293b">ℓ</text>
+                  <text x="112" y="62" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#dc2626">d = ℓ√2</text>
+                  <text x="252" y="144" text-anchor="end" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Aplicação Geométrica 2</span>
+              <h2 class="card-title">Altura do Triângulo Equilátero</h2>
+              <p class="text-sec">A altura <span class="m-var">h</span> de um triângulo equilátero de lado <span class="m-var">ℓ</span> cai no ponto médio da base (<span class="m-var">ℓ</span>/2):</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md">
+                  <span class="m-var">h</span><sup>2</sup> + (<span class="frac"><span class="num"><span class="m-var">ℓ</span></span><span class="den">2</span></span>)<sup>2</sup> = <span class="m-var">ℓ</span><sup>2</sup> &nbsp;⇒&nbsp; <strong><span class="m-var">h</span> = <span class="frac"><span class="num"><span class="m-var">ℓ</span><span class="rad"><span class="rad-val">3</span></span></span><span class="den">2</span></span></strong>
+                </div>
+                <div class="formula-nota">E sua área será <span class="m-var">A</span> = (<span class="m-var">ℓ</span> · <span class="m-var">h</span>)/2 = <span class="m-var">ℓ</span><sup>2</sup>√3 / 4.</div>
+              </div>
+              <div style="display:flex; justify-content:center; margin-top:0.5rem;">
+                <svg width="260" height="150" viewBox="0 0 260 150" style="max-width:100%; height:auto;" role="img" aria-label="Altura do triângulo equilátero dividindo a base ao meio">
+                  <polygon points="58,122 182,122 120,16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"></polygon>
+                  <line x1="120" y1="16" x2="120" y2="122" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3"></line>
+                  <rect x="120" y="110" width="11" height="12" fill="none" stroke="#16a34a" stroke-width="1.5"></rect>
+                  <text x="151" y="138" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="#1e293b">ℓ / 2</text>
+                  <text x="162" y="64" text-anchor="start" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" fill="#6d28d9">ℓ</text>
+                  <text x="115" y="76" text-anchor="end" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="#dc2626">h = ℓ√3/2</text>
+                  <text x="252" y="144" text-anchor="end" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Losango e Trapézio Retângulo com Pitágoras</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um trapézio retângulo possui bases medindo <strong>18 cm</strong> e <strong>10 cm</strong> e altura igual a <strong>6 cm</strong>. Determine o perímetro desse trapézio.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Traçar a altura a partir do vértice da base menor:</strong><br/>Formamos um retângulo de base 10 cm e um triângulo retângulo lateral de cateto horizontal <strong>18 − 10 = 8 cm</strong> e cateto vertical <strong>6 cm</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o lado oblíquo <span class="m-var">x</span> por Pitágoras:</strong><br/><span class="m-var">x</span><sup>2</sup> = 8<sup>2</sup> + 6<sup>2</sup> = 64 + 36 = 100 ⇒ <span class="m-var">x</span> = <strong>10 cm</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Somar todos os 4 lados do trapézio:</strong><br/>Perímetro = 18 + 10 + 6 + 10.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resultado final:</strong><br/>Perímetro = <strong style="color:var(--green);">44 cm</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 95 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 95 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdqhdOl-KVLy__hbux2GC6_-a4b0P9LIoJpyJDqQ4DzKU06pA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 11</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 11?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões sobre Triângulo retângulo), o Estudo Guiado e o direcionamento para o Jornada COC (incluindo o ODA Teorema de Pitágoras).</p>
+            </div>
+            <a href="revisao-cap-11.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 11 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

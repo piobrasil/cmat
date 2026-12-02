@@ -1,0 +1,193 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Razão trigonométrica tangente (Livro 5 • Grupo 6 • Módulo 96)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-96.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulo 96</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 6</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 12 — Relações trigonométricas no triângulo retângulo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 6 • Módulo 96</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Razão trigonométrica tangente</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Invariância da razão entre catetos por semelhança de triângulos, definição de tangente de um ângulo agudo e cálculo de inclinações e alturas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Razão de Inclinação</span>
+              <h2 class="card-title">O que é a Tangente de um Ângulo Agudo?</h2>
+              <p class="text-sec">Em qualquer triângulo retângulo que possua um ângulo agudo α, a razão entre o <strong>cateto oposto</strong> a α e o <strong>cateto adjacente</strong> a α é constante:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <strong>tg(α) = <span class="frac"><span class="num">Cateto Oposto a α</span><span class="den">Cateto Adjacente a α</span></span></strong>
+                </div>
+                <div class="formula-nota">Não depende do tamanho do triângulo — depende apenas da abertura do ângulo α!</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>No cotidiano:</strong> uma rampa que sobe 2 m em 10 m horizontais tem inclinação tg(α) = 2/10 = 0,20 (ou <strong>20%</strong>).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Ponte com o Livro 3</span>
+              <h2 class="card-title">Por que a Tangente é Invariante?</h2>
+              <p class="text-sec">Vários triângulos retângulos com o mesmo ângulo α são <strong>semelhantes (caso AA)</strong>, pois têm α e 90° em comum:</p>
+              <div style="display:flex; justify-content:center; margin-top:0.4rem;">
+                <svg width="310" height="156" viewBox="0 0 310 156" style="max-width:100%; height:auto;" role="img" aria-label="Triângulos retângulos semelhantes demonstrando invariância da tangente">
+                  <polygon points="30,126 270,126 270,22" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="2"></polygon>
+                  <line x1="150" y1="126" x2="150" y2="74" stroke="#16a34a" stroke-width="2.2"></line>
+                  <rect x="139" y="115" width="11" height="11" fill="none" stroke="#16a34a" stroke-width="1.3"></rect>
+                  <rect x="259" y="115" width="11" height="11" fill="none" stroke="#2563eb" stroke-width="1.3"></rect>
+                  <text x="64" y="119" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="#6d28d9">α</text>
+                  <text x="155" y="103" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" fill="#15803d">h₁</text>
+                  <text x="275" y="78" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">h₂</text>
+                  <text x="90" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#15803d">d₁</text>
+                  <text x="180" y="140" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">h₁/d₁ = h₂/d₂ = tg(α)</text>
+                  <text x="302" y="150" text-anchor="end" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Calculando os Catetos com a Tangente</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Em um triângulo retângulo, o ângulo agudo α satisfaz <strong>tg(α) = 0,75</strong>. Se o cateto adjacente a α mede <strong>24 cm</strong>, quanto mede o cateto oposto e a hipotenusa?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Montar a razão tangente:</strong><br/>tg(α) = <span class="m-expr"><span class="frac"><span class="num">CO</span><span class="den">CA</span></span></span> ⇒ 0,75 = <span class="m-expr"><span class="frac"><span class="num"><span class="m-var">x</span></span><span class="den">24</span></span></span>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o cateto oposto <span class="m-var">x</span>:</strong><br/><span class="m-var">x</span> = 24 · 0,75 = 24 · (3/4) = <strong>18 cm</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Usar Pitágoras para achar a hipotenusa <span class="m-var">a</span>:</strong><br/><span class="m-var">a</span><sup>2</sup> = 24<sup>2</sup> + 18<sup>2</sup> = 576 + 324 = 900.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resultado final:</strong><br/>Cateto oposto = <strong style="color:var(--green);">18 cm</strong> e Hipotenusa = <strong style="color:var(--green);">30 cm</strong> (múltiplo 6× do terno 3-4-5!).</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 96 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 96 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfWZifDf4r23H3ENvAfn_OCHetnwnyHUojZsUYin0DowmC3QQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

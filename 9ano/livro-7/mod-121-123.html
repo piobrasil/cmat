@@ -1,0 +1,301 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Inequações do 1º grau – Estudo do sinal de uma função polinomial do 1º grau (Livro 7 • Grupo 8 • Módulos 121 a 123)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-121-123.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 121–123</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 8</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 15 — Inequações do 1º e 2º graus</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 8 • Módulos 121 a 123</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Inequações do 1º grau – Estudo do sinal de uma função polinomial do 1º grau</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Resolução algébrica de inequações do 1º grau, regra da inversão ao multiplicar ou dividir por número negativo, sistemas e estudo do sinal de <span class="m-var">f</span>(<span class="m-var">x</span>) = <span class="m-var">ax</span> + <span class="m-var">b</span>.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Desigualdades &amp; Sistemas</span>
+              <h2 class="card-title">Inequações do 1º Grau e Regra de Ouro</h2>
+              <p class="text-sec">Uma inequação do 1º grau reduz-se a uma das formas <span class="m-var">ax</span> + <span class="m-var">b</span> &gt; 0, ≥ 0, &lt; 0 ou ≤ 0 (<span class="m-var">a</span> ≠ 0). Isolamos <span class="m-var">x</span> como em uma equação, respeitando a <strong>regra fundamental da desigualdade</strong>:</p>
+              <div class="alerta-conceitual" style="margin-bottom:0.75rem;">
+                <strong>Atenção ao sinal negativo:</strong> ao multiplicar ou dividir os dois membros por um <strong>número negativo</strong> (por exemplo, × (−1)), o sentido da desigualdade <strong>inverte</strong> (&gt; vira &lt;; ≥ vira ≤).
+              </div>
+              <div class="formula-box" style="margin:0;">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div>• <strong>Bolinha aberta (○):</strong> símbolos estritos (<strong>&gt;</strong> ou <strong>&lt;</strong>) → a raiz <em>não</em> entra na solução.</div>
+                  <div>• <strong>Bolinha fechada (●):</strong> símbolos inclusivos (<strong>≥</strong> ou <strong>≤</strong>) → a raiz <em>entra</em> na solução.</div>
+                  <div>• <strong>Sistemas e simultâneas:</strong> ex.: 2 &lt; <span class="m-var">x</span> + 1 ≤ 6 ⇒ fazemos a <strong>interseção (∩)</strong> na reta real: 1 &lt; <span class="m-var">x</span> ≤ 5.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Interpretação Geométrica</span>
+              <h2 class="card-title">Estudo do Sinal de <span class="m-var">y</span> = <span class="m-var">ax</span> + <span class="m-var">b</span></h2>
+              <p class="text-sec" style="margin-bottom:0.55rem;">Estudar o sinal da função afim é descobrir para quais valores de <span class="m-var">x</span> a reta fica <strong>acima</strong> (<span class="m-var">y</span> &gt; 0), <strong>sobre</strong> (<span class="m-var">y</span> = 0, raiz <span class="m-var">x</span><sub>0</sub> = −<span class="m-var">b</span>/<span class="m-var">a</span>) ou <strong>abaixo</strong> (<span class="m-var">y</span> &lt; 0) do eixo <span class="m-var">x</span>:</p>
+              <div style="display:flex; justify-content:center; margin-bottom:0.55rem;">
+                <svg width="390" height="168" viewBox="0 0 390 168" style="max-width:100%; height:auto;" role="img" aria-label="Estudo do sinal da função polinomial do 1º grau para a positivo e a negativo">
+                  <rect x="4" y="4" width="382" height="160" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+                  <!-- Caso 1: a > 0 -->
+                  <text x="98" y="24" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#15803d">a &gt; 0 (Crescente)</text>
+                  <line x1="22" y1="88" x2="176" y2="88" stroke="#0f172a" stroke-width="1.6"></line>
+                  <polygon points="180,88 173,84.5 173,91.5" fill="#0f172a"></polygon>
+                  <text x="183" y="92" font-family="Georgia, serif" font-style="italic" font-size="11" font-weight="700" fill="#0f172a">x</text>
+                  <line x1="48" y1="126" x2="98" y2="88" stroke="#dc2626" stroke-width="2.6"></line>
+                  <line x1="98" y1="88" x2="150" y2="48" stroke="#16a34a" stroke-width="2.6"></line>
+                  <circle cx="98" cy="88" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <text x="98" y="103" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">x₀</text>
+                  <text x="64" y="80" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="900" fill="#dc2626">−</text>
+                  <text x="134" y="80" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="900" fill="#16a34a">+</text>
+                  <text x="98" y="143" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">x &lt; x₀ → y &lt; 0 • x &gt; x₀ → y &gt; 0</text>
+
+                  <line x1="195" y1="18" x2="195" y2="146" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                  <!-- Caso 2: a < 0 -->
+                  <text x="292" y="24" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#dc2626">a &lt; 0 (Decrescente)</text>
+                  <line x1="212" y1="88" x2="366" y2="88" stroke="#0f172a" stroke-width="1.6"></line>
+                  <polygon points="370,88 363,84.5 363,91.5" fill="#0f172a"></polygon>
+                  <text x="373" y="92" font-family="Georgia, serif" font-style="italic" font-size="11" font-weight="700" fill="#0f172a">x</text>
+                  <line x1="242" y1="48" x2="292" y2="88" stroke="#16a34a" stroke-width="2.6"></line>
+                  <line x1="292" y1="88" x2="342" y2="126" stroke="#dc2626" stroke-width="2.6"></line>
+                  <circle cx="292" cy="88" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <text x="292" y="103" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">x₀</text>
+                  <text x="256" y="80" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="900" fill="#16a34a">+</text>
+                  <text x="326" y="80" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="900" fill="#dc2626">−</text>
+                  <text x="292" y="143" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">x &lt; x₀ → y &gt; 0 • x &gt; x₀ → y &lt; 0</text>
+
+                  <text x="378" y="159" text-anchor="end" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Regra prática:</strong> para <span class="m-var">x</span> à direita da raiz, o sinal da função é o <strong>mesmo sinal de <span class="m-var">a</span></strong>; à esquerda, é o <strong>sinal contrário de <span class="m-var">a</span></strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Resolvendo uma Inequação com Coeficiente Negativo e Aplicação de Lucro</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Determine o conjunto solução em ℝ da inequação <strong>−2<span class="m-var">x</span> + 6 ≥ 0</strong> pelo método algébrico e confirme pelo estudo do sinal. Em seguida, verifique a partir de quantas unidades inteiras um produto com lucro <strong><span class="m-var">L</span>(<span class="m-var">x</span>) = 15<span class="m-var">x</span> − 300</strong> passa a dar lucro positivo (<span class="m-var">L</span> &gt; 0).
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Isolar o termo em <span class="m-var">x</span>:</strong><br/>−2<span class="m-var">x</span> + 6 ≥ 0 ⇒ −2<span class="m-var">x</span> ≥ −6.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Dividir por −2 e inverter a desigualdade:</strong><br/>Multiplicando por (−1), o sinal ≥ vira ≤: 2<span class="m-var">x</span> ≤ 6 ⇒ <span class="m-var">x</span> ≤ <strong>3</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Conferir pelo estudo do sinal de <span class="m-var">y</span> = −2<span class="m-var">x</span> + 6:</strong><br/>A raiz é <span class="m-var">x</span><sub>0</sub> = 3 e <span class="m-var">a</span> = −2 &lt; 0 (reta decrescente). Logo, <span class="m-var">y</span> ≥ 0 ocorre antes da raiz (à esquerda) e nela própria: <strong>S = {<span class="m-var">x</span> ∈ ℝ | <span class="m-var">x</span> ≤ 3}</strong> = (−∞; 3].</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Problema do lucro (<span class="m-var">L</span> &gt; 0):</strong><br/><strong style="color:var(--green);">15<span class="m-var">x</span> − 300 &gt; 0 ⇒ 15<span class="m-var">x</span> &gt; 300 ⇒ <span class="m-var">x</span> &gt; 20. Como 20 dá lucro zero, o lucro passa a ser positivo a partir de 21 unidades!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 7 • Grupo 8 • Módulos 121 a 123</span>
+          <h2 class="card-title">Estúdio do Sinal da Reta &amp; Inequação do 1º Grau</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Ajuste os coeficientes <strong><span class="m-var">a</span></strong> e <strong><span class="m-var">b</span></strong> e escolha a desigualdade para visualizar onde <span class="m-var">y</span> = <span class="m-var">ax</span> + <span class="m-var">b</span> é positiva (verde) ou negativa (vermelha) e como o conjunto solução se projeta na reta real.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Modelos Clássicos</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-i1-preset" data-a="2" data-b="-4" data-op=">">2x − 4 &gt; 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-preset" data-a="-2" data-b="6" data-op=">=">−2x + 6 ≥ 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-preset" data-a="-1" data-b="3" data-op="<">−x + 3 &lt; 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-preset" data-a="3" data-b="3" data-op="<=">3x + 3 ≤ 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-preset" data-a="0" data-b="2" data-op=">">0x + 2 &gt; 0</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Coeficiente angular (<span class="m-var">a</span>)</span>
+                  <span class="ctrl-val" id="val-i1-a">2</span>
+                </div>
+                <input type="range" id="rng-i1-a" min="-4" max="4" step="0.5" value="2" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Coeficiente linear (<span class="m-var">b</span>)</span>
+                  <span class="ctrl-val purple" id="val-i1-b">-4</span>
+                </div>
+                <input type="range" id="rng-i1-b" class="range-purple" min="-6" max="6" step="1" value="-4" />
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Sinal da Desigualdade</div>
+              <div class="atalhos-row" style="margin-bottom:0.9rem;">
+                <button type="button" class="btn btn-blue btn-sm btn-i1-op" data-op=">">&gt; 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-op" data-op=">=">≥ 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-op" data-op="<">&lt; 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i1-op" data-op="<=">≤ 0</button>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Diagnóstico da Inequação</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="i1-ineq" style="font-size:1.05rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="i1-raiz" style="font-size:0.83rem; color:var(--text-sec); line-height:1.45;"></div>
+                <div id="i1-solucao" style="font-size:0.86rem; line-height:1.45;"></div>
+                <div id="i1-intervalo" style="font-size:0.82rem; color:var(--text-main);"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-inequacao-1grau" width="460" height="456" viewBox="0 0 460 456" style="max-width:100%; height:auto;" role="img" aria-label="Plano cartesiano e reta real sincronizada para inequação do 1º grau">
+                <defs>
+                  <clipPath id="clip-i1-plano">
+                    <rect x="76" y="38" width="308" height="308"></rect>
+                  </clipPath>
+                </defs>
+                <rect x="20" y="14" width="420" height="432" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="i1-regiao" clip-path="url(#clip-i1-plano)"></g>
+                <g id="i1-malha"></g>
+                <g id="i1-eixos"></g>
+                <g id="i1-reta" clip-path="url(#clip-i1-plano)"></g>
+                <g id="i1-pontos"></g>
+                <line x1="36" y1="366" x2="424" y2="366" stroke="#e2e8f0" stroke-width="1"></line>
+                <text x="36" y="381" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#64748b">RETA REAL (CONJUNTO SOLUÇÃO)</text>
+                <g id="i1-reta-real"></g>
+                <text x="430" y="438" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> <span class="m-var">y</span> &gt; 0 (positivo)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> <span class="m-var">y</span> &lt; 0 (negativo)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Conjunto Solução</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 8 • Módulos 121 a 123 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 8 • Módulos 121 a 123 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScr5ndRbxeG-BwRyLlU0pf9KSOSx628G9l8boGh4rRBJjgSdA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-inequacao-1grau.js"></script>
+</body>
+</html>

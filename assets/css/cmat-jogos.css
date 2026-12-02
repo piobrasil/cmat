@@ -1,0 +1,644 @@
+/* =========================================================================
+   CMAT — Central de Matemática (9º Ano)
+   Estilos Compartilhados: Perfil, Desafio 3-3-2, TOP 5 e Jogos de Capítulo
+   100% Offline • Prof. Pedro Ivo Brasil
+   ========================================================================= */
+
+/* ---------- Botão de Perfil na Barra Superior ---------- */
+.btn-perfil-topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.72rem 0.34rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 0.55rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  max-width: 240px;
+}
+
+.btn-perfil-topo:hover {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+}
+
+.btn-perfil-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f172a;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.btn-perfil-nome {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-perfil-estrelas {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  flex-shrink: 0;
+}
+
+/* ---------- Modal de Perfil & Passaporte CMAT ---------- */
+.perfil-modal-caixa {
+  max-width: 600px !important;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.perfil-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  margin: 0.75rem 0 1rem;
+  border: 1px solid #334155;
+}
+
+.perfil-preview-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background-color: #0b1120;
+  border: 2px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perfil-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.perfil-select {
+  width: 100%;
+  padding: 0.56rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.perfil-skins-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.perfil-skin-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.perfil-skin-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+}
+
+.perfil-skin-btn.ativo {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.perfil-skin-btn.bloqueada {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.perfil-cores-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.perfil-cor-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1.5px var(--border-strong);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.perfil-cor-btn.ativo {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2.5px #0f172a;
+}
+
+.passaporte-nota {
+  margin-top: 0.9rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+
+/* ---------- Tipografia Matemática: Radical com Vínculo Completo ---------- */
+.m-rad {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: baseline;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.m-rad-s {
+  display: inline-block;
+  line-height: 1.05;
+  transform: translateY(0.06em) scaleY(1.08);
+  margin-right: -1px;
+}
+
+.m-rad-bar {
+  display: inline-block;
+  border-top: 1.6px solid currentColor;
+  padding: 0.04em 0.18em 0 0.14em;
+  line-height: 1.08;
+}
+
+/* ---------- Hierarquia de Subseções em Revisão & Desafios ---------- */
+.arena-shell .arena-secao-titulo h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Motor de Desafios (3-3-2) ---------- */
+.desafio-wrap {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.desafio-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.desafio-nivel-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.desafio-nivel-pill.n1 { background: #ecfdf5; color: #15803d; border: 1px solid #86efac; }
+.desafio-nivel-pill.n2 { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+.desafio-nivel-pill.n3 { background: #f5f3ff; color: #6d28d9; border: 1px solid #c4b5fd; }
+
+.desafio-progresso-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.desafio-progresso-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.desafio-enunciado {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 0.72rem 0.85rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.desafio-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.desafio-op-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.desafio-op-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+}
+
+.desafio-op-btn.correta {
+  border-color: #16a34a;
+  background-color: #ecfdf5;
+  color: #14532d;
+}
+
+.desafio-op-btn.errada {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+  color: #7f1d1d;
+}
+
+.desafio-op-letra {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--bg-subtle);
+  color: var(--text-sec);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.desafio-feedback {
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  display: none;
+}
+
+.desafio-feedback.ok {
+  display: block;
+  background-color: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #14532d;
+}
+
+.desafio-feedback.erro {
+  display: block;
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #7f1d1d;
+}
+
+.desafio-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.desafio-estrelas-row {
+  font-size: 1.65rem;
+  letter-spacing: 0.18rem;
+}
+
+/* ---------- Ranking TOP 5 (Tema Claro e Tema Escuro) ---------- */
+.top5-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  padding: 0.85rem 0.95rem;
+}
+
+.top5-card.escuro {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.top5-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.top5-titulo {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+
+.top5-card.escuro .top5-titulo {
+  color: #fbbf24;
+}
+
+.top5-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.top5-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.42rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.81rem;
+}
+
+.top5-card.escuro .top5-item {
+  background-color: #0b1120;
+  border-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.top5-item.eu {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.top5-card.escuro .top5-item.eu {
+  border-color: #22d3ee;
+  background-color: rgba(34, 211, 238, 0.10);
+}
+
+.top5-esq {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.top5-pos {
+  width: 22px;
+  font-weight: 900;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.top5-nome {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top5-turma {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.top5-card.escuro .top5-turma {
+  color: #94a3b8;
+}
+
+.top5-pts {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.top5-card.escuro .top5-pts {
+  color: #34d399;
+}
+
+/* ---------- Palco do Jogo (Corrida de Portais) ---------- */
+.jogo-shell {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  padding: 1.35rem;
+  color: #f8fafc;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.jogo-hud-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.jogo-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jogo-stat-pill {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+.jogo-missao-bar {
+  background-color: #0f172a;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.jogo-missao-texto {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.4;
+}
+
+.jogo-canvas-wrap {
+  position: relative;
+  width: 100%;
+  background-color: #060a14;
+  border: 1.5px solid #334155;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+#canvas-corrida-portais {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 760 / 400;
+  cursor: pointer;
+}
+
+.jogo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 20, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem;
+  z-index: 5;
+}
+
+.jogo-overlay-card {
+  width: 100%;
+  max-width: 470px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  text-align: center;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jogo-controles-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.btn-faixa {
+  padding: 0.68rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #334155;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-faixa.ativa {
+  border-color: #22d3ee;
+  background-color: rgba(34, 211, 238, 0.18);
+  color: #67e8f9;
+}
+
+.jogo-vel-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.jogo-vel-wrap input[type="range"] {
+  width: 96px;
+  height: 6px;
+  background-color: #334155;
+}
+
+.jogo-vel-val {
+  color: #22d3ee;
+  font-weight: 800;
+  min-width: 82px;
+}
+
+@media (max-width: 720px) {
+  .arena-shell .arena-secao-titulo h2 {
+    font-size: 1.18rem;
+  }
+  .btn-perfil-nome {
+    display: none;
+  }
+  .perfil-grid-2,
+  .desafio-opcoes {
+    grid-template-columns: 1fr;
+  }
+  .perfil-skins-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jogo-controles-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .jogo-controles-row .btn-confirmar-faixa {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,272 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Média aritmética e média ponderada (Livro 8 • Grupo 11 • Módulos 157 a 159)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-157-159.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 157–159</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 11</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 20 — Medidas de tendência central</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 11 • Módulos 157 a 159</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Média aritmética e média ponderada</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Cálculo da média aritmética (<span class="m-var">M</span><sub>a</sub>) e da média ponderada (<span class="m-var">M</span><sub>p</sub>) com pesos avaliativos ou frequências absolutas, leitura em gráficos e cálculo inverso de meta.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Tendência Central</span>
+              <h2 class="card-title">Média Aritmética (<span class="m-var">M</span><sub>a</sub>)</h2>
+              <p class="text-sec">É o quociente entre a soma de todos os valores e a quantidade total <span class="m-var">n</span> de dados considerados:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md">
+                  <strong><span class="m-var">M</span><sub>a</sub></strong> = <span class="frac"><span class="num"><span class="m-var">x</span><sub>1</sub> + <span class="m-var">x</span><sub>2</sub> + … + <span class="m-var">x</span><sub>n</sub></span><span class="den"><span class="m-var">n</span></span></span>
+                </div>
+                <div class="formula-nota">Equivale a redistribuir o total igualmente entre todas as observações.</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Cuidado:</strong> A média não precisa pertencer à lista original de dados, e o fato de a média de 3 pessoas ser 1,75 m não obriga ninguém a ser maior que 1,75 m (todas podem ter 1,75 m!).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Pesos e Frequências</span>
+              <h2 class="card-title">Média Ponderada (<span class="m-var">M</span><sub>p</sub>)</h2>
+              <p class="text-sec">Quando cada dado tem uma importância (<strong>peso</strong>) ou se repete em uma tabela de <strong>frequências</strong>, multiplicamos cada valor pelo seu peso e dividimos pela <strong>soma dos pesos</strong>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md">
+                  <strong><span class="m-var">M</span><sub>p</sub></strong> = <span class="frac"><span class="num"><span class="m-var">x</span><sub>1</sub>·<span class="m-var">p</span><sub>1</sub> + <span class="m-var">x</span><sub>2</sub>·<span class="m-var">p</span><sub>2</sub> + … + <span class="m-var">x</span><sub>k</sub>·<span class="m-var">p</span><sub>k</sub></span><span class="den"><span class="m-var">p</span><sub>1</sub> + <span class="m-var">p</span><sub>2</sub> + … + <span class="m-var">p</span><sub>k</sub></span></span>
+                </div>
+                <div class="formula-nota">O denominador é sempre a soma dos pesos (ou total de indivíduos), nunca a quantidade de linhas da tabela!</div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Exemplo:</strong> 3 pessoas com 80 kg, 4 com 82 kg e 3 com 86 kg ⇒ <span class="m-var">M</span><sub>p</sub> = (80·3 + 82·4 + 86·3) ÷ (3 + 4 + 3) = 826 ÷ 10 = <strong>82,6 kg</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Calculando a Nota Necessária na Média Ponderada</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              A média bimestral é ponderada por: <strong>Avaliação (peso 5)</strong>, <strong>Participação (peso 3)</strong> e <strong>Trabalho (peso 4)</strong>. Um aluno tirou <strong>6,4</strong> na Avaliação e <strong>8,0</strong> em Participação. Qual nota ele precisa tirar no Trabalho para alcançar exatamente <strong>7,5</strong> de média?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Somar todos os pesos:</strong><br/>5 + 3 + 4 = <strong>12</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Montar a equação da média ponderada igual a 7,5:</strong><br/><span class="m-expr m-expr-md"><span class="frac"><span class="num">6,4 · 5 + 8,0 · 3 + <span class="m-var">x</span> · 4</span><span class="den">12</span></span></span> = 7,5.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Multiplicar e isolar <span class="m-var">x</span>:</strong><br/>32 + 24 + 4<span class="m-var">x</span> = 7,5 · 12 ⇒ 56 + 4<span class="m-var">x</span> = 90 ⇒ 4<span class="m-var">x</span> = 34 ⇒ <span class="m-var">x</span> = <strong>8,5</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta:</strong><br/><strong style="color:var(--green);">O aluno deve tirar 8,5 no Trabalho para fechar o bimestre com média 7,5.</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 11 • Módulos 157 a 159</span>
+          <h2 class="card-title">Balança da Média Aritmética e Ponderada</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Altere valores e pesos em tempo real para acompanhar o deslocamento das linhas de média aritmética (<span class="m-var">M</span><sub>a</sub>) e ponderada (<span class="m-var">M</span><sub>p</sub>), ou descubra a nota necessária para atingir uma meta.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.7rem;">
+                <button type="button" class="btn btn-sm btn-blue btn-med-modo" data-modo="balanca">Balança Mₐ × Mₚ</button>
+                <button type="button" class="btn btn-sm btn-outline btn-med-modo" data-modo="meta">Meta de Nota (Inverso)</button>
+              </div>
+
+              <div id="painel-med-balanca">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Cenários Prontos</div>
+                <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-med-cenario" data-cenario="boletim">Boletim (Pesos 3-3-2-1)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-med-cenario" data-cenario="disciplinas">Notas por Disciplina</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-med-cenario" data-cenario="massas">Massas Repetidas</button>
+                </div>
+                <div style="display:grid; grid-template-columns:1.1fr 1fr 0.7fr; font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">
+                  <span>Item</span><span>Ajustar Valor</span><span style="text-align:right;">Valor / Peso</span>
+                </div>
+                <div id="med-lista-itens" style="margin-bottom:0.75rem;"></div>
+              </div>
+
+              <div id="painel-med-meta" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Nota 1 (<span class="m-var">p</span><sub>1</sub>)</span><span class="ctrl-val" id="val-med-n1">6,4</span></div>
+                  <div style="display:grid; grid-template-columns:1fr 56px; gap:0.4rem; align-items:center;">
+                    <input type="range" id="rng-med-n1" min="0" max="10" step="0.1" value="6.4" />
+                    <input type="number" id="rng-med-p1" min="1" max="10" value="5" title="Peso 1" style="padding:0.2rem; border:1px solid var(--border); border-radius:4px; text-align:center; font-weight:700;" />
+                  </div>
+                  <span style="font-size:0.74rem; color:var(--text-muted);">Peso 1 atual: <strong id="val-med-p1">5</strong></span>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Nota 2 (<span class="m-var">p</span><sub>2</sub>)</span><span class="ctrl-val" id="val-med-n2">8,0</span></div>
+                  <div style="display:grid; grid-template-columns:1fr 56px; gap:0.4rem; align-items:center;">
+                    <input type="range" id="rng-med-n2" min="0" max="10" step="0.1" value="8.0" />
+                    <input type="number" id="rng-med-p2" min="1" max="10" value="3" title="Peso 2" style="padding:0.2rem; border:1px solid var(--border); border-radius:4px; text-align:center; font-weight:700;" />
+                  </div>
+                  <span style="font-size:0.74rem; color:var(--text-muted);">Peso 2 atual: <strong id="val-med-p2">3</strong></span>
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Média-alvo desejada</span><span class="ctrl-val purple" id="val-med-alvo">7,5</span></div>
+                  <input type="range" id="rng-med-alvo" class="range-purple" min="5" max="9.5" step="0.1" value="7.5" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Peso da 3ª etapa (<span class="m-var">p</span><sub>3</sub>)</span><span class="ctrl-val" id="val-med-p3">4</span></div>
+                  <input type="range" id="rng-med-p3" min="1" max="10" step="1" value="4" />
+                </div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Análise das Médias</div>
+                <div id="med-resultado" style="font-size:0.85rem; line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-medias" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico interativo comparando média aritmética e ponderada">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="med-malha"></g>
+                <g id="med-eixos"></g>
+                <g id="med-barras"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Média Aritmética (Mₐ)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Média Ponderada (Mₚ)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 157 a 159 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 157 a 159 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScDY8umNpIsbIWFKaMjF2xHCoPadb9jnX2txeGN_SGTk4DsmQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-medias.js"></script>
+</body>
+</html>

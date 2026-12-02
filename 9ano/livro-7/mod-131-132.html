@@ -1,0 +1,229 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Revisão – Lei dos senos e lei dos cossenos (Livro 7 • Grupo 8 • Módulos 131 e 132)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-131-132.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 131–132</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 8</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 16 — Relações trigonométricas em um triângulo qualquer</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 8 • Módulos 131 e 132</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Revisão – Lei dos senos e lei dos cossenos</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Guia prático de decisão entre Lei dos Senos e Lei dos Cossenos, área trigonométrica de um triângulo qualquer e resolução de situações-problema.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Árvore de Decisão</span>
+              <h2 class="card-title">Qual Lei Escolher em Cada Problema?</h2>
+              <div class="formula-box" style="margin-bottom:0.75rem;">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.5rem;">
+                  <div>
+                    <strong style="color:var(--blue);">Use a Lei dos Cossenos quando tiver:</strong><br/>
+                    • <strong>LAL:</strong> dois lados conhecidos e o <strong>ângulo entre eles</strong> (para achar o 3º lado).<br/>
+                    • <strong>LLL:</strong> os <strong>três lados</strong> conhecidos (para descobrir o cosseno de um ângulo).
+                  </div>
+                  <div>
+                    <strong style="color:var(--purple);">Use a Lei dos Senos quando tiver:</strong><br/>
+                    • <strong>ALA / LAA:</strong> dois ângulos e um lado (complete o 3º ângulo por 180°!).<br/>
+                    • <strong>Circunferência circunscrita:</strong> qualquer relação envolvendo o raio <strong><span class="m-var">R</span></strong> ou diâmetro 2<span class="m-var">R</span>.
+                  </div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Área trigonométrica do triângulo:</strong> dados dois lados <span class="m-var">b</span>, <span class="m-var">c</span> e o ângulo <span class="m-var">Â</span> entre eles, <span class="m-var">A</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>·<span class="m-var">b</span>·<span class="m-var">c</span>·sen <span class="m-var">Â</span>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Mapa Visual Comparativo</span>
+              <h2 class="card-title">LAL (Cossenos) vs. ALA (Senos)</h2>
+              <div style="display:flex; justify-content:center; margin-bottom:0.55rem;">
+                <svg width="390" height="176" viewBox="0 0 390 176" style="max-width:100%; height:auto;" role="img" aria-label="Comparação visual entre os cenários de uso da Lei dos Cossenos e da Lei dos Senos">
+                  <rect x="4" y="4" width="382" height="168" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+
+                  <!-- Esquerda: Lei dos Cossenos (LAL) -->
+                  <text x="98" y="23" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">Lei dos Cossenos (LAL)</text>
+                  <polygon points="36,126 164,126 106,48" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1.4"></polygon>
+                  <line x1="36" y1="126" x2="164" y2="126" stroke="#2563eb" stroke-width="3"></line>
+                  <line x1="36" y1="126" x2="106" y2="48" stroke="#2563eb" stroke-width="3"></line>
+                  <line x1="106" y1="48" x2="164" y2="126" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"></line>
+                  <path d="M 60 126 A 24 24 0 0 0 51 109" fill="none" stroke="#16a34a" stroke-width="2.4"></path>
+                  <text x="68" y="117" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#15803d">Â</text>
+                  <text x="64" y="82" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">b</text>
+                  <text x="100" y="140" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">c</text>
+                  <text x="142" y="84" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#dc2626">a = ?</text>
+
+                  <line x1="195" y1="16" x2="195" y2="152" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                  <!-- Direita: Lei dos Senos (pares opostos) -->
+                  <text x="292" y="23" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#6d28d9">Lei dos Senos (Pares Opostos)</text>
+                  <polygon points="228,126 358,126 306,48" fill="#f5f3ff" stroke="#cbd5e1" stroke-width="1.4"></polygon>
+                  <line x1="306" y1="48" x2="358" y2="126" stroke="#7c3aed" stroke-width="3"></line>
+                  <line x1="228" y1="126" x2="306" y2="48" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"></line>
+                  <path d="M 252 126 A 24 24 0 0 0 242 107" fill="none" stroke="#7c3aed" stroke-width="2.4"></path>
+                  <path d="M 336 126 A 22 22 0 0 1 346 108" fill="none" stroke="#16a34a" stroke-width="2.4"></path>
+                  <text x="256" y="116" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">Â</text>
+                  <text x="328" y="116" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#15803d">B̂</text>
+                  <text x="340" y="84" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#6d28d9">a</text>
+                  <text x="256" y="82" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#dc2626">b = ?</text>
+
+                  <text x="378" y="166" text-anchor="end" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+              <div class="alerta-conceitual" style="margin:0;">
+                <strong>Dica de paralelogramos:</strong> em um paralelogramo de lados 4 e 6 e ângulo agudo 60°, a <strong>diagonal menor</strong> opõe-se a 60° e a <strong>diagonal maior</strong> opõe-se ao suplementar 120°!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Navegação com Lei dos Cossenos e Área Trigonométrica</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Dois barcos partem simultaneamente de um mesmo porto formando entre suas trajetórias retilíneas um ângulo de <strong>120°</strong>. Após 1 hora, o primeiro percorreu <strong>3 km</strong> e o segundo percorreu <strong>5 km</strong>. Calcule a distância entre os barcos nesse instante e a área do triângulo formado pelas posições.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar os dados e escolher a lei:</strong><br/>Conhecemos dois lados (<span class="m-var">b</span> = 3 km, <span class="m-var">c</span> = 5 km) e o ângulo entre eles (<span class="m-var">Â</span> = 120°) — padrão <strong>LAL ⇒ Lei dos Cossenos</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular a distância <span class="m-var">d</span> entre os barcos:</strong><br/><span class="m-var">d</span><sup>2</sup> = 3<sup>2</sup> + 5<sup>2</sup> − 2·3·5·cos 120° = 9 + 25 − 30·(−1/2) = 34 + 15 = 49 ⇒ <span class="m-var">d</span> = <strong>7 km</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a área do triângulo formado:</strong><br/>Usamos <span class="m-var">A</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>·3·5·sen 120°, lembrando que sen 120° = sen 60° = √3/2.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resultado Completo:</strong><br/><strong style="color:var(--green);">A distância entre os barcos é de 7 km e a área do triângulo é A = (15√3)/4 km² (≈ 6,5 km²)!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 8 • Módulos 131 e 132 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 8 • Módulos 131 e 132 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdBJxkmXcCN_7vxZOKBTqDSpXtB3ma-NmgG9R1rMYmOvLFXOQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 16</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 16?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-16.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 16 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Situações-problema (Livro 5 • Grupo 5 • Módulos 89 e 90)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-89-90.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulos 89–90</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 5</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 10 — Equações redutíveis ao 2º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 5 • Módulos 89 e 90</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Situações-problema</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Tradução de enunciados contextualizados (áreas, rateios, velocidade e números consecutivos) para equações do 2º grau e filtro de coerência física.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Modelagem Algébrica</span>
+              <h2 class="card-title">As 4 Etapas de Todo Problema</h2>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>1. <strong>Definir a incógnita <span class="m-var">x</span></strong> com sua unidade de medida.</div>
+                  <div>2. <strong>Traduzir as relações</strong> do texto em uma equação (ou sistema).</div>
+                  <div>3. <strong>Resolver</strong> reduzindo ao 2º grau.</div>
+                  <div>4. <strong>Validar no contexto</strong> (descartar medidas negativas, frações de pessoas, etc.).</div>
+                </div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Modelos recorrentes:</strong><br/>
+                • <strong>Áreas com moldura:</strong> (<span class="m-var">L</span> + 2<span class="m-var">x</span>)(<span class="m-var">C</span> + 2<span class="m-var">x</span>) = Área total.<br/>
+                • <strong>Rateio de despesa:</strong> <span class="m-expr"><span class="frac"><span class="num">Total</span><span class="den"><span class="m-var">n</span> − <span class="m-var">k</span></span></span> − <span class="frac"><span class="num">Total</span><span class="den"><span class="m-var">n</span></span></span> = acréscimo</span>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Filtro Crítico</span>
+              <h2 class="card-title">Raiz Matemática × Resposta do Problema</h2>
+              <p class="text-sec">Uma equação do 2º grau costuma gerar duas raízes matemáticas, mas o mundo real impõe restrições:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Comprimentos e idades:</strong> exigem <span class="m-var">x</span> &gt; 0.</div>
+                  <div>• <strong>Quantidade de pessoas/objetos:</strong> exige <span class="m-var">x</span> ∈ ℕ<sup>*</sup>.</div>
+                  <div>• <strong>Números inteiros quaisquer:</strong> ambos os sinais podem servir!</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Leia a pergunta final:</strong> se o problema pediu a <em>largura</em> ou o <em>novo preço</em>, não entregue apenas <span class="m-var">x</span> sem responder exatamente ao que foi perguntado!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Problema Clássico de Rateio de Despesa</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um grupo de amigos combinou dividir igualmente uma conta de <strong>R\$ 240,00</strong>. Na hora de pagar, <strong>2 amigos</strong> estavam sem carteira e cada um dos restantes pagou <strong>R\$ 10,00 a mais</strong>. Quantos amigos havia no grupo inicialmente?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Montar a equação fracionária (<span class="m-var">n</span> = amigos iniciais, <span class="m-var">n</span> &gt; 2):</strong><br/><span class="m-expr"><span class="frac"><span class="num">240</span><span class="den"><span class="m-var">n</span> − 2</span></span> − <span class="frac"><span class="num">240</span><span class="den"><span class="m-var">n</span></span></span> = 10</span>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Dividir por 10 e aplicar o MMC <span class="m-var">n</span>(<span class="m-var">n</span> − 2):</strong><br/>24<span class="m-var">n</span> − 24(<span class="m-var">n</span> − 2) = <span class="m-var">n</span>(<span class="m-var">n</span> − 2) ⇒ 48 = <span class="m-var">n</span><sup>2</sup> − 2<span class="m-var">n</span> ⇒ <strong><span class="m-var">n</span><sup>2</sup> − 2<span class="m-var">n</span> − 48 = 0</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Resolver por Soma e Produto (<span class="m-var">S</span> = 2, <span class="m-var">P</span> = −48):</strong><br/><span class="m-var">n</span><sub>1</sub> = <strong>8</strong> &nbsp;e&nbsp; <span class="m-var">n</span><sub>2</sub> = <strong>−6</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Validar no contexto (<span class="m-var">n</span> &gt; 2):</strong><br/>Descartamos −6. Havia <strong style="color:var(--green);">8 amigos</strong> inicialmente (8 × R\$ 30 = R\$ 240; 6 × R\$ 40 = R\$ 240 ✓).</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 5 • Módulos 89 e 90 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 5 • Módulos 89 e 90 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSeHVmlBisFtNSxd4zStItY1ZxYgnYri7pM9TwafkdbcSxHHyQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 10</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 10?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões sobre Equações redutíveis ao 2º grau), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-10.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 10 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

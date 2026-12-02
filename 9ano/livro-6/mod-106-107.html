@@ -1,0 +1,212 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Função polinomial do 1º grau (Livro 6 • Grupo 7 • Módulos 106 e 107)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-6/mod-106-107.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 6</span><span>›</span><strong>Módulos 106–107</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 6 • Grupo 7</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 13 — Função polinomial do 1º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 6 • Grupo 7 • Módulos 106 e 107</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Função polinomial do 1º grau</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Estrutura <span class="m-var">y</span> = <span class="m-var">ax</span> + <span class="m-var">b</span> (<span class="m-var">a</span> ≠ 0), papel dos coeficientes angular (<span class="m-var">a</span>) e linear (<span class="m-var">b</span>), casos particulares (linear e constante) e modelagem de situações cotidianas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Definição e Coeficientes</span>
+              <h2 class="card-title">Lei de Formação <span class="m-var">y</span> = <span class="m-var">ax</span> + <span class="m-var">b</span></h2>
+              <p class="text-sec">Chama-se <strong>função polinomial do 1º grau</strong> (ou <em>função afim</em>) toda função que pode ser escrita na forma:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg" style="flex-wrap:wrap; gap:0.45rem;">
+                  <strong><span class="m-var">f</span>(<span class="m-var">x</span>) = <span class="m-var">ax</span> + <span class="m-var">b</span></strong> &nbsp;&nbsp;(com <span class="m-var">a</span>, <span class="m-var">b</span> ∈ ℝ e <strong><span class="m-var">a</span> ≠ 0</strong>)
+                </div>
+                <div class="formula-nota">
+                  • <strong><span class="m-var">a</span></strong> (coeficiente de <span class="m-var">x</span>): taxa de variação por unidade de <span class="m-var">x</span>.<br/>
+                  • <strong><span class="m-var">b</span></strong> (termo independente): valor inicial quando <span class="m-var">x</span> = 0.
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção à ordem dos termos:</strong> em <span class="m-var">y</span> = 5 − 2<span class="m-var">x</span>, quem multiplica <span class="m-var">x</span> é <strong><span class="m-var">a</span> = −2</strong>, e o termo independente é <strong><span class="m-var">b</span> = 5</strong>!
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Comparação Essencial</span>
+              <h2 class="card-title">Afim, Linear ou Constante?</h2>
+              <p class="text-sec" style="margin-bottom:0.65rem;">Observe os casos particulares conforme os valores de <strong><span class="m-var">a</span></strong> e <strong><span class="m-var">b</span></strong>:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>Condição</th>
+                      <th>Exemplo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Função Afim (1º grau)</strong></td>
+                      <td><span class="m-var">a</span> ≠ 0 e <span class="m-var">b</span> ≠ 0</td>
+                      <td><span class="m-var">y</span> = 3<span class="m-var">x</span> + 12</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Função Linear</strong></td>
+                      <td><span class="m-var">a</span> ≠ 0 e <strong><span class="m-var">b</span> = 0</strong></td>
+                      <td><span class="m-var">y</span> = 2,5<span class="m-var">x</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Função Constante</strong></td>
+                      <td><strong><span class="m-var">a</span> = 0</strong> (não é do 1º grau)</td>
+                      <td><span class="m-var">y</span> = 7</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="exemplo-box" style="margin-top:0.75rem; margin-bottom:0;">
+                <strong>Ponte com o Livro 1:</strong> toda função linear (<span class="m-var">y</span> = <span class="m-var">ax</span>) representa grandezas <strong>diretamente proporcionais</strong>!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Modelando Valor Fixo + Taxa Variável</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um técnico de informática cobra uma <strong>taxa fixa de visita de R$ 60,00</strong> mais <strong>R$ 45,00 por hora</strong> de serviço (<span class="m-var">x</span>). Escreva a função <span class="m-var">V</span>(<span class="m-var">x</span>) do valor total a pagar e calcule quanto um cliente pagará por um serviço de 3 horas — e quantas horas correspondem a uma conta de R$ 285,00.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar a parte variável (<span class="m-var">a</span>) e a parte fixa (<span class="m-var">b</span>):</strong><br/>Cada hora acrescenta R$ 45,00 (<span class="m-var">a</span> = 45) sobre a taxa fixa inicial de R$ 60,00 (<span class="m-var">b</span> = 60).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Montar a lei de formação:</strong><br/><strong><span class="m-var">V</span>(<span class="m-var">x</span>) = 45<span class="m-var">x</span> + 60</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular <span class="m-var">V</span>(3) para 3 horas de serviço:</strong><br/><span class="m-var">V</span>(3) = 45 · 3 + 60 = 135 + 60 = <strong>R$ 195,00</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Descobrir <span class="m-var">x</span> quando <span class="m-var">V</span>(<span class="m-var">x</span>) = 285:</strong><br/>45<span class="m-var">x</span> + 60 = 285 ⇒ 45<span class="m-var">x</span> = 225 ⇒ <span class="m-var">x</span> = 225 / 45 = <strong style="color:var(--green);">5 horas</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 106 e 107 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 106 e 107 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfkz77_8_JUBWRO6RG_5AG1ufFymau4TYZ8Jw0qnys1qbMVwg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

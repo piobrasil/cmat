@@ -1,0 +1,265 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Mediana e moda (Livro 8 • Grupo 11 • Módulos 160 a 162)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-160-162.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 160–162</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 11</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 20 — Medidas de tendência central</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 11 • Módulos 160 a 162</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Mediana e moda</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Organização em rol, cálculo da mediana (<span class="m-var">M</span><sub>d</sub>) para quantidades ímpares e pares de dados, identificação da moda (<span class="m-var">M</span><sub>o</sub>) em dados numéricos e qualitativos e séries unimodais, bimodais, multimodais e amodais.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Posição Central no Rol</span>
+              <h2 class="card-title">Mediana (<span class="m-var">M</span><sub>d</sub>)</h2>
+              <p class="text-sec">Antes de procurar o centro, é obrigatório organizar os dados em ordem crescente ou decrescente (<strong>rol</strong>):</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.45rem;">
+                  <div>• <strong>Quantidade ímpar (<span class="m-var">n</span>):</strong> <span class="m-var">M</span><sub>d</sub> é o próprio termo central do rol.</div>
+                  <div>• <strong>Quantidade par (<span class="m-var">n</span>):</strong> <span class="m-var">M</span><sub>d</sub> é a média aritmética dos dois termos centrais:
+                    <span class="m-expr m-expr-md"><span class="m-var">M</span><sub>d</sub> = <span class="frac"><span class="num"><span class="m-var">x</span><sub>centro 1</sub> + <span class="m-var">x</span><sub>centro 2</sub></span><span class="den">2</span></span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção:</strong> Quando os dois termos centrais forem iguais (ex.: 7 e 7), a mediana ainda pertence à série! Só pode surgir valor novo quando <span class="m-var">n</span> é par e os dois centrais são diferentes.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Maior Frequência</span>
+              <h2 class="card-title">Moda (<span class="m-var">M</span><sub>o</sub>)</h2>
+              <p class="text-sec">A <strong>moda</strong> é o elemento (numérico ou qualitativo, como cores ou sabores) que aparece o <strong>maior número de vezes</strong>:</p>
+              <div class="formula-box" style="border-left-color:var(--green);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.38rem;">
+                  <div>• <strong>Unimodal:</strong> 1 moda (ex.: 38, 38, 40, 44, 44, 44 ⇒ M<sub>o</sub> = 44).</div>
+                  <div>• <strong>Bimodal:</strong> 2 modas empatadas na maior frequência.</div>
+                  <div>• <strong>Multimodal:</strong> 3 ou mais valores empatados no topo.</div>
+                  <div>• <strong>Amodal:</strong> sem moda (todos os elementos aparecem o mesmo número de vezes, ex.: 38, 40, 42, 44).</div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Dica de prova:</strong> Em tabelas de frequência, a moda não é a frequência máxima, e sim o <strong>valor/categoria</strong> que possui essa frequência!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Determinando Rol, Mediana e Moda de uma Série</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um pesquisador registrou as idades de 8 participantes de uma oficina: <strong>14, 17, 15, 18, 19, 14, 15, 17</strong>. Determine a mediana e classifique a série quanto à moda.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Montar o rol em ordem crescente:</strong><br/>14, 14, 15, <strong>15</strong>, <strong>17</strong>, 17, 18, 19 (total de <span class="m-var">n</span> = 8 termos).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Identificar os dois termos centrais (4º e 5º):</strong><br/>Como 8 é par, os dois termos do centro são <strong>15</strong> e <strong>17</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a mediana pela média dos centrais:</strong><br/><span class="m-var">M</span><sub>d</sub> = <span class="m-expr m-expr-md"><span class="frac"><span class="num">15 + 17</span><span class="den">2</span></span></span> = <strong>16</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Analisar a frequência de cada valor para a moda:</strong><br/><strong style="color:var(--green);">Os valores 14, 15 e 17 aparecem 2 vezes cada (empate de 3 valores no máximo), logo a série é multimodal (modas 14, 15 e 17).</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 11 • Módulos 160 a 162</span>
+          <h2 class="card-title">Montador de Rol e Comparador M<sub>a</sub> × M<sub>d</sub> × M<sub>o</sub></h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Ordene os dados no rol para destacar o centro da mediana, identifique automaticamente séries unimodais, bimodais ou amodais e observe como um valor extremo afeta a média sem deslocar a mediana.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Cenários Prontos</div>
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-mm-cenario" data-cenario="impar">Ímpar (11 dados)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-mm-cenario" data-cenario="par">Par (8 notas)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-mm-cenario" data-cenario="bimodal">Bimodal</button>
+                <button type="button" class="btn btn-outline btn-sm btn-mm-cenario" data-cenario="amodal">Amodal</button>
+                <button type="button" class="btn btn-outline btn-sm btn-mm-cenario" data-cenario="extremo">Valor Extremo</button>
+              </div>
+
+              <div class="ctrl-group">
+                <label for="inp-mm-dados" style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-sec); margin-bottom:0.3rem;">Série numérica (separada por vírgula):</label>
+                <input type="text" id="inp-mm-dados" value="2, 1, 3, 2, 2, 4, 5, 3, 1, 1, 2" style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:0.88rem;" />
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--purple); margin:0.25rem 0 0.75rem; cursor:pointer;">
+                <input type="checkbox" id="chk-mm-rol" checked />
+                Organizar em Rol Crescente (obrigatório para Mediana)
+              </label>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Puxar o maior valor (efeito de extremo)</span>
+                  <span class="ctrl-val" id="val-mm-extremo">5</span>
+                </div>
+                <input type="range" id="rng-mm-extremo" min="1" max="80" step="1" value="5" />
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Cálculo da Mediana e Resumo</div>
+                <div id="mm-mediana-box" style="font-size:0.82rem; line-height:1.45;"></div>
+                <div id="mm-resumo" style="font-size:0.85rem; line-height:1.5; border-top:1px solid var(--border); padding-top:0.45rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-mediana-moda" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Visualização interativa de rol, mediana, moda e média">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="mm-malha"></g>
+                <g id="mm-cartoes"></g>
+                <g id="mm-reta"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Mediana (M<sub>d</sub>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Média (M<sub>a</sub>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Moda (M<sub>o</sub>)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 160 a 162 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulos 160 a 162 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSe86fkg26qTC7N5gBZA96YB2cRZG5PdwRK0K2OBi3uHY4XicQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 20</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 20?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-20.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 20 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-mediana-moda.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Três relações métricas na circunferência (Livro 7 • Grupo 9 • Módulos 142 e 143)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-142-143.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 142–143</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 9</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 17 — Circunferência e círculo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 9 • Módulos 142 e 143</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Três relações métricas na circunferência</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Relação entre duas cordas que se cruzam, relação entre duas secantes traçadas de um ponto externo e relação entre uma secante e uma tangente.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Semelhança de Triângulos (Caso AA)</span>
+              <h2 class="card-title">As Três Relações Métricas</h2>
+              <div class="formula-box" style="margin-bottom:0.75rem;">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div><strong>1ª — Relação entre duas cordas (<span class="m-var">P</span> interno):</strong><br/><strong><span class="m-var">PA</span> · <span class="m-var">PB</span> = <span class="m-var">PC</span> · <span class="m-var">PD</span></strong></div>
+                  <div><strong>2ª — Relação entre duas secantes (<span class="m-var">P</span> externo):</strong><br/><strong><span class="m-var">PA</span> · <span class="m-var">PB</span> = <span class="m-var">PC</span> · <span class="m-var">PD</span></strong></div>
+                  <div><strong>3ª — Relação entre secante e tangente (<span class="m-var">P</span> externo):</strong><br/><strong><span class="m-var">PT</span><sup>2</sup> = <span class="m-var">PA</span> · <span class="m-var">PB</span></strong></div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Conteúdo Digital (Jornada COC):</strong> <strong>ODA - Geometrizando</strong> — explore construções e propriedades métricas diretamente na plataforma.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Cuidado Anti-Erro!</span>
+              <h2 class="card-title">Parte Externa × Segmento Inteiro</h2>
+              <div class="alerta-conceitual" style="margin-bottom:0.75rem;">
+                <strong>Erro clássico nas secantes:</strong> nunca multiplique a parte externa pela parte interna (<span class="m-var">PA</span> · <span class="m-var">AB</span>)! A relação correta usa sempre a <strong>parte externa (<span class="m-var">PA</span>)</strong> multiplicada pelo <strong>segmento inteiro até o segundo corte (<span class="m-var">PB</span> = <span class="m-var">PA</span> + <span class="m-var">AB</span>)</strong>.
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg width="360" height="148" viewBox="0 0 360 148" style="max-width:100%; height:auto;" role="img" aria-label="Resumo visual das três relações métricas na circunferência">
+                  <rect x="4" y="4" width="352" height="140" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+                  <!-- 1. Cordas -->
+                  <text x="64" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#1d4ed8">1. Cordas</text>
+                  <circle cx="64" cy="70" r="34" fill="none" stroke="#94a3b8" stroke-width="1.5"></circle>
+                  <line x1="36" y1="52" x2="94" y2="86" stroke="#2563eb" stroke-width="2"></line>
+                  <line x1="40" y1="94" x2="88" y2="46" stroke="#7c3aed" stroke-width="2"></line>
+                  <circle cx="65" cy="69" r="3" fill="#dc2626"></circle>
+                  <text x="64" y="120" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.6" font-weight="800" fill="#334155">PA·PB = PC·PD</text>
+
+                  <!-- 2. Secantes -->
+                  <text x="180" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#7c3aed">2. Secantes</text>
+                  <circle cx="195" cy="70" r="28" fill="none" stroke="#94a3b8" stroke-width="1.5"></circle>
+                  <line x1="138" y1="70" x2="220" y2="54" stroke="#2563eb" stroke-width="2"></line>
+                  <line x1="138" y1="70" x2="218" y2="88" stroke="#7c3aed" stroke-width="2"></line>
+                  <circle cx="138" cy="70" r="3" fill="#dc2626"></circle>
+                  <text x="180" y="120" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.6" font-weight="800" fill="#334155">PA·PB = PC·PD</text>
+
+                  <!-- 3. Secante e Tangente -->
+                  <text x="296" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#15803d">3. Sec. e Tang.</text>
+                  <circle cx="310" cy="74" r="27" fill="none" stroke="#94a3b8" stroke-width="1.5"></circle>
+                  <line x1="254" y1="74" x2="310" y2="47" stroke="#16a34a" stroke-width="2.2"></line>
+                  <line x1="254" y1="74" x2="336" y2="82" stroke="#2563eb" stroke-width="2"></line>
+                  <circle cx="254" cy="74" r="3" fill="#dc2626"></circle>
+                  <text x="296" y="120" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8.6" font-weight="800" fill="#334155">PT² = PA·PB</text>
+
+                  <text x="348" y="138" text-anchor="end" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Aplicação Direta de Cordas e de Secante-Tangente</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              <strong>(a)</strong> Duas cordas cruzam-se no interior de uma circunferência determinando os segmentos 4 cm e 6 cm na primeira, e 3 cm e <span class="m-var">x</span> na segunda. Calcule <span class="m-var">x</span>. &nbsp;&nbsp;
+              <strong>(b)</strong> De um ponto externo <span class="m-var">P</span>, a tangente mede <span class="m-var">PT</span> = 6 cm e uma secante tem parte externa <span class="m-var">PA</span> = 4 cm. Calcule o segmento inteiro <span class="m-var">PB</span> e a corda interna <span class="m-var">AB</span>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Caso (a): aplicar a 1ª relação (cordas):</strong><br/><span class="m-var">PA</span> · <span class="m-var">PB</span> = <span class="m-var">PC</span> · <span class="m-var">PD</span> ⇒ 4 · 6 = 3 · <span class="m-var">x</span> ⇒ 24 = 3<span class="m-var">x</span> ⇒ <strong><span class="m-var">x</span> = 8 cm</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Caso (b): montar a 3ª relação (secante e tangente):</strong><br/><span class="m-var">PT</span><sup>2</sup> = <span class="m-var">PA</span> · <span class="m-var">PB</span> ⇒ 6<sup>2</sup> = 4 · <span class="m-var">PB</span>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Encontrar o segmento inteiro <span class="m-var">PB</span>:</strong><br/>36 = 4 · <span class="m-var">PB</span> ⇒ <span class="m-var">PB</span> = 36 ÷ 4 = <strong>9 cm</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Subtrair para obter a corda interna <span class="m-var">AB</span>:</strong><br/><strong style="color:var(--green);">Como <span class="m-var">PB</span> = <span class="m-var">PA</span> + <span class="m-var">AB</span>, temos <span class="m-var">AB</span> = 9 − 4 = 5 cm! (Conferência: 4 · (4 + 5) = 36 = 6².)</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 7 • Grupo 9 • Módulos 142 e 143</span>
+          <h2 class="card-title">Estação Relações Métricas na Circunferência</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Escolha uma das três configurações, mova o ponto <strong>P</strong> e gire as retas para verificar numericamente que os produtos dos segmentos permanecem rigorosamente iguais.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Escolha a Relação Métrica</div>
+              <div class="model-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr)); margin-bottom:0.85rem;">
+                <button type="button" class="model-btn btn-rmc-modo ativo" data-modo="cordas">1. Cordas<span class="m-sub">PA·PB = PC·PD</span></button>
+                <button type="button" class="model-btn btn-rmc-modo" data-modo="secantes">2. Secantes<span class="m-sub">PA·PB = PC·PD</span></button>
+                <button type="button" class="model-btn btn-rmc-modo" data-modo="tangente">3. Sec. e Tang.<span class="m-sub">PT² = PA·PB</span></button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--red);">Distância OP (<span class="m-var">d</span>)</span>
+                  <span class="ctrl-val red" id="val-rmc-d">2,5 u</span>
+                </div>
+                <input type="range" id="rng-rmc-d" class="range-red" min="0" max="3.5" step="0.5" value="2.5" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Inclinação da 1ª reta</span>
+                  <span class="ctrl-val" id="val-rmc-t1">25°</span>
+                </div>
+                <input type="range" id="rng-rmc-t1" min="-55" max="55" step="5" value="25" />
+              </div>
+
+              <div id="grp-rmc-t2" class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Inclinação da 2ª reta</span>
+                  <span class="ctrl-val purple" id="val-rmc-t2">-35°</span>
+                </div>
+                <input type="range" id="rng-rmc-t2" class="range-purple" min="-55" max="55" step="5" value="-35" />
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Prova Numérica Ao Vivo</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="rmc-relacao" style="font-size:1.02rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="rmc-conta" style="font-size:0.82rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-relacoes-circ" width="460" height="390" viewBox="0 0 460 390" style="max-width:100%; height:auto;" role="img" aria-label="Simulação geométrica exata das relações métricas na circunferência">
+                <rect x="20" y="14" width="420" height="362" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="rmc-desenho"></g>
+                <text x="430" y="366" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> 1ª corda / secante</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> 2ª corda / secante</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Segmento tangente <span class="m-var">PT</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 142 e 143 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 142 e 143 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSc5twyslu4v2EJsivrX6Q7zlsyhvrD5CwdE8n_FrCccj7ucbg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-relacoes-metricas-circ.js"></script>
+</body>
+</html>

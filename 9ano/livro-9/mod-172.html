@@ -1,0 +1,278 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Área do triângulo (Livro 9 • Grupo 12 • Módulo 172)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-9/mod-172.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 9</span><span>›</span><strong>Módulo 172</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 9 • Grupo 12</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 22 — Área de figuras geométricas planas</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 9 • Grupo 12 • Módulo 172</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Área do triângulo</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Fórmula geral pela base e altura, caso especial do triângulo equilátero em função do lado e a Fórmula de Heron a partir dos três lados.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Base, Altura &amp; Equilátero</span>
+              <h2 class="card-title">Fórmula Geral e Triângulo Equilátero</h2>
+              <p class="text-sec">Todo triângulo equivale à metade de um paralelogramo de mesma base <span class="m-var">b</span> e mesma altura <span class="m-var">h</span>. Quando todos os três lados são iguais (<span class="m-var">ℓ</span>), a altura vale <span class="m-var">h</span> = <span class="frac"><span class="num"><span class="m-var">ℓ</span><span class="rad"><span class="rad-val">3</span></span></span><span class="den">2</span></span>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg" style="flex-wrap:wrap; gap:0.85rem;">
+                  <span><span class="m-var">A</span><sub>triângulo</sub> = <span class="frac"><span class="num"><span class="m-var">b</span> · <span class="m-var">h</span></span><span class="den">2</span></span></span>
+                  <span style="color:var(--text-muted); font-size:0.95rem;">|</span>
+                  <span><span class="m-var">A</span><sub>equilátero</sub> = <span class="frac"><span class="num"><span class="m-var">ℓ</span><sup>2</sup><span class="rad"><span class="rad-val">3</span></span></span><span class="den">4</span></span></span>
+                </div>
+                <div class="formula-nota">No triângulo retângulo, os dois catetos já são perpendiculares entre si — um faz o papel de base e o outro o de altura!</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Triângulo obtusângulo:</strong> a altura relativa à base pode cair <strong>fora</strong> do triângulo (sobre o prolongamento da base). Ainda assim, a fórmula <span class="m-var">b · h</span> / 2 continua exata!
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Sem Altura Conhecida</span>
+              <h2 class="card-title">Fórmula de Heron &amp; Quadro de Escolha</h2>
+              <p class="text-sec">Conhecendo apenas os três lados <span class="m-var">a</span>, <span class="m-var">b</span> e <span class="m-var">c</span>, calculamos primeiro o <strong>semiperímetro <span class="m-var">p</span></strong>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-md" style="flex-direction:column; align-items:flex-start; gap:0.45rem;">
+                  <span><span class="m-var">p</span> = <span class="frac"><span class="num"><span class="m-var">a</span> + <span class="m-var">b</span> + <span class="m-var">c</span></span><span class="den">2</span></span></span>
+                  <span><span class="m-var">A</span> = <span class="rad"><span class="rad-val"><span class="m-var">p</span> · (<span class="m-var">p</span> − <span class="m-var">a</span>) · (<span class="m-var">p</span> − <span class="m-var">b</span>) · (<span class="m-var">p</span> − <span class="m-var">c</span>)</span></span></span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="cmat-table">
+                  <thead>
+                    <tr><th>Dados do Problema</th><th>Fórmula mais rápida</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Base e altura (ou catetos)</td><td><span class="m-var">A</span> = (<span class="m-var">b · h</span>) / 2</td></tr>
+                    <tr><td>Triângulo equilátero de lado <span class="m-var">ℓ</span></td><td><span class="m-var">A</span> = (<span class="m-var">ℓ</span><sup>2</sup>√3) / 4</td></tr>
+                    <tr><td>Apenas os três lados <span class="m-var">a, b, c</span></td><td>Fórmula de Heron</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Calculando Área pelos Três Lados (Fórmula de Heron)</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um canteiro triangular tem lados medindo <strong>13 m</strong>, <strong>14 m</strong> e <strong>15 m</strong>. Como não conhecemos a altura diretamente, utilize a <strong>Fórmula de Heron</strong> para determinar a área exata desse canteiro.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Calcular o semiperímetro <span class="m-var">p</span>:</strong><br/><span class="m-var">p</span> = (13 + 14 + 15) / 2 = 42 / 2 = <strong>21 m</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular as três diferenças (<span class="m-var">p</span> − <span class="m-var">a</span>), (<span class="m-var">p</span> − <span class="m-var">b</span>) e (<span class="m-var">p</span> − <span class="m-var">c</span>):</strong><br/>21 − 13 = <strong>8</strong>; &nbsp; 21 − 14 = <strong>7</strong>; &nbsp; 21 − 15 = <strong>6</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Substituir na Fórmula de Heron (fatorando antes de multiplicar!):</strong><br/><span class="m-var">A</span> = √(21 · 8 · 7 · 6) = √((3 · 7) · 8 · 7 · (2 · 3)) = √(7<sup>2</sup> · 3<sup>2</sup> · 16) = 7 · 3 · 4.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Concluir a área:</strong><br/><span class="m-var">A</span> = <strong style="color:var(--green);">84 m<sup>2</sup></strong>! (Perceba que fatorar dentro da raiz evitou multiplicar 7 056 à mão.)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 9 • Grupo 12 • Módulo 172</span>
+          <h2 class="card-title">Explorador de Áreas Triangulares &amp; Fórmula de Heron</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">
+            Deslize o vértice superior paralelamente à base para comprovar a invariância de <span class="m-var">b · h</span> / 2 mesmo em triângulos obtusângulos, ou experimente três lados na Fórmula de Heron.
+          </p>
+
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-tri-modo ativo" data-modo="cavalieri">1. Base, Altura e Vértice Móvel</button>
+            <button type="button" class="btn btn-outline btn-sm btn-tri-modo" data-modo="heron">2. Três Lados (Heron &amp; Equilátero)</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div id="tri-painel-m1">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Base (<span class="m-var">b</span>)</span><span class="ctrl-val" id="val-tri-b">6</span></div>
+                  <input type="range" id="rng-tri-b" min="2" max="10" step="1" value="6" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--red);">Altura (<span class="m-var">h</span>)</span><span class="ctrl-val red" id="val-tri-h">4</span></div>
+                  <input type="range" id="rng-tri-h" class="range-red" min="2" max="7" step="1" value="4" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Posição horizontal do vértice C (<span class="m-var">x</span><sub>C</sub>)</span><span class="ctrl-val purple" id="val-tri-xc">5</span></div>
+                  <input type="range" id="rng-tri-xc" class="range-purple" min="0" max="14" step="0.5" value="5" />
+                </div>
+                <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-tri-pos" data-tipo="retangulo">Retângulo</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-tri-pos" data-tipo="isosceles">Isósceles</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-tri-pos" data-tipo="obtuso">Obtusângulo</button>
+                </div>
+              </div>
+
+              <div id="tri-painel-m2" style="display:none;">
+                <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-heron-preset" data-a="3" data-b="4" data-c="5">3-4-5</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-heron-preset" data-a="6" data-b="6" data-c="6">6-6-6 (Equil.)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-heron-preset" data-a="5" data-b="5" data-c="6">5-5-6</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-heron-preset" data-a="7" data-b="8" data-c="9">7-8-9</button>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Lado <span class="m-var">a</span></span><span class="ctrl-val" id="val-her-a">6</span></div>
+                  <input type="range" id="rng-her-a" min="2" max="12" step="0.5" value="6" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--green);">Lado <span class="m-var">b</span></span><span class="ctrl-val" id="val-her-b">6</span></div>
+                  <input type="range" id="rng-her-b" min="2" max="12" step="0.5" value="6" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Lado <span class="m-var">c</span> (base)</span><span class="ctrl-val purple" id="val-her-c">6</span></div>
+                  <input type="range" id="rng-her-c" class="range-purple" min="2" max="12" step="0.5" value="6" />
+                </div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria da Área</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="tri-eq" style="font-size:0.96rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="tri-detalhes" style="font-size:0.83rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-area-triangulo" width="460" height="360" viewBox="0 0 460 360" style="max-width:100%; height:auto;" role="img" aria-label="Malha quadriculada interativa para área do triângulo e fórmula de Heron">
+                <rect x="12" y="12" width="436" height="336" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="tri-cena"></g>
+                <text x="438" y="339" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div id="tri-legenda" class="legenda-jarra"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulo 172 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulo 172 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdQOa0R8-gqIIR9fmzerHKExrGkXYWpqaQ993zno9GcNFfxFg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-area-triangulo.js"></script>
+</body>
+</html>

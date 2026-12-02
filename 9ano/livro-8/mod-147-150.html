@@ -1,0 +1,271 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Estudo de gráficos (Livro 8 • Grupo 10 • Módulos 147 a 150)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-8/mod-147-150.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 8</span><span>›</span><strong>Módulos 147–150</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 8 • Grupo 10</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 18 — Estatística – Tabelas e gráficos</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 8 • Grupo 10 • Módulos 147 a 150</span>
+          <span class="badge badge-green">4 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Estudo de gráficos</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Gráficos de segmentos, colunas, setores (cálculo do ângulo central em 360°) e pirâmide etária, além da leitura crítica de escalas e elementos que podem induzir a erros.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Modelos e Proporcionalidade</span>
+              <h2 class="card-title">Segmentos, Colunas, Setores e Pirâmide</h2>
+              <p class="text-sec">Cada modelo gráfico destaca uma leitura específica dos dados:</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Segmentos (linhas):</strong> acompanha variações ao longo do tempo (atenção ao espaçamento proporcional entre datas).</div>
+                  <div>• <strong>Colunas / Barras:</strong> compara quantidades mantendo a altura/comprimento proporcional ao valor.</div>
+                  <div>• <strong>Setores (pizza):</strong> representa partes de um todo de 100% usando ângulo central proporcional a <strong>360°</strong>:
+                    <span class="m-expr m-expr-md">θ = <span class="frac"><span class="num"><span class="m-var">p</span></span><span class="den">100</span></span> · 360°</span>
+                  </div>
+                  <div>• <strong>Pirâmide etária:</strong> barras horizontais opostas por sexo e faixa de idade.</div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Conteúdo Digital (Jornada COC):</strong> ODA - Estatística
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Leitura Crítica (Critérios do IBGE)</span>
+              <h2 class="card-title">Como Identificar Gráficos Tendenciosos</h2>
+              <p class="text-sec">Na mídia e em propagandas, gráficos podem exagerar ou ocultar diferenças quando desrespeitam a proporção. Sempre confira:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.38rem;">
+                  <div>1. O <strong>título</strong> e os <strong>rótulos dos eixos</strong> estão claros?</div>
+                  <div>2. A <strong>fonte</strong> e a <strong>data</strong> aparecem e são confiáveis?</div>
+                  <div>3. O eixo vertical <strong>começa no zero</strong> ou foi truncado?</div>
+                  <div>4. As <strong>escalas</strong> são constantes (sem quebras ocultas)?</div>
+                  <div>5. As alturas/comprimentos mantêm <strong>proporção real</strong>?</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção nos gráficos de segmentos:</strong> O segmento apenas liga dois pontos medidos; não garante que o valor ficou constante ou seguiu linha reta no intervalo sem medição!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Convertendo Tabela em Setores e Detectando Incoerência</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Em uma campanha de doações, São Paulo contribuiu com <strong>40%</strong>, Rio de Janeiro com <strong>35%</strong>, Minas Gerais com <strong>20%</strong>, Amazonas com <strong>3%</strong> e Outros com <strong>2%</strong>. Calcule o ângulo central do maior setor e explique por que um gráfico de colunas que desenha 40% com o quádruplo da altura de 20% está incorreto.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Conferir a soma total das porcentagens:</strong><br/>40% + 35% + 20% + 3% + 2% = <strong>100%</strong> (equivale à volta completa de 360°).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Montar a proporção para o maior setor (40%):</strong><br/>θ = 40% de 360° = 0,40 · 360° = <strong>144°</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Conferir a razão real entre São Paulo (40%) e Minas Gerais (20%):</strong><br/>Como 40% ÷ 20% = <strong>2</strong>, a coluna de 40% deve ter exatamente o <strong>dobro</strong> da altura da coluna de 20%.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Diagnóstico visual:</strong><br/><strong style="color:var(--green);">O maior setor mede 144°. Desenhar 40% com o quádruplo da altura de 20% viola a escala proporcional (provavelmente por truncar o eixo vertical acima de 0%), induzindo o leitor a erro.</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 10 • Módulos 147 a 150</span>
+          <h2 class="card-title">Estúdio de Gráficos e Detector de Distorções</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Alterne entre os formatos de representação gráfica e experimente truncar o eixo vertical ou comprimir datas para enxergar na hora como distorções de escala alteram a leitura visual.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Tipo de Gráfico</div>
+              <div class="atalhos-row" style="margin-bottom:0.65rem;">
+                <button type="button" class="btn btn-sm btn-blue btn-eg-modo" data-modo="colunas">Colunas</button>
+                <button type="button" class="btn btn-sm btn-outline btn-eg-modo" data-modo="segmentos">Segmentos</button>
+                <button type="button" class="btn btn-sm btn-outline btn-eg-modo" data-modo="setores">Setores (360°)</button>
+                <button type="button" class="btn btn-sm btn-outline btn-eg-modo" data-modo="piramide">Pirâmide Etária</button>
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Conjunto de Dados</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-sm btn-blue btn-eg-cenario" data-cenario="marcas">Marcas (Automóveis)</button>
+                <button type="button" class="btn btn-sm btn-outline btn-eg-cenario" data-cenario="matriz">Matriz Elétrica</button>
+                <button type="button" class="btn btn-sm btn-outline btn-eg-cenario" data-cenario="pesquisa">Intenção de Votos</button>
+              </div>
+
+              <div id="wrap-eg-corte" class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--red);">Início do eixo vertical (truncar escala)</span>
+                  <span class="ctrl-val red" id="val-eg-corte">0%</span>
+                </div>
+                <input type="range" id="rng-eg-corte" class="range-red" min="0" max="12" step="1" value="0" />
+              </div>
+
+              <label id="wrap-eg-tempo" style="display:none; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--red); margin:0.25rem 0 0.75rem; cursor:pointer;">
+                <input type="checkbox" id="chk-eg-tempo" />
+                Agrupar datas sem proporção (escala temporal distorcida)
+              </label>
+
+              <div id="wrap-eg-faixa" class="ctrl-group" style="display:none;">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Inspecionar faixa etária</span>
+                  <span class="ctrl-val purple" id="val-eg-faixa">15-29 anos</span>
+                </div>
+                <input type="range" id="rng-eg-faixa" class="range-purple" min="0" max="4" step="1" value="1" />
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Diagnóstico Estatístico</div>
+                <div id="eg-telemetria" style="font-size:0.83rem; line-height:1.48;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-estudo-graficos" width="460" height="400" viewBox="0 0 460 400" style="max-width:100%; height:auto;" role="img" aria-label="Estúdio interativo de gráficos estatísticos">
+                <rect x="20" y="14" width="420" height="370" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="eg-malha"></g>
+                <g id="eg-eixos"></g>
+                <g id="eg-grafico"></g>
+                <text x="430" y="376" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 10 • Módulos 147 a 150 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 10 • Módulos 147 a 150 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSdJD87P-3jYUDyXHpZYr1sNqVP1Hf8mcfFgMiRi-z29f1sAow/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 18</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 18?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-18.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 18 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-estudo-graficos.js"></script>
+</body>
+</html>

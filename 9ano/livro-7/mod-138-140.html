@@ -1,0 +1,269 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Cálculo do perímetro da circunferência e da área do círculo (Livro 7 • Grupo 9 • Módulos 138 a 140)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-138-140.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 138–140</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 9</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 17 — Circunferência e círculo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 9 • Módulos 138 a 140</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Cálculo do perímetro da circunferência e da área do círculo</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">O número π, comprimento da circunferência (<span class="m-var">C</span> = 2π<span class="m-var">r</span>), área do círculo (<span class="m-var">A</span> = π<span class="m-var">r</span><sup>2</sup>), comprimento de arco, setor circular e coroa circular.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Circunferência &amp; Círculo Completo</span>
+              <h2 class="card-title">Comprimento e Área Total (π ≈ 3,14)</h2>
+              <p class="text-sec">Em qualquer circunferência, a razão entre o comprimento <span class="m-var">C</span> e o diâmetro <span class="m-var">d</span> = 2<span class="m-var">r</span> é sempre a constante irracional <strong>π ≈ 3,14159...</strong></p>
+              <div class="formula-box" style="margin-bottom:0.75rem;">
+                <div style="font-size:0.94rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div>• <strong>Comprimento da circunferência:</strong> <span class="m-var">C</span> = <strong>2π<span class="m-var">r</span></strong> = π<span class="m-var">d</span></div>
+                  <div>• <strong>Área do círculo:</strong> <span class="m-var">A</span> = <strong>π<span class="m-var">r</span><sup>2</sup></strong></div>
+                </div>
+                <div class="formula-nota">Em problemas de movimento, 1 volta completa de uma roda de raio <span class="m-var">r</span> avança exatamente 2π<span class="m-var">r</span>!</div>
+              </div>
+              <div class="alerta-conceitual" style="margin:0;">
+                <strong>Efeito de escala no raio:</strong> se o raio <strong>dobra</strong> (× 2), o comprimento <strong>dobra</strong> (× 2), mas a área fica multiplicada por 2<sup>2</sup> = <strong>4 vezes</strong>! Se o raio triplica, a área aumenta 9 vezes.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Regiões Circulares</span>
+              <h2 class="card-title">Arco, Setor Circular e Coroa Circular</h2>
+              <p class="text-sec">Para um ângulo central <strong>θ</strong> (em graus), usamos proporcionalidade direta em relação à volta completa (360°):</p>
+              <div class="formula-box" style="border-left-color:var(--purple); margin-bottom:0.75rem;">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Comprimento do arco:</strong> <span class="m-var">ℓ</span> = <span class="frac"><span class="num">θ</span><span class="den">360°</span></span> · 2π<span class="m-var">r</span></div>
+                  <div>• <strong>Área do setor circular ("fatia"):</strong> <span class="m-var">A</span><sub>setor</sub> = <span class="frac"><span class="num">θ</span><span class="den">360°</span></span> · π<span class="m-var">r</span><sup>2</sup></div>
+                  <div>• <strong>Área da coroa circular ("anel"):</strong> <span class="m-var">A</span><sub>coroa</sub> = π(<span class="m-var">R</span><sup>2</sup> − <span class="m-var">r</span><sup>2</sup>)</div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Dica de rapidez:</strong> mantenha <strong>π</strong> indicado até o último passo e só substitua por 3,14 se o enunciado pedir valor aproximado!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Fatia de Pizza: Arco de Borda e Área do Setor Circular</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Uma pizza circular de <strong>30 cm de diâmetro</strong> é dividida em 6 fatias iguais. Calcule o comprimento da borda e a área de 1 fatia (em termos de π e com π ≈ 3,14).
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Encontrar o raio <span class="m-var">r</span> e o ângulo θ de 1 fatia:</strong><br/>Se o diâmetro é 30 cm, então <span class="m-var">r</span> = 30 ÷ 2 = <strong>15 cm</strong>. Como são 6 fatias iguais, θ = 360° ÷ 6 = <strong>60°</strong> (ou 1/6 do círculo).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o comprimento da borda da fatia (arco):</strong><br/><span class="m-var">ℓ</span> = <span class="frac"><span class="num">1</span><span class="den">6</span></span> · 2π · 15 = <span class="frac"><span class="num">30π</span><span class="den">6</span></span> = <strong>5π cm</strong> (≈ 5 · 3,14 = 15,7 cm).</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a área de 1 fatia (setor):</strong><br/><span class="m-var">A</span><sub>fatia</sub> = <span class="frac"><span class="num">1</span><span class="den">6</span></span> · π · 15<sup>2</sup> = <span class="frac"><span class="num">225π</span><span class="den">6</span></span> = <strong>37,5π cm<sup>2</sup></strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Valor aproximado com π ≈ 3,14:</strong><br/><strong style="color:var(--green);">Área de 1 fatia = 37,5 × 3,14 = 117,75 cm² e comprimento da borda = 15,7 cm!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 7 • Grupo 9 • Módulos 138 a 140</span>
+          <h2 class="card-title">Laboratório de Comprimento, Área, Setor &amp; Coroa</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Escolha entre o modo <strong>Setor &amp; Arco</strong> ou <strong>Coroa Circular</strong>, ajuste os raios e o ângulo central e compare os resultados exatos (com π) e aproximados (π ≈ 3,14).
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Modo de Exploração</div>
+              <div class="model-grid" style="margin-bottom:0.85rem;">
+                <button type="button" class="model-btn btn-cs-modo ativo" data-modo="setor">Setor &amp; Arco<span class="m-sub">θ/360° de 2πR e πR²</span></button>
+                <button type="button" class="model-btn btn-cs-modo" data-modo="coroa">Coroa Circular<span class="m-sub">π(R² − r²)</span></button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Raio externo (<span class="m-var">R</span>)</span>
+                  <span class="ctrl-val" id="val-cs-r">6 cm</span>
+                </div>
+                <input type="range" id="rng-cs-r" min="2" max="12" step="1" value="6" />
+              </div>
+
+              <div id="grp-cs-ang">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Ângulo central (θ)</span>
+                    <span class="ctrl-val purple" id="val-cs-ang">90°</span>
+                  </div>
+                  <input type="range" id="rng-cs-ang" class="range-purple" min="30" max="360" step="15" value="90" />
+                </div>
+                <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-cs-ang" data-ang="60">60°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cs-ang" data-ang="90">90°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cs-ang" data-ang="120">120°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cs-ang" data-ang="180">180°</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cs-ang" data-ang="360">360° (Total)</button>
+                </div>
+              </div>
+
+              <div id="grp-cs-ri" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--red);">Raio interno (<span class="m-var">r</span> &lt; <span class="m-var">R</span>)</span>
+                    <span class="ctrl-val red" id="val-cs-ri">3 cm</span>
+                  </div>
+                  <input type="range" id="rng-cs-ri" class="range-red" min="1" max="11" step="1" value="3" />
+                </div>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Resultados Exatos e Aproximados</div>
+                <div class="formula-box" style="margin:0; padding:0.6rem 0.85rem;">
+                  <div id="cs-principal" style="font-size:0.98rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="cs-medidas-1" style="font-size:0.82rem; color:var(--text-main); line-height:1.5;"></div>
+                <div id="cs-medidas-2" style="font-size:0.84rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-circulo-setor" width="460" height="390" viewBox="0 0 460 390" style="max-width:100%; height:auto;" role="img" aria-label="Círculo interativo com setor circular, arco esticado e coroa circular">
+                <rect x="20" y="14" width="420" height="362" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="cs-desenho"></g>
+                <text x="430" y="366" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Área destacada</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Comprimento do arco</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> Raio interno (coroa)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 138 a 140 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 138 a 140 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSe8fBc0ECruCLkezx75Wc88ygLU_XsQdrqCcIFbZZElHpPntw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-circulo-setor.js"></script>
+</body>
+</html>

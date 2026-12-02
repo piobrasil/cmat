@@ -1,0 +1,218 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Área do trapézio (Livro 9 • Grupo 12 • Módulo 171)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-9/mod-171.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 9</span><span>›</span><strong>Módulo 171</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 9 • Grupo 12</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 22 — Área de figuras geométricas planas</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 9 • Grupo 12 • Módulo 171</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Área do trapézio</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Cálculo da área de trapézios (isósceles, escaleno e retângulo) pela média das bases e aplicação direta na planificação e superfície lateral do tronco de pirâmide regular.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Média das Bases</span>
+              <h2 class="card-title">Fórmula Geral da Área do Trapézio</h2>
+              <p class="text-sec">Todo trapézio possui dois lados paralelos — chamados de <strong>base maior (<span class="m-var">B</span>)</strong> e <strong>base menor (<span class="m-var">b</span>)</strong> — separados por uma altura perpendicular <strong><span class="m-var">h</span></strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-lg">
+                  <span><span class="m-var">A</span><sub>trapézio</sub> = <span class="frac"><span class="num">(<span class="m-var">B</span> + <span class="m-var">b</span>) · <span class="m-var">h</span></span><span class="den">2</span></span></span>
+                </div>
+                <div class="formula-nota">A fórmula vale igualmente para o trapézio <strong>isósceles</strong>, <strong>escaleno</strong> ou <strong>retângulo</strong> (no retângulo, um dos lados não paralelos já coincide com a altura <span class="m-var">h</span>).</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Cuidado com os parênteses:</strong> some primeiro <strong>(<span class="m-var">B</span> + <span class="m-var">b</span>)</strong> antes de multiplicar por <span class="m-var">h</span>! E lembre-se: nunca use o lado oblíquo no lugar da altura perpendicular.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Aplicação Espacial</span>
+              <h2 class="card-title">Planificação do Tronco de Pirâmide Regular</h2>
+              <p class="text-sec">Ao cortar uma pirâmide regular paralelamente à base, obtemos um <strong>tronco de pirâmide</strong> (como vasos/cachepôs ou baldes):</p>
+              <div style="display:flex; justify-content:center; margin:0.55rem 0;">
+                <svg width="400" height="196" viewBox="0 0 400 196" style="max-width:100%; height:auto;" role="img" aria-label="Trapézio com bases B e b e altura h ao lado da planificação de tronco de pirâmide regular de base quadrada">
+                  <rect x="4" y="4" width="392" height="188" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+
+                  <!-- Trapézio -->
+                  <polygon points="44,44 126,44 156,126 18,126" fill="#dbeafe" stroke="#2563eb" stroke-width="2.1"></polygon>
+                  <line x1="44" y1="44" x2="44" y2="126" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 3"></line>
+                  <rect x="44" y="118" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.2"></rect>
+                  <text x="85" y="37" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#1d4ed8">b</text>
+                  <text x="87" y="142" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#1d4ed8">B</text>
+                  <text x="52" y="89" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#dc2626">h</text>
+                  <text x="87" y="164" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">Face lateral = Trapézio</text>
+
+                  <!-- Planificação do tronco -->
+                  <line x1="176" y1="20" x2="176" y2="172" stroke="#cbd5e1" stroke-width="1.1"></line>
+                  <g transform="translate(206,24)">
+                    <!-- Base menor (I) -->
+                    <rect x="44" y="42" width="32" height="32" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"></rect>
+                    <text x="60" y="62" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#15803d">I</text>
+                    <!-- 4 trapézios laterais (II) -->
+                    <polygon points="32,12 88,12 76,42 44,42" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"></polygon>
+                    <polygon points="44,74 76,74 88,104 32,104" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"></polygon>
+                    <polygon points="14,30 44,42 44,74 14,86" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"></polygon>
+                    <polygon points="76,42 106,30 106,86 76,74" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"></polygon>
+                    <text x="60" y="31" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">II</text>
+                    <text x="60" y="93" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">II</text>
+                    <text x="28" y="62" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">II</text>
+                    <text x="92" y="62" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#6d28d9">II</text>
+                    <!-- Base maior (III) -->
+                    <rect x="122" y="30" width="56" height="56" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"></rect>
+                    <text x="150" y="62" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#b45309">III</text>
+                  </g>
+                  <text x="292" y="164" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">A = A₁ + 4·A₂ + A₃</text>
+
+                  <text x="388" y="185" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Apótema do tronco:</strong> é justamente a <strong>altura <span class="m-var">h</span></strong> de cada face lateral (trapézio isósceles)! Se o objeto for aberto em cima (como um cachepô), soma-se apenas a base menor e as 4 faces laterais.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Área Externa de um Cachepô (Tronco de Pirâmide)</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um cachepô de papelão tem a forma de um tronco de pirâmide regular de base quadrada, <strong>aberto na parte superior</strong>. Sua base quadrada inferior mede <strong>10 cm</strong> de lado, a abertura superior mede <strong>20 cm</strong> de lado e o apótema (altura de cada trapézio lateral) mede <strong>12 cm</strong>. Calcule a área total de papelão usada em sua superfície externa.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar as faces que existem no cachepô:</strong><br/>Como é aberto em cima, não há tampa maior. Precisamos apenas de <strong>1 quadrado menor</strong> (lado 10 cm) e <strong>4 trapézios isósceles congruentes</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular a área da base quadrada inferior (<span class="m-var">A</span><sub>base</sub>):</strong><br/><span class="m-var">A</span><sub>base</sub> = 10 · 10 = <strong>100 cm<sup>2</sup></strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a área de uma face trapezoidal (<span class="m-var">B</span> = 20 cm, <span class="m-var">b</span> = 10 cm, <span class="m-var">h</span> = 12 cm):</strong><br/><span class="m-var">A</span><sub>trapézio</sub> = [(20 + 10) · 12] / 2 = (30 · 12) / 2 = 360 / 2 = <strong>180 cm<sup>2</sup></strong>. Logo, 4 faces = 4 · 180 = <strong>720 cm<sup>2</sup></strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Somar a superfície externa total:</strong><br/><span class="m-var">A</span> = 100 + 720 = <strong style="color:var(--green);">820 cm<sup>2</sup></strong> de papelão por cachepô!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulo 171 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulo 171 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSeuUe1YAemDRzW1nSO5OzTHd21GUAB_0muB_jI_bbIezzWrIQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

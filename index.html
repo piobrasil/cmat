@@ -49,7 +49,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 9º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 4 • Capítulos 1 a 8</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 23</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -66,7 +66,7 @@
       <section class="hero-inicio">
         <div class="badges">
           <span class="badge badge-blue">9º Ano • Ensino Fundamental</span>
-          <span class="badge badge-green">Livros 1 a 4 • Capítulos 1 a 8 • Módulos 1 a 72</span>
+          <span class="badge badge-green">Livros 1 a 9 • Capítulos 1 a 23 • Módulos 1 a 180</span>
         </div>
         <h1 class="tela-titulo">CMAT — Central de Matemática</h1>
         <p class="text-sec" style="margin-top:0.45rem; max-width:860px;">
@@ -142,18 +142,19 @@
 
           var livroPronto = totalProntos > 0;
           var rotuloModulos = totalModulos + (totalModulos === 1 ? ' módulo' : ' módulos');
+          var rotuloGrupo = livro.rotulo_grupos || ('Grupo ' + livro.grupo_numero);
 
           var seloLivro = (livroPronto && primeiroArquivo)
-            ? '<a class="badge badge-blue badge-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</a>'
-            : '<span class="badge ' + (livroPronto ? 'badge-blue' : 'badge-muted') + '">Livro ' + livro.numero + ' • Grupo ' + livro.grupo_numero + '</span>';
+            ? '<a class="badge badge-blue badge-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Livro ' + livro.numero + ' • ' + rotuloGrupo + '</a>'
+            : '<span class="badge ' + (livroPronto ? 'badge-blue' : 'badge-muted') + '">Livro ' + livro.numero + ' • ' + rotuloGrupo + '</span>';
 
           var seloModulos = totalModulos > 0
             ? '<span class="badge ' + (livroPronto ? 'badge-green' : 'badge-muted') + '">' + rotuloModulos + '</span>'
             : '';
 
           var tituloGrupo = (livroPronto && primeiroArquivo)
-            ? '<a class="livro-titulo-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo + '</a>'
-            : ('Grupo ' + livro.grupo_numero + ' — ' + livro.grupo_titulo);
+            ? '<a class="livro-titulo-link" href="' + primeiroArquivo + '" title="Abrir primeiro módulo do Livro ' + livro.numero + '">' + rotuloGrupo + ' — ' + livro.grupo_titulo + '</a>'
+            : (rotuloGrupo + ' — ' + livro.grupo_titulo);
 
           html +=
             '<article class="livro-card' + (livroPronto ? '' : ' indisponivel') + '">' +

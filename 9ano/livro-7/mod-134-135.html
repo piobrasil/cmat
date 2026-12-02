@@ -1,0 +1,214 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Polígonos regulares inscritos na circunferência e circunscritos à circunferência (Livro 7 • Grupo 9 • Módulos 134 e 135)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-134-135.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 134–135</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 9</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 17 — Circunferência e círculo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 9 • Módulos 134 e 135</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Polígonos regulares inscritos na circunferência e circunscritos à circunferência</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Conceitos de polígono inscrito e circunscrito, ângulo central, apótema e cálculo da área de qualquer polígono regular pela decomposição em triângulos isósceles.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Inscrito vs. Circunscrito</span>
+              <h2 class="card-title">Elementos do Polígono Regular</h2>
+              <div class="formula-box" style="margin-bottom:0.65rem;">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.35rem;">
+                  <div>• <strong>Polígono inscrito:</strong> todos os vértices pertencem à circunferência (ela é circunscrita ao polígono).</div>
+                  <div>• <strong>Polígono circunscrito:</strong> todos os lados tangenciam a circunferência (ela é inscrita ao polígono).</div>
+                  <div>• <strong>Apótema (<span class="m-var">a</span>):</strong> distância perpendicular do centro ao ponto médio de um lado.</div>
+                  <div>• <strong>Ângulo central (<span class="m-var">a</span><sub>c</sub>):</strong> <span class="m-var">a</span><sub>c</sub> = <span class="frac"><span class="num">360°</span><span class="den"><span class="m-var">n</span></span></span> (<span class="m-var">n</span> = número de lados).</div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center;">
+                <svg width="360" height="162" viewBox="0 0 360 162" style="max-width:100%; height:auto;" role="img" aria-label="Comparação entre polígono inscrito e polígono circunscrito à circunferência">
+                  <rect x="4" y="4" width="352" height="154" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+                  <!-- Inscrito (hexágono) -->
+                  <text x="92" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">Inscrito (vértices na circ.)</text>
+                  <circle cx="92" cy="84" r="46" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+                  <polygon points="138,84 115,123.8 69,123.8 46,84 69,44.2 115,44.2" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2"></polygon>
+                  <line x1="92" y1="84" x2="115" y2="123.8" stroke="#7c3aed" stroke-width="1.8"></line>
+                  <line x1="92" y1="84" x2="92" y2="123.8" stroke="#16a34a" stroke-width="2"></line>
+                  <circle cx="92" cy="84" r="3.2" fill="#0f172a"></circle>
+                  <text x="108" y="103" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#6d28d9">R</text>
+                  <text x="84" y="109" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#15803d">a</text>
+
+                  <line x1="180" y1="16" x2="180" y2="142" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                  <!-- Circunscrito (quadrado) -->
+                  <text x="268" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#0f766e">Circunscrito (lados tangentes)</text>
+                  <rect x="228" y="44" width="80" height="80" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="2"></rect>
+                  <circle cx="268" cy="84" r="40" fill="none" stroke="#2563eb" stroke-width="1.8"></circle>
+                  <line x1="268" y1="84" x2="268" y2="124" stroke="#16a34a" stroke-width="2"></line>
+                  <circle cx="268" cy="84" r="3.2" fill="#0f172a"></circle>
+                  <text x="275" y="108" font-family="-apple-system, sans-serif" font-size="9" font-weight="800" fill="#15803d">a = r</text>
+
+                  <text x="348" y="151" text-anchor="end" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Fórmula Universal</span>
+              <h2 class="card-title">Área de um Polígono Regular</h2>
+              <p class="text-sec">Ligando o centro aos <span class="m-var">n</span> vértices, qualquer polígono regular de lado <span class="m-var">l</span> e apótema <span class="m-var">a</span> divide-se em <span class="m-var">n</span> triângulos isósceles congruentes de base <span class="m-var">l</span> e altura <span class="m-var">a</span>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple); margin-bottom:0.75rem;">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.45rem;">
+                  <span class="m-var">A</span> = <span class="m-var">n</span> · <span class="frac"><span class="num"><span class="m-var">l</span> · <span class="m-var">a</span></span><span class="den">2</span></span>
+                  <span>=</span>
+                  <span class="frac"><span class="num"><span class="m-var">P</span> · <span class="m-var">a</span></span><span class="den">2</span></span>
+                  <span>= <strong><span class="m-var">p</span> · <span class="m-var">a</span></strong></span>
+                </div>
+                <div class="formula-nota">Onde <strong><span class="m-var">P</span> = <span class="m-var">n</span>·<span class="m-var">l</span></strong> é o perímetro e <strong><span class="m-var">p</span> = <span class="m-var">P</span>/2</strong> é o semiperímetro.</div>
+              </div>
+              <div class="alerta-conceitual" style="margin:0;">
+                <strong>Atenção ao circunscrito:</strong> quando o polígono é <strong>circunscrito</strong> a uma circunferência de raio <span class="m-var">r</span>, o apótema coincide exatamente com o raio da circunferência inscrita: <strong><span class="m-var">a</span> = <span class="m-var">r</span></strong>!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Área pelo Semiperímetro e Apótema</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Um hexágono regular tem lado <span class="m-var">l</span> = 6 cm e apótema <span class="m-var">a</span> = 3√3 cm. Calcule a medida do seu ângulo central, o seu semiperímetro e a sua área total.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Calcular o ângulo central (<span class="m-var">n</span> = 6):</strong><br/><span class="m-var">a</span><sub>c</sub> = 360° ÷ 6 = <strong>60°</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o perímetro <span class="m-var">P</span> e o semiperímetro <span class="m-var">p</span>:</strong><br/><span class="m-var">P</span> = 6 · 6 = 36 cm ⇒ <span class="m-var">p</span> = 36 ÷ 2 = <strong>18 cm</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Aplicar <span class="m-var">A</span> = <span class="m-var">p</span> · <span class="m-var">a</span>:</strong><br/><span class="m-var">A</span> = 18 · 3√3 = <strong>54√3 cm<sup>2</sup></strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conferência por 6 triângulos equiláteros:</strong><br/><strong style="color:var(--green);">Cada um dos 6 triângulos tem área (6 · 3√3)/2 = 9√3 cm<sup>2</sup>, e 6 × 9√3 = 54√3 cm<sup>2</sup> (≈ 93,5 cm<sup>2</sup>)!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 134 e 135 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 9 • Módulos 134 e 135 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSekl4zyVPvI4P5E0r6ZT0HLYN9TH45QZSDuFBrQJzmbr94sWA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

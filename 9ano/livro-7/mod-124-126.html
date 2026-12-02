@@ -1,0 +1,331 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Inequações do 2º grau – Estudo do sinal de uma função polinomial do 2º grau (Livro 7 • Grupo 8 • Módulos 124 a 126)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-7/mod-124-126.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 7</span><span>›</span><strong>Módulos 124–126</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 7 • Grupo 8</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 15 — Inequações do 1º e 2º graus</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 7 • Grupo 8 • Módulos 124 a 126</span>
+          <span class="badge badge-green">3 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Inequações do 2º grau – Estudo do sinal de uma função polinomial do 2º grau</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Estudo dos sinais da parábola conforme <span class="m-var">a</span> e Δ, inequações do 2º grau, casos especiais (S = ℝ e S = ∅), inequações-produto/quociente e domínio de raízes reais.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Os 6 Mapas da Parábola</span>
+              <h2 class="card-title">Estudo do Sinal de <span class="m-var">y</span> = <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span></h2>
+              <p class="text-sec">Para resolver <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span> ≷ 0, nunca basta apenas isolar <span class="m-var">x</span>! Seguimos 3 etapas: <strong>(1) achar os zeros</strong> via Bhaskara, <strong>(2) esboçar o eixo <span class="m-var">x</span> e a concavidade</strong> (<span class="m-var">a</span> &gt; 0 ou <span class="m-var">a</span> &lt; 0) e <strong>(3) ler os sinais</strong>:</p>
+              <div class="formula-box">
+                <div style="font-size:0.89rem; display:flex; flex-direction:column; gap:0.4rem;">
+                  <div>• <strong>Δ &gt; 0 (2 raízes <span class="m-var">x</span><sub>1</sub> &lt; <span class="m-var">x</span><sub>2</sub>):</strong> <em>mesmo sinal de <span class="m-var">a</span></em> fora das raízes; <em>sinal contrário de <span class="m-var">a</span></em> entre as raízes.</div>
+                  <div>• <strong>Δ = 0 (1 raiz dupla <span class="m-var">x</span><sub>0</sub>):</strong> mesmo sinal de <span class="m-var">a</span> em todo ℝ, exceto em <span class="m-var">x</span><sub>0</sub> onde <span class="m-var">y</span> = 0. Ex.: (<span class="m-var">x</span> − 2)<sup>2</sup> &gt; 0 ⇒ S = ℝ − {2}.</div>
+                  <div>• <strong>Δ &lt; 0 (sem raízes reais):</strong> mesmo sinal de <span class="m-var">a</span> para todo <span class="m-var">x</span> ∈ ℝ. Ex.: <span class="m-var">x</span><sup>2</sup> + 4 &gt; 0 ⇒ S = ℝ; <span class="m-var">x</span><sup>2</sup> + 4 &lt; 0 ⇒ S = ∅.</div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Conteúdo Digital (Jornada COC):</strong> <strong>ODA - Loteria das Inequações</strong> — pratique a escolha do conjunto solução correto a partir do gráfico.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Quadro de Sinais, Produto &amp; Quociente</span>
+              <h2 class="card-title">Casos Avançados &amp; Esboço dos 6 Sinais</h2>
+              <div style="display:flex; justify-content:center; margin-bottom:0.65rem;">
+                <svg width="390" height="176" viewBox="0 0 390 176" style="max-width:100%; height:auto;" role="img" aria-label="Resumo dos 6 casos de estudo do sinal da parábola segundo a e Delta">
+                  <rect x="4" y="4" width="382" height="168" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+                  <text x="72" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">Δ &gt; 0</text>
+                  <text x="195" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#b45309">Δ = 0</text>
+                  <text x="318" y="21" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#dc2626">Δ &lt; 0</text>
+                  <text x="16" y="64" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#15803d">a&gt;0</text>
+                  <text x="16" y="130" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">a&lt;0</text>
+
+                  <!-- Linha 1: a > 0 -->
+                  <line x1="36" y1="62" x2="114" y2="62" stroke="#334155" stroke-width="1.3"></line>
+                  <path d="M 42 36 Q 75 96 108 36" fill="none" stroke="#2563eb" stroke-width="2"></path>
+                  <text x="41" y="54" font-size="10" font-weight="900" fill="#16a34a">+</text>
+                  <text x="75" y="75" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">−</text>
+                  <text x="103" y="54" font-size="10" font-weight="900" fill="#16a34a">+</text>
+
+                  <line x1="156" y1="68" x2="234" y2="68" stroke="#334155" stroke-width="1.3"></line>
+                  <path d="M 164 36 Q 195 100 226 36" fill="none" stroke="#2563eb" stroke-width="2"></path>
+                  <circle cx="195" cy="68" r="3" fill="#d97706"></circle>
+                  <text x="164" y="57" font-size="10" font-weight="900" fill="#16a34a">+</text>
+                  <text x="220" y="57" font-size="10" font-weight="900" fill="#16a34a">+</text>
+
+                  <line x1="278" y1="74" x2="358" y2="74" stroke="#334155" stroke-width="1.3"></line>
+                  <path d="M 288 34 Q 318 90 348 34" fill="none" stroke="#2563eb" stroke-width="2"></path>
+                  <text x="318" y="69" text-anchor="middle" font-size="10" font-weight="900" fill="#16a34a">+ sempre +</text>
+
+                  <!-- Linha 2: a < 0 -->
+                  <line x1="36" y1="126" x2="114" y2="126" stroke="#334155" stroke-width="1.3"></line>
+                  <path d="M 42 152 Q 75 92 108 152" fill="none" stroke="#2563eb" stroke-width="2"></path>
+                  <text x="41" y="140" font-size="11" font-weight="900" fill="#dc2626">−</text>
+                  <text x="75" y="119" text-anchor="middle" font-size="10" font-weight="900" fill="#16a34a">+</text>
+                  <text x="103" y="140" font-size="11" font-weight="900" fill="#dc2626">−</text>
+
+                  <line x1="156" y1="120" x2="234" y2="120" stroke="#334155" stroke-width="1.3"></line>
+                  <path d="M 164 152 Q 195 88 226 152" fill="none" stroke="#2563eb" stroke-width="2"></path>
+                  <circle cx="195" cy="120" r="3" fill="#d97706"></circle>
+                  <text x="164" y="138" font-size="11" font-weight="900" fill="#dc2626">−</text>
+                  <text x="220" y="138" font-size="11" font-weight="900" fill="#dc2626">−</text>
+
+                  <line x1="278" y1="114" x2="358" y2="114" stroke="#334155" stroke-width="1.3"></line>
+                  <path d="M 288 154 Q 318 98 348 154" fill="none" stroke="#2563eb" stroke-width="2"></path>
+                  <text x="318" y="128" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">− sempre −</text>
+
+                  <text x="378" y="166" text-anchor="end" font-family="-apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+              <div class="alerta-conceitual" style="margin:0;">
+                <strong>Produto, Quociente &amp; Domínio de Raiz:</strong><br/>
+                • Em <strong>quocientes</strong> <span class="frac"><span class="num"><span class="m-var">f</span>(<span class="m-var">x</span>)</span><span class="den"><span class="m-var">g</span>(<span class="m-var">x</span>)</span></span> ≥ 0, a raiz do denominador é <strong>proibida</strong> (bolinha sempre aberta!).<br/>
+                • Para existir em ℝ a função <strong>√(<span class="m-var">f</span>(<span class="m-var">x</span>))</strong>, exigimos <strong><span class="m-var">f</span>(<span class="m-var">x</span>) ≥ 0</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Resolvendo <span class="m-var">x</span><sup>2</sup> − 5<span class="m-var">x</span> + 6 ≤ 0 pelo Estudo do Sinal</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Determine o conjunto solução em ℝ da inequação <strong><span class="m-var">x</span><sup>2</sup> − 5<span class="m-var">x</span> + 6 ≤ 0</strong> e indique quantos números inteiros satisfazem a condição.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Analisar a concavidade e calcular os zeros:</strong><br/>Temos <span class="m-var">a</span> = 1 &gt; 0 (concavidade <strong>para cima</strong>). Resolvendo <span class="m-var">x</span><sup>2</sup> − 5<span class="m-var">x</span> + 6 = 0: Δ = (−5)<sup>2</sup> − 4·1·6 = 1 ⇒ <strong><span class="m-var">x</span><sub>1</sub> = 2</strong> e <strong><span class="m-var">x</span><sub>2</sub> = 3</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Distribuir os sinais no eixo <span class="m-var">x</span>:</strong><br/>Com <span class="m-var">a</span> &gt; 0, a parábola fica positiva (+) para <span class="m-var">x</span> &lt; 2 e <span class="m-var">x</span> &gt; 3, e negativa (−) <strong>entre 2 e 3</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Selecionar a região pedida (≤ 0):</strong><br/>Queremos <span class="m-var">y</span> negativo ou nulo (bolinhas <strong>fechadas</strong> em 2 e 3). Logo, o trecho válido é o intervalo entre 2 e 3, incluindo os extremos.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conjunto Solução &amp; Inteiros:</strong><br/><strong style="color:var(--green);">S = {<span class="m-var">x</span> ∈ ℝ | 2 ≤ <span class="m-var">x</span> ≤ 3} = [2; 3]. Os inteiros que pertencem à solução são apenas 2 e 3 (2 números inteiros)!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 7 • Grupo 8 • Módulos 124 a 126</span>
+          <h2 class="card-title">Estúdio do Sinal da Parábola &amp; Inequação do 2º Grau</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Teste todos os casos de <strong>Δ &gt; 0</strong>, <strong>Δ = 0</strong> e <strong>Δ &lt; 0</strong> variando <span class="m-var">a</span>, <span class="m-var">b</span>, <span class="m-var">c</span> e a desigualdade para observar o comportamento do conjunto solução na parábola e na reta real.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Casos Clássicos</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-i2-preset" data-a="1" data-b="-5" data-c="6" data-op="<=">x² − 5x + 6 ≤ 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i2-preset" data-a="-1" data-b="4" data-c="0" data-op=">=">−x² + 4x ≥ 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i2-preset" data-a="1" data-b="-4" data-c="4" data-op=">">x² − 4x + 4 &gt; 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i2-preset" data-a="1" data-b="0" data-c="2" data-op=">">x² + 2 &gt; 0 (S=ℝ)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i2-preset" data-a="1" data-b="0" data-c="2" data-op="<">x² + 2 &lt; 0 (S=∅)</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Coeficiente <span class="m-var">a</span> (≠ 0)</span>
+                  <span class="ctrl-val" id="val-i2-a">1</span>
+                </div>
+                <input type="range" id="rng-i2-a" min="-2" max="2" step="0.5" value="1" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Coeficiente <span class="m-var">b</span></span>
+                  <span class="ctrl-val purple" id="val-i2-b">-5</span>
+                </div>
+                <input type="range" id="rng-i2-b" class="range-purple" min="-6" max="6" step="1" value="-5" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--red);">Coeficiente <span class="m-var">c</span></span>
+                  <span class="ctrl-val red" id="val-i2-c">6</span>
+                </div>
+                <input type="range" id="rng-i2-c" class="range-red" min="-6" max="6" step="1" value="6" />
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Sinal da Desigualdade</div>
+              <div class="atalhos-row" style="margin-bottom:0.9rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-i2-op" data-op=">">&gt; 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i2-op" data-op=">=">≥ 0</button>
+                <button type="button" class="btn btn-outline btn-sm btn-i2-op" data-op="<">&lt; 0</button>
+                <button type="button" class="btn btn-blue btn-sm btn-i2-op" data-op="<=">≤ 0</button>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Diagnóstico da Inequação</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="i2-ineq" style="font-size:1.05rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="i2-delta" style="font-size:0.83rem; color:var(--text-main);"></div>
+                <div id="i2-raizes" style="font-size:0.82rem; color:var(--text-sec);"></div>
+                <div id="i2-solucao" style="font-size:0.85rem; line-height:1.45;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-inequacao-2grau" width="460" height="456" viewBox="0 0 460 456" style="max-width:100%; height:auto;" role="img" aria-label="Plano cartesiano da parábola e reta real sincronizada para inequação do 2º grau">
+                <defs>
+                  <clipPath id="clip-i2-plano">
+                    <rect x="76" y="38" width="308" height="308"></rect>
+                  </clipPath>
+                </defs>
+                <rect x="20" y="14" width="420" height="432" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="i2-regiao" clip-path="url(#clip-i2-plano)"></g>
+                <g id="i2-malha"></g>
+                <g id="i2-eixos"></g>
+                <g id="i2-curva" clip-path="url(#clip-i2-plano)"></g>
+                <g id="i2-pontos"></g>
+                <line x1="36" y1="366" x2="424" y2="366" stroke="#e2e8f0" stroke-width="1"></line>
+                <text x="36" y="381" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#64748b">QUADRO DE SINAIS NA RETA REAL</text>
+                <g id="i2-reta-real"></g>
+                <text x="430" y="438" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> <span class="m-var">y</span> &gt; 0 (positivo)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#dc2626;"></span> <span class="m-var">y</span> &lt; 0 (negativo)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Conjunto Solução</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 7 • Grupo 8 • Módulos 124 a 126 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 7 • Grupo 8 • Módulos 124 a 126 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSfCUgW9rUEMPWoy3Wh-9ObbU4od1LqZaRw2FwfbPBLvaYQCMg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 15</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 15?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-15.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 15 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-inequacao-2grau.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Sistema de coordenadas cartesianas (Livro 6 • Grupo 7 • Módulo 105)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-6/mod-105.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 6</span><span>›</span><strong>Módulo 105</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 6 • Grupo 7</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 13 — Função polinomial do 1º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 6 • Grupo 7 • Módulo 105</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Sistema de coordenadas cartesianas</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Localização de pontos por pares ordenados (<span class="m-var">x</span>; <span class="m-var">y</span>), eixos das abscissas e das ordenadas, origem O(0; 0) e sinais nos quatro quadrantes.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Par Ordenado e Eixos</span>
+              <h2 class="card-title">Abscissa (<span class="m-var">x</span>) e Ordenada (<span class="m-var">y</span>)</h2>
+              <p class="text-sec">Dois eixos perpendiculares cruzam-se no ponto <strong>O(0; 0)</strong>, chamado de <strong>origem</strong>. Cada ponto <strong>P(<span class="m-var">x</span>; <span class="m-var">y</span>)</strong> tem uma ordem fixa: primeiro a horizontal, depois a vertical.</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.45rem;">
+                  P(<strong><span class="m-var">x</span></strong> ; <strong><span class="m-var">y</span></strong>) → <strong><span class="m-var">x</span></strong>: eixo das abscissas &nbsp;|&nbsp; <strong><span class="m-var">y</span></strong>: eixo das ordenadas
+                </div>
+                <div class="formula-nota">A ordem importa! Em geral, (2; 5) e (5; 2) representam pontos completamente diferentes no plano.</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Pontos sobre os eixos não pertencem a nenhum quadrante:</strong><br/>
+                • No <strong>eixo <span class="m-var">x</span></strong>, a ordenada é nula: (<span class="m-var">x</span>; <strong>0</strong>).<br/>
+                • No <strong>eixo <span class="m-var">y</span></strong>, a abscissa é nula: (<strong>0</strong>; <span class="m-var">y</span>).
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Leitura Rápida</span>
+              <h2 class="card-title">Sinais nos Quatro Quadrantes</h2>
+              <p class="text-sec">Os eixos dividem o plano em quatro regiões numeradas no sentido anti-horário:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>1º Quadrante:</strong> <span class="m-var">x</span> &gt; 0 e <span class="m-var">y</span> &gt; 0 &nbsp;→&nbsp; (<strong>+</strong> ; <strong>+</strong>)</div>
+                  <div>• <strong>2º Quadrante:</strong> <span class="m-var">x</span> &lt; 0 e <span class="m-var">y</span> &gt; 0 &nbsp;→&nbsp; (<strong>−</strong> ; <strong>+</strong>)</div>
+                  <div>• <strong>3º Quadrante:</strong> <span class="m-var">x</span> &lt; 0 e <span class="m-var">y</span> &lt; 0 &nbsp;→&nbsp; (<strong>−</strong> ; <strong>−</strong>)</div>
+                  <div>• <strong>4º Quadrante:</strong> <span class="m-var">x</span> &gt; 0 e <span class="m-var">y</span> &lt; 0 &nbsp;→&nbsp; (<strong>+</strong> ; <strong>−</strong>)</div>
+                </div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Exemplo:</strong> A(−3; 4) está no <strong>2º quadrante</strong>; B(0; −5) está sobre o <strong>eixo <span class="m-var">y</span></strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Identificando Quadrantes e Condições sobre os Eixos</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Considere o ponto <strong>P(2<span class="m-var">k</span> − 6 ; <span class="m-var">k</span> + 1)</strong>. Determine o valor de <span class="m-var">k</span> para que P pertença ao <strong>eixo das ordenadas (eixo <span class="m-var">y</span>)</strong> e informe suas coordenadas finais.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Lembrar a condição de pertencimento ao eixo <span class="m-var">y</span>:</strong><br/>Todo ponto sobre o eixo das ordenadas tem <strong>abscissa igual a zero</strong> (<span class="m-var">x</span> = 0).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Igualar a primeira coordenada a zero:</strong><br/>2<span class="m-var">k</span> − 6 = 0 ⇒ 2<span class="m-var">k</span> = 6 ⇒ <strong><span class="m-var">k</span> = 3</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a ordenada <span class="m-var">y</span> para <span class="m-var">k</span> = 3:</strong><br/><span class="m-var">y</span> = <span class="m-var">k</span> + 1 = 3 + 1 = <strong>4</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Escrever o ponto encontrado:</strong><br/><strong style="color:var(--green);">P(0; 4)</strong>, localizado no semieixo positivo das ordenadas.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 6 • Grupo 7 • Módulo 105</span>
+          <h2 class="card-title">Explorador &amp; Alvo no Plano Cartesiano</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Arraste o ponto <strong>P(<span class="m-var">x</span>; <span class="m-var">y</span>)</strong> diretamente sobre a malha ou ajuste os controles no modo <strong>Explorar</strong>. Depois, alterne para o modo <strong>Desafio do Alvo</strong> para treinar a localização rápida!
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" id="btn-pc-modo-explorar" class="btn btn-blue btn-sm">Modo Explorar</button>
+                <button type="button" id="btn-pc-modo-desafio" class="btn btn-outline btn-sm">Desafio do Alvo</button>
+              </div>
+
+              <div id="pc-painel-explorar">
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--blue);">Abscissa (<span class="m-var">x</span>)</span>
+                    <span class="ctrl-val" id="val-pc-x">3</span>
+                  </div>
+                  <input type="range" id="rng-pc-x" min="-6" max="6" step="0.5" value="3" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span style="color:var(--purple);">Ordenada (<span class="m-var">y</span>)</span>
+                    <span class="ctrl-val purple" id="val-pc-y">2</span>
+                  </div>
+                  <input type="range" id="rng-pc-y" class="range-purple" min="-6" max="6" step="0.5" value="2" />
+                </div>
+
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin:0.4rem 0 0.35rem;">Posições Especiais</div>
+                <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="0" data-y="0">Origem (0;0)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="4" data-y="3">1º Q (4;3)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="-3" data-y="4">2º Q (−3;4)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="-4" data-y="-2">3º Q (−4;−2)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="3" data-y="-4">4º Q (3;−4)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="5" data-y="0">Eixo x (5;0)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-pc-atalho" data-x="0" data-y="-4">Eixo y (0;−4)</button>
+                </div>
+
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria do Ponto</div>
+                  <div class="formula-box" style="margin:0; padding:0.7rem 0.9rem;">
+                    <div id="pc-par-ordenado" style="font-size:1.05rem; font-weight:800;"></div>
+                    <div id="pc-localizacao" style="font-size:0.86rem; font-weight:800; margin-top:0.2rem;"></div>
+                  </div>
+                  <div id="pc-leitura" style="font-size:0.83rem; color:var(--text-sec); line-height:1.5;"></div>
+                </div>
+              </div>
+
+              <div id="pc-painel-desafio" style="display:none;">
+                <div class="telemetria-card" style="gap:0.75rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+                    <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Desafio de Coordenadas</span>
+                    <span id="pc-placar" class="badge badge-blue" style="font-size:0.74rem;">Acertos: 0 / 0</span>
+                  </div>
+                  <div class="formula-box" style="margin:0; padding:0.8rem 0.95rem;">
+                    <div id="pc-alvo-texto" style="font-size:0.96rem; color:var(--text-main);"></div>
+                  </div>
+                  <div id="pc-desafio-feedback" style="font-size:0.84rem; line-height:1.45; min-height:2.4rem;"></div>
+                  <button type="button" id="btn-pc-novo-alvo" class="btn btn-blue btn-sm">Sortear Novo Ponto →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-plano-cartesiano" width="460" height="420" viewBox="0 0 460 420" style="max-width:100%; height:auto; cursor:crosshair;" role="img" aria-label="Plano cartesiano interativo com malha quadriculada, quatro quadrantes e ponto P móvel">
+                <rect x="20" y="14" width="420" height="384" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="pc-malha"></g>
+                <g id="pc-quadrantes"></g>
+                <g id="pc-eixos"></g>
+                <g id="pc-cena"></g>
+                <text x="430" y="390" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Abscissa (<span class="m-var">x</span>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Ordenada (<span class="m-var">y</span>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Ponto P(<span class="m-var">x</span>; <span class="m-var">y</span>)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulo 105 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulo 105 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSd-00IMULZgKB2oQjBAoDRvhhxPp-2kPfnA6mQd7VpJ-YgHMA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-plano-cartesiano.js"></script>
+</body>
+</html>

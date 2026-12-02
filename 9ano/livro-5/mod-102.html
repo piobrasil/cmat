@@ -1,0 +1,207 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Situações-problema (Livro 5 • Grupo 6 • Módulo 102)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-5/mod-102.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>Módulo 102</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 5 • Grupo 6</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 12 — Relações trigonométricas no triângulo retângulo</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 5 • Grupo 6 • Módulo 102</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Situações-problema</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Ângulos de elevação e de depressão, problemas de navegação/topografia, dupla visada e consolidação de todo o Livro 5.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Leitura Espacial</span>
+              <h2 class="card-title">Ângulo de Elevação × Ângulo de Depressão</h2>
+              <p class="text-sec">Ambos são medidos sempre a partir da <strong>linha horizontal</strong> do observador (nunca a partir da parede ou da vertical!):</p>
+              <div class="formula-box">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>Ângulo de elevação:</strong> olhar acima da horizontal.</div>
+                  <div>• <strong>Ângulo de depressão:</strong> olhar abaixo da horizontal.</div>
+                  <div>• <strong>Propriedade de paralelas:</strong> por alternos internos, o ângulo de depressão do alto para baixo é igual ao de elevação de baixo para o alto!</div>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:center; margin-top:0.5rem;">
+                <svg width="310" height="150" viewBox="0 0 310 150" style="max-width:100%; height:auto;" role="img" aria-label="Comparação entre ângulo de elevação e ângulo de depressão">
+                  <line x1="25" y1="36" x2="275" y2="36" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                  <line x1="25" y1="120" x2="275" y2="120" stroke="#475569" stroke-width="1.8"></line>
+                  <line x1="55" y1="36" x2="245" y2="120" stroke="#2563eb" stroke-width="2.4"></line>
+                  <circle cx="55" cy="36" r="4.5" fill="#dc2626"></circle>
+                  <circle cx="245" cy="120" r="4.5" fill="#16a34a"></circle>
+                  <text x="115" y="51" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">α (depressão)</text>
+                  <text x="155" y="112" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" fill="#15803d">α (elevação)</text>
+                  <text x="302" y="144" text-anchor="end" font-family="-apple-system,sans-serif" font-size="9" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Roteiro Integrado de Prova</span>
+              <h2 class="card-title">Conectando Pitágoras, Semelhança e Trigonometria</h2>
+              <p class="text-sec">Em questões mais elaboradas, você pode combinar mais de uma ferramenta do Grupo 6:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.42rem;">
+                  <div>• <strong>1º passo:</strong> trace alturas auxiliares para criar triângulos retângulos dentro de trapézios, losangos ou triângulos quaisquer.</div>
+                  <div>• <strong>2º passo:</strong> se há um ângulo notável (30°, 45°, 60°), use seno, cosseno ou tangente.</div>
+                  <div>• <strong>3º passo:</strong> se conhece apenas lados, use Pitágoras ou Relações Métricas.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção às unidades e aproximações:</strong> confira se o enunciado pede a resposta exata com radical (ex.: 20√3 m) ou aproximada (ex.: √3 ≈ 1,73).
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Problema de Ângulo de Depressão a partir de um Farol</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Do topo de um farol a <strong>60 m</strong> acima do nível do mar, um vigia avista um barco sob um ângulo de depressão de <strong>30°</strong>. A que distância horizontal do pé do farol o barco se encontra? (Use √3 ≈ 1,73)
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Transferir o ângulo de depressão por alternos internos:</strong><br/>O ângulo formado no barco com a superfície horizontal do mar também mede <strong>30°</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Escolher a razão trigonométrica:</strong><br/>Temos o cateto oposto (60 m) e buscamos o cateto adjacente (<span class="m-var">d</span>) ⇒ usamos <strong>tg(30°)</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Resolver para <span class="m-var">d</span>:</strong><br/><span class="m-expr"><span class="frac"><span class="num"><span class="rad"><span class="rad-val">3</span></span></span><span class="den">3</span></span> = <span class="frac"><span class="num">60</span><span class="den"><span class="m-var">d</span></span></span></span> ⇒ <span class="m-var">d</span> = <span class="m-expr"><span class="frac"><span class="num">180</span><span class="den"><span class="rad"><span class="rad-val">3</span></span></span></span></span> = <strong>60√3 m</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Aproximar com √3 ≈ 1,73:</strong><br/><span class="m-var">d</span> ≈ 60 · 1,73 = <strong style="color:var(--green);">103,8 m</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== ABA: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 102 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 6 • Módulo 102 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSf690BIhUrQ5NeRhW4HDpNkv6NlhJY2P6hvbyRE2VUSdWF8fw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+          <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="fase-tag ouro">Fechamento do Capítulo 12</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#f8fafc; margin:0.2rem 0;">Pronto para a Revisão &amp; Desafios do Capítulo 12?</h3>
+              <p style="font-size:0.86rem; color:#cbd5e1;">Acesse os 3 blocos da Arena Kahoot! (45 questões sobre Relações trigonométricas no triângulo retângulo), o Estudo Guiado e o direcionamento para o Jornada COC.</p>
+            </div>
+            <a href="revisao-cap-12.html" class="btn-arena ciano" style="width:auto; padding:0.74rem 1.2rem;">Avançar para ★ Revisão &amp; Desafios • Capítulo 12 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+</body>
+</html>

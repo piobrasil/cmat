@@ -1,0 +1,301 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Área dos paralelogramos (Livro 9 • Grupo 12 • Módulos 169 e 170)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-9/mod-169-170.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 9</span><span>›</span><strong>Módulos 169–170</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 9 • Grupo 12</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 22 — Área de figuras geométricas planas</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 9 • Grupo 12 • Módulos 169 e 170</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Área dos paralelogramos</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Retângulo, quadrado, paralelogramo qualquer, losango pelas diagonais e aplicação direta à área total da superfície de cubos e blocos retangulares.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Medida de Superfície</span>
+              <h2 class="card-title">Retângulo, Quadrado e Paralelogramo</h2>
+              <p class="text-sec">Calcular a <strong>área</strong> de uma região plana significa determinar quantas unidades quadradas (como 1 cm<sup>2</sup> ou 1 m<sup>2</sup>) cabem em sua superfície.</p>
+              <div class="formula-box">
+                <div style="font-size:0.92rem; display:flex; flex-direction:column; gap:0.45rem;">
+                  <div>• <strong>Retângulo:</strong> <span class="m-var">A</span><sub>retângulo</sub> = <span class="m-var">b</span> · <span class="m-var">h</span></div>
+                  <div>• <strong>Quadrado:</strong> <span class="m-var">A</span><sub>quadrado</sub> = <span class="m-var">L</span> · <span class="m-var">L</span> = <span class="m-var">L</span><sup>2</sup></div>
+                  <div>• <strong>Paralelogramo:</strong> <span class="m-var">A</span><sub>paralelogramo</sub> = <span class="m-var">b</span> · <span class="m-var">h</span></div>
+                </div>
+                <div class="formula-nota">Recortando o triângulo de uma ponta do paralelogramo e encaixando-o na outra, formamos um retângulo de mesma base <span class="m-var">b</span> e mesma altura <span class="m-var">h</span>.</div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção à altura:</strong> a medida <span class="m-var">h</span> é sempre a distância <strong>perpendicular</strong> (90°) entre duas bases paralelas — nunca use a medida do lado inclinado!
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Diagonais e Planificação</span>
+              <h2 class="card-title">Losango &amp; Superfície de Sólidos</h2>
+              <p class="text-sec">No <strong>losango</strong> (paralelogramo de 4 lados congruentes), a área pode ser calculada pelas diagonais perpendiculares <span class="m-var">D</span> e <span class="m-var">d</span>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div class="m-expr m-expr-lg" style="flex-wrap:wrap; gap:0.85rem;">
+                  <span><span class="m-var">A</span><sub>losango</sub> = <span class="frac"><span class="num"><span class="m-var">D</span> · <span class="m-var">d</span></span><span class="den">2</span></span></span>
+                  <span style="color:var(--text-muted); font-size:0.95rem;">|</span>
+                  <span style="font-size:0.98rem;"><strong>Cubo:</strong> <span class="m-var">A</span> = 6<span class="m-var">L</span><sup>2</sup></span>
+                </div>
+                <div class="formula-nota"><strong>Bloco retangular</strong> (<span class="m-var">a</span>, <span class="m-var">b</span>, <span class="m-var">c</span>): <span class="m-var">A</span><sub>total</sub> = 2(<span class="m-var">ab</span> + <span class="m-var">ac</span> + <span class="m-var">bc</span>), somando as 6 faces retangulares da planificação.</div>
+              </div>
+              <div style="display:flex; justify-content:center; margin-top:0.5rem;">
+                <svg width="410" height="176" viewBox="0 0 410 176" style="max-width:100%; height:auto;" role="img" aria-label="Comparação visual entre paralelogramo, losango pelas diagonais e planificação de cubo">
+                  <rect x="4" y="4" width="402" height="168" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"></rect>
+
+                  <!-- Paralelogramo -->
+                  <polygon points="36,36 122,36 102,114 16,114" fill="#dbeafe" stroke="#2563eb" stroke-width="2.1"></polygon>
+                  <line x1="36" y1="36" x2="36" y2="114" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 3"></line>
+                  <rect x="36" y="106" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.2"></rect>
+                  <text x="43" y="79" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#dc2626">h</text>
+                  <text x="59" y="128" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">b</text>
+                  <text x="69" y="148" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">A = b · h</text>
+
+                  <!-- Losango -->
+                  <rect x="148" y="34" width="110" height="82" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"></rect>
+                  <polygon points="203,34 258,75 203,116 148,75" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.1"></polygon>
+                  <line x1="148" y1="75" x2="258" y2="75" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="4 2"></line>
+                  <line x1="203" y1="34" x2="203" y2="116" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"></line>
+                  <text x="234" y="70" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#6d28d9">D</text>
+                  <text x="208" y="53" font-family="-apple-system, sans-serif" font-size="10" font-weight="800" fill="#dc2626">d</text>
+                  <text x="203" y="148" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">A = (D · d) / 2</text>
+
+                  <!-- Planificação do Cubo -->
+                  <g transform="translate(292,34)">
+                    <rect x="26" y="0" width="24" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"></rect>
+                    <rect x="2" y="24" width="24" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"></rect>
+                    <rect x="26" y="24" width="24" height="24" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"></rect>
+                    <rect x="50" y="24" width="24" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"></rect>
+                    <rect x="74" y="24" width="24" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"></rect>
+                    <rect x="26" y="48" width="24" height="24" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"></rect>
+                    <text x="38" y="40" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="800" fill="#14532d">L²</text>
+                  </g>
+                  <text x="342" y="148" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#475569">Cubo: 6 · L²</text>
+
+                  <text x="398" y="165" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Superfície de Bloco Retangular &amp; Painel em Losango</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Uma caixa fechada em formato de bloco retangular mede <strong>40 cm</strong> de comprimento, <strong>25 cm</strong> de largura e <strong>15 cm</strong> de altura. Na tampa superior (40 cm × 25 cm), foi desenhado um emblema em forma de <strong>losango</strong> cujas diagonais medem <strong>24 cm</strong> e <strong>16 cm</strong>. Determine a área total da caixa e a área pintada pelo emblema.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar os três pares de faces do bloco retangular:</strong><br/>Temos duas bases (<span class="m-var">a·b</span> = 40·25), duas faces frontais (<span class="m-var">a·c</span> = 40·15) e duas faces laterais (<span class="m-var">b·c</span> = 25·15).</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular a área total da caixa:</strong><br/><span class="m-var">A</span><sub>total</sub> = 2 · (40·25 + 40·15 + 25·15) = 2 · (1 000 + 600 + 375) = 2 · 1 975 = <strong>3 950 cm<sup>2</sup></strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular a área do losango pelas diagonais:</strong><br/><span class="m-var">A</span><sub>losango</sub> = (<span class="m-var">D · d</span>) / 2 = (24 · 16) / 2 = 384 / 2 = <strong>192 cm<sup>2</sup></strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Resposta final:</strong><br/>A caixa possui <strong style="color:var(--green);">3 950 cm<sup>2</sup></strong> de superfície total e o emblema em losango ocupa <strong style="color:var(--green);">192 cm<sup>2</sup></strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 9 • Grupo 12 • Módulos 169 e 170</span>
+          <h2 class="card-title">Estação de Equivalência de Áreas: Paralelogramo &amp; Losango</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">
+            Manipule as dimensões sobre a malha quadriculada para comprovar por recorte e composição por que a área do paralelogramo equivale à de um retângulo e por que a do losango vale metade do retângulo das diagonais.
+          </p>
+
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-par-modo ativo" data-modo="paralelogramo">1. Paralelogramo → Retângulo</button>
+            <button type="button" class="btn btn-outline btn-sm btn-par-modo" data-modo="losango">2. Losango ↔ Retângulo Envolvente</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <div id="par-painel-m1">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Base (<span class="m-var">b</span>)</span><span class="ctrl-val" id="val-par-b">6</span></div>
+                  <input type="range" id="rng-par-b" min="2" max="9" step="1" value="6" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--green);">Altura perpendicular (<span class="m-var">h</span>)</span><span class="ctrl-val" id="val-par-h">4</span></div>
+                  <input type="range" id="rng-par-h" min="2" max="6" step="1" value="4" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Inclinação horizontal (<span class="m-var">s</span>)</span><span class="ctrl-val purple" id="val-par-s">3</span></div>
+                  <input type="range" id="rng-par-s" class="range-purple" min="0" max="4" step="1" value="3" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--red);">Recorte e Translação</span><span class="ctrl-val red" id="val-par-prog">0%</span></div>
+                  <input type="range" id="rng-par-prog" class="range-red" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                  <button type="button" id="btn-par-animar" class="btn btn-blue btn-sm">Transformar em Retângulo ▶</button>
+                  <button type="button" id="btn-par-reset" class="btn btn-outline btn-sm">Voltar ao Início</button>
+                </div>
+              </div>
+
+              <div id="par-painel-m2" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Diagonal maior (<span class="m-var">D</span>)</span><span class="ctrl-val" id="val-los-D">8</span></div>
+                  <input type="range" id="rng-los-D" min="4" max="12" step="1" value="8" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--red);">Diagonal menor (<span class="m-var">d</span>)</span><span class="ctrl-val red" id="val-los-d">6</span></div>
+                  <input type="range" id="rng-los-d" class="range-red" min="2" max="8" step="1" value="6" />
+                </div>
+                <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.82rem; font-weight:700; color:var(--text-sec); margin:0.4rem 0 0.85rem; cursor:pointer;">
+                  <input type="checkbox" id="chk-los-comp" checked />
+                  Destacar os 4 triângulos externos complementares
+                </label>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Geométrica</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="par-eq" style="font-size:0.98rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="par-detalhes" style="font-size:0.83rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-paralelogramos" width="460" height="360" viewBox="0 0 460 360" style="max-width:100%; height:auto;" role="img" aria-label="Malha quadriculada interativa para equivalência de área do paralelogramo e do losango">
+                <rect x="12" y="12" width="436" height="336" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="par-cena"></g>
+                <text x="438" y="339" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div id="par-legenda" class="legenda-jarra"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulos 169 e 170 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 9 • Grupo 12 • Módulos 169 e 170 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScKnA6qIdBl7vboflcMQT702pjEWYzI13QW0DCxw1-fwG1HLw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-paralelogramos.js"></script>
+</body>
+</html>

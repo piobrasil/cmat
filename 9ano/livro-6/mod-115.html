@@ -1,0 +1,269 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Zeros da função quadrática (Livro 6 • Grupo 7 • Módulo 115)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-6/mod-115.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 6</span><span>›</span><strong>Módulo 115</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 6 • Grupo 7</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 14 — Função polinomial do 2º grau</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 6 • Grupo 7 • Módulo 115</span>
+          <span class="badge badge-green">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Zeros da função quadrática</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Cálculo das raízes de <span class="m-var">f</span>(<span class="m-var">x</span>) = <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span> fazendo <span class="m-var">y</span> = 0 pela fórmula de Bhaskara e interpretação geométrica do discriminante Δ = <span class="m-var">b</span><sup>2</sup> − 4<span class="m-var">ac</span> no eixo <span class="m-var">x</span>.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Ponte com Equação do 2º Grau</span>
+              <h2 class="card-title">O Que São os Zeros da Função?</h2>
+              <p class="text-sec">Os <strong>zeros</strong> (ou <em>raízes</em>) da função quadrática são os valores de <span class="m-var">x</span> para os quais <span class="m-var">y</span> = 0 — ou seja, onde a parábola encontra o <strong>eixo das abscissas (eixo <span class="m-var">x</span>)</strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.45rem;">
+                  <span class="m-var">ax</span><sup>2</sup> + <span class="m-var">bx</span> + <span class="m-var">c</span> = 0 &nbsp;⇒&nbsp;
+                  <span class="m-var">x</span> = <span class="frac"><span class="num">−<span class="m-var">b</span> ± <span class="rad"><span class="rad-val">Δ</span></span></span><span class="den">2<span class="m-var">a</span></span></span>
+                </div>
+                <div class="formula-nota">Com discriminante <strong>Δ = <span class="m-var">b</span><sup>2</sup> − 4<span class="m-var">ac</span></strong>. Os pontos no gráfico são (<span class="m-var">x</span><sub>1</sub>; 0) e (<span class="m-var">x</span><sub>2</sub>; 0).</div>
+              </div>
+              <div class="exemplo-box" style="margin:0;">
+                <strong>Exemplo:</strong> para <span class="m-var">y</span> = <span class="m-var">x</span><sup>2</sup> − 5<span class="m-var">x</span> + 6, temos <span class="m-var">x</span><sub>1</sub> = 2 e <span class="m-var">x</span><sub>2</sub> = 3; a parábola corta o eixo <span class="m-var">x</span> em <strong>(2; 0)</strong> e <strong>(3; 0)</strong>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Significado Geométrico de Δ</span>
+              <h2 class="card-title">Quantas Vezes a Parábola Corta o Eixo <span class="m-var">x</span>?</h2>
+              <p class="text-sec">Sem nem mesmo calcular as raízes, o sinal de <strong>Δ</strong> revela quantos pontos de interseção existem no eixo <span class="m-var">x</span>:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.45rem;">
+                  <div>• <strong style="color:var(--green);">Δ &gt; 0:</strong> a parábola <strong>corta</strong> o eixo <span class="m-var">x</span> em <strong>2 pontos distintos</strong> (<span class="m-var">x</span><sub>1</sub> ≠ <span class="m-var">x</span><sub>2</sub>).</div>
+                  <div>• <strong style="color:#b45309;">Δ = 0:</strong> a parábola <strong>tangencia</strong> (toca) o eixo <span class="m-var">x</span> em <strong>1 único ponto</strong> (<span class="m-var">x</span><sub>1</sub> = <span class="m-var">x</span><sub>2</sub>).</div>
+                  <div>• <strong style="color:var(--red);">Δ &lt; 0:</strong> a parábola <strong>não corta</strong> o eixo <span class="m-var">x</span> (não possui zeros reais).</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Atenção:</strong> mesmo quando Δ &lt; 0, a parábola <strong>existe</strong> normalmente no plano cartesiano — ela apenas fica toda acima (<span class="m-var">a</span> &gt; 0) ou toda abaixo (<span class="m-var">a</span> &lt; 0) do eixo <span class="m-var">x</span>!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Condição de Tangência ao Eixo <span class="m-var">x</span> (Δ = 0)</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Considere a função quadrática <strong><span class="m-var">f</span>(<span class="m-var">x</span>) = 3<span class="m-var">x</span><sup>2</sup> − 2<span class="m-var">x</span> + (6<span class="m-var">m</span> − 1)</strong>. Determine o valor de <span class="m-var">m</span> para que o gráfico dessa função toque o eixo <span class="m-var">x</span> em <strong>apenas um ponto</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar a condição geométrica:</strong><br/>Tocar o eixo <span class="m-var">x</span> em apenas um ponto significa tangenciá-lo — ou seja, impor <strong>Δ = 0</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Extrair os coeficientes da função:</strong><br/><span class="m-var">a</span> = 3, &nbsp;<span class="m-var">b</span> = −2 &nbsp;e&nbsp; <span class="m-var">c</span> = 6<span class="m-var">m</span> − 1.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Montar Δ = <span class="m-var">b</span><sup>2</sup> − 4<span class="m-var">ac</span> = 0:</strong><br/>(−2)<sup>2</sup> − 4·3·(6<span class="m-var">m</span> − 1) = 0 ⇒ 4 − 12(6<span class="m-var">m</span> − 1) = 0 ⇒ 4 − 72<span class="m-var">m</span> + 12 = 0 ⇒ 16 − 72<span class="m-var">m</span> = 0.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Isolar <span class="m-var">m</span> e simplificar a fração:</strong><br/>72<span class="m-var">m</span> = 16 ⇒ <span class="m-var">m</span> = <span class="m-expr m-expr-md"><span class="frac"><span class="num">16</span><span class="den">72</span></span></span> = <strong style="color:var(--green);"><span class="m-expr m-expr-md"><span class="frac"><span class="num">2</span><span class="den">9</span></span></span></strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 6 • Grupo 7 • Módulo 115</span>
+          <h2 class="card-title">Discriminante Δ e Zeros da Parábola</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Altere os coeficientes <strong><span class="m-var">a</span></strong>, <strong><span class="m-var">b</span></strong> e <strong><span class="m-var">c</span></strong> ou escolha os casos clássicos abaixo para observar como o valor de <strong>Δ</strong> controla os cortes no eixo <span class="m-var">x</span>.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem;">Casos Clássicos de Δ</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-zq-preset" data-a="1" data-b="-5" data-c="6">Δ &gt; 0 (2 zeros)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-zq-preset" data-a="1" data-b="-4" data-c="4">Δ = 0 (tangência)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-zq-preset" data-a="1" data-b="-2" data-c="3">Δ &lt; 0 (sem zeros)</button>
+                <button type="button" class="btn btn-outline btn-sm btn-zq-preset" data-a="-1" data-b="2" data-c="3">a &lt; 0 (2 zeros)</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--blue);">Coeficiente <span class="m-var">a</span> (≠ 0)</span>
+                  <span class="ctrl-val" id="val-zq-a">1</span>
+                </div>
+                <input type="range" id="rng-zq-a" min="-3" max="3" step="0.5" value="1" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Coeficiente <span class="m-var">b</span></span>
+                  <span class="ctrl-val purple" id="val-zq-b">-5</span>
+                </div>
+                <input type="range" id="rng-zq-b" class="range-purple" min="-8" max="8" step="1" value="-5" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--red);">Coeficiente <span class="m-var">c</span></span>
+                  <span class="ctrl-val red" id="val-zq-c">6</span>
+                </div>
+                <input type="range" id="rng-zq-c" class="range-red" min="-8" max="8" step="1" value="6" />
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Diagnóstico de Δ e Zeros</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="zq-lei" style="font-size:1.05rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="zq-delta" style="font-size:0.86rem; color:var(--text-main);"></div>
+                <div id="zq-caso" style="font-size:0.85rem;"></div>
+                <div id="zq-raizes" style="font-size:0.83rem; color:var(--text-sec); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-zeros-quadratica" width="460" height="420" viewBox="0 0 460 420" style="max-width:100%; height:auto;" role="img" aria-label="Plano cartesiano interativo com parábola, discriminante e zeros no eixo x">
+                <defs>
+                  <clipPath id="clip-zq-plano">
+                    <rect x="48" y="22" width="360" height="360"></rect>
+                  </clipPath>
+                </defs>
+                <rect x="20" y="14" width="420" height="384" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="zq-malha"></g>
+                <g id="zq-eixos"></g>
+                <g id="zq-curva" clip-path="url(#clip-zq-plano)"></g>
+                <g id="zq-pontos"></g>
+                <text x="430" y="390" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Parábola</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Zeros (eixo <span class="m-var">x</span>)</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Corte (0; <span class="m-var">c</span>)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulo 115 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulo 115 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSedLDBGv3Xk3ZHQbHj-Dqw20h20Wf2RfeJUAxgHrD3_CO2iJA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-zeros-quadratica.js"></script>
+</body>
+</html>
