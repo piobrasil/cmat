@@ -10,7 +10,7 @@
   var passoAtual = 0;
 
   var URL_KAHOOT_B64 = 'aHR0cHM6Ly9rYWhvb3QuaXQv'; // https://kahoot.it/
-  var SENHA_PROF_B64 = 'Q01BVDIwMjc=';             // CMAT2027
+  var SENHA_PROF_B64 = 'Y21hdA==';                 // cmat
   var URL_CONFIG_ORDEM = 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
   var CHAVE_CACHE_ORDEM = 'cmat_livro_inicial_v1';
   var livroInicialAtual = lerLivroInicialCache();
@@ -522,7 +522,7 @@
       senhaEsperada = atob(SENHA_PROF_B64);
       urlDestino = atob(URL_KAHOOT_B64);
     } catch (e) {
-      senhaEsperada = 'CMAT2027';
+      senhaEsperada = 'cmat';
       urlDestino = 'https://kahoot.it/';
     }
 
@@ -725,7 +725,7 @@
     try {
       senhaEsperada = atob(SENHA_PROF_B64);
     } catch (e) {
-      senhaEsperada = 'CMAT2027';
+      senhaEsperada = 'cmat';
     }
 
     if (senha === senhaEsperada) {

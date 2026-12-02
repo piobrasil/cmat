@@ -1,0 +1,254 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Trinômio do 2º grau (Livro 4 • Grupo 4 • Módulos 69 e 70)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+</head>
+<body data-base="../../" data-pagina="9ano/livro-4/mod-69-70.html" data-aba-inicial="sintese">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+        <span aria-hidden="true">☰</span> Índice
+      </button>
+
+      <div class="brand-group">
+        <a href="../../index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 4</span><span>›</span><strong>Módulos 69–70</strong></nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 9º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">Livro 4 • Grupo 4</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Cap. 8 — Técnicas algébricas – Fatoração</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 4 • Grupo 4 • Módulos 69 e 70</span>
+          <span class="badge badge-green">2 aulas de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Trinômio do 2º grau</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Fatoração de trinômios da forma <span class="m-var">x</span><sup>2</sup> + <span class="m-var">Sx</span> + <span class="m-var">P</span> = (<span class="m-var">x</span> + <span class="m-var">m</span>)(<span class="m-var">x</span> + <span class="m-var">n</span>) pelo método de Soma e Produto e leitura estratégica dos sinais.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">5º Caso de Fatoração</span>
+              <h2 class="card-title">Relação de Soma e Produto</h2>
+              <p class="text-sec">Expandindo o produto (<span class="m-var">x</span> + <span class="m-var">m</span>)(<span class="m-var">x</span> + <span class="m-var">n</span>), obtemos <span class="m-var">x</span><sup>2</sup> + (<span class="m-var">m</span> + <span class="m-var">n</span>)<span class="m-var">x</span> + <span class="m-var">m</span>·<span class="m-var">n</span>. Logo, para fatorar <span class="m-var">x</span><sup>2</sup> + <span class="m-var">Sx</span> + <span class="m-var">P</span>, procuramos dois números <strong><span class="m-var">m</span></strong> e <strong><span class="m-var">n</span></strong> tais que:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md" style="flex-wrap:wrap; gap:0.55rem;">
+                  <span class="m-var">m</span> + <span class="m-var">n</span> = <strong><span class="m-var">S</span></strong> &nbsp;&nbsp;e&nbsp;&nbsp; <span class="m-var">m</span> · <span class="m-var">n</span> = <strong><span class="m-var">P</span></strong>
+                </div>
+                <div class="formula-nota">⇒ &nbsp;<span class="m-var">x</span><sup>2</sup> + <span class="m-var">Sx</span> + <span class="m-var">P</span> = <strong>(<span class="m-var">x</span> + <span class="m-var">m</span>)(<span class="m-var">x</span> + <span class="m-var">n</span>)</strong></div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Exemplo:</strong> <span class="m-var">x</span><sup>2</sup> + 7<span class="m-var">x</span> + 12 → buscamos soma <strong>+7</strong> e produto <strong>+12</strong> → 3 e 4 ⇒ <strong>(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> + 4)</strong>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Estratégia Rápida</span>
+              <h2 class="card-title">Bússola dos Sinais (Comece Sempre por P!)</h2>
+              <p class="text-sec">Testar primeiro os divisores de <strong><span class="m-var">P</span></strong> e olhar os sinais reduz drasticamente as tentativas:</p>
+              <div class="formula-box" style="border-left-color:var(--purple);">
+                <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.38rem;">
+                  <div>• <strong><span class="m-var">P</span> &gt; 0 e <span class="m-var">S</span> &gt; 0:</strong> ambos os números são <strong>positivos</strong> (+ e +).</div>
+                  <div>• <strong><span class="m-var">P</span> &gt; 0 e <span class="m-var">S</span> &lt; 0:</strong> ambos os números são <strong>negativos</strong> (− e −).</div>
+                  <div>• <strong><span class="m-var">P</span> &lt; 0:</strong> sinais <strong>opostos</strong> (+ e −), e o de maior módulo fica com o sinal de <strong><span class="m-var">S</span></strong>.</div>
+                </div>
+              </div>
+              <div class="alerta-conceitual">
+                <strong>Ponte para o Livro 5:</strong> essa mesma busca de Soma e Produto resolve mentalmente equações do 2º grau do tipo <span class="m-var">x</span><sup>2</sup> + <span class="m-var">Sx</span> + <span class="m-var">P</span> = 0!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Fatorando um Trinômio com Produto Negativo</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Fatore o trinômio do 2º grau: <strong><span class="m-var">x</span><sup>2</sup> − 2<span class="m-var">x</span> − 15</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Ler a Soma (<span class="m-var">S</span>) e o Produto (<span class="m-var">P</span>):</strong><br/><span class="m-var">S</span> = <strong>−2</strong> &nbsp;e&nbsp; <span class="m-var">P</span> = <strong>−15</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Analisar os sinais usando <span class="m-var">P</span> = −15:</strong><br/>Como <span class="m-var">P</span> &lt; 0, os dois números têm <strong>sinais opostos</strong>; como <span class="m-var">S</span> = −2 &lt; 0, o de maior módulo é <strong>negativo</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Testar pares de divisores de 15:</strong><br/>• (+1, −15) → soma = −14 (não)<br/>• <strong>(+3, −5)</strong> → produto = −15 e soma = 3 + (−5) = <strong>−2</strong> ✓</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Escrever a forma fatorada:</strong><br/><strong style="color:var(--green);">(<span class="m-var">x</span> + 3)(<span class="m-var">x</span> − 5)</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 4 • Grupo 4 • Módulos 69 e 70</span>
+          <h2 class="card-title">Explorador Soma–Produto e Modelo de Área (<span class="m-var">x</span> + <span class="m-var">m</span>)(<span class="m-var">x</span> + <span class="m-var">n</span>)</h2>
+          <p class="text-sec" style="margin-bottom:1.1rem;">
+            Ajuste os inteiros <strong><span class="m-var">m</span></strong> e <strong><span class="m-var">n</span></strong> (positivos ou negativos) para investigar como a <strong>Soma (<span class="m-var">S</span>)</strong>, o <strong>Produto (<span class="m-var">P</span>)</strong> e a malha distributiva se conectam — e observe os pares candidatos de divisores de <span class="m-var">P</span>.
+          </p>
+
+          <div class="lab-split">
+            <div>
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--green);">Primeiro termo constante (<span class="m-var">m</span>)</span>
+                  <span class="ctrl-val" id="val-t2-m" style="color:var(--green);">3</span>
+                </div>
+                <input type="range" id="rng-t2-m" min="-9" max="9" step="1" value="3" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span style="color:var(--purple);">Segundo termo constante (<span class="m-var">n</span>)</span>
+                  <span class="ctrl-val purple" id="val-t2-n">4</span>
+                </div>
+                <input type="range" id="rng-t2-n" class="range-purple" min="-9" max="9" step="1" value="4" />
+              </div>
+
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin:0.6rem 0 0.35rem;">Casos Clássicos de Prova</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-t2-atalho" data-m="3" data-n="4">x² + 7x + 12</button>
+                <button type="button" class="btn btn-outline btn-sm btn-t2-atalho" data-m="-2" data-n="-6">x² − 8x + 12</button>
+                <button type="button" class="btn btn-outline btn-sm btn-t2-atalho" data-m="3" data-n="-5">x² − 2x − 15</button>
+                <button type="button" class="btn btn-outline btn-sm btn-t2-atalho" data-m="7" data-n="-2">x² + 5x − 14</button>
+                <button type="button" class="btn btn-outline btn-sm btn-t2-atalho" data-m="4" data-n="-4">x² − 16</button>
+              </div>
+
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Fatoração em Tempo Real</div>
+                <div class="formula-box" style="margin:0; padding:0.72rem 0.9rem;">
+                  <div id="t2-trinomio" style="font-size:1.02rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="t2-fatorado" style="font-size:0.86rem; color:var(--text-main); line-height:1.5;"></div>
+                <div id="t2-sinais" class="exemplo-box" style="margin:0; font-size:0.82rem;"></div>
+                <div id="t2-pares" style="font-size:0.81rem; color:var(--text-sec); line-height:1.5;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-trinomio-2grau" width="420" height="360" viewBox="0 0 420 360" style="max-width:100%; height:auto;" role="img" aria-label="Malha distributiva interativa para fatoração do trinômio do 2º grau">
+                <rect x="12" y="12" width="396" height="336" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="t2-cena"></g>
+                <text x="398" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+              <div class="legenda-jarra">
+                <span class="legenda-item"><span class="legenda-cor" style="background:#2563eb;"></span> Termo x²</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#16a34a;"></span> Parcela mx</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Parcela nx</span>
+                <span class="legenda-item"><span class="legenda-cor" style="background:#0284c7;"></span> Produto P = m·n</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Em Sala de Aula</span>
+              <h2 class="card-title">Exercícios de Aplicação</h2>
+              <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+              <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 4 • Grupo 4 • Módulos 69 e 70 — Exercícios de Aplicação</strong></div>
+            </div>
+
+            <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+              <div>
+                <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+                <h2 class="card-title">Exercícios Propostos</h2>
+                <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no Formulário Google vinculado à atividade no Google Sala de Aula:</p>
+                <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 4 • Grupo 4 • Módulos 69 e 70 — Exercícios Propostos</strong></div>
+                <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                  <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
+                </div>
+              </div>
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSclT2jjLCNo5WHhbkZQ-4NpfUeUi7mAcC9NrYpjFF9ZZ8s76A/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-trinomio-2grau.js"></script>
+</body>
+</html>

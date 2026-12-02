@@ -412,7 +412,7 @@ def html_chrome_base(incluir_modal_senha: bool = False) -> str:
       </form>
 
       <div class="dica-proto">
-        Ambiente de validação: utilize a senha <strong style="color:#f8fafc;">CMAT2027</strong> para testar o desbloqueio.
+        Ambiente de validação: utilize a senha <strong style="color:#f8fafc;">cmat</strong> para testar o desbloqueio.
       </div>
     </div>
   </div>
@@ -605,6 +605,16 @@ def gerar_html_revisao(livro, cap) -> str:
         for r in roteiros
     )
 
+    caderno_url = "#"
+    csv_cad = Path(__file__).resolve().parent.parent / "dados" / "CMAT — Planilha-Mestre de Links - 9º Ano — Cadernos.csv"
+    if csv_cad.is_file():
+        import csv as _csv
+        with open(csv_cad, encoding="utf-8") as _f:
+            for _row in _csv.reader(_f):
+                if _row and _row[0].strip() == f'L{int(livro["numero"]):02d}-CAD' and len(_row) > 3:
+                    caderno_url = _row[3].strip()
+                    break
+
     return f"""<!-- STATUS: ESQUELETO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -673,9 +683,9 @@ def gerar_html_revisao(livro, cap) -> str:
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
                 <div>
                   <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão Autoral — Capítulo {cap["numero"]}</h3>
+                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo {cap["numero"]}</h3>
                 </div>
-                <button id="btn-estudo-guiado" type="button" class="btn-arena ciano" data-capitulo="Capítulo {cap["numero"]}" data-referencia="Livro {livro["numero"]} • Grupo {livro["grupo_numero"]}" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado</button>
+                <a href="{caderno_url}" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
               </div>
               <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
               <div style="display:flex; flex-direction:column; gap:0.55rem;">

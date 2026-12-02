@@ -1,7 +1,7 @@
 {
   "projeto": "CMAT — Central de Matemática",
   "ano": "9º Ano",
-  "organizacao": "Livros 1 a 3 • Capítulos 1 a 6 • Módulos 1 a 54",
+  "organizacao": "Livros 1 a 4 • Capítulos 1 a 8 • Módulos 1 a 72",
   "autor": "Prof. Pedro Ivo Brasil",
   "livros": [
     {
@@ -1063,6 +1063,411 @@
             "id": "revisao-cap-06",
             "arquivo": "9ano/livro-3/revisao-cap-06.html",
             "titulo": "Revisão & Desafios • Capítulo 6",
+            "status": "pronto"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "pasta": "9ano/livro-4",
+      "grupo_numero": 4,
+      "grupo_titulo": "RELAÇÕES",
+      "capitulos": [
+        {
+          "numero": 7,
+          "titulo": "Técnicas algébricas – Produto notável",
+          "modulos_inicio": 55,
+          "modulos_fim": 62,
+          "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 55 a 62",
+          "odas": [],
+          "blocos": [
+            {
+              "id": "mod-55-56",
+              "arquivo": "9ano/livro-4/mod-55-56.html",
+              "modulos": [
+                55,
+                56
+              ],
+              "rotulo_modulos": "Módulos 55 e 56",
+              "trilha_modulos": "Módulos 55–56",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 55 e 56",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Quadrado da soma e da diferença de dois termos",
+              "assuntos": [
+                "Quadrado da soma de dois termos",
+                "Quadrado da diferença de dois termos"
+              ],
+              "subtitulo_curto": "Quadrado da soma e da diferença de dois termos",
+              "habilidades": [
+                "EF09MA10",
+                "EF09MA12",
+                "EF09MA14"
+              ],
+              "conteudo_digital": "Laboratório Interativo",
+              "detalhes_modulos": [
+                {
+                  "modulo": 55,
+                  "titulo": "Quadrado da soma e da diferença de dois termos",
+                  "assunto": "Quadrado da soma de dois termos; Quadrado da diferença de dois termos"
+                },
+                {
+                  "modulo": 56,
+                  "titulo": "Quadrado da soma e da diferença de dois termos",
+                  "assunto": "Quadrado da soma de dois termos; Quadrado da diferença de dois termos"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-57-58",
+              "arquivo": "9ano/livro-4/mod-57-58.html",
+              "modulos": [
+                57,
+                58
+              ],
+              "rotulo_modulos": "Módulos 57 e 58",
+              "trilha_modulos": "Módulos 57–58",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 57 e 58",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Produto da soma pela diferença de dois termos",
+              "assuntos": [
+                "Produto da soma pela diferença de dois termos"
+              ],
+              "subtitulo_curto": "Produto da soma pela diferença de dois termos",
+              "habilidades": [
+                "EF09MA10",
+                "EF09MA11",
+                "EF09MA12"
+              ],
+              "conteudo_digital": "Laboratório Interativo",
+              "detalhes_modulos": [
+                {
+                  "modulo": 57,
+                  "titulo": "Produto da soma pela diferença de dois termos",
+                  "assunto": "Produto da soma pela diferença de dois termos"
+                },
+                {
+                  "modulo": 58,
+                  "titulo": "Produto da soma pela diferença de dois termos",
+                  "assunto": "Produto da soma pela diferença de dois termos"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-59",
+              "arquivo": "9ano/livro-4/mod-59.html",
+              "modulos": [
+                59
+              ],
+              "rotulo_modulos": "Módulo 59",
+              "trilha_modulos": "Módulo 59",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulo 59",
+              "aulas": "1 aula de 45 min",
+              "titulo": "Racionalização com produto notável",
+              "assuntos": [
+                "Produto notável aplicado na racionalização de denominadores"
+              ],
+              "subtitulo_curto": "Produto notável aplicado na racionalização de denominadores",
+              "habilidades": [
+                "EF09MA16",
+                "EF09MA17",
+                "EF09MA18"
+              ],
+              "conteudo_digital": "",
+              "detalhes_modulos": [
+                {
+                  "modulo": 59,
+                  "titulo": "Produto notável aplicado na racionalização de denominadores",
+                  "assunto": "Produto notável aplicado na racionalização de denominadores"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-60-61",
+              "arquivo": "9ano/livro-4/mod-60-61.html",
+              "modulos": [
+                60,
+                61
+              ],
+              "rotulo_modulos": "Módulos 60 e 61",
+              "trilha_modulos": "Módulos 60–61",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 60 e 61",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Cubo da soma e da diferença de dois termos",
+              "assuntos": [
+                "Cubo da soma de dois termos",
+                "Cubo da diferença de dois termos"
+              ],
+              "subtitulo_curto": "Cubo da soma e da diferença de dois termos",
+              "habilidades": [
+                "EF09MA06",
+                "EF09MA07",
+                "EF09MA08"
+              ],
+              "conteudo_digital": "",
+              "detalhes_modulos": [
+                {
+                  "modulo": 60,
+                  "titulo": "Cubo da soma e da diferença de dois termos",
+                  "assunto": "Cubo da soma de dois termos; Cubo da diferença de dois termos"
+                },
+                {
+                  "modulo": 61,
+                  "titulo": "Cubo da soma e da diferença de dois termos",
+                  "assunto": "Cubo da soma de dois termos; Cubo da diferença de dois termos"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-62",
+              "arquivo": "9ano/livro-4/mod-62.html",
+              "modulos": [
+                62
+              ],
+              "rotulo_modulos": "Módulo 62",
+              "trilha_modulos": "Módulo 62",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulo 62",
+              "aulas": "1 aula de 45 min",
+              "titulo": "Quadrado da soma de três termos",
+              "assuntos": [
+                "Quadrado da soma de três termos"
+              ],
+              "subtitulo_curto": "Quadrado da soma de três termos",
+              "habilidades": [
+                "EF09MA01",
+                "EF09MA02",
+                "EF09MA03"
+              ],
+              "conteudo_digital": "",
+              "detalhes_modulos": [
+                {
+                  "modulo": 62,
+                  "titulo": "Quadrado da soma de três termos",
+                  "assunto": "Quadrado da soma de três termos"
+                }
+              ],
+              "ultimo_do_capitulo": true,
+              "status": "pronto"
+            }
+          ],
+          "revisao": {
+            "id": "revisao-cap-07",
+            "arquivo": "9ano/livro-4/revisao-cap-07.html",
+            "titulo": "Revisão & Desafios • Capítulo 7",
+            "status": "pronto"
+          }
+        },
+        {
+          "numero": 8,
+          "titulo": "Técnicas algébricas – Fatoração",
+          "modulos_inicio": 63,
+          "modulos_fim": 72,
+          "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 63 a 72",
+          "odas": [
+            "ODA - Jogo das variáveis"
+          ],
+          "blocos": [
+            {
+              "id": "mod-63-64",
+              "arquivo": "9ano/livro-4/mod-63-64.html",
+              "modulos": [
+                63,
+                64
+              ],
+              "rotulo_modulos": "Módulos 63 e 64",
+              "trilha_modulos": "Módulos 63–64",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 63 e 64",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Fator comum e agrupamento",
+              "assuntos": [
+                "Fator comum",
+                "Agrupamento"
+              ],
+              "subtitulo_curto": "Fator comum e agrupamento",
+              "habilidades": [
+                "EF09MA15",
+                "EF09MA16",
+                "EF09MA17"
+              ],
+              "conteudo_digital": "Laboratório Interativo",
+              "detalhes_modulos": [
+                {
+                  "modulo": 63,
+                  "titulo": "Fator comum e agrupamento",
+                  "assunto": "Fator comum; Agrupamento"
+                },
+                {
+                  "modulo": 64,
+                  "titulo": "Fator comum e agrupamento",
+                  "assunto": "Fator comum; Agrupamento"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-65-66",
+              "arquivo": "9ano/livro-4/mod-65-66.html",
+              "modulos": [
+                65,
+                66
+              ],
+              "rotulo_modulos": "Módulos 65 e 66",
+              "trilha_modulos": "Módulos 65–66",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 65 e 66",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Diferença de dois quadrados",
+              "assuntos": [
+                "Diferença de dois quadrados"
+              ],
+              "subtitulo_curto": "Diferença de dois quadrados",
+              "habilidades": [
+                "EF09MA16",
+                "EF09MA17",
+                "EF09MA18"
+              ],
+              "conteudo_digital": "",
+              "detalhes_modulos": [
+                {
+                  "modulo": 65,
+                  "titulo": "Diferença de dois quadrados",
+                  "assunto": "Diferença de dois quadrados"
+                },
+                {
+                  "modulo": 66,
+                  "titulo": "Diferença de dois quadrados",
+                  "assunto": "Diferença de dois quadrados"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-67-68",
+              "arquivo": "9ano/livro-4/mod-67-68.html",
+              "modulos": [
+                67,
+                68
+              ],
+              "rotulo_modulos": "Módulos 67 e 68",
+              "trilha_modulos": "Módulos 67–68",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 67 e 68",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Trinômio quadrado perfeito",
+              "assuntos": [
+                "Trinômio quadrado perfeito",
+                "Aplicação dos casos de fatoração"
+              ],
+              "subtitulo_curto": "Trinômio quadrado perfeito",
+              "habilidades": [
+                "EF09MA05",
+                "EF09MA06",
+                "EF09MA07"
+              ],
+              "conteudo_digital": "",
+              "detalhes_modulos": [
+                {
+                  "modulo": 67,
+                  "titulo": "Trinômio quadrado perfeito",
+                  "assunto": "Aplicação dos casos de fatoração"
+                },
+                {
+                  "modulo": 68,
+                  "titulo": "Trinômio quadrado perfeito",
+                  "assunto": "Aplicação dos casos de fatoração"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-69-70",
+              "arquivo": "9ano/livro-4/mod-69-70.html",
+              "modulos": [
+                69,
+                70
+              ],
+              "rotulo_modulos": "Módulos 69 e 70",
+              "trilha_modulos": "Módulos 69–70",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 69 e 70",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Trinômio do 2º grau",
+              "assuntos": [
+                "Trinômio do 2º grau"
+              ],
+              "subtitulo_curto": "Trinômio do 2º grau",
+              "habilidades": [
+                "EF09MA11",
+                "EF09MA15",
+                "EF09MA16"
+              ],
+              "conteudo_digital": "Laboratório Interativo",
+              "detalhes_modulos": [
+                {
+                  "modulo": 69,
+                  "titulo": "Trinômio do 2º grau",
+                  "assunto": "Trinômio do 2º grau"
+                },
+                {
+                  "modulo": 70,
+                  "titulo": "Trinômio do 2º grau",
+                  "assunto": "Trinômio do 2º grau"
+                }
+              ],
+              "ultimo_do_capitulo": false,
+              "status": "pronto"
+            },
+            {
+              "id": "mod-71-72",
+              "arquivo": "9ano/livro-4/mod-71-72.html",
+              "modulos": [
+                71,
+                72
+              ],
+              "rotulo_modulos": "Módulos 71 e 72",
+              "trilha_modulos": "Módulos 71–72",
+              "referencia_oficial": "Livro 4 • Grupo 4 • Módulos 71 e 72",
+              "aulas": "2 aulas de 45 min",
+              "titulo": "Soma e diferença de dois cubos",
+              "assuntos": [
+                "Soma de dois cubos",
+                "Diferença de dois cubos"
+              ],
+              "subtitulo_curto": "Soma e diferença de dois cubos",
+              "habilidades": [
+                "EF09MA10",
+                "EF09MA11",
+                "EF09MA12"
+              ],
+              "conteudo_digital": "",
+              "detalhes_modulos": [
+                {
+                  "modulo": 71,
+                  "titulo": "Soma e diferença de dois cubos",
+                  "assunto": "Soma de dois cubos (a³ + b³); Diferença de dois cubos (a³ – b³)"
+                },
+                {
+                  "modulo": 72,
+                  "titulo": "Soma e diferença de dois cubos",
+                  "assunto": "Soma de dois cubos (a³ + b³); Diferença de dois cubos (a³ – b³)"
+                }
+              ],
+              "ultimo_do_capitulo": true,
+              "status": "pronto"
+            }
+          ],
+          "revisao": {
+            "id": "revisao-cap-08",
+            "arquivo": "9ano/livro-4/revisao-cap-08.html",
+            "titulo": "Revisão & Desafios • Capítulo 8",
             "status": "pronto"
           }
         }
