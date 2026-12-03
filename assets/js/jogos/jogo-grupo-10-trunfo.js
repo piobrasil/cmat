@@ -23,7 +23,7 @@
       { q: 'Um produto comprado por <strong>R$ 50</strong> foi vendido por <strong>R$ 65</strong>. Qual foi o lucro percentual sobre o custo?', opts: ['30%', '15%', '25%', '20%'], ok: 0, exp: '15 / 50 = 30%.', carta: 'B3 • Margem', poder: 83 },
       { q: 'No regime simples, <strong>1,5% ao mês</strong> corresponde a qual taxa anual?', opts: ['18% ao ano', '15% ao ano', '12% ao ano', '24% ao ano'], ok: 0, exp: '1,5% × 12 = 18% a.a.', carta: 'B4 • Taxa Anual', poder: 79 },
       { q: 'Qual é o <strong>fator multiplicativo</strong> de um <strong>acréscimo de 22%</strong>?', opts: ['1,22', '0,22', '0,78', '2,20'], ok: 0, exp: '1 + 0,22 = 1,22.', carta: 'C2 • Fator', poder: 86 },
-      { q: 'A variável <strong>“peso de uma mochila em kg”</strong> é classificada como:', opts: ['Quantitativa contínua', 'Quantitativa discreta', 'Qualitativa nominal', 'Qualitativa ordinal'], ok: 0, explicacao: '', exp: 'Peso resulta de medição contínua.', carta: 'A5 • Variável', poder: 80 },
+      { q: 'A variável <strong>“peso de uma mochila em kg”</strong> é classificada como:', opts: ['Quantitativa contínua', 'Quantitativa discreta', 'Qualitativa nominal', 'Qualitativa ordinal'], ok: 0, exp: 'Peso resulta de medição contínua.', carta: 'A5 • Variável', poder: 80 },
       { q: 'Para <strong>t = 1 período</strong>, os juros compostos em relação aos juros simples (mesmo C e i) são:', opts: ['Exatamente iguais', 'Sempre maiores', 'Sempre menores', 'O dobro'], ok: 0, exp: 'No 1º período ambos rendem C·i.', carta: 'C3 • 1º Ciclo', poder: 87 }
     ],
     nivel2: [
@@ -60,7 +60,7 @@
   var estado = {
     rodando: false, bloqueado: false, velocidade: 'normal', som: true,
     fila: [], idx: 0, pontos: 0, acertos: 0, streak: 0, vidas: VIDAS_MAX,
-    tempoRest: 25, timerId: null, rafId: null,
+    tempoRest: 25, timerId: null, proxTimeoutId: null, rafId: null,
     resultadoDuelo: null, animT: 0
   };
 
@@ -145,8 +145,9 @@
 
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(x + 22, y + 232, w - 44, 10);
+    var pctPoder = typeof poder === 'number' ? Math.max(0, Math.min(100, poder)) : 0;
     ctx.fillStyle = corBorda;
-    ctx.fillRect(x + 22, y + 232, ((w - 44) * Math.min(100, poder)) / 100, 10);
+    ctx.fillRect(x + 22, y + 232, ((w - 44) * pctPoder) / 100, 10);
     ctx.restore();
   }
 
@@ -206,7 +207,10 @@
     if (elTmp) elTmp.textContent = estado.rodando ? (estado.tempoRest + ' s') : '-- s';
   }
 
-  function pararTimer() { if (estado.timerId) { clearInterval(estado.timerId); estado.timerId = null; } }
+  function pararTimer() {
+    if (estado.timerId) { clearInterval(estado.timerId); estado.timerId = null; }
+    if (estado.proxTimeoutId) { clearTimeout(estado.proxTimeoutId); estado.proxTimeoutId = null; }
+  }
 
   function mostrarQuestao() {
     if (estado.idx >= TOTAL_DUELOS || estado.vidas <= 0) { encerrarPartida(); return; }
@@ -274,7 +278,7 @@
 
     desenharPalco();
     atualizarHUD();
-    setTimeout(function () { estado.idx++; mostrarQuestao(); }, 1450);
+    estado.proxTimeoutId = setTimeout(function () { estado.proxTimeoutId = null; estado.idx++; mostrarQuestao(); }, 1450);
   }
 
   function renderizarTop5() {
@@ -329,6 +333,7 @@
         return;
       }
     }
+    pararTimer();
     tocarSom('ok');
     estado.rodando = true; estado.bloqueado = false;
     estado.fila = montarFila(); estado.idx = 0;

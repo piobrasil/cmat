@@ -280,6 +280,7 @@
   var carrinhoX = 0;
   var tempoRestante = 18;
   var tempoMax = 18;
+  var multEtapa = 1.25;
   var animDespejo = 0;
   var despejoResultado = null; // 'acerto' | 'erro'
   var flashCor = null;
@@ -460,6 +461,7 @@
     frascoSel = 1;
     carrinhoX = centroFrascoX(1);
     tempoMax = VEL_CONFIG[nivelVel].duracao;
+    multEtapa = VEL_CONFIG[nivelVel].mult;
     tempoRestante = tempoMax;
     particulas = [];
     popups = [];
@@ -478,14 +480,14 @@
     atualizarMissao();
   }
 
-  function acionarDespejo() {
+  function acionarDespejo(porTempo) {
     if (estado !== 'jogando') return;
     var q = rodada[idxAtual];
     if (!q) return;
 
     estado = 'despejando';
     animDespejo = 0;
-    var acertou = (frascoSel === q.correta);
+    var acertou = !porTempo && (frascoSel === q.correta);
     despejoResultado = acertou ? 'acerto' : 'erro';
 
     var fx = centroFrascoX(frascoSel);
@@ -493,11 +495,10 @@
       acertos += 1;
       combo += 1;
       var base = q.nivel === 1 ? 100 : (q.nivel === 2 ? 140 : 180);
-      var cfgV = VEL_CONFIG[nivelVel];
       var fracTempo = Math.max(0, Math.min(1, tempoRestante / tempoMax));
       var bonusReflexo = Math.round(fracTempo * 120);
       var bonusCombo = Math.max(0, (combo - 1) * 20);
-      var ganho = Math.round((base + bonusCombo) * cfgV.mult) + bonusReflexo;
+      var ganho = Math.round((base + bonusCombo) * multEtapa) + bonusReflexo;
       pontos += ganho;
       flashCor = 'rgba(16, 185, 129, 0.22)';
       flashTempo = 0.45;
@@ -517,7 +518,7 @@
       criarParticulas(fx, H - 72, '#f87171');
       popups.push({
         x: fx, y: H - 105,
-        txt: 'Mistura incorreta!',
+        txt: porTempo ? 'Tempo esgotado!' : 'Mistura incorreta!',
         cor: '#f87171', vida: 1.35
       });
       if (window.CMAT && window.CMAT.mostrarAviso) {
@@ -534,6 +535,7 @@
       return;
     }
     tempoMax = VEL_CONFIG[nivelVel].duracao;
+    multEtapa = VEL_CONFIG[nivelVel].mult;
     tempoRestante = tempoMax;
     estado = 'jogando';
     atualizarHUD();
@@ -721,7 +723,7 @@
 
     // 3 Frascos Reagentes
     var qAtual = rodada[idxAtual];
-    var fW = 148, fH = 144, fY = 66;
+    var fW = Math.min(148, Math.floor(W * 0.25)), fH = 144, fY = 66;
 
     for (var i = 0; i < 3; i++) {
       var cx = centroFrascoX(i);
@@ -901,7 +903,7 @@
       tempoRestante -= dt;
       if (tempoRestante <= 0) {
         tempoRestante = 0;
-        acionarDespejo();
+        acionarDespejo(true);
       }
     } else if (estado === 'despejando') {
       animDespejo += dt;
@@ -1002,19 +1004,19 @@
     });
 
     var btnDesp = byId('btn-jogo-despejar');
-    if (btnDesp) btnDesp.addEventListener('click', acionarDespejo);
+    if (btnDesp) btnDesp.addEventListener('click', function () { acionarDespejo(false); });
 
     canvas.addEventListener('click', function (ev) {
       if (estado !== 'jogando') return;
       var rect = canvas.getBoundingClientRect();
-      var x = ev.clientX - rect.left;
+      var x = (ev.clientX - rect.left) * (W / (rect.width || W));
       var melhor = 0, distMin = Infinity;
       for (var i = 0; i < 3; i++) {
         var d = Math.abs(x - centroFrascoX(i));
         if (d < distMin) { distMin = d; melhor = i; }
       }
       if (melhor === frascoSel) {
-        acionarDespejo();
+        acionarDespejo(false);
       } else {
         selecionarFrasco(melhor);
       }

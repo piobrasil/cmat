@@ -270,6 +270,7 @@
   var miraX = 0;
   var tempoRestante = 18;
   var tempoMax = 18;
+  var multEtapa = 1.25;
   var animMedir = 0;
   var flashCor = null;
   var flashTempo = 0;
@@ -425,6 +426,7 @@
     alvoSel = 1;
     miraX = centroAlvoX(1);
     tempoMax = VEL_CONFIG[nivelVel].duracao;
+    multEtapa = VEL_CONFIG[nivelVel].mult;
     tempoRestante = tempoMax;
     particulas = [];
     popups = [];
@@ -443,25 +445,24 @@
     atualizarMissao();
   }
 
-  function confirmarMedicao() {
+  function confirmarMedicao(porTempo) {
     if (estado !== 'jogando') return;
     var q = rodada[idxAtual];
     if (!q) return;
 
     estado = 'medindo';
     animMedir = 0;
-    var acertou = (alvoSel === q.correta);
+    var acertou = !porTempo && (alvoSel === q.correta);
     var fx = centroAlvoX(alvoSel);
 
     if (acertou) {
       acertos += 1;
       combo += 1;
       var base = q.nivel === 1 ? 100 : (q.nivel === 2 ? 140 : 180);
-      var cfgV = VEL_CONFIG[nivelVel];
       var fracTempo = Math.max(0, Math.min(1, tempoRestante / tempoMax));
       var bonusReflexo = Math.round(fracTempo * 120);
       var bonusCombo = Math.max(0, (combo - 1) * 20);
-      var ganho = Math.round((base + bonusCombo) * cfgV.mult) + bonusReflexo;
+      var ganho = Math.round((base + bonusCombo) * multEtapa) + bonusReflexo;
       pontos += ganho;
       flashCor = 'rgba(16, 185, 129, 0.22)';
       flashTempo = 0.45;
@@ -479,7 +480,7 @@
       flashTempo = 0.5;
       tocarSom('erro');
       criarParticulas(fx, H - 110, '#f87171');
-      popups.push({ x: fx, y: H - 140, txt: 'Escala incorreta!', cor: '#f87171', vida: 1.35 });
+      popups.push({ x: fx, y: H - 140, txt: porTempo ? 'Tempo esgotado!' : 'Escala incorreta!', cor: '#f87171', vida: 1.35 });
       if (window.CMAT && window.CMAT.mostrarAviso) {
         window.CMAT.mostrarAviso('Dica: ' + q.explicacao.replace(/<[^>]+>/g, ''));
       }
@@ -494,6 +495,7 @@
       return;
     }
     tempoMax = VEL_CONFIG[nivelVel].duracao;
+    multEtapa = VEL_CONFIG[nivelVel].mult;
     tempoRestante = tempoMax;
     estado = 'jogando';
     atualizarHUD();
@@ -677,7 +679,7 @@
 
     // 3 Torres / Painéis de Medição com sombras projetadas
     var qAtual = rodada[idxAtual];
-    var bW = 156, bH = 104, bY = 128;
+    var bW = Math.min(156, Math.floor(W * 0.25)), bH = 104, bY = 128;
 
     for (var i = 0; i < 3; i++) {
       var cx = centroAlvoX(i);
@@ -802,7 +804,7 @@
       tempoRestante -= dt;
       if (tempoRestante <= 0) {
         tempoRestante = 0;
-        confirmarMedicao();
+        confirmarMedicao(true);
       }
     } else if (estado === 'medindo') {
       animMedir += dt;
@@ -888,18 +890,18 @@
     });
 
     var btnMedir = byId('btn-jogo-medir');
-    if (btnMedir) btnMedir.addEventListener('click', confirmarMedicao);
+    if (btnMedir) btnMedir.addEventListener('click', function () { confirmarMedicao(false); });
 
     canvas.addEventListener('click', function (ev) {
       if (estado !== 'jogando') return;
       var rect = canvas.getBoundingClientRect();
-      var x = ev.clientX - rect.left;
+      var x = (ev.clientX - rect.left) * (W / (rect.width || W));
       var melhor = 0, distMin = Infinity;
       for (var i = 0; i < 3; i++) {
         var d = Math.abs(x - centroAlvoX(i));
         if (d < distMin) { distMin = d; melhor = i; }
       }
-      if (melhor === alvoSel) confirmarMedicao();
+      if (melhor === alvoSel) confirmarMedicao(false);
       else selecionarAlvo(melhor);
     });
 

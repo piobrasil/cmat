@@ -73,6 +73,8 @@
     vidas: VIDAS_MAX,
     tempoRest: 25,
     timerId: null,
+    explTimeoutId: null,
+    proxTimeoutId: null,
     rafId: null,
     // Animação parabólica
     projAtivo: false,
@@ -177,6 +179,14 @@
     if (estado.timerId) {
       clearInterval(estado.timerId);
       estado.timerId = null;
+    }
+    if (estado.explTimeoutId) {
+      clearTimeout(estado.explTimeoutId);
+      estado.explTimeoutId = null;
+    }
+    if (estado.proxTimeoutId) {
+      clearTimeout(estado.proxTimeoutId);
+      estado.proxTimeoutId = null;
     }
   }
 
@@ -422,7 +432,7 @@
       var bonus = estado.streak * 20 + estado.tempoRest * 4;
       estado.pontos += 100 + bonus;
       tocarSom('ok');
-      setTimeout(function () { criarExplosao(estado.projAlvoX, 324, true); }, 340);
+      estado.explTimeoutId = setTimeout(function () { estado.explTimeoutId = null; criarExplosao(estado.projAlvoX, 324, true); }, 340);
       if (elFb) {
         elFb.className = 'jogo-feedback ok';
         elFb.innerHTML = '<strong>Alvo atingido!</strong> ' + explicacao;
@@ -432,7 +442,7 @@
       estado.streak = 0;
       estado.vidas = Math.max(0, estado.vidas - 1);
       tocarSom('erro');
-      setTimeout(function () { criarExplosao(estado.projAlvoX - 185, 324, false); }, 340);
+      estado.explTimeoutId = setTimeout(function () { estado.explTimeoutId = null; criarExplosao(estado.projAlvoX - 185, 324, false); }, 340);
       if (elFb) {
         elFb.className = 'jogo-feedback erro';
         elFb.innerHTML = '<strong>Trajetória desviada!</strong> ' + explicacao;
@@ -440,7 +450,8 @@
     }
 
     atualizarHUD();
-    setTimeout(function () {
+    estado.proxTimeoutId = setTimeout(function () {
+      estado.proxTimeoutId = null;
       estado.idx++;
       mostrarQuestaoAtual();
     }, 1450);
@@ -520,6 +531,7 @@
       }
     }
 
+    pararTimer();
     tocarSom('inicio');
     estado.rodando = true;
     estado.bloqueado = false;

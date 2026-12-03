@@ -20,7 +20,7 @@
       { q: 'Resolva em ℝ: <strong>−2x ≤ 10</strong>', opts: ['x ≥ −5', 'x ≤ −5', 'x ≥ 5', 'x ≤ 5'], ok: 0, exp: 'Dividindo por −2 (inverte): x ≥ −5.', seg: [-5, 10, true, true] },
       { q: 'Resolva em ℝ: <strong>x + 7 &lt; 5</strong>', opts: ['x &lt; −2', 'x &gt; −2', 'x &lt; 2', 'x ≤ −2'], ok: 0, exp: 'x < 5 − 7 ⇒ x < −2.', seg: [-10, -2, true, false] },
       { q: 'Resolva em ℝ: <strong>x<sup>2</sup> − 9 &lt; 0</strong>', opts: ['−3 &lt; x &lt; 3', 'x &lt; −3 ou x &gt; 3', '−3 ≤ x ≤ 3', 'x &lt; 3'], ok: 0, exp: 'Raízes −3 e 3; a > 0 ⇒ negativa entre as raízes: −3 < x < 3.', seg: [-3, 3, false, false] },
-      { q: 'Resolva em ℝ: <strong>x<sup>2</sup> − 4 ≥ 0</strong>', opts: ['x ≤ −2 ou x ≥ 2', '−2 ≤ x ≤ 2', 'x &lt; −2 ou x &gt; 2', 'x ≥ 2'], ok: 0, exp: 'Positiva ou nula fora do intervalo das raízes: x ≤ −2 ou x ≥ 2.', seg: [2, 10, true, true] },
+      { q: 'Resolva em ℝ: <strong>x<sup>2</sup> − 4 ≥ 0</strong>', opts: ['x ≤ −2 ou x ≥ 2', '−2 ≤ x ≤ 2', 'x &lt; −2 ou x &gt; 2', 'x ≥ 2'], ok: 0, exp: 'Positiva ou nula fora do intervalo das raízes: x ≤ −2 ou x ≥ 2.', seg: [2, 10, true, true], seg2: [-10, -2, true, true] },
       { q: 'Quanto vale <strong>cos 120°</strong>?', opts: ['−' + fr('1', '2'), fr('1', '2'), '−' + fr(r('3'), '2'), fr(r('3'), '2')], ok: 0, exp: 'cos 120° = −cos 60° = −1/2.', seg: [-1, 0, true, true] },
       { q: 'Quanto vale <strong>sen 150°</strong>?', opts: [fr('1', '2'), '−' + fr('1', '2'), fr(r('3'), '2'), fr(r('2'), '2')], ok: 0, exp: 'sen 150° = sen 30° = 1/2.', seg: [0, 1, true, true] },
       { q: 'Resolva em ℝ: <strong>x<sup>2</sup> + 8 &gt; 0</strong>', opts: ['S = ℝ (todo x real)', 'S = ∅', 'x &gt; 8', 'x &gt; −8'], ok: 0, exp: 'x<sup>2</sup> + 8 ≥ 8 > 0 para todo x real.', seg: [-10, 10, true, true] },
@@ -63,9 +63,9 @@
   var estado = {
     rodando: false, bloqueado: false, velocidade: 'normal', som: true,
     fila: [], idx: 0, pontos: 0, acertos: 0, streak: 0, vidas: VIDAS_MAX,
-    tempoRest: 25, timerId: null, rafId: null,
+    tempoRest: 25, timerId: null, proxTimeoutId: null, rafId: null,
     scannerX: 450, scannerAlvoX: 450,
-    destaqueSeg: null, destaqueCor: '#34d399', pulso: 0
+    destaqueSegs: null, destaqueCor: '#34d399', pulso: 0
   };
 
   var audioCtx = null;
@@ -156,31 +156,34 @@
       }
     }
 
-    // Intervalo destacado
-    if (estado.destaqueSeg) {
-      var x1 = valParaX(estado.destaqueSeg[0]);
-      var x2 = valParaX(estado.destaqueSeg[1]);
-      var f1 = estado.destaqueSeg[2], f2 = estado.destaqueSeg[3];
+    // Intervalo(s) destacado(s)
+    if (estado.destaqueSegs && estado.destaqueSegs.length) {
+      for (var s = 0; s < estado.destaqueSegs.length; s++) {
+        var seg = estado.destaqueSegs[s];
+        var x1 = valParaX(seg[0]);
+        var x2 = valParaX(seg[1]);
+        var f1 = seg[2], f2 = seg[3];
 
-      ctx.fillStyle = estado.destaqueCor === '#34d399' ? 'rgba(52, 211, 153, 0.22)' : 'rgba(251, 113, 133, 0.22)';
-      ctx.fillRect(x1, retaY - 22, Math.max(4, x2 - x1), 44);
+        ctx.fillStyle = estado.destaqueCor === '#34d399' ? 'rgba(52, 211, 153, 0.22)' : 'rgba(251, 113, 133, 0.22)';
+        ctx.fillRect(x1, retaY - 22, Math.max(4, x2 - x1), 44);
 
-      ctx.strokeStyle = estado.destaqueCor;
-      ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.moveTo(x1, retaY); ctx.lineTo(x2, retaY); ctx.stroke();
+        ctx.strokeStyle = estado.destaqueCor;
+        ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(x1, retaY); ctx.lineTo(x2, retaY); ctx.stroke();
 
-      // Bolinhas nos extremos (se não estiver no infinito ±10)
-      if (estado.destaqueSeg[0] > -10) {
-        ctx.beginPath(); ctx.arc(x1, retaY, 8, 0, Math.PI * 2);
-        ctx.fillStyle = f1 ? estado.destaqueCor : '#0f172a';
-        ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = estado.destaqueCor; ctx.stroke();
-      }
-      if (estado.destaqueSeg[1] < 10) {
-        ctx.beginPath(); ctx.arc(x2, retaY, 8, 0, Math.PI * 2);
-        ctx.fillStyle = f2 ? estado.destaqueCor : '#0f172a';
-        ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = estado.destaqueCor; ctx.stroke();
+        // Bolinhas nos extremos (se não estiver no infinito ±10)
+        if (seg[0] > -10) {
+          ctx.beginPath(); ctx.arc(x1, retaY, 8, 0, Math.PI * 2);
+          ctx.fillStyle = f1 ? estado.destaqueCor : '#0f172a';
+          ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = estado.destaqueCor; ctx.stroke();
+        }
+        if (seg[1] < 10) {
+          ctx.beginPath(); ctx.arc(x2, retaY, 8, 0, Math.PI * 2);
+          ctx.fillStyle = f2 ? estado.destaqueCor : '#0f172a';
+          ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = estado.destaqueCor; ctx.stroke();
+        }
       }
     }
 
@@ -240,6 +243,7 @@
 
   function pararTimer() {
     if (estado.timerId) { clearInterval(estado.timerId); estado.timerId = null; }
+    if (estado.proxTimeoutId) { clearTimeout(estado.proxTimeoutId); estado.proxTimeoutId = null; }
   }
 
   function mostrarQuestao() {
@@ -248,7 +252,7 @@
       return;
     }
     estado.bloqueado = false;
-    estado.destaqueSeg = null;
+    estado.destaqueSegs = null;
     estado.tempoRest = VEL_TEMPO[estado.velocidade] || 25;
 
     var item = estado.fila[estado.idx];
@@ -295,7 +299,7 @@
       if (pares[i] && pares[i].certa) btns[i].classList.add('certa');
     }
 
-    estado.destaqueSeg = item.seg;
+    estado.destaqueSegs = item.seg2 ? [item.seg2, item.seg] : [item.seg];
     estado.destaqueCor = acertou ? '#34d399' : '#fb7185';
     var elFb = document.getElementById('g8-feedback');
 
@@ -317,7 +321,7 @@
     }
 
     atualizarHUD();
-    setTimeout(function () { estado.idx++; mostrarQuestao(); }, 1450);
+    estado.proxTimeoutId = setTimeout(function () { estado.proxTimeoutId = null; estado.idx++; mostrarQuestao(); }, 1450);
   }
 
   function renderizarTop5() {
@@ -373,6 +377,7 @@
         return;
       }
     }
+    pararTimer();
     tocarSom('ok');
     estado.rodando = true; estado.bloqueado = false;
     estado.fila = montarFila(); estado.idx = 0;

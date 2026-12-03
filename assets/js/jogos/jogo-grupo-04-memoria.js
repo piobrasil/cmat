@@ -69,6 +69,7 @@
   var tempoRestante = 135;
   var tempoTotal = 135;
   var timerId = null;
+  var erroTimeoutId = null;
 
   function byId(id) { return document.getElementById(id); }
 
@@ -237,12 +238,13 @@
         tocarSom('erro');
         if (elM) elM.innerHTML = '<span style="color:#f87171;">Não formam par equivalente.</span> Memorize as posições e tente novamente!';
         renderGrid();
-        setTimeout(function () {
+        erroTimeoutId = setTimeout(function () {
+          erroTimeoutId = null;
           c1.virada = false; c1.erro = false;
           c2.virada = false; c2.erro = false;
           selecionadas = [];
           travado = false;
-          renderGrid();
+          if (estado === 'jogando' || estado === 'pausado') renderGrid();
         }, 780);
       }
     }
@@ -252,6 +254,10 @@
     if (timerId) {
       clearInterval(timerId);
       timerId = null;
+    }
+    if (erroTimeoutId) {
+      clearTimeout(erroTimeoutId);
+      erroTimeoutId = null;
     }
   }
 
@@ -379,6 +385,11 @@
       rngVel.addEventListener('input', function () {
         nivelVel = parseInt(rngVel.value, 10) || 2;
         if (valVel && VEL_CONFIG[nivelVel]) valVel.textContent = VEL_CONFIG[nivelVel].rotulo;
+        if (estado === 'inicio' && VEL_CONFIG[nivelVel]) {
+          tempoTotal = VEL_CONFIG[nivelVel].tempo;
+          tempoRestante = tempoTotal;
+          atualizarHUD();
+        }
       });
     }
 

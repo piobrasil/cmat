@@ -74,7 +74,7 @@
   var estado = {
     rodando: false, bloqueado: false, velocidade: 'normal', som: true,
     fila: [], idx: 0, pontos: 0, acertos: 0, streak: 0, vidas: VIDAS_MAX,
-    tempoRest: 25, timerId: null, rafId: null,
+    tempoRest: 25, timerId: null, proxTimeoutId: null, rafId: null,
     anguloAtual: 0, anguloAlvo: 0, setorAtivo: 0, flashCor: null, flashTimer: 0
   };
 
@@ -247,6 +247,7 @@
 
   function pararTimer() {
     if (estado.timerId) { clearInterval(estado.timerId); estado.timerId = null; }
+    if (estado.proxTimeoutId) { clearTimeout(estado.proxTimeoutId); estado.proxTimeoutId = null; }
   }
 
   function mostrarQuestao() {
@@ -327,7 +328,7 @@
     }
 
     atualizarHUD();
-    setTimeout(function () { estado.idx++; mostrarQuestao(); }, 1450);
+    estado.proxTimeoutId = setTimeout(function () { estado.proxTimeoutId = null; estado.idx++; mostrarQuestao(); }, 1450);
   }
 
   function renderizarTop5() {
@@ -383,6 +384,7 @@
         return;
       }
     }
+    pararTimer();
     estado.rodando = true; estado.bloqueado = false;
     estado.fila = montarFila(); estado.idx = 0;
     estado.pontos = 0; estado.acertos = 0; estado.streak = 0; estado.vidas = VIDAS_MAX;

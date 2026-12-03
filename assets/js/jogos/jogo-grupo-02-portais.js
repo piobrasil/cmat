@@ -546,6 +546,7 @@
       avatarY: FAIXA_YS[1],
       portalX: W + 90,
       nivelVel: 2,
+      velPortal: 1,
       acelerar: false,
       fracReflexo: 0,
       textos: [],
@@ -693,6 +694,7 @@
       state.faixaAlvo = 1;
       state.avatarY = FAIXA_YS[1];
       state.portalX = W + 70;
+      state.velPortal = indiceVel();
       state.acelerar = false;
       state.fracReflexo = 0;
       state.textos = [];
@@ -730,6 +732,7 @@
         return;
       }
       state.portalX = X_SURGIMENTO;
+      state.velPortal = indiceVel();
       state.fase = 'jogando';
       atualizarHud();
       atualizarOverlay();
@@ -768,7 +771,7 @@
         state.acertos += 1;
         state.combo += 1;
         var basePts = atual.nivel === 1 ? 150 : (atual.nivel === 2 ? 200 : 250);
-        var iv = indiceVel();
+        var iv = typeof state.velPortal === 'number' ? state.velPortal : indiceVel();
         var bonusReflexo = Math.round(BONUS_REFLEXO_MAX * state.fracReflexo);
         var ganho = Math.round((basePts + 50 * (state.combo - 1)) * MULT_VEL[iv]) + bonusReflexo;
         state.pontos += ganho;
@@ -948,15 +951,28 @@
     });
 
     canvas.addEventListener('click', function (ev) {
+      if (state.fase !== 'jogando') return;
       var rect = canvas.getBoundingClientRect();
-      var yRel = ((ev.clientY - rect.top) / rect.height) * H;
+      var yRel = ((ev.clientY - rect.top) / (rect.height || H)) * H;
       if (yRel < 146) escolherFaixa(0);
       else if (yRel < 254) escolherFaixa(1);
       else escolherFaixa(2);
     });
 
+    function sincronizarBtnPausa() {
+      var bp = byId('btn-jogo-pausa');
+      if (bp) bp.textContent = state.fase === 'pausado' ? 'Retomar' : 'Pausar';
+    }
+
     document.addEventListener('keydown', function (ev) {
-      if (state.fase !== 'jogando' && state.fase !== 'pausado') return;
+      if (ev.key === ' ' && (state.fase === 'jogando' || state.fase === 'pausado')) {
+        ev.preventDefault();
+        state.fase = state.fase === 'jogando' ? 'pausado' : 'jogando';
+        sincronizarBtnPausa();
+        atualizarOverlay();
+        return;
+      }
+      if (state.fase !== 'jogando') return;
       if (ev.key === 'ArrowUp' || ev.key === 'w' || ev.key === 'W') {
         ev.preventDefault();
         escolherFaixa(state.faixaAlvo - 1);
@@ -967,10 +983,6 @@
         escolherFaixa(parseInt(ev.key, 10) - 1);
       } else if (ev.key === 'ArrowRight' || ev.key === 'Enter') {
         confirmarFaixa();
-      } else if (ev.key === ' ') {
-        ev.preventDefault();
-        state.fase = state.fase === 'jogando' ? 'pausado' : 'jogando';
-        atualizarOverlay();
       }
     });
 
@@ -984,6 +996,7 @@
       btnPausa.addEventListener('click', function () {
         if (state.fase === 'jogando') state.fase = 'pausado';
         else if (state.fase === 'pausado') state.fase = 'jogando';
+        sincronizarBtnPausa();
         atualizarOverlay();
       });
     }

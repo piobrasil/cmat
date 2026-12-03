@@ -2130,6 +2130,196 @@ body.modo-projetor .ee-modal-fundo {
   text-align: center;
 }
 
+/* =========================================================================
+   MODO SLIDES — SÍNTESE TEÓRICA NO MODO PROJETOR (PILOTO)
+   ========================================================================= */
+body.modo-slides-sintese main {
+  padding-top: 0.85rem;
+  padding-bottom: 5.2rem;
+}
+
+body.modo-slides-sintese footer,
+body.modo-slides-sintese .cta-lab-fim {
+  display: none;
+}
+
+body.modo-slides-sintese.slides-ultimo .cta-lab-fim {
+  display: flex;
+  margin-top: 1.15rem;
+}
+
+body.modo-slides-sintese .aviso-flutuante {
+  bottom: 4.5rem;
+}
+
+body.modo-slides-sintese .tela-header {
+  padding: 0.72rem 1.35rem;
+  margin-bottom: 1rem;
+}
+
+body.modo-slides-sintese .tela-header .badges,
+body.modo-slides-sintese .tela-header > p,
+body.modo-slides-sintese .tela-header .tabs-bar {
+  display: none;
+}
+
+body.modo-slides-sintese .tela-header .tela-titulo {
+  font-size: 1.32rem;
+  margin: 0;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .grid-2,
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .grid-3 {
+  display: contents;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card {
+  display: none;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card.slide-ativo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1080px;
+  width: 100%;
+  min-height: calc(100vh - 255px);
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--blue-border);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+body.modo-slides-sintese.slides-ultimo .tab-panel[data-panel="sintese"] .card.slide-ativo {
+  min-height: calc(100vh - 320px);
+}
+
+body.modo-slides-sintese .card.slide-ativo .kicker {
+  font-size: 0.86rem;
+  margin-bottom: 0.45rem;
+}
+
+body.modo-slides-sintese .card.slide-ativo .card-title {
+  font-size: 1.85rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.2;
+}
+
+body.modo-slides-sintese .card.slide-ativo p,
+body.modo-slides-sintese .card.slide-ativo .text-sec,
+body.modo-slides-sintese .card.slide-ativo .exemplo-box,
+body.modo-slides-sintese .card.slide-ativo .passo {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+body.modo-slides-sintese .card.slide-ativo .formula-box {
+  padding: 1.35rem 1.6rem;
+  margin: 1.1rem 0;
+}
+
+body.modo-slides-sintese .card.slide-ativo .m-expr-lg {
+  font-size: 1.8rem;
+}
+
+body.modo-slides-sintese .card.slide-ativo .m-expr-md {
+  font-size: 1.48rem;
+}
+
+body.modo-slides-sintese .card.slide-ativo .formula-nota {
+  font-size: 1rem;
+  margin-top: 0.55rem;
+}
+
+.barra-slides-sintese {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-strong);
+  padding: 0.65rem 1.35rem;
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+body.modo-slides-sintese .barra-slides-sintese {
+  display: flex;
+}
+
+.barra-slides-esq,
+.barra-slides-dir {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.slide-contador {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-main);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.slide-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.slide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+}
+
+.slide-dot.ativo {
+  width: 24px;
+  background: var(--blue);
+}
+
+.slide-assinatura {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card.slide-ativo {
+    padding: 1.35rem 1.15rem;
+    min-height: calc(100vh - 230px);
+  }
+  body.modo-slides-sintese .card.slide-ativo .card-title {
+    font-size: 1.35rem;
+  }
+  body.modo-slides-sintese .card.slide-ativo p,
+  body.modo-slides-sintese .card.slide-ativo .text-sec,
+  body.modo-slides-sintese .card.slide-ativo .exemplo-box,
+  body.modo-slides-sintese .card.slide-ativo .passo {
+    font-size: 1rem;
+  }
+  .slide-assinatura,
+  .slide-dots {
+    display: none;
+  }
+}
+
 .ee-progresso-pts {
   font-weight: 800;
   color: var(--blue);

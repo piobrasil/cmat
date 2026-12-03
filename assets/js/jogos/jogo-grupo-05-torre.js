@@ -77,7 +77,7 @@
   var canvas, ctx, W = 760, H = 400;
   var estado = 'inicio', nivelVel = 2, somAtivo = true, audioCtx = null;
   var rodada = [], idxAtual = 0, vidas = 3, pontos = 0, acertos = 0, combo = 0;
-  var rotaSel = 1, torreX = 0, tempoRestante = 18, tempoMax = 18, animLaser = 0;
+  var rotaSel = 1, torreX = 0, tempoRestante = 18, tempoMax = 18, animLaser = 0, multEtapa = 1.25;
   var flashCor = null, flashTempo = 0, particulas = [], popups = [], ultimoTs = 0, tempoGlobal = 0;
 
   function byId(id) { return document.getElementById(id); }
@@ -157,41 +157,41 @@
     if (window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas && window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado) return;
     rodada = montarRodada(); idxAtual = 0; vidas = 3; pontos = 0; acertos = 0; combo = 0;
     rotaSel = 1; torreX = centroRotaX(1);
-    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax;
+    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; multEtapa = VEL_CONFIG[nivelVel].mult;
     particulas = []; popups = []; flashCor = null; flashTempo = 0; estado = 'jogando';
     var ov = byId('jogo-overlay');
     if (ov) { ov.classList.add('oculto'); ov.style.display = 'none'; }
     var btnP = byId('btn-jogo-pausa'); if (btnP) btnP.textContent = 'Pausar';
     selecionarRota(1); atualizarHUD(); atualizarMissao();
   }
-  function dispararLaser() {
+  function dispararLaser(porTempo) {
     if (estado !== 'jogando') return;
     var q = rodada[idxAtual]; if (!q) return;
     estado = 'disparando'; animLaser = 0;
-    var acertou = (rotaSel === q.correta), fx = centroRotaX(rotaSel);
+    var esgotado = (porTempo === true);
+    var acertou = !esgotado && (rotaSel === q.correta), fx = centroRotaX(rotaSel);
     var fracT = tempoMax > 0 ? Math.max(0, Math.min(1, tempoRestante / tempoMax)) : 0;
     var droneY = 58 + (1 - fracT) * (H - 210);
     if (acertou) {
       acertos += 1; combo += 1;
       var base = q.nivel === 1 ? 100 : (q.nivel === 2 ? 140 : 180);
-      var cfgV = VEL_CONFIG[nivelVel];
       var bonusReflexo = Math.round(fracT * 120);
-      var ganho = Math.round((base + (combo - 1) * 20) * cfgV.mult) + bonusReflexo;
+      var ganho = Math.round((base + (combo - 1) * 20) * multEtapa) + bonusReflexo;
       pontos += ganho; flashCor = 'rgba(16, 185, 129, 0.22)'; flashTempo = 0.45;
       tocarSom('acerto'); criarParticulas(fx, droneY, '#34d399');
       popups.push({ x: fx, y: droneY - 20, txt: '+' + ganho + ' pts' + (bonusReflexo > 25 ? ' (⚡+' + bonusReflexo + ')' : ''), cor: '#34d399', vida: 1.35 });
     } else {
       vidas -= 1; combo = 0; flashCor = 'rgba(239, 68, 68, 0.25)'; flashTempo = 0.5;
       tocarSom('erro'); criarParticulas(fx, H - 85, '#f87171');
-      popups.push({ x: fx, y: H - 115, txt: 'Torre atingida!', cor: '#f87171', vida: 1.35 });
-      if (window.CMAT && window.CMAT.mostrarAviso) window.CMAT.mostrarAviso('Dica: ' + q.explicacao.replace(/<[^>]+>/g, ''));
+      popups.push({ x: fx, y: H - 115, txt: esgotado ? 'Tempo esgotado!' : 'Torre atingida!', cor: '#f87171', vida: 1.35 });
+      if (window.CMAT && window.CMAT.mostrarAviso) window.CMAT.mostrarAviso('Dica: ' + q.explicacao.replace(/<sup>2<\/sup>/gi, '²').replace(/<sup>3<\/sup>/gi, '³').replace(/<[^>]+>/g, ''));
     }
     atualizarHUD();
   }
   function avancarEtapa() {
     idxAtual += 1;
     if (vidas <= 0 || idxAtual >= rodada.length) { finalizarPartida(); return; }
-    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; estado = 'jogando';
+    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; multEtapa = VEL_CONFIG[nivelVel].mult; estado = 'jogando';
     atualizarHUD(); atualizarMissao();
   }
   function finalizarPartida() {
@@ -283,7 +283,7 @@
     // Drones descendo conforme tempo passa
     var qAtual = rodada[idxAtual];
     var droneY = 58 + (1 - fracT) * (H - 210);
-    var dW = 152, dH = 66;
+    var dW = Math.min(152, Math.floor(W * 0.25)), dH = 66;
     for (var i = 0; i < 3; i++) {
       var cx = centroRotaX(i), ativo = (i === rotaSel), cor = CORES_DRONES[i];
       if (ativo) {
@@ -339,7 +339,7 @@
     if (estado !== 'pausado') tempoGlobal += dt;
     if (estado === 'jogando') {
       tempoRestante -= dt;
-      if (tempoRestante <= 0) { tempoRestante = 0; dispararLaser(); }
+      if (tempoRestante <= 0) { tempoRestante = 0; dispararLaser(true); }
     } else if (estado === 'disparando') {
       animLaser += dt;
       if (animLaser >= 0.55) avancarEtapa();
@@ -377,12 +377,12 @@
     var btnPausa = byId('btn-jogo-pausa');
     if (btnPausa) btnPausa.addEventListener('click', function () { if (estado === 'jogando') { estado = 'pausado'; btnPausa.textContent = 'Retomar'; } else if (estado === 'pausado') { estado = 'jogando'; btnPausa.textContent = 'Pausar'; } });
     document.querySelectorAll('[data-rota]').forEach(function (btn) { btn.addEventListener('click', function () { selecionarRota(parseInt(btn.getAttribute('data-rota'), 10)); }); });
-    var btnDisp = byId('btn-jogo-disparar'); if (btnDisp) btnDisp.addEventListener('click', dispararLaser);
+    var btnDisp = byId('btn-jogo-disparar'); if (btnDisp) btnDisp.addEventListener('click', function () { dispararLaser(false); });
     canvas.addEventListener('click', function (ev) {
       if (estado !== 'jogando') return;
-      var rect = canvas.getBoundingClientRect(), x = ev.clientX - rect.left, melhor = 0, dMin = Infinity;
+      var rect = canvas.getBoundingClientRect(), x = (ev.clientX - rect.left) * (W / (rect.width || W)), melhor = 0, dMin = Infinity;
       for (var i = 0; i < 3; i++) { var d = Math.abs(x - centroRotaX(i)); if (d < dMin) { dMin = d; melhor = i; } }
-      if (melhor === rotaSel) dispararLaser(); else selecionarRota(melhor);
+      if (melhor === rotaSel) dispararLaser(false); else selecionarRota(melhor);
     });
     document.addEventListener('keydown', function (ev) {
       if (estado !== 'jogando') return;

@@ -69,8 +69,8 @@
   var estado = {
     rodando: false, bloqueado: false, velocidade: 'normal', som: true,
     fila: [], idx: 0, pontos: 0, acertos: 0, streak: 0, vidas: VIDAS_MAX,
-    tempoRest: 25, timerId: null, rafId: null,
-    casaAtual: 0, dadoFace: 6, dadoAnim: 0
+    tempoRest: 25, timerId: null, proxTimeoutId: null, rafId: null,
+    casaAtual: 0, dadoFace: 6, dadoFinal: 2, dadoAnim: 0
   };
 
   var audioCtx = null;
@@ -202,7 +202,7 @@
 
     if (estado.dadoAnim > 0) {
       estado.dadoAnim--;
-      estado.dadoFace = 1 + (estado.dadoAnim % 6);
+      estado.dadoFace = estado.dadoAnim === 0 ? estado.dadoFinal : (1 + (estado.dadoAnim % 6));
     }
     desenharDado(ctx, 792, 175, estado.dadoFace);
 
@@ -240,7 +240,10 @@
     if (elTmp) elTmp.textContent = estado.rodando ? (estado.tempoRest + ' s') : '-- s';
   }
 
-  function pararTimer() { if (estado.timerId) { clearInterval(estado.timerId); estado.timerId = null; } }
+  function pararTimer() {
+    if (estado.timerId) { clearInterval(estado.timerId); estado.timerId = null; }
+    if (estado.proxTimeoutId) { clearTimeout(estado.proxTimeoutId); estado.proxTimeoutId = null; }
+  }
 
   function mostrarQuestao() {
     if (estado.idx >= TOTAL_JOGADAS || estado.vidas <= 0) { encerrarPartida(); return; }
@@ -295,6 +298,7 @@
       estado.pontos += 100 + estado.streak * 20 + estado.tempoRest * 4;
       estado.dadoAnim = 20;
       var avanco = 2;
+      estado.dadoFinal = avanco;
       estado.casaAtual = Math.min(CASAS.length - 1, estado.casaAtual + avanco);
       tocarSom('ok');
       if (elFb) { elFb.className = 'jogo-feedback ok'; elFb.innerHTML = '<strong>Dado rolado! Avançou no tabuleiro!</strong> ' + item.exp; }
@@ -307,7 +311,7 @@
     }
 
     atualizarHUD();
-    setTimeout(function () { estado.idx++; mostrarQuestao(); }, 1450);
+    estado.proxTimeoutId = setTimeout(function () { estado.proxTimeoutId = null; estado.idx++; mostrarQuestao(); }, 1450);
   }
 
   function renderizarTop5() {
@@ -362,6 +366,7 @@
         return;
       }
     }
+    pararTimer();
     tocarSom('ok');
     estado.rodando = true; estado.bloqueado = false;
     estado.fila = montarFila(); estado.idx = 0; estado.casaAtual = 0;

@@ -352,8 +352,16 @@
   /* =======================================================================
      MODO PROJETOR
      ======================================================================= */
-  function alternarModoProjetor() {
-    var ativo = document.body.classList.toggle('modo-projetor');
+  var estavaEmFullscreen = false;
+
+  function alternarModoProjetor(forcarEstado) {
+    var ativo;
+    if (typeof forcarEstado === 'boolean') {
+      document.body.classList.toggle('modo-projetor', forcarEstado);
+      ativo = forcarEstado;
+    } else {
+      ativo = document.body.classList.toggle('modo-projetor');
+    }
     var btn = byId('btn-projetor');
     var lbl = byId('lbl-projetor');
     if (ativo) {
@@ -370,6 +378,7 @@
       } catch (e) {}
       mostrarAviso('Modo Projetor ativado (tipografia ampliada para projeção).');
     } else {
+      estavaEmFullscreen = false;
       if (btn) {
         btn.classList.remove('ativo');
         btn.title = 'Amplia a tipografia e ativa tela cheia para projeção em sala';
@@ -384,6 +393,20 @@
     }
     document.dispatchEvent(new CustomEvent('cmat:projetor', { detail: { ativo: ativo } }));
   }
+
+  function aoMudarFullscreen() {
+    var emFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if (emFs) {
+      estavaEmFullscreen = true;
+    } else if (estavaEmFullscreen) {
+      estavaEmFullscreen = false;
+      if (document.body && document.body.classList.contains('modo-projetor')) {
+        alternarModoProjetor(false);
+      }
+    }
+  }
+  document.addEventListener('fullscreenchange', aoMudarFullscreen);
+  document.addEventListener('webkitfullscreenchange', aoMudarFullscreen);
 
   /* =======================================================================
      ABAS DO MÓDULO (SÍNTESE • LABORATÓRIO • EM SALA & TAREFA)
@@ -923,7 +946,154 @@
         fecharModalSenha();
         fecharModalInfo();
         fecharModalOrdem();
+        if (document.body.classList.contains('modo-slides-sintese')) {
+          alternarModoProjetor(false);
+        }
       }
     });
+
+    iniciarSlidesSintese();
   });
+
+  /* =======================================================================
+     MODO SLIDES PARA A ABA "1. SÍNTESE TEÓRICA" NO MODO PROJETOR (PILOTO)
+     ======================================================================= */
+  var SLIDES_PILOTO_GLOBAL = true;
+  var SLIDES_PILOTO_PAGINAS = ['9ano/livro-1/mod-01-02.html'];
+
+  /**
+   * Converte os cartões (.card) da aba Síntese Teórica em slides focados
+   * quando o Modo Projetor está ativo, sem mover nem clonar elementos do DOM.
+   */
+  function iniciarSlidesSintese() {
+    var pag = (document.body && document.body.getAttribute('data-pagina')) || '';
+    if (!SLIDES_PILOTO_GLOBAL && SLIDES_PILOTO_PAGINAS.indexOf(pag) === -1) return;
+
+    var painel = document.querySelector('.tab-panel[data-panel="sintese"]');
+    if (!painel) return;
+
+    var cards = Array.prototype.slice.call(painel.querySelectorAll('.card'));
+    if (!cards.length) return;
+
+    var indiceAtual = 0;
+    var pausadoManual = false;
+    var barra = null;
+
+    function garantirBarra() {
+      if (barra) return barra;
+      barra = document.createElement('div');
+      barra.id = 'barra-slides-sintese';
+      barra.className = 'barra-slides-sintese';
+      barra.setAttribute('role', 'region');
+      barra.setAttribute('aria-label', 'Navegação de slides da Síntese Teórica');
+
+      var dotsHtml = cards.map(function (_, i) {
+        return '<button type="button" class="slide-dot" data-slide-idx="' + i + '" aria-label="Ir para slide ' + (i + 1) + '"></button>';
+      }).join('');
+
+      barra.innerHTML =
+        '<div class="barra-slides-esq">' +
+          '<button type="button" id="btn-slide-ant" class="btn btn-outline btn-sm">← Anterior</button>' +
+          '<span id="lbl-slide-cont" class="slide-contador">Slide 1 / ' + cards.length + '</span>' +
+          '<div class="slide-dots">' + dotsHtml + '</div>' +
+          '<button type="button" id="btn-slide-prox" class="btn btn-blue btn-sm">Próximo →</button>' +
+        '</div>' +
+        '<div class="barra-slides-dir">' +
+          '<span class="slide-assinatura">CMAT • Prof. Pedro Ivo Brasil</span>' +
+          '<button type="button" id="btn-slide-sair-modo" class="btn btn-outline btn-sm" title="Ver todos os cartões contínuos sem sair do Modo Projetor">Página contínua</button>' +
+        '</div>';
+
+      document.body.appendChild(barra);
+
+      byId('btn-slide-ant').addEventListener('click', function () { irParaSlide(indiceAtual - 1); });
+      byId('btn-slide-prox').addEventListener('click', function () { irParaSlide(indiceAtual + 1); });
+      byId('btn-slide-sair-modo').addEventListener('click', function () {
+        pausadoManual = true;
+        sincronizarSlides();
+        mostrarAviso('Exibição contínua restaurada (clique no ícone de Projetor para alternar novamente).');
+      });
+      barra.querySelectorAll('.slide-dot').forEach(function (d) {
+        d.addEventListener('click', function () {
+          irParaSlide(parseInt(d.getAttribute('data-slide-idx'), 10));
+        });
+      });
+
+      return barra;
+    }
+
+    function irParaSlide(novo) {
+      if (novo < 0) novo = 0;
+      if (novo >= cards.length) novo = cards.length - 1;
+      indiceAtual = novo;
+
+      cards.forEach(function (c, i) {
+        c.classList.toggle('slide-ativo', i === indiceAtual);
+      });
+      document.body.classList.toggle('slides-ultimo', indiceAtual === cards.length - 1);
+
+      var lbl = byId('lbl-slide-cont');
+      if (lbl) lbl.textContent = 'Slide ' + (indiceAtual + 1) + ' / ' + cards.length;
+
+      var bAnt = byId('btn-slide-ant');
+      var bProx = byId('btn-slide-prox');
+      if (bAnt) bAnt.disabled = (indiceAtual === 0);
+      if (bProx) bProx.disabled = (indiceAtual === cards.length - 1);
+
+      if (barra) {
+        barra.querySelectorAll('.slide-dot').forEach(function (d, i) {
+          d.classList.toggle('ativo', i === indiceAtual);
+        });
+      }
+
+      if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sincronizarSlides() {
+      var projAtivo = document.body.classList.contains('modo-projetor');
+      var sinteseAtiva = painel.classList.contains('ativo');
+      var ligar = projAtivo && sinteseAtiva && !pausadoManual;
+
+      document.body.classList.toggle('modo-slides-sintese', ligar);
+      if (ligar) {
+        garantirBarra();
+        irParaSlide(indiceAtual);
+      } else {
+        document.body.classList.remove('slides-ultimo');
+        cards.forEach(function (c) { c.classList.remove('slide-ativo'); });
+      }
+    }
+
+    document.addEventListener('cmat:projetor', function (ev) {
+      if (ev && ev.detail && ev.detail.ativo) {
+        pausadoManual = false;
+        if (painel.classList.contains('ativo')) {
+          mostrarAviso('Modo Slides ativado! Use as setas ← → do teclado ou os botões abaixo.');
+        }
+      }
+      sincronizarSlides();
+    });
+
+    document.addEventListener('cmat:tabchange', function () {
+      sincronizarSlides();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!document.body.classList.contains('modo-slides-sintese')) return;
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        irParaSlide(indiceAtual + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        irParaSlide(indiceAtual - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        irParaSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        irParaSlide(cards.length - 1);
+      }
+    });
+  }
 })();

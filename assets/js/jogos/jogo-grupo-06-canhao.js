@@ -79,7 +79,7 @@
   var canvas, ctx, W = 760, H = 400;
   var estado = 'inicio', nivelVel = 2, somAtivo = true, audioCtx = null;
   var rodada = [], idxAtual = 0, vidas = 3, pontos = 0, acertos = 0, combo = 0;
-  var alvoSel = 1, angAtual = 45, tempoRestante = 18, tempoMax = 18, animTiro = 0;
+  var alvoSel = 1, angAtual = 45, tempoRestante = 18, tempoMax = 18, animTiro = 0, multEtapa = 1.25;
   var flashCor = null, flashTempo = 0, particulas = [], popups = [], ultimoTs = 0, tempoGlobal = 0;
 
   function byId(id) { return document.getElementById(id); }
@@ -132,7 +132,15 @@
       else { osc.type = 'sine'; osc.frequency.setValueAtTime(420, t); gain.gain.setValueAtTime(0.05, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08); osc.start(t); osc.stop(t + 0.09); }
     } catch (e) {}
   }
-  function posAlvo(idx) { return { x: W * 0.74, y: 82 + idx * 108 }; }
+  function larguraAlvo() { return Math.min(166, Math.floor(W * 0.34)); }
+  function alturaAlvo() { return Math.min(72, Math.max(54, Math.floor((H - 112) / 3))); }
+  function posAlvo(idx) {
+    var aW = larguraAlvo(), aH = alturaAlvo();
+    var yTop = 34 + aH / 2;
+    var yBot = H - 60 - aH / 2;
+    var y = yTop + idx * ((yBot - yTop) / 2);
+    return { x: Math.min(W * 0.74, W - aW / 2 - 12), y: y };
+  }
   function selecionarAlvo(idx) {
     alvoSel = Math.max(0, Math.min(2, idx));
     document.querySelectorAll('[data-alvo]').forEach(function (b) { b.classList.toggle('ativa', parseInt(b.getAttribute('data-alvo'), 10) === alvoSel); });
@@ -159,40 +167,40 @@
     if (window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas && window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado) return;
     rodada = montarRodada(); idxAtual = 0; vidas = 3; pontos = 0; acertos = 0; combo = 0;
     alvoSel = 1; angAtual = 45;
-    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax;
+    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; multEtapa = VEL_CONFIG[nivelVel].mult;
     particulas = []; popups = []; flashCor = null; flashTempo = 0; estado = 'jogando';
     var ov = byId('jogo-overlay');
     if (ov) { ov.classList.add('oculto'); ov.style.display = 'none'; }
     var btnP = byId('btn-jogo-pausa'); if (btnP) btnP.textContent = 'Pausar';
     selecionarAlvo(1); atualizarHUD(); atualizarMissao();
   }
-  function dispararCanhao() {
+  function dispararCanhao(porTempo) {
     if (estado !== 'jogando') return;
     var q = rodada[idxAtual]; if (!q) return;
     estado = 'disparando'; animTiro = 0;
-    var acertou = (alvoSel === q.correta), pa = posAlvo(alvoSel);
+    var esgotado = (porTempo === true);
+    var acertou = !esgotado && (alvoSel === q.correta), pa = posAlvo(alvoSel);
     var fracT = tempoMax > 0 ? Math.max(0, Math.min(1, tempoRestante / tempoMax)) : 0;
     if (acertou) {
       acertos += 1; combo += 1;
       var base = q.nivel === 1 ? 100 : (q.nivel === 2 ? 140 : 180);
-      var cfgV = VEL_CONFIG[nivelVel];
       var bonusReflexo = Math.round(fracT * 120);
-      var ganho = Math.round((base + (combo - 1) * 20) * cfgV.mult) + bonusReflexo;
+      var ganho = Math.round((base + (combo - 1) * 20) * multEtapa) + bonusReflexo;
       pontos += ganho; flashCor = 'rgba(16, 185, 129, 0.22)'; flashTempo = 0.45;
       tocarSom('acerto'); criarParticulas(pa.x, pa.y, '#34d399');
       popups.push({ x: pa.x, y: pa.y - 24, txt: '+' + ganho + ' pts' + (bonusReflexo > 25 ? ' (⚡+' + bonusReflexo + ')' : ''), cor: '#34d399', vida: 1.35 });
     } else {
       vidas -= 1; combo = 0; flashCor = 'rgba(239, 68, 68, 0.25)'; flashTempo = 0.5;
       tocarSom('erro'); criarParticulas(pa.x, pa.y, '#f87171');
-      popups.push({ x: pa.x, y: pa.y - 24, txt: 'Errou o alvo!', cor: '#f87171', vida: 1.35 });
-      if (window.CMAT && window.CMAT.mostrarAviso) window.CMAT.mostrarAviso('Dica: ' + q.explicacao.replace(/<[^>]+>/g, ''));
+      popups.push({ x: pa.x, y: pa.y - 24, txt: esgotado ? 'Tempo esgotado!' : 'Errou o alvo!', cor: '#f87171', vida: 1.35 });
+      if (window.CMAT && window.CMAT.mostrarAviso) window.CMAT.mostrarAviso('Dica: ' + q.explicacao.replace(/<sup>2<\/sup>/gi, '²').replace(/<sup>3<\/sup>/gi, '³').replace(/<[^>]+>/g, ''));
     }
     atualizarHUD();
   }
   function avancarEtapa() {
     idxAtual += 1;
     if (vidas <= 0 || idxAtual >= rodada.length) { finalizarPartida(); return; }
-    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; estado = 'jogando';
+    tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; multEtapa = VEL_CONFIG[nivelVel].mult; estado = 'jogando';
     atualizarHUD(); atualizarMissao();
   }
   function finalizarPartida() {
@@ -297,7 +305,8 @@
     ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.2; ctx.strokeRect(28, 12, W - 56, 10);
 
     // Base do canhão à esquerda
-    var canX = 110, canY = H - 72;
+    var canX = Math.min(110, Math.floor(W * 0.16)), canY = H - 72;
+    var aW = larguraAlvo(), aH = alturaAlvo();
     ctx.fillStyle = '#0f172a'; ctx.fillRect(0, H - 52, W, 52);
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, H - 52); ctx.lineTo(W, H - 52); ctx.stroke();
@@ -317,7 +326,7 @@
     ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)'; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
     ctx.beginPath();
     ctx.moveTo(canX, canY);
-    ctx.quadraticCurveTo((canX + paSel.x) / 2, Math.min(canY, paSel.y) - 48, paSel.x - 84, paSel.y);
+    ctx.quadraticCurveTo((canX + paSel.x) / 2, Math.min(canY, paSel.y) - 48, paSel.x - aW / 2 - 2, paSel.y);
     ctx.stroke();
     ctx.restore();
 
@@ -351,7 +360,6 @@
 
     // 3 Alvos flutuantes à direita
     var qAtual = rodada[idxAtual];
-    var aW = 166, aH = 74;
     for (var i = 0; i < 3; i++) {
       var pa = posAlvo(i), ativo = (i === alvoSel), cor = CORES_ALVOS[i];
       if (ativo) {
@@ -388,7 +396,7 @@
     if (estado !== 'pausado') tempoGlobal += dt;
     if (estado === 'jogando') {
       tempoRestante -= dt;
-      if (tempoRestante <= 0) { tempoRestante = 0; dispararCanhao(); }
+      if (tempoRestante <= 0) { tempoRestante = 0; dispararCanhao(true); }
     } else if (estado === 'disparando') {
       animTiro += dt;
       if (animTiro >= 0.55) avancarEtapa();
@@ -425,12 +433,12 @@
     var btnPausa = byId('btn-jogo-pausa');
     if (btnPausa) btnPausa.addEventListener('click', function () { if (estado === 'jogando') { estado = 'pausado'; btnPausa.textContent = 'Retomar'; } else if (estado === 'pausado') { estado = 'jogando'; btnPausa.textContent = 'Pausar'; } });
     document.querySelectorAll('[data-alvo]').forEach(function (btn) { btn.addEventListener('click', function () { selecionarAlvo(parseInt(btn.getAttribute('data-alvo'), 10)); }); });
-    var btnDisp = byId('btn-jogo-disparar'); if (btnDisp) btnDisp.addEventListener('click', dispararCanhao);
+    var btnDisp = byId('btn-jogo-disparar'); if (btnDisp) btnDisp.addEventListener('click', function () { dispararCanhao(false); });
     canvas.addEventListener('click', function (ev) {
       if (estado !== 'jogando') return;
-      var rect = canvas.getBoundingClientRect(), y = ev.clientY - rect.top, melhor = 0, dMin = Infinity;
+      var rect = canvas.getBoundingClientRect(), y = (ev.clientY - rect.top) * (H / (rect.height || H)), melhor = 0, dMin = Infinity;
       for (var i = 0; i < 3; i++) { var d = Math.abs(y - posAlvo(i).y); if (d < dMin) { dMin = d; melhor = i; } }
-      if (melhor === alvoSel) dispararCanhao(); else selecionarAlvo(melhor);
+      if (melhor === alvoSel) dispararCanhao(false); else selecionarAlvo(melhor);
     });
     document.addEventListener('keydown', function (ev) {
       if (estado !== 'jogando') return;
