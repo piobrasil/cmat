@@ -443,6 +443,7 @@ def html_chrome_base(incluir_modal_senha: bool = False, url_k1: str = "#") -> st
 
 def gerar_html_bloco(livro, cap, bloco) -> str:
     base = "../../"
+    atividade_cod = f'9ef-l{livro["numero"]:02d}-{Path(bloco["arquivo"]).stem}'
     trilha = (
         f'<span>9º Ano</span><span>›</span>'
         f'<span>Livro {livro["numero"]}</span><span>›</span>'
@@ -566,7 +567,10 @@ def gerar_html_bloco(livro, cap, bloco) -> str:
                   <strong>Atenção:</strong> O sistema registra seu envio automaticamente sem exibir nota ou gabarito antecipadamente. A correção coletiva e a devolutiva acontecem juntas na aula seguinte.
                 </div>
               </div>
-              <button id="btn-registrar-tarefa" type="button" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <div style="display:flex; flex-direction:column; gap:0.55rem;">
+                <button id="btn-registrar-tarefa" type="button" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+                <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="{atividade_cod}">🔒 RESULTADOS DA TURMA</button>
+              </div>
             </div>
           </div>{bloco_continuidade}
         </div>
@@ -578,6 +582,8 @@ def gerar_html_bloco(livro, cap, bloco) -> str:
 
   <script src="{base}dados/estrutura-9ano.js"></script>
   <script src="{base}assets/js/cmat-core.js"></script>
+  <script src="{base}dados/resultados-endpoints.js"></script>
+  <script src="{base}assets/js/cmat-resultados.js"></script>
 </body>
 </html>
 """
