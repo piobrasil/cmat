@@ -10,6 +10,7 @@
   var estado = {
     autenticado: false,
     senhaUsada: '',
+    btnAtivo: null,
     dados: null,
     turmaSelecionada: 'Todas',
     revelarGabarito: false,
@@ -578,7 +579,7 @@
             '<li>Cadastre a URL gerada no arquivo <code>dados/resultados-endpoints.js</code> usando a chave <code>"' + escHtml(cod) + '"</code>.</li>' +
           '</ol>' +
           '<div class="res-raiox-aviso">' +
-            '<strong>Quer ver uma demonstração completa com turma simulada?</strong> Acesse o piloto nos <strong>Módulos 22 e 23 (Notação Científica)</strong> para visualizar os indicadores, Top 3 para corrigir em sala, gráficos por questão e Raio-X das alternativas.' +
+            '<strong>Quer ver uma demonstração completa com turma simulada?</strong> Acesse o botão amarelo <strong>EXEMPLO</strong> nos <strong>Módulos 1 e 2 (Razão)</strong> para visualizar os indicadores, Top 3 para corrigir em sala, gráficos por questão e Raio-X das alternativas.' +
           '</div>' +
         '</section>' +
       '</div>' +
@@ -611,7 +612,7 @@
     });
   }
 
-  function registrarEventosGlobais(btnResultados) {
+  function registrarEventosGlobais(botoesResultados) {
     garantirModaisNoDOM();
 
     var senhaFundo = document.getElementById('res-senha-fundo');
@@ -621,12 +622,15 @@
     var senhaCancelar = document.getElementById('res-senha-cancelar');
     var modalFundo = document.getElementById('res-modal-fundo');
 
-    btnResultados.addEventListener('click', function () {
-      if (estado.autenticado) {
-        abrirModalResultados(btnResultados);
-      } else {
-        abrirModalSenha();
-      }
+    botoesResultados.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        estado.btnAtivo = btn;
+        if (estado.autenticado) {
+          abrirModalResultados(btn);
+        } else {
+          abrirModalSenha();
+        }
+      });
     });
 
     if (senhaForm) {
@@ -637,7 +641,9 @@
           estado.autenticado = true;
           estado.senhaUsada = String(digitada || '').trim();
           fecharModalSenha();
-          abrirModalResultados(btnResultados);
+          if (estado.btnAtivo) {
+            abrirModalResultados(estado.btnAtivo);
+          }
         } else {
           if (senhaErro) senhaErro.style.display = 'block';
           if (senhaInput) {
@@ -710,8 +716,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var btnResultados = document.getElementById('btn-resultados-tarefa');
-    if (!btnResultados) return;
-    registrarEventosGlobais(btnResultados);
+    var lista = document.querySelectorAll('#btn-resultados-tarefa, [data-resultados-btn]');
+    if (!lista || !lista.length) return;
+    registrarEventosGlobais(Array.prototype.slice.call(lista));
   });
 })();
