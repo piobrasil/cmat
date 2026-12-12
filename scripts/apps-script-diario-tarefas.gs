@@ -938,14 +938,19 @@ function reconstruirFormulasResumo() {
   var dadosBase = [];
   var formulasResumo = [];
 
+  var locale = String(ss.getSpreadsheetLocale() || 'pt_BR').toLowerCase();
+  var sep = (locale.indexOf('en') === 0 || locale.indexOf('ja') === 0 || locale.indexOf('zh') === 0 || locale.indexOf('ko') === 0)
+    ? ','
+    : ';';
+
   for (var i = 0; i < baseAlunos.length; i++) {
     var linhaMatriz = i + 2;
     var linhaResumo = i + 5;
     var formulaEntregues = temTarefas
-      ? '=COUNTIF(' + ABA_ENTREGAS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + ', 1)'
+      ? '=COUNTIF(' + ABA_ENTREGAS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + sep + ' 1)'
       : '=0';
     var formulaMediaAc = temTarefas
-      ? '=IFERROR(AVERAGE(' + ABA_ACERTOS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + '), 0)'
+      ? '=IFERROR(AVERAGE(' + ABA_ACERTOS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + ')' + sep + ' 0)'
       : '=0';
 
     dadosBase.push([
@@ -956,9 +961,9 @@ function reconstruirFormulasResumo() {
     formulasResumo.push([
       formulaEntregues,
       '=$H$2',
-      '=IF(E' + linhaResumo + '>0, D' + linhaResumo + '/E' + linhaResumo + ', 0)',
+      '=IF(E' + linhaResumo + '>0' + sep + ' D' + linhaResumo + '/E' + linhaResumo + sep + ' 0)',
       formulaMediaAc,
-      '=ROUND((F' + linhaResumo + '*$B$2 + G' + linhaResumo + '*$D$2) * $F$2, 2)'
+      '=ROUND((F' + linhaResumo + '*$B$2 + G' + linhaResumo + '*$D$2) * $F$2' + sep + ' 2)'
     ]);
   }
 
