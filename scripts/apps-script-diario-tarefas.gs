@@ -90,7 +90,20 @@ function onOpen() {
     .addSeparator()
     .addItem('🔄 Sincronizar Módulo Selecionado (aba Config_Modulos)', 'sincronizarModuloSelecionado')
     .addItem('🧮 Atualizar Fórmulas do Resumo de Notas', 'reconstruirFormulasResumo')
+    .addSeparator()
+    .addItem('🧹 Zerar Dados de Teste (Limpar para 2027)', 'zerarDadosDeTeste')
     .addToUi();
+}
+
+function colunaParaLetra_(col) {
+  var temp;
+  var letra = '';
+  while (col > 0) {
+    temp = (col - 1) % 26;
+    letra = String.fromCharCode(temp + 65) + letra;
+    col = (col - temp - 1) / 26;
+  }
+  return letra;
 }
 
 function prepararEstruturaDiario() {
@@ -149,7 +162,7 @@ function garantirAbaResumo_(ss) {
     aba.getRange('F2').setValue(10).setNumberFormat('0.0').setBackground('#fef3c7').setFontWeight('bold');
 
     aba.getRange('G2').setValue('Tarefas Registradas:').setFontWeight('bold').setHorizontalAlignment('right');
-    aba.getRange('H2').setFormula('=MAX(0, COUNTA(' + ABA_ENTREGAS + '!D1:1))')
+    aba.getRange('H2').setValue(0)
       .setNumberFormat('0').setBackground('#e0f2fe').setFontWeight('bold');
 
     aba.getRange('A3:H3').merge()
@@ -169,10 +182,14 @@ function garantirAbaResumo_(ss) {
     aba.getRange(4, 1, 1, 8).setValues(cabecalho)
       .setBackground('#1e293b').setFontColor('#ffffff').setFontWeight('bold');
     aba.setFrozenRows(4);
-    aba.setColumnWidths(1, 1, 250);
-    aba.setColumnWidths(2, 1, 230);
-    aba.setColumnWidths(3, 1, 80);
-    aba.setColumnWidths(4, 5, 130);
+    aba.setColumnWidth(1, 250);
+    aba.setColumnWidth(2, 230);
+    aba.setColumnWidth(3, 120);
+    aba.setColumnWidth(4, 135);
+    aba.setColumnWidth(5, 135);
+    aba.setColumnWidth(6, 120);
+    aba.setColumnWidth(7, 160);
+    aba.setColumnWidth(8, 135);
   }
   return aba;
 }
@@ -889,15 +906,33 @@ function reconstruirFormulasResumo() {
   var ss = obterPlanilhaDiario_();
   var abaResumo = garantirAbaResumo_(ss);
   var abaEnt = garantirAbaMatriz_(ss, ABA_ENTREGAS, '');
-  garantirAbaMatriz_(ss, ABA_ACERTOS, '');
+  var abaAc = garantirAbaMatriz_(ss, ABA_ACERTOS, '');
   var mapaAlunos = carregarMapaAlunos_(ss);
 
   sincronizarLinhasBaseMatriz_(abaEnt, mapaAlunos.lista);
-  var abaAc = ss.getSheetByName(ABA_ACERTOS);
   sincronizarLinhasBaseMatriz_(abaAc, mapaAlunos.lista);
 
+  // Ajusta larguras para evitar recorte nos rótulos do topo
+  abaResumo.setColumnWidth(3, 120);
+  abaResumo.setColumnWidth(7, 160);
+
+  var ultimaColTarefas = Math.max(abaEnt.getLastColumn(), abaAc.getLastColumn());
+  var temTarefas = ultimaColTarefas >= 4;
+  var letraFim = temTarefas ? colunaParaLetra_(ultimaColTarefas) : 'D';
+
+  if (temTarefas) {
+    abaResumo.getRange('H2').setFormula('=COUNTA(' + ABA_ENTREGAS + '!D1:' + letraFim + '1)');
+  } else {
+    abaResumo.getRange('H2').setValue(0);
+  }
+
   var lastEnt = abaEnt.getLastRow();
-  if (lastEnt < 2) return;
+  if (lastEnt < 2) {
+    if (abaResumo.getLastRow() > 4) {
+      abaResumo.getRange(5, 1, abaResumo.getLastRow() - 4, 8).clearContent();
+    }
+    return;
+  }
 
   var baseAlunos = abaEnt.getRange(2, 1, lastEnt - 1, 3).getValues();
   var linhasResumo = [];
@@ -905,14 +940,21 @@ function reconstruirFormulasResumo() {
   for (var i = 0; i < baseAlunos.length; i++) {
     var linhaMatriz = i + 2;
     var linhaResumo = i + 5;
+    var formulaEntregues = temTarefas
+      ? '=COUNTIF(' + ABA_ENTREGAS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + ', 1)'
+      : 0;
+    var formulaMediaAc = temTarefas
+      ? '=IFERROR(AVERAGE(' + ABA_ACERTOS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + '), 0)'
+      : 0;
+
     linhasResumo.push([
       baseAlunos[i][0],
       baseAlunos[i][1],
       baseAlunos[i][2],
-      '=COUNTIF(' + ABA_ENTREGAS + '!D' + linhaMatriz + ':' + linhaMatriz + ', 1)',
+      formulaEntregues,
       '=$H$2',
       '=IF(E' + linhaResumo + '>0, D' + linhaResumo + '/E' + linhaResumo + ', 0)',
-      '=IFERROR(AVERAGE(' + ABA_ACERTOS + '!D' + linhaMatriz + ':' + linhaMatriz + '), 0)',
+      formulaMediaAc,
       '=ROUND((F' + linhaResumo + '*$B$2 + G' + linhaResumo + '*$D$2) * $F$2, 2)'
     ]);
   }
@@ -926,6 +968,86 @@ function reconstruirFormulasResumo() {
   abaResumo.getRange(5, 4, linhasResumo.length, 2).setNumberFormat('0');
   abaResumo.getRange(5, 6, linhasResumo.length, 2).setNumberFormat('0.0%');
   abaResumo.getRange(5, 8, linhasResumo.length, 1).setNumberFormat('0.00').setFontWeight('bold');
+}
+
+function zerarDadosDeTeste() {
+  try {
+    var ui = SpreadsheetApp.getUi();
+    var resp = ui.alert(
+      'Zerar Dados de Teste (Preparar para 2027)',
+      'Esta ação vai limpar:\n' +
+      '• As respostas de teste dentro dos Formulários que foram sincronizados;\n' +
+      '• Todas as colunas/linhas de teste em Entregas, Acertos_Pct, Historico_Envios, Cortes_Turmas e Resumo_Notas;\n' +
+      '• Alunos adicionados automaticamente durante os testes.\n\n' +
+      'O mapeamento dos 93 formulários em Config_Modulos será MANTIDO intacto.\nDeseja continuar?',
+      ui.ButtonSet.YES_NO
+    );
+    if (resp !== ui.Button.YES) return;
+  } catch (e) {}
+
+  var ss = obterPlanilhaDiario_();
+  var abaEnt = garantirAbaMatriz_(ss, ABA_ENTREGAS, '');
+  var abaAc = garantirAbaMatriz_(ss, ABA_ACERTOS, '');
+  var abaHist = garantirAbaHistorico_(ss);
+  var abaCortes = garantirAbaCortes_(ss);
+  var abaAlunos = garantirAbaAlunos_(ss);
+  var abaMod = garantirAbaModulos_(ss);
+
+  // 1. Apaga respostas de teste apenas nos formulários que tiveram sincronização registrada
+  var formsLimpos = 0;
+  var linhasMod = abaMod.getDataRange().getValues();
+  for (var i = 1; i < linhasMod.length; i++) {
+    var formId = String(linhasMod[i][3] || '').trim();
+    var ultimaSync = String(linhasMod[i][6] || '').trim();
+    if (formId && ultimaSync) {
+      try {
+        FormApp.openById(formId).deleteAllResponses();
+        formsLimpos += 1;
+      } catch (err) {}
+      abaMod.getRange(i + 1, 7).clearContent();
+    }
+  }
+
+  // 2. Limpa colunas de tarefas e linhas em Entregas e Acertos_Pct
+  [abaEnt, abaAc].forEach(function (aba) {
+    if (aba.getLastRow() > 1) {
+      aba.getRange(2, 1, aba.getLastRow() - 1, Math.max(3, aba.getLastColumn())).clearContent();
+    }
+    if (aba.getLastColumn() > 3) {
+      aba.deleteColumns(4, aba.getLastColumn() - 3);
+    }
+  });
+
+  // 3. Limpa Historico_Envios e Cortes_Turmas
+  if (abaHist.getLastRow() > 1) {
+    abaHist.getRange(2, 1, abaHist.getLastRow() - 1, 11).clearContent();
+  }
+  if (abaCortes.getLastRow() > 1) {
+    abaCortes.getRange(2, 1, abaCortes.getLastRow() - 1, 5).clearContent();
+  }
+
+  // 4. Remove apenas alunos inseridos automaticamente nos testes (preserva chamada oficial manual)
+  if (abaAlunos.getLastRow() > 1) {
+    var dadosAl = abaAlunos.getRange(2, 1, abaAlunos.getLastRow() - 1, 5).getValues();
+    var mantidos = dadosAl.filter(function (row) {
+      var temDado = String(row[0] || '').trim() || String(row[1] || '').trim();
+      var origem = String(row[4] || '').trim();
+      return temDado && origem !== 'Automático (Forms)';
+    });
+    abaAlunos.getRange(2, 1, abaAlunos.getLastRow() - 1, 5).clearContent();
+    if (mantidos.length > 0) {
+      abaAlunos.getRange(2, 1, mantidos.length, 5).setValues(mantidos);
+    }
+  }
+
+  reconstruirFormulasResumo();
+
+  notificar_(
+    'Planilha zerada com sucesso!',
+    'Formulários limpos: ' + formsLimpos + '\n' +
+    'Abas Entregas, Acertos_Pct, Historico_Envios, Cortes_Turmas e Resumo_Notas zeradas.\n' +
+    'Os 93 formulários em Config_Modulos foram mantidos intactos.'
+  );
 }
 
 function gravarNoDiario_(ss, configMod, entregas, mapaAlunos) {
