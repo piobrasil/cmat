@@ -11,12 +11,17 @@
     autenticado: false,
     senhaUsada: '',
     btnAtivo: null,
+    atividadeAtiva: '',
+    endpointAtivo: '',
     dados: null,
+    carregando: false,
+    avisoAcao: '',
     turmaSelecionada: 'Todas',
     revelarGabarito: false,
     mostrarParticipantes: false,
     ordenacao: 'ordem',
-    questaoSelecionada: null
+    questaoSelecionada: null,
+    cortesDemo: {}
   };
 
   function escHtml(valor) {
@@ -103,35 +108,118 @@
     if (fundo) fundo.classList.remove('aberto');
   }
 
+  function obterEndpointAtividade(btn, atividade) {
+    if (String(atividade || '').indexOf('exemplo-') === 0) {
+      return '';
+    }
+    var endpointMap = window.CMAT_RESULTADOS_ENDPOINTS || {};
+    var central = String(window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || '').trim();
+    return (btn.getAttribute('data-endpoint') || endpointMap[atividade] || central || '').trim();
+  }
+
+  function renderizarCarregando(tituloPagina, mensagem) {
+    var caixa = document.getElementById('res-modal-caixa');
+    if (!caixa) return;
+    caixa.innerHTML =
+      '<header class="res-topo">' +
+        '<div class="res-topo-esq">' +
+          '<div class="res-topo-badges">' +
+            '<span class="res-kicker">Painel do Professor • Resultados da Tarefa</span>' +
+            '<span class="res-badge-modo live">Conectando...</span>' +
+          '</div>' +
+          '<h3 id="res-modal-titulo" class="res-titulo">' + escHtml(tituloPagina || 'Resultados da Atividade') + '</h3>' +
+          '<p class="res-fonte">Sincronizando respostas e Diário de Tarefas...</p>' +
+        '</div>' +
+        '<button id="res-fechar-x" type="button" class="res-btn-fechar-x" aria-label="Fechar painel de resultados">✕</button>' +
+      '</header>' +
+      '<div class="res-corpo">' +
+        '<section class="res-painel" style="text-align:center; padding:2.2rem 1.2rem;">' +
+          '<p style="margin:0; font-size:0.95rem; font-weight:700; color:var(--text-main);">⏳ ' + escHtml(mensagem || 'Consultando Google Forms e atualizando o Diário de Tarefas...') + '</p>' +
+          '<p style="margin:0.45rem 0 0; font-size:0.82rem; color:var(--text-sec);">Aguarde alguns instantes.</p>' +
+        '</section>' +
+      '</div>';
+  }
+
+  function renderizarErroConexao(atividade, tituloPagina, mensagemErro) {
+    var caixa = document.getElementById('res-modal-caixa');
+    if (!caixa) return;
+    caixa.innerHTML =
+      '<header class="res-topo">' +
+        '<div class="res-topo-esq">' +
+          '<div class="res-topo-badges">' +
+            '<span class="res-kicker">Painel do Professor • Resultados da Tarefa</span>' +
+            '<span class="res-badge-modo simulado">Erro de Conexão</span>' +
+          '</div>' +
+          '<h3 id="res-modal-titulo" class="res-titulo">' + escHtml(tituloPagina || 'Resultados da Atividade') + '</h3>' +
+          '<p class="res-fonte">Código da atividade: <code>' + escHtml(atividade) + '</code></p>' +
+        '</div>' +
+        '<button id="res-fechar-x" type="button" class="res-btn-fechar-x" aria-label="Fechar painel de resultados">✕</button>' +
+      '</header>' +
+      '<div class="res-corpo">' +
+        '<section class="res-painel">' +
+          '<h4 class="res-painel-titulo">Não foi possível consultar o Diário de Tarefas</h4>' +
+          '<p class="res-painel-sub" style="margin-top:0.35rem;">' + escHtml(mensagemErro || 'Verifique a conexão com a internet e se a URL do App da Web está publicada corretamente.') + '</p>' +
+          '<div style="margin-top:0.9rem; display:flex; gap:0.5rem;">' +
+            '<button id="res-btn-atualizar" type="button" class="res-toggle-btn ativo">🔄 Tentar novamente</button>' +
+          '</div>' +
+        '</section>' +
+      '</div>' +
+      '<footer class="res-rodape">' +
+        '<span class="res-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></span>' +
+        '<button id="res-btn-fechar-rodape" type="button" class="btn btn-outline">Fechar Painel</button>' +
+      '</footer>';
+  }
+
+  function chamarEndpointAtividade(endpoint, atividade, acao, turma, callback) {
+    var sep = endpoint.indexOf('?') === -1 ? '?' : '&';
+    var url = endpoint + sep +
+      'acao=' + encodeURIComponent(acao || 'consultar') +
+      '&atividade=' + encodeURIComponent(atividade) +
+      '&senha=' + encodeURIComponent(estado.senhaUsada || '');
+    if (turma && turma !== 'Todas') {
+      url += '&turma=' + encodeURIComponent(turma);
+    }
+
+    window.fetch(url)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        if (json && json.ok && Array.isArray(json.questoes) && Array.isArray(json.entregas)) {
+          callback(null, json);
+        } else {
+          callback(new Error((json && json.erro) ? json.erro : 'Resposta inválida do Apps Script.'), null);
+        }
+      })
+      .catch(function (err) {
+        callback(err || new Error('Falha de rede ao consultar o endpoint.'), null);
+      });
+  }
+
   function carregarDadosAtividade(btn, callback) {
     var atividade = btn.getAttribute('data-atividade') || '';
-    var endpointMap = window.CMAT_RESULTADOS_ENDPOINTS || {};
-    var endpoint = (btn.getAttribute('data-endpoint') || endpointMap[atividade] || '').trim();
+    var endpoint = obterEndpointAtividade(btn, atividade);
     var demoMap = window.CMAT_RESULTADOS_DEMO || {};
     var dadosLocais = demoMap[atividade] || null;
 
+    estado.atividadeAtiva = atividade;
+    estado.endpointAtivo = endpoint;
+
     if (endpoint) {
-      var sep = endpoint.indexOf('?') === -1 ? '?' : '&';
-      var url = endpoint + sep + 'atividade=' + encodeURIComponent(atividade) + '&senha=' + encodeURIComponent(estado.senhaUsada || '');
-      window.fetch(url)
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (json) {
-          if (json && json.ok && Array.isArray(json.questoes) && Array.isArray(json.entregas)) {
-            callback(json);
-          } else {
-            callback(dadosLocais);
-          }
-        })
-        .catch(function () {
-          callback(dadosLocais);
-        });
+      chamarEndpointAtividade(endpoint, atividade, 'consultar', '', function (err, json) {
+        if (!err && json) {
+          callback(null, json);
+        } else if (dadosLocais) {
+          callback(null, dadosLocais);
+        } else {
+          callback(err || new Error('Falha ao conectar.'), null);
+        }
+      });
       return;
     }
 
-    callback(dadosLocais);
+    callback(null, dadosLocais);
   }
 
   function calcularEstatisticas(dados, turmaSelecionada) {
@@ -150,11 +238,17 @@
     });
     ordemTurmas.sort();
 
-    var entregasFiltradas = turmaSelecionada === 'Todas'
+    var entregasFiltradasTodas = turmaSelecionada === 'Todas'
       ? todasEntregas
       : todasEntregas.filter(function (ent) {
           return (ent.turma || 'Sem turma') === turmaSelecionada;
         });
+
+    var entregasNoPrazo = entregasFiltradasTodas.filter(function (ent) {
+      return !ent.posCorrecao;
+    });
+    var totalPosCorrecao = entregasFiltradasTodas.length - entregasNoPrazo.length;
+    var entregasFiltradas = entregasNoPrazo;
 
     var totalParticipantes = entregasFiltradas.length;
 
@@ -229,19 +323,24 @@
     });
 
     var somaAcertosAlunos = 0;
-    var entregasComNota = entregasFiltradas.map(function (ent) {
+    var entregasComNota = entregasFiltradasTodas.map(function (ent) {
       var acertosAluno = 0;
       questoes.forEach(function (q) {
         if (ent.respostas && ent.respostas[q.id] === q.gabarito) {
           acertosAluno += 1;
         }
       });
-      somaAcertosAlunos += acertosAluno;
+      if (!ent.posCorrecao) {
+        somaAcertosAlunos += acertosAluno;
+      }
       var totalQ = questoes.length || 1;
       return {
         carimbo: ent.carimbo || '—',
         turma: ent.turma || '—',
         aluno: ent.aluno || 'Aluno',
+        email: ent.email || '',
+        totalEnvios: Number(ent.totalEnvios || 1),
+        posCorrecao: Boolean(ent.posCorrecao),
         acertos: acertosAluno,
         total: questoes.length,
         pct: Math.round((acertosAluno / totalQ) * 100)
@@ -265,6 +364,7 @@
     return {
       totalGeral: todasEntregas.length,
       totalParticipantes: totalParticipantes,
+      totalPosCorrecao: totalPosCorrecao,
       totalQuestoes: questoes.length,
       ordemTurmas: ordemTurmas,
       contagemPorTurma: contagemPorTurma,
@@ -301,13 +401,48 @@
 
     var badgeModo = dados.simulado
       ? '<span class="res-badge-modo simulado">Modo Simulação • Planilha Fictícia</span>'
-      : '<span class="res-badge-modo live">Dados ao Vivo • Google Planilhas</span>';
+      : '<span class="res-badge-modo live">Dados ao Vivo • Google Forms</span>';
+
+    var infoDiario = dados.diario || null;
+    var cortesAtuais = dados.simulado
+      ? (estado.cortesDemo[estado.atividadeAtiva] || {})
+      : ((infoDiario && infoDiario.cortes) ? infoDiario.cortes : {});
+
+    var badgeDiario = '';
+    if (!dados.simulado && infoDiario && infoDiario.sincronizado) {
+      badgeDiario = '<span class="res-badge-modo diario">✓ Diário atualizado' +
+        (infoDiario.sincronizadoEm ? (' • ' + escHtml(infoDiario.sincronizadoEm)) : '') +
+        '</span>';
+    } else if (dados.simulado) {
+      badgeDiario = '<span class="res-badge-modo diario">✓ Diário de Tarefas (Simulação)</span>';
+    }
+
+    var linkPlanilhaHtml = (!dados.simulado && infoDiario && infoDiario.planilhaUrl)
+      ? ' <a href="' + escHtml(infoDiario.planilhaUrl) + '" target="_blank" rel="noopener noreferrer" class="res-link-diario">📊 Abrir Diário</a>'
+      : '';
 
     var htmlPills = '<button type="button" class="res-pill ' + (estado.turmaSelecionada === 'Todas' ? 'ativo' : '') + '" data-res-turma="Todas">Todas (' + calc.totalGeral + ')</button>';
     calc.ordemTurmas.forEach(function (turma) {
       var ativo = estado.turmaSelecionada === turma ? ' ativo' : '';
-      htmlPills += '<button type="button" class="res-pill' + ativo + '" data-res-turma="' + escHtml(turma) + '">' + escHtml(turma) + ' (' + calc.contagemPorTurma[turma] + ')</button>';
+      var estaTravada = Boolean(cortesAtuais[turma] && cortesAtuais[turma].travada);
+      var iconeTrava = estaTravada ? '🔒 ' : '';
+      htmlPills += '<button type="button" class="res-pill' + ativo + (estaTravada ? ' travada' : '') + '" data-res-turma="' + escHtml(turma) + '">' + iconeTrava + escHtml(turma) + ' (' + calc.contagemPorTurma[turma] + ')</button>';
     });
+
+    var corteTurmaSel = estado.turmaSelecionada !== 'Todas' ? cortesAtuais[estado.turmaSelecionada] : null;
+    var turmaSelTravada = Boolean(corteTurmaSel && corteTurmaSel.travada);
+    var btnTravarHtml = '';
+    if (estado.turmaSelecionada === 'Todas') {
+      btnTravarHtml = '<button id="res-btn-travar" type="button" class="res-toggle-btn res-btn-trava" title="Selecione uma turma específica para consolidar e travar envios pós-correção">📌 Travar Turma</button>';
+    } else if (turmaSelTravada) {
+      btnTravarHtml = '<button id="res-btn-travar" type="button" class="res-toggle-btn res-btn-trava travada" title="Turma travada após correção. Clique para destravar.">🔒 ' + escHtml(estado.turmaSelecionada) + ' travada' + (corteTurmaSel.corteEm ? (' (' + escHtml(corteTurmaSel.corteEm.slice(-5)) + ')') : '') + '</button>';
+    } else {
+      btnTravarHtml = '<button id="res-btn-travar" type="button" class="res-toggle-btn res-btn-trava" title="Consolida as notas desta turma e marca envios futuros como pós-correção">📌 Travar ' + escHtml(estado.turmaSelecionada) + '</button>';
+    }
+
+    var btnAtualizarHtml = estado.endpointAtivo
+      ? '<button id="res-btn-atualizar" type="button" class="res-toggle-btn" title="Buscar novas respostas e sincronizar o Diário">🔄 Atualizar</button>'
+      : '';
 
     var htmlTop3 = calc.top3.map(function (q, i) {
       var ativa = qSelecionada && q.id === qSelecionada.id ? ' ativa' : '';
@@ -408,11 +543,18 @@
         return a.aluno.localeCompare(b.aluno);
       }).map(function (al) {
         var corPct = al.pct >= 75 ? 'txt-verde' : (al.pct < 50 ? 'txt-vermelho' : '');
+        var badgeStatus = al.posCorrecao
+          ? '<span class="res-status-tag pos">Pós-correção</span>'
+          : '<span class="res-status-tag ok">No prazo</span>';
+        var extraEnvios = al.totalEnvios > 1
+          ? '<div class="res-sub-envio">' + al.totalEnvios + ' envios • 1º considerado</div>'
+          : '';
         return (
-          '<tr>' +
-            '<td><strong>' + escHtml(al.aluno) + '</strong></td>' +
+          '<tr' + (al.posCorrecao ? ' class="res-row-pos"' : '') + '>' +
+            '<td><strong>' + escHtml(al.aluno) + '</strong>' + (al.email ? '<div class="res-sub-envio">' + escHtml(al.email) + '</div>' : '') + '</td>' +
             '<td>' + escHtml(al.turma) + '</td>' +
-            '<td>' + escHtml(al.carimbo) + '</td>' +
+            '<td>' + escHtml(al.carimbo) + extraEnvios + '</td>' +
+            '<td>' + badgeStatus + '</td>' +
             '<td>' + al.acertos + ' / ' + al.total + '</td>' +
             '<td class="' + corPct + '"><strong>' + al.pct + '%</strong></td>' +
           '</tr>'
@@ -423,13 +565,13 @@
         '<section class="res-painel res-alunos-sec">' +
           '<div class="res-painel-topo">' +
             '<div>' +
-              '<h4 class="res-painel-titulo">Lista Individual de Participantes (' + calc.totalParticipantes + ')</h4>' +
-              '<p class="res-painel-sub">Oculta por padrão para preservar a privacidade durante a projeção em sala.</p>' +
+              '<h4 class="res-painel-titulo">Lista Individual de Participantes (' + calc.entregasComNota.length + ')</h4>' +
+              '<p class="res-painel-sub">Oculta por padrão para preservar a privacidade durante a projeção em sala. Considera sempre o 1º envio do estudante.</p>' +
             '</div>' +
           '</div>' +
           '<div class="res-tabela-wrap">' +
             '<table class="res-tabela">' +
-              '<thead><tr><th>Estudante</th><th>Turma</th><th>Envio</th><th>Acertos</th><th>Aproveitamento</th></tr></thead>' +
+              '<thead><tr><th>Estudante</th><th>Turma</th><th>1º Envio</th><th>Status</th><th>Acertos</th><th>Aproveitamento</th></tr></thead>' +
               '<tbody>' + linhasAlunos + '</tbody>' +
             '</table>' +
           '</div>' +
@@ -441,15 +583,24 @@
     var maiorDifTxt = calc.maiorDificuldade ? (rotuloQuestao(calc.maiorDificuldade) + ' — ' + calc.maiorDificuldade.pctErro + '% erro') : '—';
     var maiorDifSub = calc.maiorDificuldade ? calc.maiorDificuldade.tema : '';
 
+    var avisoTopoHtml = estado.avisoAcao
+      ? '<div class="res-aviso-acao">' + escHtml(estado.avisoAcao) + '</div>'
+      : '';
+
+    var notaPosCorrecaoHtml = calc.totalPosCorrecao > 0
+      ? ' • ' + calc.totalPosCorrecao + ' pós-correção'
+      : '';
+
     caixa.innerHTML =
       '<header class="res-topo">' +
         '<div class="res-topo-esq">' +
           '<div class="res-topo-badges">' +
             '<span class="res-kicker">Painel do Professor • Resultados da Tarefa</span>' +
             badgeModo +
+            badgeDiario +
           '</div>' +
           '<h3 id="res-modal-titulo" class="res-titulo">' + escHtml(dados.titulo || 'Resultados da Atividade') + '</h3>' +
-          '<p class="res-fonte">' + escHtml(dados.fonte || '') + '</p>' +
+          '<p class="res-fonte">' + escHtml(dados.fonte || '') + linkPlanilhaHtml + '</p>' +
         '</div>' +
         '<button id="res-fechar-x" type="button" class="res-btn-fechar-x" aria-label="Fechar painel de resultados">✕</button>' +
       '</header>' +
@@ -460,6 +611,8 @@
           htmlPills +
         '</div>' +
         '<div class="res-acoes-grupo">' +
+          btnAtualizarHtml +
+          btnTravarHtml +
           '<button id="res-btn-gabarito" type="button" class="res-toggle-btn' + (estado.revelarGabarito ? ' ativo' : '') + '">' +
             (estado.revelarGabarito ? '🙈 Ocultar Gabarito' : '👁 Revelar Gabarito') +
           '</button>' +
@@ -469,12 +622,14 @@
         '</div>' +
       '</div>' +
 
+      avisoTopoHtml +
+
       '<div class="res-corpo">' +
         '<div class="res-kpis-grid">' +
           '<div class="res-kpi">' +
-            '<span class="res-kpi-label">Participantes</span>' +
+            '<span class="res-kpi-label">Participantes (No Prazo)</span>' +
             '<strong class="res-kpi-val">' + calc.totalParticipantes + ' <small>entregas</small></strong>' +
-            '<span class="res-kpi-sub">' + escHtml(estado.turmaSelecionada === 'Todas' ? (resumoTurmas || 'Turma única') : ('Filtro ativo: ' + estado.turmaSelecionada)) + '</span>' +
+            '<span class="res-kpi-sub">' + escHtml((estado.turmaSelecionada === 'Todas' ? (resumoTurmas || 'Turma única') : ('Filtro ativo: ' + estado.turmaSelecionada)) + notaPosCorrecaoHtml) + '</span>' +
           '</div>' +
           '<div class="res-kpi azul">' +
             '<span class="res-kpi-label">Média Geral de Acerto</span>' +
@@ -574,9 +729,9 @@
             '</div>' +
           '</div>' +
           '<ol style="margin:0.35rem 0 0.85rem 1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.86rem; color:var(--text-main); line-height:1.45;">' +
-            '<li>Abra a Planilha Google gerada pelo Formulário desta tarefa e clique em <strong>Extensões → Apps Script</strong>.</li>' +
-            '<li>Cole o modelo <code>scripts/apps-script-resultados.gs</code>, ajuste o gabarito das questões e clique em <strong>Implantar → App da Web</strong>.</li>' +
-            '<li>Cadastre a URL gerada no arquivo <code>dados/resultados-endpoints.js</code> usando a chave <code>"' + escHtml(cod) + '"</code>.</li>' +
+            '<li>Crie uma única Planilha Google <strong>CMAT — Diário de Tarefas 9º Ano</strong> e clique em <strong>Extensões → Apps Script</strong>.</li>' +
+            '<li>Cole o código de <code>scripts/apps-script-diario-tarefas.gs</code>, execute o menu <strong>📘 CMAT • Diário de Tarefas</strong> (Preparar Estrutura → Mapear os 93 Formulários → Ativar Coleta de E-mail) e implante 1 única vez como <strong>App da Web</strong>.</li>' +
+            '<li>Cole a URL gerada (<code>/exec</code>) em <code>CMAT_RESULTADOS_ENDPOINT_CENTRAL</code> no arquivo <code>dados/resultados-endpoints.js</code> — todos os 93 módulos passam a funcionar e alimentar o Diário automaticamente.</li>' +
           '</ol>' +
           '<div class="res-raiox-aviso">' +
             '<strong>Quer ver uma demonstração completa com turma simulada?</strong> Acesse o botão amarelo <strong>EXEMPLO</strong> nos <strong>Módulos 1 e 2 (Razão)</strong> para visualizar os indicadores, Top 3 para corrigir em sala, gráficos por questão e Raio-X das alternativas.' +
@@ -593,10 +748,24 @@
   function abrirModalResultados(btn) {
     garantirModaisNoDOM();
     var atividade = btn.getAttribute('data-atividade') || '';
+    var endpoint = obterEndpointAtividade(btn, atividade);
+    var tituloPagina = obterTituloPagina();
     var fundo = document.getElementById('res-modal-fundo');
-    carregarDadosAtividade(btn, function (dados) {
+
+    estado.avisoAcao = '';
+    if (endpoint) {
+      renderizarCarregando(tituloPagina, 'Consultando Google Forms e sincronizando o Diário de Tarefas...');
+      fundo.classList.add('aberto');
+    }
+
+    carregarDadosAtividade(btn, function (err, dados) {
+      if (err && !dados) {
+        renderizarErroConexao(atividade, tituloPagina, err.message);
+        fundo.classList.add('aberto');
+        return;
+      }
       if (!dados) {
-        renderizarModalSemPlanilha(atividade, obterTituloPagina());
+        renderizarModalSemPlanilha(atividade, tituloPagina);
         fundo.classList.add('aberto');
         return;
       }
@@ -610,6 +779,71 @@
       renderizarModalResultados();
       fundo.classList.add('aberto');
     });
+  }
+
+  function executarAcaoRemota(acao, turma, mensagemEspera) {
+    if (!estado.endpointAtivo || !estado.atividadeAtiva) return;
+    var tituloAtual = (estado.dados && estado.dados.titulo) ? estado.dados.titulo : obterTituloPagina();
+    renderizarCarregando(tituloAtual, mensagemEspera);
+    chamarEndpointAtividade(estado.endpointAtivo, estado.atividadeAtiva, acao, turma, function (err, json) {
+      if (err || !json) {
+        estado.avisoAcao = 'Não foi possível concluir a ação: ' + (err ? err.message : 'erro desconhecido.');
+        if (estado.dados) {
+          renderizarModalResultados();
+        } else {
+          renderizarErroConexao(estado.atividadeAtiva, tituloAtual, err ? err.message : '');
+        }
+        return;
+      }
+      estado.dados = json;
+      if (acao === 'travar') {
+        estado.avisoAcao = 'Turma ' + turma + ' consolidada e travada no Diário de Tarefas. Envios futuros desta turma serão marcados como pós-correção.';
+      } else if (acao === 'destravar') {
+        estado.avisoAcao = 'Turma ' + turma + ' destravada no Diário de Tarefas.';
+      } else {
+        estado.avisoAcao = 'Respostas recarregadas e Diário de Tarefas sincronizado com sucesso.';
+      }
+      renderizarModalResultados();
+    });
+  }
+
+  function alternarTravaTurma() {
+    var turma = estado.turmaSelecionada;
+    if (!turma || turma === 'Todas') {
+      estado.avisoAcao = 'Selecione primeiro uma turma específica (ex.: 9º1 ou 9º2) nos botões acima para consolidar e travar o horário de envio.';
+      renderizarModalResultados();
+      return;
+    }
+
+    if (estado.dados && estado.dados.simulado) {
+      if (!estado.cortesDemo[estado.atividadeAtiva]) {
+        estado.cortesDemo[estado.atividadeAtiva] = {};
+      }
+      var atual = estado.cortesDemo[estado.atividadeAtiva][turma];
+      var agora = new Date();
+      var hh = ('0' + agora.getHours()).slice(-2);
+      var mm = ('0' + agora.getMinutes()).slice(-2);
+      if (atual && atual.travada) {
+        estado.cortesDemo[estado.atividadeAtiva][turma] = { travada: false, corteEm: '' };
+        estado.avisoAcao = '[Simulação] Turma ' + turma + ' destravada.';
+      } else {
+        estado.cortesDemo[estado.atividadeAtiva][turma] = { travada: true, corteEm: hh + ':' + mm };
+        estado.avisoAcao = '[Simulação] Turma ' + turma + ' consolidada e travada às ' + hh + ':' + mm + '. No modo ao vivo, envios posteriores desta turma entram como "Pós-correção" no Diário.';
+      }
+      renderizarModalResultados();
+      return;
+    }
+
+    var cortes = (estado.dados && estado.dados.diario && estado.dados.diario.cortes) ? estado.dados.diario.cortes : {};
+    var jaTravada = Boolean(cortes[turma] && cortes[turma].travada);
+
+    if (jaTravada) {
+      if (!window.confirm('Destravar a turma ' + turma + ' no Diário de Tarefas?')) return;
+      executarAcaoRemota('destravar', turma, 'Destravando turma ' + turma + ' e reprocessando Diário...');
+    } else {
+      if (!window.confirm('Consolidar e travar a turma ' + turma + ' agora?\n\nAs notas atuais desta turma ficarão garantidas no Diário de Tarefas, e envios feitos depois deste horário serão marcados como "Pós-correção" (outras turmas continuam abertas normalmente).')) return;
+      executarAcaoRemota('travar', turma, 'Consolidando e travando turma ' + turma + ' no Diário de Tarefas...');
+    }
   }
 
   function registrarEventosGlobais(botoesResultados) {
@@ -678,7 +912,16 @@
         var turmaBtn = target.closest('[data-res-turma]');
         if (turmaBtn) {
           estado.turmaSelecionada = turmaBtn.getAttribute('data-res-turma') || 'Todas';
+          estado.avisoAcao = '';
           renderizarModalResultados();
+          return;
+        }
+        if (target.closest('#res-btn-atualizar')) {
+          executarAcaoRemota('consultar', '', 'Atualizando respostas e sincronizando o Diário de Tarefas...');
+          return;
+        }
+        if (target.closest('#res-btn-travar')) {
+          alternarTravaTurma();
           return;
         }
         var qBtn = target.closest('[data-res-qid]');

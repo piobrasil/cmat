@@ -1,10 +1,19 @@
 /* =========================================================================
    CMAT — Mapa Central de Endpoints (Google Apps Script) do Painel de Resultados
-   Para conectar uma planilha real de Google Forms a qualquer módulo, cole a
-   URL do App da Web (implantado com scripts/apps-script-resultados.gs) abaixo.
-   Exemplo:
-     "9ef-l02-mod-22-23": "https://script.google.com/macros/s/SEU_ID/exec",
+   -------------------------------------------------------------------------
+   MODO RECOMENDADO (1 único App da Web para todos os 93 módulos):
+   1. Crie a planilha "CMAT — Diário de Tarefas 9º Ano" no Google Drive.
+   2. Cole scripts/apps-script-diario-tarefas.gs em Extensões → Apps Script.
+   3. Implante uma única vez como App da Web e cole a URL (/exec) abaixo em
+      CMAT_RESULTADOS_ENDPOINT_CENTRAL.
+
+   Todas as páginas de módulos usarão essa URL automaticamente, exibindo os
+   resultados em sala e atualizando o Diário de Tarefas sem duplicação.
    ========================================================================= */
+window.CMAT_RESULTADOS_ENDPOINT_CENTRAL = window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || 'https://script.google.com/macros/s/AKfycbwjsc_BeS1AFuRkLXqDKbjS1Y7bKvA4mxzpvi0agyPv5g2yslQOjxcymSXCt4vehZ_V/exec';
+
+// Opcional: sobrescreva a URL de um módulo específico se algum dia precisar:
 window.CMAT_RESULTADOS_ENDPOINTS = window.CMAT_RESULTADOS_ENDPOINTS || {
-  // Cole aqui as URLs dos Apps Scripts por código de atividade:
+  // Exemplo de override individual:
+  // "9ef-l02-mod-22-23": "https://script.google.com/macros/s/OUTRO_ID/exec",
 };

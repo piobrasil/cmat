@@ -728,6 +728,24 @@ main {
   background-color: var(--green-hover);
 }
 
+.btn-amber {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.btn-amber:hover {
+  background-color: #b45309;
+}
+
+.btn-red {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-red:hover {
+  background-color: #b91c1c;
+}
+
 .btn-outline {
   background-color: var(--bg-card);
   color: var(--text-main);
@@ -1770,6 +1788,109 @@ a.nav-item {
 
 .gaveta-grupo.indisponivel summary {
   color: #94a3b8;
+}
+
+.gaveta-livro-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gaveta-cadeado-ico {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+/* ---------- Cadeado de Acesso dos Livros (Livros 2 a 9) ---------- */
+.livro-topo-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.livro-topo-badges .badges {
+  margin-bottom: 0;
+}
+
+.btn-cadeado-livro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-sec);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-cadeado-livro:hover {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.btn-cadeado-livro:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.btn-cadeado-livro.fechado {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+.btn-cadeado-livro.fechado:hover {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+.btn-cadeado-livro.aberto {
+  background-color: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.btn-cadeado-livro.aberto:hover {
+  background-color: #fef3c7;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+.livro-card.bloqueado {
+  background-color: #f8fafc;
+  border-color: var(--border);
+}
+
+.livro-card.bloqueado .card-title,
+.livro-card.bloqueado .cap-bloco-titulo,
+.livro-card.bloqueado .livro-meta-caps {
+  color: #94a3b8;
+}
+
+.cadeado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.cadeado-acoes-principais {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-left: auto;
 }
 
 .cap-bloco {
@@ -2871,6 +2992,24 @@ body.modo-projetor .btn-perfil-topo {
   border: 1px solid rgba(52, 211, 153, 0.45);
 }
 
+.res-badge-modo.diario {
+  background: rgba(59, 130, 246, 0.2);
+  color: #bfdbfe;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+}
+
+.res-link-diario {
+  display: inline-block;
+  margin-left: 0.45rem;
+  color: #93c5fd;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.res-link-diario:hover {
+  color: #ffffff;
+}
+
 .res-titulo {
   font-size: 1.2rem;
   font-weight: 800;
@@ -2972,6 +3111,71 @@ body.modo-projetor .btn-perfil-topo {
   background: var(--blue);
   border-color: var(--blue);
   color: #ffffff;
+}
+
+.res-pill.travada {
+  border-color: #f59e0b;
+}
+
+.res-btn-trava {
+  border-color: #d97706;
+  color: #92400e;
+  background: #fffbeb;
+}
+
+.res-btn-trava:hover {
+  border-color: #b45309;
+  color: #78350f;
+  background: #fef3c7;
+}
+
+.res-btn-trava.travada {
+  background: #065f46;
+  border-color: #065f46;
+  color: #ffffff;
+}
+
+.res-btn-trava.travada:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+.res-aviso-acao {
+  background: #eff6ff;
+  border-bottom: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.52rem 1.35rem;
+}
+
+.res-status-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+}
+
+.res-status-tag.ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.res-status-tag.pos {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.res-sub-envio {
+  font-size: 0.71rem;
+  color: var(--text-sec);
+  margin-top: 0.12rem;
+}
+
+.res-row-pos td {
+  opacity: 0.78;
 }
 
 .res-corpo {
