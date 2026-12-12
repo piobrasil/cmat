@@ -935,22 +935,25 @@ function reconstruirFormulasResumo() {
   }
 
   var baseAlunos = abaEnt.getRange(2, 1, lastEnt - 1, 3).getValues();
-  var linhasResumo = [];
+  var dadosBase = [];
+  var formulasResumo = [];
 
   for (var i = 0; i < baseAlunos.length; i++) {
     var linhaMatriz = i + 2;
     var linhaResumo = i + 5;
     var formulaEntregues = temTarefas
       ? '=COUNTIF(' + ABA_ENTREGAS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + ', 1)'
-      : 0;
+      : '=0';
     var formulaMediaAc = temTarefas
       ? '=IFERROR(AVERAGE(' + ABA_ACERTOS + '!D' + linhaMatriz + ':' + letraFim + linhaMatriz + '), 0)'
-      : 0;
+      : '=0';
 
-    linhasResumo.push([
+    dadosBase.push([
       baseAlunos[i][0],
       baseAlunos[i][1],
-      baseAlunos[i][2],
+      baseAlunos[i][2]
+    ]);
+    formulasResumo.push([
       formulaEntregues,
       '=$H$2',
       '=IF(E' + linhaResumo + '>0, D' + linhaResumo + '/E' + linhaResumo + ', 0)',
@@ -963,11 +966,11 @@ function reconstruirFormulasResumo() {
     abaResumo.getRange(5, 1, abaResumo.getLastRow() - 4, 8).clearContent();
   }
 
-  var range = abaResumo.getRange(5, 1, linhasResumo.length, 8);
-  range.setValues(linhasResumo);
-  abaResumo.getRange(5, 4, linhasResumo.length, 2).setNumberFormat('0');
-  abaResumo.getRange(5, 6, linhasResumo.length, 2).setNumberFormat('0.0%');
-  abaResumo.getRange(5, 8, linhasResumo.length, 1).setNumberFormat('0.00').setFontWeight('bold');
+  abaResumo.getRange(5, 1, dadosBase.length, 3).setValues(dadosBase);
+  abaResumo.getRange(5, 4, formulasResumo.length, 5).setFormulas(formulasResumo);
+  abaResumo.getRange(5, 4, formulasResumo.length, 2).setNumberFormat('0');
+  abaResumo.getRange(5, 6, formulasResumo.length, 2).setNumberFormat('0.0%');
+  abaResumo.getRange(5, 8, formulasResumo.length, 1).setNumberFormat('0.00').setFontWeight('bold');
 }
 
 function zerarDadosDeTeste() {
