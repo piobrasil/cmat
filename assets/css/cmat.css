@@ -690,6 +690,12 @@ main {
   border: 1px solid var(--green-border);
 }
 
+.badge-yellow {
+  background-color: #fef08a;
+  color: #854d0e;
+  border: 1px solid #eab308;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

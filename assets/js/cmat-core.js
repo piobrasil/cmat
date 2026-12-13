@@ -280,15 +280,18 @@
 
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
     var paginaAtual = document.body.getAttribute('data-pagina') || '';
+    var serie = document.body.getAttribute('data-serie') || '9ano';
+    var paginaInicio = (serie && serie !== '9ano') ? (serie + '/index.html') : 'index.html';
+    var rotuloAno = estrutura.ano || (serie === '8ano' ? '8º Ano' : (serie === '7ano' ? '7º Ano' : (serie === '6ano' ? '6º Ano' : '9º Ano')));
 
     var html = '';
 
     // Link rápido para a Página Inicial
-    var ativoInicio = (paginaAtual === 'index.html') ? ' ativo' : '';
+    var ativoInicio = (paginaAtual === paginaInicio) ? ' ativo' : '';
     html +=
-      '<a class="nav-item' + ativoInicio + '" href="' + base + 'index.html">' +
-        '<span class="nav-item-top">Início • Livros e Capítulos (9º Ano)</span>' +
-        '<span class="nav-item-sub">Visão geral dos capítulos e módulos do 9º Ano</span>' +
+      '<a class="nav-item' + ativoInicio + '" href="' + base + paginaInicio + '">' +
+        '<span class="nav-item-top">Início • Livros e Capítulos (' + rotuloAno + ')</span>' +
+        '<span class="nav-item-sub">Visão geral dos capítulos e módulos do ' + rotuloAno + '</span>' +
       '</a>' +
       '<div class="gaveta-separador"></div>';
 
@@ -310,7 +313,7 @@
 
       var liberado = livroEstaLiberado(livro.numero);
       var disponivel = temPronto && liberado;
-      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0 && disponivel)) ? ' open' : '';
+      var abertoAttr = (contemAtual || (paginaAtual === paginaInicio && idxLivro === 0 && disponivel)) ? ' open' : '';
       var rotuloGrupo = livro.rotulo_grupos || ('Grupo ' + livro.grupo_numero);
       var iconeCadeadoGaveta = !liberado
         ? '<svg class="gaveta-cadeado-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>'
@@ -392,7 +395,7 @@
 
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
     var paginaAtual = document.body.getAttribute('data-pagina') || '';
-    if (!paginaAtual || paginaAtual === 'index.html') return;
+    if (!paginaAtual || paginaAtual === 'index.html' || paginaAtual.slice(-11) === '/index.html') return;
 
     var sequencia = [];
     estrutura.livros.forEach(function (livro) {

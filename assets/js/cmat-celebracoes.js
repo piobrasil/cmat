@@ -12,7 +12,9 @@
     robo: 'robo_festa.png',
     coruja: 'coruja_festa.png',
     raposa: 'raposa_festa.png',
+    gato: 'gato_festa.png',
     dragao: 'dragao_festa.png',
+    fenix: 'fenix_festa.png',
     nave: 'nave_festa.png',
     lobo: 'lobo_festa.png'
   };
