@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Central de Matemática (8º Ano • Livros e Capítulos)</title>
+  <link rel="stylesheet" href="../assets/css/cmat.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+</head>
+<body data-base="../" data-serie="8ano" data-pagina="8ano/index.html">
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a href="index.html" class="brand-link" title="Início — CMAT 8º Ano">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>8º Ano</span><span>›</span><strong>Livros e Capítulos</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 8º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 8º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== ÁREA PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+      <section class="hero-inicio">
+        <div class="badges">
+          <span class="badge badge-blue">8º Ano • Ensino Fundamental</span>
+          <span class="badge badge-green">Livros 1 a 9 • Capítulos 1 a 22 • Módulos 1 a 180</span>
+        </div>
+        <h1 class="tela-titulo">CMAT — Central de Matemática</h1>
+        <p class="text-sec" style="margin-top:0.45rem; max-width:860px;">
+          Ambiente digital de estudo, laboratórios interativos e revisões do 8º Ano, idealizado e criado pelo <strong>Prof. Pedro Ivo Brasil</strong>. Estrutura oficial 2027 organizada por livros e capítulos, em construção progressiva por livro.
+        </p>
+        <nav class="badges" style="margin-top:0.85rem;" aria-label="Selecionar série da CMAT">
+          <a class="badge badge-green badge-link" href="../index.html" title="Voltar para CMAT — 9º Ano">← 9º Ano • Completo</a>
+          <span class="badge badge-blue" aria-current="page">8º Ano • Estrutura 2027</span>
+          <button type="button" class="badge badge-muted" style="cursor:pointer; border:none;" onclick="window.CMAT && window.CMAT.abrirModalInfo('Coleção 2027 • 7º Ano', '7º Ano — Matemática e Geometria', ['Em 2027, o 7º Ano passa a adotar a Coleção Infinito em 6 volumes por Eixos Temáticos, com Matemática (150 módulos) e Geometria (30 módulos) separadas.', 'O mapa curricular oficial já está estruturado e as páginas serão publicadas assim que os novos volumes do aluno estiverem disponíveis.'])">7º Ano • Coleção 2027</button>
+          <button type="button" class="badge badge-muted" style="cursor:pointer; border:none;" onclick="window.CMAT && window.CMAT.abrirModalInfo('Coleção 2027 • 6º Ano', '6º Ano — Matemática e Geometria', ['Em 2027, o 6º Ano passa a adotar a Coleção Infinito em 6 volumes por Eixos Temáticos, com Matemática (150 módulos) e Geometria (30 módulos) separadas.', 'O mapa curricular oficial já está estruturado e as páginas serão publicadas assim que os novos volumes do aluno estiverem disponíveis.'])">6º Ano • Coleção 2027</button>
+        </nav>
+      </section>
+
+      <section id="grade-livros" class="grid-3" aria-label="Livros e Capítulos do 8º Ano"></section>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL INFORMATIVO ==================== -->
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO FLUTUANTE ==================== -->
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <!-- ==================== RODAPÉ FIXO ==================== -->
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../dados/estrutura-8ano.js"></script>
+  <script src="../assets/js/cmat-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var estruturaAtual = null;
+
+      function montarGradeLivros(estrutura) {
+        var grade = document.getElementById('grade-livros');
+        if (!grade || !estrutura || !estrutura.livros) return;
+        estruturaAtual = estrutura;
+
+        var base = '../';
+        var html = '';
+        estrutura.livros.forEach(function (livro) {
+          var totalProntos = 0;
+          var totalModulos = 0;
+          var primeiroArquivo = '';
+          livro.capitulos.forEach(function (cap) {
+            cap.blocos.forEach(function (b) {
+              var qtdMod = (Array.isArray(b.modulos) && b.modulos.length) ? b.modulos.length : 1;
+              totalModulos += qtdMod;
+              if (b.status === 'pronto') {
+                totalProntos++;
+                if (!primeiroArquivo && b.arquivo) primeiroArquivo = b.arquivo;
+              }
+            });
+            if (cap.revisao && cap.revisao.status === 'pronto') {
+              totalProntos++;
+              if (!primeiroArquivo && cap.revisao.arquivo) primeiroArquivo = cap.revisao.arquivo;
+            }
+          });
+
+          var livroAtivo = totalProntos > 0;
+          var rotuloModulos = totalModulos + (totalModulos === 1 ? ' módulo' : ' módulos');
+          var rotuloGrupo = livro.rotulo_grupos || ('Grupo ' + livro.grupo_numero);
+          var rotuloCaps = livro.capitulos.length + (livro.capitulos.length === 1 ? ' capítulo' : ' capítulos');
+
+          var seloLivro = (livroAtivo && primeiroArquivo)
+            ? '<a class="badge badge-blue badge-link" href="' + base + primeiroArquivo + '">Livro ' + livro.numero + ' • ' + rotuloGrupo + '</a>'
+            : '<span class="badge badge-muted">Livro ' + livro.numero + ' • ' + rotuloGrupo + '</span>';
+
+          var seloModulos = totalModulos > 0
+            ? '<span class="badge ' + (livroAtivo ? 'badge-green' : 'badge-muted') + '">' + rotuloModulos + '</span>'
+            : '';
+
+          var tituloGrupo = (livroAtivo && primeiroArquivo)
+            ? '<a class="livro-titulo-link" href="' + base + primeiroArquivo + '">' + rotuloGrupo + ' — ' + livro.grupo_titulo + '</a>'
+            : (rotuloGrupo + ' — ' + livro.grupo_titulo);
+
+          html +=
+            '<article class="livro-card' + (livroAtivo ? '' : ' indisponivel') + '">' +
+              '<div>' +
+                '<div class="livro-topo-badges">' +
+                  '<div class="badges">' + seloLivro + seloModulos + '</div>' +
+                '</div>' +
+                '<h2 class="card-title" style="margin-bottom:0.2rem;">' + tituloGrupo + '</h2>' +
+                '<p class="text-sec livro-meta-caps" style="font-size:0.83rem;">' + rotuloCaps + '</p>' +
+              '</div>';
+
+          livro.capitulos.forEach(function (cap) {
+            html +=
+              '<div class="cap-bloco">' +
+                '<div class="cap-bloco-titulo">Capítulo ' + cap.numero + ' — ' + cap.titulo + '</div>' +
+                '<div class="lista-links-mod">';
+
+            cap.blocos.forEach(function (bloco) {
+              if (bloco.status === 'pronto' && bloco.arquivo) {
+                html +=
+                  '<a class="link-mod" href="' + base + bloco.arquivo + '">' +
+                    '<span><strong>' + bloco.trilha_modulos + '</strong> • ' + bloco.titulo + '</span>' +
+                  '</a>';
+              } else {
+                html +=
+                  '<a class="link-mod" style="opacity:0.78;" href="' + base + bloco.arquivo + '" title="Esqueleto estrutural (em construção)">' +
+                    '<span><strong>' + bloco.trilha_modulos + '</strong> • ' + bloco.titulo + '</span>' +
+                  '</a>';
+              }
+            });
+
+            if (cap.revisao) {
+              var rotuloRev = '★ Kahoot &amp; Revisão • Cap. ' + cap.numero;
+              html +=
+                '<a class="link-mod revisao" style="' + (cap.revisao.status === 'pronto' ? '' : 'opacity:0.78;') + '" href="' + base + cap.revisao.arquivo + '">' +
+                  '<span>' + rotuloRev + '</span>' +
+                '</a>';
+            }
+
+            html += '</div></div>';
+          });
+
+          html += '</article>';
+        });
+
+        grade.innerHTML = html;
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.CMAT_ESTRUTURA) {
+          montarGradeLivros(window.CMAT_ESTRUTURA);
+        } else if (typeof fetch === 'function') {
+          fetch('../dados/estrutura-8ano.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (dados) { if (dados) montarGradeLivros(dados); })
+            .catch(function () {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

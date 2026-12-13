@@ -475,8 +475,9 @@
       return;
     }
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    var serie = document.body.getAttribute('data-serie') || '9ano';
     if (typeof fetch === 'function') {
-      fetch(base + 'dados/estrutura-9ano.json')
+      fetch(base + 'dados/estrutura-' + serie + '.json')
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (dados) {
           if (dados) {
@@ -1303,6 +1304,8 @@
       if (!window.CMAT_EGGS) carregarScript(base + 'assets/js/cmat-easter-eggs.js');
       return;
     }
+    var serieEggs = document.body.getAttribute('data-serie') || '9ano';
+    if (serieEggs !== '9ano') return;
     carregarScript(base + 'dados/easter-eggs-9ano.js', function () {
       if (!window.CMAT_EGGS) carregarScript(base + 'assets/js/cmat-easter-eggs.js');
     });

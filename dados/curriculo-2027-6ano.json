@@ -1,0 +1,1271 @@
+{
+  "serie": "6º Ano",
+  "colecao": "Coleção Infinito 2027 (COC)",
+  "fonte_oficial": "Conteúdo Programático _ Anos Finais-MAT-2027.pdf",
+  "volumes": 6,
+  "componentes": {
+    "Matemática": {
+      "modulos_semana": 5,
+      "modulos_ano": 150,
+      "blocos": [
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Origens dos",
+          "modulos": "1 e 2",
+          "conteudo_bruto": "O sistema de numeração egípcio",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Origens dos números",
+          "modulos": "3 e 4",
+          "conteudo_bruto": "O sistema de numeração romano",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Origens dos números",
+          "modulos": "5",
+          "conteudo_bruto": "O nosso sistema de numeração: Indo– arábico",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Matemática",
+          "semana_letiva": "2",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Conjunto dos números naturais",
+          "modulos": "6 e 7",
+          "conteudo_bruto": "Conjunto dos números naturais",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Matemática",
+          "semana_letiva": "2",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Conjunto dos números naturais",
+          "modulos": "8 e 9",
+          "conteudo_bruto": "Partes do conjunto dos números naturais",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "6",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Potenciação",
+          "modulos": "30",
+          "conteudo_bruto": "A calculadora e as potências Potenciação Aproximação de números para múltiplos de potências de 10",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "7",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Raiz quadrada e igualdades",
+          "modulos": "31 e 32",
+          "conteudo_bruto": "Raiz quadrada Radiciação",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "7",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Raiz quadrada e igualdades",
+          "modulos": "33 e 34",
+          "conteudo_bruto": "Expressões com potências e raízes Expressões com raiz quadrada",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "7",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Raiz quadrada e igualdades",
+          "modulos": "35",
+          "conteudo_bruto": "Igualdades e operações Radiciação Propriedades da igualdade",
+          "habilidades_bncc": [
+            "EF06MA03"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "8",
+          "capitulo_numero": 8,
+          "capitulo_titulo": "Múltiplos e divisores",
+          "modulos": "36 e 37",
+          "conteudo_bruto": "Múltiplos Múltiplos Múltiplos e divisores de um número Semana Letiva Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais Operações (adição, subtração, multiplicação, divisão e potenciação)",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA06",
+            "EF06MA11",
+            "EF06MA14"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "8",
+          "capitulo_numero": 8,
+          "capitulo_titulo": "Múltiplos e divisores",
+          "modulos": "38 e 39",
+          "conteudo_bruto": "Divisores Divisores Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "8",
+          "capitulo_numero": 8,
+          "capitulo_titulo": "Múltiplos e divisores",
+          "modulos": "40",
+          "conteudo_bruto": "Par ou ímpar? Par ou ímpar? Fluxograma para determinar a paridade de um número natural",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA04"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "9",
+          "capitulo_numero": 9,
+          "capitulo_titulo": "Critérios de divisibilidade",
+          "modulos": "41 e 42",
+          "conteudo_bruto": "Critérios de divisibilidade por 2, 3, 4, 5, 6, 8, 9 e 10 Critérios de divisibilidade Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "9",
+          "capitulo_numero": 9,
+          "capitulo_titulo": "Critérios de divisibilidade",
+          "modulos": "43 e 44",
+          "conteudo_bruto": "Outros critérios de divisibilidade Critérios de divisibilidade Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Matemática",
+          "semana_letiva": "9",
+          "capitulo_numero": 9,
+          "capitulo_titulo": "Critérios de divisibilidade",
+          "modulos": "45",
+          "conteudo_bruto": "Situações-problema envolvendo múltiplos e divisores Situações-problema que envolvem múltiplos e divisores Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "10",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Os Fatores Primos e o Mínimo Múltiplo Comum (MMC)",
+          "modulos": "46 e 47",
+          "conteudo_bruto": "Números primos e compostos Números primos e compostos Números primos e compostos",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "10",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Os Fatores Primos e o Mínimo Múltiplo Comum (MMC)",
+          "modulos": "48 e 49",
+          "conteudo_bruto": "Decomposição em fatores primos Dispositivo vertical Números primos e compostos",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "10",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Os Fatores Primos e o Mínimo Múltiplo Comum (MMC)",
+          "modulos": "50",
+          "conteudo_bruto": "Quantos e quais são os divisores de um número natural? Determinar a quantidade de divisores Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "11",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Os Fatores Primos e o Mínimo Múltiplo Comum (MMC)",
+          "modulos": "51 e 52",
+          "conteudo_bruto": "Mínimo múltiplo comum (MMC) Mínimo múltiplo comum(mmc) Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "11",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Os Fatores Primos e o Mínimo Múltiplo Comum (MMC)",
+          "modulos": "53 e 54",
+          "conteudo_bruto": "Cálculo do MMC por decomposição simultânea Cálculo do mmc por decomposição simultânea Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "11",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Os Fatores Primos e o Mínimo Múltiplo Comum (MMC)",
+          "modulos": "55",
+          "conteudo_bruto": "Problemas que envolvem o MMC Problemas que envolvem o mmc Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "12",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Máximo Divisor Comum (MDC) e Propriedades Integradas",
+          "modulos": "56 e 57",
+          "conteudo_bruto": "Máximo divisor comum (MDC) Máximo divisor comum (mdc) Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "12",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Máximo Divisor Comum (MDC) e Propriedades Integradas",
+          "modulos": "58 e 59",
+          "conteudo_bruto": "Cálculo do MDC pelo algoritmo de Euclides Cálculo do mdc pelo algoritmo de Euclides Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "12",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Máximo Divisor Comum (MDC) e Propriedades Integradas",
+          "modulos": "60",
+          "conteudo_bruto": "Problemas que envolvem o MDC Problemas que envolvem o mdc Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Máximo Divisor Comum (MDC) e Propriedades Integradas",
+          "modulos": "61 e 62",
+          "conteudo_bruto": "Propriedades do MMC e do MDC Propriedades do mdc e do mmc Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Máximo Divisor Comum (MDC) e Propriedades Integradas",
+          "modulos": "63 e 64",
+          "conteudo_bruto": "Problemas envolvendo MMC e MDC Problemas que envolvem mmc e mdc",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Vida em movimento",
+          "componente": "Matemática",
+          "semana_letiva": "13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Máximo Divisor Comum (MDC) e Propriedades Integradas",
+          "modulos": "65",
+          "conteudo_bruto": "Números primos entre si Números primos entre si",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "14",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Médias e noções de Estatística",
+          "modulos": "66 e 67",
+          "conteudo_bruto": "Média aritmética Média aritmética",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "14",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Médias e noções de Estatística",
+          "modulos": "68 e 69",
+          "conteudo_bruto": "Média ponderada Média ponderada Semana Letiva Múltiplos e divisores de um número natural Múltiplos e divisores de um número natural Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA05",
+            "EF06MA06",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "14",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Médias e noções de Estatística",
+          "modulos": "70",
+          "conteudo_bruto": "A calculadora e sua memória A calculadora e sua memória Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "15",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Médias e noções de Estatística",
+          "modulos": "71 e 72",
+          "conteudo_bruto": "Coleta de dados e construção de tabelas Colhendo dados e montando tabelas Leitura e interpretação de tabelas e gráficos (de colunas ou barras simples ou múltiplas) referentes a variáveis categóricas e variáveis numéricas",
+          "habilidades_bncc": [
+            "EF06MA31",
+            "EF06MA32",
+            "EF06MA33"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "15",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Médias e noções de Estatística",
+          "modulos": "73 e 74",
+          "conteudo_bruto": "Gráficos de segmentos e de colunas Gráficos de segmentos e de colunas Leitura e interpretação de tabelas e gráficos (de colunas ou barras simples ou múltiplas) referentes a variáveis categóricas e variáveis numéricas",
+          "habilidades_bncc": [
+            "EF06MA31",
+            "EF06MA32",
+            "EF06MA33"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "15",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Médias e noções de Estatística",
+          "modulos": "75",
+          "conteudo_bruto": "Exercícios extras sobre gráficos de segmentos e barras Gráficos de segmentos e de colunas Leitura e interpretação de tabelas e gráficos (de colunas ou barras simples ou múltiplas) referentes a variáveis categóricas e variáveis numéricas",
+          "habilidades_bncc": [
+            "EF06MA31",
+            "EF06MA32",
+            "EF06MA33"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "16",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Gráficos e tipos de frações",
+          "modulos": "76 e 77",
+          "conteudo_bruto": "Gráfico de setores Gráfico de setores Coleta de dados, organização e registro",
+          "habilidades_bncc": [
+            "EF06MA31",
+            "EF06MA32",
+            "EF06MA33"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "16",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Gráficos e tipos de frações",
+          "modulos": "78 e 79",
+          "conteudo_bruto": "Gráficos pictóricos Gráficos pictóricos Construção de diferentes tipos de gráficos para representá-los e interpretação das informações",
+          "habilidades_bncc": [
+            "EF06MA31",
+            "EF06MA32",
+            "EF06MA33"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "16",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Gráficos e tipos de frações",
+          "modulos": "80",
+          "conteudo_bruto": "Fluxogramas Fluxogramas Diferentes tipos de representação de informações: gráficos e fluxogramas",
+          "habilidades_bncc": [
+            "EF06MA34"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Gráficos e tipos de frações",
+          "modulos": "81 e 82",
+          "conteudo_bruto": "Os números racionais absolutos: forma fracionária Números racionais absolutos na forma fracionária Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Gráficos e tipos de frações",
+          "modulos": "83 e 84",
+          "conteudo_bruto": "Tipos de fração: própria, imprópria e aparente Tipos de fração: própria, imprópria e aparente Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Entre formas e ideias",
+          "componente": "Matemática",
+          "semana_letiva": "17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Gráficos e tipos de frações",
+          "modulos": "85",
+          "conteudo_bruto": "Partilha de quantidade em partes desiguais Partilha de quantidade em partes desiguais Problemas que tratam da partição de um todo em duas partes desiguais, envolvendo razões entre as partes e entre uma das partes e o todo",
+          "habilidades_bncc": [
+            "EF06MA15"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "18",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "As frações",
+          "modulos": "86 e 87",
+          "conteudo_bruto": "Números mistos Números mistos Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "18",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "As frações",
+          "modulos": "88 e 89",
+          "conteudo_bruto": "Fração de quantidade Fração de quantidade Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA09"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "18",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "As frações",
+          "modulos": "90",
+          "conteudo_bruto": "Situações-problema envolvendo frações Situações-problema envolvendo frações Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA09"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "19",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "As frações",
+          "modulos": "91 e 92",
+          "conteudo_bruto": "Frações equivalentes e simplificação de fração",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "19",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "As frações",
+          "modulos": "93 e 94",
+          "conteudo_bruto": "Comparação de frações Comparação de frações",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "19",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "As frações",
+          "modulos": "95",
+          "conteudo_bruto": "Atividades sobre comparação de frações Comparação de frações Frações equivalentes e simplificação de fração Frações: significados (parte/todo, quociente), equivalência, comparação, Semana Letiva adição e subtração; cálculo da fração de um número natural; adição e subtração de frações Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA09"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "20",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Operações com frações",
+          "modulos": "96 e 97",
+          "conteudo_bruto": "Adição e subtração de frações Adição e subtração de frações Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA10",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "20",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Operações com frações",
+          "modulos": "98 e 99",
+          "conteudo_bruto": "Multiplicação de fração por um número natural e Multiplicação de frações Multiplicação envolvendo fração Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "20",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Operações com frações",
+          "modulos": "100",
+          "conteudo_bruto": "Divisões envolvendo fração Divisão envolvendo fração Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "21",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Operações com frações",
+          "modulos": "101 e 102",
+          "conteudo_bruto": "Expressões numéricas com frações Expressões numéricas com frações Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "21",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Operações com frações",
+          "modulos": "103 e 104",
+          "conteudo_bruto": "Situações-problema envolvendo frações Situações-problema envolvendo frações Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "21",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Operações com frações",
+          "modulos": "105",
+          "conteudo_bruto": "Frações: potência e raiz quadrada Potência e raiz envolvendo fração Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "22",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Porcentagem como fração",
+          "modulos": "106 e 107",
+          "conteudo_bruto": "A porcentagem como fração A porcentagem como fração Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA13"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "22",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Porcentagem como fração",
+          "modulos": "108 e 109",
+          "conteudo_bruto": "Resolução de problemas Resolução de problemas Cálculo de porcentagens por meio de estratégias diversas, sem fazer uso da “regra de três”",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA13"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "22",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Porcentagem como fração",
+          "modulos": "110",
+          "conteudo_bruto": "A porcentagem na estatística A porcentagem na estatística Cálculo de porcentagens por meio de estratégias diversas, sem fazer uso da “regra de três”",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA13",
+            "EF06MA32"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "23",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Os números decimais",
+          "modulos": "111 e 112",
+          "conteudo_bruto": "O surgimento de uma nova escrita numérica: os decimais O surgimento de uma nova escrita numérica: os decimais Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA08"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "23",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Os números decimais",
+          "modulos": "113 e 114",
+          "conteudo_bruto": "Escrita e leitura de números decimais Escrita e leitura de números decimais Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA08"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "23",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Os números decimais",
+          "modulos": "115",
+          "conteudo_bruto": "A comparação de números decimais A comparação de números decimais Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+          "habilidades_bncc": [
+            "EF06MA07",
+            "EF06MA08"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "24",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Os números decimais",
+          "modulos": "116 e 117",
+          "conteudo_bruto": "Adição e subtração de números decimais Adição e subtração de números decimais Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA10",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "24",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Os números decimais",
+          "modulos": "118 e 119",
+          "conteudo_bruto": "Multiplicação de decimal por natural e por decimal Multiplicação de decimal por natural e por decimal",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Matemática",
+          "semana_letiva": "24",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Os números decimais",
+          "modulos": "120",
+          "conteudo_bruto": "Porcentagem como número decimal Porcentagem como número decimal 121 e 122 Divisão de decimais Divisão de decimais 123 e 124 Expressões e problemas com decimais Expressões e problemas com decimais Operações (adição, subtração, multiplicação, divisão e potenciação) Semana Letiva com números racionais Cálculo de porcentagens por meio de estratégias diversas, sem fazer uso da “regra de três” Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "25",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Operações com números decimais e Probabilidade C",
+          "modulos": "5",
+          "conteudo_bruto": "",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA08",
+            "EF06MA10",
+            "EF06MA11",
+            "EF06MA13"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "25",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Operações com números decimais e Probabilidade",
+          "modulos": "125",
+          "conteudo_bruto": "Potência de números decimais Potência de números decimais Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+          "habilidades_bncc": [
+            "EF06MA03",
+            "EF06MA11"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "26",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Operações com números decimais e Probabilidade",
+          "modulos": "126 e 127",
+          "conteudo_bruto": "Probabilidade Probabilidade Cálculo de probabilidade como a razão entre o número de resultados favoráveis e o total de resultados possíveis em um espaço amostral equiprovável",
+          "habilidades_bncc": [
+            "EF06MA08",
+            "EF06MA09",
+            "EF06MA10",
+            "EF06MA30"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "26",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Operações com números decimais e Probabilidade",
+          "modulos": "128 e 129",
+          "conteudo_bruto": "Experimentos envolvendo cálculo de probabilidade Experimentos envolvendo cálculo de probabilidade Cálculo de probabilidade por meio de muitas repetições de um experimento (frequências de ocorrências e probabilidade frequentista)",
+          "habilidades_bncc": [
+            "EF06MA08",
+            "EF06MA09",
+            "EF06MA10",
+            "EF06MA30"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "26",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Operações com números decimais e Probabilidade",
+          "modulos": "130",
+          "conteudo_bruto": "Situações-problema envolvendo probabilidade Probabilidade Cálculo de probabilidade como a razão entre o número de resultados favoráveis e o total de resultados possíveis em um espaço amostral equiprovável",
+          "habilidades_bncc": [
+            "EF06MA08",
+            "EF06MA09",
+            "EF06MA10",
+            "EF06MA30"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "27",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Medidas de Comprimento e de Superfície",
+          "modulos": "131 e 132",
+          "conteudo_bruto": "O metro – Múltiplos e submúltiplos O metro Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA11",
+            "EF06MA24"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "27",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Medidas de Comprimento e de Superfície",
+          "modulos": "133 e 134",
+          "conteudo_bruto": "Perímetros Sobre o perímetro do quadrado e do retângulo Perímetro de um quadrado como grandeza proporcional à medida do lado",
+          "habilidades_bncc": [
+            "EF06MA24",
+            "EF06MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "27",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Medidas de Comprimento e de Superfície",
+          "modulos": "135",
+          "conteudo_bruto": "Outras unidades de medida de comprimento Outras unidades de medida de comprimento Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA11",
+            "EF06MA24"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "28",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Medidas de Comprimento e de Superfície",
+          "modulos": "136 e 137",
+          "conteudo_bruto": "O metro quadrado– Múltiplos e submúltiplos do metro quadrado O metro quadrado Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA24",
+            "EF06MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "28",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Medidas de Comprimento e de Superfície",
+          "modulos": "138 e 139",
+          "conteudo_bruto": "Área de figuras planas Medidas de superfície de figuras planas Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA24",
+            "EF06MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "28",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Medidas de Comprimento e de Superfície",
+          "modulos": "140",
+          "conteudo_bruto": "Outras unidades de medida de área Outras formas de medir superfície: medidas agrárias Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA11",
+            "EF06MA24"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "29",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Grandezas Físicas e Medidas do Cotidiano",
+          "modulos": "141 e 142",
+          "conteudo_bruto": "Medidas de volume Determinando volumes Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA11",
+            "EF06MA24"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "29",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Grandezas Físicas e Medidas do Cotidiano",
+          "modulos": "143 e 144",
+          "conteudo_bruto": "Medidas de capacidade Determinando capacidades Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA11",
+            "EF06MA24"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "29",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Grandezas Físicas e Medidas do Cotidiano",
+          "modulos": "145",
+          "conteudo_bruto": "Medindo a temperatura Medindo a temperatura Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+          "habilidades_bncc": [
+            "EF06MA11",
+            "EF06MA24"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Grandezas Físicas e Medidas do Cotidiano",
+          "modulos": "146 e 147",
+          "conteudo_bruto": "Unidades de medida de tempo",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Grandezas Físicas e Medidas do Cotidiano",
+          "modulos": "148 e 149",
+          "conteudo_bruto": "Medida de massa: o grama – Múltiplos e submúltiplos",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Matemática",
+          "semana_letiva": "30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Grandezas Físicas e Medidas do Cotidiano",
+          "modulos": "150",
+          "conteudo_bruto": "Problemas com medidas de massa Problemas sobre medidas envolvendo grandezas como comprimento, massa, Unidades de medida de tempo Medida de massa: o grama – Múltiplos e submúltiplos Problemas com medidas de massa Semana Letiva tempo, temperatura, área, capacidade e volume Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume gid=48056 8133#gid= ? gid=48056 8133#gid= ? 48056813 3&range= F2 48056813 3&range= F2 Competências gerais",
+          "habilidades_bncc": []
+        }
+      ]
+    },
+    "Geometria": {
+      "modulos_semana": 1,
+      "modulos_ano": 30,
+      "blocos": [
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Geometria",
+          "semana_letiva": "1",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Linhas e ângulos",
+          "modulos": "1",
+          "conteudo_bruto": "Elementos da geometria",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Geometria",
+          "semana_letiva": "2",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Linhas e ângulos",
+          "modulos": "2",
+          "conteudo_bruto": "Ângulos e perpendiculares",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Geometria",
+          "semana_letiva": "3",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Linhas e ângulos",
+          "modulos": "3",
+          "conteudo_bruto": "Medidas de ângulos – Uso do transferidor",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Geometria",
+          "semana_letiva": "4",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Linhas e ângulos",
+          "modulos": "4",
+          "conteudo_bruto": "Classificação dos ângulos",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "Origens e transformações do mundo",
+          "componente": "Geometria",
+          "semana_letiva": "5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Linhas e ângulos",
+          "modulos": "5",
+          "conteudo_bruto": "Situações-problema sobre ângulos",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Geometria",
+          "semana_letiva": "6",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Polígonos e triângulos",
+          "modulos": "6",
+          "conteudo_bruto": "Polígonos",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Transformações no tempo",
+          "componente": "Geometria",
+          "semana_letiva": "7",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Polígonos e triângulos",
+          "modulos": "7",
+          "conteudo_bruto": "Classificação dos polígonos Triângulos –",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Geometria",
+          "semana_letiva": "21",
+          "capitulo_numero": 5,
+          "capitulo_titulo": "Planificações e vistas",
+          "modulos": "21",
+          "conteudo_bruto": "Vistas de um objeto Vistas de um objeto",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Geometria",
+          "semana_letiva": "22",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Quadriláteros e circunferência",
+          "modulos": "22",
+          "conteudo_bruto": "Os quadriláteros Os quadriláteros Plantas baixas e vistas aéreas",
+          "habilidades_bncc": [
+            "EF06MA28"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Geometria",
+          "semana_letiva": "23",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Quadriláteros e circunferência",
+          "modulos": "23",
+          "conteudo_bruto": "Classificação dos trapézios Classificação dos trapézios Semana Letiva Polígonos: classificações quanto ao número de vértices, às medidas de lados e ângulos e ao paralelismo e perpendicularismo dos lados Polígonos: classificações quanto ao número de vértices, às medidas de lados e ângulos e ao paralelismo e perpendicularismo dos lados Polígonos: classificações quanto ao número de vértices, às medidas de lados e ângulos e ao paralelismo e perpendicularismo dos lados",
+          "habilidades_bncc": [
+            "EF06MA18",
+            "EF06MA20"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Ritmos e mudanças",
+          "componente": "Geometria",
+          "semana_letiva": "24",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Quadriláteros e circunferência",
+          "modulos": "24",
+          "conteudo_bruto": "Classificação dos paralelogramos Classificação dos paralelogramos",
+          "habilidades_bncc": [
+            "EF06MA18",
+            "EF06MA20"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Geometria",
+          "semana_letiva": "25",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Localização no plano, semelhança e mosaicos",
+          "modulos": "25",
+          "conteudo_bruto": "Circunferência e círculo Circunferência e círculo Polígonos: classificações quanto ao número de vértices, às medidas de lados e ângulos e ao paralelismo e perpendicularismo dos lados",
+          "habilidades_bncc": [
+            "EF06MA18",
+            "EF06MA20"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Geometria",
+          "semana_letiva": "26",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Localização no plano, semelhança e mosaicos",
+          "modulos": "26",
+          "conteudo_bruto": "Localizando pontos no plano Localizando pontos no plano Plano cartesiano: associação dos vértices de um polígono a pares ordenados",
+          "habilidades_bncc": [
+            "EF06MA16"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Geometria",
+          "semana_letiva": "27",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Localização no plano, semelhança e mosaicos",
+          "modulos": "27",
+          "conteudo_bruto": "Ampliação de figuras Ampliação de figuras Construção de figuras semelhantes: ampliação e redução de figuras planas em malhas quadriculadas",
+          "habilidades_bncc": [
+            "EF06MA16",
+            "EF06MA21"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Geometria",
+          "semana_letiva": "28",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Localização no plano, semelhança e mosaicos",
+          "modulos": "28",
+          "conteudo_bruto": "Redução de figuras Redução de figuras Construção de figuras semelhantes: ampliação e redução de figuras planas em malhas quadriculadas",
+          "habilidades_bncc": [
+            "EF06MA16",
+            "EF06MA21"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Geometria",
+          "semana_letiva": "29",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Localização no plano, semelhança e mosaicos",
+          "modulos": "29",
+          "conteudo_bruto": "Situações-problema envolvendo o plano e semelhanças Situações-problema envolvendo o plano e semelhanças Construção de figuras semelhantes: ampliação e redução de figuras planas em malhas quadriculadas",
+          "habilidades_bncc": [
+            "EF06MA16",
+            "EF06MA21",
+            "EF06MA23"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Novos caminhos e descobertas",
+          "componente": "Geometria",
+          "semana_letiva": "30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Localização no plano, semelhança e mosaicos",
+          "modulos": "30",
+          "conteudo_bruto": "Padrões geométricos planos Padrões geométricos planos Construção de figuras semelhantes: ampliação e redução de figuras planas em malhas quadriculadas",
+          "habilidades_bncc": [
+            "EF06MA21"
+          ]
+        }
+      ]
+    }
+  }
+}

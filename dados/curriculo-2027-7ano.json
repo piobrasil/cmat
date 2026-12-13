@@ -1,0 +1,1603 @@
+{
+  "serie": "7º Ano",
+  "colecao": "Coleção Infinito 2027 (COC)",
+  "fonte_oficial": "Conteúdo Programático _ Anos Finais-MAT-2027.pdf",
+  "volumes": 6,
+  "componentes": {
+    "Matemática": {
+      "modulos_semana": 5,
+      "modulos_ano": 150,
+      "blocos": [
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Números inteiros",
+          "modulos": "1 e 2",
+          "conteudo_bruto": "Conjunto dos números inteiros",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Números inteiros",
+          "modulos": "3 e 4",
+          "conteudo_bruto": "Números opostos e valor absoluto",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Números inteiros",
+          "modulos": "5",
+          "conteudo_bruto": "Comparação entre números inteiros",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Operações com números inteiros (I)",
+          "modulos": "6 e 7",
+          "conteudo_bruto": "Adição de números inteiros Adição de números inteiros Números inteiros e reta numérica Números opostos e valor absoluto Comparação entre números inteiros Números inteiros: usos, história, ordenação, associação com pontos da Semana Letiva reta numérica e operações Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04",
+            "EF07MA10"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Operações com números inteiros (I)",
+          "modulos": "8 e 9",
+          "conteudo_bruto": "Subtração de números inteiros Subtração de números inteiros Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Operações com números inteiros (I)",
+          "modulos": "10",
+          "conteudo_bruto": "Multiplicação de números inteiros Multiplicação de números inteiros Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Operações com números inteiros (II)",
+          "modulos": "11 e 12",
+          "conteudo_bruto": "Divisão de números inteiros Divisão de números inteiros Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Operações com números inteiros (II)",
+          "modulos": "13 e 14",
+          "conteudo_bruto": "Potenciação de números inteiros Potenciação de números inteiros Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Operações com números inteiros (II)",
+          "modulos": "15",
+          "conteudo_bruto": "Raiz quadrada de um número inteiro Raiz quadrada de um número inteiro Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Expressões, múltiplos e divisores",
+          "modulos": "16 e 17",
+          "conteudo_bruto": "Expressões numéricas Expressões numéricas Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA03",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Expressões, múltiplos e divisores",
+          "modulos": "18 e 19",
+          "conteudo_bruto": "Múltiplos e divisores Múltiplos e divisores Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF07MA01",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Expressões, múltiplos e divisores",
+          "modulos": "20",
+          "conteudo_bruto": "Números primos e decomposição Números primos e decomposição Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF07MA01",
+            "EF07MA04"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 5,
+          "capitulo_titulo": "MMC e MDC",
+          "modulos": "21 e 22",
+          "conteudo_bruto": "Mínimo Múltiplo Comum (MMC) Mínimo Múltiplo Comum (MMC) Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF07MA01",
+            "EF07MA04",
+            "EF07MA05"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 5,
+          "capitulo_titulo": "MMC e MDC",
+          "modulos": "23 e 24",
+          "conteudo_bruto": "Máximo Divisor Comum (MDC) Máximo Divisor Comum (MDC) Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF07MA01",
+            "EF07MA04",
+            "EF07MA05"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Matemática",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 5,
+          "capitulo_titulo": "MMC e MDC",
+          "modulos": "25",
+          "conteudo_bruto": "Situações-problema envolvendo MMC e MDC Situações-problema envolvendo MMC e MDC Múltiplos e divisores de um número natural",
+          "habilidades_bncc": [
+            "EF07MA01",
+            "EF07MA04",
+            "EF07MA05"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Números racionais (I)",
+          "modulos": "26 e 27",
+          "conteudo_bruto": "Introdução aos números racionais Introdução aos números racionais Fração e seus significados: como parte de inteiros, resultado da divisão, razão e operador",
+          "habilidades_bncc": [
+            "EF07MA08"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Números racionais (I)",
+          "modulos": "28 e 29",
+          "conteudo_bruto": "Adição e subtração de números racionais Adição e subtração de números racionais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Números racionais (I)",
+          "modulos": "30",
+          "conteudo_bruto": "Situações-problema com números racionais (I) Adição e subtração de números racionais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Números racionais (II)",
+          "modulos": "31 e 32",
+          "conteudo_bruto": "Multiplicação de números racionais Multiplicação de números racionais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Números racionais (II)",
+          "modulos": "33 e 34",
+          "conteudo_bruto": "Divisão de números racionais Divisão de números racionais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Números racionais (II)",
+          "modulos": "35",
+          "conteudo_bruto": "Situações-problema com números racionais (II)",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 8,
+          "capitulo_titulo": "Números racionais (III)",
+          "modulos": "36 e 37",
+          "conteudo_bruto": "Números racionais e fração de quantidade",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 8,
+          "capitulo_titulo": "Números racionais (III)",
+          "modulos": "38 e 39",
+          "conteudo_bruto": "Potenciação de números racionais Números racionais na representação fracionária e na decimal: usos, Multiplicação e divisão de números racionais Números racionais e fração de quantidade Potenciação de números racionais Semana Letiva ordenação e associação com pontos da reta numérica e operações Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 8,
+          "capitulo_titulo": "Números racionais (III)",
+          "modulos": "40",
+          "conteudo_bruto": "Potência com expoente inteiro negativo Potência com expoente inteiro negativo Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 9,
+          "capitulo_titulo": "Números racionais (IV)",
+          "modulos": "41 e 42",
+          "conteudo_bruto": "Notação científica Notação científica Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 9,
+          "capitulo_titulo": "Números racionais (IV)",
+          "modulos": "43 e 44",
+          "conteudo_bruto": "Radiciação de números racionais – Raiz quadrada Raiz quadrada de um número racional Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Matemática",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 9,
+          "capitulo_titulo": "Números racionais (IV)",
+          "modulos": "45",
+          "conteudo_bruto": "Expressões numéricas com números racionais Expressões numéricas com números racionais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Operações com Números Decimais",
+          "modulos": "46 e 47",
+          "conteudo_bruto": "Adição com números decimais Adição com números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Operações com Números Decimais",
+          "modulos": "48 e 49",
+          "conteudo_bruto": "Subtração com números decimais Subtração com números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Operações com Números Decimais",
+          "modulos": "50",
+          "conteudo_bruto": "Exercícios envolvendo adição e subtração Adição e subtração de números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA06",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Operações com Números Decimais",
+          "modulos": "51 e 52",
+          "conteudo_bruto": "Multiplicação com números decimais Multiplicação com números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Operações com Números Decimais",
+          "modulos": "53 e 54",
+          "conteudo_bruto": "Divisão com números decimais Divisão com números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 10,
+          "capitulo_titulo": "Operações com Números Decimais",
+          "modulos": "55",
+          "conteudo_bruto": "Exercícios envolvendo multiplicação e divisão Multiplicação e divisão de números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Dos Números Decimais à Linguagem Algébrica",
+          "modulos": "56 e 57",
+          "conteudo_bruto": "Situações-problema envolvendo números decimais Situações-problema envolvendo números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Dos Números Decimais à Linguagem Algébrica",
+          "modulos": "58 e 59",
+          "conteudo_bruto": "Expressões com números decimais Expressões com números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Dos Números Decimais à Linguagem Algébrica",
+          "modulos": "60",
+          "conteudo_bruto": "Revisão: números decimais Operações com números decimais Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+          "habilidades_bncc": [
+            "EF07MA11",
+            "EF07MA12"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Dos Números Decimais à Linguagem Algébrica",
+          "modulos": "61 e 62",
+          "conteudo_bruto": "A linguagem algébrica A linguagem algébrica",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Matemática",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 11,
+          "capitulo_titulo": "Dos Números Decimais à Linguagem Algébrica",
+          "modulos": "63 e 64",
+          "conteudo_bruto": "A igualdade A igualdade",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Fundamentos da Álgebra e Equações do 1º Grau Linguagem algébrica: variável e incógnita",
+          "modulos": "65",
+          "conteudo_bruto": "Igualdades e fórmulas matemáticas Igualdades e fórmulas matemáticas Linguagem algébrica: variável e 66 e 67 Cálculos com letras – termo algébrico Termo algébrico Linguagem algébrica: variável e Semana Letiva Linguagem algébrica: variável e incógnita incógnita incógnita",
+          "habilidades_bncc": [
+            "EF07MA13",
+            "EF07MA14",
+            "EF07MA15",
+            "EF07MA16"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Fundamentos da Álgebra e Equações do 1º Grau",
+          "modulos": "68 e 69",
+          "conteudo_bruto": "Igualdade e equação Igualdade e equação Linguagem algébrica: variável e incógnita",
+          "habilidades_bncc": [
+            "EF07MA13"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Fundamentos da Álgebra e Equações do 1º Grau",
+          "modulos": "70",
+          "conteudo_bruto": "Álgebra e o cálculo de área e volume Aplicação da álgebra em área e volume Linguagem algébrica: variável e incógnita",
+          "habilidades_bncc": [
+            "EF07MA13"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Fundamentos da Álgebra e Equações do 1º Grau",
+          "modulos": "71 e 72",
+          "conteudo_bruto": "Equação do 1º grau com uma incógnita Equação do 1º grau com uma incógnita Equações polinomiais do 1º grau",
+          "habilidades_bncc": [
+            "EF07MA18"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Fundamentos da Álgebra e Equações do 1º Grau",
+          "modulos": "73 e 74",
+          "conteudo_bruto": "Equações com frações Equações com frações Equações polinomiais do 1º grau",
+          "habilidades_bncc": [
+            "EF07MA18"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 12,
+          "capitulo_titulo": "Fundamentos da Álgebra e Equações do 1º Grau",
+          "modulos": "75",
+          "conteudo_bruto": "Situações-problema usando equações Situações-problema usando equações Equações polinomiais do 1º grau",
+          "habilidades_bncc": [
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Sistemas de Inequações do 1° Grau",
+          "modulos": "76 e 77",
+          "conteudo_bruto": "Equações do 1° Grau com duas incógnitas Equações do primeiro grau com duas incógnitas Equações polinomiais do 1º grau",
+          "habilidades_bncc": [
+            "EF07MA18"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Sistemas de Inequações do 1° Grau",
+          "modulos": "78 e 79",
+          "conteudo_bruto": "Sistema de equações Sistema de equações Equações polinomiais do 1º grau",
+          "habilidades_bncc": [
+            "EF07MA06",
+            "EF07MA07"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Sistemas de Inequações do 1° Grau",
+          "modulos": "80",
+          "conteudo_bruto": "Resolvendo problemas por meio de sistema de equações Resolvendo problemas por meio de sistema de equações Equações polinomiais do 1º grau",
+          "habilidades_bncc": [
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Sistemas de Inequações do 1° Grau",
+          "modulos": "81 e 82",
+          "conteudo_bruto": "Desigualdades Desigualdades Equivalência de expressões algébricas: identificação da regularidade de uma sequência numérica",
+          "habilidades_bncc": [
+            "EF07MA13"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Sistemas de Inequações do 1° Grau",
+          "modulos": "83 e 84",
+          "conteudo_bruto": "Resolução de inequações do 1° Grau com uma incógnita Inequações do primeiro grau com uma incógnita Equivalência de expressões algébricas: identificação da regularidade de uma sequência numérica",
+          "habilidades_bncc": [
+            "EF07MA18"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Matemática",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 13,
+          "capitulo_titulo": "Sistemas de Inequações do 1° Grau",
+          "modulos": "85",
+          "conteudo_bruto": "Situações-problema envolvendo inequações Inequações do primeiro grau com uma incógnita Equivalência de expressões algébricas: identificação da regularidade de uma sequência numérica",
+          "habilidades_bncc": [
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "Estudo das Razões e a Porcentagem",
+          "modulos": "86 e 87",
+          "conteudo_bruto": "Razão entre dois números Razão entre dois números Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "Estudo das Razões e a Porcentagem",
+          "modulos": "88 e 89",
+          "conteudo_bruto": "Razão entre duas grandezas de mesma espécie Razão entre duas grandezas de mesma espécie Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA33"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "Estudo das Razões e a Porcentagem",
+          "modulos": "90",
+          "conteudo_bruto": "Razão entre duas grandezas de espécies diferentes Razão entre duas grandezas de espécies diferentes Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "Estudo das Razões e a Porcentagem",
+          "modulos": "91 e 92",
+          "conteudo_bruto": "Razão escrita na forma percentual Razão escrita na forma percentual Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "Estudo das Razões e a Porcentagem",
+          "modulos": "93 e 94",
+          "conteudo_bruto": "Cálculo de porcentagem Cálculo de porcentagem Cálculo de porcentagens e de acréscimos e decréscimos simples",
+          "habilidades_bncc": [
+            "EF07MA02"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 14,
+          "capitulo_titulo": "Estudo das Razões e a Porcentagem",
+          "modulos": "95",
+          "conteudo_bruto": "Exercícios sobre razão Razão Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Proporções e os Números Proporcionais",
+          "modulos": "96 e 97",
+          "conteudo_bruto": "Proporção Proporção",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Proporções e os Números Proporcionais",
+          "modulos": "98 e 99",
+          "conteudo_bruto": "Propriedades das proporções (I) Proporção",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Proporções e os Números Proporcionais",
+          "modulos": "100",
+          "conteudo_bruto": "Propriedades das proporções (II) Proporção",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Proporções e os Números Proporcionais",
+          "modulos": "101 e 102",
+          "conteudo_bruto": "Proporção nos retângulos Proporção nos retângulos Problemas envolvendo grandezas diretamente proporcionais e grandezas Semana Letiva inversamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Proporções e os Números Proporcionais",
+          "modulos": "103 e 104",
+          "conteudo_bruto": "Números diretamente proporcionais Números diretamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 15,
+          "capitulo_titulo": "Proporções e os Números Proporcionais",
+          "modulos": "105",
+          "conteudo_bruto": "Números inversamente proporcionais Números inversamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Relações entre Grandezas e Regras de Três",
+          "modulos": "106 e 107",
+          "conteudo_bruto": "Grandezas diretamente proporcionais Grandezas diretamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Relações entre Grandezas e Regras de Três",
+          "modulos": "108 e 109",
+          "conteudo_bruto": "Grandezas inversamente proporcionais Grandezas inversamente proporcionais Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Relações entre Grandezas e Regras de Três",
+          "modulos": "110",
+          "conteudo_bruto": "Situações-problema sobre proporção Situações-problema sobre proporção Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Relações entre Grandezas e Regras de Três",
+          "modulos": "111 e 112",
+          "conteudo_bruto": "Regra de três simples Regra de três simples Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA07",
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Relações entre Grandezas e Regras de Três",
+          "modulos": "113 e 114",
+          "conteudo_bruto": "Regra de três composta Regra de três composta Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 16,
+          "capitulo_titulo": "Relações entre Grandezas e Regras de Três",
+          "modulos": "115",
+          "conteudo_bruto": "Problemas envolvendo proporções Problemas envolvendo proporções Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+          "habilidades_bncc": [
+            "EF07MA08",
+            "EF07MA09",
+            "EF07MA17"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Porcentagem e juros simples",
+          "modulos": "116 e 117",
+          "conteudo_bruto": "Porcentagem e juros Porcentagem e juros simples Cálculo de porcentagens e de acréscimos e decréscimos simples",
+          "habilidades_bncc": [
+            "EF07MA02"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Porcentagem e juros",
+          "modulos": "118 e 119",
+          "conteudo_bruto": "Juros compostos Juros compostos Cálculo de porcentagens e de acréscimos e decréscimos simples",
+          "habilidades_bncc": [
+            "EF07MA02"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 17,
+          "capitulo_titulo": "Porcentagem e juros",
+          "modulos": "120",
+          "conteudo_bruto": "Porcentagem: acréscimos e decréscimos Porcentagem: acréscimos e decréscimos Cálculo de porcentagens e de acréscimos e decréscimos simples",
+          "habilidades_bncc": [
+            "EF07MA02",
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Medidas: perímetro, área, volume e capacidade",
+          "modulos": "121 e 122",
+          "conteudo_bruto": "Perímetro e área de um retângulo Perímetro e área de um retângulo Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29",
+            "EF07MA31",
+            "EF07MA32"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Medidas: perímetro, área, volume e capacidade",
+          "modulos": "123 e 124",
+          "conteudo_bruto": "Área do paralelogramo e do trapézio Área do paralelogramo e do trapézio Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29",
+            "EF07MA31",
+            "EF07MA32"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Matemática",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Medidas: perímetro, área, volume e capacidade",
+          "modulos": "125",
+          "conteudo_bruto": "Área do triângulo e do losango Área do triângulo e do losango Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29",
+            "EF07MA31",
+            "EF07MA32"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Medidas: perímetro, área, volume e capacidade",
+          "modulos": "126 e 127",
+          "conteudo_bruto": "Volume Volume Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29",
+            "EF07MA30"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Medidas: perímetro, área, volume e capacidade",
+          "modulos": "128 e 129",
+          "conteudo_bruto": "Situações-problema envolvendo volume Situações-problema envolvendo volume Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA06",
+            "EF07MA29",
+            "EF07MA30"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 18,
+          "capitulo_titulo": "Medidas: perímetro, área, volume e capacidade",
+          "modulos": "130",
+          "conteudo_bruto": "Volume e capacidade Volume e capacidade Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29",
+            "EF07MA30"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Probabilidade e Estatística",
+          "modulos": "131 e 132",
+          "conteudo_bruto": "Probabilidade – introdução Probabilidade",
+          "habilidades_bncc": [
+            "EF07MA34"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Probabilidade e Estatística",
+          "modulos": "133 e 134",
+          "conteudo_bruto": "Experimentos envolvendo probabilidade Probabilidade",
+          "habilidades_bncc": [
+            "EF07MA34"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Probabilidade e Estatística",
+          "modulos": "135",
+          "conteudo_bruto": "Situações-problema envolvendo probabilidade Probabilidade",
+          "habilidades_bncc": [
+            "EF07MA06"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Probabilidade e Estatística",
+          "modulos": "136 e 137",
+          "conteudo_bruto": "Estatística: noções gerais e amostras Estatística",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Probabilidade e Estatística",
+          "modulos": "138 e 139",
+          "conteudo_bruto": "Gráfico de setores Gráfico de setores Experimentos aleatórios: espaço amostral e estimativa de probabilidade Semana Letiva por meio de frequência de ocorrências Experimentos aleatórios: espaço amostral e estimativa de probabilidade por meio de frequência de ocorrências Experimentos aleatórios: espaço amostral e estimativa de probabilidade por meio de frequência de ocorrências Pesquisa amostral e pesquisa censitária",
+          "habilidades_bncc": [
+            "EF07MA36",
+            "EF07MA37"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 19,
+          "capitulo_titulo": "Probabilidade e Estatística",
+          "modulos": "140",
+          "conteudo_bruto": "Aplicação de pesquisa Pesquisa Planejamento de pesquisa, coleta e organização dos dados, construção de tabelas e gráficos e interpretação das informações",
+          "habilidades_bncc": [
+            "EF07MA36"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Análise Gráfica e Medidas Estatísticas",
+          "modulos": "141 e 142",
+          "conteudo_bruto": "Gráfico de barras e colunas Gráfico de barras e colunas Planejamento de pesquisa, coleta e organização dos dados, construção de tabelas e gráficos e interpretação das informações",
+          "habilidades_bncc": [
+            "EF07MA36",
+            "EF07MA37"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Análise Gráfica e Medidas Estatísticas",
+          "modulos": "143 e 144",
+          "conteudo_bruto": "Gráfico de linhas Gráfico de linhas Planejamento de pesquisa, coleta e organização dos dados, construção de tabelas e gráficos e interpretação das informações",
+          "habilidades_bncc": [
+            "EF07MA36",
+            "EF07MA37"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Análise Gráfica e Medidas Estatísticas",
+          "modulos": "145",
+          "conteudo_bruto": "Comparações de gráficos Comparações de gráficos Planejamento de pesquisa, coleta e organização dos dados, construção de tabelas e gráficos e interpretação das informações",
+          "habilidades_bncc": [
+            "EF07MA36",
+            "EF07MA37"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Análise Gráfica e Medidas Estatísticas",
+          "modulos": "146 e 147",
+          "conteudo_bruto": "Média aritmética e média ponderada Média aritmética e média ponderada Estatística: média e amplitude de um conjunto de dados",
+          "habilidades_bncc": [
+            "EF07MA35"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Análise Gráfica e Medidas Estatísticas",
+          "modulos": "148 e 149",
+          "conteudo_bruto": "Mediana e moda Mediana e moda Estatística: média e amplitude de um conjunto de dados",
+          "habilidades_bncc": [
+            "EF07MA35"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Matemática",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 20,
+          "capitulo_titulo": "Análise Gráfica e Medidas Estatísticas",
+          "modulos": "150",
+          "conteudo_bruto": "Amplitude de dados Amplitude de dados Estatística: média e amplitude de um conjunto de dados",
+          "habilidades_bncc": [
+            "EF07MA35"
+          ]
+        }
+      ]
+    },
+    "Geometria": {
+      "modulos_semana": 1,
+      "modulos_ano": 30,
+      "blocos": [
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Geometria",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Simetria e movimento",
+          "modulos": "1",
+          "conteudo_bruto": "Eixos de simetria Eixos de simetria",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Geometria",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Simetria e movimento",
+          "modulos": "2",
+          "conteudo_bruto": "O plano cartesiano e simetria em relação à origem",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Geometria",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Simetria e movimento",
+          "modulos": "3",
+          "conteudo_bruto": "Simetria em relação aos eixos Transformações geométricas de polígonos no plano cartesiano: O plano cartesiano e simetria em relação à origem Semana Letiva multiplicação das coordenadas por um número inteiro e obtenção de simétricos em relação aos eixos e à origem Transformações geométricas de polígonos no plano cartesiano: multiplicação das coordenadas por um número inteiro e obtenção de simétricos em relação aos eixos e à origem Transformações geométricas de polígonos no plano cartesiano: Simetria em relação aos eixos multiplicação das coordenadas por um número inteiro e obtenção de simétricos em relação aos eixos e à origem",
+          "habilidades_bncc": [
+            "EF07MA20"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Geometria",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Simetria e movimento",
+          "modulos": "4",
+          "conteudo_bruto": "Ampliação e redução Ampliação e redução Transformações geométricas de polígonos no plano cartesiano: multiplicação das coordenadas por um número inteiro e obtenção de simétricos em relação aos eixos e à origem",
+          "habilidades_bncc": [
+            "EF07MA19",
+            "EF07MA21"
+          ]
+        },
+        {
+          "livro": 1,
+          "eixo_tematico": "O ser humano e o mundo",
+          "componente": "Geometria",
+          "semana_letiva": "1 a 5",
+          "capitulo_numero": 1,
+          "capitulo_titulo": "Simetria e movimento",
+          "modulos": "5",
+          "conteudo_bruto": "COMBINAÇÃO DE SIMETRIA Combinação de simetrias e transformações Transformações geométricas de polígonos no plano cartesiano: multiplicação das coordenadas por um número inteiro e obtenção de simétricos em relação aos eixos e à origem",
+          "habilidades_bncc": [
+            "EF07MA07",
+            "EF07MA19",
+            "EF07MA20",
+            "EF07MA21"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Geometria",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Simetria e transformações",
+          "modulos": "6",
+          "conteudo_bruto": "Simetrias de translação Simetrias de translação Simetrias de translação, rotação e reflexão",
+          "habilidades_bncc": [
+            "EF07MA20",
+            "EF07MA21"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Geometria",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Simetria e transformações",
+          "modulos": "7",
+          "conteudo_bruto": "Simetrias de rotação Simetrias de rotação Simetrias de translação, rotação e reflexão",
+          "habilidades_bncc": [
+            "EF07MA20",
+            "EF07MA21"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Geometria",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Simetria e transformações",
+          "modulos": "8",
+          "conteudo_bruto": "Simetrias de reflexão Simetrias de reflexão Simetrias de translação, rotação e reflexão",
+          "habilidades_bncc": [
+            "EF07MA20",
+            "EF07MA21"
+          ]
+        },
+        {
+          "livro": 2,
+          "eixo_tematico": "Diversidade em foco",
+          "componente": "Geometria",
+          "semana_letiva": "6 a 9",
+          "capitulo_numero": 2,
+          "capitulo_titulo": "Simetria e transformações",
+          "modulos": "9",
+          "conteudo_bruto": "Combinação de transformações Combinação de transformações Simetrias de translação, rotação e reflexão",
+          "habilidades_bncc": [
+            "EF07MA07",
+            "EF07MA20",
+            "EF07MA21"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Geometria",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Ângulos: construções",
+          "modulos": "10",
+          "conteudo_bruto": "Ângulo Ângulo Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Geometria",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Ângulos: construções",
+          "modulos": "11",
+          "conteudo_bruto": "Bissetriz Bissetriz Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Geometria",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Ângulos: construções",
+          "modulos": "12",
+          "conteudo_bruto": "Construção de ângulos congruentes com compasso Construção de ângulos congruentes com compasso Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 3,
+          "eixo_tematico": "Mundos conectados",
+          "componente": "Geometria",
+          "semana_letiva": "10 a 13",
+          "capitulo_numero": 3,
+          "capitulo_titulo": "Ângulos: construções",
+          "modulos": "13",
+          "conteudo_bruto": "Ângulos adjacentes, consecutivos e opostos pelo vértice Ângulos adjacentes, consecutivos e opostos pelo vértice Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Geometria",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Ângulos: construções e mudança de base",
+          "modulos": "14",
+          "conteudo_bruto": "Ângulos complementares e ângulos suplementares Ângulos complementares e ângulos suplementares Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Geometria",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Ângulos: construções e mudança de base",
+          "modulos": "15",
+          "conteudo_bruto": "Ângulos em retas paralelas cortadas por uma transversal Ângulos em retas paralelas cortadas por transversal Relações entre os ângulos formados por retas paralelas intersectadas por uma transversal",
+          "habilidades_bncc": [
+            "EF07MA23",
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Geometria",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Ângulos: construções e mudança de base",
+          "modulos": "16",
+          "conteudo_bruto": "Situações-problema envolvendo ângulos Situações-problema envolvendo ângulos Relações entre os ângulos formados por retas paralelas intersectadas por uma transversal",
+          "habilidades_bncc": [
+            "EF07MA23",
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 4,
+          "eixo_tematico": "Construções e expansões",
+          "componente": "Geometria",
+          "semana_letiva": "14 a 17",
+          "capitulo_numero": 4,
+          "capitulo_titulo": "Ângulos: construções e mudança de base",
+          "modulos": "17",
+          "conteudo_bruto": "Ângulo: mudança de base Ângulo: mudança de base Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Geometria",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 5,
+          "capitulo_titulo": "Operações com ângulos e medidas de tempo",
+          "modulos": "18",
+          "conteudo_bruto": "Adição e subtração de ângulos Adição e subtração de ângulos Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Geometria",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 5,
+          "capitulo_titulo": "Operações com ângulos e medidas de tempo",
+          "modulos": "19",
+          "conteudo_bruto": "Multiplicação e divisão de ângulo Multiplicação e divisão de ângulo Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Geometria",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Triângulos",
+          "modulos": "22",
+          "conteudo_bruto": "Triângulos - Introdução Triângulos",
+          "habilidades_bncc": []
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Geometria",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Triângulos",
+          "modulos": "23",
+          "conteudo_bruto": "20 Unidades de medida de tempo Unidades de medida de tempo Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA25",
+            "EF07MA27",
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 5,
+          "eixo_tematico": "Entre redes e relações",
+          "componente": "Geometria",
+          "semana_letiva": "18 a 24",
+          "capitulo_numero": 6,
+          "capitulo_titulo": "Triângulos",
+          "modulos": "24",
+          "conteudo_bruto": "Propriedade das medidas dos ângulos de um triângulo e Condição de existência de triângulo Propriedade das medidas dos ângulos de um triângulo / Condição de existência de triângulo Triângulos: construção, condição de existência e soma das medidas dos ângulos internos",
+          "habilidades_bncc": [
+            "EF07MA24",
+            "EF07MA27",
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Geometria",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Quadriláteros, polígonos e circunferências",
+          "modulos": "25",
+          "conteudo_bruto": "Propriedades dos ângulos em polígonos I Propriedades dos ângulos em polígonos Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA26",
+            "EF07MA28"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Geometria",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Quadriláteros, polígonos e circunferências",
+          "modulos": "26",
+          "conteudo_bruto": "Propriedades dos ângulos em polígonos II Propriedades dos ângulos em polígonos Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Geometria",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Quadriláteros, polígonos e circunferências",
+          "modulos": "27",
+          "conteudo_bruto": "Quadriláteros especiais I Quadriláteros especiais Polígonos regulares: quadrado e triângulo equilátero",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Geometria",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Quadriláteros, polígonos e circunferências",
+          "modulos": "28",
+          "conteudo_bruto": "Quadriláteros especiais II Quadriláteros especiais Problemas envolvendo medições",
+          "habilidades_bncc": [
+            "EF07MA29"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Geometria",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Quadriláteros, polígonos e circunferências",
+          "modulos": "29",
+          "conteudo_bruto": "Circunferência e seu perímetro Circunferência e seu perímetro A circunferência como lugar geométrico",
+          "habilidades_bncc": [
+            "EF07MA22",
+            "EF07MA33"
+          ]
+        },
+        {
+          "livro": 6,
+          "eixo_tematico": "Cenários de transformação",
+          "componente": "Geometria",
+          "semana_letiva": "25 a 30",
+          "capitulo_numero": 7,
+          "capitulo_titulo": "Quadriláteros, polígonos e circunferências",
+          "modulos": "30",
+          "conteudo_bruto": "Construção de circunferências e composições artísticas Construção de circunferências e composições artísticas A circunferência como lugar geométrico",
+          "habilidades_bncc": [
+            "EF07MA22",
+            "EF07MA33"
+          ]
+        }
+      ]
+    }
+  }
+}
