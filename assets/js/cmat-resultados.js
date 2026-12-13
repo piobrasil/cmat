@@ -385,6 +385,25 @@
     if (!dados || !caixa) return;
 
     var calc = calcularEstatisticas(dados, estado.turmaSelecionada);
+    // Contexto 2 (Mascote Lobo): celebração coletiva quando a turma atinge desempenho de destaque
+    estado.loboCelebrado = estado.loboCelebrado || {};
+    var chaveCelLobo = String(estado.atividadeAtiva || '') + '|' + String(estado.turmaSelecionada || 'Todas');
+    if (calc.totalParticipantes >= 5 && calc.mediaAcertoPct >= 75 && !estado.loboCelebrado[chaveCelLobo]) {
+      estado.loboCelebrado[chaveCelLobo] = true;
+      if (window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+        var nomeTurmaCel = estado.turmaSelecionada === 'Todas' ? 'Turma em destaque' : (estado.turmaSelecionada + ' em destaque');
+        setTimeout(function () {
+          window.CMAT_CELEBRACOES.dispararFaixaTela({
+            quem: 'lobo',
+            anim: 'confetes',
+            cor: '#0d9488',
+            duracao: 3.6,
+            permitirNoProjetor: true,
+            banner: '🐺 ' + nomeTurmaCel + '! Média de ' + calc.mediaAcertoPct + '% de acertos!'
+          });
+        }, 450);
+      }
+    }
     var listaGrafico = estado.ordenacao === 'erro' ? calc.porErroDesc : calc.statsQuestoes;
 
     if (!estado.questaoSelecionada || !calc.statsQuestoes.some(function (q) { return q.id === estado.questaoSelecionada; })) {

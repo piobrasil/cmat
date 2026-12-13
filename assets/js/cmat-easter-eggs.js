@@ -285,7 +285,7 @@
                 var boxCelBonus = document.getElementById('ee-modal-celebracao');
                 if (boxCelBonus && typeof window.CMAT_CELEBRACOES.celebrarEmContainer === 'function') {
                   boxCelBonus.style.display = 'block';
-                  animModalAtual = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCelBonus, { quem: 'dupla', anim: 'aura', tema: 'claro' });
+                  animModalAtual = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCelBonus, { quem: 'trio', anim: 'aura', tema: 'claro' });
                 }
                 if (typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
                   window.CMAT_CELEBRACOES.dispararFaixaTela({

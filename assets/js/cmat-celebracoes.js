@@ -13,8 +13,42 @@
     coruja: 'coruja_festa.png',
     raposa: 'raposa_festa.png',
     dragao: 'dragao_festa.png',
-    nave: 'nave_festa.png'
+    nave: 'nave_festa.png',
+    lobo: 'lobo_festa.png'
   };
+
+  var loboDisponivel = null;
+  var loboCallbacks = [];
+
+  function verificarLoboDisponivel(cb) {
+    if (loboDisponivel !== null) {
+      if (typeof cb === 'function') cb(loboDisponivel);
+      return;
+    }
+    if (typeof cb === 'function') loboCallbacks.push(cb);
+    if (loboCallbacks.length > 1) return;
+    try {
+      var img = new Image();
+      img.onload = function () {
+        loboDisponivel = true;
+        var lista = loboCallbacks.slice();
+        loboCallbacks = [];
+        lista.forEach(function (fn) { fn(true); });
+      };
+      img.onerror = function () {
+        loboDisponivel = false;
+        var lista = loboCallbacks.slice();
+        loboCallbacks = [];
+        lista.forEach(function (fn) { fn(false); });
+      };
+      img.src = getBasePath() + 'assets/img/celebracoes/lobo_festa.png';
+    } catch (e) {
+      loboDisponivel = false;
+      var lista = loboCallbacks.slice();
+      loboCallbacks = [];
+      lista.forEach(function (fn) { fn(false); });
+    }
+  }
 
   var POSES_PEDRO = {
     confetes: 'pedro_confetes.png',
@@ -186,7 +220,9 @@
   function gerarAtorHtml(personagem, anim, corHex) {
     var url = getSpriteUrl(personagem, anim);
     if (url) {
-      var alt = personagem === 'pedro' ? 'Prof. Pedro Ivo Brasil' : 'Avatar do Aluno';
+      var alt = personagem === 'pedro'
+        ? 'Prof. Pedro Ivo Brasil'
+        : (personagem === 'lobo' ? 'Mascote Lobo — CMAT' : 'Avatar do Aluno');
       return (
         '<div class="cmat-cel-sprite-wrap">' +
           '<div class="cmat-cel-shadow"></div>' +
@@ -546,7 +582,9 @@
     injetarEstilos();
     var opts = opcoes || {};
     var perfil = lerPerfilSeguro();
-    var quem = opts.quem || 'dupla'; // 'pedro' | 'aluno' | 'dupla'
+    var quem = opts.quem || 'dupla'; // 'pedro' | 'aluno' | 'lobo' | 'dupla' | 'trio'
+    if (quem === 'lobo' && loboDisponivel !== true) return { parar: function () {} };
+    if (quem === 'trio' && loboDisponivel !== true) quem = 'dupla';
     var anim = opts.anim || 'confetes';
     var tema = opts.tema || 'claro';
     var corHex = opts.cor || perfil.cor || '#22d3ee';
@@ -560,6 +598,7 @@
       '<div class="cmat-cel-atores">' +
         '<div class="cmat-cel-ator cmat-cel-ator-1"></div>' +
         '<div class="cmat-cel-ator cmat-cel-ator-2" style="display:none;"></div>' +
+        '<div class="cmat-cel-ator cmat-cel-ator-3" style="display:none;"></div>' +
       '</div>' +
       '<canvas class="cmat-cel-canvas-frente"></canvas>';
 
@@ -570,6 +609,7 @@
     var cFrente = palco.querySelector('.cmat-cel-canvas-frente');
     var ator1 = palco.querySelector('.cmat-cel-ator-1');
     var ator2 = palco.querySelector('.cmat-cel-ator-2');
+    var ator3 = palco.querySelector('.cmat-cel-ator-3');
 
     var rectInit = palco.getBoundingClientRect();
     var hStage = Math.max(100, rectInit.height || 148);
@@ -584,6 +624,24 @@
       ator1.innerHTML = gerarAtorHtml('pedro', anim, corHex);
     } else if (quem === 'aluno') {
       ator1.innerHTML = gerarAtorHtml(skin, anim, corHex);
+    } else if (quem === 'lobo') {
+      ator1.innerHTML = gerarAtorHtml('lobo', anim, '#0d9488');
+    } else if (quem === 'trio') {
+      ator1.innerHTML = gerarAtorHtml('pedro', anim, corHex);
+      ator2.innerHTML = gerarAtorHtml(skin, anim, corHex);
+      ator3.innerHTML = gerarAtorHtml('lobo', anim, '#0d9488');
+      ator2.style.display = '';
+      ator3.style.display = '';
+      var ator2Ht = Math.round(atorH * 0.90);
+      var ator2Wt = Math.round(ator2Ht * 0.96);
+      ator2.style.width = ator2Wt + 'px';
+      ator2.style.height = ator2Ht + 'px';
+      ator2.style.marginLeft = (-Math.round(ator2Wt / 2)) + 'px';
+      var ator3Ht = Math.round(atorH * 0.92);
+      var ator3Wt = Math.round(ator3Ht * 0.96);
+      ator3.style.width = ator3Wt + 'px';
+      ator3.style.height = ator3Ht + 'px';
+      ator3.style.marginLeft = (-Math.round(ator3Wt / 2)) + 'px';
     } else {
       ator1.innerHTML = gerarAtorHtml('pedro', anim, corHex);
       ator2.innerHTML = gerarAtorHtml(skin, anim, corHex);
@@ -631,19 +689,25 @@
       if (infoT.ctx) infoT.ctx.clearRect(0, 0, W, H);
       if (infoF.ctx) infoF.ctx.clearRect(0, 0, W, H);
 
-      var off1 = 0, off2 = 0;
+      var off1 = 0, off2 = 0, off3 = 0;
       if (quem === 'dupla') {
         var sep = Math.min(54, Math.max(34, Math.round(W * 0.16)));
         off1 = -sep;
         off2 = sep;
+      } else if (quem === 'trio') {
+        var sepT = Math.min(72, Math.max(46, Math.round(W * 0.22)));
+        off1 = -sepT;
+        off2 = 0;
+        off3 = sepT;
       }
 
       if (!movimentoReduzido()) {
         if (anim === 'corrida') {
           var span = W + 140;
           var pos = ((tempo * 175) % span) - span * 0.5;
-          off1 = quem === 'dupla' ? pos - 30 : pos;
-          off2 = pos + 34;
+          off1 = quem === 'trio' ? pos - 56 : (quem === 'dupla' ? pos - 30 : pos);
+          off2 = quem === 'trio' ? pos : pos + 34;
+          off3 = pos + 56;
           if (infoT.ctx) desenharLinhasVelocidade(infoT.ctx, W, H, tempo, corHex);
           var stC = Math.floor(tempo * 9.5 / Math.PI);
           if (stC !== lastStep) {
@@ -653,8 +717,9 @@
         } else if (anim === 'moonwalk') {
           var mSpan = W + 130;
           var mPos = (mSpan * 0.5) - ((tempo * 95) % mSpan);
-          off1 = quem === 'dupla' ? mPos - 34 : mPos;
-          off2 = mPos + 36;
+          off1 = quem === 'trio' ? mPos - 58 : (quem === 'dupla' ? mPos - 34 : mPos);
+          off2 = quem === 'trio' ? mPos : mPos + 36;
+          off3 = mPos + 58;
           var mC = Math.floor(tempo * 6.5);
           if (mC !== lastStep) {
             lastStep = mC;
@@ -665,12 +730,14 @@
           if (bC !== lastBurst) {
             lastBurst = bC;
             spawnConfetes(partFrente, W / 2 + off1, baseY - Math.round(atorH * 0.65), 14);
-            if (quem === 'dupla') spawnConfetes(partFrente, W / 2 + off2, baseY - Math.round(atorH * 0.6), 11);
+            if (quem === 'dupla' || quem === 'trio') spawnConfetes(partFrente, W / 2 + off2, baseY - Math.round(atorH * 0.6), 11);
+            if (quem === 'trio') spawnConfetes(partFrente, W / 2 + off3, baseY - Math.round(atorH * 0.62), 11);
           }
         } else if (anim === 'aura') {
           if (infoT.ctx) {
             desenharAuraCanvas(infoT.ctx, W / 2 + off1, baseY, tempo, corHex);
-            if (quem === 'dupla') desenharAuraCanvas(infoT.ctx, W / 2 + off2, baseY, tempo + 0.4, corHex);
+            if (quem === 'dupla' || quem === 'trio') desenharAuraCanvas(infoT.ctx, W / 2 + off2, baseY, tempo + 0.4, corHex);
+            if (quem === 'trio') desenharAuraCanvas(infoT.ctx, W / 2 + off3, baseY, tempo + 0.8, '#0d9488');
           }
           if (Math.random() < 0.22) {
             spawnEstrela(partFrente, W / 2 + off1 + (Math.random() - 0.5) * 34, baseY - Math.random() * 68, corHex);
@@ -690,9 +757,13 @@
 
       ator1.style.transform = 'translateX(' + off1.toFixed(1) + 'px)';
       aplicarPose(ator1, anim, tempo, 0, H);
-      if (quem === 'dupla') {
+      if (quem === 'dupla' || quem === 'trio') {
         ator2.style.transform = 'translateX(' + off2.toFixed(1) + 'px)';
         aplicarPose(ator2, anim, tempo, 0.25, H);
+      }
+      if (quem === 'trio' && ator3) {
+        ator3.style.transform = 'translateX(' + off3.toFixed(1) + 'px)';
+        aplicarPose(ator3, anim, tempo, 0.5, H);
       }
 
       if (infoT.ctx) atualizarERenderParticulas(infoT.ctx, partTras, dt);
@@ -709,13 +780,17 @@
 
   /* ---------- API 2: Faixa Não-Bloqueante Cruzando a Tela ---------- */
   function dispararFaixaTela(opcoes) {
-    if (modoProjetorAtivo()) return { parar: function () {} };
+    var opts = opcoes || {};
+    var permitirNoProjetor = !!opts.permitirNoProjetor;
+    if (!permitirNoProjetor && modoProjetorAtivo()) return { parar: function () {} };
+    var quem = opts.quem || 'aluno';
+    if (quem === 'lobo' && loboDisponivel !== true) return { parar: function () {} };
+    if (quem === 'trio' && loboDisponivel !== true) quem = 'dupla';
+
     injetarEstilos();
     if (overlayAtivo) overlayAtivo.parar();
 
-    var opts = opcoes || {};
     var perfil = lerPerfilSeguro();
-    var quem = opts.quem || 'aluno';
     var anim = opts.anim || 'corrida';
     var corHex = opts.cor || perfil.cor || '#22d3ee';
     var skin = opts.skin || perfil.skin || 'astro';
@@ -727,14 +802,18 @@
       '<canvas></canvas>' +
       (opts.banner ? '<div class="cmat-cel-overlay-banner" style="border-color:' + corHex + ';">' + opts.banner + '</div>' : '') +
       '<div class="cmat-cel-overlay-ator"></div>' +
-      (quem === 'dupla' ? '<div class="cmat-cel-overlay-ator cmat-cel-overlay-ator2" style="width:112px;height:116px;"></div>' : '');
+      ((quem === 'dupla' || quem === 'trio') ? '<div class="cmat-cel-overlay-ator cmat-cel-overlay-ator2" style="width:112px;height:116px;"></div>' : '') +
+      (quem === 'trio' ? '<div class="cmat-cel-overlay-ator cmat-cel-overlay-ator3" style="width:116px;height:120px;"></div>' : '');
     document.body.appendChild(wrap);
 
     var canvas = wrap.querySelector('canvas');
     var ator1 = wrap.querySelector('.cmat-cel-overlay-ator');
     var ator2 = wrap.querySelector('.cmat-cel-overlay-ator2');
-    ator1.innerHTML = gerarAtorHtml(quem === 'aluno' ? skin : 'pedro', anim, corHex);
+    var ator3 = wrap.querySelector('.cmat-cel-overlay-ator3');
+    var p1 = quem === 'aluno' ? skin : (quem === 'lobo' ? 'lobo' : 'pedro');
+    ator1.innerHTML = gerarAtorHtml(p1, anim, quem === 'lobo' ? '#0d9488' : corHex);
     if (ator2) ator2.innerHTML = gerarAtorHtml(skin, anim, corHex);
+    if (ator3) ator3.innerHTML = gerarAtorHtml('lobo', anim, '#0d9488');
 
     var ativo = true;
     var rafId = 0;
@@ -752,7 +831,7 @@
     }
 
     function loop(ts) {
-      if (!ativo || modoProjetorAtivo()) {
+      if (!ativo || (!permitirNoProjetor && modoProjetorAtivo())) {
         parar();
         return;
       }
@@ -779,7 +858,14 @@
         xTela = -130 + prog * (info.w + 260);
       }
 
-      if (quem === 'dupla' && ator2) {
+      if (quem === 'trio' && ator2 && ator3) {
+        ator1.style.transform = 'translateX(' + (xTela - 86).toFixed(1) + 'px)';
+        ator2.style.transform = 'translateX(' + xTela.toFixed(1) + 'px)';
+        ator3.style.transform = 'translateX(' + (xTela + 86).toFixed(1) + 'px)';
+        aplicarPose(ator1, anim, t, 0);
+        aplicarPose(ator2, anim, t, 0.25);
+        aplicarPose(ator3, anim, t, 0.5);
+      } else if (quem === 'dupla' && ator2) {
         ator1.style.transform = 'translateX(' + (xTela - 50).toFixed(1) + 'px)';
         ator2.style.transform = 'translateX(' + (xTela + 52).toFixed(1) + 'px)';
         aplicarPose(ator1, anim, t, 0);
@@ -824,6 +910,7 @@
     var opts = opcoes || {};
     var perfil = lerPerfilSeguro();
     var quem = opts.quem || 'pedro';
+    if (quem === 'lobo' && loboDisponivel !== true) return { fechar: function () {} };
     var anim = opts.anim || 'pulo';
     var corHex = opts.cor || perfil.cor || '#22d3ee';
     var skin = opts.skin || perfil.skin || 'astro';
@@ -843,7 +930,8 @@
 
     document.body.appendChild(toast);
     var atorBox = toast.querySelector('.cmat-cel-toast-ator');
-    atorBox.innerHTML = gerarAtorHtml(quem === 'aluno' ? skin : 'pedro', anim, corHex);
+    var atorToast = quem === 'aluno' ? skin : (quem === 'lobo' ? 'lobo' : 'pedro');
+    atorBox.innerHTML = gerarAtorHtml(atorToast, anim, quem === 'lobo' ? '#0d9488' : corHex);
 
     var ativo = true;
     var rafId = 0;
@@ -901,11 +989,103 @@
     }
   });
 
+  /* ---------- Auto-gatilhos do Mascote Lobo (Contextos 1, 3 e 5) ---------- */
+  function iniciarContextosLobo() {
+    verificarLoboDisponivel(function (ok) {
+      if (!ok) return;
+      var pagina = (document.body && document.body.getAttribute('data-pagina')) || '';
+
+      // Contexto 1: Boas-vindas na página inicial (1x por sessão)
+      if (pagina === 'index.html' || pagina === '8ano/index.html') {
+        try {
+          if (!sessionStorage.getItem('cmat_lobo_boas_vindas')) {
+            sessionStorage.setItem('cmat_lobo_boas_vindas', '1');
+            setTimeout(function () {
+              var p = lerPerfilSeguro();
+              dispararFaixaTela({
+                quem: 'lobo',
+                anim: 'pulo',
+                cor: '#0d9488',
+                duracao: 3.3,
+                banner: '🐺 Bora estudar, ' + p.nome + '!'
+              });
+            }, 900);
+          }
+        } catch (e) {}
+      }
+
+      // Contexto 3b: Chegada na Arena de Revisão & Desafios (1x por capítulo na sessão)
+      if (pagina.indexOf('revisao-cap-') !== -1) {
+        try {
+          var kRev = 'cmat_lobo_rev_' + pagina;
+          if (!sessionStorage.getItem(kRev)) {
+            sessionStorage.setItem(kRev, '1');
+            setTimeout(function () {
+              dispararFaixaTela({
+                quem: 'lobo',
+                anim: 'pulo',
+                cor: '#0d9488',
+                duracao: 3.1,
+                banner: '🐺 Hora da Revisão & Desafios! Mande bem!'
+              });
+            }, 950);
+          }
+        } catch (e) {}
+      }
+
+      // Contexto 5a: Primeira exploração de Laboratório Interativo na página
+      var labCelebrado = false;
+      document.addEventListener('input', function (ev) {
+        if (labCelebrado || modoProjetorAtivo()) return;
+        var alvo = ev.target;
+        if (!alvo || !alvo.closest) return;
+        var emLab = alvo.closest('[id*="lab"], .lab-card, .sim-card, .lab-grid, [data-panel="lab"], [data-panel="laboratorio"]');
+        if (!emLab) return;
+        labCelebrado = true;
+        dispararToastLab({
+          quem: 'lobo',
+          anim: 'pulo',
+          cor: '#0d9488',
+          titulo: '🐺 Boa exploração no Laboratório!',
+          texto: 'Testar valores na prática ajuda a dominar o conceito.'
+        });
+      }, true);
+    });
+
+    // Contexto 3a: Desbloqueio de Novo Livro no cadeado
+    var qtdLiberadosAnterior = null;
+    document.addEventListener('cmat:livros-acesso', function (ev) {
+      var lista = ev && ev.detail && Array.isArray(ev.detail.liberados) ? ev.detail.liberados : null;
+      if (!lista) return;
+      if (qtdLiberadosAnterior !== null && lista.length > qtdLiberadosAnterior) {
+        var novoLivro = lista[lista.length - 1];
+        verificarLoboDisponivel(function (ok) {
+          if (!ok) return;
+          dispararFaixaTela({
+            quem: 'lobo',
+            anim: 'corrida',
+            cor: '#0d9488',
+            duracao: 3.3,
+            banner: '🐺 Livro ' + novoLivro + ' liberado! Vamos avançar!'
+          });
+        });
+      }
+      qtdLiberadosAnterior = lista.length;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarContextosLobo);
+  } else {
+    iniciarContextosLobo();
+  }
+
   window.CMAT_CELEBRACOES = {
     celebrarEmContainer: celebrarEmContainer,
     dispararFaixaTela: dispararFaixaTela,
     dispararToastLab: dispararToastLab,
     pararTudo: pararTudo,
-    getSpriteUrl: getSpriteUrl
+    getSpriteUrl: getSpriteUrl,
+    verificarLoboDisponivel: verificarLoboDisponivel
   };
 })();

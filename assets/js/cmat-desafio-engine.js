@@ -243,7 +243,7 @@
         if (resPerfil.estrelas === 3) {
           var animsEpicas = ['aura', 'confetes', 'moonwalk'];
           var animEsc = animsEpicas[Math.floor(Math.random() * animsEpicas.length)];
-          if (boxCel) state.animFim = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'dupla', anim: animEsc, tema: temaCel });
+          if (boxCel) state.animFim = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'trio', anim: animEsc, tema: temaCel });
           if (typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
             window.CMAT_CELEBRACOES.dispararFaixaTela({
               quem: 'pedro',

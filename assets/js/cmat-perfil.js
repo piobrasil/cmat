@@ -968,10 +968,13 @@
         '<h3 id="titulo-modal-perfil" class="card-title" style="font-size:1.15rem;">Conquistas, Relíquias &amp; Perfil</h3>' +
         '<div class="perfil-preview-box">' +
           '<div id="cmat-perfil-preview-av" class="perfil-preview-avatar"></div>' +
-          '<div>' +
+          '<div style="flex:1;min-width:0;">' +
             '<div id="cmat-perfil-preview-nome" style="font-size:1.05rem; font-weight:800;"></div>' +
             '<div id="cmat-perfil-preview-sub" style="font-size:0.8rem; color:#cbd5e1; margin-top:0.15rem;"></div>' +
           '</div>' +
+          '<button type="button" id="btn-lobo-mascote" title="Mascote Lobo da CMAT — clique para uma saudação!" aria-label="Saudação do Mascote Lobo" style="background:rgba(13,148,136,0.18);border:1px solid rgba(45,212,191,0.45);border-radius:12px;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.15s;">' +
+            '<img src="' + ((document.body && document.body.getAttribute('data-base')) || './') + 'assets/img/celebracoes/lobo_selo.png" alt="Mascote Lobo da CMAT" style="width:46px;height:46px;object-fit:contain;display:block;" onerror="this.parentNode.style.display=\'none\';" />' +
+          '</button>' +
         '</div>' +
 
         '<div class="perfil-tabs" role="tablist">' +
@@ -1045,6 +1048,20 @@
     fundo.addEventListener('click', fecharModalPerfil);
     document.getElementById('modal-perfil-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('btn-fechar-perfil').addEventListener('click', fecharModalPerfil);
+    var btnLoboMasc = document.getElementById('btn-lobo-mascote');
+    if (btnLoboMasc) {
+      btnLoboMasc.addEventListener('click', function () {
+        if (window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+          window.CMAT_CELEBRACOES.dispararFaixaTela({
+            quem: 'lobo',
+            anim: 'corrida',
+            cor: '#0d9488',
+            duracao: 3.2,
+            banner: '🐺 A matilha da Matemática está com você!'
+          });
+        }
+      });
+    }
 
     fundo.querySelectorAll('.perfil-tab-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
