@@ -344,6 +344,7 @@
     var antesFenix = skinDesbloqueada('fenix', perfil);
 
     var atual = perfil.progresso[atividadeId] || { estrelas: 0, melhorPts: 0, melhorAcertos: 0, total: total };
+    var novoRecorde = pontos > (atual.melhorPts || 0) && pontos > 0;
     perfil.progresso[atividadeId] = {
       estrelas: Math.max(atual.estrelas || 0, estrelas),
       melhorPts: Math.max(atual.melhorPts || 0, pontos),
@@ -434,6 +435,37 @@
           }
         })
         .catch(function () {});
+    }
+
+    if (window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+      if (desbloqueios.length > 0) {
+        window.CMAT_CELEBRACOES.dispararFaixaTela({
+          quem: 'dupla',
+          anim: 'aura',
+          banner: '✨ Nova skin desbloqueada: ' + desbloqueios.join(', ') + '!'
+        });
+      } else if (!dados.silenciarOverlay && estrelas >= 1) {
+        if (estrelas === 3) {
+          var anims3 = ['aura', 'moonwalk', 'confetes'];
+          window.CMAT_CELEBRACOES.dispararFaixaTela({
+            quem: 'dupla',
+            anim: anims3[Math.floor(Math.random() * anims3.length)],
+            banner: '🏆 3 Estrelas! Pontuação lendária: ' + pontos + ' pts!'
+          });
+        } else if (estrelas === 2 || novoRecorde) {
+          window.CMAT_CELEBRACOES.dispararFaixaTela({
+            quem: 'aluno',
+            anim: novoRecorde ? 'corrida' : 'confetes',
+            banner: '🎉 ' + (novoRecorde ? 'Novo recorde! ' : 'Ótima rodada! ') + pontos + ' pts!'
+          });
+        } else {
+          window.CMAT_CELEBRACOES.dispararFaixaTela({
+            quem: 'aluno',
+            anim: 'pulo',
+            banner: '👏 Mandou bem! +' + pontos + ' pts!'
+          });
+        }
+      }
     }
 
     return {
@@ -1072,6 +1104,23 @@
     });
   }
 
+  function zerarProgresso() {
+    var p = carregarPerfil();
+    p.progresso = {};
+    try {
+      if (window.localStorage) {
+        window.localStorage.removeItem(CHAVE_EGGS);
+        window.localStorage.removeItem('cmat_meus_top5_v1');
+        window.localStorage.removeItem(CHAVE_RANKINGS);
+      }
+    } catch (e) {}
+    salvarPerfil(p);
+    if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('cmat:easter-egg-atualizado', { detail: { zerado: true } }));
+    }
+    return carregarPerfil();
+  }
+
   function injetarBotaoTopo() {
     var topbar = document.querySelector('.topbar');
     var btnProj = document.getElementById('btn-projetor');
@@ -1154,6 +1203,7 @@
     obterMinhasMarcas: obterMinhasMarcas,
     renderizarTop5: renderizarTop5,
     abrirModalPerfil: abrirModalPerfil,
-    fecharModalPerfil: fecharModalPerfil
+    fecharModalPerfil: fecharModalPerfil,
+    zerarProgresso: zerarProgresso
   };
 })();

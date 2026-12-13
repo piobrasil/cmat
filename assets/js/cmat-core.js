@@ -13,7 +13,133 @@
   var SENHA_PROF_B64 = 'Y21hdA==';                 // cmat
   var URL_CONFIG_ORDEM = 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
   var CHAVE_CACHE_ORDEM = 'cmat_livro_inicial_v1';
+  var CHAVE_LIVROS_LIBERADOS = 'cmat_livros_liberados_v1';
   var livroInicialAtual = lerLivroInicialCache();
+  var livrosLiberadosAtuais = lerLivrosLiberadosCache();
+
+  function lerLivrosLiberadosCache() {
+    try {
+      var raw = window.localStorage.getItem(CHAVE_LIVROS_LIBERADOS);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var limpos = [];
+      arr.forEach(function (v) {
+        var n = parseInt(v, 10);
+        if (!isNaN(n) && n >= 2 && n <= 9 && limpos.indexOf(n) === -1) {
+          limpos.push(n);
+        }
+      });
+      limpos.sort(function (a, b) { return a - b; });
+      return limpos;
+    } catch (e) {}
+    return [];
+  }
+
+  function salvarLivrosLiberadosCache(lista) {
+    try {
+      window.localStorage.setItem(CHAVE_LIVROS_LIBERADOS, JSON.stringify(lista));
+    } catch (e) {}
+  }
+
+  function livroEstaLiberado(numero) {
+    var n = parseInt(numero, 10);
+    if (isNaN(n) || n <= 1) return true;
+    return livrosLiberadosAtuais.indexOf(n) !== -1;
+  }
+
+  function getLivrosLiberados() {
+    return livrosLiberadosAtuais.slice();
+  }
+
+  function validarSenhaProfessor(digitada) {
+    var limpa = String(digitada || '').trim().toLowerCase();
+    var esperada = '';
+    try {
+      esperada = atob(SENHA_PROF_B64).trim().toLowerCase();
+    } catch (e) {
+      esperada = 'cmat';
+    }
+    return limpa.length > 0 && limpa === esperada;
+  }
+
+  function normalizarLivrosLiberados(lista) {
+    if (!Array.isArray(lista)) return [];
+    var limpos = [];
+    lista.forEach(function (v) {
+      var n = parseInt(v, 10);
+      if (!isNaN(n) && n >= 2 && n <= 9 && limpos.indexOf(n) === -1) {
+        limpos.push(n);
+      }
+    });
+    limpos.sort(function (a, b) { return a - b; });
+    return limpos;
+  }
+
+  function calcularLivrosLiberados(numero, liberar, todosEmDiante) {
+    var n = parseInt(numero, 10);
+    if (isNaN(n) || n < 2 || n > 9) return livrosLiberadosAtuais.slice();
+
+    var maxLivro = 9;
+    if (window.CMAT_ESTRUTURA && Array.isArray(window.CMAT_ESTRUTURA.livros)) {
+      window.CMAT_ESTRUTURA.livros.forEach(function (lv) {
+        if (lv && typeof lv.numero === 'number' && lv.numero > maxLivro) {
+          maxLivro = lv.numero;
+        }
+      });
+    }
+
+    var alvos = [];
+    if (todosEmDiante) {
+      for (var i = n; i <= maxLivro; i++) alvos.push(i);
+    } else {
+      alvos.push(n);
+    }
+
+    var novaLista = livrosLiberadosAtuais.slice();
+    alvos.forEach(function (num) {
+      var pos = novaLista.indexOf(num);
+      if (liberar && pos === -1) {
+        novaLista.push(num);
+      } else if (!liberar && pos !== -1) {
+        novaLista.splice(pos, 1);
+      }
+    });
+    return normalizarLivrosLiberados(novaLista);
+  }
+
+  function aplicarLivrosLiberados(novaLista, salvarCache, meta) {
+    var normalizada = normalizarLivrosLiberados(novaLista);
+    var mudou = JSON.stringify(normalizada) !== JSON.stringify(livrosLiberadosAtuais);
+    livrosLiberadosAtuais = normalizada;
+    if (salvarCache !== false) {
+      salvarLivrosLiberadosCache(livrosLiberadosAtuais);
+    }
+    if (!mudou && !meta) return;
+
+    if (window.CMAT_ESTRUTURA) {
+      renderizarMenuLateral(window.CMAT_ESTRUTURA);
+    }
+    document.dispatchEvent(new CustomEvent('cmat:livros-acesso', {
+      detail: {
+        liberados: getLivrosLiberados(),
+        livro: meta ? meta.livro : null,
+        liberado: meta ? !!meta.liberado : null,
+        todos: meta ? !!meta.todos : null
+      }
+    }));
+  }
+
+  function definirAcessoLivros(numero, liberar, todosEmDiante) {
+    var n = parseInt(numero, 10);
+    if (isNaN(n) || n < 2 || n > 9) return;
+    var novaLista = calcularLivrosLiberados(n, liberar, todosEmDiante);
+    aplicarLivrosLiberados(novaLista, true, {
+      livro: n,
+      liberado: !!liberar,
+      todos: !!todosEmDiante
+    });
+  }
 
   function lerLivroInicialCache() {
     try {
@@ -73,6 +199,9 @@
         var n = parseInt(dados.livro_inicial, 10);
         if (!isNaN(n) && n >= 1 && n <= 9 && n !== livroInicialAtual) {
           aplicarNovoLivroInicial(n, true);
+        }
+        if (Array.isArray(dados.livros_liberados)) {
+          aplicarLivrosLiberados(dados.livros_liberados, true);
         }
       })
       .catch(function () {});
@@ -179,13 +308,18 @@
         });
       });
 
-      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0 && temPronto)) ? ' open' : '';
+      var liberado = livroEstaLiberado(livro.numero);
+      var disponivel = temPronto && liberado;
+      var abertoAttr = (contemAtual || (paginaAtual === 'index.html' && idxLivro === 0 && disponivel)) ? ' open' : '';
       var rotuloGrupo = livro.rotulo_grupos || ('Grupo ' + livro.grupo_numero);
+      var iconeCadeadoGaveta = !liberado
+        ? '<svg class="gaveta-cadeado-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>'
+        : '';
 
       html +=
-        '<details class="gaveta-grupo' + (temPronto ? '' : ' indisponivel') + '"' + abertoAttr + '>' +
+        '<details class="gaveta-grupo' + (disponivel ? '' : ' indisponivel') + '"' + abertoAttr + '>' +
           '<summary>' +
-            '<span>Livro ' + livro.numero + ' • ' + rotuloGrupo + '</span>' +
+            '<span class="gaveta-livro-rotulo">' + iconeCadeadoGaveta + 'Livro ' + livro.numero + ' • ' + rotuloGrupo + '</span>' +
           '</summary>' +
           '<div class="gaveta-grupo-corpo">';
 
@@ -198,7 +332,7 @@
             ? 'Inclui ' + bloco.conteudo_digital
             : (bloco.subtitulo_curto || ('Livro ' + livro.numero + ' • ' + rotuloGrupo));
 
-          if (bloco.status === 'pronto' && bloco.arquivo) {
+          if (liberado && bloco.status === 'pronto' && bloco.arquivo) {
             html +=
               '<a class="nav-item' + (isAtivo ? ' ativo' : '') + '" href="' + base + bloco.arquivo + '">' +
                 '<span class="nav-item-top">' + bloco.rotulo_modulos + ' • ' + bloco.titulo + '</span>' +
@@ -218,7 +352,7 @@
           var temJogo = !!cap.revisao.tem_jogo;
           var tituloRevHtml = (temJogo ? '★ Jogo, Kahoot &amp; Revisão • Cap. ' : '★ Kahoot &amp; Revisão • Cap. ') + cap.numero;
           var subRevHtml = temJogo ? 'Jogo do Grupo, Kahoot!, Estudo Guiado e Jornada' : 'Arena Kahoot!, Estudo Guiado e Jornada';
-          if (cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
+          if (liberado && cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
             html +=
               '<a class="nav-item' + (isRevAtivo ? ' ativo' : '') + '" href="' + base + cap.revisao.arquivo + '">' +
                 '<span class="nav-item-top">' + tituloRevHtml + '</span>' +
@@ -251,7 +385,10 @@
   function renderizarNavegacaoSequencial(estrutura) {
     var trilha = byId('trilha-topo');
     if (!trilha || !estrutura || !estrutura.livros) return;
-    if (byId('nav-seq-topo')) return;
+    var existente = byId('nav-seq-topo');
+    if (existente && existente.parentNode) {
+      existente.parentNode.removeChild(existente);
+    }
 
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
     var paginaAtual = document.body.getAttribute('data-pagina') || '';
@@ -263,13 +400,15 @@
         cap.blocos.forEach(function (bloco) {
           sequencia.push({
             arquivo: bloco.arquivo,
-            rotulo: bloco.rotulo_modulos + ' • ' + bloco.titulo
+            rotulo: bloco.rotulo_modulos + ' • ' + bloco.titulo,
+            livroNumero: livro.numero
           });
         });
         if (cap.revisao) {
           sequencia.push({
             arquivo: cap.revisao.arquivo,
-            rotulo: (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero
+            rotulo: (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero,
+            livroNumero: livro.numero
           });
         }
       });
@@ -293,7 +432,7 @@
     grupo.setAttribute('aria-label', 'Navegação sequencial entre módulos');
 
     var elAnt;
-    if (anterior) {
+    if (anterior && livroEstaLiberado(anterior.livroNumero)) {
       elAnt = document.createElement('a');
       elAnt.href = base + anterior.arquivo;
       elAnt.className = 'btn-nav-seq';
@@ -303,12 +442,12 @@
       elAnt = document.createElement('span');
       elAnt.className = 'btn-nav-seq desabilitado';
       elAnt.setAttribute('aria-disabled', 'true');
-      elAnt.title = 'Início da sequência';
+      elAnt.title = anterior ? ('Livro ' + anterior.livroNumero + ' bloqueado') : 'Início da sequência';
     }
     elAnt.textContent = '<';
 
     var elProx;
-    if (proximo) {
+    if (proximo && livroEstaLiberado(proximo.livroNumero)) {
       elProx = document.createElement('a');
       elProx.href = base + proximo.arquivo;
       elProx.className = 'btn-nav-seq';
@@ -318,7 +457,7 @@
       elProx = document.createElement('span');
       elProx.className = 'btn-nav-seq desabilitado';
       elProx.setAttribute('aria-disabled', 'true');
-      elProx.title = 'Fim da sequência';
+      elProx.title = proximo ? ('Livro ' + proximo.livroNumero + ' bloqueado') : 'Fim da sequência';
     }
     elProx.textContent = '>';
 
@@ -744,6 +883,7 @@
           if (resp && resp.ok) {
             aplicarNovoLivroInicial(resp.livro_inicial || numero, true);
             fecharModalOrdem();
+        fecharModalCadeado();
             mostrarAviso('Ordem salva permanentemente: iniciando pelo Livro ' + (resp.livro_inicial || numero) + '.');
           } else {
             mostrarErroOrdem((resp && resp.erro) ? resp.erro : 'Senha incorreta ou falha ao salvar.');
@@ -855,6 +995,257 @@
   }
 
   /* =======================================================================
+     CONTROLE DE ACESSO DOS LIVROS (CADEADO COM SENHA — LIVROS 2 A 9)
+     ======================================================================= */
+  var cadeadoAlvo = { numero: 2, liberado: false };
+
+  function garantirModalCadeado() {
+    if (byId('modal-cadeado-fundo')) return;
+    var fundo = document.createElement('div');
+    fundo.id = 'modal-cadeado-fundo';
+    fundo.className = 'modal-fundo';
+    fundo.innerHTML =
+      '<div id="modal-cadeado-caixa" class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-cadeado-titulo">' +
+        '<span class="kicker" id="modal-cadeado-kicker">Controle de Acesso</span>' +
+        '<h3 class="card-title" id="modal-cadeado-titulo" style="font-size: 1.15rem;">Liberar Livro</h3>' +
+        '<p id="modal-cadeado-desc" class="text-sec" style="margin-top: 0.45rem; font-size: 0.88rem;"></p>' +
+        '<form id="form-cadeado-livro" novalidate>' +
+          '<div class="ordem-form-grupo">' +
+            '<label for="campo-senha-cadeado">Senha do professor</label>' +
+            '<input id="campo-senha-cadeado" class="ordem-input" type="password" autocomplete="off" placeholder="Digite a senha" required />' +
+          '</div>' +
+          '<div id="erro-cadeado-livro" class="ordem-erro" role="alert"></div>' +
+          '<div class="cadeado-acoes">' +
+            '<button id="btn-cancelar-cadeado" type="button" class="btn btn-outline">Cancelar</button>' +
+            '<div class="cadeado-acoes-principais">' +
+              '<button id="btn-cadeado-um" type="submit" class="btn btn-blue">Abrir Livro</button>' +
+              '<button id="btn-cadeado-todos" type="button" class="btn btn-green">Abrir Todos os Livros</button>' +
+            '</div>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+    document.body.appendChild(fundo);
+
+    var caixa = byId('modal-cadeado-caixa');
+    var form = byId('form-cadeado-livro');
+    var btnCanc = byId('btn-cancelar-cadeado');
+    var btnTodos = byId('btn-cadeado-todos');
+
+    fundo.addEventListener('click', fecharModalCadeado);
+    if (caixa) caixa.addEventListener('click', function (e) { e.stopPropagation(); });
+    if (btnCanc) btnCanc.addEventListener('click', fecharModalCadeado);
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        executarAcaoCadeado(false);
+      });
+    }
+    if (btnTodos) {
+      btnTodos.addEventListener('click', function () {
+        executarAcaoCadeado(true);
+      });
+    }
+  }
+
+  function mostrarErroCadeado(msg) {
+    var erro = byId('erro-cadeado-livro');
+    if (!erro) return;
+    erro.textContent = msg;
+    erro.style.display = 'block';
+  }
+
+  function abrirModalCadeado(numeroLivro) {
+    var n = parseInt(numeroLivro, 10);
+    if (isNaN(n) || n < 2 || n > 9) return;
+    garantirModalCadeado();
+
+    var jaLiberado = livroEstaLiberado(n);
+    cadeadoAlvo = { numero: n, liberado: jaLiberado };
+
+    var kicker = byId('modal-cadeado-kicker');
+    var titulo = byId('modal-cadeado-titulo');
+    var desc = byId('modal-cadeado-desc');
+    var inputSenha = byId('campo-senha-cadeado');
+    var erro = byId('erro-cadeado-livro');
+    var btnUm = byId('btn-cadeado-um');
+    var btnTodos = byId('btn-cadeado-todos');
+    var fundo = byId('modal-cadeado-fundo');
+
+    if (!jaLiberado) {
+      if (kicker) kicker.textContent = 'Acesso Restrito • Livro ' + n;
+      if (titulo) titulo.textContent = 'Liberar Livro ' + n;
+      if (desc) {
+        desc.innerHTML = (n < 9)
+          ? 'Digite a senha do professor para abrir apenas o <strong>Livro ' + n + '</strong> ou liberar todos do <strong>Livro ' + n + ' ao Livro 9</strong>.'
+          : 'Digite a senha do professor para liberar o acesso ao <strong>Livro ' + n + '</strong>.';
+      }
+      if (btnUm) {
+        btnUm.textContent = 'Abrir Livro';
+        btnUm.className = 'btn btn-blue';
+      }
+      if (btnTodos) {
+        btnTodos.textContent = 'Abrir Todos os Livros';
+        btnTodos.className = 'btn btn-green';
+      }
+    } else {
+      if (kicker) kicker.textContent = 'Controle de Acesso • Livro ' + n;
+      if (titulo) titulo.textContent = 'Fechar Livro ' + n;
+      if (desc) {
+        desc.innerHTML = (n < 9)
+          ? 'Digite a senha do professor para fechar apenas o <strong>Livro ' + n + '</strong> ou fechar todos do <strong>Livro ' + n + ' ao Livro 9</strong>.'
+          : 'Digite a senha do professor para fechar o acesso ao <strong>Livro ' + n + '</strong>.';
+      }
+      if (btnUm) {
+        btnUm.textContent = 'Fechar Livro';
+        btnUm.className = 'btn btn-amber';
+      }
+      if (btnTodos) {
+        btnTodos.textContent = 'Fechar Todos os Livros';
+        btnTodos.className = 'btn btn-red';
+      }
+    }
+
+    if (inputSenha) inputSenha.value = '';
+    if (erro) {
+      erro.textContent = '';
+      erro.style.display = 'none';
+    }
+    if (fundo) fundo.classList.add('aberto');
+    if (inputSenha) {
+      setTimeout(function () { inputSenha.focus(); }, 60);
+    }
+  }
+
+  function fecharModalCadeado() {
+    var fundo = byId('modal-cadeado-fundo');
+    var inputSenha = byId('campo-senha-cadeado');
+    if (inputSenha) inputSenha.value = '';
+    if (fundo) fundo.classList.remove('aberto');
+  }
+
+  function definirEstadoBotoesCadeado(salvando) {
+    var btnUm = byId('btn-cadeado-um');
+    var btnTodos = byId('btn-cadeado-todos');
+    if (btnUm) btnUm.disabled = !!salvando;
+    if (btnTodos) btnTodos.disabled = !!salvando;
+    if (salvando) {
+      if (btnUm) btnUm.setAttribute('data-label-orig', btnUm.textContent);
+      if (btnTodos) btnTodos.setAttribute('data-label-orig', btnTodos.textContent);
+      if (btnUm) btnUm.textContent = 'Salvando...';
+    } else {
+      if (btnUm && btnUm.getAttribute('data-label-orig')) {
+        btnUm.textContent = btnUm.getAttribute('data-label-orig');
+      }
+      if (btnTodos && btnTodos.getAttribute('data-label-orig')) {
+        btnTodos.textContent = btnTodos.getAttribute('data-label-orig');
+      }
+    }
+  }
+
+  function textoAvisoCadeado(n, liberar, todosEmDiante, sufixo) {
+    var base;
+    if (liberar) {
+      base = (todosEmDiante && n < 9)
+        ? ('Livros ' + n + ' a 9 liberados')
+        : ('Livro ' + n + ' liberado');
+    } else {
+      base = (todosEmDiante && n < 9)
+        ? ('Livros ' + n + ' a 9 fechados')
+        : ('Livro ' + n + ' fechado');
+    }
+    return sufixo ? (base + ' ' + sufixo) : (base + '.');
+  }
+
+  function executarAcaoCadeado(todosEmDiante) {
+    var inputSenha = byId('campo-senha-cadeado');
+    var erro = byId('erro-cadeado-livro');
+    if (!inputSenha) return;
+
+    var senha = inputSenha.value.trim();
+    if (!senha) {
+      mostrarErroCadeado('Digite a senha do professor para confirmar.');
+      inputSenha.focus();
+      return;
+    }
+
+    if (erro) erro.style.display = 'none';
+
+    var n = cadeadoAlvo.numero;
+    var liberar = !cadeadoAlvo.liberado;
+    var novaLista = calcularLivrosLiberados(n, liberar, !!todosEmDiante);
+
+    if (URL_CONFIG_ORDEM && typeof fetch === 'function') {
+      definirEstadoBotoesCadeado(true);
+      fetch(URL_CONFIG_ORDEM, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ senha: senha, livros_liberados: novaLista })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (resp) {
+          if (resp && resp.ok && Array.isArray(resp.livros_liberados)) {
+            aplicarLivrosLiberados(resp.livros_liberados, true, {
+              livro: n,
+              liberado: liberar,
+              todos: !!todosEmDiante
+            });
+            fecharModalCadeado();
+            mostrarAviso(textoAvisoCadeado(n, liberar, !!todosEmDiante, 'permanentemente.'));
+          } else if (resp && !resp.ok && resp.erro && resp.erro.indexOf('1 a 9') !== -1 && validarSenhaProfessor(senha)) {
+            // Apps Script remoto ainda está na versão antiga (sem livros_liberados)
+            aplicarLivrosLiberados(novaLista, true, {
+              livro: n,
+              liberado: liberar,
+              todos: !!todosEmDiante
+            });
+            fecharModalCadeado();
+            mostrarAviso(textoAvisoCadeado(n, liberar, !!todosEmDiante, 'neste navegador. Atualize o Apps Script para sincronizar globalmente.'));
+          } else {
+            mostrarErroCadeado((resp && resp.erro) ? resp.erro : 'Senha incorreta ou falha ao salvar.');
+            inputSenha.value = '';
+            inputSenha.focus();
+          }
+        })
+        .catch(function () {
+          // Fallback offline para uso em sala sem internet
+          if (validarSenhaProfessor(senha)) {
+            aplicarLivrosLiberados(novaLista, true, {
+              livro: n,
+              liberado: liberar,
+              todos: !!todosEmDiante
+            });
+            fecharModalCadeado();
+            mostrarAviso(textoAvisoCadeado(n, liberar, !!todosEmDiante, '(salvo localmente — sem conexão).'));
+          } else {
+            mostrarErroCadeado('Senha incorreta.');
+            inputSenha.value = '';
+            inputSenha.focus();
+          }
+        })
+        .finally(function () {
+          definirEstadoBotoesCadeado(false);
+        });
+      return;
+    }
+
+    // Fallback local quando URL_CONFIG_ORDEM não está configurada
+    if (!validarSenhaProfessor(senha)) {
+      mostrarErroCadeado('Senha incorreta.');
+      inputSenha.value = '';
+      inputSenha.focus();
+      return;
+    }
+
+    aplicarLivrosLiberados(novaLista, true, {
+      livro: n,
+      liberado: liberar,
+      todos: !!todosEmDiante
+    });
+    fecharModalCadeado();
+    mostrarAviso(textoAvisoCadeado(n, liberar, !!todosEmDiante, 'com sucesso.'));
+  }
+
+  /* =======================================================================
      API PÚBLICA E INICIALIZAÇÃO GLOBAL
      ======================================================================= */
   window.CMAT = {
@@ -873,7 +1264,11 @@
     ordenarLivros: ordenarLivros,
     getLivroInicial: function () { return livroInicialAtual; },
     abrirModalOrdem: abrirModalOrdem,
-    fecharModalOrdem: fecharModalOrdem
+    fecharModalOrdem: fecharModalOrdem,
+    livroEstaLiberado: livroEstaLiberado,
+    getLivrosLiberados: getLivrosLiberados,
+    abrirModalCadeado: abrirModalCadeado,
+    fecharModalCadeado: fecharModalCadeado
   };
 
   function carregarPerfilGlobal() {
@@ -881,6 +1276,15 @@
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
     var sc = document.createElement('script');
     sc.src = base + 'assets/js/cmat-perfil.js';
+    sc.async = false;
+    document.body.appendChild(sc);
+  }
+
+  function carregarCelebracoes() {
+    if (!document.body || window.CMAT_CELEBRACOES) return;
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    var sc = document.createElement('script');
+    sc.src = base + 'assets/js/cmat-celebracoes.js';
     sc.async = false;
     document.body.appendChild(sc);
   }
@@ -913,6 +1317,7 @@
     iniciarEventosComuns();
     carregarPerfilGlobal();
     carregarEasterEggs();
+    carregarCelebracoes();
 
     var btnAbrirInd = byId('btn-abrir-indice');
     var btnFecharInd = byId('btn-fechar-indice');
@@ -946,6 +1351,7 @@
         fecharModalSenha();
         fecharModalInfo();
         fecharModalOrdem();
+        fecharModalCadeado();
         if (document.body.classList.contains('modo-slides-sintese')) {
           alternarModoProjetor(false);
         }

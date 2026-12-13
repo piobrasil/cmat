@@ -10,6 +10,14 @@
 
   var CHAVE_STORAGE = 'cmat_easter_eggs_v1';
   var URL_TELEMETRIA_EGGS = ''; // Opcional: URL /exec de scripts/apps-script-ranking.gs
+  var animModalAtual = null;
+
+  function pararAnimModal() {
+    if (animModalAtual && typeof animModalAtual.parar === 'function') {
+      animModalAtual.parar();
+    }
+    animModalAtual = null;
+  }
 
   var ROTULO_CLASSE = {
     gatilho: 'Gatilho Secreto',
@@ -148,6 +156,7 @@
             '<p id="ee-modal-pontos" class="ee-subpontos"></p>' +
           '</div>' +
         '</div>' +
+        '<div id="ee-modal-celebracao" class="ee-celebracao-box" style="display:none; width:100%; height:136px; margin-bottom:0.55rem;"></div>' +
         '<div class="ee-pilula">' +
           '<div id="ee-pilula-titulo" class="ee-pilula-titulo"></div>' +
           '<p id="ee-pilula-texto" class="ee-pilula-texto"></p>' +
@@ -173,6 +182,7 @@
   }
 
   function fecharModal() {
+    pararAnimModal();
     var fundo = document.getElementById('ee-modal-fundo');
     if (fundo) fundo.classList.remove('aberto');
   }
@@ -211,6 +221,22 @@
     }
     if (pTit) pTit.textContent = egg.pilula_titulo;
     if (pTxt) pTxt.textContent = egg.pilula_texto;
+
+    pararAnimModal();
+    var boxCel = document.getElementById('ee-modal-celebracao');
+    if (boxCel) {
+      if (primeiraVez && window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.celebrarEmContainer === 'function') {
+        boxCel.style.display = 'block';
+        if (egg.classe === 'laboratorio') {
+          animModalAtual = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'dupla', anim: 'pulo', tema: 'claro' });
+        } else {
+          animModalAtual = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'aluno', anim: 'moonwalk', tema: 'claro' });
+        }
+      } else {
+        boxCel.style.display = 'none';
+        boxCel.innerHTML = '';
+      }
+    }
 
     if (dBox && egg.desafio) {
       var jaAcertou = !!(reg && reg.bonusOk);
@@ -254,6 +280,21 @@
               }
               if (subpontos) subpontos.textContent = 'Total neste segredo: +' + prev.pontos + ' pts!';
               atualizarBarraProgresso();
+              if (window.CMAT_CELEBRACOES) {
+                pararAnimModal();
+                var boxCelBonus = document.getElementById('ee-modal-celebracao');
+                if (boxCelBonus && typeof window.CMAT_CELEBRACOES.celebrarEmContainer === 'function') {
+                  boxCelBonus.style.display = 'block';
+                  animModalAtual = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCelBonus, { quem: 'dupla', anim: 'aura', tema: 'claro' });
+                }
+                if (typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+                  window.CMAT_CELEBRACOES.dispararFaixaTela({
+                    quem: 'pedro',
+                    anim: 'confetes',
+                    banner: '★ Bônus do Segredo! +' + egg.pontos_bonus + ' pts!'
+                  });
+                }
+              }
             } else {
               btn.classList.add('errada');
               btn.disabled = true;

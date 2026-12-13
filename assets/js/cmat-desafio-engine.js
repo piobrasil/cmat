@@ -90,8 +90,16 @@
       pontos: 0,
       acertos: 0,
       combo: 0,
-      respondida: false
+      respondida: false,
+      animFim: null
     };
+
+    function pararAnimFim() {
+      if (state.animFim && typeof state.animFim.parar === 'function') {
+        state.animFim.parar();
+      }
+      state.animFim = null;
+    }
 
     function atualizarTop5() {
       if (cfg.top5ContainerId && window.CMAT_PERFIL) {
@@ -161,6 +169,13 @@
             state.pontos += ganho;
             fb.className = 'desafio-feedback ok';
             fb.innerHTML = '<strong>Correto! (+' + ganho + ' pts)</strong> ' + q.explicacao;
+            if ((state.combo === 4 || state.combo === 6) && window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+              window.CMAT_CELEBRACOES.dispararFaixaTela({
+                quem: 'aluno',
+                anim: 'corrida',
+                banner: '🔥 Combo ' + state.combo + '×! Sequência incrível!'
+              });
+            }
           } else {
             state.combo = 0;
             fb.className = 'desafio-feedback erro';
@@ -180,11 +195,13 @@
     }
 
     function renderFim() {
+      pararAnimFim();
       var resPerfil = window.CMAT_PERFIL
         ? window.CMAT_PERFIL.registrarPontuacao(cfg.idAtividade, {
             acertos: state.acertos,
             total: state.rodada.length,
-            pontos: state.pontos
+            pontos: state.pontos,
+            silenciarOverlay: true
           })
         : { estrelas: 0, desbloqueios: [] };
 
@@ -208,6 +225,7 @@
               '<strong style="font-size:0.96rem;">' + codinome + '</strong>' +
             '</div>' +
             '<div class="desafio-estrelas-row">' + estHtml + '</div>' +
+            (resPerfil.estrelas >= 1 ? '<div id="cmat-des-celebracao" style="width:100%; max-width:340px; height:156px; margin:0.2rem auto;"></div>' : '') +
             '<div style="font-size:1.18rem; font-weight:900; color:var(--blue);">' + state.acertos + ' / ' + state.rodada.length + ' acertos • ' + state.pontos + ' pontos</div>' +
             desbHtml +
             '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem; margin-top:0.25rem;">' +
@@ -219,10 +237,32 @@
 
       atualizarTop5();
 
+      if (resPerfil.estrelas >= 1 && window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.celebrarEmContainer === 'function') {
+        var boxCel = document.getElementById('cmat-des-celebracao');
+        var temaCel = (cfg.tema === 'escuro') ? 'escuro' : 'claro';
+        if (resPerfil.estrelas === 3) {
+          var animsEpicas = ['aura', 'confetes', 'moonwalk'];
+          var animEsc = animsEpicas[Math.floor(Math.random() * animsEpicas.length)];
+          if (boxCel) state.animFim = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'dupla', anim: animEsc, tema: temaCel });
+          if (typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+            window.CMAT_CELEBRACOES.dispararFaixaTela({
+              quem: 'pedro',
+              anim: 'confetes',
+              banner: '🏆 Gabarito perfeito! 3 estrelas!'
+            });
+          }
+        } else if (resPerfil.estrelas === 2) {
+          if (boxCel) state.animFim = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'aluno', anim: 'confetes', tema: temaCel });
+        } else {
+          if (boxCel) state.animFim = window.CMAT_CELEBRACOES.celebrarEmContainer(boxCel, { quem: 'aluno', anim: 'pulo', tema: temaCel });
+        }
+      }
+
       var btnNova = document.getElementById('cmat-des-nova');
       var btnPerf = document.getElementById('cmat-des-perfil');
       if (btnNova) {
         btnNova.addEventListener('click', function () {
+          pararAnimFim();
           state.rodada = montarRodada(cfg.idAtividade, cfg.banco);
           state.indice = 0;
           state.pontos = 0;
@@ -241,6 +281,7 @@
 
     return {
       reiniciar: function () {
+        pararAnimFim();
         state.rodada = montarRodada(cfg.idAtividade, cfg.banco);
         state.indice = 0;
         state.pontos = 0;
