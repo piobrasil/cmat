@@ -715,6 +715,9 @@
   function calcularInsignias(p, ee) {
     var estrelas = totalEstrelas(p);
     var numAtiv = Object.keys(p.progresso || {}).length;
+    var qtdColab = (window.CMAT_COLABORADORES && typeof window.CMAT_COLABORADORES.obterQtdAprovadas === 'function')
+      ? window.CMAT_COLABORADORES.obterQtdAprovadas()
+      : 0;
     var meta25 = Math.ceil(ee.total * 0.25);
     var meta50 = Math.ceil(ee.total * 0.50);
     return [
@@ -765,6 +768,12 @@
         nome: 'Mestre das Relíquias (' + ee.encontrados + '/' + ee.total + ')',
         desc: 'Descobriu 100% dos segredos da série!',
         ok: (ee.total > 0 && ee.encontrados >= ee.total)
+      },
+      {
+        ico: '🤝',
+        nome: 'Colaborador CMAT' + (qtdColab > 0 ? (' (' + qtdColab + ')') : ''),
+        desc: 'Teve ao menos 1 relato de erro aprovado na Lista de Colaboradores (+1.000 pts cada).',
+        ok: qtdColab >= 1
       }
     ];
   }
@@ -826,7 +835,11 @@
     if (prevAv) prevAv.innerHTML = svgAvatar(p.skin, p.cor, 50);
     if (prevNome) prevNome.textContent = getCodinome(p);
     if (prevSub) {
-      prevSub.textContent = p.turma + ' • ' + estrelas + ' ★ • ' + ee.encontrados + '/' + ee.total + ' relíquias (' + ee.pct + '%) • +' + ee.pontos + ' pts Explorador';
+      var ptsColab = (window.CMAT_COLABORADORES && typeof window.CMAT_COLABORADORES.obterPontosColaborador === 'function')
+        ? window.CMAT_COLABORADORES.obterPontosColaborador()
+        : 0;
+      var trechoColab = ptsColab > 0 ? (' • +' + ptsColab.toLocaleString('pt-BR') + ' pts Colaborador') : '';
+      prevSub.textContent = p.turma + ' • ' + estrelas + ' ★ • ' + ee.encontrados + '/' + ee.total + ' relíquias (' + ee.pct + '%) • +' + ee.pontos + ' pts Explorador' + trechoColab;
     }
 
     // Aba 1: Insígnias + Relíquias (Easter Eggs)
@@ -1184,6 +1197,13 @@
     injetarBotaoTopo();
   }
   document.addEventListener('cmat:easter-egg-atualizado', function () {
+    atualizarBotaoTopo();
+    var fundo = document.getElementById('modal-perfil-fundo');
+    if (fundo && fundo.classList.contains('aberto')) {
+      preencherModalPerfil();
+    }
+  });
+  document.addEventListener('cmat:colaboradores-atualizado', function () {
     atualizarBotaoTopo();
     var fundo = document.getElementById('modal-perfil-fundo');
     if (fundo && fundo.classList.contains('aberto')) {

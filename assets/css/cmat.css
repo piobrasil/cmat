@@ -1989,6 +1989,191 @@ body[data-serie="6ano"] .brand-mark {
   color: #d97706;
 }
 
+/* ---------- Seção Colaboradores (Rodapé, Gaveta e Modal) ---------- */
+.btn-link-rodape-colab {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--serie-cor, var(--blue));
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-link-rodape-colab:hover {
+  opacity: 0.8;
+}
+
+.gaveta-colab-btn {
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.gaveta-colab-btn:hover {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.colab-modal-caixa {
+  max-width: 580px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.colab-tabs {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+}
+
+.colab-tab-btn {
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-sec);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.colab-tab-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.colab-tab-btn.ativo {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+.colab-tab-painel {
+  display: none;
+  margin-top: 0.85rem;
+}
+
+.colab-tab-painel.ativo {
+  display: block;
+}
+
+.colab-ctx-pill {
+  padding: 0.48rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-sec);
+}
+
+.colab-grid-2 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 0.65rem;
+}
+
+@media (max-width: 540px) {
+  .colab-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colab-textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.colab-vazio {
+  padding: 1.35rem 1rem;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-sec);
+  font-size: 0.86rem;
+}
+
+.colab-ranking-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.colab-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+}
+
+.colab-item-esq {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.colab-pos {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-sec);
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.colab-nome {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.colab-datas {
+  font-size: 0.74rem;
+  color: var(--text-sec);
+  margin-top: 0.12rem;
+}
+
+.colab-item-dir {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.colab-qtd-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background-color: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid var(--blue-border);
+}
+
+.colab-pts-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
 .cap-bloco {
   border-top: 1px solid var(--border);
   padding-top: 0.8rem;

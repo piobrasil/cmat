@@ -374,7 +374,23 @@
       html += '</div></details>';
     });
 
+    html +=
+      '<div class="gaveta-separador"></div>' +
+      '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
+        '<span class="nav-item-top">🤝 Colaboradores</span>' +
+        '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
+      '</button>';
+
     container.innerHTML = html;
+    var btnColabGav = byId('btn-gaveta-colaboradores');
+    if (btnColabGav) {
+      btnColabGav.addEventListener('click', function () {
+        fecharGaveta();
+        if (window.CMAT_COLABORADORES && typeof window.CMAT_COLABORADORES.abrirModal === 'function') {
+          window.CMAT_COLABORADORES.abrirModal('reportar');
+        }
+      });
+    }
     var gaveta = byId('gaveta');
     if (gaveta && !gaveta.querySelector('.gaveta-assinatura')) {
       var ass = document.createElement('div');
@@ -1489,6 +1505,15 @@
     });
   }
 
+  function carregarColaboradores() {
+    if (!document.body || window.CMAT_COLABORADORES) return;
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    var sc = document.createElement('script');
+    sc.src = base + 'assets/js/cmat-colaboradores.js';
+    sc.async = false;
+    document.body.appendChild(sc);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();
@@ -1500,6 +1525,7 @@
     carregarPerfilGlobal();
     carregarEasterEggs();
     carregarCelebracoes();
+    carregarColaboradores();
 
     var btnAbrirInd = byId('btn-abrir-indice');
     var btnFecharInd = byId('btn-fechar-indice');
