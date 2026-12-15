@@ -36,6 +36,10 @@
 var SENHA_PROFESSOR = 'cmat';
 var PREFIXO_TITULO_FORMS = '[CMAT • 9EF]';
 
+// Turmas que devem permanecer na pergunta "Turma" dos Formulários desta série
+// (ajuste para ['8º 1', '8º 2'], etc. se usar este script em outra série)
+var TURMAS_PERMITIDAS_SERIE = ['9º 1', '9º 2'];
+
 // Opcional: só preencha se criar o script avulso em script.google.com em vez de Extensões -> Apps Script.
 // Se deixar vazio em um script avulso, o script cria automaticamente a planilha "CMAT — Diário de Tarefas 9º Ano" no seu Drive!
 var ID_PLANILHA_DIARIO = '';
@@ -87,6 +91,7 @@ function onOpen() {
     .addItem('1. Preparar Estrutura da Planilha', 'prepararEstruturaDiario')
     .addItem('2. Mapear os 93 Formulários do Drive', 'mapearFormulariosDoDrive')
     .addItem('3. Ativar Coleta de E-mail nos 93 Forms', 'ativarColetaEmailEmTodosForms')
+    .addItem('4. Restringir Opções de Turma nos Forms', 'restringirTurmasEmTodosForms')
     .addSeparator()
     .addItem('🔄 Sincronizar Módulo Selecionado (aba Config_Modulos)', 'sincronizarModuloSelecionado')
     .addItem('🧮 Atualizar Fórmulas do Resumo de Notas', 'reconstruirFormulasResumo')
@@ -470,6 +475,116 @@ function ativarColetaEmailEmTodosForms() {
   }
 
   notificar_('Coleta de E-mail Institucional', msg);
+}
+
+function restringirTurmasEmTodosForms() {
+  var turmasAlvo = (Array.isArray(TURMAS_PERMITIDAS_SERIE) ? TURMAS_PERMITIDAS_SERIE : [])
+    .map(function (t) { return String(t || '').trim(); })
+    .filter(function (t) { return t.length > 0; });
+
+  if (!turmasAlvo.length) {
+    notificar_('Configuração pendente', 'Preencha TURMAS_PERMITIDAS_SERIE no topo do script antes de executar.');
+    return;
+  }
+
+  try {
+    var ui = SpreadsheetApp.getUi();
+    var resp = ui.alert(
+      'Restringir Opções de Turma nos Formulários',
+      'Esta ação atualizará a pergunta de "Turma" em todos os formulários listados na aba Config_Modulos ' +
+      'para exibir APENAS as opções:\n\n• ' + turmasAlvo.join('\n• ') + '\n\n' +
+      'Formulários que já estiverem com essas exatas opções serão ignorados rapidamente.\nDeseja continuar?',
+      ui.ButtonSet.YES_NO
+    );
+    if (resp !== ui.Button.YES) return;
+  } catch (e) {
+    // Executado diretamente no editor do Apps Script
+  }
+
+  var ss = obterPlanilhaDiario_();
+  var abaMod = garantirAbaModulos_(ss);
+  var linhas = abaMod.getDataRange().getValues();
+
+  var inicio = Date.now();
+  var atualizados = 0;
+  var jaConfigurados = 0;
+  var semCampoTurma = 0;
+  var erros = 0;
+  var pausadoPorTempo = false;
+
+  for (var i = 1; i < linhas.length; i++) {
+    if (Date.now() - inicio > 270000) {
+      pausadoPorTempo = true;
+      break;
+    }
+
+    var formId = String(linhas[i][3] || '').trim();
+    if (!formId) continue;
+
+    try {
+      var form = FormApp.openById(formId);
+      var itens = form.getItems();
+      var encontrouCampo = false;
+      var alterouEsteForm = false;
+
+      for (var j = 0; j < itens.length; j++) {
+        var item = itens[j];
+        var tituloNorm = normalizarTexto_(item.getTitle());
+        if (tituloNorm.indexOf('turma') === -1) continue;
+
+        var tipo = item.getType();
+        var campo = null;
+        if (tipo === FormApp.ItemType.MULTIPLE_CHOICE) {
+          campo = item.asMultipleChoiceItem();
+        } else if (tipo === FormApp.ItemType.LIST) {
+          campo = item.asListItem();
+        } else {
+          continue;
+        }
+
+        encontrouCampo = true;
+        var atuais = campo.getChoices().map(function (c) {
+          return String(c.getValue() || '').trim();
+        });
+
+        var igual = (atuais.length === turmasAlvo.length);
+        if (igual) {
+          for (var k = 0; k < atuais.length; k++) {
+            if (atuais[k] !== turmasAlvo[k]) {
+              igual = false;
+              break;
+            }
+          }
+        }
+
+        if (!igual) {
+          campo.setChoiceValues(turmasAlvo);
+          alterouEsteForm = true;
+        }
+      }
+
+      if (!encontrouCampo) {
+        semCampoTurma += 1;
+      } else if (alterouEsteForm) {
+        atualizados += 1;
+      } else {
+        jaConfigurados += 1;
+      }
+    } catch (err) {
+      erros += 1;
+    }
+  }
+
+  var msg = 'Turmas aplicadas: ' + turmasAlvo.join(', ') +
+    '\n\nAtualizados agora: ' + atualizados +
+    '\nJá estavam corretos: ' + jaConfigurados +
+    '\nSem campo de Turma (lista/múltipla escolha): ' + semCampoTurma +
+    '\nErros/sem permissão: ' + erros;
+  if (pausadoPorTempo) {
+    msg += '\n\nO script pausou antes do limite de tempo do Google. Execute o item 4 novamente para concluir os formulários restantes.';
+  }
+
+  notificar_('Restrição de Turmas nos Formulários', msg);
 }
 
 /* =========================================================================

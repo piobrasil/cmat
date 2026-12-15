@@ -1899,6 +1899,82 @@ a.nav-item {
   margin-left: auto;
 }
 
+/* ---------- Seletor de Série (Modal do Professor) + Cor Sutil por Série ---------- */
+.serie-opcoes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.serie-opcao-btn {
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.serie-opcao-btn:hover:not(:disabled) {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+.serie-opcao-btn.ativo {
+  background-color: #fef08a;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+.serie-opcao-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.serie-opcao-btn small {
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+/* Identidade visual discreta no topo para diferenciar séries à distância */
+body[data-serie="8ano"] .topbar {
+  border-top: 3px solid #059669;
+}
+
+body[data-serie="8ano"] .brand-mark {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #059669;
+}
+
+body[data-serie="7ano"] .topbar {
+  border-top: 3px solid #7c3aed;
+}
+
+body[data-serie="7ano"] .brand-mark {
+  background-color: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #7c3aed;
+}
+
+body[data-serie="6ano"] .topbar {
+  border-top: 3px solid #d97706;
+}
+
+body[data-serie="6ano"] .brand-mark {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #d97706;
+}
+
 .cap-bloco {
   border-top: 1px solid var(--border);
   padding-top: 0.8rem;

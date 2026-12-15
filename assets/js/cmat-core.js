@@ -888,6 +888,7 @@
             aplicarNovoLivroInicial(resp.livro_inicial || numero, true);
             fecharModalOrdem();
         fecharModalCadeado();
+        fecharModalSerie();
             mostrarAviso('Ordem salva permanentemente: iniciando pelo Livro ' + (resp.livro_inicial || numero) + '.');
           } else {
             mostrarErroOrdem((resp && resp.erro) ? resp.erro : 'Senha incorreta ou falha ao salvar.');
@@ -1250,6 +1251,178 @@
   }
 
   /* =======================================================================
+     TROCA DE SÉRIE RESTRITA AO PROFESSOR (BOTÃO DISCRETO NO TOPO + SENHA)
+     ======================================================================= */
+  var SERIES_CMAT = [
+    { id: '9ano', rotulo: '9º Ano', destino: 'index.html', disponivel: true },
+    { id: '8ano', rotulo: '8º Ano', destino: '8ano/index.html', disponivel: true },
+    { id: '7ano', rotulo: '7º Ano', destino: '7ano/index.html', disponivel: false },
+    { id: '6ano', rotulo: '6º Ano', destino: '6ano/index.html', disponivel: false }
+  ];
+
+  var serieSelecionadaModal = '9ano';
+
+  function abrirModalSerie() {
+    var fundo = byId('modal-serie-fundo');
+    var inputSenha = byId('campo-senha-serie');
+    var erro = byId('erro-serie-prof');
+    var serieAtual = (document.body && document.body.getAttribute('data-serie')) || '9ano';
+    serieSelecionadaModal = serieAtual;
+
+    if (fundo) {
+      var botoes = fundo.querySelectorAll('.serie-opcao-btn');
+      botoes.forEach(function (b) {
+        var sid = b.getAttribute('data-serie-id');
+        b.classList.toggle('ativo', sid === serieSelecionadaModal);
+        b.setAttribute('aria-pressed', sid === serieSelecionadaModal ? 'true' : 'false');
+      });
+    }
+    if (inputSenha) inputSenha.value = '';
+    if (erro) {
+      erro.textContent = '';
+      erro.style.display = 'none';
+    }
+    if (fundo) fundo.classList.add('aberto');
+    if (inputSenha) {
+      setTimeout(function () { inputSenha.focus(); }, 60);
+    }
+  }
+
+  function fecharModalSerie() {
+    var fundo = byId('modal-serie-fundo');
+    var inputSenha = byId('campo-senha-serie');
+    if (inputSenha) inputSenha.value = '';
+    if (fundo) fundo.classList.remove('aberto');
+  }
+
+  function mostrarErroSerie(msg) {
+    var erro = byId('erro-serie-prof');
+    if (!erro) return;
+    erro.textContent = msg;
+    erro.style.display = 'block';
+  }
+
+  function enviarTrocaSerie(ev) {
+    ev.preventDefault();
+    var inputSenha = byId('campo-senha-serie');
+    if (!inputSenha) return;
+
+    var senha = inputSenha.value.trim();
+    if (!senha) {
+      mostrarErroSerie('Digite a senha do professor para continuar.');
+      inputSenha.focus();
+      return;
+    }
+
+    if (!validarSenhaProfessor(senha)) {
+      mostrarErroSerie('Senha incorreta.');
+      inputSenha.value = '';
+      inputSenha.focus();
+      return;
+    }
+
+    var escolhida = null;
+    for (var i = 0; i < SERIES_CMAT.length; i++) {
+      if (SERIES_CMAT[i].id === serieSelecionadaModal) {
+        escolhida = SERIES_CMAT[i];
+        break;
+      }
+    }
+
+    if (!escolhida || !escolhida.disponivel) {
+      mostrarErroSerie('Esta série ainda está em construção (Coleção 2027).');
+      return;
+    }
+
+    var base = normalizarBase((document.body && document.body.getAttribute('data-base')) || './');
+    fecharModalSerie();
+    window.location.href = base + escolhida.destino;
+  }
+
+  function iniciarControleTrocaSerie() {
+    var trilha = byId('trilha-topo');
+    var btnOrdem = byId('btn-ordem-livros');
+    var ancora = btnOrdem || trilha;
+
+    if (ancora && ancora.parentNode && !byId('btn-trocar-serie')) {
+      var btn = document.createElement('button');
+      btn.id = 'btn-trocar-serie';
+      btn.type = 'button';
+      btn.className = 'btn-ordem-livros';
+      btn.title = 'Alternar série da CMAT (acesso do professor)';
+      btn.setAttribute('aria-label', 'Alternar série da CMAT');
+      btn.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>' +
+          '<polyline points="2 17 12 22 22 17"></polyline>' +
+          '<polyline points="2 12 12 17 22 12"></polyline>' +
+        '</svg>';
+      btn.addEventListener('click', abrirModalSerie);
+      if (ancora.nextSibling) {
+        ancora.parentNode.insertBefore(btn, ancora.nextSibling);
+      } else {
+        ancora.parentNode.appendChild(btn);
+      }
+    }
+
+    if (!byId('modal-serie-fundo')) {
+      var botoesHtml = SERIES_CMAT.map(function (s) {
+        var extra = s.disponivel ? '' : ' disabled title="Coleção 2027 — em breve"';
+        var tag = s.disponivel ? '' : ' <small>(em breve)</small>';
+        return '<button type="button" class="serie-opcao-btn" data-serie-id="' + s.id + '"' + extra + '>' + s.rotulo + tag + '</button>';
+      }).join('');
+
+      var fundo = document.createElement('div');
+      fundo.id = 'modal-serie-fundo';
+      fundo.className = 'modal-fundo';
+      fundo.innerHTML =
+        '<div id="modal-serie-caixa" class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-serie-titulo">' +
+          '<span class="kicker">Acesso do Professor</span>' +
+          '<h3 class="card-title" id="modal-serie-titulo" style="font-size: 1.15rem;">Alternar série da CMAT</h3>' +
+          '<p class="text-sec" style="margin-top: 0.45rem; font-size: 0.88rem;">' +
+            'Selecione a série desejada e confirme com a senha do professor para abrir a respectiva central.' +
+          '</p>' +
+          '<form id="form-trocar-serie" novalidate>' +
+            '<div class="serie-opcoes-grid">' + botoesHtml + '</div>' +
+            '<div class="ordem-form-grupo">' +
+              '<label for="campo-senha-serie">Senha do professor</label>' +
+              '<input id="campo-senha-serie" class="ordem-input" type="password" autocomplete="off" placeholder="Digite a senha" required />' +
+            '</div>' +
+            '<div id="erro-serie-prof" class="ordem-erro" role="alert"></div>' +
+            '<div class="ordem-acoes">' +
+              '<button id="btn-cancelar-serie" type="button" class="btn btn-outline">Cancelar</button>' +
+              '<button id="btn-confirmar-serie" type="submit" class="btn btn-blue">Abrir série</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>';
+      document.body.appendChild(fundo);
+
+      var caixa = byId('modal-serie-caixa');
+      var form = byId('form-trocar-serie');
+      var btnCanc = byId('btn-cancelar-serie');
+
+      fundo.addEventListener('click', fecharModalSerie);
+      if (caixa) caixa.addEventListener('click', function (e) { e.stopPropagation(); });
+      if (btnCanc) btnCanc.addEventListener('click', fecharModalSerie);
+      if (form) form.addEventListener('submit', enviarTrocaSerie);
+
+      fundo.querySelectorAll('.serie-opcao-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          serieSelecionadaModal = b.getAttribute('data-serie-id') || '9ano';
+          fundo.querySelectorAll('.serie-opcao-btn').forEach(function (outro) {
+            var ativo = outro === b;
+            outro.classList.toggle('ativo', ativo);
+            outro.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+          });
+          var inputSenha = byId('campo-senha-serie');
+          if (inputSenha) inputSenha.focus();
+        });
+      });
+    }
+  }
+
+  /* =======================================================================
      API PÚBLICA E INICIALIZAÇÃO GLOBAL
      ======================================================================= */
   window.CMAT = {
@@ -1272,7 +1445,9 @@
     livroEstaLiberado: livroEstaLiberado,
     getLivrosLiberados: getLivrosLiberados,
     abrirModalCadeado: abrirModalCadeado,
-    fecharModalCadeado: fecharModalCadeado
+    fecharModalCadeado: fecharModalCadeado,
+    abrirModalSerie: abrirModalSerie,
+    fecharModalSerie: fecharModalSerie
   };
 
   function carregarPerfilGlobal() {
@@ -1317,6 +1492,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();
+    iniciarControleTrocaSerie();
     sincronizarOrdemRemota();
     iniciarAbas();
     iniciarPassos();
@@ -1358,6 +1534,7 @@
         fecharModalInfo();
         fecharModalOrdem();
         fecharModalCadeado();
+        fecharModalSerie();
         if (document.body.classList.contains('modo-slides-sintese')) {
           alternarModoProjetor(false);
         }
