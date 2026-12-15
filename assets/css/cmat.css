@@ -1945,8 +1945,22 @@ a.nav-item {
 }
 
 /* Identidade visual discreta no topo para diferenciar séries à distância */
-body[data-serie="8ano"] .topbar {
-  border-top: 3px solid #059669;
+:root {
+  --serie-cor: var(--blue);
+}
+
+.topbar {
+  border-top: 3px solid var(--serie-cor);
+}
+
+.trilha > span:first-child,
+.serie-destaque {
+  color: var(--serie-cor);
+  font-weight: 800;
+}
+
+body[data-serie="8ano"] {
+  --serie-cor: #059669;
 }
 
 body[data-serie="8ano"] .brand-mark {
@@ -1955,8 +1969,8 @@ body[data-serie="8ano"] .brand-mark {
   color: #059669;
 }
 
-body[data-serie="7ano"] .topbar {
-  border-top: 3px solid #7c3aed;
+body[data-serie="7ano"] {
+  --serie-cor: #7c3aed;
 }
 
 body[data-serie="7ano"] .brand-mark {
@@ -1965,8 +1979,8 @@ body[data-serie="7ano"] .brand-mark {
   color: #7c3aed;
 }
 
-body[data-serie="6ano"] .topbar {
-  border-top: 3px solid #d97706;
+body[data-serie="6ano"] {
+  --serie-cor: #d97706;
 }
 
 body[data-serie="6ano"] .brand-mark {

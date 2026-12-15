@@ -967,7 +967,7 @@
         '<span class="kicker">Passaporte do Aluno • CMAT</span>' +
         '<h3 id="titulo-modal-perfil" class="card-title" style="font-size:1.15rem;">Conquistas, Relíquias &amp; Perfil</h3>' +
         '<div class="perfil-preview-box">' +
-          '<div id="cmat-perfil-preview-av" class="perfil-preview-avatar"></div>' +
+          '<div id="cmat-perfil-preview-av" class="perfil-preview-avatar" role="button" tabindex="0" title="Toque para ver seu avatar comemorando!" style="cursor:pointer;"></div>' +
           '<div style="flex:1;min-width:0;">' +
             '<div id="cmat-perfil-preview-nome" style="font-size:1.05rem; font-weight:800;"></div>' +
             '<div id="cmat-perfil-preview-sub" style="font-size:0.8rem; color:#cbd5e1; margin-top:0.15rem;"></div>' +
@@ -1100,14 +1100,37 @@
     document.getElementById('cmat-perfil-s').addEventListener('change', aplicarSelecoes);
     document.getElementById('cmat-perfil-turma').addEventListener('change', aplicarSelecoes);
 
+    var prevAv = document.getElementById('cmat-perfil-preview-av');
+    function comemorarAvatarEscolhido(perfilAtual) {
+      if (!window.CMAT_CELEBRACOES || typeof window.CMAT_CELEBRACOES.dispararFaixaTela !== 'function') return;
+      var sk = SKINS.find(function (s) { return s.id === perfilAtual.skin; });
+      var nomeSk = sk ? sk.nome : 'Seu Avatar';
+      var anims = ['pulo', 'confetes', 'corrida', 'moonwalk', 'aura'];
+      var animEsc = anims[Math.floor(Math.random() * anims.length)];
+      window.CMAT_CELEBRACOES.dispararFaixaTela({
+        quem: 'aluno',
+        skin: perfilAtual.skin,
+        cor: perfilAtual.cor,
+        anim: animEsc,
+        duracao: 3.0,
+        banner: '✨ ' + nomeSk + ' pronto(a) para os desafios!'
+      });
+    }
+    if (prevAv) {
+      prevAv.addEventListener('click', function () {
+        comemorarAvatarEscolhido(carregarPerfil());
+      });
+    }
+
     fundo.querySelectorAll('.perfil-skin-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var sid = btn.getAttribute('data-skin');
         var p = carregarPerfil();
         if (!skinDesbloqueada(sid, p)) return;
         p.skin = sid;
-        salvarPerfil(p);
+        var salvo = salvarPerfil(p);
         preencherModalPerfil();
+        comemorarAvatarEscolhido(salvo);
       });
     });
 

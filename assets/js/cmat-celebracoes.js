@@ -91,6 +91,17 @@
     }
   }
 
+  function sortearVelocidade(velExplicita) {
+    var n = Number(velExplicita);
+    if (isFinite(n) && n > 0) return n;
+    // 3/4 das vezes em 0,5x (ritmo mais calmo para curtir o desenho) e 1/4 em 1x
+    return Math.random() < 0.75 ? 0.5 : 1.0;
+  }
+
+  function sortearItem(lista) {
+    return lista[Math.floor(Math.random() * lista.length)];
+  }
+
   function lerPerfilSeguro() {
     try {
       if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.carregarPerfil === 'function') {
@@ -127,15 +138,15 @@
       '.cmat-cel-palco.tema-escuro{background:radial-gradient(circle at 50% 55%,rgba(34,211,238,0.16),transparent 65%),#0f172a;border:1px solid rgba(148,163,184,0.22);color:#f8fafc;}' +
       '.cmat-cel-canvas-tras,.cmat-cel-canvas-frente{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}' +
       '.cmat-cel-canvas-tras{z-index:1;}.cmat-cel-atores{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}.cmat-cel-canvas-frente{z-index:3;}' +
-      '.cmat-cel-ator{position:absolute;bottom:10px;left:50%;transform-origin:50% 100%;}' +
+      '.cmat-cel-ator{position:absolute;bottom:10px;left:50%;transform-origin:50% 100%;will-change:transform;}' +
       '.cmat-cel-sprite-wrap{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;}' +
-      '.cmat-cel-shadow{position:absolute;bottom:-3px;left:50%;width:64px;height:11px;margin-left:-32px;border-radius:999px;background:rgba(15,23,42,0.24);filter:blur(1.5px);pointer-events:none;}' +
-      '.cmat-cel-sprite{position:relative;height:100%;width:auto;max-width:none;user-select:none;pointer-events:none;transform-origin:50% 100%;}' +
+      '.cmat-cel-shadow{position:absolute;bottom:-3px;left:50%;width:64px;height:11px;margin-left:-32px;border-radius:999px;background:rgba(15,23,42,0.24);filter:blur(1.5px);pointer-events:none;will-change:transform,opacity;}' +
+      '.cmat-cel-sprite{position:relative;height:100%;width:auto;max-width:none;user-select:none;pointer-events:none;transform-origin:50% 100%;will-change:transform;}' +
       '.cmat-cel-aura-badge{position:absolute;top:8px;right:8px;z-index:4;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:0.04em;background:#fbbf24;color:#0f172a;box-shadow:0 2px 8px rgba(0,0,0,0.25);}' +
       '.cmat-cel-overlay{position:fixed;inset:0;z-index:9500;pointer-events:none;overflow:hidden;}' +
       '.cmat-cel-overlay canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}' +
-      '.cmat-cel-overlay-banner{position:fixed;bottom:148px;left:50%;transform:translateX(-50%);z-index:9502;padding:7px 16px;border-radius:999px;background:rgba(15,23,42,0.92);color:#ffffff;font-size:13px;font-weight:800;border:1px solid rgba(34,211,238,0.5);box-shadow:0 8px 24px rgba(15,23,42,0.35);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;}' +
-      '.cmat-cel-overlay-ator{position:fixed;bottom:12px;left:0;width:124px;height:128px;z-index:9501;pointer-events:none;transform-origin:50% 100%;}' +
+      '.cmat-cel-overlay-banner{position:fixed;bottom:calc(148px + env(safe-area-inset-bottom, 0px));left:50%;transform:translate3d(-50%,0,0);z-index:9502;padding:7px 16px;border-radius:999px;background:rgba(15,23,42,0.92);color:#ffffff;font-size:13px;font-weight:800;border:1px solid rgba(34,211,238,0.5);box-shadow:0 8px 24px rgba(15,23,42,0.35);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;}' +
+      '.cmat-cel-overlay-ator{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom, 0px));left:0;width:124px;height:128px;z-index:9501;pointer-events:none;transform-origin:50% 100%;will-change:transform;}' +
       '.cmat-cel-toast{position:fixed;right:16px;bottom:16px;z-index:9600;max-width:340px;width:calc(100vw - 32px);background:#ffffff;color:#0f172a;border:1.5px solid #bbf7d0;border-radius:16px;box-shadow:0 14px 32px rgba(15,23,42,0.18);padding:10px 12px;display:flex;align-items:center;gap:10px;animation:cmatCelToastIn 0.25s ease-out;}' +
       '.cmat-cel-toast-ator{width:58px;height:62px;flex-shrink:0;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:3px;}' +
       '.cmat-cel-toast-fechar{background:transparent;border:none;color:#64748b;font-weight:800;font-size:14px;cursor:pointer;padding:4px 6px;line-height:1;}' +
@@ -246,68 +257,69 @@
     if (sprite) {
       var sx = 1, sy = 1, tx = 0, ty = 0, rot = 0, filtro = '';
       var corGlow = sprite.getAttribute('data-cor') || '#22d3ee';
+      var reduzido = movimentoReduzido();
 
-      if (!movimentoReduzido()) {
-        if (anim === 'confetes') {
-          var cycS = (localT * 1.45) % 1;
-          var bncS = Math.abs(Math.sin(cycS * Math.PI * 2));
-          ty = -bncS * 12;
-          sx = 1 - bncS * 0.04;
-          sy = 1 + bncS * 0.05;
-          rot = Math.sin(cycS * Math.PI * 2) * 3.0;
-        } else if (anim === 'corrida') {
-          var runS = localT * 10.5;
-          var liftS = Math.abs(Math.sin(runS));
-          ty = -liftS * 10;
-          rot = 2.5 + Math.cos(runS) * 2.0;
-          sx = 1 + (1 - liftS) * 0.03;
-          sy = 1 - (1 - liftS) * 0.025;
-        } else if (anim === 'moonwalk') {
-          var mS = (localT * 1.65) % 1;
-          var popS = Math.sin(mS * Math.PI * 2);
-          ty = -Math.abs(popS) * 4.5;
-          rot = -2 + popS * 1.5;
-          sx = 1 + Math.abs(popS) * 0.02;
-        } else if (anim === 'aura') {
-          var hovS = Math.sin(localT * 3.4);
-          tx = Math.sin(localT * 42) * 0.8;
-          ty = -11 + hovS * 4.5;
-          rot = Math.sin(localT * 2.2) * 1.1;
-          var pulse = 9 + Math.sin(localT * 7) * 3.5;
-          filtro = 'drop-shadow(0 0 ' + pulse.toFixed(1) + 'px ' + corGlow + ') drop-shadow(0 0 2px #ffffff)';
-        } else if (anim === 'pulo') {
-          var pS = (localT * 1.15) % 1;
-          if (pS < 0.18) {
-            var sqS = Math.sin((pS / 0.18) * Math.PI);
-            sx = 1 + sqS * 0.11;
-            sy = 1 - sqS * 0.10;
-            ty = 2.5 * sqS;
-            } else if (pS < 0.72) {
-            var airS = (pS - 0.18) / 0.54;
-            var arcS = Math.sin(airS * Math.PI);
-            ty = -arcS * maxPulo;
-            sx = 1 - arcS * 0.05;
-            sy = 1 + arcS * 0.06;
-            rot = Math.sin(airS * Math.PI * 2) * 2.0;
-          } else {
-            var ldS = Math.sin(((pS - 0.72) / 0.28) * Math.PI);
-            sx = 1 + ldS * 0.09;
-            sy = 1 - ldS * 0.08;
-            ty = 2 * ldS;
-          }
-        }
+      if (anim === 'confetes') {
+        var cycS = (localT * 1.45) % 1;
+        var bncS = Math.abs(Math.sin(cycS * Math.PI * 2));
+        ty = -bncS * 12;
+        sx = 1 - bncS * 0.04;
+        sy = 1 + bncS * 0.05;
+        rot = Math.sin(cycS * Math.PI * 2) * 3.0;
+      } else if (anim === 'corrida') {
+        var runS = localT * 10.5;
+        var liftS = Math.abs(Math.sin(runS));
+        ty = -liftS * 10;
+        rot = 2.5 + Math.cos(runS) * 2.0;
+        sx = 1 + (1 - liftS) * 0.03;
+        sy = 1 - (1 - liftS) * 0.025;
+      } else if (anim === 'moonwalk') {
+        var mS = (localT * 1.65) % 1;
+        var popS = Math.sin(mS * Math.PI * 2);
+        ty = -Math.abs(popS) * 4.5;
+        rot = -2 + popS * 1.5;
+        sx = 1 + Math.abs(popS) * 0.02;
       } else if (anim === 'aura') {
-        filtro = 'drop-shadow(0 0 10px ' + corGlow + ')';
+        var hovS = Math.sin(localT * 3.4);
+        tx = reduzido ? 0 : (Math.sin(localT * 42) * 0.8);
+        ty = -11 + hovS * 4.5;
+        rot = Math.sin(localT * 2.2) * 1.1;
+        var pulse = 9 + Math.sin(localT * 7) * 3.5;
+        filtro = 'drop-shadow(0 0 ' + pulse.toFixed(1) + 'px ' + corGlow + ') drop-shadow(0 0 2px #ffffff)';
+      } else if (anim === 'pulo') {
+        var pS = (localT * 1.15) % 1;
+        if (pS < 0.18) {
+          var sqS = Math.sin((pS / 0.18) * Math.PI);
+          sx = 1 + sqS * 0.11;
+          sy = 1 - sqS * 0.10;
+          ty = 2.5 * sqS;
+        } else if (pS < 0.72) {
+          var airS = (pS - 0.18) / 0.54;
+          var arcS = Math.sin(airS * Math.PI);
+          ty = -arcS * maxPulo;
+          sx = 1 - arcS * 0.05;
+          sy = 1 + arcS * 0.06;
+          rot = Math.sin(airS * Math.PI * 2) * 2.0;
+        } else {
+          var ldS = Math.sin(((pS - 0.72) / 0.28) * Math.PI);
+          sx = 1 + ldS * 0.09;
+          sy = 1 - ldS * 0.08;
+          ty = 2 * ldS;
+        }
       }
 
-      sprite.style.transform =
-        'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) ' +
+      var tfStr =
+        'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) ' +
         'rotate(' + rot.toFixed(2) + 'deg) ' +
         'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      sprite.style.webkitTransform = tfStr;
+      sprite.style.transform = tfStr;
       sprite.style.filter = filtro;
       if (spriteShadow) {
         var altF = Math.max(0.45, 1 + ty / 85);
-        spriteShadow.style.transform = 'scale(' + altF.toFixed(2) + ',' + altF.toFixed(2) + ')';
+        var shTf = 'scale(' + altF.toFixed(2) + ',' + altF.toFixed(2) + ')';
+        spriteShadow.style.webkitTransform = shTf;
+        spriteShadow.style.transform = shTf;
         spriteShadow.style.opacity = Math.max(0.18, 0.85 * altF).toFixed(2);
       }
       return;
@@ -659,6 +671,7 @@
     var rafId = 0;
     var lastTs = 0;
     var tempo = 0;
+    var vel = sortearVelocidade(opts.velocidade);
     var lastBurst = -1;
     var lastApex = -1;
     var lastStep = -1;
@@ -679,8 +692,9 @@
         return;
       }
       if (!lastTs) lastTs = ts;
-      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      var rawDt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
+      var dt = rawDt * vel;
       tempo += dt;
 
       var infoT = ajustarCanvas(cTras);
@@ -703,68 +717,66 @@
         off3 = sepT;
       }
 
-      if (!movimentoReduzido()) {
-        if (anim === 'corrida') {
-          var span = W + 140;
-          var pos = ((tempo * 175) % span) - span * 0.5;
-          off1 = quem === 'trio' ? pos - 56 : (quem === 'dupla' ? pos - 30 : pos);
-          off2 = quem === 'trio' ? pos : pos + 34;
-          off3 = pos + 56;
-          if (infoT.ctx) desenharLinhasVelocidade(infoT.ctx, W, H, tempo, corHex);
-          var stC = Math.floor(tempo * 9.5 / Math.PI);
-          if (stC !== lastStep) {
-            lastStep = stC;
-            spawnPoeira(partTras, W / 2 + off1 - 18, baseY - 2, -1, tema);
-          }
-        } else if (anim === 'moonwalk') {
-          var mSpan = W + 130;
-          var mPos = (mSpan * 0.5) - ((tempo * 95) % mSpan);
-          off1 = quem === 'trio' ? mPos - 58 : (quem === 'dupla' ? mPos - 34 : mPos);
-          off2 = quem === 'trio' ? mPos : mPos + 36;
-          off3 = mPos + 58;
-          var mC = Math.floor(tempo * 6.5);
-          if (mC !== lastStep) {
-            lastStep = mC;
-            spawnEstrela(partTras, W / 2 + off1, baseY, corHex);
-          }
-        } else if (anim === 'confetes') {
-          var bC = Math.floor(tempo * 1.45);
-          if (bC !== lastBurst) {
-            lastBurst = bC;
-            spawnConfetes(partFrente, W / 2 + off1, baseY - Math.round(atorH * 0.65), 14);
-            if (quem === 'dupla' || quem === 'trio') spawnConfetes(partFrente, W / 2 + off2, baseY - Math.round(atorH * 0.6), 11);
-            if (quem === 'trio') spawnConfetes(partFrente, W / 2 + off3, baseY - Math.round(atorH * 0.62), 11);
-          }
-        } else if (anim === 'aura') {
-          if (infoT.ctx) {
-            desenharAuraCanvas(infoT.ctx, W / 2 + off1, baseY, tempo, corHex);
-            if (quem === 'dupla' || quem === 'trio') desenharAuraCanvas(infoT.ctx, W / 2 + off2, baseY, tempo + 0.4, corHex);
-            if (quem === 'trio') desenharAuraCanvas(infoT.ctx, W / 2 + off3, baseY, tempo + 0.8, '#0d9488');
-          }
-          if (Math.random() < 0.22) {
-            spawnEstrela(partFrente, W / 2 + off1 + (Math.random() - 0.5) * 34, baseY - Math.random() * 68, corHex);
-          }
-        } else if (anim === 'pulo') {
-          var pLoop = (tempo * 1.15) % 1;
-          var pC = Math.floor(tempo * 1.15);
-          if (pLoop > 0.40 && pLoop < 0.52 && pC !== lastApex) {
-            lastApex = pC;
-            spawnFaiscasApice(partFrente, W / 2 + off1, baseY - Math.round(atorH * 0.85), corHex);
-          }
+      if (anim === 'corrida') {
+        var span = W + 140;
+        var pos = ((tempo * 175) % span) - span * 0.5;
+        off1 = quem === 'trio' ? pos - 56 : (quem === 'dupla' ? pos - 30 : pos);
+        off2 = quem === 'trio' ? pos : pos + 34;
+        off3 = pos + 56;
+        if (infoT.ctx) desenharLinhasVelocidade(infoT.ctx, W, H, tempo, corHex);
+        var stC = Math.floor(tempo * 9.5 / Math.PI);
+        if (stC !== lastStep) {
+          lastStep = stC;
+          spawnPoeira(partTras, W / 2 + off1 - 18, baseY - 2, -1, tema);
         }
-      } else if (anim === 'confetes' && lastBurst === -1) {
-        lastBurst = 0;
-        spawnConfetes(partFrente, W / 2, baseY - 60, 14);
+      } else if (anim === 'moonwalk') {
+        var mSpan = W + 130;
+        var mPos = (mSpan * 0.5) - ((tempo * 95) % mSpan);
+        off1 = quem === 'trio' ? mPos - 58 : (quem === 'dupla' ? mPos - 34 : mPos);
+        off2 = quem === 'trio' ? mPos : mPos + 36;
+        off3 = mPos + 58;
+        var mC = Math.floor(tempo * 6.5);
+        if (mC !== lastStep) {
+          lastStep = mC;
+          spawnEstrela(partTras, W / 2 + off1, baseY, corHex);
+        }
+      } else if (anim === 'confetes') {
+        var bC = Math.floor(tempo * 1.45);
+        if (bC !== lastBurst) {
+          lastBurst = bC;
+          spawnConfetes(partFrente, W / 2 + off1, baseY - Math.round(atorH * 0.65), 14);
+          if (quem === 'dupla' || quem === 'trio') spawnConfetes(partFrente, W / 2 + off2, baseY - Math.round(atorH * 0.6), 11);
+          if (quem === 'trio') spawnConfetes(partFrente, W / 2 + off3, baseY - Math.round(atorH * 0.62), 11);
+        }
+      } else if (anim === 'aura') {
+        if (infoT.ctx) {
+          desenharAuraCanvas(infoT.ctx, W / 2 + off1, baseY, tempo, corHex);
+          if (quem === 'dupla' || quem === 'trio') desenharAuraCanvas(infoT.ctx, W / 2 + off2, baseY, tempo + 0.4, corHex);
+          if (quem === 'trio') desenharAuraCanvas(infoT.ctx, W / 2 + off3, baseY, tempo + 0.8, '#0d9488');
+        }
+        if (Math.random() < 0.22) {
+          spawnEstrela(partFrente, W / 2 + off1 + (Math.random() - 0.5) * 34, baseY - Math.random() * 68, corHex);
+        }
+      } else if (anim === 'pulo') {
+        var pLoop = (tempo * 1.15) % 1;
+        var pC = Math.floor(tempo * 1.15);
+        if (pLoop > 0.40 && pLoop < 0.52 && pC !== lastApex) {
+          lastApex = pC;
+          spawnFaiscasApice(partFrente, W / 2 + off1, baseY - Math.round(atorH * 0.85), corHex);
+        }
       }
 
-      ator1.style.transform = 'translateX(' + off1.toFixed(1) + 'px)';
+      ator1.style.webkitTransform = 'translate3d(' + off1.toFixed(1) + 'px,0,0)';
+      ator1.style.transform = 'translate3d(' + off1.toFixed(1) + 'px,0,0)';
       aplicarPose(ator1, anim, tempo, 0, H);
       if (quem === 'dupla' || quem === 'trio') {
-        ator2.style.transform = 'translateX(' + off2.toFixed(1) + 'px)';
+        ator2.style.webkitTransform = 'translate3d(' + off2.toFixed(1) + 'px,0,0)';
+        ator2.style.transform = 'translate3d(' + off2.toFixed(1) + 'px,0,0)';
         aplicarPose(ator2, anim, tempo, 0.25, H);
       }
       if (quem === 'trio' && ator3) {
-        ator3.style.transform = 'translateX(' + off3.toFixed(1) + 'px)';
+        ator3.style.webkitTransform = 'translate3d(' + off3.toFixed(1) + 'px,0,0)';
+        ator3.style.transform = 'translate3d(' + off3.toFixed(1) + 'px,0,0)';
         aplicarPose(ator3, anim, tempo, 0.5, H);
       }
 
@@ -796,7 +808,9 @@
     var anim = opts.anim || 'corrida';
     var corHex = opts.cor || perfil.cor || '#22d3ee';
     var skin = opts.skin || perfil.skin || 'astro';
-    var duracao = Number(opts.duracao || 3.2);
+    var vel = sortearVelocidade(opts.velocidade);
+    var duracaoBase = Number(opts.duracao || 3.2);
+    var duracao = vel <= 0.6 ? (duracaoBase * 1.4) : duracaoBase;
 
     var wrap = document.createElement('div');
     wrap.className = 'cmat-cel-overlay';
@@ -820,7 +834,8 @@
     var ativo = true;
     var rafId = 0;
     var lastTs = 0;
-    var t = 0;
+    var tReal = 0;
+    var tAnim = 0;
     var lastBurst = -1;
     var particulas = [];
 
@@ -838,10 +853,12 @@
         return;
       }
       if (!lastTs) lastTs = ts;
-      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      var rawDt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
-      t += dt;
-      var prog = t / duracao;
+      tReal += rawDt;
+      var dt = rawDt * vel;
+      tAnim += dt;
+      var prog = tReal / duracao;
       if (prog >= 1) {
         parar();
         return;
@@ -854,44 +871,49 @@
       if (anim === 'moonwalk') {
         xTela = (info.w + 90) - prog * (info.w + 230);
       } else if (anim === 'aura' || anim === 'confetes' || anim === 'pulo') {
-        // Entra suave da esquerda até a faixa inferior central/direita ou estaciona no canto direito
         xTela = info.w * 0.5 - 62;
       } else {
         xTela = -130 + prog * (info.w + 260);
       }
 
       if (quem === 'trio' && ator2 && ator3) {
-        ator1.style.transform = 'translateX(' + (xTela - 86).toFixed(1) + 'px)';
-        ator2.style.transform = 'translateX(' + xTela.toFixed(1) + 'px)';
-        ator3.style.transform = 'translateX(' + (xTela + 86).toFixed(1) + 'px)';
-        aplicarPose(ator1, anim, t, 0);
-        aplicarPose(ator2, anim, t, 0.25);
-        aplicarPose(ator3, anim, t, 0.5);
+        var sepTrio = Math.min(86, Math.max(54, Math.round(info.w * 0.22)));
+        ator1.style.webkitTransform = 'translate3d(' + (xTela - sepTrio).toFixed(1) + 'px,0,0)';
+        ator1.style.transform = 'translate3d(' + (xTela - sepTrio).toFixed(1) + 'px,0,0)';
+        ator2.style.webkitTransform = 'translate3d(' + xTela.toFixed(1) + 'px,0,0)';
+        ator2.style.transform = 'translate3d(' + xTela.toFixed(1) + 'px,0,0)';
+        ator3.style.webkitTransform = 'translate3d(' + (xTela + sepTrio).toFixed(1) + 'px,0,0)';
+        ator3.style.transform = 'translate3d(' + (xTela + sepTrio).toFixed(1) + 'px,0,0)';
+        aplicarPose(ator1, anim, tAnim, 0);
+        aplicarPose(ator2, anim, tAnim, 0.25);
+        aplicarPose(ator3, anim, tAnim, 0.5);
       } else if (quem === 'dupla' && ator2) {
-        ator1.style.transform = 'translateX(' + (xTela - 50).toFixed(1) + 'px)';
-        ator2.style.transform = 'translateX(' + (xTela + 52).toFixed(1) + 'px)';
-        aplicarPose(ator1, anim, t, 0);
-        aplicarPose(ator2, anim, t, 0.25);
+        var sepDup = Math.min(50, Math.max(34, Math.round(info.w * 0.14)));
+        ator1.style.webkitTransform = 'translate3d(' + (xTela - sepDup).toFixed(1) + 'px,0,0)';
+        ator1.style.transform = 'translate3d(' + (xTela - sepDup).toFixed(1) + 'px,0,0)';
+        ator2.style.webkitTransform = 'translate3d(' + (xTela + sepDup).toFixed(1) + 'px,0,0)';
+        ator2.style.transform = 'translate3d(' + (xTela + sepDup).toFixed(1) + 'px,0,0)';
+        aplicarPose(ator1, anim, tAnim, 0);
+        aplicarPose(ator2, anim, tAnim, 0.25);
       } else {
-        ator1.style.transform = 'translateX(' + xTela.toFixed(1) + 'px)';
-        aplicarPose(ator1, anim, t, 0);
+        ator1.style.webkitTransform = 'translate3d(' + xTela.toFixed(1) + 'px,0,0)';
+        ator1.style.transform = 'translate3d(' + xTela.toFixed(1) + 'px,0,0)';
+        aplicarPose(ator1, anim, tAnim, 0);
       }
 
-      if (!movimentoReduzido()) {
-        if (anim === 'confetes' || anim === 'pulo') {
-          var bC = Math.floor(t * 2.1);
-          if (bC !== lastBurst) {
-            lastBurst = bC;
-            spawnConfetes(particulas, xTela + 62, info.h - 110, 18);
-          }
-        } else if (anim === 'aura') {
-          if (info.ctx) desenharAuraCanvas(info.ctx, xTela + 62, info.h - 12, t, corHex);
-          if (Math.random() < 0.35) spawnEstrela(particulas, xTela + 62 + (Math.random() - 0.5) * 44, info.h - 30 - Math.random() * 80, corHex);
-        } else if (anim === 'moonwalk') {
-          if (Math.random() < 0.45) spawnEstrela(particulas, xTela + 62, info.h - 14, corHex);
-        } else {
-          if (Math.random() < 0.45) spawnPoeira(particulas, xTela + 36, info.h - 16, -1, 'escuro');
+      if (anim === 'confetes' || anim === 'pulo') {
+        var bC = Math.floor(tAnim * 2.1);
+        if (bC !== lastBurst) {
+          lastBurst = bC;
+          spawnConfetes(particulas, xTela + 62, info.h - 110, 18);
         }
+      } else if (anim === 'aura') {
+        if (info.ctx) desenharAuraCanvas(info.ctx, xTela + 62, info.h - 12, tAnim, corHex);
+        if (Math.random() < 0.35) spawnEstrela(particulas, xTela + 62 + (Math.random() - 0.5) * 44, info.h - 30 - Math.random() * 80, corHex);
+      } else if (anim === 'moonwalk') {
+        if (Math.random() < 0.45) spawnEstrela(particulas, xTela + 62, info.h - 14, corHex);
+      } else {
+        if (Math.random() < 0.45) spawnPoeira(particulas, xTela + 36, info.h - 16, -1, 'escuro');
       }
 
       if (info.ctx) atualizarERenderParticulas(info.ctx, particulas, dt);
@@ -939,6 +961,7 @@
     var rafId = 0;
     var lastTs = 0;
     var t = 0;
+    var velToast = sortearVelocidade(opts.velocidade);
     var timer = setTimeout(fechar, Number(opts.duracaoMs || 4800));
 
     function fechar() {
@@ -958,10 +981,10 @@
         return;
       }
       if (!lastTs) lastTs = ts;
-      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      var rawDt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
-      t += dt;
-      aplicarPose(atorBox, anim, t, 0);
+      t += rawDt * velToast;
+      aplicarPose(atorBox, anim, t, 0, 56);
       rafId = requestAnimationFrame(loop);
     }
 
@@ -991,30 +1014,56 @@
     }
   });
 
-  /* ---------- Auto-gatilhos do Mascote Lobo (Contextos 1, 3 e 5) ---------- */
+  /* ---------- Auto-gatilhos de Boas-Vindas e Mascote Lobo ---------- */
   function iniciarContextosLobo() {
-    verificarLoboDisponivel(function (ok) {
-      if (!ok) return;
-      var pagina = (document.body && document.body.getAttribute('data-pagina')) || '';
+    var pagina = (document.body && document.body.getAttribute('data-pagina')) || '';
 
-      // Contexto 1: Boas-vindas na página inicial (1x por sessão)
-      if (pagina === 'index.html' || pagina === '8ano/index.html') {
+    verificarLoboDisponivel(function (ok) {
+      // Contexto 1: Boas-vindas na página inicial (1x por sessão — 60% Prof. Pedro, 40% Mascote Lobo)
+      if (pagina === 'index.html' || pagina === '8ano/index.html' || pagina === '7ano/index.html' || pagina === '6ano/index.html') {
         try {
           if (!sessionStorage.getItem('cmat_lobo_boas_vindas')) {
             sessionStorage.setItem('cmat_lobo_boas_vindas', '1');
             setTimeout(function () {
               var p = lerPerfilSeguro();
-              dispararFaixaTela({
-                quem: 'lobo',
-                anim: 'pulo',
-                cor: '#0d9488',
-                duracao: 3.3,
-                banner: '🐺 Bora estudar, ' + p.nome + '!'
-              });
+              var usarPedro = !ok || (Math.random() < 0.60);
+              if (usarPedro) {
+                var frasesPedro = [
+                  '👋 Bem-vindo(a) à CMAT, ' + p.nome + '! Vamos nessa!',
+                  '📐 Que bom te ver por aqui, ' + p.nome + '! Bora mandar bem!',
+                  '✨ Hora de explorar a Matemática, ' + p.nome + '!',
+                  '🚀 Preparado(a) para novos desafios, ' + p.nome + '?',
+                  '🎯 Foco total nos estudos, ' + p.nome + '! Você consegue!'
+                ];
+                dispararFaixaTela({
+                  quem: 'pedro',
+                  anim: sortearItem(['pulo', 'confetes', 'moonwalk']),
+                  cor: p.cor || '#22d3ee',
+                  duracao: 3.3,
+                  banner: sortearItem(frasesPedro)
+                });
+              } else {
+                var frasesLobo = [
+                  '🐺 Bora estudar, ' + p.nome + '!',
+                  '🐺 A matilha da Matemática te dá as boas-vindas, ' + p.nome + '!',
+                  '🐺 Pronto(a) para conquistar novas estrelas, ' + p.nome + '?',
+                  '🐺 Vamos desvendar novos segredos hoje, ' + p.nome + '!',
+                  '🐺 Energia lá em cima para os desafios de hoje, ' + p.nome + '!'
+                ];
+                dispararFaixaTela({
+                  quem: 'lobo',
+                  anim: sortearItem(['pulo', 'confetes']),
+                  cor: '#0d9488',
+                  duracao: 3.3,
+                  banner: sortearItem(frasesLobo)
+                });
+              }
             }, 900);
           }
         } catch (e) {}
       }
+
+      if (!ok) return;
 
       // Contexto 3b: Chegada na Arena de Revisão & Desafios (1x por capítulo na sessão)
       if (pagina.indexOf('revisao-cap-') !== -1) {
