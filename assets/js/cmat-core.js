@@ -293,6 +293,10 @@
         '<span class="nav-item-top">Início • Livros e Capítulos (' + rotuloAno + ')</span>' +
         '<span class="nav-item-sub">Visão geral dos capítulos e módulos do ' + rotuloAno + '</span>' +
       '</a>' +
+      '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
+        '<span class="nav-item-top">🤝 Colaboradores</span>' +
+        '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
+      '</button>' +
       '<div class="gaveta-separador"></div>';
 
     var livrosOrdenados = ordenarLivros(estrutura.livros, livroInicialAtual);
@@ -373,13 +377,6 @@
 
       html += '</div></details>';
     });
-
-    html +=
-      '<div class="gaveta-separador"></div>' +
-      '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
-        '<span class="nav-item-top">🤝 Colaboradores</span>' +
-        '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
-      '</button>';
 
     container.innerHTML = html;
     var btnColabGav = byId('btn-gaveta-colaboradores');
