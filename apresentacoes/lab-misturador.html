@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Misturador de Razão e Diluição</title>
+  <link rel="stylesheet" href="../assets/css/cmat.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <style>
+    body {
+      background: var(--bg-page);
+      padding-top: 0;
+    }
+    .lab-solo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lab-solo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+    .lab-solo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-fechar-lab {
+      appearance: none;
+      border: 1.5px solid var(--blue);
+      background: var(--blue);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-fechar-lab:hover {
+      background: var(--blue-hover);
+    }
+    .lab-solo-main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 22px auto 32px;
+      padding: 0 20px;
+      flex: 1;
+    }
+  </style>
+</head>
+<body data-base="../" data-pagina="apresentacoes/lab-misturador.html">
+
+  <header class="lab-solo-bar">
+    <div class="lab-solo-brand">
+      <span class="lab-solo-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19L12 5l8 14H4z"></path>
+          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span>CMAT • Laboratório Interativo — Misturador de Razão e Diluição</span>
+    </div>
+    <button type="button" class="btn-fechar-lab" id="btn-voltar-pitch">← Voltar à Apresentação</button>
+  </header>
+
+  <main class="lab-solo-main">
+    <div class="card">
+      <span class="kicker">Laboratório Interativo • Demonstração CMAT</span>
+      <h1 class="card-title" style="font-size:1.55rem;">Misturador de Razão e Diluição</h1>
+      <p class="text-sec" style="margin-bottom:1.15rem;">
+        Ajuste os volumes de <strong>Suco concentrado</strong> e <strong>Água</strong> para visualizar as duas camadas empilhadas no frasco graduado e acompanhar a simplificação automática da razão.
+      </p>
+
+      <div class="lab-split">
+        <div>
+          <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+          <div class="atalhos-row" style="margin-bottom:0.7rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-jarra-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+            <button type="button" class="btn btn-outline btn-sm btn-jarra-modo" data-modo="alvo">2. Alvo de Mistura</button>
+            <button type="button" class="btn btn-outline btn-sm btn-jarra-modo" data-modo="desafio">3. Desafio</button>
+          </div>
+
+          <div id="painel-jarra-controles">
+            <div id="painel-jarra-alvo" style="display:none; border:1px solid var(--border); border-radius:var(--radius-md); padding:0.8rem; margin-bottom:0.8rem; background:var(--bg-card);">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
+                <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--purple);">Meta da Mistura</span>
+                <button type="button" id="btn-jarra-sortear" class="btn btn-outline btn-sm">Sortear Nova Meta</button>
+              </div>
+              <p id="jarra-desafio-meta" style="font-size:0.86rem; color:var(--text-main); margin-bottom:0.6rem;"></p>
+              <button type="button" id="btn-jarra-conferir" class="btn btn-green btn-sm">Conferir Minha Mistura</button>
+              <div id="jarra-desafio-fb" style="font-size:0.83rem; font-weight:700; margin-top:0.5rem;"></div>
+            </div>
+
+            <div id="wrap-atalhos-jarra">
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Proporções Rápidas</div>
+              <div class="atalhos-row">
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra ativo" data-s="200" data-a="500">2 : 5</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="300" data-a="300">1 : 1</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="150" data-a="450">1 : 3</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="300" data-a="200">3 : 2</button>
+                <button type="button" class="btn btn-outline btn-sm btn-atalho-jarra" data-s="200" data-a="500" data-reset="1">Redefinir</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-header">
+                <span style="color:var(--purple);">Suco concentrado (mL)</span>
+                <span class="ctrl-val purple" id="val-suco">200 mL</span>
+              </div>
+              <input type="range" id="rng-suco" class="range-purple" min="50" max="500" step="50" value="200" />
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-header">
+                <span style="color:#0284c7;">Água (mL)</span>
+                <span class="ctrl-val" id="val-agua">500 mL</span>
+              </div>
+              <input type="range" id="rng-agua" min="50" max="500" step="50" value="500" />
+            </div>
+
+            <div class="telemetria-card">
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Painel de Telemetria em Tempo Real</div>
+              <div class="formula-box" style="margin:0; padding:0.75rem 0.95rem;">
+                <div id="jarra-fracao" class="m-expr m-expr-md"></div>
+              </div>
+              <div id="jarra-mdc" style="font-size:0.84rem; color:var(--text-sec);"></div>
+              <div id="jarra-decimal" style="font-size:0.84rem; color:var(--text-sec);"></div>
+              <div id="jarra-pct" style="font-size:0.84rem; font-weight:700; color:var(--purple);"></div>
+              <div id="jarra-leitura" style="font-size:0.88rem; font-weight:700; color:var(--text-main);"></div>
+            </div>
+          </div>
+
+          <div id="painel-jarra-desafio" style="display:none; margin-bottom:0.85rem;">
+            <div id="razao-desafio-box"></div>
+            <div id="razao-top5-box" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+
+        <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+          <svg id="svg-jarra" width="440" height="350" viewBox="0 0 440 350" style="max-width:100%; height:auto;" role="img" aria-label="Frasco graduado de 0 a 1000 mL em duas camadas">
+            <defs>
+              <clipPath id="clip-jarra">
+                <rect x="108" y="30" width="132" height="260" rx="4"></rect>
+              </clipPath>
+            </defs>
+
+            <rect x="108" y="30" width="132" height="260" fill="#ffffff"></rect>
+
+            <g clip-path="url(#clip-jarra)">
+              <rect id="camada-agua" x="108" y="108" width="132" height="130" fill="#38bdf8" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+              <rect id="camada-suco" x="108" y="238" width="132" height="52" fill="#7c3aed" style="transition: y 0.18s ease, height 0.18s ease;"></rect>
+              <line id="linha-div-camadas" x1="108" y1="238" x2="240" y2="238" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <text id="txt-interno-agua" x="174" y="173" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#0c4a6e">Água</text>
+              <text id="txt-interno-suco" x="174" y="264" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Suco</text>
+            </g>
+
+            <path d="M106 24 L106 288 Q106 292 111 292 L237 292 Q242 292 242 288 L242 24" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"></path>
+            <line x1="100" y1="24" x2="248" y2="24" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"></line>
+
+            <g id="escala-jarra"></g>
+
+            <g id="marcador-total">
+              <line id="linha-total" x1="244" y1="108" x2="262" y2="108" stroke="#2563eb" stroke-width="1.8"></line>
+              <rect id="box-total" x="262" y="94" width="166" height="28" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"></rect>
+              <text id="txt-marc-total" x="345" y="108" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#2563eb">Volume Total: 700 mL</text>
+            </g>
+
+            <g id="marcador-suco">
+              <line id="linha-suco" x1="244" y1="238" x2="262" y2="238" stroke="#7c3aed" stroke-width="1.8"></line>
+              <rect id="box-suco" x="262" y="224" width="166" height="28" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"></rect>
+              <text id="txt-marc-suco" x="345" y="238" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed">Concentrado: 200 mL</text>
+            </g>
+
+            <text x="432" y="342" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.68">Prof. Pedro Ivo Brasil</text>
+          </svg>
+
+          <div class="legenda-jarra">
+            <span class="legenda-item"><span class="legenda-cor" style="background:#7c3aed;"></span> Suco concentrado</span>
+            <span class="legenda-item"><span class="legenda-cor" style="background:#38bdf8;"></span> Água</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../assets/js/cmat-celebracoes.js"></script>
+  <script src="../assets/js/cmat-perfil.js"></script>
+  <script src="../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../assets/js/labs/lab-razao.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var btn = document.getElementById('btn-voltar-pitch');
+      function voltar() {
+        if (window.parent && window.parent !== window) {
+          try { window.parent.postMessage('cmat:fechar-lab', '*'); return; } catch (e) {}
+        }
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = 'index.html';
+      }
+      if (btn) btn.addEventListener('click', voltar);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') voltar();
+      });
+    })();
+  </script>
+</body>
+</html>

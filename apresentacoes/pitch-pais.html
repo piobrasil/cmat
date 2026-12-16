@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Apresentação para Pais e Responsáveis (Anos Finais)</title>
+  <link rel="stylesheet" href="pitch-core.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <style>
+    .selo-seguranca {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+      color: #166534;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    .tema-escuro .selo-seguranca {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: var(--emerald-neon);
+    }
+    .mini-avatares-pais {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini-av-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .mini-av-item:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--cyan-neon);
+    }
+    .mini-av-item.selecionado {
+      transform: translateY(-6px) scale(1.1);
+      border-color: var(--cyan-neon);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.3), 0 12px 24px rgba(34, 211, 238, 0.22);
+      z-index: 3;
+    }
+    .mini-av-item.selecionado img {
+      animation: cmatLoboFesta 1.35s ease-in-out infinite;
+    }
+    .mini-av-item.merito {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.14), rgba(15, 23, 42, 0.82));
+    }
+    .mini-av-item img {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
+    }
+    .mini-av-item span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .mini-av-item small {
+      font-size: 0.65rem;
+      color: #94a3b8;
+    }
+    .mini-av-item.merito small {
+      color: var(--gold-neon);
+      font-weight: 700;
+    }
+    .exemplo-privacidade {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(34, 211, 238, 0.4);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fase-pais-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-top-width: 5px;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .fase-pais-card.f1 { border-top-color: #2563eb; }
+    .fase-pais-card.f2 { border-top-color: #16a34a; }
+    .fase-pais-card.f3 { border-top-color: #d97706; }
+    .fase-pais-num {
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .fase-pais-card.f1 .fase-pais-num { color: #2563eb; }
+    .fase-pais-card.f2 .fase-pais-num { color: #16a34a; }
+    .fase-pais-card.f3 .fase-pais-num { color: #d97706; }
+    .checklist-familia {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .check-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fila-avatares-pais {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .fila-avatares-pais img {
+      height: 80px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.18));
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pitch-progress-bar"><div class="pitch-progress-fill" id="pitch-progress-fill"></div></div>
+
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <header class="pitch-topbar">
+    <div class="pitch-brand">
+      <span class="pitch-brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19L12 5l8 14H4z"></path>
+          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span>CMAT — Central de Matemática</span>
+      <span class="pitch-pill-publico">Pais e Responsáveis</span>
+    </div>
+
+    <div class="pitch-top-actions">
+      <button type="button" class="pitch-btn-icon" id="btn-tela-cheia" aria-label="Maximizar tela" title="Maximizar tela (F)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PALCO DE SLIDES ==================== -->
+  <main class="pitch-deck" aria-live="polite">
+
+    <!-- SLIDE 1: ABERTURA -->
+    <section class="slide tema-hero" data-tempo="1:00">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <span class="kicker">★ Reunião de Famílias • Anos Finais</span>
+            <h1 class="slide-titulo">
+              CMAT: tecnologia a serviço do <span class="destaque">método, da constância e da aprendizagem real</span>
+            </h1>
+            <p class="slide-sub">
+              Um ambiente digital próprio, limpo e estruturado, desenvolvido pelo <strong>Prof. Pedro Ivo Brasil</strong> para potencializar o material físico de Matemática e aproximar os alunos do raciocínio lógico com prazer e rigor.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn-acao" onclick="window.CMAT_PITCH.proximo()">Conhecer a Proposta →</button>
+            </div>
+          </div>
+
+          <div class="palco-personagens">
+            <div class="personagem-wrap anim-entrada-esq">
+              <div class="balao-fala">
+                <span class="falante">Prof. Pedro Ivo</span>
+                Sejam muito bem-vindos! Em 10 minutos, vou mostrar como a CMAT apoia o estudo dos seus filhos no dia a dia.
+              </div>
+              <img class="personagem-img anim-aura" src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo" />
+            </div>
+            <div class="personagem-wrap anim-entrada-dir">
+              <div class="balao-fala lobo">
+                <span class="falante">Lobo • Mascote da CMAT</span>
+                E eu represento a energia da turma: aqui, estudar com método também desperta curiosidade!
+              </div>
+              <img class="personagem-img anim-lobo-carimbo" src="../assets/img/celebracoes/lobo_selo.png" alt="Lobo mascote CMAT" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:00):</strong> Acolher as famílias e dar o tom central da apresentação: a CMAT une rigor pedagógico, rotina organizada e engajamento saudável.</p>
+        <p><strong>Fala sugerida:</strong> "Boa noite / bom dia, famílias! Hoje quero apresentar rapidamente a CMAT — Central de Matemática, um ambiente digital que eu criei especialmente para acompanhar nossos alunos dos Anos Finais. A ideia é simples: unir a solidez do livro físico com recursos visuais modernos, acompanhamento real de tarefas e motivação saudável."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: POR QUE A CMAT EXISTE -->
+    <section class="slide" data-tempo="1:00">
+      <div class="slide-inner">
+        <span class="kicker">01 • O Propósito Pedagógico</span>
+        <h2 class="slide-titulo">Por que criar um <span class="destaque">ambiente próprio</span> de Matemática?</h2>
+        <p class="slide-sub">Nos Anos Finais, três barreiras costumam atrapalhar o rendimento em Matemática — e a CMAT foi desenhada para atacar cada uma delas:</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa">🧠</span> Superar a abstração</div>
+            <p class="card-texto">Muitos alunos decoram fórmulas sem visualizar o que elas significam. Os <strong>Laboratórios Interativos</strong> tornam os conceitos visíveis e manipuláveis.</p>
+          </article>
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa verde">📅</span> Criar rotina fora da sala</div>
+            <p class="card-texto">Em vez de estudar só na véspera da prova, o aluno tem <strong>tarefas contínuas</strong>, <strong>Estudo Guiado</strong> e revisões progressivas a cada capítulo.</p>
+          </article>
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa roxo">🎯</span> Foco total (Tela Limpa)</div>
+            <p class="card-texto">Plataforma leve, sem anúncios, sem vídeos aleatórios e sem distrações de redes sociais — feita exclusivamente para estudar.</p>
+          </article>
+        </div>
+
+        <div class="barra-personagens">
+          <img class="anim-pedro-pulo" src="../assets/img/celebracoes/pedro_pulo.png" alt="Prof. Pedro Ivo" />
+          <div class="falas">
+            <div class="balao-fala" style="max-width:none;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Quando o aluno entende o porquê da conta e vê sua evolução semana a semana, a ansiedade com a Matemática diminui muito.
+            </div>
+          </div>
+          <img class="anim-lobo-festa" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:00):</strong> Mostrar às famílias que a plataforma nasceu de dores pedagógicas reais da sala de aula, não de "tecnologia por tecnologia".</p>
+        <p><strong>Fala sugerida:</strong> "Quem já estudou com um adolescente em casa conhece bem esses três desafios: a matéria fica abstrata, o estudo acaba ficando para a véspera da prova e a internet cheia de abas distrai mais do que ajuda. A CMAT resolve isso em um lugar limpo, direto e focado."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: O LIVRO FÍSICO CONTINUA NO CENTRO -->
+    <section class="slide" data-tempo="1:15">
+      <div class="slide-inner">
+        <span class="kicker">02 • Alinhamento Curricular</span>
+        <h2 class="slide-titulo">O <span class="destaque">livro físico e o caderno</span> continuam sendo o centro</h2>
+        <p class="slide-sub">A CMAT <strong>não substitui</strong> a escrita à mão nem o material oficial da escola — ela organiza e amplia cada etapa do ano letivo.</p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa">📖</span> Espelho fiel do material</div>
+            <p class="card-texto">Toda a navegação segue a estrutura oficial de <strong>Livros, Capítulos e Módulos</strong> de cada série dos Anos Finais. Os livros são liberados no ritmo das aulas, mantendo clareza para o aluno e para a família.</p>
+          </article>
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa verde">✍️</span> Papel + Digital em equilíbrio</div>
+            <p class="card-texto">O aluno resolve os exercícios no <strong>livro físico e no caderno</strong>, e usa a CMAT para visualizar conceitos, revisar sínteses, registrar tarefas e treinar para avaliações.</p>
+          </article>
+        </div>
+
+        <div class="barra-personagens">
+          <img class="anim-lobo-carimbo" src="../assets/img/celebracoes/lobo_selo.png" alt="Lobo selo" />
+          <div class="falas">
+            <div class="balao-fala lobo" style="max-width:none;">
+              <span class="falante">Lobo • Facilidade para a família</span>
+              Quer saber o que está sendo estudado nesta semana? Basta abrir a CMAT no celular — os módulos ativos aparecem logo na tela inicial!
+            </div>
+            <div class="balao-fala" style="max-width:none;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Funciona no computador, tablet ou celular — e em sala usamos no <strong>Modo Projetor</strong>, com tipografia ampliada e tela limpa.
+            </div>
+          </div>
+          <img class="anim-aura" src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:15):</strong> Tranquilizar pais que temem excesso de tela ou abandono do caderno/livro físico.</p>
+        <p><strong>Fala sugerida:</strong> "Um ponto muito importante para vocês: o livro físico e o caderno continuam sendo indispensáveis. A Matemática se aprende escrevendo. A CMAT entra como um organizador e potencializador fiel ao material oficial, funcionando em qualquer tela sem exigir instalações complicadas."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LABORATÓRIOS INTERATIVOS & ESTUDO GUIADO -->
+    <section class="slide" data-tempo="1:30">
+      <div class="slide-inner">
+        <span class="kicker">03 • Compreensão Visual &amp; Revisão</span>
+        <h2 class="slide-titulo">Do abstrato ao concreto: <span class="destaque">Laboratórios &amp; Estudo Guiado</span></h2>
+
+        <div class="lab-preview-card" role="button" tabindex="0" onclick="window.CMAT_PITCH.abrirLab('lab-misturador.html')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.CMAT_PITCH.abrirLab('lab-misturador.html');}" title="Clique para abrir o Misturador de Razão e Diluição em página inteira">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span class="lab-preview-pill">🧪 Demonstração Real da CMAT</span>
+            <h3 style="font-size:1.38rem; font-weight:900; color:var(--text-main); line-height:1.18;">Misturador de Razão e Diluição</h3>
+            <p class="card-texto" style="font-size:0.93rem;">
+              Em vez de apenas decorar frações e razões no papel, o aluno ajusta volumes de <strong>Suco concentrado</strong> e <strong>Água</strong> e enxerga na hora a proporção simplificada — com modos de exploração, meta e desafio.
+            </p>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="btn-acao">🧪 Abrir Experimento em Tela Cheia →</span>
+            </div>
+            <div class="card" style="padding:12px 14px; background:var(--bg-subtle); box-shadow:none;">
+              <div class="card-titulo" style="font-size:0.92rem; margin-bottom:3px;"><span class="icone-caixa roxo" style="width:28px; height:28px;">📘</span> Caderno de Revisão (Estudo Guiado)</div>
+              <p class="card-texto" style="font-size:0.84rem;">Além dos laboratórios, cada capítulo oferece um <strong>Estudo Guiado</strong> estruturado para o aluno revisar teoria e exercícios com autonomia antes das provas.</p>
+            </div>
+          </div>
+
+          <div class="lab-preview-beaker">
+            <svg viewBox="0 0 430 330" role="img" aria-label="Prévia do Misturador de Razão e Diluição">
+              <defs>
+                <clipPath id="clip-prev-pais">
+                  <rect x="96" y="24" width="124" height="244" rx="4"></rect>
+                </clipPath>
+              </defs>
+              <rect x="96" y="24" width="124" height="244" fill="#ffffff"></rect>
+              <g clip-path="url(#clip-prev-pais)">
+                <rect x="96" y="97" width="124" height="122" fill="#38bdf8"></rect>
+                <rect x="96" y="219" width="124" height="49" fill="#7c3aed"></rect>
+                <line x1="96" y1="219" x2="220" y2="219" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="4 3"></line>
+                <text x="158" y="158" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0c4a6e">Água</text>
+                <text x="158" y="244" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#ffffff">Suco</text>
+              </g>
+              <path d="M94 18 L94 266 Q94 270 99 270 L217 270 Q222 270 222 266 L222 18" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"></path>
+              <line x1="88" y1="18" x2="228" y2="18" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"></line>
+              <g font-family="sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="end">
+                <line x1="84" y1="24" x2="94" y2="24" stroke="#334155" stroke-width="1.5"></line><text x="80" y="28">1 000 mL</text>
+                <line x1="84" y1="73" x2="94" y2="73" stroke="#334155" stroke-width="1.5"></line><text x="80" y="77">800 mL</text>
+                <line x1="84" y1="122" x2="94" y2="122" stroke="#334155" stroke-width="1.5"></line><text x="80" y="126">600 mL</text>
+                <line x1="84" y1="171" x2="94" y2="171" stroke="#334155" stroke-width="1.5"></line><text x="80" y="175">400 mL</text>
+                <line x1="84" y1="219" x2="94" y2="219" stroke="#334155" stroke-width="1.5"></line><text x="80" y="223">200 mL</text>
+                <line x1="84" y1="268" x2="94" y2="268" stroke="#334155" stroke-width="1.5"></line><text x="80" y="272">0 mL</text>
+              </g>
+              <line x1="224" y1="97" x2="244" y2="97" stroke="#2563eb" stroke-width="2"></line>
+              <rect x="244" y="83" width="174" height="28" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"></rect>
+              <text x="331" y="97" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="11.5" font-weight="800" fill="#2563eb">Volume Total: 700 mL</text>
+
+              <line x1="224" y1="219" x2="244" y2="219" stroke="#7c3aed" stroke-width="2"></line>
+              <rect x="244" y="205" width="174" height="28" rx="7" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"></rect>
+              <text x="331" y="219" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed">Concentrado: 200 mL</text>
+
+              <rect x="244" y="142" width="174" height="34" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"></rect>
+              <text x="331" y="159" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#0f172a">200 / 500 = 2 : 5</text>
+
+              <text x="418" y="318" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:30):</strong> Clique no cartão do <strong>Misturador de Razão e Diluição</strong> para demonstrar ao vivo, em página inteira, como um conceito abstrato vira algo concreto e intuitivo.</p>
+        <p><strong>Fala sugerida:</strong> "Olhem um exemplo real que os alunos usam na CMAT: vou clicar aqui para abrir o Misturador de Razão e Diluição em tela cheia. Quando ajustamos o suco concentrado e a água, o frasco muda na hora e a razão se simplifica automaticamente. E, para a véspera de prova, cada capítulo traz também o Estudo Guiado."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ROTINA DE TAREFAS, TOP 3 & DIÁRIO DE TAREFAS -->
+    <section class="slide" data-tempo="1:45">
+      <div class="slide-inner">
+        <span class="kicker">04 • Acompanhamento Real &amp; Justiça</span>
+        <h2 class="slide-titulo">Ciclo de Tarefas: <span class="destaque">diagnóstico certeiro e transparência</span></h2>
+
+        <div class="fluxo-passos quatro">
+          <article class="passo-card">
+            <span class="passo-num">1</span>
+            <h3 class="card-titulo">Livro Físico</h3>
+            <p class="card-texto">O aluno resolve os <strong>Exercícios Propostos</strong> no livro e no caderno, desenvolvendo o raciocínio escrito.</p>
+          </article>
+          <article class="passo-card">
+            <span class="passo-num roxo">2</span>
+            <h3 class="card-titulo">Formulário Google</h3>
+            <p class="card-texto">Registra as respostas pelo <strong>Google Sala de Aula</strong>. Nota e gabarito ficam ocultos até a aula seguinte.</p>
+          </article>
+          <article class="passo-card">
+            <span class="passo-num verde">3</span>
+            <h3 class="card-titulo">Top 3 de Dúvidas</h3>
+            <p class="card-texto">Antes da correção, o painel identifica automaticamente os <strong>3 exercícios com mais erros</strong> da turma para foco imediato.</p>
+          </article>
+          <article class="passo-card">
+            <span class="passo-num ambar">4</span>
+            <h3 class="card-titulo">Diário de Tarefas</h3>
+            <p class="card-texto">Consolida o <strong>1º envio</strong>, aplica <strong>trava após a correção</strong> em sala e valoriza tanto a <strong>entrega</strong> quanto os <strong>acertos</strong>.</p>
+          </article>
+        </div>
+
+        <div class="barra-personagens">
+          <img class="anim-pedro-corrida" src="../assets/img/celebracoes/pedro_corrida.png" alt="Prof. Pedro Ivo" />
+          <div class="falas">
+            <div class="balao-fala" style="max-width:none;">
+              <span class="falante">Prof. Pedro Ivo • Por que isso funciona?</span>
+              Eu chego à aula sabendo exatamente qual questão a turma mais errou — ganhamos tempo de qualidade e evitamos envios depois do gabarito.
+            </div>
+            <div class="balao-fala lobo" style="max-width:none;">
+              <span class="falante">Lobo • Constância premiada</span>
+              Quem faz a tarefa no prazo ganha clareza na correção e constrói a nota passo a passo!
+            </div>
+          </div>
+          <img class="anim-lobo-carimbo" src="../assets/img/celebracoes/lobo_selo.png" alt="Lobo selo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:45):</strong> Este é o slide mais valorizado pelos pais! Explique com calma como o sistema garante justiça, pontualidade e diagnóstico pedagógico real.</p>
+        <p><strong>Fala sugerida:</strong> "Como garantimos que a tarefa de casa realmente vire aprendizado? O aluno faz no livro físico e lança no Formulário Google. Como o gabarito fica oculto até a aula seguinte, ninguém copia resposta pronta. Na aula, eu abro o painel de resultados, corrijo o Top 3 de dificuldades reais daquela turma e travo o horário da turma no Diário de Tarefas — garantindo total justiça para quem entregou no prazo."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ARENA KAHOOT! & AVALIAÇÕES -->
+    <section class="slide" data-tempo="1:15">
+      <div class="slide-inner">
+        <span class="kicker">05 • Preparação Progressiva</span>
+        <h2 class="slide-titulo">Arena Kahoot!: <span class="destaque">45 questões graduadas por capítulo</span></h2>
+        <p class="slide-sub">Muito além de um jogo rápido: uma trilha estruturada em 3 níveis que prepara para provas internas e Avaliações Nacionais.</p>
+
+        <div class="grid-3">
+          <article class="fase-pais-card f1">
+            <span class="fase-pais-num">10 questões</span>
+            <h3 class="card-titulo">Fase 1 — Em Sala</h3>
+            <p class="card-texto">Fechamento coletivo conduzido pelo professor para verificar imediatamente se os conceitos essenciais foram compreendidos.</p>
+          </article>
+          <article class="fase-pais-card f2">
+            <span class="fase-pais-num">15 questões</span>
+            <h3 class="card-titulo">Fase 2 — Assíncrona</h3>
+            <p class="card-texto">Disponível desde o início do capítulo para revisão autônoma em casa, reforçando a memória de médio prazo.</p>
+          </article>
+          <article class="fase-pais-card f3">
+            <span class="fase-pais-num">20 questões</span>
+            <h3 class="card-titulo">Fase 3 — Aprofundamento</h3>
+            <p class="card-texto">Revisão completa com questões mais elaboradas, voltada para consolidação antes das provas e Avaliações Nacionais.</p>
+          </article>
+        </div>
+
+        <div class="barra-personagens">
+          <img class="anim-lobo-festa" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo" />
+          <div class="falas">
+            <div class="balao-fala lobo" style="max-width:none;">
+              <span class="falante">Lobo • Engajamento com propósito</span>
+              Os alunos encaram como um desafio divertido — mas na prática estão resolvendo 45 questões extras por capítulo!
+            </div>
+          </div>
+          <img class="anim-aura" src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:15):</strong> Traduzir a Arena Kahoot! para a linguagem pedagógica das famílias: 45 questões progressivas por capítulo.</p>
+        <p><strong>Fala sugerida:</strong> "Os alunos adoram a Arena Kahoot! pelo formato dinâmico, mas por trás há um planejamento muito sério: são 45 questões por capítulo divididas em 3 fases progressivas — 10 em sala, 15 de treino em casa e 20 de aprofundamento para provas e Avaliações Nacionais."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ENGAJAMENTO SAUDÁVEL & PRIVACIDADE (MODO ESCURO PEEK) -->
+    <section class="slide tema-escuro" data-tempo="1:15">
+      <div class="slide-inner">
+        <span class="kicker">06 • Motivação Saudável &amp; Segurança</span>
+        <h2 class="slide-titulo">Avatares, Passaporte e <span class="destaque">Privacidade Total</span></h2>
+
+        <div class="split-stage">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <span class="selo-seguranca">🛡 Zero exposição de nomes reais ou dados pessoais</span>
+
+            <p class="slide-sub" style="font-size:0.98rem;">
+              Na área de desafios, o aluno escolhe um avatar, coleciona conquistas no <strong>Passaporte</strong> e descobre <strong>Segredos Matemáticos</strong> que premiam a curiosidade. No <strong>Ranking TOP 5</strong>, cada estudante aparece apenas por um <strong>Codinome Seguro</strong> gerado pela própria plataforma.
+            </p>
+
+            <div class="exemplo-privacidade">
+              <div>
+                <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan-neon); font-weight:800;">Exemplo de exibição no Ranking</div>
+                <div id="pais-codinome-demo" style="font-size:1.15rem; font-weight:900; color:#fff; margin-top:2px;">Guardião de Pitágoras</div>
+              </div>
+              <button type="button" class="btn-acao neon" id="btn-pais-codinome" style="padding:8px 14px; font-size:0.84rem;">Ver outro exemplo</button>
+            </div>
+
+            <div class="balao-fala lobo" style="max-width:none;">
+              <span class="falante">Lobo • Esforço reconhecido</span>
+              Os dois avatares dourados (<strong>Dragão Fractal</strong> e <strong>Fênix Quântica</strong>) só são desbloqueados por dedicação e conquistas nos estudos!
+            </div>
+          </div>
+
+          <div class="mini-avatares-pais" id="grade-avatares-pais" aria-label="Os 8 avatares da CMAT">
+            <div class="mini-av-item selecionado"><img src="../assets/img/celebracoes/astro_festa.png" alt="Astronauta Pi" /><span>Astronauta Pi</span><small>Inicial</small></div>
+            <div class="mini-av-item"><img src="../assets/img/celebracoes/robo_festa.png" alt="Robô Geo" /><span>Robô Geo</span><small>Inicial</small></div>
+            <div class="mini-av-item"><img src="../assets/img/celebracoes/coruja_festa.png" alt="Coruja Lógica" /><span>Coruja Lógica</span><small>Inicial</small></div>
+            <div class="mini-av-item"><img src="../assets/img/celebracoes/raposa_festa.png" alt="Raposa Áurea" /><span>Raposa Áurea</span><small>Inicial</small></div>
+            <div class="mini-av-item"><img src="../assets/img/celebracoes/nave_festa.png" alt="Nave Vetor" /><span>Nave Vetor</span><small>Inicial</small></div>
+            <div class="mini-av-item"><img src="../assets/img/celebracoes/gato_festa.png" alt="Gato Cartesiano" /><span>Gato Cartesiano</span><small>Inicial</small></div>
+            <div class="mini-av-item merito"><img src="../assets/img/celebracoes/dragao_festa.png" alt="Dragão Fractal" /><span>Dragão Fractal</span><small>★ Por mérito</small></div>
+            <div class="mini-av-item merito"><img src="../assets/img/celebracoes/fenix_festa.png" alt="Fênix Quântica" /><span>Fênix Quântica</span><small>★ Por mérito</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:15):</strong> Mostrar o lado lúdico que encanta os filhos (avatares, Passaporte, Segredos Matemáticos) destacando imediatamente a proteção de privacidade.</p>
+        <p><strong>Fala sugerida:</strong> "Essa é a parte que faz os olhos dos alunos brilharem: eles escolhem um avatar, desbloqueiam dois avatares especiais por mérito e encontram curiosidades matemáticas escondidas nos laboratórios. E para tranquilidade total das famílias: no Ranking TOP 5 ninguém coloca nome real — eles usam Codinomes Seguros como 'Guardião de Pitágoras'."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PARCERIA ESCOLA-FAMÍLIA -->
+    <section class="slide" data-tempo="0:45">
+      <div class="slide-inner">
+        <span class="kicker">07 • Parceria Escola–Família</span>
+        <h2 class="slide-titulo">Como apoiar em casa em <span class="destaque">2 minutos por semana</span></h2>
+
+        <div class="split-stage">
+          <div class="checklist-familia">
+            <div class="check-item">
+              <span class="check-badge">1</span>
+              <div>
+                <div class="card-titulo" style="margin-bottom:2px;">Pergunte pelo módulo da semana</div>
+                <p class="card-texto">"Qual capítulo você está vendo na CMAT?" — abrir juntos um laboratório por 1 minuto já mostra interesse e valoriza o estudo.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">2</span>
+              <div>
+                <div class="card-titulo" style="margin-bottom:2px;">Incentive a entrega antes da correção</div>
+                <p class="card-texto">Apoiar o hábito de fazer os Exercícios Propostos no livro e enviar no Formulário Google antes da aula seguinte faz toda a diferença.</p>
+              </div>
+            </div>
+            <div class="check-item">
+              <span class="check-badge">3</span>
+              <div>
+                <div class="card-titulo" style="margin-bottom:2px;">Celebre o processo, não só a nota</div>
+                <p class="card-texto">Valorizar a constância nas tarefas, as fases do Kahoot! e as conquistas no Passaporte constrói autonomia duradoura.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="palco-personagens">
+            <div class="personagem-wrap">
+              <div class="balao-fala">
+                <span class="falante">Prof. Pedro Ivo</span>
+                Família e escola falando a mesma língua: constância vence correria de véspera!
+              </div>
+              <img class="personagem-img compacto anim-moonwalk-loop" src="../assets/img/celebracoes/pedro_moonwalk.png" alt="Prof. Pedro Ivo" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Dar 3 ações simples e realistas para as famílias apoiarem sem criar atrito em casa.</p>
+        <p><strong>Fala sugerida:</strong> "Vocês não precisam dar aula de Matemática em casa! Três gestos simples já têm um efeito enorme: perguntar qual módulo estão vendo, lembrar de enviar a tarefa antes da aula de correção e celebrar a constância."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ENCERRAMENTO & PERGUNTAS -->
+    <section class="slide tema-hero" data-tempo="0:45" data-confete="auto">
+      <div class="slide-inner" style="text-align:center; align-items:center;">
+        <span class="kicker">★ Juntos nesta jornada</span>
+        <h2 class="slide-titulo">Obrigado pela <span class="destaque">confiança e parceria</span>!</h2>
+        <p class="slide-sub" style="text-align:center;">
+          Nosso compromisso é claro: transformar a relação dos seus filhos com a Matemática por meio de <strong>método, clareza, acompanhamento e inspiração</strong>.
+        </p>
+
+        <div class="palco-personagens">
+          <img class="personagem-img compacto anim-pedro-pulo" src="../assets/img/celebracoes/pedro_confetes.png" alt="Prof. Pedro Ivo com confetes" />
+          <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+            <div class="balao-fala" style="text-align:left;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Fico à disposição agora para tirar qualquer dúvida sobre a CMAT, as tarefas ou o acompanhamento deste ano!
+            </div>
+            <a href="../index.html" class="btn-acao" style="text-decoration:none; align-self:center;">🚀 Abrir a CMAT — Página Inicial →</a>
+          </div>
+          <img class="personagem-img compacto anim-lobo-festa" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo comemorando" />
+        </div>
+
+        <div class="fila-avatares-pais" aria-label="Avatares da CMAT">
+          <img class="anim-onda-avatar" style="animation-delay:0s;" src="../assets/img/celebracoes/astro_festa.png" alt="Astronauta Pi" />
+          <img class="anim-onda-avatar" style="animation-delay:0.15s;" src="../assets/img/celebracoes/robo_festa.png" alt="Robô Geo" />
+          <img class="anim-onda-avatar" style="animation-delay:0.3s;" src="../assets/img/celebracoes/coruja_festa.png" alt="Coruja Lógica" />
+          <img class="anim-onda-avatar" style="animation-delay:0.45s;" src="../assets/img/celebracoes/raposa_festa.png" alt="Raposa Áurea" />
+          <img class="anim-onda-avatar" style="animation-delay:0.6s;" src="../assets/img/celebracoes/nave_festa.png" alt="Nave Vetor" />
+          <img class="anim-onda-avatar" style="animation-delay:0.75s;" src="../assets/img/celebracoes/gato_festa.png" alt="Gato Cartesiano" />
+          <img class="anim-onda-avatar" style="animation-delay:0.9s;" src="../assets/img/celebracoes/dragao_festa.png" alt="Dragão Fractal" />
+          <img class="anim-onda-avatar" style="animation-delay:1.05s;" src="../assets/img/celebracoes/fenix_festa.png" alt="Fênix Quântica" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Encerrar com calor humano e abrir espaço para perguntas das famílias.</p>
+        <p><strong>Fala sugerida:</strong> "Muito obrigado pela presença e pela parceria! A CMAT foi pensada com muito carinho e rigor para que este seja um ano de descobertas e evolução real para cada aluno. Estou à disposição para as dúvidas de vocês."</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ROTEIRO DO APRESENTADOR (N) ==================== -->
+  <aside class="roteiro-drawer" id="roteiro-drawer" aria-label="Roteiro do Apresentador">
+    <div class="roteiro-topo">
+      <strong>📋 Roteiro de Fala</strong>
+      <span class="roteiro-tempo" id="roteiro-tempo">Tempo sugerido: ~1 min</span>
+    </div>
+    <div class="roteiro-texto" id="roteiro-conteudo"></div>
+  </aside>
+
+  <!-- ==================== RODAPÉ & NAVEGAÇÃO ==================== -->
+  <footer class="pitch-footer">
+    <div class="pitch-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></div>
+    <div class="pitch-nav-controles">
+      <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
+      <div class="pitch-dots" id="pitch-dots"></div>
+      <span class="pitch-contador" id="pitch-contador">1 / 9</span>
+      <button type="button" class="btn-nav" id="btn-slide-prox">Próximo →</button>
+    </div>
+  </footer>
+
+  <div class="lab-overlay" id="lab-overlay" aria-label="Laboratório Interativo em Página Inteira">
+    <iframe id="lab-overlay-iframe" title="Misturador de Razão e Diluição"></iframe>
+  </div>
+
+  <canvas id="pitch-confetti-canvas"></canvas>
+
+  <script src="pitch-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== MINI-LABORATÓRIO INTERATIVO (SLIDE 4) ==================== */
+      var svgLab = document.getElementById('lab-pais-svg');
+      var sliderA = document.getElementById('pais-slider-a');
+      var sliderB = document.getElementById('pais-slider-b');
+      var valA = document.getElementById('pais-val-a');
+      var valB = document.getElementById('pais-val-b');
+      var eqEl = document.getElementById('lab-pais-eq');
+
+      function desenharLabPais() {
+        if (!svgLab || !sliderA || !sliderB) return;
+        var a = parseFloat(sliderA.value);
+        var b = parseFloat(sliderB.value);
+        if (valA) valA.textContent = String(a).replace('.', ',');
+        if (valB) valB.textContent = String(b).replace('.', ',');
+
+        var sinalB = b > 0 ? ' + ' + b : (b < 0 ? ' − ' + Math.abs(b) : '');
+        var termoA = a === 0 ? '' : (a === 1 ? 'x' : (a === -1 ? '−x' : String(a).replace('.', ',') + '·x'));
+        if (eqEl) eqEl.textContent = (a === 0) ? ('y = ' + b) : ('y = ' + termoA + sinalB);
+
+        var W = 460, H = 270;
+        var cx = 230, cy = 135;
+        var esc = 27;
+        var html = '';
+
+        for (var gx = -7; gx <= 7; gx++) {
+          var px = cx + gx * esc;
+          html += '<line x1="' + px + '" y1="14" x2="' + px + '" y2="' + (H - 14) + '" stroke="' + (gx === 0 ? '#334155' : '#e2e8f0') + '" stroke-width="' + (gx === 0 ? '2' : '1') + '" />';
+        }
+        for (var gy = -4; gy <= 4; gy++) {
+          var py = cy - gy * esc;
+          html += '<line x1="20" y1="' + py + '" x2="' + (W - 20) + '" y2="' + py + '" stroke="' + (gy === 0 ? '#334155' : '#e2e8f0') + '" stroke-width="' + (gy === 0 ? '2' : '1') + '" />';
+        }
+
+        for (var tx = -6; tx <= 6; tx += 2) {
+          if (tx === 0) continue;
+          var tpx = cx + tx * esc;
+          html += '<line x1="' + tpx + '" y1="' + (cy - 4) + '" x2="' + tpx + '" y2="' + (cy + 4) + '" stroke="#334155" stroke-width="1.5" />';
+          html += '<text x="' + tpx + '" y="' + (cy + 16) + '" text-anchor="middle" font-size="11" fill="#475569" font-family="sans-serif">' + tx + '</text>';
+        }
+        for (var ty = -4; ty <= 4; ty += 2) {
+          if (ty === 0) continue;
+          var tpy = cy - ty * esc;
+          html += '<line x1="' + (cx - 4) + '" y1="' + tpy + '" x2="' + (cx + 4) + '" y2="' + tpy + '" stroke="#334155" stroke-width="1.5" />';
+          html += '<text x="' + (cx - 10) + '" y="' + (tpy + 4) + '" text-anchor="end" font-size="11" fill="#475569" font-family="sans-serif">' + ty + '</text>';
+        }
+        html += '<text x="' + (W - 14) + '" y="' + (cy - 7) + '" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a" font-family="Georgia,serif" font-style="italic">x</text>';
+        html += '<text x="' + (cx + 10) + '" y="22" font-size="12" font-weight="700" fill="#0f172a" font-family="Georgia,serif" font-style="italic">y</text>';
+
+        var x1 = -7.5, y1 = a * x1 + b;
+        var x2 = 7.5, y2 = a * x2 + b;
+        html += '<line x1="' + (cx + x1 * esc) + '" y1="' + (cy - y1 * esc) + '" x2="' + (cx + x2 * esc) + '" y2="' + (cy - y2 * esc) + '" stroke="#2563eb" stroke-width="3.4" stroke-linecap="round" />';
+
+        var pby = cy - b * esc;
+        html += '<circle cx="' + cx + '" cy="' + pby + '" r="6" fill="#16a34a" stroke="#fff" stroke-width="2" />';
+        html += '<text x="' + (cx + 10) + '" y="' + (pby - 8) + '" font-size="11" font-weight="700" fill="#16a34a" font-family="sans-serif">(0, ' + b + ')</text>';
+
+        html += '<text x="' + (W - 12) + '" y="' + (H - 8) + '" text-anchor="end" font-size="10" fill="#94a3b8" font-family="sans-serif">Prof. Pedro Ivo Brasil</text>';
+
+        svgLab.innerHTML = html;
+      }
+
+      if (sliderA && sliderB) {
+        sliderA.addEventListener('input', desenharLabPais);
+        sliderB.addEventListener('input', desenharLabPais);
+        desenharLabPais();
+      }
+
+      /* ==================== DEMO CODINOME SEGURO (SLIDE 7) ==================== */
+      var titulos = ['Guardião', 'Explorador', 'Estrategista', 'Navegador', 'Pioneiro', 'Cientista', 'Piloto', 'Mestre'];
+      var sobrenomes = ['de Pitágoras', 'da Parábola', 'Áureo', 'do Vetor', 'de Tales', 'dos Reais', 'do Infinito', 'de Euclides'];
+      var demoEl = document.getElementById('pais-codinome-demo');
+      var btnDemo = document.getElementById('btn-pais-codinome');
+      if (btnDemo && demoEl) {
+        btnDemo.addEventListener('click', function () {
+          var t = titulos[Math.floor(Math.random() * titulos.length)];
+          var s = sobrenomes[Math.floor(Math.random() * sobrenomes.length)];
+          demoEl.textContent = t + ' ' + s;
+        });
+      }
+
+      var gradePais = document.getElementById('grade-avatares-pais');
+      if (gradePais) {
+        gradePais.addEventListener('click', function (e) {
+          var item = e.target.closest('.mini-av-item');
+          if (!item) return;
+          gradePais.querySelectorAll('.mini-av-item').forEach(function (el) { el.classList.remove('selecionado'); });
+          item.classList.add('selecionado');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

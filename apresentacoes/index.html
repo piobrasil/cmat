@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Central de Apresentações (Alunos e Pais)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --sec: #475569;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at 12% 15%, rgba(37, 99, 235, 0.1), transparent 40%),
+                  radial-gradient(circle at 88% 82%, rgba(8, 145, 178, 0.1), transparent 42%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-voltar {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .btn-voltar:hover { border-color: var(--blue); color: var(--blue); }
+    main {
+      flex: 1;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--sec);
+      max-width: 580px;
+      line-height: 1.55;
+    }
+    .hero-chars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .hero-chars img {
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.18));
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .deck-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .deck-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+    }
+    .deck-card.alunos {
+      background: linear-gradient(155deg, #0b1120, #172554);
+      color: #f8fafc;
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+    .deck-card.alunos p { color: #cbd5e1; }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      width: fit-content;
+    }
+    .deck-card.alunos .tag {
+      background: rgba(34, 211, 238, 0.18);
+      color: #22d3ee;
+    }
+    .deck-card h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-top: 8px;
+    }
+    .deck-card p {
+      font-size: 0.94rem;
+      line-height: 1.52;
+      color: var(--sec);
+      margin-top: 6px;
+    }
+    .btn-abrir {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      background: var(--blue);
+      color: #fff;
+    }
+    .deck-card.alunos .btn-abrir {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+    }
+    .atalhos {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--sec);
+    }
+    .atalhos kbd {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-weight: 700;
+      color: var(--text);
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19L12 5l8 14H4z"></path>
+          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span>CMAT — Apresentações Oficiais</span>
+    </div>
+    <a class="btn-voltar" href="../index.html">← Voltar à CMAT</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Apresentações de Introdução à CMAT</h1>
+        <p>Dois roteiros interativos 100% offline, de aproximadamente <strong>10 minutos cada</strong>, em tom geral para os <strong>Anos Finais (6º ao 9º Ano)</strong> — com o Prof. Pedro Ivo, o Lobo e os 8 Avatares em cena.</p>
+      </div>
+      <div class="hero-chars">
+        <img src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo" />
+        <img src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo mascote" />
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="deck-card alunos">
+        <div>
+          <span class="tag">~10 min • 10 slides interativos</span>
+          <h2>Apresentação para Alunos</h2>
+          <p>Tom dinâmico, visual e inspirador: Laboratório Interativo ao vivo, rotina de tarefas em 3 passos, Modo Desafio com comemoração, Arena Kahoot! (45 questões), vitrine interativa dos 8 Avatares + Codinome Seguro, segredo oculto no slide e papel dos <strong>Colaboradores da CMAT</strong> com bonificação.</p>
+        </div>
+        <a class="btn-abrir" href="pitch-alunos.html">Abrir Apresentação dos Alunos →</a>
+      </article>
+
+      <article class="deck-card">
+        <div>
+          <span class="tag">~10 min • 9 slides interativos</span>
+          <h2>Apresentação para Pais e Responsáveis</h2>
+          <p>Tom claro, acolhedor e pedagógico: livro físico no centro, demonstração ao vivo de Laboratório + Estudo Guiado, ciclo de tarefas com Top 3 e Diário de Tarefas, Arena Kahoot! progressiva, privacidade total com Codinomes Seguros e parceria família–escola.</p>
+        </div>
+        <a class="btn-abrir" href="pitch-pais.html">Abrir Apresentação dos Pais →</a>
+      </article>
+    </section>
+
+    <section class="atalhos" aria-label="Atalhos durante a apresentação">
+      <strong>Atalhos no teclado:</strong>
+      <span><kbd>←</kbd> <kbd>→</kbd> ou <kbd>Espaço</kbd> navegar slides</span>
+      <span><kbd>F</kbd> Tela Cheia / Projetor</span>
+      <span><kbd>N</kbd> Roteiro de Fala do Professor</span>
+      <span><kbd>T</kbd> Cronômetro de 10 minutos</span>
+    </section>
+  </main>
+
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+</body>
+</html>
