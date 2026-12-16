@@ -104,13 +104,13 @@
 
         '<div class="grid-2" style="align-items:start;">' +
           '<div style="display:flex; flex-direction:column; gap:0.85rem;">' +
-            '<div style="display:flex; align-items:center; gap:1rem; background:#0f172a; padding:0.9rem; border-radius:14px; border:1px solid #334155;">' +
+            '<div class="vb-nome-card">' +
               '<div>' + renderRetratoHeroi(heroiAtual, 84) + '</div>' +
-              '<div style="flex:1;">' +
+              '<div style="flex:1; min-width:0;">' +
                 '<label for="vb-inp-nome" style="font-size:0.78rem; font-weight:700; color:#94a3b8; display:block; margin-bottom:0.25rem;">Seu nome na história</label>' +
-                '<div style="display:flex; gap:0.45rem;">' +
-                  '<input id="vb-inp-nome" type="text" maxlength="18" value="' + state.nome + '" style="flex:1; padding:0.5rem 0.7rem; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#f8fafc; font-weight:700;" />' +
-                  '<button id="vb-btn-sortear" type="button" class="btn-arena ciano" style="width:auto; padding:0.5rem 0.85rem;">Sortear</button>' +
+                '<div class="vb-nome-row">' +
+                  '<input id="vb-inp-nome" type="text" maxlength="18" value="' + state.nome + '" class="vb-nome-input" />' +
+                  '<button id="vb-btn-sortear" type="button" class="btn-arena ciano" style="width:auto; padding:0.5rem 0.85rem; flex-shrink:0;">Sortear</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -305,7 +305,7 @@
 
           '<div class="vb-card-escuro">' +
             '<span class="fase-tag ouro">Sua Turma em Vila Brisa</span>' +
-            '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin-top:0.65rem;">' +
+            '<div class="vb-turma-grid">' +
               am.map(function (a) {
                 return '<div class="vb-turma-card" style="border-color:' + a.cor + '55;">' +
                   '<img src="' + a.img + '" alt="' + a.nomeFinal + '" class="vb-turma-sprite" />' +
@@ -387,12 +387,14 @@
         root.innerHTML =
           '<div class="vb-card-escuro">' + topo +
             '<div class="vb-palco-vn">' +
-              '<img src="' + bgSrc + '" alt="Cenário Beco do Sinal Fraco" class="vb-palco-bg" />' +
-              '<div class="vb-palco-grad"></div>' +
-              (fal.img
-                ? '<div class="vb-sprite-wrap ' + lado + '"><img src="' + fal.img + '" alt="' + fal.nome + '" class="vb-sprite-img" /></div>'
-                : '') +
-              '<span class="vb-watermark" style="bottom:auto; top:10px; right:12px;">Prof. Pedro Ivo Brasil</span>' +
+              '<div class="vb-palco-visual">' +
+                '<img src="' + bgSrc + '" alt="Cenário Beco do Sinal Fraco" class="vb-palco-bg" />' +
+                '<div class="vb-palco-grad"></div>' +
+                (fal.img
+                  ? '<div class="vb-sprite-wrap ' + lado + '"><img src="' + fal.img + '" alt="' + fal.nome + '" class="vb-sprite-img" /></div>'
+                  : '') +
+                '<span class="vb-watermark" style="bottom:auto; top:10px; right:12px;">Prof. Pedro Ivo Brasil</span>' +
+              '</div>' +
               '<div class="vb-dialogo-overlay" style="border-color:' + fal.cor + ';">' +
                 '<span class="vb-falante-pill" style="background:' + fal.cor + ';">' + fal.nome + '</span>' +
                 '<p style="color:#f8fafc; font-size:0.98rem; margin:0.1rem 0 0.8rem; line-height:1.55;">' + formatarTexto(cena.texto) + '</p>' +
@@ -461,7 +463,7 @@
               '<div class="vb-duelo-sprites">' +
                 '<div class="vb-duelo-lado">' +
                   '<img src="' + getHeroiAtual().img + '" alt="' + state.nome + '" class="vb-duelo-sprite" />' +
-                  '<img src="' + amigoAtivo.img + '" alt="' + amigoAtivo.nomeFinal + '" class="vb-duelo-sprite" style="height:158px; margin-left:-18px; opacity:0.96;" />' +
+                  '<img src="' + amigoAtivo.img + '" alt="' + amigoAtivo.nomeFinal + '" class="vb-duelo-sprite vb-duelo-sprite-amigo" />' +
                 '</div>' +
                 '<div class="vb-duelo-lado">' +
                   '<img id="vb-sprite-vilao" src="' + f1.vilao.img + '" alt="' + f1.vilao.nome + '" class="vb-duelo-sprite ' + (vilaoAtingido ? 'dano' : '') + '" />' +

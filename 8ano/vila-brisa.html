@@ -11,13 +11,17 @@
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <style>
-    .vb-card-escuro { background:linear-gradient(180deg, #111827 0%, #0b1220 100%); border:1px solid #334155; border-radius:18px; padding:1.3rem; color:#f8fafc; box-shadow:0 14px 36px rgba(15,23,42,0.42); }
-    .vb-hub-grid { display:flex; flex-direction:column; gap:1.1rem; }
+    #vb-app, #vb-app * { box-sizing:border-box; }
+    #vb-app { max-width:100%; overflow-x:hidden; }
+    .vb-card-escuro { background:linear-gradient(180deg, #111827 0%, #0b1220 100%); border:1px solid #334155; border-radius:18px; padding:1.3rem; color:#f8fafc; box-shadow:0 14px 36px rgba(15,23,42,0.42); max-width:100%; overflow:hidden; }
+    .vb-card-escuro .grid-2 > * { min-width:0; }
+    .vb-hub-grid { display:flex; flex-direction:column; gap:1.1rem; max-width:100%; }
+    .vb-aviso-tela { margin:0.55rem 0 0; display:inline-block; max-width:100%; padding:0.5rem 0.9rem; border-radius:10px; background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.45); color:#fde047; font-size:0.84rem; font-weight:700; text-align:left; }
 
     /* Mapa Vivo com Restauração por Região */
     .vb-mapa-wrap { position:relative; border-radius:14px; overflow:hidden; border:2px solid #334155; background:#090e1a; box-shadow:0 12px 32px rgba(0,0,0,0.45); }
     .vb-mapa-svg { width:100%; height:auto; display:block; }
-    .vb-pino { position:absolute; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%; border:2.5px solid #ffffff; font-weight:800; font-size:0.82rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.6); transition:transform 0.18s ease, box-shadow 0.18s ease; z-index:4; }
+    .vb-pino { position:absolute; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:50%; border:2.5px solid #ffffff; font-weight:800; font-size:0.82rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.6); transition:transform 0.18s ease, box-shadow 0.18s ease; z-index:4; padding:0; }
     .vb-pino:hover { transform:translate(-50%,-50%) scale(1.18); z-index:8; }
     .vb-pino.disponivel { background:linear-gradient(135deg,#22d3ee,#0284c7); color:#0f172a; animation:vbPulsePino 2.2s infinite; }
     .vb-pino.concluida { background:linear-gradient(135deg,#34d399,#059669); color:#ffffff; box-shadow:0 0 18px rgba(52,211,153,0.75); }
@@ -30,15 +34,19 @@
     }
     .vb-watermark { position:absolute; right:12px; bottom:9px; font-size:0.72rem; font-weight:700; color:rgba(248,250,252,0.8); text-shadow:0 1px 4px rgba(0,0,0,0.85); pointer-events:none; z-index:6; }
 
-    /* Galeria de Protagonistas */
-    .vb-herois-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.65rem; }
-    .vb-heroi-card { background:#0f172a; border:2px solid #334155; border-radius:14px; padding:0.55rem 0.45rem; cursor:pointer; text-align:center; transition:transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; color:#f8fafc; }
+    /* Criador de Protagonista */
+    .vb-nome-card { display:flex; align-items:center; gap:1rem; background:#0f172a; padding:0.9rem; border-radius:14px; border:1px solid #334155; }
+    .vb-nome-row { display:flex; gap:0.45rem; width:100%; }
+    .vb-nome-input { flex:1; min-width:0; width:100%; padding:0.5rem 0.7rem; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#f8fafc; font-weight:700; font-size:0.92rem; }
+    .vb-herois-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.65rem; }
+    .vb-heroi-card { background:#0f172a; border:2px solid #334155; border-radius:14px; padding:0.55rem 0.4rem; cursor:pointer; text-align:center; transition:transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; color:#f8fafc; min-width:0; }
     .vb-heroi-card:hover { transform:translateY(-2px); border-color:#64748b; }
     .vb-heroi-card.ativo { border-color:#38bdf8; background:rgba(56,189,248,0.14); box-shadow:0 0 0 2px rgba(56,189,248,0.28); }
-    .vb-heroi-rotulo { font-size:0.72rem; font-weight:700; color:#cbd5e1; margin-top:0.35rem; }
+    .vb-heroi-rotulo { font-size:0.72rem; font-weight:700; color:#cbd5e1; margin-top:0.35rem; line-height:1.25; }
 
     /* Palco Cinematográfico (Visual Novel) */
     .vb-palco-vn { position:relative; border-radius:16px; overflow:hidden; border:2px solid #334155; min-height:470px; display:flex; flex-direction:column; justify-content:flex-end; background:#090e1a; box-shadow:0 16px 40px rgba(0,0,0,0.55); }
+    .vb-palco-visual { position:absolute; inset:0; overflow:hidden; }
     .vb-palco-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transition:opacity 0.65s ease; }
     .vb-palco-grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.25) 48%, rgba(9,14,26,0.88) 100%); pointer-events:none; }
     .vb-sprite-wrap { position:absolute; bottom:108px; width:260px; max-width:44%; pointer-events:none; z-index:3; animation:vbSpriteIn 0.32s cubic-bezier(0.22,1,0.36,1); }
@@ -50,13 +58,14 @@
       to { opacity:1; transform:translateY(0) scale(1); }
     }
     .vb-dialogo-overlay { position:relative; z-index:5; margin:0 1rem 1rem; background:rgba(15,23,42,0.92); backdrop-filter:blur(8px); border:2px solid #38bdf8; border-radius:14px; padding:1rem 1.2rem; box-shadow:0 10px 28px rgba(0,0,0,0.55); }
-    .vb-falante-pill { display:inline-block; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; padding:0.2rem 0.65rem; border-radius:999px; color:#0f172a; margin-bottom:0.45rem; }
+    .vb-falante-pill { display:inline-block; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; padding:0.2rem 0.65rem; border-radius:999px; color:#0f172a; margin-bottom:0.45rem; max-width:100%; }
 
     /* Arena de Duelo Frente a Frente */
     .vb-arena-duelo { position:relative; border-radius:16px; overflow:hidden; border:2px solid #334155; margin-bottom:0.95rem; padding:1rem 1.15rem 0; background:#090e1a; min-height:240px; display:flex; flex-direction:column; justify-content:space-between; }
-    .vb-duelo-sprites { position:relative; z-index:3; display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; padding:0.25rem 0.5rem 0; }
-    .vb-duelo-lado { display:flex; align-items:flex-end; gap:0.4rem; }
-    .vb-duelo-sprite { height:185px; width:auto; object-fit:contain; filter:drop-shadow(0 10px 18px rgba(0,0,0,0.7)); transition:transform 0.2s ease, filter 0.2s ease; }
+    .vb-duelo-sprites { position:relative; z-index:3; display:flex; justify-content:space-between; align-items:flex-end; gap:0.5rem; padding:0.25rem 0.5rem 0; }
+    .vb-duelo-lado { display:flex; align-items:flex-end; gap:0.25rem; min-width:0; }
+    .vb-duelo-sprite { height:185px; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 10px 18px rgba(0,0,0,0.7)); transition:transform 0.2s ease, filter 0.2s ease; }
+    .vb-duelo-sprite-amigo { height:158px; margin-left:-18px; opacity:0.96; }
     .vb-duelo-sprite.dano { animation:vbShake 0.42s ease; filter:drop-shadow(0 0 18px rgba(239,68,68,0.95)); }
     @keyframes vbShake {
       0%, 100% { transform:translateX(0); }
@@ -64,36 +73,68 @@
       45% { transform:translateX(10px) rotate(2deg); }
       70% { transform:translateX(-6px); }
     }
-    .vb-fala-vilao-balao { position:relative; z-index:4; background:rgba(15,23,42,0.9); border:1.5px solid #ef4444; border-radius:12px; padding:0.65rem 0.9rem; font-size:0.86rem; color:#fecdd3; margin-bottom:0.75rem; }
+    .vb-fala-vilao-balao { position:relative; z-index:4; background:rgba(15,23,42,0.9); border:1.5px solid #ef4444; border-radius:12px; padding:0.65rem 0.9rem; font-size:0.86rem; color:#fecdd3; margin-bottom:0.75rem; line-height:1.45; }
 
     /* Cards & Barras */
-    .vb-attrs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.55rem; }
-    .vb-attr { background:#0f172a; border:1px solid #334155; border-radius:9px; padding:0.5rem 0.7rem; display:flex; justify-content:space-between; font-size:0.82rem; }
-    .vb-attr strong { color:#38bdf8; }
+    .vb-attrs-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.55rem; }
+    .vb-attr { background:#0f172a; border:1px solid #334155; border-radius:9px; padding:0.5rem 0.7rem; display:flex; justify-content:space-between; gap:0.35rem; font-size:0.82rem; min-width:0; }
+    .vb-attr strong { color:#38bdf8; white-space:nowrap; }
     .vb-enigma-box { display:flex; flex-direction:column; gap:0.85rem; }
     .vb-enigma-topo h3 { color:#f8fafc; font-size:1.12rem; margin:0.25rem 0; }
     .vb-enigma-topo p { color:#cbd5e1; font-size:0.88rem; }
-    .vb-enigma-svg-wrap { display:flex; justify-content:center; background:#0b1220; border-radius:12px; padding:0.6rem; border:1px solid #1e293b; }
+    .vb-enigma-svg-wrap { display:flex; justify-content:center; background:#0b1220; border-radius:12px; padding:0.6rem; border:1px solid #1e293b; overflow:hidden; }
     .vb-enigma-ctrl { background:#0f172a; border:1px solid #334155; border-radius:12px; padding:0.9rem; display:flex; flex-direction:column; gap:0.5rem; }
-    .vb-barra-card { background:rgba(15,23,42,0.88); border:1px solid #334155; border-radius:10px; padding:0.7rem 0.85rem; backdrop-filter:blur(6px); }
+    .vb-barra-card { background:rgba(15,23,42,0.88); border:1px solid #334155; border-radius:10px; padding:0.7rem 0.85rem; backdrop-filter:blur(6px); min-width:0; }
     .vb-barra-trilha { width:100%; height:10px; background:#1e293b; border-radius:99px; overflow:hidden; margin-top:0.3rem; }
     .vb-barra-fill { height:100%; border-radius:99px; transition:width 0.35s ease; }
     .vb-barra-fill.verde { background:linear-gradient(90deg,#10b981,#34d399); }
     .vb-barra-fill.ciano { background:linear-gradient(90deg,#0284c7,#22d3ee); }
     .vb-barra-fill.vermelho { background:linear-gradient(90deg,#dc2626,#f87171); }
 
-    .vb-turma-card { text-align:center; background:#0f172a; padding:0.65rem 0.45rem; border-radius:12px; border:1px solid #334155; display:flex; flex-direction:column; align-items:center; }
-    .vb-turma-sprite { width:84px; height:96px; object-fit:contain; object-position:bottom; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.45)); margin-bottom:0.3rem; }
+    .vb-turma-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.6rem; margin-top:0.65rem; }
+    .vb-turma-card { text-align:center; background:#0f172a; padding:0.65rem 0.4rem; border-radius:12px; border:1px solid #334155; display:flex; flex-direction:column; align-items:center; min-width:0; }
+    .vb-turma-sprite { width:100%; max-width:84px; height:92px; object-fit:contain; object-position:bottom; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.45)); margin-bottom:0.3rem; }
 
-    @media (max-width: 680px) {
-      .vb-palco-vn { min-height:370px; }
-      .vb-sprite-wrap { width:195px; bottom:132px; }
-      .vb-sprite-wrap.esq { left:8px; }
-      .vb-sprite-wrap.dir { right:8px; }
-      .vb-duelo-sprite { height:128px; }
-      .vb-herois-grid { grid-template-columns:repeat(2,1fr); }
-      .vb-pino { width:28px; height:28px; font-size:0.74rem; }
+    /* Otimização dedicada para telas pequenas (celulares e tablets estreitos) */
+    @media (max-width: 720px) {
+      .vb-card-escuro { padding:0.95rem 0.85rem; border-radius:14px; }
+      .vb-card-escuro .grid-2 { grid-template-columns:1fr !important; }
+      .vb-nome-card { flex-direction:column; align-items:stretch; text-align:center; gap:0.75rem; }
+      .vb-herois-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.55rem; }
+      .vb-attrs-grid { grid-template-columns:1fr; }
+      .vb-turma-grid { gap:0.45rem; }
+      .vb-turma-sprite { max-width:68px; height:76px; }
+      .vb-pino { width:26px; height:26px; font-size:0.72rem; border-width:2px; }
       .vb-pino-label { display:none; }
+
+      /* Palco Visual Novel empilhado no celular: cena + personagem em cima, fala limpa embaixo */
+      .vb-palco-vn { min-height:0; justify-content:flex-start; }
+      .vb-palco-visual { position:relative; width:100%; height:245px; flex-shrink:0; }
+      .vb-sprite-wrap { bottom:0; width:185px; max-width:58%; }
+      .vb-sprite-wrap.esq { left:10px; }
+      .vb-sprite-wrap.dir { right:10px; }
+      .vb-sprite-img { max-height:225px; }
+      .vb-dialogo-overlay { margin:0; border-radius:0 0 14px 14px; border-left:none; border-right:none; border-bottom:none; padding:0.9rem 0.95rem; box-shadow:none; }
+
+      /* Arena de Duelo compacta e sem estouro lateral */
+      .vb-arena-duelo { padding:0.7rem 0.7rem 0; min-height:210px; }
+      .vb-duelo-sprites { padding:0.2rem 0 0; }
+      .vb-duelo-sprite { height:122px; }
+      .vb-duelo-sprite-amigo { height:102px; margin-left:-14px; }
+      .vb-barra-card { padding:0.55rem 0.65rem; }
+      #vb-btn-golpe { width:100% !important; white-space:normal; line-height:1.35; text-align:center; }
+    }
+
+    @media (max-width: 420px) {
+      .vb-card-escuro { padding:0.8rem 0.65rem; }
+      .vb-pino { width:22px; height:22px; font-size:0.66rem; }
+      .vb-palco-visual { height:215px; }
+      .vb-sprite-wrap { width:160px; }
+      .vb-sprite-img { max-height:198px; }
+      .vb-duelo-sprite { height:104px; }
+      .vb-duelo-sprite-amigo { height:88px; margin-left:-12px; }
+      .vb-turma-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+      .vb-turma-sprite { max-width:56px; height:64px; }
     }
   </style>
 </head>
@@ -143,6 +184,7 @@
       <div class="arena-shell">
         <div class="arena-header-limpo">
           <h1 class="arena-titulo">Vila Brisa: O Verão que Tentaram Cancelar</h1>
+          <div class="vb-aviso-tela">💻 Jogue no computador ou no tablet para obter a melhor experiência!</div>
         </div>
         <div id="vb-app"></div>
       </div>

@@ -71,3 +71,4 @@ Ao implementar o Grupo `N`:
 3. Gerar o sprite do vilão da fase (`vilao-<nome>.png`) referenciando `vilao-severino.png` e recortar em PNG transparente (`640×854`).
 4. Implementar o **Enigma Visual interativo** conectado aos módulos do Grupo `N` (em `jogo-8ano-enigmas.js`) + **5 desafios de Duelo Tático** (em `jogo-8ano-dados.js`).
 5. Marcar `jogavel: true` na região correspondente em `REGIOES`, preservando a marca d'água discreta `Prof. Pedro Ivo Brasil`, operação 100% offline e PT-BR.
+6. No card do jogo na página de revisão do capítulo final do Grupo `N`, incluir o aviso em amarelo: *"Jogue no computador ou no tablet para obter a melhor experiência!"*.
