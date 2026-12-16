@@ -1,19 +1,21 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Construções geométricas (Módulos 1–2) — CMAT 8º Ano</title>
+  <title>CMAT — Construções geométricas (Livro 1 • Grupo 1 • Módulos 1 e 2)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-1/mod-01-02.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-1/mod-01-02.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
-      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <div class="brand-group">
@@ -29,7 +31,7 @@
         </nav>
       </div>
     </div>
-    <button id="btn-projetor" class="btn-projetor" type="button" title="Modo Projetor">
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
       <span id="lbl-projetor">Modo Projetor</span>
     </button>
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 1 • Cap. 1 — Elementos da Geometria</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,196 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 1 • Grupo 1 • Módulos 1 e 2</span>
           <span class="badge badge-green">Capítulo 1 — Elementos da Geometria</span>
           <span class="badge badge-muted">2 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Construções geométricas</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA07 • EF08MA08 • EF08MA09</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Elementos; Posição relativa de duas retas coplanares; Construções fundamentais</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 1 • Grupo 1 • Módulos 1 e 2.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Entes primitivos (ponto, reta e plano), posição relativa de duas retas coplanares e construções fundamentais com régua e compasso (mediatriz e bissetriz).</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Entes Primitivos</span>
+              <h2 class="card-title">Ponto, Reta, Plano e Subconjuntos</h2>
+              <p class="text-sec">A Geometria Euclidiana apoia-se em três noções primitivas (aceitas sem definição formal):</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>Ponto: <strong>A, B, P</strong> &nbsp;•&nbsp; Reta: <strong>r, s, t</strong> &nbsp;•&nbsp; Plano: <strong>α, β</strong></span></div>
+                <div class="formula-nota">A partir da reta definimos a <strong>semirreta</strong> (tem origem e segue sem fim) e o <strong>segmento de reta</strong> (tem duas extremidades e comprimento finito).</div>
+              </div>
+              <div class="exemplo-box">
+                <strong>Notação:</strong> <span class="m-var">AB</span> indica o segmento de extremidades A e B; <strong>M</strong> é ponto médio quando <span class="m-var">AM</span> = <span class="m-var">MB</span>.
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Retas no Mesmo Plano</span>
+              <h2 class="card-title">Posição Relativa de Duas Retas Coplanares</h2>
+              <p class="text-sec">Duas retas contidas em um mesmo plano podem assumir três posições relativas:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span><strong>Paralelas (r // s)</strong>: r ∩ s = ∅</span></div>
+                <div class="formula-nota"><strong>Concorrentes:</strong> cruzam-se em 1 único ponto P. Quando formam 90°, são <strong>perpendiculares (r ⊥ s)</strong>. Quando compartilham todos os pontos, são <strong>coincidentes (r ≡ s)</strong>.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Construção Fundamental I</span>
+              <h2 class="card-title">Mediatriz de um Segmento</h2>
+              <p class="text-sec">A <strong>mediatriz</strong> de um segmento <span class="m-var">AB</span> é a reta perpendicular a <span class="m-var">AB</span> que passa pelo seu ponto médio <span class="m-var">M</span>.</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>P ∈ mediatriz(AB) &nbsp;⇔&nbsp; PA = PB</span></div>
+                <div class="formula-nota">Com o compasso: use uma abertura <strong>maior que a metade</strong> de AB, trace arcos centrados em A e B e ligue os dois cruzamentos.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="kicker">Construção Fundamental II</span>
+              <h2 class="card-title">Bissetriz de um Ângulo</h2>
+              <p class="text-sec">A <strong>bissetriz</strong> de um ângulo AÔB é a semirreta de origem O que o divide em dois ângulos congruentes (de mesma medida).</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>m(AÔP) = m(PÔB) =</span> <span class="frac"><span class="num">m(AÔB)</span><span class="den">2</span></span></div>
+                <div class="formula-nota">Com o compasso: trace um arco centrado em O cortando os dois lados; a partir desses cortes, trace dois arcos de mesma abertura para localizar P.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Bissetriz de um Ângulo com Equação</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              A semirreta <strong>OP</strong> é bissetriz do ângulo <strong>AÔB</strong>. Sabendo que <strong>m(AÔP) = 3x − 12°</strong> e <strong>m(PÔB) = x + 28°</strong>, determine o valor de <strong>x</strong> e a medida do ângulo completo <strong>AÔB</strong>.
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Aplicar a propriedade da bissetriz:</strong><br/>Como OP é bissetriz, os dois ângulos internos têm a mesma medida: <span class="m-expr">3x − 12° = x + 28°</span>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Resolver a equação do 1º grau:</strong><br/><span class="m-expr">3x − x = 28° + 12° ⇒ 2x = 40° ⇒ x = 20°</span>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Calcular cada metade do ângulo:</strong><br/><span class="m-expr">m(AÔP) = 3(20°) − 12° = 48°</span> e <span class="m-expr">m(PÔB) = 20° + 28° = 48°</span> (conferido!).</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Determinar o ângulo completo AÔB:</strong><br/><span class="m-expr m-expr-md" style="color:var(--green); font-weight:700;">m(AÔB) = 48° + 48° = 96°</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 1 • Grupo 1 • Módulos 1 e 2</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 1 • Grupo 1 • Módulos 1 e 2) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 1 e 2</span>
+          <h2 class="card-title">Mesa de Régua e Compasso</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Explore passo a passo as construções geométricas fundamentais e as posições relativas entre duas retas no plano.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Construção / Conceito</div>
+                <div class="atalhos-row" style="margin-bottom:0.9rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-cena-geo ativo" data-cena="mediatriz">Mediatriz</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cena-geo" data-cena="bissetriz">Bissetriz</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cena-geo" data-cena="retas">Posição de Retas</button>
+                </div>
+
+                <div id="wrap-geo-passo" class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span>Etapa do Compasso</span>
+                    <span class="ctrl-val" id="val-geo-passo">Passo 3 / 3</span>
+                  </div>
+                  <input type="range" id="rng-geo-passo" min="0" max="3" step="1" value="3" />
+                </div>
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span id="lbl-geo-param">Comprimento do segmento AB</span>
+                    <span class="ctrl-val purple" id="val-geo-param">9,0 cm</span>
+                  </div>
+                  <input type="range" id="rng-geo-param" class="range-purple" min="100" max="260" step="20" value="180" />
+                </div>
+
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Geométrica</div>
+                  <div id="geo-tel-titulo" style="font-size:0.92rem; font-weight:800; color:var(--text-main);"></div>
+                  <div id="geo-tel-desc" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                  <div id="geo-tel-prop" style="font-size:0.84rem; color:var(--blue);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-construcoes" width="440" height="320" viewBox="0 0 440 320" style="max-width:100%; height:auto;" role="img" aria-label="Simulador de construções geométricas com régua e compasso">
+                <g id="camada-geo-dinamica"></g>
+                <text x="430" y="312" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 1 e 2 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 1 • Grupo 1 • Módulos 1 e 2 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L01-C01-M01-02">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l01-mod-01-02">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +253,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-construcoes.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

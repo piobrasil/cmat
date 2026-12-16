@@ -54,14 +54,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-01",
             "arquivo": "8ano/livro-1/revisao-cap-01.html",
             "titulo": "Revisão & Desafios — Capítulo 1",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -101,7 +101,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-04-05",
@@ -138,7 +138,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-06",
@@ -169,7 +169,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-07",
@@ -200,14 +200,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-02",
             "arquivo": "8ano/livro-1/revisao-cap-02.html",
             "titulo": "Revisão & Desafios — Capítulo 2",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -253,7 +253,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-10",
@@ -284,7 +284,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-11-12",
@@ -321,7 +321,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-13-15",
@@ -364,14 +364,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-03",
             "arquivo": "8ano/livro-1/revisao-cap-03.html",
             "titulo": "Revisão & Desafios — Capítulo 3",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -411,7 +411,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-17",
@@ -442,7 +442,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-18",
@@ -473,14 +473,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-04",
             "arquivo": "8ano/livro-1/revisao-cap-04.html",
             "titulo": "Revisão & Desafios — Capítulo 4",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
