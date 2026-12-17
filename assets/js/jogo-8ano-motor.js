@@ -283,7 +283,7 @@
             '<span class="vb-watermark">Prof. Pedro Ivo Brasil</span>' +
           '</div>' +
           '<div id="vb-mapa-info" style="margin-top:0.75rem; padding:0.78rem 1rem; border-radius:10px; background:#0f172a; border:1px solid #334155; font-size:0.86rem; color:#cbd5e1;">' +
-            'Cada região restaurada devolve as cores reais daquele bairro no mapa. <strong>Fases 1 a 7</strong> já estão liberadas!' +
+            'Cada região restaurada devolve as cores reais daquele bairro no mapa. <strong>Todas as 12 Fases</strong> da campanha do 8º Ano já estão liberadas!' +
           '</div>' +
         '</div>' +
 
@@ -593,7 +593,12 @@
           4: ['livro-4/revisao-cap-11.html', 'Voltar à Revisão do Capítulo 11'],
           5: ['livro-5/revisao-cap-13.html', 'Voltar à Revisão do Capítulo 13'],
           6: ['livro-5/revisao-cap-14.html', 'Voltar à Revisão do Capítulo 14'],
-          7: ['livro-6/revisao-cap-16.html', 'Voltar à Revisão do Capítulo 16']
+          7: ['livro-6/revisao-cap-16.html', 'Voltar à Revisão do Capítulo 16'],
+          8: ['livro-7/revisao-cap-18.html', 'Voltar à Revisão do Capítulo 18'],
+          9: ['livro-7/revisao-cap-19.html', 'Voltar à Revisão do Capítulo 19'],
+          10: ['livro-8/revisao-cap-20.html', 'Voltar à Revisão do Capítulo 20'],
+          11: ['livro-8/revisao-cap-21.html', 'Voltar à Revisão do Capítulo 21'],
+          12: ['livro-9/revisao-cap-22.html', 'Voltar à Revisão do Capítulo 22']
         };
         var revInfo = MAPA_REV[f1.numero] || MAPA_REV[1];
         var linkRev = revInfo[0];

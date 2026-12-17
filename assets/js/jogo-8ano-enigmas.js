@@ -671,6 +671,190 @@
     render();
   }
 
+  function montarEnigmaSimples2Etapas(container, opcoes, cfg) {
+    var estado = { etapa: 1 };
+    var o1 = embaralhar(cfg.op1), o2 = embaralhar(cfg.op2);
+    function render() {
+      var cur = estado.etapa === 1 ? cfg.e1 : cfg.e2;
+      var lista = estado.etapa === 1 ? o1 : o2;
+      var svgWrap = cur.svg ? '<div class="vb-enigma-svg-wrap">' + cur.svg + '</div>' : '';
+      container.innerHTML =
+        '<div class="vb-enigma-box">' +
+          '<div class="vb-enigma-topo">' +
+            '<span class="fase-tag ' + (estado.etapa === 1 ? 'ciano' : 'esmeralda') + '">Enigma Visual ' + estado.etapa + '/2 • ' + cur.tag + '</span>' +
+            '<h3>' + cur.titulo + '</h3>' +
+            '<p>' + cur.desc + '</p>' +
+          '</div>' +
+          svgWrap +
+          '<div class="vb-enigma-ctrl">' +
+            '<div class="grid-2" style="gap:0.55rem;">' +
+              lista.map(function (o) { return '<button type="button" class="btn-arena ciano vb-gen-opt" data-v="' + o.v + '">' + o.txt + '</button>'; }).join('') +
+            '</div>' +
+            '<div id="vb-gen-fb" style="margin-top:0.6rem; font-size:0.86rem; font-weight:700;"></div>' +
+          '</div>' +
+        '</div>';
+      container.querySelectorAll('.vb-gen-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var fb = document.getElementById('vb-gen-fb');
+          if (btn.getAttribute('data-v') === 'ok') {
+            fb.style.color = '#34d399';
+            fb.textContent = cur.okMsg;
+            setTimeout(function () {
+              if (estado.etapa === 1) { estado.etapa = 2; render(); }
+              else if (opcoes && typeof opcoes.onConcluir === 'function') opcoes.onConcluir();
+            }, 900);
+          } else {
+            fb.style.color = '#fbbf24';
+            fb.textContent = cur.errMsg;
+          }
+        });
+      });
+    }
+    render();
+  }
+
+  var VB_WM = '<text x="412" y="212" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#94a3b8" opacity="0.75">Prof. Pedro Ivo Brasil</text>';
+
+  function montarEnigmaFase8(c, o) {
+    var svg1 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Reflexão no eixo y">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<line x1="60" y1="150" x2="380" y2="150" stroke="#475569" stroke-width="1.6"/>' +
+      '<line x1="220" y1="26" x2="220" y2="190" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>' +
+      '<text x="228" y="40" font-size="11" font-weight="800" fill="#38bdf8">Espelho (eixo y)</text>' +
+      '<circle cx="316" cy="78" r="7" fill="#34d399"/><text x="330" y="82" font-size="12.5" font-weight="800" fill="#34d399">A(4, 3)</text>' +
+      '<line x1="124" y1="78" x2="316" y2="78" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+      '<circle cx="124" cy="78" r="7" fill="#f59e0b"/><text x="110" y="82" text-anchor="end" font-size="12.5" font-weight="800" fill="#fde68a">A\'(?, ?)</text>' +
+      VB_WM + '</svg>';
+    var svg2 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Baricentro na razão 2:1">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<polygon points="220,34 110,180 330,180" fill="#1e293b" stroke="#38bdf8" stroke-width="2.6"/>' +
+      '<line x1="220" y1="34" x2="220" y2="180" stroke="#f59e0b" stroke-width="3"/>' +
+      '<circle cx="220" cy="131" r="6.5" fill="#34d399"/>' +
+      '<text x="234" y="92" font-size="12.5" font-weight="800" fill="#fde68a">AG = 2 partes</text>' +
+      '<text x="234" y="160" font-size="12" font-weight="800" fill="#94a3b8">GM = 1 parte</text>' +
+      '<text x="220" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7dd3fc">Mediana total AM = 15 cm</text>' +
+      VB_WM + '</svg>';
+    montarEnigmaSimples2Etapas(c, o, {
+      e1: { tag: 'Reflexão no Eixo y', titulo: 'Quebre o Espelho Falso', desc: 'Um triângulo tem vértice em <strong>A(4, 3)</strong>. Qual é o seu reflexo exato em relação ao <strong>eixo y</strong>?', svg: svg1, okMsg: '✓ Reflexo real confirmado: (−4, 3)! Avançando para o baricentro...', errMsg: 'A reflexão no eixo y troca apenas o sinal de x!' },
+      op1: [{ v: 'ok', txt: '(−4, 3)' }, { v: 'no', txt: '(4, −3)' }, { v: 'no', txt: '(−4, −3)' }, { v: 'no', txt: '(3, 4)' }],
+      e2: { tag: 'Baricentro (Razão 2:1)', titulo: 'Equilibre a Plataforma Triangular', desc: 'A mediana AM mede <strong>15 cm</strong>. A que distância AG do vértice A fica o <strong>baricentro G</strong>?', svg: svg2, okMsg: '✓ Plataforma equilibrada em AG = 10 cm! Hora de encarar o Ilusionista Espelho!', errMsg: 'O baricentro divide a mediana na razão 2:1 (2/3 a partir do vértice).' },
+      op2: [{ v: 'ok', txt: '10 cm' }, { v: 'no', txt: '5 cm' }, { v: 'no', txt: '7,5 cm' }, { v: 'no', txt: '12 cm' }]
+    });
+  }
+
+  function montarEnigmaFase9(c, o) {
+    var svg1 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Mediana vs Outlier">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<text x="220" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7dd3fc">Rol dos dados: [ 4 , 5 , 5 , 6 , 50 ]</text>' +
+      '<rect x="70" y="138" width="42" height="32" rx="4" fill="#38bdf8"/><rect x="130" y="130" width="42" height="40" rx="4" fill="#38bdf8"/>' +
+      '<rect x="190" y="130" width="42" height="40" rx="4" fill="#34d399" stroke="#fff" stroke-width="2"/>' +
+      '<rect x="250" y="122" width="42" height="48" rx="4" fill="#38bdf8"/><rect x="310" y="54" width="42" height="116" rx="4" fill="#f43f5e"/>' +
+      '<text x="211" y="188" text-anchor="middle" font-size="11.5" font-weight="800" fill="#34d399">Centro!</text>' +
+      '<text x="331" y="188" text-anchor="middle" font-size="11" font-weight="800" fill="#fda4af">Outlier (50)</text>' +
+      VB_WM + '</svg>';
+    var svg2 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico de Setores 30%">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<circle cx="170" cy="110" r="72" fill="#1e293b" stroke="#475569" stroke-width="2"/>' +
+      '<path d="M 170 110 L 170 38 A 72 72 0 0 1 238 132 Z" fill="#34d399" stroke="#0f172a" stroke-width="2"/>' +
+      '<text x="322" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#34d399">Fatia = 30%</text>' +
+      '<text x="322" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">α = 30% × 360° = ?</text>' +
+      VB_WM + '</svg>';
+    montarEnigmaSimples2Etapas(c, o, {
+      e1: { tag: 'Mediana vs. Outlier', titulo: 'Desmascare a Média Inflada', desc: 'A rádio usou os dados <strong>{4, 5, 5, 6, 50}</strong> para anunciar média 14. Qual é a <strong>mediana real</strong> desse grupo?', svg: svg1, okMsg: '✓ Blefe exposto! A mediana real é 5! Checando o gráfico de setores...', errMsg: 'Na lista ordenada de 5 elementos, a mediana é o 3º valor (do meio)!' },
+      op1: [{ v: 'ok', txt: '5' }, { v: 'no', txt: '14' }, { v: 'no', txt: '6' }, { v: 'no', txt: '50' }],
+      e2: { tag: 'Gráfico de Setores', titulo: 'Corrija o Ângulo do Telão', desc: 'No telão, <strong>30%</strong> do público votou a favor da música. Qual é o ângulo central exato no gráfico de setores?', svg: svg2, okMsg: '✓ Telão corrigido (108°)! Hora de encarar a Radialista Distorção!', errMsg: 'Multiplique 30% por 360° (ou 30 × 3,6°).' },
+      op2: [{ v: 'ok', txt: '108°' }, { v: 'no', txt: '90°' }, { v: 'no', txt: '30°' }, { v: 'no', txt: '120°' }]
+    });
+  }
+
+  function montarEnigmaFase10(c, o) {
+    var svg1 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Inequação com coeficiente negativo">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<text x="220" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#fde68a">−2x ≥ 10</text>' +
+      '<text x="220" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#f43f5e">Atenção: dividir por (−2) INVERTE o sinal!</text>' +
+      '<line x1="60" y1="156" x2="380" y2="156" stroke="#64748b" stroke-width="2.5"/>' +
+      '<circle cx="170" cy="156" r="6" fill="#38bdf8"/><text x="170" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7dd3fc">−5</text>' +
+      VB_WM + '</svg>';
+    var svg2 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Interseção de intervalos 3 < x <= 7">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<text x="220" y="54" text-anchor="middle" font-size="15" font-weight="800" fill="#34d399">Interseção:  3 &lt; x ≤ 7</text>' +
+      '<line x1="60" y1="126" x2="380" y2="126" stroke="#475569" stroke-width="2.5"/>' +
+      '<line x1="140" y1="126" x2="300" y2="126" stroke="#34d399" stroke-width="7"/>' +
+      '<circle cx="140" cy="126" r="7" fill="#0f172a" stroke="#34d399" stroke-width="3"/>' +
+      '<circle cx="300" cy="126" r="7" fill="#34d399"/>' +
+      '<text x="140" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#fbbf24">3 (aberta ○)</text>' +
+      '<text x="300" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#34d399">7 (fechada ●)</text>' +
+      VB_WM + '</svg>';
+    montarEnigmaSimples2Etapas(c, o, {
+      e1: { tag: 'Inequação com Negativo', titulo: 'Destrave a Balança do Píer', desc: 'Qual é a solução exata da inequação <strong>−2x ≥ 10</strong>?', svg: svg1, okMsg: '✓ Sinal invertido com perfeição: x ≤ −5! Verificando a faixa da feira...', errMsg: 'Ao dividir por −2, o sinal ≥ precisa inverter para ≤!' },
+      op1: [{ v: 'ok', txt: 'x ≤ −5' }, { v: 'no', txt: 'x ≥ −5' }, { v: 'no', txt: 'x ≤ 5' }, { v: 'no', txt: 'x ≥ 5' }],
+      e2: { tag: 'Sistema de Inequações', titulo: 'Encontre a Margem Segura', desc: 'As barracas precisam respeitar <strong>x > 3</strong> e <strong>x ≤ 7</strong>. Quais inteiros estão nessa faixa?', svg: svg2, okMsg: '✓ Margem segura confirmada {4, 5, 6, 7}! Hora de encarar o Fiscal Cota-Zero!', errMsg: '3 é bolinha aberta (não entra) e 7 é bolinha fechada (entra)!' },
+      op2: [{ v: 'ok', txt: '4, 5, 6 e 7' }, { v: 'no', txt: '3, 4, 5, 6 e 7' }, { v: 'no', txt: '4, 5 e 6' }, { v: 'no', txt: '3, 4, 5 e 6' }]
+    });
+  }
+
+  function montarEnigmaFase11(c, o) {
+    var svg1 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Ângulo Central 120 vs Inscrito">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<circle cx="220" cy="112" r="74" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>' +
+      '<line x1="220" y1="112" x2="156" y2="149" stroke="#f59e0b" stroke-width="2.5"/>' +
+      '<line x1="220" y1="112" x2="284" y2="149" stroke="#f59e0b" stroke-width="2.5"/>' +
+      '<line x1="220" y1="38" x2="156" y2="149" stroke="#34d399" stroke-width="2.5"/>' +
+      '<line x1="220" y1="38" x2="284" y2="149" stroke="#34d399" stroke-width="2.5"/>' +
+      '<text x="220" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a">Central = 120°</text>' +
+      '<text x="220" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#34d399">Inscrito = ?</text>' +
+      VB_WM + '</svg>';
+    var svg2 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Segmentos Tangentes PA = PB">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<circle cx="150" cy="112" r="56" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>' +
+      '<line x1="340" y1="112" x2="174" y2="62" stroke="#34d399" stroke-width="3"/>' +
+      '<line x1="340" y1="112" x2="174" y2="162" stroke="#34d399" stroke-width="3"/>' +
+      '<line x1="150" y1="112" x2="340" y2="112" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3"/>' +
+      '<line x1="150" y1="112" x2="174" y2="62" stroke="#f59e0b" stroke-width="2.2"/>' +
+      '<text x="148" y="88" font-size="11.5" font-weight="800" fill="#fde68a">r = 5 m</text>' +
+      '<text x="255" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1">PO = 13 m</text>' +
+      '<text x="268" y="74" font-size="12" font-weight="800" fill="#34d399">PA = ?</text>' +
+      VB_WM + '</svg>';
+    montarEnigmaSimples2Etapas(c, o, {
+      e1: { tag: 'Ângulo Central vs. Inscrito', titulo: 'Sincronize as Cabines da Roda-Gigante', desc: 'O arco luminoso entre duas cabines tem ângulo central de <strong>120°</strong>. Quanto mede o <strong>ângulo inscrito</strong> que enxerga esse mesmo arco?', svg: svg1, okMsg: '✓ Cabines sincronizadas em 60°! Verificando os cabos tangentes...', errMsg: 'O ângulo inscrito mede sempre a METADE do ângulo central!' },
+      op1: [{ v: 'ok', txt: '60°' }, { v: 'no', txt: '120°' }, { v: 'no', txt: '240°' }, { v: 'no', txt: '30°' }],
+      e2: { tag: 'Segmentos Tangentes', titulo: 'Libere os Cabos PA e PB', desc: 'De um poste P distante <strong>13 m</strong> do centro da roda (raio <strong>5 m</strong>), quanto mede cada cabo tangente PA = PB?', svg: svg2, okMsg: '✓ Cabos liberados (12 m)! Hora de encarar a Operadora Órbita!', errMsg: 'Use Pitágoras no triângulo retângulo PAO: PA² + 5² = 13²!' },
+      op2: [{ v: 'ok', txt: '12 m' }, { v: 'no', txt: '8 m' }, { v: 'no', txt: '10 m' }, { v: 'no', txt: '18 m' }]
+    });
+  }
+
+  function montarEnigmaFase12(c, o) {
+    var svg1 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Painel combinatório PFC">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      '<rect x="54" y="54" width="90" height="92" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/><text x="99" y="102" text-anchor="middle" font-size="24" font-weight="800" fill="#38bdf8">3</text><text x="99" y="130" text-anchor="middle" font-size="11" fill="#cbd5e1">Cores</text>' +
+      '<text x="159" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#f59e0b">×</text>' +
+      '<rect x="175" y="54" width="90" height="92" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2.2"/><text x="220" y="102" text-anchor="middle" font-size="24" font-weight="800" fill="#34d399">4</text><text x="220" y="130" text-anchor="middle" font-size="11" fill="#cbd5e1">Símbolos</text>' +
+      '<text x="281" y="106" text-anchor="middle" font-size="20" font-weight="800" fill="#f59e0b">×</text>' +
+      '<rect x="296" y="54" width="90" height="92" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="2.2"/><text x="341" y="102" text-anchor="middle" font-size="24" font-weight="800" fill="#c084fc">2</text><text x="341" y="130" text-anchor="middle" font-size="11" fill="#cbd5e1">Números</text>' +
+      '<text x="220" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a">Princípio Fundamental da Contagem = ?</text>' +
+      VB_WM + '</svg>';
+    var cells = '';
+    for (var r = 1; r <= 6; r++) {
+      for (var col = 1; col <= 6; col++) {
+        var s = r + col, is7 = (s === 7);
+        cells += '<rect x="' + (142 + (col - 1) * 26) + '" y="' + (28 + (r - 1) * 26) + '" width="23" height="23" rx="4" fill="' + (is7 ? '#34d399' : '#1e293b') + '" stroke="' + (is7 ? '#fff' : '#334155') + '"/>';
+        cells += '<text x="' + (153.5 + (col - 1) * 26) + '" y="' + (44 + (r - 1) * 26) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (is7 ? '#0f172a' : '#94a3b8') + '">' + s + '</text>';
+      }
+    }
+    var svg2 = '<svg width="440" height="220" viewBox="0 0 440 220" style="max-width:100%; height:auto;" role="img" aria-label="Matriz 6x6 de Dois Dados">' +
+      '<rect x="20" y="14" width="400" height="186" rx="12" fill="#0f172a" stroke="#334155"/>' +
+      cells +
+      '<text x="360" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#34d399">Diagonal</text>' +
+      '<text x="360" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#fde68a">6 / 36!</text>' +
+      VB_WM + '</svg>';
+    montarEnigmaSimples2Etapas(c, o, {
+      e1: { tag: 'Princípio Fundamental da Contagem', titulo: 'Decifre o Painel da Torre Cinza-Chumbo', desc: 'O painel do Mr. PIB exige uma senha de <strong>3 opções</strong>: 3 cores × 4 símbolos × 2 números. Quantas combinações existem?', svg: svg1, okMsg: '✓ Painel destravado (24 combinações)! Último bloqueio de probabilidade...', errMsg: 'Pelo PFC, multiplique as opções de cada etapa: 3 × 4 × 2!' },
+      op1: [{ v: 'ok', txt: '24 combinações' }, { v: 'no', txt: '9 combinações' }, { v: 'no', txt: '14 combinações' }, { v: 'no', txt: '18 combinações' }],
+      e2: { tag: 'Probabilidade em Dois Dados', titulo: 'A Chave Suprema do Gerador', desc: 'Ao lançar <strong>dois dados comuns</strong> (36 pares), qual soma tem a <strong>maior probabilidade</strong> de sair?', svg: svg2, okMsg: '✓ Chave aceita (Soma 7 com 6/36)! Prepare-se para o Duelo Final contra Mr. PIB!', errMsg: 'Conte quantos pares formam cada soma: a soma 7 tem 6 pares (6/36 = 1/6)!' },
+      op2: [{ v: 'ok', txt: 'Soma 7 (6/36)' }, { v: 'no', txt: 'Soma 12 (1/36)' }, { v: 'no', txt: 'Soma 2 (1/36)' }, { v: 'no', txt: 'Soma 10 (3/36)' }]
+    });
+  }
+
   window.CMAT_VB_ENIGMAS = {
     montarFase1: montarEnigmaFase1,
     montarFase2: montarEnigmaFase2,
@@ -678,6 +862,11 @@
     montarFase4: montarEnigmaFase4,
     montarFase5: montarEnigmaFase5,
     montarFase6: montarEnigmaFase6,
-    montarFase7: montarEnigmaFase7
+    montarFase7: montarEnigmaFase7,
+    montarFase8: montarEnigmaFase8,
+    montarFase9: montarEnigmaFase9,
+    montarFase10: montarEnigmaFase10,
+    montarFase11: montarEnigmaFase11,
+    montarFase12: montarEnigmaFase12
   };
 })();

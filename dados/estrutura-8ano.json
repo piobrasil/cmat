@@ -2648,7 +2648,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-123-124",
@@ -2685,7 +2685,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-125-126",
@@ -2722,14 +2722,14 @@
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-17",
             "arquivo": "8ano/livro-7/revisao-cap-17.html",
             "titulo": "Revisão & Desafios — Capítulo 17",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -2775,7 +2775,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-129-130",
@@ -2812,7 +2812,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-131",
@@ -2843,7 +2843,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-132",
@@ -2874,14 +2874,14 @@
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-18",
             "arquivo": "8ano/livro-7/revisao-cap-18.html",
             "titulo": "Revisão & Desafios — Capítulo 18",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -2923,7 +2923,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-134-136",
@@ -2966,7 +2966,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-137-139",
@@ -3009,7 +3009,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-140-141",
@@ -3046,7 +3046,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-142",
@@ -3077,7 +3077,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-143-144",
@@ -3114,14 +3114,14 @@
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-19",
             "arquivo": "8ano/livro-7/revisao-cap-19.html",
             "titulo": "Revisão & Desafios — Capítulo 19",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
@@ -3184,7 +3184,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-148-150",
@@ -3227,7 +3227,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-151-153",
@@ -3270,7 +3270,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-154-156",
@@ -3313,14 +3313,14 @@
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-20",
             "arquivo": "8ano/livro-8/revisao-cap-20.html",
             "titulo": "Revisão & Desafios — Capítulo 20",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -3362,7 +3362,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-158",
@@ -3393,7 +3393,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-159",
@@ -3424,7 +3424,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-160",
@@ -3455,7 +3455,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-161",
@@ -3486,7 +3486,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-162",
@@ -3517,7 +3517,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-163",
@@ -3548,7 +3548,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-164",
@@ -3579,7 +3579,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-165-166",
@@ -3616,7 +3616,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-167",
@@ -3647,7 +3647,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-168",
@@ -3678,14 +3678,14 @@
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-21",
             "arquivo": "8ano/livro-8/revisao-cap-21.html",
             "titulo": "Revisão & Desafios — Capítulo 21",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
@@ -3746,7 +3746,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-172-175",
@@ -3795,7 +3795,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-176-177",
@@ -3832,7 +3832,7 @@
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-178-180",
@@ -3875,14 +3875,14 @@
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-22",
             "arquivo": "8ano/livro-9/revisao-cap-22.html",
             "titulo": "Revisão & Desafios — Capítulo 22",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]

@@ -86,11 +86,11 @@
     { fase: 5, nome: 'Fliperama do Seu Bento', grupo: 5, ref: 'Livro 5 • Grupo 5 • Módulos 73 a 90', x: 52, y: 23, raio: 14, jogavel: true, habilidade: 'Desmontagem Rápida' },
     { fase: 6, nome: 'Pista de Skate da Orla', grupo: 6, ref: 'Livro 5 • Grupo 6 • Módulos 91 a 102', x: 74, y: 66, raio: 16, jogavel: true, habilidade: 'Rampa Firme' },
     { fase: 7, nome: 'Ponte do Cruzamento', grupo: 7, ref: 'Livro 6 • Grupo 7 • Módulos 103 a 120', x: 69, y: 44, raio: 14, jogavel: true, habilidade: 'Rastreador de Cruzamento' },
-    { fase: 8, nome: 'Casa dos Espelhos', grupo: 8, ref: 'Livro 7 • Grupo 8 • Módulos 121 a 132', x: 23, y: 14, raio: 15, jogavel: false, habilidade: 'Ponto de Equilíbrio' },
-    { fase: 9, nome: 'Palco dos Boatos', grupo: 9, ref: 'Livro 7 • Grupo 9 • Módulos 133 a 144', x: 45, y: 71, raio: 14, jogavel: false, habilidade: 'Detector de Blefe' },
-    { fase: 10, nome: 'Feira do Píer', grupo: 10, ref: 'Livro 8 • Grupo 10 • Módulos 145 a 156', x: 38, y: 85, raio: 15, jogavel: false, habilidade: 'Margem Segura' },
-    { fase: 11, nome: 'Roda-Gigante da Orla', grupo: 11, ref: 'Livro 8 • Grupo 11 • Módulos 157 a 168', x: 92, y: 37, raio: 15, jogavel: false, habilidade: 'Visão Panorâmica' },
-    { fase: 12, nome: 'Torre Cinza-Chumbo', grupo: 12, ref: 'Livro 9 • Grupo 12 • Módulos 169 a 180', x: 79, y: 15, raio: 16, jogavel: false, habilidade: 'Guardião de Vila Brisa' }
+    { fase: 8, nome: 'Casa dos Espelhos', grupo: 8, ref: 'Livro 7 • Grupo 8 • Módulos 121 a 132', x: 23, y: 14, raio: 15, jogavel: true, habilidade: 'Ponto de Equilíbrio' },
+    { fase: 9, nome: 'Palco dos Boatos', grupo: 9, ref: 'Livro 7 • Grupo 9 • Módulos 133 a 144', x: 45, y: 71, raio: 14, jogavel: true, habilidade: 'Detector de Blefe' },
+    { fase: 10, nome: 'Feira do Píer', grupo: 10, ref: 'Livro 8 • Grupo 10 • Módulos 145 a 156', x: 38, y: 85, raio: 15, jogavel: true, habilidade: 'Margem Segura' },
+    { fase: 11, nome: 'Roda-Gigante da Orla', grupo: 11, ref: 'Livro 8 • Grupo 11 • Módulos 157 a 168', x: 92, y: 37, raio: 15, jogavel: true, habilidade: 'Visão Panorâmica' },
+    { fase: 12, nome: 'Torre Cinza-Chumbo', grupo: 12, ref: 'Livro 9 • Grupo 12 • Módulos 169 a 180', x: 79, y: 15, raio: 16, jogavel: true, habilidade: 'Guardião de Vila Brisa' }
   ];
 
   var FASE_1 = {
@@ -574,6 +574,151 @@
     recompensa: { atributos: { olho: 1, sintonia: 1 }, habilidade: 'Rastreador de Cruzamento', habilidadeDesc: 'Localiza pontos de interseção e sincroniza ataques combinados da turma.' }
   };
 
+  var FASE_8 = {
+    numero: 8,
+    titulo: 'Fase 8 — Casa dos Espelhos',
+    referencia: 'Livro 7 • Grupo 8 • Capítulos 17 e 18 • Módulos 121 a 132',
+    cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-08-interditado.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-08-restaurado.jpg',
+    cenario: '../assets/img/jogo-8ano/cenario-fase-08-interditado.jpg',
+    vilao: { nome: 'Ilusionista Espelho', titulo: 'Mestre dos Reflexos', img: '../assets/img/jogo-8ano/vilao-espelho.png', energiaMax: 130 },
+    mrPib: { nome: 'Mr. PIB', titulo: 'Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png' },
+    cenasIntro: [
+      { falante: 'taina', lado: 'esq', texto: 'Cuidado! A Casa dos Espelhos virou um labirinto de reflexos cinzentos! Tudo parece igual, mas alguns triângulos são falsos!' },
+      { falante: 'vilao', lado: 'dir', texto: 'Bem-vindos! Sou o Ilusionista Espelho! Só sai daqui quem distinguir congruência real de miragem e encontrar o centro de gravidade!' },
+      { falante: 'malu', lado: 'esq', texto: '{HERO}, vamos checar o ponto de reflexão no eixo y e o baricentro na razão 2:1 para quebrar o truque dele!' }
+    ],
+    duelo: [
+      { tema: 'Simetria (Cap. 17)', falaVilao: '“Reflita o ponto A(3, 5) no eixo y! Onde aparece o reflexo?”', enunciado: 'A reflexão de <strong>A(3, 5)</strong> em relação ao eixo y resulta em:', opcoes: ['(−3, 5)', '(3, −5)', '(−3, −5)', '(5, 3)'], correta: 0, dica: 'Reflexão no eixo y inverte apenas o sinal de x.' },
+      { tema: 'Congruência (Cap. 17)', falaVilao: '“Qual critério NÃO garante congruência entre dois triângulos?”', enunciado: 'Qual destes critérios <strong>NÃO</strong> garante congruência?', opcoes: ['AAA', 'LLL', 'LAL', 'ALA'], correta: 0, dica: 'AAA garante apenas semelhança; é obrigatório ter pelo menos 1 lado correspondente igual.' },
+      { tema: 'Baricentro (Cap. 18)', falaVilao: '“A mediana AM mede 18 cm. Quanto mede AG (do vértice ao baricentro)?”', enunciado: 'Se a mediana AM mede <strong>18 cm</strong>, a distância AG vale:', opcoes: ['12 cm', '6 cm', '9 cm', '15 cm'], correta: 0, dica: 'Razão 2:1 ⇒ AG = 2/3 de 18 = 12 cm.' },
+      { tema: 'Incentro vs. Circuncentro (Cap. 18)', falaVilao: '“Qual ponto notável fica à mesma distância dos 3 VÉRTICES?”', enunciado: 'O ponto notável equidistante dos <strong>3 vértices</strong> de um triângulo é o:', opcoes: ['Circuncentro', 'Incentro', 'Baricentro', 'Ortocentro'], correta: 0, dica: 'Circuncentro (mediatrizes) é o centro da circunferência circunscrita.' },
+      { tema: 'Triângulo Retângulo (Cap. 18)', falaVilao: '“Último espelho! Num triângulo retângulo, onde fica o circuncentro?”', enunciado: 'Em um triângulo retângulo, o <strong>circuncentro</strong> fica:', opcoes: ['No ponto médio da hipotenusa', 'No vértice de 90°', 'Fora do triângulo', 'No incentro'], correta: 0, dica: 'A hipotenusa é o diâmetro da circunferência circunscrita!' }
+    ],
+    cenasPos: [
+      { falante: 'vilao', lado: 'dir', restaurado: true, texto: 'OS ESPELHOS SE ALINHARAM! O labirinto se abriu em linha reta! Vocês acharam o ponto de equilíbrio!' },
+      { falante: 'mrpib', lado: 'dir', restaurado: true, texto: '“Quebraram as ilusões... Vamos ver se resistem às manchetes manipuladas no Palco dos Boatos!”' },
+      { falante: 'breno', lado: 'esq', restaurado: true, texto: 'Casa dos Espelhos liberada! {HERO}, conquistamos a habilidade Ponto de Equilíbrio!' }
+    ],
+    recompensa: { atributos: { olho: 2 }, habilidade: 'Ponto de Equilíbrio', habilidadeDesc: 'Enxerga simetrias e centros geométricos com precisão cirúrgica.' }
+  };
+
+  var FASE_9 = {
+    numero: 9,
+    titulo: 'Fase 9 — Palco dos Boatos',
+    referencia: 'Livro 7 • Grupo 9 • Capítulo 19 • Módulos 133 a 144',
+    cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-09-interditado.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-09-restaurado.jpg',
+    cenario: '../assets/img/jogo-8ano/cenario-fase-09-interditado.jpg',
+    vilao: { nome: 'Radialista Distorção', titulo: 'Locutora dos Gráficos Tortos', img: '../assets/img/jogo-8ano/vilao-distorcao.png', energiaMax: 135 },
+    mrPib: { nome: 'Mr. PIB', titulo: 'Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png' },
+    cenasIntro: [
+      { falante: 'malu', lado: 'esq', texto: 'Os alto-falantes da praça estão anunciando que “a média de diversão caiu” usando um gráfico completamente distorcido!' },
+      { falante: 'vilao', lado: 'dir', texto: 'AO VIVO! Sou a Radialista Distorção! Um único número gigante inflou minha média e convenceu todo mundo a fechar o verão!' },
+      { falante: 'taina', lado: 'esq', texto: 'Isso é blefe estatístico! {HERO}, vamos calcular a mediana verdadeira e os ângulos reais do gráfico de setores!' }
+    ],
+    duelo: [
+      { tema: 'Gráfico de Setores (Cap. 19)', falaVilao: '“Minha fatia tem 25% dos votos. Qual é o ângulo central correto no gráfico de setores?”', enunciado: 'Em um gráfico de setores, <strong>25%</strong> equivale a um ângulo central de:', opcoes: ['90°', '25°', '45°', '180°'], correta: 0, dica: '0,25 · 360° = 90°.' },
+      { tema: 'Média Ponderada (Cap. 19)', falaVilao: '“Nota 6 (peso 2) e nota 9 (peso 3). Qual é a média ponderada real?”', enunciado: 'A média ponderada de <strong>6 (peso 2)</strong> e <strong>9 (peso 3)</strong> é:', opcoes: ['7,8', '7,5', '8,0', '7,2'], correta: 0, dica: '(12 + 27) ÷ 5 = 39 ÷ 5 = 7,8.' },
+      { tema: 'Mediana (Cap. 19)', falaVilao: '“Descubra a mediana de {4, 12, 6, 10, 8, 20} sem esquecer de ordenar!”', enunciado: 'A mediana do conjunto <strong>{4, 12, 6, 10, 8, 20}</strong> é:', opcoes: ['9', '8', '10', '11'], correta: 0, dica: 'Rol: 4, 6, 8, 10, 12, 20 ⇒ (8 + 10) ÷ 2 = 9.' },
+      { tema: 'Moda (Cap. 19)', falaVilao: '“Qual medida central serve até para pesquisar o sabor de sorvete favorito?”', enunciado: 'Qual medida pode ser usada para <strong>variáveis qualitativas</strong>?', opcoes: ['Moda', 'Média aritmética', 'Mediana', 'Amplitude'], correta: 0, explicacao: 'Moda é a categoria mais frequente!', dica: 'Não se faz média de palavras, mas existe a resposta mais frequente (Moda)!' },
+      { tema: 'Problema Inverso (Cap. 19)', falaVilao: '“Último boletim! Para ter média 8 em 4 provas, qual deve ser a soma das 4 notas?”', enunciado: 'Para atingir média <strong>8,0</strong> em 4 provas, a soma total deve ser:', opcoes: ['32 pontos', '24 pontos', '16 pontos', '40 pontos'], correta: 0, dica: 'Soma = Média · n = 8 · 4 = 32.' }
+    ],
+    cenasPos: [
+      { falante: 'vilao', lado: 'dir', restaurado: true, texto: 'FORA DO AR?! Os gráficos reais subiram no telão e todo mundo viu a mediana verdadeira!' },
+      { falante: 'mrpib', lado: 'dir', restaurado: true, texto: '“Desmascararam minha rádio... Mas a Feira do Píer está travada nas cotas de inequação!”' },
+      { falante: 'malu', lado: 'esq', restaurado: true, texto: 'A música voltou ao Palco! {HERO}, ganhamos a habilidade Detector de Blefe!' }
+    ],
+    recompensa: { atributos: { mente: 1, sintonia: 1 }, habilidade: 'Detector de Blefe', habilidadeDesc: 'Identifica distorções em dados e protege a turma de armadilhas.' }
+  };
+
+  var FASE_10 = {
+    numero: 10,
+    titulo: 'Fase 10 — Feira do Píer',
+    referencia: 'Livro 8 • Grupo 10 • Capítulo 20 • Módulos 145 a 156',
+    cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-10-interditado.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-10-restaurado.jpg',
+    cenario: '../assets/img/jogo-8ano/cenario-fase-10-interditado.jpg',
+    vilao: { nome: 'Fiscal Cota-Zero', titulo: 'Auditor das Restrições', img: '../assets/img/jogo-8ano/vilao-cotazero.png', energiaMax: 135 },
+    mrPib: { nome: 'Mr. PIB', titulo: 'Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png' },
+    cenasIntro: [
+      { falante: 'breno', lado: 'esq', texto: 'As barracas de açaí e artesanato da Feira do Píer foram lacradas com etiquetas de “cota excedida”!' },
+      { falante: 'vilao', lado: 'dir', texto: 'PARADOS! Sou o Fiscal Cota-Zero! Se vocês não inverterem o sinal da desigualdade corretamente e não acharem a interseção na reta, a feira continua fechada!' },
+      { falante: 'taina', lado: 'esq', texto: '{HERO}, vamos resolver o sistema de inequações e provar que a feira opera dentro da margem segura!' }
+    ],
+    duelo: [
+      { tema: 'Inversão de Sinal (Cap. 20)', falaVilao: '“Resolva −3x ≤ 12 sem cair na minha pegadinha do sinal negativo!”', enunciado: 'A solução da inequação <strong>−3x ≤ 12</strong> é:', opcoes: ['x ≥ −4', 'x ≤ −4', 'x ≥ 4', 'x ≤ 4'], correta: 0, dica: 'Dividir por −3 inverte ≤ para ≥!' },
+      { tema: 'Inteiros na Solução (Cap. 20)', falaVilao: '“Qual é o maior número inteiro que satisfaz 3x < 20?”', enunciado: 'O maior número inteiro que satisfaz <strong>3x < 20</strong> é:', opcoes: ['6', '7', '5', '8'], correta: 0, dica: 'x < 20/3 = 6,66... ⇒ maior inteiro é 6.' },
+      { tema: 'Sistema de Inequações (Cap. 20)', falaVilao: '“Faça a interseção de x > 2 com x ≤ 6! Quantos inteiros existem?”', enunciado: 'Quantos números inteiros pertencem a <strong>2 < x ≤ 6</strong>?', opcoes: ['4 inteiros (3, 4, 5, 6)', '5 inteiros', '3 inteiros', '6 inteiros'], correta: 0, dica: '2 é aberto (fora) e 6 é fechado (dentro).' },
+      { tema: 'Conjunto Vazio (Cap. 20)', falaVilao: '“E se eu exigir x ≥ 8 e x < 3 ao mesmo tempo?”', enunciado: 'Qual é a solução do sistema <strong>{ x ≥ 8 ; x < 3 }</strong>?', opcoes: ['S = ∅ (vazio)', '3 < x ≤ 8', 'x ≥ 8', 'x < 3'], correta: 0, dica: 'Os dois intervalos não se sobrepõem!' },
+      { tema: 'Inequação Dupla (Cap. 20)', falaVilao: '“Último lacre! Resolva 4 < 2x ≤ 10!”', enunciado: 'Resolvendo <strong>4 < 2x ≤ 10</strong>, obtemos:', opcoes: ['2 < x ≤ 5', '4 < x ≤ 10', '2 ≤ x < 5', '8 < x ≤ 20'], correta: 0, dica: 'Divida os três membros por 2!' }
+    ],
+    cenasPos: [
+      { falante: 'vilao', lado: 'dir', restaurado: true, texto: 'TODAS AS BARRACAS DENTRO DA MARGEM?! Meus lacres abriram sozinhos!' },
+      { falante: 'mrpib', lado: 'dir', restaurado: true, texto: '“Dez bairros restaurados... Só faltam a Roda-Gigante da Orla e a minha Torre!”' },
+      { falante: 'breno', lado: 'esq', restaurado: true, texto: 'Feira do Píer reaberta! {HERO}, ganhamos a habilidade Margem Segura!' }
+    ],
+    recompensa: { atributos: { cintura: 2 }, habilidade: 'Margem Segura', habilidadeDesc: 'Mantém a energia da turma dentro da zona segura contra ataques pesados.' }
+  };
+
+  var FASE_11 = {
+    numero: 11,
+    titulo: 'Fase 11 — Roda-Gigante da Orla',
+    referencia: 'Livro 8 • Grupo 11 • Capítulo 21 • Módulos 157 a 168',
+    cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-11-interditado.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-11-restaurado.jpg',
+    cenario: '../assets/img/jogo-8ano/cenario-fase-11-interditado.jpg',
+    vilao: { nome: 'Operadora Órbita', titulo: 'Controladora dos Arcos', img: '../assets/img/jogo-8ano/vilao-orbita.png', energiaMax: 140 },
+    mrPib: { nome: 'Mr. PIB', titulo: 'Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png' },
+    cenasIntro: [
+      { falante: 'malu', lado: 'esq', texto: 'A Roda-Gigante da Orla parou completamente no escuro e os cabos tangentes estão travados!' },
+      { falante: 'vilao', lado: 'dir', texto: 'Ninguém gira esta roda! Sou a Operadora Órbita! Sem dominar arcos, ângulos inscritos e segmentos tangentes, o horizonte fica apagado!' },
+      { falante: 'taina', lado: 'esq', texto: '{HERO}, calibre o ângulo inscrito (metade do central) e iguale os cabos tangentes PA = PB para religar a roda-gigante!' }
+    ],
+    duelo: [
+      { tema: 'Corda e Diâmetro (Cap. 21)', falaVilao: '“Numa roda de raio 5 m, uma viga (corda) está a 3 m do centro. Quanto mede a viga?”', enunciado: 'Com <strong>r = 5 m</strong> e distância ao centro <strong>d = 3 m</strong>, a corda mede:', opcoes: ['8 m', '4 m', '6 m', '10 m'], correta: 0, dica: 'Metade = √(25 − 9) = 4 ⇒ corda inteira = 8 m.' },
+      { tema: 'Reta Tangente (Cap. 21)', falaVilao: '“Qual ângulo o cabo tangente forma com o raio no ponto de contato?”', enunciado: 'No ponto de tangência, o raio e a reta tangente formam sempre:', opcoes: ['90°', '45°', '60°', '180°'], correta: 0, dica: 'Raio ⊥ tangente (sempre 90°).' },
+      { tema: 'Teorema de Pitot (Cap. 21)', falaVilao: '“Numa moldura circunscrita com AB = 9, CD = 15 e BC = 12, quanto mede AD?”', enunciado: 'Pelo Teorema de Pitot, se <strong>AB = 9, CD = 15, BC = 12</strong>, então AD mede:', opcoes: ['12', '15', '9', '18'], correta: 0, dica: 'AB + CD = BC + AD ⇒ 24 = 12 + AD ⇒ AD = 12.' },
+      { tema: 'Semicircunferência (Cap. 21)', falaVilao: '“Todo ângulo inscrito que enxerga o diâmetro da roda mede quanto?”', enunciado: 'Qualquer ângulo inscrito em uma <strong>semicircunferência</strong> mede:', opcoes: ['90°', '180°', '45°', '60°'], correta: 0, dica: '180° ÷ 2 = 90°.' },
+      { tema: 'Quadrilátero Inscrito (Cap. 21)', falaVilao: '“Última cabine! Num quadrilátero inscrito com Â = 75°, quanto mede o oposto Ĉ?”', enunciado: 'Em um quadrilátero inscrito com <strong>Â = 75°</strong>, o ângulo oposto Ĉ mede:', opcoes: ['105°', '75°', '115°', '90°'], correta: 0, dica: 'Ângulos opostos somam 180°: 180° − 75° = 105°.' }
+    ],
+    cenasPos: [
+      { falante: 'vilao', lado: 'dir', restaurado: true, texto: 'AS LUZES DA RODA-GIGANTE ACENDERAM TODAS! Olha o brilho sobre a baía!' },
+      { falante: 'mrpib', lado: 'dir', restaurado: true, texto: '“Onze de doze... Parabéns, turma. Agora subam até a Torre Cinza-Chumbo. O desafio final de Contagem e Probabilidade espera por vocês — comigo!”' },
+      { falante: 'taina', lado: 'esq', restaurado: true, texto: 'Lá do alto dá pra ver a Torre Cinza-Chumbo! {HERO}, desbloqueamos a Visão Panorâmica — vamos para a Grande Final!' }
+    ],
+    recompensa: { atributos: { olho: 1, mente: 1 }, habilidade: 'Visão Panorâmica', habilidadeDesc: 'Revela o panorama completo da arena para o confronto final.' }
+  };
+
+  var FASE_12 = {
+    numero: 12,
+    titulo: 'Fase 12 — Torre Cinza-Chumbo (Grande Final)',
+    referencia: 'Livro 9 • Grupo 12 • Capítulo 22 • Módulos 169 a 180',
+    cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-12-interditado.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-12-restaurado.jpg',
+    cenario: '../assets/img/jogo-8ano/cenario-fase-12-interditado.jpg',
+    vilao: { nome: 'Mr. PIB', titulo: 'Diretor da Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png', energiaMax: 150 },
+    mrPib: { nome: 'Mr. PIB', titulo: 'Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png' },
+    cenasIntro: [
+      { falante: 'vilao', lado: 'dir', texto: 'Chegaram ao topo da Torre Cinza-Chumbo! Confesso que estou impressionado — restauraram 11 bairros de Vila Brisa usando Matemática de verdade!' },
+      { falante: 'breno', lado: 'esq', texto: 'Acabou o plano de cancelar o verão, Mr. PIB! A gente trouxe Tainá, Malu, {HERO} e todas as 11 habilidades conquistadas!' },
+      { falante: 'vilao', lado: 'dir', texto: 'Se quiserem desligar o Gerador Cinza-Chumbo de vez, vençam meu teste final de Contagem e Probabilidade! Mostrem tudo o que aprenderam no 8º Ano!' }
+    ],
+    duelo: [
+      { tema: 'PFC — Sem Repetição (Cap. 22)', falaVilao: '“Quantas senhas de 3 algarismos DISTINTOS podemos formar com {1, 2, 3, 4, 5}?”', enunciado: 'Com {1, 2, 3, 4, 5}, quantos números de <strong>3 algarismos distintos</strong> existem?', opcoes: ['60', '125', '15', '20'], correta: 0, dica: '5 · 4 · 3 = 60.' },
+      { tema: 'Probabilidade Clássica (Cap. 22)', falaVilao: '“Numa urna com 5 chaves azuis, 3 vermelhas e 2 verdes, qual é P(vermelha)?”', enunciado: 'Com 5 azuis, 3 vermelhas e 2 verdes, a probabilidade de sortear uma <strong>vermelha</strong> é:', opcoes: ['30% (3/10)', '3%', '50%', '20%'], correta: 0, dica: '3 favoráveis em 10 possíveis = 30%.' },
+      { tema: 'Evento Complementar (Cap. 22)', falaVilao: '“Se a chance de neblina é 35%, qual é a probabilidade de NÃO haver neblina?”', enunciado: 'Se <strong>P(neblina) = 35%</strong>, então <strong>P(não neblina)</strong> vale:', opcoes: ['65%', '35%', '75%', '55%'], correta: 0, dica: '100% − 35% = 65%.' },
+      { tema: 'Dois Dados (Cap. 22)', falaVilao: '“Lançando dois dados comuns (36 pares), qual é a probabilidade de soma 8?”', enunciado: 'Ao lançar <strong>dois dados comuns</strong>, qual é a probabilidade de <strong>soma 8</strong>?', opcoes: ['5/36', '6/36', '4/36', '1/12'], correta: 0, dica: '(2,6), (3,5), (4,4), (5,3), (6,2) → 5 casos em 36.' },
+      { tema: 'Amostra Estratificada (Cap. 22)', falaVilao: '“Último botão do gerador! De 300 alunos do 8º e 200 do 9º, numa amostra estratificada de 50, quantos são do 8º?”', enunciado: 'De <strong>300 (8º)</strong> e <strong>200 (9º)</strong>, numa amostra estratificada de <strong>50</strong>, quantos são do 8º Ano?', opcoes: ['30 alunos', '25 alunos', '20 alunos', '40 alunos'], correta: 0, dica: '300/500 = 60% ⇒ 60% de 50 = 30 alunos!' }
+    ],
+    cenasPos: [
+      { falante: 'vilao', lado: 'dir', restaurado: true, texto: 'HAHAHA! GERADOR DESLIGADO! Vocês conseguiram! Na verdade... nunca foi sobre cancelar o verão — era para provar que vocês dominam cada capítulo do 8º Ano! Parabéns, turma!' },
+      { falante: 'malu', lado: 'esq', restaurado: true, texto: 'OLHA O MAPA DE VILA BRISA! 12 de 12 bairros brilhando em cores vivas! O verão está 100% salvo!' },
+      { falante: 'taina', lado: 'esq', restaurado: true, texto: 'Parabéns, {HERO}! Você concluiu toda a campanha do 8º Ano e conquistou o título supremo de Guardião de Vila Brisa!' }
+    ],
+    recompensa: { atributos: { olho: 2, mente: 2, cintura: 2, sintonia: 2 }, habilidade: 'Guardião de Vila Brisa', habilidadeDesc: 'Título supremo da campanha do 8º Ano — todas as 12 regiões restauradas!' }
+  };
+
   window.CMAT_VB_DADOS = {
     NOMES_SORTEIO: NOMES_SORTEIO,
     PAPEIS: PAPEIS,
@@ -588,6 +733,11 @@
     FASE_5: FASE_5,
     FASE_6: FASE_6,
     FASE_7: FASE_7,
-    FASES: { 1: FASE_1, 2: FASE_2, 3: FASE_3, 4: FASE_4, 5: FASE_5, 6: FASE_6, 7: FASE_7 }
+    FASE_8: FASE_8,
+    FASE_9: FASE_9,
+    FASE_10: FASE_10,
+    FASE_11: FASE_11,
+    FASE_12: FASE_12,
+    FASES: { 1: FASE_1, 2: FASE_2, 3: FASE_3, 4: FASE_4, 5: FASE_5, 6: FASE_6, 7: FASE_7, 8: FASE_8, 9: FASE_9, 10: FASE_10, 11: FASE_11, 12: FASE_12 }
   };
 })();

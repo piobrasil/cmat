@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quadriláteros inscritíveis (Módulo 168) — CMAT 8º Ano</title>
+  <title>CMAT — Quadriláteros inscritíveis (Livro 8 • Grupo 11 • Módulo 168)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-8/mod-168.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-8/mod-168.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 8 • Cap. 21 — Circunferência, círculo e seus elementos</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,148 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 8 • Grupo 11 • Módulo 168</span>
           <span class="badge badge-green">Capítulo 21 — Circunferência, círculo e seus elementos</span>
           <span class="badge badge-muted">1 aula de 45 min</span>
         </div>
         <h1 class="tela-titulo">Quadriláteros inscritíveis</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA13 • EF08MA14 • EF08MA15</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Quadriláteros inscritíveis</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 8 • Grupo 11 • Módulo 168.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Propriedade dos quadriláteros inscritos em uma circunferência: os ângulos internos opostos são sempre suplementares (Â + Ĉ = 180° e B̂ + D̂ = 180°).</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Condição de Inscrição</span>
+              <h2 class="card-title">Ângulos Opostos Suplementares</h2>
+              <p class="text-sec">Um quadrilátero convexo ABCD pode ser <strong>inscrito</strong> em uma circunferência (4 vértices sobre ela) se, e somente se:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>Â + Ĉ = 180° &nbsp;e&nbsp; B̂ + D̂ = 180°</span></div>
+                <div class="formula-nota">Por quê? Porque juntos Â e Ĉ enxergam a circunferência inteira (360° ÷ 2 = 180°)!</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Quais São Inscritíveis?</span>
+              <h2 class="card-title">Retângulo, Quadrado e Trapézio Isósceles</h2>
+              <p class="text-sec">Compare facilmente com os circunscritíveis:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>Inscritíveis: Retângulo • Quadrado • Trapézio Isósceles</span></div>
+                <div class="formula-nota">Um losango não quadrado <strong>NÃO</strong> é inscritível (seus opostos são iguais, não somam 180°)!</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Ângulos de um Quadrilátero Inscrito</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">Um quadrilátero ABCD está inscrito em uma circunferência. Se <strong>Â = 75°</strong> e <strong>B̂ = 110°</strong>, quanto medem <strong>Ĉ</strong> e <strong>D̂</strong>?</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Usar Â + Ĉ = 180°:</strong><br/>Ĉ = 180° − 75° = <strong>105°</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Usar B̂ + D̂ = 180°:</strong><br/>D̂ = 180° − 110° = <strong>70°</strong>.</div>
+            <div id="passo-3" class="passo conclusao"><strong>Passo 3 — Conferir a soma total:</strong><br/>75° + 110° + 105° + 70° = <strong>360°</strong> ✓.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 8 • Grupo 11 • Módulo 168</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 8 • Grupo 11 • Módulo 168) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 8 • Grupo 11 • Módulo 168</span>
+          <h2 class="card-title">Explorador de Quadrilátero Inscrito (Â + Ĉ = 180°)</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Varie Â e B̂ para observar Ĉ e D̂ se ajustarem automaticamente mantendo ambos os pares de opostos somando 180°!</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Ângulo Â</span><span class="ctrl-val" id="val-qi-a">75°</span></div>
+                  <input type="range" id="rng-qi-a" min="40" max="140" step="5" value="75" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Ângulo B̂</span><span class="ctrl-val purple" id="val-qi-b">110°</span></div>
+                  <input type="range" id="rng-qi-b" class="range-purple" min="40" max="140" step="5" value="110" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Pares Suplementares</div>
+                  <div id="qi-res" style="font-size:0.92rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-qi" width="440" height="280" viewBox="0 0 440 280" style="max-width:100%; height:auto;" role="img" aria-label="Quadrilátero Inscrito na Circunferência">
+                <g id="camada-qi-dinamica"></g>
+                <text x="430" y="272" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulo 168 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 8 • Grupo 11 • Módulo 168 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSegeTm_Dso-Ay_H_-P4R_1rJ0FIcoF28UUbOduTre5JxWxBsQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green" data-link-codigo="L08-C21-M168">Registrar Tarefa de Casa (Google Sala de Aula)</a>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l08-mod-168">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +205,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-quad-inscritiveis.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

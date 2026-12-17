@@ -8,7 +8,8 @@
 (function () {
   'use strict';
 
-  var CHAVE_STORAGE = 'cmat_easter_eggs_v1';
+  var SERIE_ATUAL = (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-serie')) || '9ano';
+  var CHAVE_STORAGE = SERIE_ATUAL === '8ano' ? 'cmat_easter_eggs_8ano_v1' : 'cmat_easter_eggs_v1';
   var URL_TELEMETRIA_EGGS = ''; // Opcional: URL /exec de scripts/apps-script-ranking.gs
   var animModalAtual = null;
 

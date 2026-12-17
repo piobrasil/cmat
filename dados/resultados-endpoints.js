@@ -10,7 +10,11 @@
    Todas as páginas de módulos usarão essa URL automaticamente, exibindo os
    resultados em sala e atualizando o Diário de Tarefas sem duplicação.
    ========================================================================= */
+// 9º Ano (93 módulos) — já ativo:
 window.CMAT_RESULTADOS_ENDPOINT_CENTRAL = window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || 'https://script.google.com/macros/s/AKfycbxRprDJ0ClsAqe44AZeR3vToiVPCvaf5vH44PmgUimZuxYOPZ48Uz0iIW11l-zI4tV7KA/exec';
+
+// 8º Ano (94 módulos) — cole aqui a URL (/exec) após implantar scripts/apps-script-diario-tarefas-8ano.gs:
+window.CMAT_RESULTADOS_ENDPOINT_8ANO = window.CMAT_RESULTADOS_ENDPOINT_8ANO || '';
 
 // Opcional: sobrescreva a URL de um módulo específico se algum dia precisar:
 window.CMAT_RESULTADOS_ENDPOINTS = window.CMAT_RESULTADOS_ENDPOINTS || {

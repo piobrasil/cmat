@@ -1516,8 +1516,9 @@
       return;
     }
     var serieEggs = document.body.getAttribute('data-serie') || '9ano';
-    if (serieEggs !== '9ano') return;
-    carregarScript(base + 'dados/easter-eggs-9ano.js', function () {
+    if (serieEggs !== '9ano' && serieEggs !== '8ano') return;
+    var arqEggs = serieEggs === '8ano' ? 'dados/easter-eggs-8ano.js' : 'dados/easter-eggs-9ano.js';
+    carregarScript(base + arqEggs, function () {
       if (!window.CMAT_EGGS) carregarScript(base + 'assets/js/cmat-easter-eggs.js');
     });
   }

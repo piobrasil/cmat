@@ -108,12 +108,21 @@
     if (fundo) fundo.classList.remove('aberto');
   }
 
+  function ehPagina8Ano(atividade) {
+    if (String(atividade || '').indexOf('8ef-') === 0) return true;
+    var serie = document.body ? String(document.body.getAttribute('data-serie') || '') : '';
+    return serie === '8ano';
+  }
+
   function obterEndpointAtividade(btn, atividade) {
     if (String(atividade || '').indexOf('exemplo-') === 0) {
       return '';
     }
     var endpointMap = window.CMAT_RESULTADOS_ENDPOINTS || {};
-    var central = String(window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || '').trim();
+    var eh8 = ehPagina8Ano(atividade);
+    var central = eh8
+      ? String(window.CMAT_RESULTADOS_ENDPOINT_8ANO || '').trim()
+      : String(window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || '').trim();
     return (btn.getAttribute('data-endpoint') || endpointMap[atividade] || central || '').trim();
   }
 
@@ -726,6 +735,12 @@
     var caixa = document.getElementById('res-modal-caixa');
     if (!caixa) return;
     var cod = atividade || 'atividade-nao-informada';
+    var eh8 = ehPagina8Ano(cod);
+    var nomePlanilha = eh8 ? 'CMAT — Diário de Tarefas 8º Ano' : 'CMAT — Diário de Tarefas 9º Ano';
+    var arquivoScript = eh8 ? 'scripts/apps-script-diario-tarefas-8ano.gs' : 'scripts/apps-script-diario-tarefas.gs';
+    var qtdModulos = eh8 ? '94' : '93';
+    var varEndpoint = eh8 ? 'CMAT_RESULTADOS_ENDPOINT_8ANO' : 'CMAT_RESULTADOS_ENDPOINT_CENTRAL';
+
     caixa.innerHTML =
       '<header class="res-topo">' +
         '<div class="res-topo-esq">' +
@@ -748,9 +763,9 @@
             '</div>' +
           '</div>' +
           '<ol style="margin:0.35rem 0 0.85rem 1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.86rem; color:var(--text-main); line-height:1.45;">' +
-            '<li>Crie uma única Planilha Google <strong>CMAT — Diário de Tarefas 9º Ano</strong> e clique em <strong>Extensões → Apps Script</strong>.</li>' +
-            '<li>Cole o código de <code>scripts/apps-script-diario-tarefas.gs</code>, execute o menu <strong>📘 CMAT • Diário de Tarefas</strong> (Preparar Estrutura → Mapear os 93 Formulários → Ativar Coleta de E-mail) e implante 1 única vez como <strong>App da Web</strong>.</li>' +
-            '<li>Cole a URL gerada (<code>/exec</code>) em <code>CMAT_RESULTADOS_ENDPOINT_CENTRAL</code> no arquivo <code>dados/resultados-endpoints.js</code> — todos os 93 módulos passam a funcionar e alimentar o Diário automaticamente.</li>' +
+            '<li>Crie uma única Planilha Google <strong>' + nomePlanilha + '</strong> e clique em <strong>Extensões → Apps Script</strong>.</li>' +
+            '<li>Cole o código de <code>' + arquivoScript + '</code>, execute o menu <strong>📘 CMAT • Diário de Tarefas</strong> (Preparar Estrutura → Mapear os ' + qtdModulos + ' Formulários → Ativar Coleta de E-mail) e implante 1 única vez como <strong>App da Web</strong>.</li>' +
+            '<li>Cole a URL gerada (<code>/exec</code>) em <code>' + varEndpoint + '</code> no arquivo <code>dados/resultados-endpoints.js</code> — todos os ' + qtdModulos + ' módulos passam a funcionar e alimentar o Diário automaticamente.</li>' +
           '</ol>' +
           '<div class="res-raiox-aviso">' +
             '<strong>Quer ver uma demonstração completa com turma simulada?</strong> Acesse o botão amarelo <strong>EXEMPLO</strong> nos <strong>Módulos 1 e 2 (Razão)</strong> para visualizar os indicadores, Top 3 para corrigir em sala, gráficos por questão e Raio-X das alternativas.' +
