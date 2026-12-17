@@ -13,8 +13,8 @@
 // 9º Ano (93 módulos) — já ativo:
 window.CMAT_RESULTADOS_ENDPOINT_CENTRAL = window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || 'https://script.google.com/macros/s/AKfycbxRprDJ0ClsAqe44AZeR3vToiVPCvaf5vH44PmgUimZuxYOPZ48Uz0iIW11l-zI4tV7KA/exec';
 
-// 8º Ano (94 módulos) — cole aqui a URL (/exec) após implantar scripts/apps-script-diario-tarefas-8ano.gs:
-window.CMAT_RESULTADOS_ENDPOINT_8ANO = window.CMAT_RESULTADOS_ENDPOINT_8ANO || '';
+// 8º Ano (94 módulos) — já ativo:
+window.CMAT_RESULTADOS_ENDPOINT_8ANO = window.CMAT_RESULTADOS_ENDPOINT_8ANO || 'https://script.google.com/macros/s/AKfycbyQ4zMSPz4PR9HWs6VhrBaS1Ka89fGeZqtkruAliejLTo1FQHAk6EG5CL_sp0th1nAo/exec';
 
 // Opcional: sobrescreva a URL de um módulo específico se algum dia precisar:
 window.CMAT_RESULTADOS_ENDPOINTS = window.CMAT_RESULTADOS_ENDPOINTS || {
