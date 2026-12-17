@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trinômio do segundo grau (Módulo 79) — CMAT 8º Ano</title>
+  <title>CMAT — Trinômio do segundo grau (Livro 5 • Grupo 5 • Módulo 79)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-5/mod-79.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-5/mod-79.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 5 • Cap. 12 — Fatoração</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,148 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 5 • Grupo 5 • Módulo 79</span>
           <span class="badge badge-green">Capítulo 12 — Fatoração</span>
           <span class="badge badge-muted">1 aula de 45 min</span>
         </div>
         <h1 class="tela-titulo">Trinômio do segundo grau</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA05 • EF08MA06 • EF08MA07</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Trinômio do segundo grau</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 5 • Grupo 5 • Módulo 79.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Fatoração de trinômios x² + Sx + P encontrando dois números a e b tais que a + b = S e a · b = P.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Soma e Produto</span>
+              <h2 class="card-title">Desfazendo o Produto de Stevin</h2>
+              <p class="text-sec">Para fatorar <span class="m-var">x² + Sx + P</span>, procuramos dois números <span class="m-var">a</span> e <span class="m-var">b</span> que somem <strong>S</strong> e multipliquem <strong>P</strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>x<sup>2</sup> + (a + b)x + a · b = (x + a)(x + b)</span></div>
+                <div class="formula-nota">Dica: comece sempre listando os pares de divisores do <strong>Produto P</strong>!</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Sinais de a e b</span>
+              <h2 class="card-title">Leitura Rápida dos Sinais</h2>
+              <p class="text-sec">O sinal de <strong>P</strong> entrega imediatamente o comportamento dos dois números:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>P &gt; 0 ⇒ mesmo sinal &nbsp;•&nbsp; P &lt; 0 ⇒ sinais opostos</span></div>
+                <div class="formula-nota">Ex.: x² − 5x + 6 (P = +6, S = −5) ⇒ ambos negativos: <strong>(x − 2)(x − 3)</strong>!</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Fatorando x² + 2x − 15</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">Fatore o trinômio do 2º grau <strong>x² + 2x − 15</strong> pelo método da soma e produto.</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Identificar Soma e Produto:</strong><br/>Precisamos de a + b = <strong>+2</strong> e a · b = <strong>−15</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Testar divisores de −15:</strong><br/>Sinais opostos (pois P &lt; 0) com maior módulo positivo: <strong>+5</strong> e <strong>−3</strong> (5 − 3 = +2 e 5·(−3) = −15).</div>
+            <div id="passo-3" class="passo conclusao"><strong>Passo 3 — Escrever a forma fatorada:</strong><br/><strong>(x + 5)(x − 3)</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 5 • Grupo 5 • Módulo 79</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 5 • Grupo 5 • Módulo 79) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 5 • Grupo 5 • Módulo 79</span>
+          <h2 class="card-title">Caçador de Soma e Produto (x² + Sx + P)</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Escolha os fatores inteiros a e b para visualizar o trinômio x² + Sx + P e praticar o reconhecimento rápido de sinais.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Número a</span><span class="ctrl-val" id="val-t2-a">+5</span></div>
+                  <input type="range" id="rng-t2-a" min="-8" max="8" value="5" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Número b</span><span class="ctrl-val purple" id="val-t2-b">-3</span></div>
+                  <input type="range" id="rng-t2-b" class="range-purple" min="-8" max="8" value="-3" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Fatoração</div>
+                  <div id="t2-res" style="font-size:0.96rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-t2" width="440" height="280" viewBox="0 0 440 280" style="max-width:100%; height:auto;" role="img" aria-label="Caçador de Soma e Produto">
+                <g id="camada-t2-dinamica"></g>
+                <text x="430" y="272" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 5 • Grupo 5 • Módulo 79 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 5 • Grupo 5 • Módulo 79 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L05-C12-M79">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l05-mod-79">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +205,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-trinomio-2grau.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

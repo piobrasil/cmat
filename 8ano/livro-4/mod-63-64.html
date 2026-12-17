@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soma dos ângulos de um polígono (Módulos 63–64) — CMAT 8º Ano</title>
+  <title>CMAT — Soma dos ângulos de um polígono (Livro 4 • Grupo 4 • Módulos 63 e 64)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-4/mod-63-64.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-4/mod-63-64.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 4 • Cap. 10 — Polígonos</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,146 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 4 • Grupo 4 • Módulos 63 e 64</span>
           <span class="badge badge-green">Capítulo 10 — Polígonos</span>
           <span class="badge badge-muted">2 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Soma dos ângulos de um polígono</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA12 • EF08MA13 • EF08MA14</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Soma das medidas dos ângulos internos; Soma das medidas dos ângulos externos</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 4 • Grupo 4 • Módulos 63 e 64.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Decomposição de um polígono em (n − 2) triângulos para deduzir a soma dos ângulos internos Sᵢ e a constância da soma dos ângulos externos Sₑ = 360°.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Triangulação</span>
+              <h2 class="card-title">Soma dos Ângulos Internos (S<sub>i</sub>)</h2>
+              <p class="text-sec">Traçando todas as diagonais a partir de um vértice, dividimos o polígono de <span class="m-var">n</span> lados em <strong>(n − 2) triângulos</strong>, cada um somando 180°:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>S<sub>i</sub> = (n − 2) · 180°</span></div>
+                <div class="formula-nota">Ex.: pentágono (n = 5) ⇒ 3 triângulos ⇒ S<sub>i</sub> = 3 · 180° = <strong>540°</strong>.</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Invariante Geométrico</span>
+              <h2 class="card-title">Soma dos Ângulos Externos (S<sub>e</sub>)</h2>
+              <p class="text-sec">Em <strong>qualquer polígono convexo</strong>, independentemente do número de lados, dar uma volta completa pelo contorno soma sempre:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>S<sub>e</sub> = 360°</span></div>
+                <div class="formula-nota">Vale para triângulo, quadrilátero, pentágono, dodecágono... sempre <strong>360°</strong>!</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Descobrindo o Polígono pela Soma Interna</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">Qual polígono convexo possui a soma dos ângulos internos igual a <strong>1080°</strong>?</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Montar a equação:</strong><br/>S<sub>i</sub> = (n − 2) · 180° = 1080°.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Dividir ambos os lados por 180°:</strong><br/>n − 2 = 1080° ÷ 180° = 6.</div>
+            <div id="passo-3" class="passo conclusao"><strong>Passo 3 — Isolar n:</strong><br/>n = 6 + 2 = <strong>8 lados (Octógono)</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 4 • Grupo 4 • Módulos 63 e 64</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 4 • Grupo 4 • Módulos 63 e 64) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 4 • Grupo 4 • Módulos 63 e 64</span>
+          <h2 class="card-title">Triangulador de Polígonos (Sᵢ e Sₑ)</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Varie o número de lados (n) para ver os (n − 2) triângulos coloridos que formam o polígono e confira Sᵢ e Sₑ.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Número de lados (n)</span><span class="ctrl-val" id="val-sa-n">5 (Pentágono)</span></div>
+                  <input type="range" id="rng-sa-n" min="3" max="12" value="5" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Decomposição &amp; Somas</div>
+                  <div id="sa-tri" style="font-size:0.9rem; font-weight:700; color:var(--blue);"></div>
+                  <div id="sa-si" style="font-size:0.88rem; color:var(--text-main);"></div>
+                  <div id="sa-se" style="font-size:0.84rem; color:var(--text-sec);">Soma dos externos (Sₑ): <strong>360°</strong> (sempre!)</div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-sa" width="440" height="280" viewBox="0 0 440 280" style="max-width:100%; height:auto;" role="img" aria-label="Triangulação de Polígono e Soma dos Ângulos">
+                <g id="camada-sa-dinamica"></g>
+                <text x="430" y="272" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 4 • Grupo 4 • Módulos 63 e 64 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 4 • Grupo 4 • Módulos 63 e 64 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L04-C10-M63-64">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l04-mod-63-64">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +203,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-soma-angulos-poligono.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

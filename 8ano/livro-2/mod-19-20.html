@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Área de figuras planas (Módulos 19–20) — CMAT 8º Ano</title>
+  <title>CMAT — Área de figuras planas (Livro 2 • Grupo 2 • Módulos 19 e 20)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-2/mod-19-20.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-2/mod-19-20.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 2 • Cap. 5 — Uso de variáveis na Geometria</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,157 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 2 • Grupo 2 • Módulos 19 e 20</span>
           <span class="badge badge-green">Capítulo 5 — Uso de variáveis na Geometria</span>
           <span class="badge badge-muted">2 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Área de figuras planas</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA03 • EF08MA04 • EF08MA05</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Área de figuras planas</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 2 • Grupo 2 • Módulos 19 e 20.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Expressões algébricas para área de retângulos, quadrados, triângulos, paralelogramos, losangos e trapézios, além da composição e decomposição de figuras.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Quadriláteros &amp; Triângulos</span>
+              <h2 class="card-title">Áreas em Função de Variáveis</h2>
+              <p class="text-sec">Quando as dimensões dependem de letras (<span class="m-var">x</span>, <span class="m-var">y</span>, <span class="m-var">b</span>, <span class="m-var">h</span>), escrevemos a área como expressão algébrica:</p>
+              <div class="formula-box">
+                <div class="m-expr"><span>Retângulo: A = b · h &nbsp;•&nbsp; Quadrado: A = ℓ<sup>2</sup></span></div>
+                <div class="formula-nota">Triângulo: A = (b · h)/2 • Paralelogramo: A = b · h • Losango: A = (D · d)/2.</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Trapézio &amp; Composição</span>
+              <h2 class="card-title">Trapézio e Figuras Compostas</h2>
+              <p class="text-sec">No trapézio, multiplicamos a média das bases pela altura; em figuras em L ou recortadas, somamos ou subtraímos áreas parciais:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>A<sub>trapézio</sub> =</span> <span class="frac"><span class="num">(B + b) · h</span><span class="den">2</span></span></div>
+                <div class="formula-nota">Exemplo: quadrado de lado 5x menos recorte de lado 2x ⇒ 25x<sup>2</sup> − 4x<sup>2</sup> = <strong>21x<sup>2</sup></strong>.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Área de um Terreno em L com Variáveis</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">Um terreno em formato de L é composto por dois retângulos: um medindo <strong>4x por 2y</strong> e outro medindo <strong>3x por y</strong>. Escreva a área total e calcule seu valor para <strong>x = 5 m</strong> e <strong>y = 3 m</strong>.</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Calcular a área do 1º retângulo:</strong><br/>A<sub>1</sub> = (4x) · (2y) = <strong>8xy</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Calcular a área do 2º retângulo:</strong><br/>A<sub>2</sub> = (3x) · y = <strong>3xy</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Somar os termos semelhantes:</strong><br/>A<sub>total</sub> = 8xy + 3xy = <strong>11xy</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Substituir x = 5 e y = 3:</strong><br/>A<sub>total</sub> = 11 · 5 · 3 = <strong>165 m²</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 2 • Grupo 2 • Módulos 19 e 20</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 2 • Grupo 2 • Módulos 19 e 20) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 2 • Grupo 2 • Módulos 19 e 20</span>
+          <h2 class="card-title">Construtor de Plantas Algébricas</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Escolha a figura plana e ajuste as variáveis x e y para visualizar simultaneamente a expressão algébrica da área e seu valor numérico.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Figura Plana</div>
+                <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-ar-fig ativo" data-fig="retangulo">Retângulo (2x · y)</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-ar-fig" data-fig="triangulo">Triângulo</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-ar-fig" data-fig="trapezio">Trapézio</button>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Variável x</span><span class="ctrl-val" id="val-ar-x">4 m</span></div>
+                  <input type="range" id="rng-ar-x" min="1" max="6" step="1" value="4" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Variável y</span><span class="ctrl-val purple" id="val-ar-y">4 m</span></div>
+                  <input type="range" id="rng-ar-y" class="range-purple" min="1" max="6" step="1" value="4" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Algébrica</div>
+                  <div id="ar-alg" style="font-size:0.9rem;"></div>
+                  <div id="ar-num" style="font-size:0.9rem;"></div>
+                  <div id="ar-per" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-areas" width="440" height="290" viewBox="0 0 440 290" style="max-width:100%; height:auto;" role="img" aria-label="Construtor de Plantas Algébricas">
+                <g id="camada-ar-dinamica"></g>
+                <text x="430" y="282" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 19 e 20 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 2 • Grupo 2 • Módulos 19 e 20 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L02-C05-M19-20">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l02-mod-19-20">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +214,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-areas-variaveis.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

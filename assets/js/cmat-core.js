@@ -17,9 +17,18 @@
   var livroInicialAtual = lerLivroInicialCache();
   var livrosLiberadosAtuais = lerLivrosLiberadosCache();
 
+  function getSerieAtual() {
+    return (document.body && document.body.getAttribute('data-serie')) || '9ano';
+  }
+
+  function chaveLivrosLiberados() {
+    var s = getSerieAtual();
+    return s === '9ano' ? CHAVE_LIVROS_LIBERADOS : ('cmat_livros_liberados_' + s + '_v1');
+  }
+
   function lerLivrosLiberadosCache() {
     try {
-      var raw = window.localStorage.getItem(CHAVE_LIVROS_LIBERADOS);
+      var raw = window.localStorage.getItem(chaveLivrosLiberados());
       if (!raw) return [];
       var arr = JSON.parse(raw);
       if (!Array.isArray(arr)) return [];
@@ -38,7 +47,7 @@
 
   function salvarLivrosLiberadosCache(lista) {
     try {
-      window.localStorage.setItem(CHAVE_LIVROS_LIBERADOS, JSON.stringify(lista));
+      window.localStorage.setItem(chaveLivrosLiberados(), JSON.stringify(lista));
     } catch (e) {}
   }
 
@@ -190,6 +199,7 @@
   }
 
   function sincronizarOrdemRemota() {
+    if (getSerieAtual() !== '9ano') return;
     if (!URL_CONFIG_ORDEM || typeof fetch !== 'function') return;
     var sep = URL_CONFIG_ORDEM.indexOf('?') === -1 ? '?' : '&';
     fetch(URL_CONFIG_ORDEM + sep + 't=' + Date.now())
@@ -288,11 +298,19 @@
 
     // Link rápido para a Página Inicial
     var ativoInicio = (paginaAtual === paginaInicio) ? ' ativo' : '';
+    var linkVilaBrisa = (serie === '8ano')
+      ? ('<a class="nav-item' + (paginaAtual === '8ano/vila-brisa.html' ? ' ativo' : '') + '" href="' + base + '8ano/vila-brisa.html">' +
+          '<span class="nav-item-top">🌴 Vila Brisa • Campanha (8º Ano)</span>' +
+          '<span class="nav-item-sub">Mapa Vivo, Enigmas Visuais e Duelos</span>' +
+        '</a>')
+      : '';
+
     html +=
       '<a class="nav-item' + ativoInicio + '" href="' + base + paginaInicio + '">' +
         '<span class="nav-item-top">Início • Livros e Capítulos (' + rotuloAno + ')</span>' +
         '<span class="nav-item-sub">Visão geral dos capítulos e módulos do ' + rotuloAno + '</span>' +
       '</a>' +
+      linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
         '<span class="nav-item-top">🤝 Colaboradores</span>' +
         '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
@@ -417,14 +435,16 @@
           sequencia.push({
             arquivo: bloco.arquivo,
             rotulo: bloco.rotulo_modulos + ' • ' + bloco.titulo,
-            livroNumero: livro.numero
+            livroNumero: livro.numero,
+            pronto: (bloco.status === 'pronto')
           });
         });
         if (cap.revisao) {
           sequencia.push({
             arquivo: cap.revisao.arquivo,
             rotulo: (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero,
-            livroNumero: livro.numero
+            livroNumero: livro.numero,
+            pronto: (cap.revisao.status === 'pronto')
           });
         }
       });
@@ -448,7 +468,7 @@
     grupo.setAttribute('aria-label', 'Navegação sequencial entre módulos');
 
     var elAnt;
-    if (anterior && livroEstaLiberado(anterior.livroNumero)) {
+    if (anterior && anterior.pronto && livroEstaLiberado(anterior.livroNumero)) {
       elAnt = document.createElement('a');
       elAnt.href = base + anterior.arquivo;
       elAnt.className = 'btn-nav-seq';
@@ -458,12 +478,12 @@
       elAnt = document.createElement('span');
       elAnt.className = 'btn-nav-seq desabilitado';
       elAnt.setAttribute('aria-disabled', 'true');
-      elAnt.title = anterior ? ('Livro ' + anterior.livroNumero + ' bloqueado') : 'Início da sequência';
+      elAnt.title = anterior ? ('Livro ' + anterior.livroNumero + ' em construção ou bloqueado') : 'Início da sequência';
     }
     elAnt.textContent = '<';
 
     var elProx;
-    if (proximo && livroEstaLiberado(proximo.livroNumero)) {
+    if (proximo && proximo.pronto && livroEstaLiberado(proximo.livroNumero)) {
       elProx = document.createElement('a');
       elProx.href = base + proximo.arquivo;
       elProx.className = 'btn-nav-seq';
@@ -473,7 +493,7 @@
       elProx = document.createElement('span');
       elProx.className = 'btn-nav-seq desabilitado';
       elProx.setAttribute('aria-disabled', 'true');
-      elProx.title = proximo ? ('Livro ' + proximo.livroNumero + ' bloqueado') : 'Fim da sequência';
+      elProx.title = proximo ? ('Livro ' + proximo.livroNumero + ' em construção ou bloqueado') : 'Fim da sequência';
     }
     elProx.textContent = '>';
 
@@ -885,7 +905,7 @@
 
     if (erro) erro.style.display = 'none';
 
-    if (URL_CONFIG_ORDEM && typeof fetch === 'function') {
+    if (getSerieAtual() === '9ano' && URL_CONFIG_ORDEM && typeof fetch === 'function') {
       if (btnSalvar) {
         btnSalvar.disabled = true;
         btnSalvar.textContent = 'Salvando...';
@@ -1192,7 +1212,7 @@
     var liberar = !cadeadoAlvo.liberado;
     var novaLista = calcularLivrosLiberados(n, liberar, !!todosEmDiante);
 
-    if (URL_CONFIG_ORDEM && typeof fetch === 'function') {
+    if (getSerieAtual() === '9ano' && URL_CONFIG_ORDEM && typeof fetch === 'function') {
       definirEstadoBotoesCadeado(true);
       fetch(URL_CONFIG_ORDEM, {
         method: 'POST',

@@ -537,7 +537,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-21-22",
@@ -574,14 +574,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-05",
             "arquivo": "8ano/livro-2/revisao-cap-05.html",
             "titulo": "Revisão & Desafios — Capítulo 5",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -627,7 +627,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-25-26",
@@ -664,7 +664,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-27-28",
@@ -701,7 +701,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-29-30",
@@ -738,7 +738,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-31-32",
@@ -775,7 +775,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-33-34",
@@ -812,7 +812,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-35-36",
@@ -849,14 +849,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-06",
             "arquivo": "8ano/livro-2/revisao-cap-06.html",
             "titulo": "Revisão & Desafios — Capítulo 6",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
@@ -913,7 +913,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-39-40",
@@ -950,7 +950,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-41-42",
@@ -987,7 +987,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-43-45",
@@ -1030,14 +1030,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-07",
             "arquivo": "8ano/livro-3/revisao-cap-07.html",
             "titulo": "Revisão & Desafios — Capítulo 7",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -1095,7 +1095,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-50-52",
@@ -1138,7 +1138,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-53-54",
@@ -1175,14 +1175,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-08",
             "arquivo": "8ano/livro-3/revisao-cap-08.html",
             "titulo": "Revisão & Desafios — Capítulo 8",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
@@ -1237,7 +1237,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-57-58",
@@ -1274,7 +1274,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-59-60",
@@ -1311,14 +1311,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-09",
             "arquivo": "8ano/livro-4/revisao-cap-09.html",
             "titulo": "Revisão & Desafios — Capítulo 9",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -1366,7 +1366,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-63-64",
@@ -1403,7 +1403,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-65-67",
@@ -1446,14 +1446,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-10",
             "arquivo": "8ano/livro-4/revisao-cap-10.html",
             "titulo": "Revisão & Desafios — Capítulo 10",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -1493,7 +1493,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-69",
@@ -1524,7 +1524,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-70",
@@ -1555,7 +1555,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-71",
@@ -1586,7 +1586,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-72",
@@ -1617,14 +1617,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-11",
             "arquivo": "8ano/livro-4/revisao-cap-11.html",
             "titulo": "Revisão & Desafios — Capítulo 11",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
@@ -1681,7 +1681,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-75",
@@ -1712,7 +1712,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-76",
@@ -1743,7 +1743,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-77-78",
@@ -1780,7 +1780,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-79",
@@ -1811,7 +1811,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-80-81",
@@ -1848,7 +1848,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-82-83",
@@ -1885,14 +1885,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-12",
             "arquivo": "8ano/livro-5/revisao-cap-12.html",
             "titulo": "Revisão & Desafios — Capítulo 12",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -1938,7 +1938,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-86-88",
@@ -1981,7 +1981,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-89-90",
@@ -2018,14 +2018,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-13",
             "arquivo": "8ano/livro-5/revisao-cap-13.html",
             "titulo": "Revisão & Desafios — Capítulo 13",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -2079,7 +2079,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-94-96",
@@ -2122,7 +2122,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-97-99",
@@ -2165,7 +2165,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-100-102",
@@ -2208,14 +2208,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-14",
             "arquivo": "8ano/livro-5/revisao-cap-14.html",
             "titulo": "Revisão & Desafios — Capítulo 14",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]
@@ -2270,7 +2270,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-105-106",
@@ -2307,14 +2307,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-15",
             "arquivo": "8ano/livro-6/revisao-cap-15.html",
             "titulo": "Revisão & Desafios — Capítulo 15",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         },
         {
@@ -2356,7 +2356,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-108-109",
@@ -2393,7 +2393,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-110-111",
@@ -2430,7 +2430,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-112-113",
@@ -2467,7 +2467,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-114-115",
@@ -2504,7 +2504,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-116-117",
@@ -2541,7 +2541,7 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": false,
-              "status": "esqueleto"
+              "status": "pronto"
             },
             {
               "id": "mod-118-120",
@@ -2584,14 +2584,14 @@ window.CMAT_ESTRUTURA = {
                 }
               ],
               "ultimo_do_capitulo": true,
-              "status": "esqueleto"
+              "status": "pronto"
             }
           ],
           "revisao": {
             "id": "revisao-cap-16",
             "arquivo": "8ano/livro-6/revisao-cap-16.html",
             "titulo": "Revisão & Desafios — Capítulo 16",
-            "status": "esqueleto"
+            "status": "pronto"
           }
         }
       ]

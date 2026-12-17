@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ângulos formados pelo cruzamento de retas (Módulos 41–42) — CMAT 8º Ano</title>
+  <title>CMAT — Ângulos formados pelo cruzamento de retas (Livro 3 • Grupo 3 • Módulos 41 e 42)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-3/mod-41-42.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-3/mod-41-42.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 3 • Cap. 7 — Ângulos – De construções a propriedades</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,145 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 3 • Grupo 3 • Módulos 41 e 42</span>
           <span class="badge badge-green">Capítulo 7 — Ângulos – De construções a propriedades</span>
           <span class="badge badge-muted">2 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Ângulos formados pelo cruzamento de retas</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA02 • EF08MA06 • EF08MA10</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Ângulos formados pelo cruzamento de retas</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 3 • Grupo 3 • Módulos 41 e 42.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Ângulos opostos pelo vértice (OPV), ângulos adjacentes suplementares, complementares e equações angulares no cruzamento de retas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Simetria no Cruzamento</span>
+              <h2 class="card-title">Ângulos Opostos pelo Vértice (OPV)</h2>
+              <p class="text-sec">Quando duas retas se cruzam, os pares de ângulos opostos pelo vértice são sempre <strong>congruentes</strong>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>α = γ &nbsp;e&nbsp; β = δ</span></div>
+                <div class="formula-nota">Os quatro ângulos juntos completam uma volta inteira: α + β + γ + δ = <strong>360°</strong>.</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Relações de Soma</span>
+              <h2 class="card-title">Complementares (90°) e Suplementares (180°)</h2>
+              <p class="text-sec">Ângulos adjacentes sobre uma mesma reta formam um ângulo raso (180°):</p>
+              <div class="formula-box">
+                <div class="m-expr"><span>Complementares: α + β = 90° &nbsp;•&nbsp; Suplementares: α + β = 180°</span></div>
+                <div class="formula-nota">Conhecendo apenas 1 ângulo do cruzamento, determinamos instantaneamente os outros 3!</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Equação com Ângulos Opostos pelo Vértice</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">Dois ângulos opostos pelo vértice medem <strong>4x − 20°</strong> e <strong>2x + 30°</strong>. Determine o valor de <strong>x</strong>, a medida desses ângulos e a medida do ângulo adjacente a eles.</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Igualar os ângulos OPV:</strong><br/>4x − 20° = 2x + 30°.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Resolver para x:</strong><br/>2x = 50° ⇒ <strong>x = 25°</strong>.</div>
+            <div id="passo-3" class="passo conclusao"><strong>Passo 3 — Substituir e achar o adjacente:</strong><br/>OPV = 4(25°) − 20° = <strong>80°</strong> • Adjacente = 180° − 80° = <strong>100°</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 3 • Grupo 3 • Módulos 41 e 42</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 3 • Grupo 3 • Módulos 41 e 42) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 3 • Grupo 3 • Módulos 41 e 42</span>
+          <h2 class="card-title">Tesoura de Retas Concorrentes (OPV)</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Gire a inclinação das retas concorrentes para observar que ângulos OPV mantêm sempre a mesma medida e adjacentes somam 180°.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Abertura do ângulo α</span><span class="ctrl-val" id="val-opv-ang">52°</span></div>
+                  <input type="range" id="rng-opv-ang" min="20" max="160" step="2" value="52" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Relações no Vértice</div>
+                  <div id="opv-iguais" style="font-size:0.88rem;"></div>
+                  <div id="opv-sup" style="font-size:0.86rem; color:var(--text-sec);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-opv" width="440" height="290" viewBox="0 0 440 290" style="max-width:100%; height:auto;" role="img" aria-label="Tesoura de Retas Concorrentes (OPV)">
+                <g id="camada-opv-dinamica"></g>
+                <text x="430" y="282" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 41 e 42 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 41 e 42 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L03-C07-M41-42">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l03-mod-41-42">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +202,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-cruzamento-retas.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

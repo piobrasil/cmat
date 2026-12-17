@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Problemas envolvendo equações fracionárias (Módulos 105–106) — CMAT 8º Ano</title>
+  <title>CMAT — Problemas envolvendo equações fracionárias (Livro 6 • Grupo 7 • Módulos 105 e 106)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-6/mod-105-106.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-6/mod-105-106.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 6 • Cap. 15 — Equações fracionárias</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,148 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 6 • Grupo 7 • Módulos 105 e 106</span>
-          <span class="badge badge-green">Capítulo 15 — Equações fracionária</span>
+          <span class="badge badge-green">Capítulo 15 — Equações fracionárias</span>
           <span class="badge badge-muted">2 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Problemas envolvendo equações fracionárias</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA16 • EF08MA17 • EF08MA18</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Problemas envolvendo equações fracionárias</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 6 • Grupo 7 • Módulos 105 e 106.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Modelagem de problemas clássicos: torneiras trabalhando juntas, velocidade média, tempo de viagem e rateio de despesas.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Trabalho Conjunto</span>
+              <h2 class="card-title">Problema das Torneiras / Equipes</h2>
+              <p class="text-sec">Se uma torneira enche um tanque em <span class="m-var">a</span> horas e outra em <span class="m-var">b</span> horas, juntas enchem em <span class="m-var">t</span> horas seguindo a soma das frações por hora:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span><span class="frac"><span class="num">1</span><span class="den">a</span></span> + <span class="frac"><span class="num">1</span><span class="den">b</span></span> = <span class="frac"><span class="num">1</span><span class="den">t</span></span></span></div>
+                <div class="formula-nota">Ex.: a = 3 h e b = 6 h ⇒ 1/3 + 1/6 = 3/6 = 1/2 ⇒ <strong>t = 2 horas</strong>!</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Rateio &amp; Movimento</span>
+              <h2 class="card-title">Divisão de Custos e Tempo</h2>
+              <p class="text-sec">Em rateios entre <span class="m-var">x</span> pessoas ou viagens de distância <span class="m-var">d</span> à velocidade <span class="m-var">v</span>:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>Cota = <span class="frac"><span class="num">Total</span><span class="den">x</span></span> &nbsp;•&nbsp; Tempo = <span class="frac"><span class="num">d</span><span class="den">v</span></span></span></div>
+                <div class="formula-nota">Verifique sempre se a solução faz sentido no contexto real (x &gt; 0)!</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Duas Bombas Enchendo uma Piscina</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">A bomba A enche uma piscina em <strong>4 horas</strong> e a bomba B enche a mesma piscina em <strong>12 horas</strong>. Em quantas horas as duas bombas, ligadas juntas, enchem a piscina?</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Montar a fração por hora:</strong><br/>Em 1 hora, A faz 1/4 e B faz 1/12. Juntas fazem 1/t ⇒ <strong>1/4 + 1/12 = 1/t</strong>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Somar usando MMC = 12:</strong><br/>(3 + 1)/12 = 4/12 = 1/3 = 1/t.</div>
+            <div id="passo-3" class="passo conclusao"><strong>Passo 3 — Concluir o tempo total:</strong><br/><strong>t = 3 horas</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 6 • Grupo 7 • Módulos 105 e 106</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 6 • Grupo 7 • Módulos 105 e 106) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 6 • Grupo 7 • Módulos 105 e 106</span>
+          <h2 class="card-title">Simulador de Torneiras & Trabalho Conjunto</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Ajuste o tempo de cada torneira (a e b) para visualizar a vazão somada e o tempo exato para encher o tanque juntas.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Tempo da Torneira A (a)</span><span class="ctrl-val" id="val-pf-a">3 h</span></div>
+                  <input type="range" id="rng-pf-a" min="1" max="12" value="3" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Tempo da Torneira B (b)</span><span class="ctrl-val purple" id="val-pf-b">6 h</span></div>
+                  <input type="range" id="rng-pf-b" class="range-purple" min="1" max="12" value="6" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Tempo Juntas (t)</div>
+                  <div id="pf-res" style="font-size:0.96rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-pf" width="440" height="280" viewBox="0 0 440 280" style="max-width:100%; height:auto;" role="img" aria-label="Simulador de Torneiras Trabalhando Juntas">
+                <g id="camada-pf-dinamica"></g>
+                <text x="430" y="272" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 105 e 106 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 6 • Grupo 7 • Módulos 105 e 106 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L06-C15-M105-106">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l06-mod-105-106">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +205,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-problemas-eq-fracionarias.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>

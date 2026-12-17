@@ -268,8 +268,12 @@
               '<h2 style="font-size:1.32rem; color:#f8fafc; margin-top:0.2rem;">Escolha seu Destino na Cidade</h2>' +
             '</div>' +
             '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
-              '<button id="vb-btn-jogar-f1" type="button" class="btn-arena esmeralda" style="width:auto; padding:0.55rem 1.05rem;">' + (f1Feita ? 'Rejogar Fase 1 — Beco do Sinal Fraco' : 'Jogar Fase 1 — Beco do Sinal Fraco →') + '</button>' +
-              '<button id="vb-btn-editar-heroi" type="button" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.85rem;">Trocar Protagonista</button>' +
+              D.REGIOES.filter(function (r) { return r.jogavel; }).map(function (r) {
+                var feita = state.fasesConcluidas.indexOf(r.fase) !== -1;
+                var corCls = feita ? 'esmeralda' : (r.fase % 2 === 0 ? 'ouro' : 'ciano');
+                return '<button type="button" class="btn-arena ' + corCls + ' vb-btn-jogar-fase" data-fase-go="' + r.fase + '" style="width:auto; padding:0.45rem 0.78rem; font-size:0.82rem;">' + (feita ? '★ Fase ' + r.fase : 'Fase ' + r.fase + ' →') + '</button>';
+              }).join('') +
+              '<button id="vb-btn-editar-heroi" type="button" class="btn-arena ciano" style="width:auto; padding:0.45rem 0.78rem; font-size:0.82rem;">Protagonista</button>' +
             '</div>' +
           '</div>' +
 
@@ -279,7 +283,7 @@
             '<span class="vb-watermark">Prof. Pedro Ivo Brasil</span>' +
           '</div>' +
           '<div id="vb-mapa-info" style="margin-top:0.75rem; padding:0.78rem 1rem; border-radius:10px; background:#0f172a; border:1px solid #334155; font-size:0.86rem; color:#cbd5e1;">' +
-            'Cada região restaurada devolve as cores reais daquele bairro no mapa. Toque em qualquer marcador — <strong>Fase 1 (Beco do Sinal Fraco)</strong> está liberada!' +
+            'Cada região restaurada devolve as cores reais daquele bairro no mapa. <strong>Fases 1 a 7</strong> já estão liberadas!' +
           '</div>' +
         '</div>' +
 
@@ -318,8 +322,11 @@
         '</div>' +
       '</div>';
 
-    document.getElementById('vb-btn-jogar-f1').addEventListener('click', function () {
-      iniciarFase1(root);
+    root.querySelectorAll('.vb-btn-jogar-fase').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nf = parseInt(btn.getAttribute('data-fase-go'), 10);
+        iniciarFase(root, nf);
+      });
     });
     document.getElementById('vb-btn-editar-heroi').addEventListener('click', function () {
       state.criado = false;
@@ -333,8 +340,11 @@
         var box = document.getElementById('vb-mapa-info');
         if (!reg || !box) return;
         if (reg.jogavel) {
-          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <button id="vb-btn-ir-reg" type="button" class="btn-arena esmeralda" style="width:auto; padding:0.35rem 0.78rem; margin-left:0.5rem;">Entrar na Fase →</button>';
-          document.getElementById('vb-btn-ir-reg').addEventListener('click', function () { iniciarFase1(root); });
+          var aviso3c = (fNum === 2 && state.fasesConcluidas.indexOf(1) === -1)
+            ? '<div style="color:#fbbf24; margin-top:0.35rem;">Zona avançada: envolve conteúdos do Grupo 2. Você pode encarar agora ou concluir a Fase 1 antes!</div>'
+            : '';
+          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <button id="vb-btn-ir-reg" type="button" class="btn-arena esmeralda" style="width:auto; padding:0.35rem 0.78rem; margin-left:0.5rem;">Entrar na Fase →</button>' + aviso3c;
+          document.getElementById('vb-btn-ir-reg').addEventListener('click', function () { iniciarFase(root, fNum); });
         } else {
           box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>Zona avançada em preparação para os próximos livros do 8º Ano!</em>';
         }
@@ -342,8 +352,40 @@
     });
   }
 
-  function iniciarFase1(root) {
-    var f1 = D.FASE_1;
+  function embaralhar(arr) {
+    var copia = arr.slice();
+    for (var i = copia.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copia[i];
+      copia[i] = copia[j];
+      copia[j] = tmp;
+    }
+    return copia;
+  }
+
+  function prepararDueloEmbaralhado(lista) {
+    var ultimaPos = -1;
+    return lista.map(function (q) {
+      var indices = q.opcoes.map(function (_, idx) { return idx; });
+      var ordem = embaralhar(indices);
+      // Evita repetir a mesma posição correta em duas questões seguidas
+      var tentativas = 0;
+      while (ordem.indexOf(q.correta) === ultimaPos && tentativas < 6) {
+        ordem = embaralhar(indices);
+        tentativas++;
+      }
+      var novaCorreta = ordem.indexOf(q.correta);
+      ultimaPos = novaCorreta;
+      return Object.assign({}, q, {
+        opcoes: ordem.map(function (idx) { return q.opcoes[idx]; }),
+        correta: novaCorreta
+      });
+    });
+  }
+
+  function iniciarFase(root, numFase) {
+    var f1 = (D.FASES && D.FASES[numFase]) ? D.FASES[numFase] : D.FASE_1;
+    var dueloAtual = prepararDueloEmbaralhado(f1.duelo);
     var am = amigosResolvidos();
     var etapa = 'intro'; // intro -> enigma -> duelo -> pos -> vitoria
     var idxCena = 0;
@@ -425,7 +467,8 @@
       } else if (etapa === 'enigma') {
         root.innerHTML = '<div class="vb-card-escuro">' + topo + '<div id="vb-enigma-slot"></div></div>';
         document.getElementById('vb-btn-voltar-mapa').addEventListener('click', function () { renderHubMapa(root); });
-        E.montarFase1(document.getElementById('vb-enigma-slot'), {
+        var fnEnigma = (E && typeof E['montarFase' + f1.numero] === 'function') ? E['montarFase' + f1.numero] : E.montarFase1;
+        fnEnigma(document.getElementById('vb-enigma-slot'), {
           olhoVivo: state.atributos.olho,
           onConcluir: function () {
             etapa = 'duelo';
@@ -433,7 +476,7 @@
           }
         });
       } else if (etapa === 'duelo') {
-        var q = f1.duelo[idxPerg];
+        var q = dueloAtual[idxPerg];
         var pctT = Math.max(0, Math.round((energiaTurma / energiaTurmaMax) * 100));
         var pctV = Math.max(0, Math.round((energiaVilao / f1.vilao.energiaMax) * 100));
         var golpePronto = cargaGrupo >= 100;
@@ -522,11 +565,11 @@
               var spV = document.getElementById('vb-sprite-vilao');
               if (spV) spV.classList.add('dano');
               fb.style.color = '#34d399';
-              fb.textContent = '✓ Acertou! Golpe de −' + dano + ' no bloqueio do Seu Severino!';
+              fb.textContent = '✓ Acertou! Golpe de −' + dano + ' no bloqueio de ' + f1.vilao.nome + '!';
               setTimeout(function () {
                 bloqueada = false;
                 eliminadas = [];
-                if (energiaVilao <= 0 || idxPerg >= f1.duelo.length - 1) {
+                if (energiaVilao <= 0 || idxPerg >= dueloAtual.length - 1) {
                   etapa = 'pos';
                   idxCena = 0;
                 } else {
@@ -542,24 +585,34 @@
           });
         });
       } else {
-        // Vitória da Fase 1 com cenário restaurado em destaque
+        // Vitória da Fase com cenário restaurado em destaque
+        var MAPA_REV = {
+          1: ['livro-1/revisao-cap-04.html', 'Voltar à Revisão do Capítulo 4'],
+          2: ['livro-2/revisao-cap-06.html', 'Voltar à Revisão do Capítulo 6'],
+          3: ['livro-3/revisao-cap-08.html', 'Voltar à Revisão do Capítulo 8'],
+          4: ['livro-4/revisao-cap-11.html', 'Voltar à Revisão do Capítulo 11'],
+          5: ['livro-5/revisao-cap-13.html', 'Voltar à Revisão do Capítulo 13'],
+          6: ['livro-5/revisao-cap-14.html', 'Voltar à Revisão do Capítulo 14'],
+          7: ['livro-6/revisao-cap-16.html', 'Voltar à Revisão do Capítulo 16']
+        };
+        var revInfo = MAPA_REV[f1.numero] || MAPA_REV[1];
+        var linkRev = revInfo[0];
+        var txtRev = revInfo[1];
         root.innerHTML =
           '<div class="vb-card-escuro" style="text-align:center;">' +
             '<div style="position:relative; border-radius:14px; overflow:hidden; border:2px solid #10b981; margin-bottom:1.1rem; max-height:260px;">' +
-              '<img src="' + f1.cenarioRestaurado + '" alt="Beco do Sinal Fraco Restaurado" style="width:100%; height:240px; object-fit:cover; display:block;" />' +
+              '<img src="' + f1.cenarioRestaurado + '" alt="' + f1.titulo + ' Restaurado" style="width:100%; height:240px; object-fit:cover; display:block;" />' +
               '<span class="vb-watermark">Prof. Pedro Ivo Brasil</span>' +
             '</div>' +
-            '<span class="fase-tag esmeralda">Região 1/12 Restaurada!</span>' +
-            '<h2 style="font-size:1.55rem; color:#f8fafc; margin:0.4rem 0;">Beco do Sinal Fraco Liberado!</h2>' +
-            '<p style="color:#cbd5e1; max-width:620px; margin:0 auto 1rem;">Parabéns, <strong>' + state.nome + '</strong>! A turma venceu Seu Severino usando Geometria, Racionais, Pitágoras, π, Potenciação e Notação Científica — e devolveu as cores da pracinha!</p>' +
+            '<span class="fase-tag esmeralda">Região ' + f1.numero + '/12 Restaurada!</span>' +
+            '<h2 style="font-size:1.55rem; color:#f8fafc; margin:0.4rem 0;">' + f1.titulo + ' Liberada!</h2>' +
+            '<p style="color:#cbd5e1; max-width:620px; margin:0 auto 1rem;">Parabéns, <strong>' + state.nome + '</strong>! A turma venceu <strong>' + f1.vilao.nome + '</strong> e devolveu as cores de mais um bairro de Vila Brisa!</p>' +
             '<div style="display:inline-flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; margin-bottom:1.15rem;">' +
-              '<span class="fase-tag ciano">+1 Olho Vivo (Nível ' + state.atributos.olho + ')</span>' +
-              '<span class="fase-tag ouro">+1 Mente Rápida (Nível ' + state.atributos.mente + ')</span>' +
-              '<span class="fase-tag esmeralda">Habilidade: Atalho Diagonal</span>' +
+              '<span class="fase-tag esmeralda">Habilidade: ' + f1.recompensa.habilidade + '</span>' +
             '</div>' +
             '<div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">' +
               '<button id="vb-btn-ver-mapa" type="button" class="btn-arena esmeralda" style="width:auto; padding:0.65rem 1.25rem;">Ver Mapa Restaurado de Vila Brisa →</button>' +
-              '<a href="livro-1/revisao-cap-04.html" class="btn-arena ciano" style="width:auto; padding:0.65rem 1.15rem;">Voltar à Revisão do Capítulo 4</a>' +
+              '<a href="' + linkRev + '" class="btn-arena ciano" style="width:auto; padding:0.65rem 1.15rem;">' + txtRev + '</a>' +
             '</div>' +
           '</div>';
 
@@ -570,13 +623,14 @@
     }
 
     function concluirFase1() {
-      if (state.fasesConcluidas.indexOf(1) === -1) {
-        state.fasesConcluidas.push(1);
-        state.atributos.olho = Math.min(10, state.atributos.olho + 1);
-        state.atributos.mente = Math.min(10, state.atributos.mente + 1);
+      if (state.fasesConcluidas.indexOf(f1.numero) === -1) {
+        state.fasesConcluidas.push(f1.numero);
+        Object.keys(f1.recompensa.atributos).forEach(function (k) {
+          state.atributos[k] = Math.min(10, (state.atributos[k] || 2) + f1.recompensa.atributos[k]);
+        });
       }
-      if (state.habilidades.indexOf('Atalho Diagonal') === -1) {
-        state.habilidades.push('Atalho Diagonal');
+      if (state.habilidades.indexOf(f1.recompensa.habilidade) === -1) {
+        state.habilidades.push(f1.recompensa.habilidade);
       }
       salvar(state);
     }

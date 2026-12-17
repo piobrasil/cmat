@@ -1,15 +1,17 @@
+<!-- STATUS: PRONTO -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Triângulos e propriedades (Módulos 46–49) — CMAT 8º Ano</title>
+  <title>CMAT — Triângulos e propriedades (Livro 3 • Grupo 3 • Módulos 46 a 49)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
 </head>
-<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-3/mod-46-49.html">
+<body data-base="../../" data-serie="8ano" data-pagina="8ano/livro-3/mod-46-49.html" data-aba-inicial="sintese">
 
   <header class="topbar">
     <div class="topbar-left">
@@ -40,7 +42,7 @@
     <div class="gaveta-topo">
       <div>
         <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 8º Ano</strong>
-        <span style="font-size: 0.78rem; color: var(--text-sec);">Livros 1 a 9 • Capítulos 1 a 22</span>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 3 • Cap. 8 — Triângulos</span>
       </div>
       <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
     </div>
@@ -52,45 +54,150 @@
 
   <main>
     <div class="container">
-      <section class="cabecalho-modulo">
+      <section class="tela-header">
         <div class="badges">
           <span class="badge badge-blue">Livro 3 • Grupo 3 • Módulos 46 a 49</span>
           <span class="badge badge-green">Capítulo 8 — Triângulos</span>
           <span class="badge badge-muted">4 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Triângulos e propriedades</h1>
-        <p class="text-sec" style="margin-top:0.35rem;">Habilidades BNCC: EF08MA12 • EF08MA13 • EF08MA14</p>
-      </section>
-
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="teoria" role="tab" aria-selected="true">Síntese Teórica</button>
-        <button class="tab-btn" type="button" data-tab="pratica" role="tab" aria-selected="false">Em Sala &amp; Tarefa</button>
-      </div>
-
-      <section class="tab-panel active" data-panel="teoria" role="tabpanel">
-        <div class="card">
-          <span class="kicker">Estrutura Curricular Oficial • 8º Ano (2027)</span>
-          <h2 class="card-title">Objetos de estudo deste bloco</h2>
-          <ul class="lista-limpa" style="margin-top:0.65rem;">
-            <li>Propriedade 1; Propriedade 2; Propriedade 3; Propriedade 4</li>
-          </ul>
-          <p class="text-sec" style="margin-top:0.9rem;">
-            Página estrutural preparada para desenvolvimento da Síntese Teórica, exemplos resolvidos e laboratório interativo do Livro 3 • Grupo 3 • Módulos 46 a 49.
-          </p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Soma dos ângulos internos (180°), soma dos externos (360°), teorema do ângulo externo, relação lado-ângulo oposto e classificações.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
-      <section class="tab-panel" data-panel="pratica" role="tabpanel">
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Propriedades 1 e 2</span>
+              <h2 class="card-title">Ângulos Internos (180°) e Externos (360°)</h2>
+              <p class="text-sec">Em qualquer triângulo ABC, a soma dos ângulos internos é 180° e a dos externos é 360°:</p>
+              <div class="formula-box">
+                <div class="m-expr"><span>Â + B̂ + Ĉ = 180° &nbsp;•&nbsp; e<sub>A</sub> + e<sub>B</sub> + e<sub>C</sub> = 360°</span></div>
+                <div class="formula-nota">Quanto aos ângulos: <strong>Acutângulo</strong> (todos &lt; 90°), <strong>Retângulo</strong> (um = 90°) ou <strong>Obtusângulo</strong> (um &gt; 90°).</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Propriedades 3 e 4</span>
+              <h2 class="card-title">Ângulo Externo e Relação Lado ↔ Ângulo</h2>
+              <p class="text-sec">Todo ângulo externo equivale à soma dos dois internos não adjacentes, e ao maior ângulo opõe-se o maior lado:</p>
+              <div class="formula-box">
+                <div class="m-expr"><span>e<sub>C</sub> = Â + B̂ &nbsp;•&nbsp; Maior ângulo ↔ Maior lado oposto</span></div>
+                <div class="formula-nota">Quanto aos lados: <strong>Equilátero</strong> (3 iguais), <strong>Isósceles</strong> (2 iguais) ou <strong>Escaleno</strong> (3 diferentes).</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Ângulos de um Triângulo Isósceles</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">Em um triângulo isósceles, o ângulo do vértice (oposto à base) mede <strong>40°</strong>. Calcule a medida de cada ângulo da base e do ângulo externo adjacente à base.</p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Usar a propriedade dos ângulos da base congruentes (x e x):</strong><br/>40° + x + x = 180°.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Resolver para x:</strong><br/>2x = 140° ⇒ <strong>x = 70°</strong> (cada ângulo da base).</div>
+            <div id="passo-3" class="passo conclusao"><strong>Passo 3 — Ângulo externo na base:</strong><br/>40° + 70° = <strong>110°</strong> (ou 180° − 70° = 110°).</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="lab">
         <div class="card">
-          <span class="kicker">Rotina de Estudo • Livro 3 • Grupo 3 • Módulos 46 a 49</span>
-          <h2 class="card-title">Exercícios Propostos e Registro no Google Sala de Aula</h2>
-          <p class="text-sec" style="margin-top:0.5rem;">
-            Resolva os <strong>Exercícios Propostos</strong> no livro físico (Livro 3 • Grupo 3 • Módulos 46 a 49) e registre suas respostas no <strong>Formulário Google</strong> vinculado ao <strong>Google Sala de Aula</strong>. A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
-          </p>
+          <span class="kicker">Laboratório Interativo • Livro 3 • Grupo 3 • Módulos 46 a 49</span>
+          <h2 class="card-title">Laboratório de Propriedades dos Triângulos</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Ajuste os ângulos Â e B̂ para verificar em tempo real Â + B̂ + Ĉ = 180°, o ângulo externo e = Â + B̂ e a classificação do triângulo.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Ângulo interno Â</span><span class="ctrl-val" id="val-tp-a">50°</span></div>
+                  <input type="range" id="rng-tp-a" min="20" max="120" step="5" value="50" />
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Ângulo interno B̂</span><span class="ctrl-val purple" id="val-tp-b">60°</span></div>
+                  <input type="range" id="rng-tp-b" class="range-purple" min="20" max="120" step="5" value="60" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Propriedades em Tempo Real</div>
+                  <div id="tp-ang-c" style="font-size:0.9rem;"></div>
+                  <div id="tp-ext" style="font-size:0.9rem;"></div>
+                  <div id="tp-tipo" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-triprop" width="440" height="280" viewBox="0 0 440 280" style="max-width:100%; height:auto;" role="img" aria-label="Laboratório de Propriedades dos Triângulos">
+                <g id="camada-tp-dinamica"></g>
+                <text x="430" y="272" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 46 a 49 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Grupo 3 • Módulos 46 a 49 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="L03-C08-M46-49">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="8ef-l03-mod-46-49">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
 
@@ -100,5 +207,10 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-8ano-triangulos-propriedades.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
 </html>
