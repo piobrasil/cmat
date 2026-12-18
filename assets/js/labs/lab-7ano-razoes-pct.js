@@ -7,18 +7,25 @@
   'use strict';
 
   var iniciado = false, desafioMontado = false;
+  function f(n, d) { return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+  function svgFrac(cx, cy, num, den, fs, cor) {
+    var w = Math.max(String(num).length, String(den).length) * (fs * 0.65) + 10;
+    return '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + num + '</text>' +
+      '<line x1="' + (cx - w / 2) + '" y1="' + cy + '" x2="' + (cx + w / 2) + '" y2="' + cy + '" stroke="' + cor + '" stroke-width="1.6"/>' +
+      '<text x="' + cx + '" y="' + (cy + fs * 0.92) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + den + '</text>';
+  }
   var BANCO = {
     nivel1: [
-      { enunciado: 'Em uma turma há <strong>12 meninos e 18 meninas</strong>. Qual é a razão irredutível entre meninos e meninas?', opcoes: ['2/3', '3/2', '12/30', '1/2'], correta: 0, explicacao: '12/18 = 2/3.' },
+      { enunciado: 'Em uma turma há <strong>12 meninos e 18 meninas</strong>. Qual é a razão irredutível entre meninos e meninas?', opcoes: [f(2, 3), f(3, 2), f(12, 30), f(1, 2)], correta: 0, explicacao: f(12, 18) + ' = ' + f(2, 3) + '.' },
       { enunciado: 'Um carro percorre <strong>240 km em 3 horas</strong>. Qual é sua velocidade média?', opcoes: ['80 km/h', '60 km/h', '720 km/h', '90 km/h'], correta: 0, explicacao: 'v = 240 ÷ 3 = 80 km/h.' },
-      { enunciado: 'A fração <strong>3/4</strong> escrita na forma percentual equivale a:', opcoes: ['75%', '34%', '60%', '80%'], correta: 0, explicacao: '3/4 = 0,75 = 75%.' },
+      { enunciado: 'A fração <strong>' + f(3, 4) + '</strong> escrita na forma percentual equivale a:', opcoes: ['75%', '34%', '60%', '80%'], correta: 0, explicacao: f(3, 4) + ' = 0,75 = 75%.' },
       { enunciado: 'Quanto é <strong>20% de 150</strong>?', opcoes: ['30', '20', '15', '45'], correta: 0, explicacao: '0,20 · 150 = 30.' }
     ],
     nivel2: [
       { enunciado: 'Em um mapa de escala <strong>1 : 100 000</strong>, uma distância de <strong>4 cm</strong> no desenho representa quantos km reais?', opcoes: ['4 km', '40 km', '0,4 km', '400 km'], correta: 0, explicacao: '4 · 100 000 cm = 400 000 cm = 4 000 m = 4 km.' },
       { enunciado: 'Um produto de <strong>R$ 200,00</strong> teve <strong>15% de desconto</strong>. Qual é o novo preço?', opcoes: ['R$ 170,00', 'R$ 185,00', 'R$ 160,00', 'R$ 30,00'], correta: 0, explicacao: '15% de 200 = 30 ⇒ 200 − 30 = R$ 170,00.' },
       { enunciado: 'A densidade demográfica de uma cidade de <strong>50 000 habitantes</strong> em <strong>250 km²</strong> é:', opcoes: ['200 hab/km²', '500 hab/km²', '20 hab/km²', '2 000 hab/km²'], correta: 0, explicacao: '50 000 ÷ 250 = 200 hab/km².' },
-      { enunciado: 'A razão <strong>7/20</strong> em porcentagem vale:', opcoes: ['35%', '70%', '27%', '14%'], correta: 0, explicacao: '(7·5)/(20·5) = 35/100 = 35%.' }
+      { enunciado: 'A razão <strong>' + f(7, 20) + '</strong> em porcentagem vale:', opcoes: ['35%', '70%', '27%', '14%'], correta: 0, explicacao: f('7 · 5', '20 · 5') + ' = ' + f(35, 100) + ' = 35%.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>18 alunos</strong> representam <strong>45%</strong> da turma, quantos alunos há na turma toda?', opcoes: ['40 alunos', '36 alunos', '45 alunos', '50 alunos'], correta: 0, explicacao: '0,45 · T = 18 ⇒ T = 18 ÷ 0,45 = 40.' },
@@ -63,7 +70,7 @@
         var g = mdc(a, b);
         var sa = a / g, sb = b / g;
         var pct = (a / (a + b) * 100).toFixed(1).replace('.', ',');
-        elTel1.innerHTML = '<strong>Razão a : b =</strong> ' + a + '/' + b + ' = <strong style="color:#2563eb;">' + sa + '/' + sb + '</strong>';
+        elTel1.innerHTML = '<strong>Razão a : b =</strong> ' + f(a, b) + ' = <strong style="color:#2563eb;">' + f(sa, sb) + '</strong>';
         elTel2.innerHTML = '<strong>Forma decimal:</strong> ' + (a / b).toFixed(2).replace('.', ',');
         elTel3.innerHTML = '<strong>Participação de A no total:</strong> ' + pct + '%';
 
@@ -73,22 +80,26 @@
         h += '<rect x="' + (50 + wA) + '" y="84" width="' + wB + '" height="64" rx="6" fill="#7c3aed"/>';
         h += '<text x="' + (50 + wA / 2) + '" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">A = ' + a + '</text>';
         h += '<text x="' + (50 + wA + wB / 2) + '" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">B = ' + b + '</text>';
-        h += '<rect x="85" y="182" width="270" height="58" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>';
-        h += '<text x="220" y="217" text-anchor="middle" font-size="19" font-weight="800" fill="#1d4ed8">Razão irredutível: ' + sa + ' / ' + sb + '</text>';
+        h += '<rect x="85" y="176" width="270" height="68" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>';
+        h += '<text x="200" y="216" text-anchor="end" font-size="16" font-weight="800" fill="#1d4ed8">Razão irredutível:</text>';
+        h += svgFrac(250, 210, sa, sb, 17, '#1d4ed8');
       } else {
         var pctVal = Math.min(100, a * 5), baseVal = b * 10;
         var res = (pctVal / 100) * baseVal;
-        elTel1.innerHTML = '<strong>Porcentagem:</strong> ' + pctVal + '% de ' + baseVal + ' = <strong style="color:#16a34a;">' + res.toFixed(1).replace('.0', '').replace('.', ',') + '</strong>';
-        elTel2.innerHTML = '<strong>Fração centesimal:</strong> ' + pctVal + '/100 = ' + (pctVal / 100).toFixed(2).replace('.', ',');
-        elTel3.innerHTML = '<strong>Com desconto de ' + pctVal + '%:</strong> ' + (baseVal - res).toFixed(1).replace('.0', '').replace('.', ',');
+        var resStr = res.toFixed(1).replace('.0', '').replace('.', ',');
+        var acresStr = (baseVal + res).toFixed(1).replace('.0', '').replace('.', ',');
+        var descStr = (baseVal - res).toFixed(1).replace('.0', '').replace('.', ',');
+        elTel1.innerHTML = '<strong>Porcentagem:</strong> ' + pctVal + '% de ' + baseVal + ' = <strong style="color:#16a34a;">' + resStr + '</strong>';
+        elTel2.innerHTML = '<strong>Fração centesimal:</strong> ' + f(pctVal, 100) + ' = ' + (pctVal / 100).toFixed(2).replace('.', ',');
+        elTel3.innerHTML = '<strong>Com desconto de ' + pctVal + '%:</strong> ' + descStr;
 
-        h += '<text x="220" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">BARRA PERCENTUAL: ' + pctVal + '% DE ' + baseVal + ' = ' + res.toFixed(1).replace('.0', '') + '</text>';
+        h += '<text x="220" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">BARRA PERCENTUAL: ' + pctVal + '% DE ' + baseVal + ' = ' + resStr + '</text>';
         h += '<rect x="40" y="86" width="360" height="58" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>';
         h += '<rect x="40" y="86" width="' + (3.6 * pctVal) + '" height="58" rx="10" fill="#16a34a"/>';
-        h += '<text x="220" y="121" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">' + pctVal + '% (' + res.toFixed(1).replace('.0', '') + ' / ' + baseVal + ')</text>';
+        h += '<text x="220" y="121" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">' + pctVal + '% (' + resStr + ' de ' + baseVal + ')</text>';
         h += '<rect x="65" y="176" width="310" height="66" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>';
-        h += '<text x="220" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Com acréscimo (+' + pctVal + '%): ' + (baseVal + res).toFixed(1).replace('.0', '') + '</text>';
-        h += '<text x="220" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Com desconto (−' + pctVal + '%): ' + (baseVal - res).toFixed(1).replace('.0', '') + '</text>';
+        h += '<text x="220" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Com acréscimo (+' + pctVal + '%): ' + acresStr + '</text>';
+        h += '<text x="220" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Com desconto (−' + pctVal + '%): ' + descStr + '</text>';
       }
       camada.innerHTML = h;
     }

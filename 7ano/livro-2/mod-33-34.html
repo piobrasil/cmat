@@ -78,14 +78,14 @@
               <h2 class="card-title">Produto Igual a +1</h2>
               <p class="text-sec">Dois números racionais não nulos são inversos quando seu produto é +1:</p>
               <div class="formula-box">
-                <div class="m-expr m-expr-md"><span>inverso(−3/5) = −5/3 &nbsp;pois&nbsp; (−3/5)·(−5/3) = +1</span></div>
+                <div class="m-expr m-expr-md"><span>inverso(−<span class="frac"><span class="num">3</span><span class="den">5</span></span>) = −<span class="frac"><span class="num">5</span><span class="den">3</span></span> &nbsp;pois&nbsp; (−<span class="frac"><span class="num">3</span><span class="den">5</span></span>)·(−<span class="frac"><span class="num">5</span><span class="den">3</span></span>) = +1</span></div>
                 <div class="formula-nota">Atenção: o inverso mantém o sinal! Zero não possui inverso.</div>
               </div>
             </div>
             <div class="card">
               <span class="kicker">Regra da Divisão</span>
               <h2 class="card-title">Mantém a 1ª e Multiplica pelo Inverso da 2ª</h2>
-              <p class="text-sec">Para dividir a/b por c/d (com c ≠ 0):</p>
+              <p class="text-sec">Para dividir <span class="frac"><span class="num">a</span><span class="den">b</span></span> por <span class="frac"><span class="num">c</span><span class="den">d</span></span> (com c ≠ 0):</p>
               <div class="formula-box">
                 <div class="m-expr m-expr-md"><span><span class='frac'><span class='num'>a</span><span class='den'>b</span></span> ÷ <span class='frac'><span class='num'>c</span><span class='den'>d</span></span> = <span class='frac'><span class='num'>a</span><span class='den'>b</span></span> · <span class='frac'><span class='num'>d</span><span class='den'>c</span></span></span></div>
                 <div class="formula-nota">Após inverter a segunda fração, use cancelamento e regra de sinais normalmente.</div>
@@ -105,12 +105,12 @@
               </div>
             </div>
             <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
-              Calcule <strong>(−7/8) ÷ (−14/12)</strong> na forma irredutível.
+              Calcule <strong>(−<span class="frac"><span class="num">7</span><span class="den">8</span></span>) ÷ (−<span class="frac"><span class="num">14</span><span class="den">12</span></span>)</strong> na forma irredutível.
             </p>
-            <div id="passo-1" class="passo"><strong>Passo 1 — Trocar a divisão por multiplicação pelo inverso:</strong><br/><span class='m-expr'>(−7/8) · (−12/14)</span>.</div>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Trocar a divisão por multiplicação pelo inverso:</strong><br/><span class='m-expr'>(−<span class="frac"><span class="num">7</span><span class="den">8</span></span>) · (−<span class="frac"><span class="num">12</span><span class="den">14</span></span>)</span>.</div>
             <div id="passo-2" class="passo"><strong>Passo 2 — Definir o sinal:</strong><br/>(−) · (−) = <strong>+</strong>.</div>
-            <div id="passo-3" class="passo"><strong>Passo 3 — Cancelar 7 com 14 (÷7) e 12 com 8 (÷4):</strong><br/><span class='m-expr'>+(1/2) · (3/2) = +3/4</span>.</div>
-            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conclusão:</strong><br/><span class='m-expr m-expr-md' style='color:var(--green);font-weight:700;'>Quociente irredutível: +3/4.</span></div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Cancelar 7 com 14 (÷7) e 12 com 8 (÷4):</strong><br/><span class='m-expr'>+(<span class="frac"><span class="num">1</span><span class="den">2</span></span>) · (<span class="frac"><span class="num">3</span><span class="den">2</span></span>) = +<span class="frac"><span class="num">3</span><span class="den">4</span></span></span>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conclusão:</strong><br/><span class='m-expr m-expr-md' style='color:var(--green);font-weight:700;'>Quociente irredutível: +<span class="frac"><span class="num">3</span><span class="den">4</span></span>.</span></div>
           </div>
         </div>
       </section>
@@ -136,12 +136,12 @@
                   <button type="button" class="btn btn-outline btn-sm btn-cena-r2 ativo" data-op="div">Divisão (÷)</button>
                 </div>
                 <div class="ctrl-group">
-                  <div class="ctrl-header"><span>1ª Fração</span><span class="ctrl-val" id="val-r2-f1">2/3</span></div>
+                  <div class="ctrl-header"><span>1ª Fração</span><span class="ctrl-val" id="val-r2-f1"><span class="frac"><span class="num">2</span><span class="den">3</span></span></span></div>
                   <input type="range" id="rng-r2-n1" min="1" max="5" step="1" value="2" />
                   <input type="range" id="rng-r2-d1" min="2" max="6" step="1" value="3" />
                 </div>
                 <div class="ctrl-group">
-                  <div class="ctrl-header"><span>2ª Fração</span><span class="ctrl-val purple" id="val-r2-f2">3/4</span></div>
+                  <div class="ctrl-header"><span>2ª Fração</span><span class="ctrl-val purple" id="val-r2-f2"><span class="frac"><span class="num">3</span><span class="den">4</span></span></span></div>
                   <input type="range" id="rng-r2-n2" class="range-purple" min="1" max="5" step="1" value="3" />
                   <input type="range" id="rng-r2-d2" class="range-purple" min="2" max="6" step="1" value="4" />
                 </div>

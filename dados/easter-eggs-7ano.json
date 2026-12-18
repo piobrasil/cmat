@@ -129,14 +129,14 @@
       "pilula_titulo": "Sempre existe um racional no meio",
       "pilula_texto": "Entre quaisquer dois números racionais distintos existem infinitos outros números racionais — basta tirar a média aritmética!",
       "desafio": {
-        "pergunta": "Qual número está exatamente na metade entre 1/2 e 1?",
+        "pergunta": "Qual número está exatamente na metade entre <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> e 1?",
         "opcoes": [
-          "3/4",
-          "2/3",
-          "5/6"
+          "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>",
+          "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>",
+          "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>"
         ],
         "correta": 0,
-        "explicacao": "(1/2 + 1) ÷ 2 = (3/2) ÷ 2 = 3/4."
+        "explicacao": "(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> + 1) ÷ 2 = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> ÷ 2 = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>."
       }
     },
     {

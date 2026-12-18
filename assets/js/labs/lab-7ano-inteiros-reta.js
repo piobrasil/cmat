@@ -12,7 +12,7 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Um termômetro marca <strong>−4 °C</strong> pela manhã e sobe <strong>7 °C</strong> à tarde. Qual é a nova temperatura?', opcoes: ['+3 °C', '−11 °C', '+11 °C', '−3 °C'], correta: 0, explicacao: '−4 + 7 = +3 °C.' },
-      { enunciado: 'Qual é o número <strong>oposto (simétrico)</strong> de <strong>−18</strong>?', opcoes: ['+18', '−18', '0', '1/18'], correta: 0, explicacao: 'O oposto de −18 está à mesma distância do zero, do lado positivo: +18.' },
+      { enunciado: 'Qual é o número <strong>oposto (simétrico)</strong> de <strong>−18</strong>?', opcoes: ['+18', '−18', '0', '<span class="frac"><span class="num">1</span><span class="den">18</span></span>'], correta: 0, explicacao: 'O oposto de −18 está à mesma distância do zero, do lado positivo: +18.' },
       { enunciado: 'Quanto vale o <strong>valor absoluto (módulo)</strong> |−27|?', opcoes: ['27', '−27', '0', '72'], correta: 0, explicacao: 'O módulo mede a distância até a origem (0), sempre não negativo: |−27| = 27.' },
       { enunciado: 'Qual das comparações abaixo é <strong>verdadeira</strong>?', opcoes: ['−2 > −9', '−12 > −5', '−3 > 0', '−8 < −15'], correta: 0, explicacao: 'Na reta numérica, −2 está à direita de −9, logo −2 > −9.' }
     ],

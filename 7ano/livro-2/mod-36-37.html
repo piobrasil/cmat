@@ -61,7 +61,7 @@
           <span class="badge badge-muted">2 aulas de 45 min</span>
         </div>
         <h1 class="tela-titulo">Fração de uma quantidade</h1>
-        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Cálculo da parte a partir do todo (a/b de N) e problema inverso: descobrir o todo conhecendo uma fração dele.</p>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Cálculo da parte a partir do todo (<span class="frac"><span class="num">a</span><span class="den">b</span></span> de N) e problema inverso: descobrir o todo conhecendo uma fração dele.</p>
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
           <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
@@ -75,20 +75,20 @@
           <div class="grid-2">
             <div class="card">
               <span class="kicker">Problema Direto</span>
-              <h2 class="card-title">Calcular a/b de um Total N</h2>
+              <h2 class="card-title">Calcular <span class="frac"><span class="num">a</span><span class="den">b</span></span> de um Total N</h2>
               <p class="text-sec">Dividimos o total N em b partes iguais e tomamos a dessas partes:</p>
               <div class="formula-box">
-                <div class="m-expr m-expr-md"><span>(a/b) de N = (N ÷ b) · a</span></div>
-                <div class="formula-nota">Exemplo: 3/5 de 45 = (45 ÷ 5) · 3 = 9 · 3 = 27.</div>
+                <div class="m-expr m-expr-md"><span>(<span class="frac"><span class="num">a</span><span class="den">b</span></span>) de N = (N ÷ b) · a</span></div>
+                <div class="formula-nota">Exemplo: <span class="frac"><span class="num">3</span><span class="den">5</span></span> de 45 = (45 ÷ 5) · 3 = 9 · 3 = 27.</div>
               </div>
             </div>
             <div class="card">
               <span class="kicker">Problema Inverso</span>
               <h2 class="card-title">Descobrir o Total Conhecendo a Parte</h2>
-              <p class="text-sec">Se a/b do total vale P, primeiro encontramos 1 parte (P ÷ a) e depois multiplicamos por b:</p>
+              <p class="text-sec">Se <span class="frac"><span class="num">a</span><span class="den">b</span></span> do total vale P, primeiro encontramos 1 parte (P ÷ a) e depois multiplicamos por b:</p>
               <div class="formula-box">
-                <div class="m-expr m-expr-md"><span>Total = (P ÷ a) · b = P ÷ (a/b)</span></div>
-                <div class="formula-nota">Exemplo: se 2/5 valem 18, então 1/5 vale 9 e o total (5/5) vale 45.</div>
+                <div class="m-expr m-expr-md"><span>Total = (P ÷ a) · b = P ÷ (<span class="frac"><span class="num">a</span><span class="den">b</span></span>)</span></div>
+                <div class="formula-nota">Exemplo: se <span class="frac"><span class="num">2</span><span class="den">5</span></span> valem 18, então <span class="frac"><span class="num">1</span><span class="den">5</span></span> vale 9 e o total (<span class="frac"><span class="num">5</span><span class="den">5</span></span>) vale 45.</div>
               </div>
             </div>
           </div>
@@ -105,11 +105,11 @@
               </div>
             </div>
             <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
-              Em uma corrida, quando um atleta percorreu <strong>3/7</strong> do trajeto, havia completado <strong>15 km</strong>. Qual é a distância total da prova?
+              Em uma corrida, quando um atleta percorreu <strong><span class="frac"><span class="num">3</span><span class="den">7</span></span></strong> do trajeto, havia completado <strong>15 km</strong>. Qual é a distância total da prova?
             </p>
-            <div id="passo-1" class="passo"><strong>Passo 1 — Descobrir quanto vale 1/7 do trajeto:</strong><br/>Se 3 partes valem 15 km, então 1 parte vale <span class='m-expr'>15 ÷ 3 = 5 km</span>.</div>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Descobrir quanto vale <span class="frac"><span class="num">1</span><span class="den">7</span></span> do trajeto:</strong><br/>Se 3 partes valem 15 km, então 1 parte vale <span class='m-expr'>15 ÷ 3 = 5 km</span>.</div>
             <div id="passo-2" class="passo"><strong>Passo 2 — Calcular o total (7 partes):</strong><br/><span class='m-expr'>7 · 5 km = 35 km</span>.</div>
-            <div id="passo-3" class="passo"><strong>Passo 3 — Conferir:</strong><br/><span class='m-expr'>3/7 de 35 = (35 ÷ 7) · 3 = 5 · 3 = 15 km</span> (conferido!).</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Conferir:</strong><br/><span class='m-expr'><span class="frac"><span class="num">3</span><span class="den">7</span></span> de 35 = (35 ÷ 7) · 3 = 5 · 3 = 15 km</span> (conferido!).</div>
             <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conclusão:</strong><br/><span class='m-expr m-expr-md' style='color:var(--green);font-weight:700;'>Distância total da prova: 35 km.</span></div>
           </div>
         </div>
@@ -120,7 +120,7 @@
         <div class="card">
           <span class="kicker">Laboratório Interativo • Livro 2 • Diversidade em foco • Matemática • Módulos 36 e 37</span>
           <h2 class="card-title">Barras de Fração de Quantidade</h2>
-          <p class="text-sec" style="margin-bottom:1rem;">Visualize o inteiro dividido em b blocos iguais e veja quantas unidades correspondem a a/b.</p>
+          <p class="text-sec" style="margin-bottom:1rem;">Visualize o inteiro dividido em b blocos iguais e veja quantas unidades correspondem a <span class="frac"><span class="num">a</span><span class="den">b</span></span>.</p>
 
           <div class="lab-split">
             <div>

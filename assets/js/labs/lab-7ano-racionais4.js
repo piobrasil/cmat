@@ -9,22 +9,64 @@
   var iniciado = false;
   var desafioMontado = false;
 
+  function f(n, d) {
+    var s = String(n);
+    var sinal = '';
+    if (s.charAt(0) === '−' || s.charAt(0) === '-' || s.charAt(0) === '+') {
+      sinal = s.charAt(0) === '-' ? '−' : s.charAt(0);
+      s = s.slice(1);
+    }
+    return sinal + '<span class="frac"><span class="num">' + s + '</span><span class="den">' + d + '</span></span>';
+  }
+
+  function rad(inner) {
+    return '<span class="rad"><span class="rad-val">' + inner + '</span></span>';
+  }
+
+  function svgFrac(cx, cy, num, den, opts) {
+    opts = opts || {};
+    var fs = opts.size || 14;
+    var cor = opts.color || '#1e3a8a';
+    var nStr = String(num), dStr = String(den);
+    var w = Math.max(nStr.length, dStr.length) * (fs * 0.62) + 8;
+    var out = '';
+    out += '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + nStr + '</text>';
+    out += '<line x1="' + (cx - w / 2) + '" y1="' + cy + '" x2="' + (cx + w / 2) + '" y2="' + cy + '" stroke="' + cor + '" stroke-width="1.5"/>';
+    out += '<text x="' + cx + '" y="' + (cy + fs * 0.92) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + dStr + '</text>';
+    return out;
+  }
+
+  function svgRadFrac(cx, cy, num, den, opts) {
+    opts = opts || {};
+    var fs = opts.size || 13.5;
+    var cor = opts.color || '#1e3a8a';
+    var w = Math.max(String(num).length, String(den).length) * (fs * 0.62) + 10;
+    var left = cx - w / 2 - 4;
+    var right = cx + w / 2 + 4;
+    var top = cy - fs - 4;
+    var bot = cy + fs + 1;
+    var out = '';
+    out += '<polyline points="' + (left - 12) + ',' + (cy + 1) + ' ' + (left - 8) + ',' + (cy - 1) + ' ' + (left - 4) + ',' + bot + ' ' + left + ',' + top + ' ' + right + ',' + top + '" fill="none" stroke="' + cor + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    out += svgFrac(cx, cy, num, den, { size: fs, color: cor });
+    return out;
+  }
+
   var BANCO = {
     nivel1: [
-      { enunciado: 'Escreva <strong>45 000</strong> em notação científica:', opcoes: ['4,5 · 10⁴', '45 · 10³', '0,45 · 10⁵', '4,5 · 10⁻⁴'], correta: 0, explicacao: 'A mantissa deve satisfazer 1 ≤ a < 10: 4,5 · 10⁴.' },
-      { enunciado: 'Escreva <strong>0,0032</strong> em notação científica:', opcoes: ['3,2 · 10⁻³', '32 · 10⁻⁴', '3,2 · 10³', '0,32 · 10⁻²'], correta: 0, explicacao: 'A vírgula desloca 3 casas à direita: 3,2 · 10⁻³.' },
-      { enunciado: 'Calcule <strong>√(9/25)</strong>:', opcoes: ['3/5', '9/5', '3/25', '1/5'], correta: 0, explicacao: '√9 / √25 = 3/5.' },
-      { enunciado: 'Quanto vale <strong>√0,16</strong>?', opcoes: ['0,4', '0,04', '0,8', '4'], correta: 0, explicacao: '√(16/100) = 4/10 = 0,4.' }
+      { enunciado: 'Escreva <strong>45 000</strong> em notação científica:', opcoes: ['4,5 · 10<sup>4</sup>', '45 · 10<sup>3</sup>', '0,45 · 10<sup>5</sup>', '4,5 · 10<sup>−4</sup>'], correta: 0, explicacao: 'A mantissa deve satisfazer 1 ≤ a &lt; 10: 4,5 · 10<sup>4</sup>.' },
+      { enunciado: 'Escreva <strong>0,0032</strong> em notação científica:', opcoes: ['3,2 · 10<sup>−3</sup>', '32 · 10<sup>−4</sup>', '3,2 · 10<sup>3</sup>', '0,32 · 10<sup>−2</sup>'], correta: 0, explicacao: 'A vírgula desloca 3 casas à direita: 3,2 · 10<sup>−3</sup>.' },
+      { enunciado: 'Calcule <strong>' + rad(f(9, 25)) + '</strong>:', opcoes: [f(3, 5), f(9, 5), f(3, 25), f(1, 5)], correta: 0, explicacao: f(rad(9), rad(25)) + ' = ' + f(3, 5) + '.' },
+      { enunciado: 'Quanto vale <strong>' + rad('0,16') + '</strong>?', opcoes: ['0,4', '0,04', '0,8', '4'], correta: 0, explicacao: rad(f(16, 100)) + ' = ' + f(4, 10) + ' = 0,4.' }
     ],
     nivel2: [
-      { enunciado: 'Qual número decimal corresponde a <strong>7,1 · 10⁻⁴</strong>?', opcoes: ['0,00071', '0,0071', '71 000', '0,000071'], correta: 0, explicacao: 'Deslocando a vírgula 4 casas à esquerda: 0,00071.' },
-      { enunciado: 'Calcule <strong>√(49/64) − 1/8</strong>:', opcoes: ['3/4', '5/8', '1', '1/2'], correta: 0, explicacao: '7/8 − 1/8 = 6/8 = 3/4.' },
-      { enunciado: 'A distância Terra–Sol é cerca de <strong>150 000 000 km</strong>. Em notação científica:', opcoes: ['1,5 · 10⁸ km', '15 · 10⁷ km', '1,5 · 10⁷ km', '1,5 · 10⁹ km'], correta: 0, explicacao: '8 casas à esquerda: 1,5 · 10⁸ km.' },
-      { enunciado: 'Calcule <strong>√0,0081</strong>:', opcoes: ['0,09', '0,9', '0,009', '0,81'], correta: 0, explicacao: '√(81/10000) = 9/100 = 0,09.' }
+      { enunciado: 'Qual número decimal corresponde a <strong>7,1 · 10<sup>−4</sup></strong>?', opcoes: ['0,00071', '0,0071', '71 000', '0,000071'], correta: 0, explicacao: 'Deslocando a vírgula 4 casas à esquerda: 0,00071.' },
+      { enunciado: 'Calcule <strong>' + rad(f(49, 64)) + ' − ' + f(1, 8) + '</strong>:', opcoes: [f(3, 4), f(5, 8), '1', f(1, 2)], correta: 0, explicacao: f(7, 8) + ' − ' + f(1, 8) + ' = ' + f(6, 8) + ' = ' + f(3, 4) + '.' },
+      { enunciado: 'A distância Terra–Sol é cerca de <strong>150 000 000 km</strong>. Em notação científica:', opcoes: ['1,5 · 10<sup>8</sup> km', '15 · 10<sup>7</sup> km', '1,5 · 10<sup>7</sup> km', '1,5 · 10<sup>9</sup> km'], correta: 0, explicacao: '8 casas à esquerda: 1,5 · 10<sup>8</sup> km.' },
+      { enunciado: 'Calcule <strong>' + rad('0,0081') + '</strong>:', opcoes: ['0,09', '0,9', '0,009', '0,81'], correta: 0, explicacao: rad(f(81, 10000)) + ' = ' + f(9, 100) + ' = 0,09.' }
     ],
     nivel3: [
-      { enunciado: 'Calcule <strong>(1/2)² + √(9/16) − 2⁻¹</strong>:', opcoes: ['1/2', '1', '3/4', '1/4'], correta: 0, explicacao: '1/4 + 3/4 − 1/2 = 1 − 1/2 = 1/2.' },
-      { enunciado: 'Multiplique em notação científica: <strong>(2 · 10⁵) · (4 · 10⁻²)</strong>:', opcoes: ['8 · 10³', '8 · 10⁻⁷', '6 · 10³', '8 · 10⁷'], correta: 0, explicacao: '(2·4)·10^(5−2) = 8 · 10³.' }
+      { enunciado: 'Calcule <strong>(' + f(1, 2) + ')<sup>2</sup> + ' + rad(f(9, 16)) + ' − 2<sup>−1</sup></strong>:', opcoes: [f(1, 2), '1', f(3, 4), f(1, 4)], correta: 0, explicacao: f(1, 4) + ' + ' + f(3, 4) + ' − ' + f(1, 2) + ' = 1 − ' + f(1, 2) + ' = ' + f(1, 2) + '.' },
+      { enunciado: 'Multiplique em notação científica: <strong>(2 · 10<sup>5</sup>) · (4 · 10<sup>−2</sup>)</strong>:', opcoes: ['8 · 10<sup>3</sup>', '8 · 10<sup>−7</sup>', '6 · 10<sup>3</sup>', '8 · 10<sup>7</sup>'], correta: 0, explicacao: '(2 · 4) · 10<sup>5−2</sup> = 8 · 10<sup>3</sup>.' }
     ]
   };
 
@@ -55,18 +97,21 @@
       var h = '';
 
       if (modoCena === 'raizq') {
-        // Quadrado fracionário: Área = a²/b² -> Lado = a/b (Mód. 43-44)
         var a = Math.max(1, Math.min(9, Math.round(m)));
         var b = Math.max(a + 1, Math.min(10, Math.abs(e) || 5));
         valM.textContent = String(a);
         valE.textContent = String(b);
 
-        elTel1.innerHTML = '<strong>Raiz da fração:</strong> √(' + (a * a) + '/' + (b * b) + ') = <strong style="color:#16a34a;">' + a + '/' + b + '</strong>';
-        elTel2.innerHTML = '<strong>Verificação:</strong> (' + a + '/' + b + ')² = ' + (a * a) + '/' + (b * b);
-        elTel3.innerHTML = '<strong>Raiz decimal equivalente:</strong> √(' + ((a * a) / (b * b)).toFixed(4).replace('.', ',') + ') ≈ ' + (a / b).toFixed(3).replace('.', ',');
+        elTel1.innerHTML = '<strong>Raiz da fração:</strong> ' + rad(f(a * a, b * b)) + ' = <strong style="color:#16a34a;">' + f(a, b) + '</strong>';
+        elTel2.innerHTML = '<strong>Verificação:</strong> (' + f(a, b) + ')<sup>2</sup> = ' + f(a * a, b * b);
+        elTel3.innerHTML = '<strong>Raiz decimal equivalente:</strong> ' + rad(((a * a) / (b * b)).toFixed(4).replace('.', ',')) + ' ≈ ' + (a / b).toFixed(3).replace('.', ',');
 
-        h += '<text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">QUADRADO FRACIONÁRIO: √(' + (a * a) + '/' + (b * b) + ') = ' + a + '/' + b + '</text>';
-        var side = 180, sx = 130, sy = 48;
+        h += '<text x="150" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#1e3a8a">QUADRADO FRACIONÁRIO:</text>';
+        h += svgRadFrac(198, 30, a * a, b * b, { size: 13, color: '#1e3a8a' });
+        h += '<text x="238" y="35" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">=</text>';
+        h += svgFrac(268, 30, a, b, { size: 13.5, color: '#15803d' });
+
+        var side = 166, sx = 137, sy = 58;
         var cell = side / b;
         for (var r = 0; r < b; r++) {
           for (var c = 0; c < b; c++) {
@@ -74,45 +119,68 @@
             h += '<rect x="' + (sx + c * cell) + '" y="' + (sy + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="' + (inSq ? '#22c55e' : '#f1f5f9') + '" stroke="#475569" stroke-width="1"/>';
           }
         }
-        h += '<text x="220" y="254" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">Área verde = ' + (a * a) + '/' + (b * b) + ' da unidade • Lado = ' + a + '/' + b + '</text>';
+        h += '<text x="148" y="255" text-anchor="end" font-size="11.5" font-weight="800" fill="#15803d">Área verde =</text>';
+        h += svgFrac(176, 250, a * a, b * b, { size: 12, color: '#15803d' });
+        h += '<text x="242" y="255" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">• Lado =</text>';
+        h += svgFrac(292, 250, a, b, { size: 12, color: '#15803d' });
       } else if (modoCena === 'exprq') {
-        // Avaliador passo a passo de expressão racional (Mód. 45)
         var k = Math.max(2, Math.min(6, Math.round(m)));
         valM.textContent = String(k);
-        valE.textContent = '1/' + k;
-        var quad = '1/' + (k * k);
+        valE.innerHTML = f(1, k);
         var inv = k;
-        elTel1.innerHTML = '<strong>Expressão:</strong> (1/' + k + ')⁻¹ + √(1/' + (k * k) + ') − 1/' + k;
-        elTel2.innerHTML = '<strong>1º Potência negativa e Raiz:</strong> ' + inv + ' + 1/' + k + ' − 1/' + k;
+        elTel1.innerHTML = '<strong>Expressão:</strong> (' + f(1, k) + ')<sup>−1</sup> + ' + rad(f(1, k * k)) + ' − ' + f(1, k);
+        elTel2.innerHTML = '<strong>1º Potência negativa e Raiz:</strong> ' + inv + ' + ' + f(1, k) + ' − ' + f(1, k);
         elTel3.innerHTML = '<strong>2º Cancelamento:</strong> <strong style="color:#16a34a;">= ' + inv + '</strong>';
 
-        var steps = [
-          { lbl: 'EXPRESSÃO INICIAL', txt: '(1/' + k + ')⁻¹  +  √(1/' + (k * k) + ')  −  1/' + k, bg: '#eff6ff', bd: '#2563eb', fg: '#1e3a8a' },
-          { lbl: '1º EXPOENTE NEGATIVO (INVERTE)', txt: k + '  +  √(1/' + (k * k) + ')  −  1/' + k, bg: '#f3e8ff', bd: '#7c3aed', fg: '#5b21b6' },
-          { lbl: '2º RADICIAÇÃO', txt: k + '  +  1/' + k + '  −  1/' + k, bg: '#fef3c7', bd: '#d97706', fg: '#92400e' },
-          { lbl: '3º RESULTADO FINAL (OPOSTOS SE ANULAM)', txt: '= ' + inv, bg: '#dcfce7', bd: '#16a34a', fg: '#15803d' }
-        ];
-        steps.forEach(function (st, idx) {
-          var y = 26 + idx * 62;
-          h += '<rect x="28" y="' + y + '" width="384" height="50" rx="10" fill="' + st.bg + '" stroke="' + st.bd + '" stroke-width="1.6"/>';
-          h += '<text x="42" y="' + (y + 16) + '" font-size="9" font-weight="800" fill="' + st.fg + '">' + st.lbl + '</text>';
-          h += '<text x="220" y="' + (y + 38) + '" text-anchor="middle" font-size="15.5" font-weight="800" fill="' + st.fg + '">' + st.txt + '</text>';
-        });
+        // Passo 1
+        h += '<rect x="24" y="16" width="392" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>';
+        h += '<text x="38" y="30" font-size="8.5" font-weight="800" fill="#1e3a8a">EXPRESSÃO INICIAL</text>';
+        h += '<text x="112" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#1e3a8a">(</text>';
+        h += svgFrac(128, 46, 1, k, { size: 12, color: '#1e3a8a' });
+        h += '<text x="144" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#1e3a8a">)</text>';
+        h += '<text x="152" y="38" font-family="Georgia,serif" font-size="10.5" font-weight="800" fill="#1e3a8a">−1</text>';
+        h += '<text x="180" y="51" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">+</text>';
+        h += svgRadFrac(224, 46, 1, k * k, { size: 12, color: '#1e3a8a' });
+        h += '<text x="266" y="51" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">−</text>';
+        h += svgFrac(296, 46, 1, k, { size: 12, color: '#1e3a8a' });
+
+        // Passo 2
+        h += '<rect x="24" y="82" width="392" height="58" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>';
+        h += '<text x="38" y="96" font-size="8.5" font-weight="800" fill="#5b21b6">1º EXPOENTE NEGATIVO (INVERTE)</text>';
+        h += '<text x="146" y="119" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="800" fill="#5b21b6">' + k + '</text>';
+        h += '<text x="174" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#5b21b6">+</text>';
+        h += svgRadFrac(218, 113, 1, k * k, { size: 12, color: '#5b21b6' });
+        h += '<text x="260" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#5b21b6">−</text>';
+        h += svgFrac(290, 113, 1, k, { size: 12, color: '#5b21b6' });
+
+        // Passo 3
+        h += '<rect x="24" y="148" width="392" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>';
+        h += '<text x="38" y="162" font-size="8.5" font-weight="800" fill="#92400e">2º RADICIAÇÃO</text>';
+        h += '<text x="154" y="184" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="800" fill="#92400e">' + k + '</text>';
+        h += '<text x="182" y="183" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">+</text>';
+        h += svgFrac(214, 179, 1, k, { size: 12, color: '#92400e' });
+        h += '<text x="246" y="183" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">−</text>';
+        h += svgFrac(278, 179, 1, k, { size: 12, color: '#92400e' });
+
+        // Passo 4
+        h += '<rect x="24" y="214" width="392" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>';
+        h += '<text x="38" y="229" font-size="8.5" font-weight="800" fill="#15803d">3º RESULTADO FINAL (OPOSTOS SE ANULAM)</text>';
+        h += '<text x="220" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="800" fill="#15803d">= ' + inv + '</text>';
       } else {
-        // Notação científica (Mód. 41-42)
         var mStr = m.toFixed(1).replace('.', ',');
+        var eStr = String(e).replace('-', '−');
         valM.textContent = mStr;
-        valE.textContent = String(e);
+        valE.textContent = eStr;
         var val = m * Math.pow(10, e);
         var decStr = e >= 0 ? Math.round(val).toLocaleString('pt-BR') : val.toFixed(Math.abs(e) + 1).replace('.', ',');
 
-        elTel1.innerHTML = '<strong>Notação científica:</strong> <strong style="color:#1d4ed8;">' + mStr + ' · 10<sup>' + e + '</sup></strong>';
+        elTel1.innerHTML = '<strong>Notação científica:</strong> <strong style="color:#1d4ed8;">' + mStr + ' · 10<sup>' + eStr + '</sup></strong>';
         elTel2.innerHTML = '<strong>Forma decimal usual:</strong> <strong style="color:#16a34a;">' + decStr + '</strong>';
         elTel3.innerHTML = '<strong>Deslocamento da vírgula:</strong> ' + (e === 0 ? '0 casas' : (e > 0 ? (e + ' casas para a direita') : (Math.abs(e) + ' casas para a esquerda')));
 
         h += '<rect x="34" y="30" width="372" height="84" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>';
-        h += '<text x="220" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">NOTAÇÃO CIENTÍFICA (1 ≤ a &lt; 10)</text>';
-        h += '<text x="220" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">' + mStr + ' · 10^' + (e < 0 ? ('(' + e + ')') : e) + '</text>';
+        h += '<text x="220" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">NOTAÇÃO CIENTÍFICA (1 ≤ a &lt; 10)</text>';
+        h += '<text x="220" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="800" fill="#0f172a">' + mStr + ' · 10<tspan dy="-11" font-size="17">' + eStr + '</tspan></text>';
         h += '<rect x="34" y="138" width="372" height="108" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>';
         h += '<text x="220" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">ESCRITA DECIMAL EQUIVALENTE</text>';
         h += '<text x="220" y="206" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">' + decStr + '</text>';
@@ -137,7 +205,7 @@
         if (pDes) pDes.style.display = (modo === 'desafio') ? '' : 'none';
         if (modo === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
           desafioMontado = true;
-          window.CMAT_DESAFIO.montar({ containerId: 'lab-desafio-box', top5Id: 'lab-top5-box', jogoId: 'lab-7ano-racionais4-' + modoCena, titulo: 'Desafio: Cap. 9', banco: BANCO });
+          window.CMAT_DESAFIO.montar({ containerId: 'lab-desafio-box', top5Id: 'lab-top5-box', jogoId: 'lab-7ano-racionais4-' + modoCena, titulo: 'Desafio: Notação Científica e Raízes em ℚ', banco: BANCO });
         }
       });
     });

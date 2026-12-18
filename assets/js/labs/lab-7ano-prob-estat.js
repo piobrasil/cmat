@@ -7,16 +7,23 @@
   'use strict';
 
   var iniciado = false, desafioMontado = false;
+  function f(n, d) { return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+  function svgFrac(cx, cy, num, den, fs, cor) {
+    var w = Math.max(String(num).length, String(den).length) * (fs * 0.62) + 8;
+    return '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + num + '</text>' +
+      '<line x1="' + (cx - w / 2) + '" y1="' + cy + '" x2="' + (cx + w / 2) + '" y2="' + cy + '" stroke="' + cor + '" stroke-width="1.5"/>' +
+      '<text x="' + cx + '" y="' + (cy + fs * 0.92) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + den + '</text>';
+  }
   var BANCO = {
     nivel1: [
-      { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: ['1/2 (50%)', '1/3', '1/6', '2/3'], correta: 0, explicacao: '3 faces pares {2,4,6} em 6 possíveis = 3/6 = 1/2 = 50%.' },
+      { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: [f(1, 2) + ' (50%)', f(1, 3), f(1, 6), f(2, 3)], correta: 0, explicacao: '3 faces pares {2, 4, 6} em 6 possíveis = ' + f(3, 6) + ' = ' + f(1, 2) + ' = 50%.' },
       { enunciado: 'Qual é a <strong>média aritmética</strong> das notas <strong>6, 8 e 10</strong>?', opcoes: ['8', '7', '9', '24'], correta: 0, explicacao: '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.' },
       { enunciado: 'No conjunto <strong>{4, 7, 7, 9, 12}</strong>, qual é a <strong>moda</strong>?', opcoes: ['7', '9', '12', '4'], correta: 0, explicacao: 'Moda é o valor que mais se repete: 7.' },
       { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto ordenado <strong>{2, 5, 8, 14, 20}</strong>?', opcoes: ['8', '9,8', '14', '5'], correta: 0, explicacao: 'O termo central da lista ordenada de 5 elementos é o 3º: 8.' },
-      { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (3/10)', '70%', '3/7', '1/3'], correta: 0, explicacao: '3 favoráveis em 10 totais = 3/10 = 30%.' },
+      { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (' + f(3, 10) + ')', '70%', f(3, 7), f(1, 3)], correta: 0, explicacao: '3 favoráveis em 10 totais = ' + f(3, 10) + ' = 30%.' },
       { enunciado: 'Em um gráfico de setores, um setor de <strong>25%</strong> corresponde a qual ângulo central?', opcoes: ['90°', '45°', '180°', '60°'], correta: 0, explicacao: '25% de 360° = 360° ÷ 4 = 90°.' },
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' }
     ],
@@ -47,10 +54,10 @@
         var tot = v1 + v2 + v3;
         var p1 = (v1 / tot * 100).toFixed(1).replace('.', ',');
         elTel1.innerHTML = '<strong>Espaço amostral (total de bolas):</strong> ' + tot;
-        elTel2.innerHTML = '<strong>P(Azul) =</strong> ' + v1 + '/' + tot + ' = <strong style="color:#2563eb;">' + p1 + '%</strong>';
-        elTel3.innerHTML = '<strong>P(Verde) =</strong> ' + v2 + '/' + tot + ' • <strong>P(Roxa) =</strong> ' + v3 + '/' + tot;
+        elTel2.innerHTML = '<strong>P(Azul) =</strong> ' + f(v1, tot) + ' = <strong style="color:#2563eb;">' + p1 + '%</strong>';
+        elTel3.innerHTML = '<strong>P(Verde) =</strong> ' + f(v2, tot) + ' • <strong>P(Roxa) =</strong> ' + f(v3, tot);
 
-        var cx = 148, cy = 148, R = 92;
+        var cx = 142, cy = 148, R = 90;
         var a0 = -Math.PI / 2, a1 = a0 + (v1 / tot) * 2 * Math.PI, a2 = a1 + (v2 / tot) * 2 * Math.PI, a3 = a0 + 2 * Math.PI;
         function arc(x, y, r, s, e) {
           var l = (e - s) > Math.PI ? 1 : 0;
@@ -59,9 +66,13 @@
         h += '<path d="' + arc(cx, cy, R, a0, a1) + '" fill="#2563eb" stroke="#fff" stroke-width="2"/>';
         h += '<path d="' + arc(cx, cy, R, a1, a2) + '" fill="#16a34a" stroke="#fff" stroke-width="2"/>';
         h += '<path d="' + arc(cx, cy, R, a2, a3) + '" fill="#7c3aed" stroke="#fff" stroke-width="2"/>';
-        h += '<text x="330" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">Azul: ' + v1 + '/' + tot + ' (' + p1 + '%)</text>';
-        h += '<text x="330" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a">Verde: ' + v2 + '/' + tot + '</text>';
-        h += '<text x="330" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#7c3aed">Roxa: ' + v3 + '/' + tot + '</text>';
+        h += '<text x="294" y="102" text-anchor="end" font-size="12.5" font-weight="800" fill="#2563eb">Azul:</text>';
+        h += svgFrac(320, 96, v1, tot, 12.5, '#2563eb');
+        h += '<text x="342" y="102" font-size="11.5" font-weight="700" fill="#2563eb">(' + p1 + '%)</text>';
+        h += '<text x="294" y="152" text-anchor="end" font-size="12.5" font-weight="800" fill="#16a34a">Verde:</text>';
+        h += svgFrac(320, 146, v2, tot, 12.5, '#16a34a');
+        h += '<text x="294" y="202" text-anchor="end" font-size="12.5" font-weight="800" fill="#7c3aed">Roxa:</text>';
+        h += svgFrac(320, 196, v3, tot, 12.5, '#7c3aed');
       } else if (modo === 'linhas') {
         var pts = [v1, v2, v3, Math.round((v1 + v3) / 2)];
         elTel1.innerHTML = '<strong>Série temporal:</strong> ' + pts.join(' → ');

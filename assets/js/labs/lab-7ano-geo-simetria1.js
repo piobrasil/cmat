@@ -24,7 +24,7 @@
     ],
     nivel3: [
       { enunciado: 'Ao ampliar um quadrado de lado 3 multiplicando suas coordenadas por <strong>k = 3</strong>, sua área fica multiplicada por:', opcoes: ['9 (pois k² = 3²)', '3', '6', '12'], correta: 0, explicacao: 'O lado passa de 3 para 9, logo a área passa de 9 para 81 (9 vezes maior).' },
-      { enunciado: 'Qual transformação leva o triângulo de vértices (1,2), (3,2), (2,4) nos vértices (2,4), (6,4), (4,8)?', opcoes: ['Ampliação por k = 2', 'Reflexão no eixo x', 'Simetria na origem', 'Redução por k = 1/2'], correta: 0, explicacao: 'Todas as coordenadas foram multiplicadas por 2.' }
+      { enunciado: 'Qual transformação leva o triângulo de vértices (1,2), (3,2), (2,4) nos vértices (2,4), (6,4), (4,8)?', opcoes: ['Ampliação por k = 2', 'Reflexão no eixo x', 'Simetria na origem', 'Redução por k = <span class="frac"><span class="num">1</span><span class="den">2</span></span>'], correta: 0, explicacao: 'Todas as coordenadas foram multiplicadas por 2.' }
     ]
   };
 

@@ -6,6 +6,19 @@
 (function () {
   'use strict';
 
+  function f(n, d) {
+    var s = String(n);
+    var sinal = '';
+    if (s.charAt(0) === '−' || s.charAt(0) === '-' || s.charAt(0) === '+') {
+      sinal = s.charAt(0) === '-' ? '−' : s.charAt(0);
+      s = s.slice(1);
+    }
+    return sinal + '<span class="frac"><span class="num">' + s + '</span><span class="den">' + d + '</span></span>';
+  }
+  function rad(inner) {
+    return '<span class="rad"><span class="rad-val">' + inner + '</span></span>';
+  }
+
   var NOMES_SORTEIO = [
     'Lucas', 'Sofia', 'Cauã', 'Duda', 'Heitor', 'Lívia', 'Bento', 'Yasmin',
     'Gael', 'Clara', 'Vitor', 'Manu', 'Ravi', 'Nina', 'Pedro', 'Helena'
@@ -140,43 +153,43 @@
     duelo: [
       {
         tema: 'Soma de Racionais (Cap. 6)',
-        falaVilao: '“Junte meus dois fragmentos de vidro: (−3/4) + (+5/6)!”',
-        enunciado: 'Calcule <strong>(−3/4) + (+5/6)</strong> na forma irredutível:',
-        opcoes: ['+1/12', '−1/12', '+2/10', '+19/12'],
+        falaVilao: '“Junte meus dois fragmentos de vidro: (' + f('−3', 4) + ') + (' + f('+5', 6) + ')!”',
+        enunciado: 'Calcule <strong>(' + f('−3', 4) + ') + (' + f('+5', 6) + ')</strong> na forma irredutível:',
+        opcoes: [f('+1', 12), f('−1', 12), f('+2', 10), f('+19', 12)],
         correta: 0,
-        dica: 'MMC(4, 6) = 12 ⇒ −9/12 + 10/12 = +1/12.'
+        dica: 'MMC(4, 6) = 12 ⇒ ' + f('−9', 12) + ' + ' + f(10, 12) + ' = ' + f('+1', 12) + '.'
       },
       {
         tema: 'Divisão de Racionais (Cap. 7)',
-        falaVilao: '“Vou inverter seus sentidos com (−4/5) ÷ (+8/15)!”',
-        enunciado: 'Calcule <strong>(−4/5) ÷ (+8/15)</strong> na forma irredutível:',
-        opcoes: ['−3/2', '+3/2', '−32/75', '−2/3'],
+        falaVilao: '“Vou inverter seus sentidos com (' + f('−4', 5) + ') ÷ (' + f('+8', 15) + ')!”',
+        enunciado: 'Calcule <strong>(' + f('−4', 5) + ') ÷ (' + f('+8', 15) + ')</strong> na forma irredutível:',
+        opcoes: [f('−3', 2), f('+3', 2), f('−32', 75), f('−2', 3)],
         correta: 0,
-        dica: '(−4/5) · (15/8) = −60/40 = −3/2.'
+        dica: '(' + f('−4', 5) + ') · ' + f(15, 8) + ' = ' + f('−60', 40) + ' = ' + f('−3', 2) + '.'
       },
       {
         tema: 'Expoente Negativo (Cap. 8)',
-        falaVilao: '“Gire o espelho ao contrário: quanto vale (2/3)⁻²?”',
-        enunciado: 'Qual é o valor de <strong>(2/3)<sup>−2</sup></strong>?',
-        opcoes: ['9/4', '−9/4', '4/9', '−4/9'],
+        falaVilao: '“Gire o espelho ao contrário: quanto vale (' + f(2, 3) + ')<sup>−2</sup>?”',
+        enunciado: 'Qual é o valor de <strong>(' + f(2, 3) + ')<sup>−2</sup></strong>?',
+        opcoes: [f(9, 4), f('−9', 4), f(4, 9), f('−4', 9)],
         correta: 0,
-        dica: 'Expoente negativo inverte a base sem trocar o sinal: (3/2)² = 9/4.'
+        dica: 'Expoente negativo inverte a base sem trocar o sinal: (' + f(3, 2) + ')<sup>2</sup> = ' + f(9, 4) + '.'
       },
       {
         tema: 'Notação Científica (Cap. 9)',
         falaVilao: '“A espessura do meu espelho mágico é 0,00048 m. Escreva em notação científica!”',
         enunciado: 'Como escrevemos <strong>0,00048</strong> em notação científica?',
-        opcoes: ['4,8 · 10⁻⁴', '48 · 10⁻⁵', '4,8 · 10⁴', '0,48 · 10⁻³'],
+        opcoes: ['4,8 · 10<sup>−4</sup>', '48 · 10<sup>−5</sup>', '4,8 · 10<sup>4</sup>', '0,48 · 10<sup>−3</sup>'],
         correta: 0,
-        dica: 'Deslocando 4 casas para a direita: 4,8 · 10⁻⁴.'
+        dica: 'Deslocando 4 casas para a direita: 4,8 · 10<sup>−4</sup>.'
       },
       {
         tema: 'Radiciação em ℚ (Cap. 9)',
-        falaVilao: '“Último reflexo! Calcule √(25/36) + √0,04 se for capaz!”',
-        enunciado: 'Calcule <strong>√(25/36) + 1/6</strong>:',
-        opcoes: ['1', '6/36', '26/36', '2/3'],
+        falaVilao: '“Último reflexo! Calcule ' + rad(f(25, 36)) + ' + ' + f(1, 6) + ' se for capaz!”',
+        enunciado: 'Calcule <strong>' + rad(f(25, 36)) + ' + ' + f(1, 6) + '</strong>:',
+        opcoes: ['1', f(6, 36), f(26, 36), f(2, 3)],
         correta: 0,
-        dica: '√(25/36) = 5/6; somando 1/6 obtemos 6/6 = 1.'
+        dica: rad(f(25, 36)) + ' = ' + f(5, 6) + '; somando ' + f(1, 6) + ' obtemos ' + f(6, 6) + ' = 1.'
       }
     ],
     cenasVitoria: [
@@ -344,8 +357,8 @@
     duelo: [
       {
         tema: 'Proporções (Cap. 15)',
-        falaVilao: '“Se 3 caixas custam R$ 24, na proporção 3/24 = 7/x quanto vou cobrar por 7 caixas?”',
-        enunciado: 'Determine <strong>x</strong> na proporção <strong>3 / 24 = 7 / x</strong>:',
+        falaVilao: '“Se 3 caixas custam R$ 24, na proporção ' + f(3, 24) + ' = ' + f(7, 'x') + ' quanto vou cobrar por 7 caixas?”',
+        enunciado: 'Determine <strong>x</strong> na proporção <strong>' + f(3, 24) + ' = ' + f(7, 'x') + '</strong>:',
         opcoes: ['56', '48', '63', '28'],
         correta: 0,
         dica: '3x = 24 · 7 = 168 ⇒ x = 56.'
@@ -380,7 +393,7 @@
         enunciado: 'Calcule a área de um trapézio de bases <strong>10 m</strong> e <strong>6 m</strong> e altura <strong>5 m</strong>:',
         opcoes: ['40 m²', '80 m²', '30 m²', '50 m²'],
         correta: 0,
-        dica: 'A = (B + b) · h / 2 = (10 + 6) · 5 / 2 = 16 · 5 / 2 = 40 m².'
+        dica: 'A = ' + f('(B + b) · h', 2) + ' = ' + f('(10 + 6) · 5', 2) + ' = ' + f(80, 2) + ' = 40 m².'
       }
     ],
     cenasVitoria: [
@@ -422,9 +435,9 @@
         tema: 'Probabilidade (Cap. 19)',
         falaVilao: '“Em um painel com 12 botões (3 verdes e 9 roxos), qual a probabilidade de apertar um verde ao acaso?”',
         enunciado: 'Num conjunto de <strong>12 botões</strong> com <strong>3 verdes</strong>, a probabilidade de sortear um verde é:',
-        opcoes: ['1/4 (25%)', '1/3 (33%)', '3/9 (33%)', '1/12 (8%)'],
+        opcoes: [f(1, 4) + ' (25%)', f(1, 3) + ' (33%)', f(3, 9) + ' (33%)', f(1, 12) + ' (8%)'],
         correta: 0,
-        dica: 'P = 3/12 = 1/4 = 0,25 = 25%.'
+        dica: 'P = ' + f(3, 12) + ' = ' + f(1, 4) + ' = 0,25 = 25%.'
       },
       {
         tema: 'Média e Mediana (Cap. 20)',

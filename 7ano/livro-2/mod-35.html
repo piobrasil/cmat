@@ -76,19 +76,19 @@
             <div class="card">
               <span class="kicker">Quando Multiplicar?</span>
               <h2 class="card-title">Fração de uma Fração</h2>
-              <p class="text-sec">Quando calculamos uma parte de outra parte (ex.: 2/3 de 3/4 de um terreno), multiplicamos as frações:</p>
+              <p class="text-sec">Quando calculamos uma parte de outra parte (ex.: <span class="frac"><span class="num">2</span><span class="den">3</span></span> de <span class="frac"><span class="num">3</span><span class="den">4</span></span> de um terreno), multiplicamos as frações:</p>
               <div class="formula-box">
-                <div class="m-expr m-expr-md"><span>(2/3) de (3/4) = (2/3) · (3/4) = 1/2</span></div>
+                <div class="m-expr m-expr-md"><span>(<span class="frac"><span class="num">2</span><span class="den">3</span></span>) de (<span class="frac"><span class="num">3</span><span class="den">4</span></span>) = (<span class="frac"><span class="num">2</span><span class="den">3</span></span>) · (<span class="frac"><span class="num">3</span><span class="den">4</span></span>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span></span></div>
                 <div class="formula-nota">A preposição 'de' entre frações traduz-se em multiplicação.</div>
               </div>
             </div>
             <div class="card">
               <span class="kicker">Quando Dividir?</span>
               <h2 class="card-title">Repartição em Porções Fracionárias</h2>
-              <p class="text-sec">Quando perguntamos quantas porções de tamanho c/d cabem em um total a/b, dividimos:</p>
+              <p class="text-sec">Quando perguntamos quantas porções de tamanho <span class="frac"><span class="num">c</span><span class="den">d</span></span> cabem em um total <span class="frac"><span class="num">a</span><span class="den">b</span></span>, dividimos:</p>
               <div class="formula-box">
                 <div class="m-expr m-expr-md"><span>Nº de porções = Total ÷ Tamanho de cada porção</span></div>
-                <div class="formula-nota">Exemplo: quantos frascos de 1/5 L enchem com 3 L? 3 ÷ (1/5) = 3 · 5 = 15 frascos.</div>
+                <div class="formula-nota">Exemplo: quantos frascos de <span class="frac"><span class="num">1</span><span class="den">5</span></span> L enchem com 3 L? 3 ÷ (<span class="frac"><span class="num">1</span><span class="den">5</span></span>) = 3 · 5 = 15 frascos.</div>
               </div>
             </div>
           </div>
@@ -105,10 +105,10 @@
               </div>
             </div>
             <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
-              Um galão contém <strong>9/2 litros</strong> de suco. Quantos copos de <strong>3/8 de litro</strong> podem ser enchidos totalmente?
+              Um galão contém <strong><span class="frac"><span class="num">9</span><span class="den">2</span></span> litros</strong> de suco. Quantos copos de <strong><span class="frac"><span class="num">3</span><span class="den">8</span></span> de litro</strong> podem ser enchidos totalmente?
             </p>
-            <div id="passo-1" class="passo"><strong>Passo 1 — Montar a divisão:</strong><br/><span class='m-expr'>(9/2) ÷ (3/8)</span>.</div>
-            <div id="passo-2" class="passo"><strong>Passo 2 — Multiplicar pelo inverso:</strong><br/><span class='m-expr'>(9/2) · (8/3)</span>.</div>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Montar a divisão:</strong><br/><span class='m-expr'>(<span class="frac"><span class="num">9</span><span class="den">2</span></span>) ÷ (<span class="frac"><span class="num">3</span><span class="den">8</span></span>)</span>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Multiplicar pelo inverso:</strong><br/><span class='m-expr'>(<span class="frac"><span class="num">9</span><span class="den">2</span></span>) · (<span class="frac"><span class="num">8</span><span class="den">3</span></span>)</span>.</div>
             <div id="passo-3" class="passo"><strong>Passo 3 — Cancelar 9 com 3 (= 3) e 8 com 2 (= 4):</strong><br/><span class='m-expr'>3 · 4 = 12</span>.</div>
             <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conclusão:</strong><br/><span class='m-expr m-expr-md' style='color:var(--green);font-weight:700;'>Podem ser enchidos 12 copos.</span></div>
           </div>
@@ -136,12 +136,12 @@
                   <button type="button" class="btn btn-outline btn-sm btn-cena-r2 ativo" data-op="div">Divisão (÷)</button>
                 </div>
                 <div class="ctrl-group">
-                  <div class="ctrl-header"><span>1ª Fração</span><span class="ctrl-val" id="val-r2-f1">2/3</span></div>
+                  <div class="ctrl-header"><span>1ª Fração</span><span class="ctrl-val" id="val-r2-f1"><span class="frac"><span class="num">2</span><span class="den">3</span></span></span></div>
                   <input type="range" id="rng-r2-n1" min="1" max="5" step="1" value="2" />
                   <input type="range" id="rng-r2-d1" min="2" max="6" step="1" value="3" />
                 </div>
                 <div class="ctrl-group">
-                  <div class="ctrl-header"><span>2ª Fração</span><span class="ctrl-val purple" id="val-r2-f2">3/4</span></div>
+                  <div class="ctrl-header"><span>2ª Fração</span><span class="ctrl-val purple" id="val-r2-f2"><span class="frac"><span class="num">3</span><span class="den">4</span></span></span></div>
                   <input type="range" id="rng-r2-n2" class="range-purple" min="1" max="5" step="1" value="3" />
                   <input type="range" id="rng-r2-d2" class="range-purple" min="2" max="6" step="1" value="4" />
                 </div>

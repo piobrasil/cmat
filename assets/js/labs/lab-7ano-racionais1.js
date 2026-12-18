@@ -9,22 +9,55 @@
   var iniciado = false;
   var desafioMontado = false;
 
+  function f(n, d) {
+    var s = String(n);
+    var sinal = '';
+    if (s.charAt(0) === '−' || s.charAt(0) === '-' || s.charAt(0) === '+') {
+      sinal = s.charAt(0) === '-' ? '−' : s.charAt(0);
+      s = s.slice(1);
+    }
+    return sinal + '<span class="frac"><span class="num">' + s + '</span><span class="den">' + d + '</span></span>';
+  }
+
+  function svgFrac(cx, cy, num, den, opts) {
+    opts = opts || {};
+    var fs = opts.size || 14;
+    var cor = opts.color || '#1e3a8a';
+    var nStr = String(num);
+    var sinal = '';
+    if (nStr.charAt(0) === '-' || nStr.charAt(0) === '−') {
+      sinal = '−';
+      nStr = nStr.slice(1);
+    }
+    var dStr = String(den);
+    var w = Math.max(nStr.length, dStr.length) * (fs * 0.62) + 8;
+    var xF = sinal ? cx + fs * 0.34 : cx;
+    var out = '';
+    if (sinal) {
+      out += '<text x="' + (xF - w / 2 - fs * 0.38) + '" y="' + (cy + fs * 0.32) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">−</text>';
+    }
+    out += '<text x="' + xF + '" y="' + (cy - 4) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + nStr + '</text>';
+    out += '<line x1="' + (xF - w / 2) + '" y1="' + cy + '" x2="' + (xF + w / 2) + '" y2="' + cy + '" stroke="' + cor + '" stroke-width="1.6"/>';
+    out += '<text x="' + xF + '" y="' + (cy + fs * 0.92) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + fs + '" font-weight="700" fill="' + cor + '">' + dStr + '</text>';
+    return out;
+  }
+
   var BANCO = {
     nivel1: [
-      { enunciado: 'Qual fração corresponde ao número decimal <strong>−0,75</strong> na forma irredutível?', opcoes: ['−3/4', '−7/5', '−3/5', '−75/10'], correta: 0, explicacao: '−0,75 = −75/100 = −3/4.' },
-      { enunciado: 'Calcule <strong>2/5 + 1/5</strong>:', opcoes: ['3/5', '3/10', '2/25', '1/5'], correta: 0, explicacao: 'Denominadores iguais: soma os numeradores e conserva o denominador (3/5).' },
-      { enunciado: 'Calcule <strong>1/2 + 1/3</strong>:', opcoes: ['5/6', '2/5', '1/6', '2/6'], correta: 0, explicacao: 'MMC(2, 3) = 6 ⇒ 3/6 + 2/6 = 5/6.' },
-      { enunciado: 'Qual número racional está localizado exatamente entre <strong>−1</strong> e <strong>0</strong>?', opcoes: ['−0,5', '+0,5', '−1,5', '−2'], correta: 0, explicacao: '−0,5 = −1/2 fica exatamente no ponto médio entre −1 e 0.' }
+      { enunciado: 'Qual fração corresponde ao número decimal <strong>−0,75</strong> na forma irredutível?', opcoes: [f('−3', 4), f('−7', 5), f('−3', 5), f('−75', 10)], correta: 0, explicacao: '−0,75 = ' + f('−75', 100) + ' = ' + f('−3', 4) + '.' },
+      { enunciado: 'Calcule <strong>' + f(2, 5) + ' + ' + f(1, 5) + '</strong>:', opcoes: [f(3, 5), f(3, 10), f(2, 25), f(1, 5)], correta: 0, explicacao: 'Denominadores iguais: soma os numeradores e conserva o denominador (' + f(3, 5) + ').' },
+      { enunciado: 'Calcule <strong>' + f(1, 2) + ' + ' + f(1, 3) + '</strong>:', opcoes: [f(5, 6), f(2, 5), f(1, 6), f(2, 6)], correta: 0, explicacao: 'MMC(2, 3) = 6 ⇒ ' + f(3, 6) + ' + ' + f(2, 6) + ' = ' + f(5, 6) + '.' },
+      { enunciado: 'Qual número racional está localizado exatamente entre <strong>−1</strong> e <strong>0</strong>?', opcoes: ['−0,5', '+0,5', '−1,5', '−2'], correta: 0, explicacao: '−0,5 = ' + f('−1', 2) + ' fica exatamente no ponto médio entre −1 e 0.' }
     ],
     nivel2: [
-      { enunciado: 'Calcule <strong>−3/4 + 1/2</strong>:', opcoes: ['−1/4', '+1/4', '−2/6', '−5/4'], correta: 0, explicacao: '−3/4 + 2/4 = −1/4.' },
-      { enunciado: 'Calcule <strong>5/6 − 1/4</strong>:', opcoes: ['7/12', '4/2', '1/3', '13/12'], correta: 0, explicacao: 'MMC(6, 4) = 12 ⇒ 10/12 − 3/12 = 7/12.' },
-      { enunciado: 'Qual comparação é verdadeira?', opcoes: ['−1/4 > −3/4', '−1/2 < −5/4', '2/3 < 1/2', '−0,2 < −0,8'], correta: 0, explicacao: 'Na reta numérica, −0,25 está à direita de −0,75.' },
-      { enunciado: 'Um tanque tinha <strong>5/6</strong> de água e foram gastos <strong>1/3</strong>. Qual fração restou?', opcoes: ['1/2', '4/3', '2/3', '1/6'], correta: 0, explicacao: '5/6 − 2/6 = 3/6 = 1/2.' }
+      { enunciado: 'Calcule <strong>' + f('−3', 4) + ' + ' + f(1, 2) + '</strong>:', opcoes: [f('−1', 4), f('+1', 4), f('−2', 6), f('−5', 4)], correta: 0, explicacao: f('−3', 4) + ' + ' + f(2, 4) + ' = ' + f('−1', 4) + '.' },
+      { enunciado: 'Calcule <strong>' + f(5, 6) + ' − ' + f(1, 4) + '</strong>:', opcoes: [f(7, 12), f(4, 2), f(1, 3), f(13, 12)], correta: 0, explicacao: 'MMC(6, 4) = 12 ⇒ ' + f(10, 12) + ' − ' + f(3, 12) + ' = ' + f(7, 12) + '.' },
+      { enunciado: 'Qual comparação é verdadeira?', opcoes: [f('−1', 4) + ' &gt; ' + f('−3', 4), f('−1', 2) + ' &lt; ' + f('−5', 4), f(2, 3) + ' &lt; ' + f(1, 2), '−0,2 &lt; −0,8'], correta: 0, explicacao: 'Na reta numérica, −0,25 está à direita de −0,75.' },
+      { enunciado: 'Um tanque tinha <strong>' + f(5, 6) + '</strong> de água e foram gastos <strong>' + f(1, 3) + '</strong>. Qual fração restou?', opcoes: [f(1, 2), f(4, 3), f(2, 3), f(1, 6)], correta: 0, explicacao: f(5, 6) + ' − ' + f(2, 6) + ' = ' + f(3, 6) + ' = ' + f(1, 2) + '.' }
     ],
     nivel3: [
-      { enunciado: 'Calcule <strong>(−2/3) − (−5/6)</strong>:', opcoes: ['+1/6', '−3/2', '−1/6', '+7/6'], correta: 0, explicacao: '−4/6 + 5/6 = +1/6.' },
-      { enunciado: 'Ana gastou <strong>1/4</strong> da mesada em livros e <strong>2/5</strong> em um jogo. Que fração da mesada sobrou?', opcoes: ['7/20', '13/20', '3/9', '9/20'], correta: 0, explicacao: 'Gasto: 5/20 + 8/20 = 13/20. Sobrou: 1 − 13/20 = 7/20.' }
+      { enunciado: 'Calcule <strong>(' + f('−2', 3) + ') − (' + f('−5', 6) + ')</strong>:', opcoes: [f('+1', 6), f('−3', 2), f('−1', 6), f('+7', 6)], correta: 0, explicacao: f('−4', 6) + ' + ' + f(5, 6) + ' = ' + f('+1', 6) + '.' },
+      { enunciado: 'Ana gastou <strong>' + f(1, 4) + '</strong> da mesada em livros e <strong>' + f(2, 5) + '</strong> em um jogo. Que fração da mesada sobrou?', opcoes: [f(7, 20), f(13, 20), f(3, 9), f(9, 20)], correta: 0, explicacao: 'Gasto: ' + f(5, 20) + ' + ' + f(8, 20) + ' = ' + f(13, 20) + '. Sobrou: 1 − ' + f(13, 20) + ' = ' + f(7, 20) + '.' }
     ]
   };
 
@@ -59,27 +92,27 @@
     function desenhar() {
       var n1 = parseInt(rngN1.value, 10), d1 = parseInt(rngD1.value, 10);
       var n2 = parseInt(rngN2.value, 10), d2 = parseInt(rngD2.value, 10);
-      val1.textContent = n1 + '/' + d1;
-      val2.textContent = n2 + '/' + d2;
+      val1.innerHTML = f(n1, d1);
+      val2.innerHTML = f(n2, d2);
 
       var h = '';
       if (modoCena === 'reta') {
-        // Comparador de 2 frações na reta numérica + barras decimais (Mód. 26-27)
         var v1 = n1 / d1, v2 = n2 / d2;
         var cmp = v1 < v2 ? '<' : (v1 > v2 ? '>' : '=');
-        elTel1.innerHTML = '<strong>Fração 1:</strong> ' + n1 + '/' + d1 + ' = ' + v1.toFixed(3).replace('.', ',');
-        elTel2.innerHTML = '<strong>Fração 2:</strong> ' + n2 + '/' + d2 + ' = ' + v2.toFixed(3).replace('.', ',');
-        elTel3.innerHTML = '<strong>Comparação em ℚ:</strong> <strong style="color:#1d4ed8;">' + n1 + '/' + d1 + ' ' + cmp + ' ' + n2 + '/' + d2 + '</strong>';
+        var cmpHtml = v1 < v2 ? '&lt;' : (v1 > v2 ? '&gt;' : '=');
+        elTel1.innerHTML = '<strong>Fração 1:</strong> ' + f(n1, d1) + ' = ' + v1.toFixed(3).replace('.', ',').replace('-', '−');
+        elTel2.innerHTML = '<strong>Fração 2:</strong> ' + f(n2, d2) + ' = ' + v2.toFixed(3).replace('.', ',').replace('-', '−');
+        elTel3.innerHTML = '<strong>Comparação em ℚ:</strong> <strong style="color:#1d4ed8;">' + f(n1, d1) + ' ' + cmpHtml + ' ' + f(n2, d2) + '</strong>';
 
-        h += '<rect x="18" y="18" width="404" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>';
-        h += '<text x="220" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">CONVERSÃO FRAÇÃO ↔ DECIMAL</text>';
-        h += '<rect x="38" y="56" width="165" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>';
-        h += '<text x="120" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4ed8">' + n1 + '/' + d1 + '</text>';
-        h += '<text x="120" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">= ' + v1.toFixed(2).replace('.', ',') + '</text>';
-        h += '<text x="220" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">' + cmp + '</text>';
-        h += '<rect x="237" y="56" width="165" height="52" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>';
-        h += '<text x="320" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#6d28d9">' + n2 + '/' + d2 + '</text>';
-        h += '<text x="320" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">= ' + v2.toFixed(2).replace('.', ',') + '</text>';
+        h += '<rect x="18" y="16" width="404" height="114" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>';
+        h += '<text x="220" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">CONVERSÃO FRAÇÃO ↔ DECIMAL</text>';
+        h += '<rect x="34" y="48" width="166" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>';
+        h += svgFrac(82, 84, n1, d1, { size: 15, color: '#1d4ed8' });
+        h += '<text x="150" y="89" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e40af">= ' + v1.toFixed(2).replace('.', ',').replace('-', '−') + '</text>';
+        h += '<text x="220" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">' + cmp + '</text>';
+        h += '<rect x="240" y="48" width="166" height="72" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>';
+        h += svgFrac(288, 84, n2, d2, { size: 15, color: '#6d28d9' });
+        h += '<text x="356" y="89" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">= ' + v2.toFixed(2).replace('.', ',').replace('-', '−') + '</text>';
 
         var x0 = 220, yA = 206, st = 64;
         h += '<line x1="22" y1="' + yA + '" x2="418" y2="' + yA + '" stroke="#0f172a" stroke-width="2.2"/>';
@@ -91,11 +124,10 @@
         var p1 = x0 + Math.max(-3, Math.min(3, v1)) * st;
         var p2 = x0 + Math.max(-3, Math.min(3, v2)) * st;
         h += '<circle cx="' + p1 + '" cy="' + yA + '" r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/>';
-        h += '<text x="' + p1 + '" y="' + (yA - 16) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">' + n1 + '/' + d1 + '</text>';
+        h += svgFrac(p1, yA - 32, n1, d1, { size: 12, color: '#1d4ed8' });
         h += '<circle cx="' + p2 + '" cy="' + yA + '" r="7" fill="#7c3aed" stroke="#fff" stroke-width="2"/>';
-        h += '<text x="' + p2 + '" y="' + (yA + 42) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">' + n2 + '/' + d2 + '</text>';
+        h += svgFrac(p2, yA + 44, n2, d2, { size: 12, color: '#6d28d9' });
       } else if (modoCena === 'setores') {
-        // Gráfico de setores: Complemento para o inteiro (1 - (f1 + f2)) (Mód. 30)
         var p1 = Math.max(0.05, Math.min(0.45, Math.abs(n1) / d1 || 0.25));
         var p2 = Math.max(0.05, Math.min(0.45, Math.abs(n2) / d2 || 0.25));
         var rest = Math.max(0, 1 - p1 - p2);
@@ -120,24 +152,38 @@
         elTel2.innerHTML = '<strong>Complemento restante (1 − soma):</strong> <strong style="color:#16a34a;">' + Math.round(rest * 100) + '%</strong>';
         elTel3.innerHTML = '<strong>Regra:</strong> O inteiro completo equivale sempre à fração unitária 1.';
       } else {
-        // Adição e Subtração via MMC (Mód. 28-29)
         var mmc = (d1 * d2) / mdc(d1, d2);
         var e1 = n1 * (mmc / d1), e2 = n2 * (mmc / d2);
         var numR = op === '+' ? (e1 + e2) : (e1 - e2);
         var g = mdc(numR, mmc) || 1;
         var sn = numR / g, sd = mmc / g;
-        var dec = (sn / sd).toFixed(3).replace('.', ',');
+        var dec = (sn / sd).toFixed(3).replace('.', ',').replace('-', '−');
+        var opSym = op === '+' ? '+' : '−';
 
-        elTel1.innerHTML = '<strong>MMC(' + d1 + ', ' + d2 + ') = ' + mmc + ':</strong> ' + e1 + '/' + mmc + ' ' + op + ' ' + e2 + '/' + mmc;
-        elTel2.innerHTML = '<strong>Resultado irredutível:</strong> <strong style="color:#16a34a;">' + (sd === 1 ? sn : (sn + '/' + sd)) + '</strong>';
+        elTel1.innerHTML = '<strong>MMC(' + d1 + ', ' + d2 + ') = ' + mmc + ':</strong> ' + f(e1, mmc) + ' ' + opSym + ' ' + f(e2, mmc);
+        elTel2.innerHTML = '<strong>Resultado irredutível:</strong> <strong style="color:#16a34a;">' + (sd === 1 ? String(sn).replace('-', '−') : f(sn, sd)) + '</strong>';
         elTel3.innerHTML = '<strong>Forma decimal aproximada:</strong> ' + dec;
 
-        h += '<rect x="30" y="24" width="380" height="54" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>';
-        h += '<text x="220" y="57" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">(' + n1 + '/' + d1 + ') ' + op + ' (' + n2 + '/' + d2 + ') = ' + (sd === 1 ? sn : (sn + '/' + sd)) + '</text>';
-        h += '<rect x="44" y="94" width="352" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>';
-        h += '<text x="220" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Frações equivalentes: (' + e1 + '/' + mmc + ') ' + op + ' (' + e2 + '/' + mmc + ') = ' + numR + '/' + mmc + '</text>';
+        h += '<rect x="26" y="16" width="388" height="62" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>';
+        h += svgFrac(112, 47, n1, d1, { size: 15, color: '#1e3a8a' });
+        h += '<text x="158" y="53" text-anchor="middle" font-size="19" font-weight="800" fill="#1e3a8a">' + opSym + '</text>';
+        h += svgFrac(204, 47, n2, d2, { size: 15, color: '#1e3a8a' });
+        h += '<text x="252" y="53" text-anchor="middle" font-size="19" font-weight="800" fill="#1e3a8a">=</text>';
+        if (sd === 1) {
+          h += '<text x="312" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="800" fill="#15803d">' + String(sn).replace('-', '−') + '</text>';
+        } else {
+          h += svgFrac(312, 47, sn, sd, { size: 16, color: '#15803d' });
+        }
 
-        var x0m = 220, yAxis = 210, step = 62;
+        h += '<rect x="38" y="88" width="364" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>';
+        h += '<text x="52" y="121" font-size="11" font-weight="800" fill="#475569">MMC = ' + mmc + ':</text>';
+        h += svgFrac(164, 117, e1, mmc, { size: 13.5, color: '#334155' });
+        h += '<text x="206" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">' + opSym + '</text>';
+        h += svgFrac(248, 117, e2, mmc, { size: 13.5, color: '#334155' });
+        h += '<text x="292" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">=</text>';
+        h += svgFrac(342, 117, numR, mmc, { size: 13.5, color: '#15803d' });
+
+        var x0m = 220, yAxis = 216, step = 62;
         h += '<line x1="24" y1="' + yAxis + '" x2="416" y2="' + yAxis + '" stroke="#0f172a" stroke-width="2.2"/>';
         for (var j = -3; j <= 3; j++) {
           var pxm = x0m + j * step;
@@ -146,7 +192,11 @@
         }
         var rx = x0m + Math.max(-3, Math.min(3, sn / sd)) * step;
         h += '<circle cx="' + rx + '" cy="' + yAxis + '" r="7.5" fill="#16a34a" stroke="#fff" stroke-width="2"/>';
-        h += '<text x="' + rx + '" y="' + (yAxis - 15) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">' + (sd === 1 ? sn : (sn + '/' + sd)) + '</text>';
+        if (sd === 1) {
+          h += '<text x="' + rx + '" y="' + (yAxis - 15) + '" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="800" fill="#15803d">' + String(sn).replace('-', '−') + '</text>';
+        } else {
+          h += svgFrac(rx, yAxis - 30, sn, sd, { size: 12, color: '#15803d' });
+        }
       }
 
       camada.innerHTML = h;
