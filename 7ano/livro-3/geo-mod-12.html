@@ -1,0 +1,222 @@
+<!-- STATUS: PRONTO -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Ângulos congruentes com compasso (Livro 3 • Mundos conectados • Geometria • Módulo 12)</title>
+  <link rel="stylesheet" href="../../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+</head>
+<body data-base="../../" data-serie="7ano" data-pagina="7ano/livro-3/geo-mod-12.html" data-aba-inicial="sintese">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CMAT 7º Ano">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L12 5l8 14H4z"></path><circle cx="12" cy="14" r="2" fill="currentColor"></circle></svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>7º Ano</span><span>›</span><span>Livro 3</span><span>›</span><strong>Geo Módulo 12</strong>
+        </nav>
+      </div>
+    </div>
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT — 7º Ano">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 7º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Livro 3 • Geo Cap. 3 — Ângulos: construções</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 7º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="container">
+      <section class="tela-header">
+        <div class="badges">
+          <span class="badge badge-blue">Livro 3 • Mundos conectados • Geometria • Módulo 12</span>
+          <span class="badge badge-purple">Geometria • Capítulo 3 — Ângulos: construções</span>
+          <span class="badge badge-muted">1 aula de 45 min</span>
+        </div>
+        <h1 class="tela-titulo">Ângulos congruentes com compasso</h1>
+        <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Congruência de ângulos (≅) e algoritmo clássico de transporte de ângulo utilizando apenas régua sem escala e compasso.</p>
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
+      <section class="tab-panel ativo" data-panel="sintese">
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="grid-2">
+            <div class="card">
+              <span class="kicker">Congruência</span>
+              <h2 class="card-title">Mesma Abertura Angular</h2>
+              <p class="text-sec">Dois ângulos são congruentes (AÔB ≅ CÔ'D) quando possuem exatamente a mesma medida em graus:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>AÔB ≅ CÔ'D &nbsp;⇔&nbsp; m(AÔB) = m(CÔ'D)</span></div>
+                <div class="formula-nota">Congruência é a versão geométrica da igualdade de medidas.</div>
+              </div>
+            </div>
+            <div class="card">
+              <span class="kicker">Transporte com Compasso</span>
+              <h2 class="card-title">Copiando a Abertura Sem Transferidor</h2>
+              <p class="text-sec">Trace um arco de raio r no ângulo original e o mesmo arco de raio r na semirreta destino; depois transporte a corda MN com o compasso:</p>
+              <div class="formula-box">
+                <div class="m-expr m-expr-md"><span>Raio igual (r) + Corda igual (MN) ⇒ Ângulo congruente!</span></div>
+                <div class="formula-nota">Esse procedimento garante triângulos congruentes (caso LLL), preservando o ângulo exatamente.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+              <div>
+                <span class="kicker">Exercício Guiado Passo a Passo</span>
+                <h2 class="card-title" style="margin-bottom:0;">Transportando e Somando Dois Ângulos</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button id="btn-revelar-passo" class="btn btn-blue" type="button">Revelar Próximo Passo →</button>
+                <button id="btn-reiniciar-passos" class="btn btn-outline" type="button">Reiniciar</button>
+              </div>
+            </div>
+            <p style="background:var(--bg-page); padding:0.95rem 1.1rem; border-radius:var(--radius-md); border:1px solid var(--border); font-size:0.94rem;">
+              Ao construir um ângulo congruente a <strong>35°</strong> e, adjacente a ele, outro congruente a <strong>55°</strong>, qual ângulo total obtemos?
+            </p>
+            <div id="passo-1" class="passo"><strong>Passo 1 — Somar as duas aberturas adjacentes:</strong><br/><span class='m-expr'>35° + 55° = 90°</span>.</div>
+            <div id="passo-2" class="passo"><strong>Passo 2 — Identificar o tipo de ângulo formado:</strong><br/>90° é um <strong>ângulo reto</strong>.</div>
+            <div id="passo-3" class="passo"><strong>Passo 3 — Conferir relação:</strong><br/>Dois ângulos que somam 90° são chamados de <strong>complementares</strong>.</div>
+            <div id="passo-4" class="passo conclusao"><strong>Passo 4 — Conclusão:</strong><br/><span class='m-expr m-expr-md' style='color:var(--green);font-weight:700;'>Ângulo resultante: 90° (reto).</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 3 • Mundos conectados • Geometria • Módulo 12</span>
+          <h2 class="card-title">Mesa de Construção e Medida de Ângulos</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Explore aberturas angulares, sua bissetriz e relações no Modo Desafio.</p>
+
+          <div class="lab-split">
+            <div>
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
+              <div class="atalhos-row" style="margin-bottom:0.8rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+              </div>
+
+              <div id="painel-lab-explorar">
+                <div class="atalhos-row" style="margin-bottom:0.75rem;">
+                  <button type="button" class="btn btn-outline btn-sm btn-cena-ang ativo" data-op="medida">Transferidor</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cena-ang " data-op="bissetriz">Bissetriz</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-cena-ang " data-op="opv">Adjacentes &amp; OPV</button>
+                </div>
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span>Abertura do ângulo α</span><span class="ctrl-val" id="val-ang-a">68°</span></div>
+                  <input type="range" id="rng-ang-a" min="16" max="160" step="2" value="68" />
+                </div>
+                <div class="telemetria-card">
+                  <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Matemática</div>
+                  <div id="tel-1" style="font-size:0.88rem; color:var(--text-main);"></div>
+                  <div id="tel-2" style="font-size:0.84rem; color:var(--text-sec);"></div>
+                  <div id="tel-3" style="font-size:0.84rem; color:var(--blue);"></div>
+                </div>
+              </div>
+
+              <div id="painel-lab-desafio" style="display:none;">
+                <div id="lab-desafio-box"></div>
+                <div id="lab-top5-box" style="margin-top:0.85rem;"></div>
+              </div>
+            </div>
+
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-lab-7ano" data-op-inicial="compasso" width="440" height="310" viewBox="0 0 440 310" style="max-width:100%; height:auto;" role="img" aria-label="Mesa de Construção e Medida de Ângulos">
+                <g id="camada-dinamica"></g>
+                <text x="430" y="302" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
+      <section class="tab-panel" data-panel="tarefa">
+        <div class="grid-2">
+          <div class="card">
+            <span class="kicker">Em Sala de Aula</span>
+            <h2 class="card-title">Exercícios de Aplicação</h2>
+            <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
+            <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 3 • Mundos conectados • Geometria • Módulo 12 — Exercícios de Aplicação</strong></div>
+          </div>
+
+          <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+            <div>
+              <span class="kicker" style="color:var(--green);">Tarefa de Casa (Google Sala de Aula)</span>
+              <h2 class="card-title">Exercícios Propostos</h2>
+              <p class="text-sec" style="margin-bottom:0.75rem;">Resolva à mão no livro físico e registre suas respostas finais no <strong>Formulário Google</strong> vinculado à atividade no <strong>Google Sala de Aula</strong>:</p>
+              <div class="formula-box" style="margin:0 0 0.85rem; border-left-color:var(--green);"><strong style="font-size:0.94rem;">Livro 3 • Mundos conectados • Geometria • Módulo 12 — Exercícios Propostos</strong></div>
+              <div style="background:var(--green-soft); border:1px solid var(--green-border); border-radius:var(--radius-sm); padding:0.78rem 0.95rem; font-size:0.84rem; color:#14532d;">
+                <strong>Atenção:</strong> A nota e o gabarito ficam ocultos até a correção coletiva em sala na aula seguinte.
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <button id="btn-registrar-tarefa" type="button" class="btn btn-green" data-link-codigo="7L03-G03-GEO-MOD-12">Registrar Tarefa de Casa (Google Sala de Aula)</button>
+              <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="7ef-l03-geo-mod-12">🔒 RESULTADOS DA TURMA</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-info-fundo" class="modal-fundo">
+    <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
+      <span class="kicker" id="modal-info-kicker">Informação</span>
+      <h3 class="card-title" id="modal-info-titulo" style="font-size: 1.15rem;">Título</h3>
+      <div id="modal-info-corpo" class="text-sec" style="margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;"></div>
+      <div style="display: flex; justify-content: flex-end;">
+        <button id="btn-fechar-info" type="button" class="btn btn-blue">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="../../dados/estrutura-7ano.js"></script>
+  <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/lab-7ano-geo-angulos.js"></script>
+  <script src="../../dados/resultados-endpoints.js"></script>
+  <script src="../../assets/js/cmat-resultados.js"></script>
+</body>
+</html>

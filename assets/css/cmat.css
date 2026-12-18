@@ -120,6 +120,25 @@ body.modo-projetor .container {
   text-align: center;
 }
 
+.desafio-op-btn .frac,
+.btn-arena .frac,
+.badge-valor .frac,
+.telemetria-item .frac {
+  font-size: 0.88em;
+  line-height: 1.06;
+  margin: 0 0.14em;
+}
+
+.desafio-op-btn .frac .num,
+.btn-arena .frac .num {
+  padding: 0 0.22em 0.06em;
+}
+
+.desafio-op-btn .frac .den,
+.btn-arena .frac .den {
+  padding: 0.06em 0.22em 0;
+}
+
 .rad {
   display: inline-flex;
   align-items: baseline;

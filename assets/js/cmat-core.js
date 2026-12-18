@@ -303,7 +303,12 @@
           '<span class="nav-item-top">🌴 Vila Brisa • Campanha (8º Ano)</span>' +
           '<span class="nav-item-sub">Mapa Vivo, Enigmas Visuais e Duelos</span>' +
         '</a>')
-      : '';
+      : (serie === '7ano'
+        ? ('<a class="nav-item' + (paginaAtual === '7ano/sinal-fantasma.html' ? ' ativo' : '') + '" href="' + base + '7ano/sinal-fantasma.html">' +
+            '<span class="nav-item-top">⚡ Sinal Fantasma • Campanha (7º Ano)</span>' +
+            '<span class="nav-item-sub">Mapa das Fendas, Enigmas e Duelos</span>' +
+          '</a>')
+        : '');
 
     html +=
       '<a class="nav-item' + ativoInicio + '" href="' + base + paginaInicio + '">' +
@@ -349,7 +354,14 @@
           '<div class="gaveta-grupo-corpo">';
 
       livro.capitulos.forEach(function (cap) {
-        html += '<div class="gaveta-cap-titulo">Cap. ' + cap.numero + ' — ' + cap.titulo + '</div>';
+        var tagComp = cap.componente
+          ? ('<span style="display:inline-block;margin-right:0.35rem;padding:0.08rem 0.42rem;border-radius:999px;font-size:0.65rem;font-weight:800;vertical-align:middle;' +
+              (cap.componente === 'Geometria'
+                ? 'background:#f3e8ff;color:#6d28d9;border:1px solid #d8b4fe;'
+                : 'background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;') +
+            '">' + cap.componente + '</span>')
+          : '';
+        html += '<div class="gaveta-cap-titulo">' + tagComp + 'Cap. ' + cap.numero + ' — ' + cap.titulo + '</div>';
 
         cap.blocos.forEach(function (bloco) {
           var isAtivo = (bloco.arquivo === paginaAtual);
@@ -1289,7 +1301,7 @@
   var SERIES_CMAT = [
     { id: '9ano', rotulo: '9º Ano', destino: 'index.html', disponivel: true },
     { id: '8ano', rotulo: '8º Ano', destino: '8ano/index.html', disponivel: true },
-    { id: '7ano', rotulo: '7º Ano', destino: '7ano/index.html', disponivel: false },
+    { id: '7ano', rotulo: '7º Ano', destino: '7ano/index.html', disponivel: true },
     { id: '6ano', rotulo: '6º Ano', destino: '6ano/index.html', disponivel: false }
   ];
 
@@ -1516,8 +1528,10 @@
       return;
     }
     var serieEggs = document.body.getAttribute('data-serie') || '9ano';
-    if (serieEggs !== '9ano' && serieEggs !== '8ano') return;
-    var arqEggs = serieEggs === '8ano' ? 'dados/easter-eggs-8ano.js' : 'dados/easter-eggs-9ano.js';
+    if (serieEggs !== '9ano' && serieEggs !== '8ano' && serieEggs !== '7ano') return;
+    var arqEggs = serieEggs === '8ano'
+      ? 'dados/easter-eggs-8ano.js'
+      : (serieEggs === '7ano' ? 'dados/easter-eggs-7ano.js' : 'dados/easter-eggs-9ano.js');
     carregarScript(base + arqEggs, function () {
       if (!window.CMAT_EGGS) carregarScript(base + 'assets/js/cmat-easter-eggs.js');
     });

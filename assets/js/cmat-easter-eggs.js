@@ -499,12 +499,16 @@
     if (alvo) {
       alvo.addEventListener('click', function (e) {
         if (modoProjetorAtivo()) return;
-        if (regra.tipo === 'logo_ou_codigo') e.preventDefault();
+        // Nunca bloquear o clique no logotipo/CMAT para voltar à página inicial
+        var pagAtual = (document.body && document.body.getAttribute('data-pagina')) || '';
+        var naInicial = pagAtual === 'index.html' || /\/index\.html$/.test(pagAtual);
+        if (regra.tipo === 'logo_ou_codigo' && !naInicial) return;
         var agora = Date.now();
         if (agora - ultimoClique > 2500) cliques = 0;
         ultimoClique = agora;
         cliques++;
         if (cliques >= cliquesNecessarios) {
+          e.preventDefault();
           cliques = 0;
           registrarEAbrir(egg.id, false);
         }
