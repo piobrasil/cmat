@@ -1546,6 +1546,16 @@
     document.body.appendChild(sc);
   }
 
+  function carregarSaibaMaisJogos() {
+    if (!document.body || window.CMAT_JOGO_SAIBA_MAIS) return;
+    if (!document.querySelector('main section a[href*="sinal-fantasma.html"], main section a[href*="vila-brisa.html"]')) return;
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    var sc = document.createElement('script');
+    sc.src = base + 'assets/js/cmat-jogo-saiba-mais.js';
+    sc.async = false;
+    document.body.appendChild(sc);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();
@@ -1558,6 +1568,7 @@
     carregarEasterEggs();
     carregarCelebracoes();
     carregarColaboradores();
+    carregarSaibaMaisJogos();
 
     var btnAbrirInd = byId('btn-abrir-indice');
     var btnFecharInd = byId('btn-fechar-indice');
