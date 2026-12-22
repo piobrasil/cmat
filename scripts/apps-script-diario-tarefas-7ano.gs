@@ -313,16 +313,32 @@ function garantirAbaCortes_(ss) {
 
 function extrairCodigoDoTitulo_(titulo) {
   var texto = String(titulo || '');
+  // Formato 7º Ano: "[CMAT • 7EF] L01 • Mat Cap. 1 • Mód. 1 e 2 — ..." ou "Geo Cap. 1 • Mód. 1 — ..."
+  var match7 = texto.match(/L(\d+)\s*[•·-]\s*(Mat|Geo)\s+Cap\.\s*\d+\s*[•·-]\s*M[óo]d\.\s*(\d+)(?:\s*(?:e|-|–)\s*(\d+))?/i);
+  if (match7) {
+    var livro = ('0' + parseInt(match7[1], 10)).slice(-2);
+    var isGeo = match7[2].toLowerCase() === 'geo';
+    var m1 = ('0' + parseInt(match7[3], 10)).slice(-2);
+    var modNorm = match7[4] ? (m1 + '-' + ('0' + parseInt(match7[4], 10)).slice(-2)) : m1;
+    var prefixoComp = isGeo ? 'geo-mod-' : 'mod-';
+    return {
+      atividade: '7ef-l' + livro + '-' + prefixoComp + modNorm,
+      rotulo: 'L' + livro + (isGeo ? '•G' : '•M') + modNorm,
+      ordemLivro: parseInt(match7[1], 10),
+      ordemMod: (isGeo ? 500 : 0) + parseInt(match7[3], 10)
+    };
+  }
+  // Fallback legado: L01 • C01 • M01-02
   var match = texto.match(/L(\d+)[^\d]+(?:C\d+[^\d]+)?M(\d+(?:-\d+)?)/i);
   if (!match) return null;
-  var livro = ('0' + parseInt(match[1], 10)).slice(-2);
+  var livroF = ('0' + parseInt(match[1], 10)).slice(-2);
   var modPartes = match[2].split('-').map(function (n) {
     return ('0' + parseInt(n, 10)).slice(-2);
   });
-  var modNorm = modPartes.join('-');
+  var modNormF = modPartes.join('-');
   return {
-    atividade: '8ef-l' + livro + '-mod-' + modNorm,
-    rotulo: 'L' + livro + '•M' + modNorm,
+    atividade: '7ef-l' + livroF + '-mod-' + modNormF,
+    rotulo: 'L' + livroF + '•M' + modNormF,
     ordemLivro: parseInt(match[1], 10),
     ordemMod: parseInt(modPartes[0], 10)
   };
