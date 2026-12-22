@@ -43,6 +43,9 @@
 
   function salvar(st) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.sincronizarPassaporteAgora === 'function') {
+      try { window.CMAT_PERFIL.sincronizarPassaporteAgora(); } catch (e) {}
+    }
   }
 
   var state = carregar();

@@ -3427,6 +3427,60 @@ body.modo-projetor .btn-perfil-topo {
   line-height: 1.45;
 }
 
+.passaporte-backup-box {
+  margin-top: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: #f8fafc;
+  border: 1.5px dashed #38bdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.passaporte-backup-titulo {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.passaporte-backup-desc {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #475569;
+  line-height: 1.42;
+}
+
+.passaporte-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.passaporte-campo {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.74rem;
+  padding: 0.55rem 0.65rem;
+  resize: vertical;
+  word-break: break-all;
+}
+
+.passaporte-status {
+  font-size: 0.76rem;
+  font-weight: 700;
+  min-height: 1.05rem;
+  color: #475569;
+}
+
+.passaporte-status.ok { color: #15803d; }
+.passaporte-status.erro { color: #be123c; }
+
 @media (max-width: 720px) {
   .btn-perfil-nome {
     display: none;

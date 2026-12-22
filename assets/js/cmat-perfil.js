@@ -50,8 +50,30 @@
     { id: 'fenix', nome: 'Fênix Quântica', requisito: '8/8 ou 2 atividades' }
   ];
 
+  var REGEX_CHAVE_UNICA = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
+  var ALFABETO_CHAVE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var timerSyncPassaporte = null;
+  var ultimoStatusSync = 'Salvo neste aparelho';
+
+  function gerarChaveUnica() {
+    var parte = function () {
+      var s = '';
+      for (var i = 0; i < 4; i++) {
+        var idx = Math.floor(Math.random() * ALFABETO_CHAVE.length);
+        s += ALFABETO_CHAVE.charAt(idx);
+      }
+      return s;
+    };
+    return 'CMAT-' + parte() + '-' + parte();
+  }
+
+  function chaveUnicaValida(ch) {
+    return REGEX_CHAVE_UNICA.test(String(ch || '').trim().toUpperCase());
+  }
+
   function perfilPadrao() {
     return {
+      chave: gerarChaveUnica(),
       t: 0,
       s: 6,
       turma: TURMA_PADRAO,
@@ -83,6 +105,7 @@
   function sanitizarPerfil(p) {
     var base = perfilPadrao();
     if (!p || typeof p !== 'object') return base;
+    base.chave = chaveUnicaValida(p.chave) ? String(p.chave).trim().toUpperCase() : gerarChaveUnica();
     var t = parseInt(p.t, 10);
     var s = parseInt(p.s, 10);
     base.t = (!isNaN(t) && t >= 0 && t < TITULOS.length) ? t : 0;
@@ -99,15 +122,23 @@
   }
 
   function carregarPerfil() {
-    return sanitizarPerfil(lerJSON(CHAVE_PERFIL, null));
+    var raw = lerJSON(CHAVE_PERFIL, null);
+    var limpo = sanitizarPerfil(raw);
+    if (!raw || !chaveUnicaValida(raw.chave)) {
+      salvarJSON(CHAVE_PERFIL, limpo);
+    }
+    return limpo;
   }
 
-  function salvarPerfil(p) {
+  function salvarPerfil(p, opcoes) {
     var limpo = sanitizarPerfil(p);
     salvarJSON(CHAVE_PERFIL, limpo);
     atualizarBotaoTopo(limpo);
     if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
       document.dispatchEvent(new CustomEvent('cmat:perfil-atualizado', { detail: limpo }));
+    }
+    if (!opcoes || !opcoes.semSync) {
+      agendarSyncPassaporte(900);
     }
     return limpo;
   }
@@ -276,7 +307,14 @@
     ctx.restore();
   }
 
-  /* ---------- Passaporte CMAT Offline ---------- */
+  /* ---------- Passaporte CMAT Offline (v2: Perfil + Atividades + Easter Eggs + Campanhas) ---------- */
+  var CHAVES_BACKUP_EXTRAS = [
+    'cmat_easter_eggs_v1',
+    'cmat_easter_eggs_8ano_v1',
+    'cmat_sinal_fantasma_v1',
+    'cmat_vila_brisa_v1'
+  ];
+
   function paraBase64Url(str) {
     var utf8 = unescape(encodeURIComponent(str));
     return btoa(utf8).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -288,27 +326,144 @@
     return decodeURIComponent(escape(atob(pad)));
   }
 
-  function exportarPassaporte(p) {
+  function lerExtrasBackup() {
+    var extras = {};
+    try {
+      if (!window.localStorage) return extras;
+      CHAVES_BACKUP_EXTRAS.forEach(function (chave) {
+        var raw = window.localStorage.getItem(chave);
+        if (raw) {
+          extras[chave] = JSON.parse(raw);
+        }
+      });
+    } catch (e) {}
+    return extras;
+  }
+
+  function atualizarLabelSyncNuvem(msg, tipo) {
+    ultimoStatusSync = msg;
+    var el = typeof document !== 'undefined' ? document.getElementById('cmat-passaporte-status') : null;
+    if (el) {
+      el.textContent = msg;
+      el.className = 'passaporte-status ' + (tipo || '');
+    }
+  }
+
+  function montarPacotePassaporte(p) {
     var perfil = p || carregarPerfil();
-    var payload = {
+    return {
+      v: 2,
       t: perfil.t,
       s: perfil.s,
       u: perfil.turma,
       k: perfil.skin,
       c: perfil.cor,
-      p: perfil.progresso
+      p: perfil.progresso,
+      e: lerExtrasBackup()
     };
-    return 'CMAT-' + paraBase64Url(JSON.stringify(payload));
+  }
+
+  function sincronizarPassaporteNuvem(cb) {
+    if (!URL_RANKING_REMOTO || typeof fetch !== 'function') {
+      atualizarLabelSyncNuvem('Salvo neste aparelho (offline).', '');
+      if (cb) cb({ ok: false, erro: 'Sem conexão.' });
+      return;
+    }
+    var perfil = carregarPerfil();
+    var pacote = montarPacotePassaporte(perfil);
+    atualizarLabelSyncNuvem('Sincronizando com a nuvem…', '');
+    fetch(URL_RANKING_REMOTO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        tipo: 'salvar_passaporte',
+        chave: perfil.chave,
+        dados: pacote
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) {
+          atualizarLabelSyncNuvem('✓ Sincronizado na nuvem! Use sempre esta mesma chave.', 'ok');
+          if (cb) cb(res);
+        } else {
+          atualizarLabelSyncNuvem('Salvo neste aparelho — sincronizará depois.', '');
+          if (cb) cb(res || { ok: false });
+        }
+      })
+      .catch(function () {
+        atualizarLabelSyncNuvem('Salvo neste aparelho (sem conexão no momento).', '');
+        if (cb) cb({ ok: false, erro: 'Sem conexão.' });
+      });
+  }
+
+  function agendarSyncPassaporte(atrasoMs) {
+    if (timerSyncPassaporte) clearTimeout(timerSyncPassaporte);
+    timerSyncPassaporte = setTimeout(function () {
+      timerSyncPassaporte = null;
+      sincronizarPassaporteNuvem();
+    }, atrasoMs || 1200);
+  }
+
+  function recuperarPassaportePorChave(chaveBruta, cb) {
+    var chave = String(chaveBruta || '').trim().toUpperCase();
+    if (!chaveUnicaValida(chave)) {
+      if (cb) cb({ ok: false, erro: 'Formato inválido. Use o padrão CMAT-XXXX-XXXX.' });
+      return;
+    }
+    if (!URL_RANKING_REMOTO || typeof fetch !== 'function') {
+      if (cb) cb({ ok: false, erro: 'Sem conexão para recuperar agora.' });
+      return;
+    }
+    fetch(URL_RANKING_REMOTO + '?tipo=passaporte&chave=' + encodeURIComponent(chave))
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok || !res.dados) {
+          if (cb) cb({ ok: false, erro: (res && res.erro) || 'Chave não encontrada.' });
+          return;
+        }
+        var d = res.dados;
+        var novo = salvarPerfil({
+          chave: chave,
+          t: d.t,
+          s: d.s,
+          turma: d.u,
+          skin: d.k,
+          cor: d.c,
+          progresso: d.p
+        }, { semSync: true });
+        if (d.e && typeof d.e === 'object' && window.localStorage) {
+          CHAVES_BACKUP_EXTRAS.forEach(function (k) {
+            if (d.e[k] && typeof d.e[k] === 'object') {
+              try { window.localStorage.setItem(k, JSON.stringify(d.e[k])); } catch (err) {}
+            }
+          });
+        }
+        if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+          document.dispatchEvent(new CustomEvent('cmat:easter-egg-atualizado', { detail: { restaurado: true } }));
+        }
+        if (cb) cb({ ok: true, perfil: novo });
+      })
+      .catch(function () {
+        if (cb) cb({ ok: false, erro: 'Não foi possível conectar. Tente novamente com internet.' });
+      });
+  }
+
+  function exportarPassaporte(p) {
+    return 'CMAT-' + paraBase64Url(JSON.stringify(montarPacotePassaporte(p)));
   }
 
   function importarPassaporte(codigo) {
     var limpo = String(codigo || '').trim();
-    if (!limpo.indexOf('CMAT-') === 0) {
+    if (limpo.indexOf('CMAT-') !== 0) {
       return { ok: false, erro: 'Código inválido: deve começar com CMAT-.' };
     }
     try {
       var jsonStr = deBase64Url(limpo.slice(5));
       var dados = JSON.parse(jsonStr);
+      if (!dados || typeof dados !== 'object') {
+        return { ok: false, erro: 'Código do Passaporte CMAT vazio ou corrompido.' };
+      }
       var novo = salvarPerfil({
         t: dados.t,
         s: dados.s,
@@ -317,7 +472,21 @@
         cor: dados.c,
         progresso: dados.p
       });
-      return { ok: true, perfil: novo };
+      var extrasRestaurados = 0;
+      if (dados.e && typeof dados.e === 'object' && window.localStorage) {
+        CHAVES_BACKUP_EXTRAS.forEach(function (chave) {
+          if (dados.e[chave] && typeof dados.e[chave] === 'object') {
+            try {
+              window.localStorage.setItem(chave, JSON.stringify(dados.e[chave]));
+              extrasRestaurados++;
+            } catch (err) {}
+          }
+        });
+      }
+      if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+        document.dispatchEvent(new CustomEvent('cmat:easter-egg-atualizado', { detail: { restaurado: true } }));
+      }
+      return { ok: true, perfil: novo, extrasRestaurados: extrasRestaurados };
     } catch (e) {
       return { ok: false, erro: 'Não foi possível ler o código do Passaporte CMAT.' };
     }
@@ -431,10 +600,20 @@
     salvarJSON(CHAVE_PESSOAL, pessoais);
 
     if (URL_RANKING_REMOTO && typeof fetch === 'function') {
+      var registroRemoto = {
+        nome: registro.nome,
+        turma: registro.turma,
+        skin: registro.skin,
+        cor: registro.cor,
+        pontos: registro.pontos,
+        acertos: registro.acertos,
+        total: registro.total,
+        chave: perfil.chave
+      };
       fetch(URL_RANKING_REMOTO, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ acao: 'registrar', atividade: atividadeId, registro: registro })
+        body: JSON.stringify({ acao: 'registrar', atividade: atividadeId, registro: registroRemoto })
       })
         .then(function (r) { return r.json(); })
         .then(function (dados) {
@@ -840,6 +1019,8 @@
     if (selT) selT.value = String(p.t);
     if (selS) selS.value = String(p.s);
     if (selU) selU.value = p.turma;
+    var campoChave = document.getElementById('cmat-chave-unica-input');
+    if (campoChave && p.chave) campoChave.value = p.chave;
     if (prevAv) prevAv.innerHTML = svgAvatar(p.skin, p.cor, 50);
     if (prevNome) prevNome.textContent = getCodinome(p);
     if (prevSub) {
@@ -1054,7 +1235,22 @@
             '<div class="perfil-cores-row">' + coresHtml + '</div>' +
           '</div>' +
           '<div class="passaporte-nota">' +
-            '<strong>Salvamento automático:</strong> seu codinome, suas estrelas, conquistas e relíquias ficam gravados neste navegador e são recuperados automaticamente nos próximos acessos.' +
+            '<strong>Salvamento automático:</strong> seu codinome, suas estrelas, conquistas, Easter Eggs e campanhas ficam gravados neste navegador e são recuperados automaticamente nos próximos acessos.' +
+          '</div>' +
+          '<div class="passaporte-backup-box">' +
+            '<div class="passaporte-backup-titulo">🔑 Sua Chave Única Permanente</div>' +
+            '<p class="passaporte-backup-desc">Guarde esta <strong>única chave</strong> no e-mail, Google Keep ou notas. Mesmo que você troque de aparelho, limpe o navegador ou mude seu codinome/avatar depois, ela recupera seu progresso mais recente e atualiza seu nome no ranking!</p>' +
+            '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+              '<input type="text" id="cmat-chave-unica-input" class="passaporte-campo" readonly style="flex:1; min-width:170px; font-weight:800; font-size:0.9rem; text-align:center; letter-spacing:0.06em;" />' +
+              '<button type="button" id="btn-copiar-chave-unica" class="btn btn-blue" style="padding:0.5rem 0.85rem; font-size:0.82rem;">📋 Copiar minha chave</button>' +
+            '</div>' +
+            '<div id="cmat-passaporte-status" class="passaporte-status" aria-live="polite"></div>' +
+            '<hr style="border:0; border-top:1px dashed #cbd5e1; margin:0.25rem 0;" />' +
+            '<div class="passaporte-backup-titulo" style="font-size:0.8rem;">📥 Já tem uma chave salva? Recuperar progresso</div>' +
+            '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+              '<input type="text" id="cmat-recuperar-chave-input" class="passaporte-campo" placeholder="Cole aqui sua chave (ex.: CMAT-K7P2-9X4M)" style="flex:1; min-width:190px; font-size:0.8rem;" />' +
+              '<button type="button" id="btn-recuperar-chave" class="btn" style="padding:0.5rem 0.85rem; font-size:0.82rem;">Recuperar</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
 
@@ -1163,6 +1359,72 @@
         preencherModalPerfil();
       });
     });
+
+    var campoChaveUnica = document.getElementById('cmat-chave-unica-input');
+    var btnCopiarChave = document.getElementById('btn-copiar-chave-unica');
+    var campoRecuperar = document.getElementById('cmat-recuperar-chave-input');
+    var btnRecuperar = document.getElementById('btn-recuperar-chave');
+    var statusPass = document.getElementById('cmat-passaporte-status');
+
+    if (campoChaveUnica) {
+      campoChaveUnica.value = carregarPerfil().chave;
+    }
+    if (statusPass) {
+      statusPass.textContent = ultimoStatusSync;
+    }
+
+    function mostrarStatusPass(msg, tipo) {
+      atualizarLabelSyncNuvem(msg, tipo);
+    }
+
+    if (btnCopiarChave && campoChaveUnica) {
+      btnCopiarChave.addEventListener('click', function () {
+        var ch = carregarPerfil().chave;
+        campoChaveUnica.value = ch;
+        campoChaveUnica.focus();
+        campoChaveUnica.select();
+        sincronizarPassaporteNuvem();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ch).then(function () {
+            mostrarStatusPass('✓ Chave ' + ch + ' copiada! Guarde uma única vez em local seguro.', 'ok');
+          }).catch(function () {
+            mostrarStatusPass('Chave pronta acima! Copie manualmente e guarde em local seguro.', 'ok');
+          });
+        } else {
+          mostrarStatusPass('Chave pronta acima! Copie manualmente e guarde em local seguro.', 'ok');
+        }
+      });
+    }
+
+    if (btnRecuperar && campoRecuperar) {
+      btnRecuperar.addEventListener('click', function () {
+        var ch = (campoRecuperar.value || '').trim().toUpperCase();
+        if (!ch) {
+          mostrarStatusPass('Cole sua chave no formato CMAT-XXXX-XXXX.', 'erro');
+          campoRecuperar.focus();
+          return;
+        }
+        mostrarStatusPass('Buscando seu progresso na nuvem…', '');
+        recuperarPassaportePorChave(ch, function (res) {
+          if (res && res.ok) {
+            if (campoChaveUnica) campoChaveUnica.value = carregarPerfil().chave;
+            campoRecuperar.value = '';
+            preencherModalPerfil();
+            mostrarStatusPass('✓ Progresso recuperado! Perfil, estrelas, Easter Eggs e campanhas restaurados.', 'ok');
+          } else {
+            mostrarStatusPass((res && res.erro) || 'Chave não encontrada.', 'erro');
+          }
+        });
+      });
+    }
+
+    // Reage a Easter Eggs encontrados sincronizando na nuvem automaticamente
+    if (typeof document !== 'undefined') {
+      document.addEventListener('cmat:easter-egg-atualizado', function (e) {
+        if (e && e.detail && (e.detail.restaurado || e.detail.zerado)) return;
+        agendarSyncPassaporte(1500);
+      });
+    }
   }
 
   function zerarProgresso() {
@@ -1263,6 +1525,8 @@
     desenharAvatarCanvas: desenharAvatarCanvas,
     exportarPassaporte: exportarPassaporte,
     importarPassaporte: importarPassaporte,
+    sincronizarPassaporteAgora: sincronizarPassaporteNuvem,
+    recuperarPassaportePorChave: recuperarPassaportePorChave,
     registrarPontuacao: registrarPontuacao,
     obterStatusConsecutivas: obterStatusConsecutivas,
     registrarPartidaConsecutiva: registrarPartidaConsecutiva,

@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Primeira Aula &amp; Primeiros Passos (7º, 8º e 9º Ano)</title>
+  <link rel="stylesheet" href="pitch-core.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <style>
+    /* Seletor compacto de série encapsulado no badge da esquerda */
+    .serie-dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pitch-pill-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .pitch-pill-select:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(34, 211, 238, 0.28);
+    }
+    .serie-chevron {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      transition: transform 0.18s ease;
+    }
+    .serie-dropdown-wrap.aberto .serie-chevron {
+      transform: rotate(180deg);
+    }
+    .serie-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 124px;
+      padding: 5px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 60;
+    }
+    body.slide-dark .serie-menu {
+      background: #0f172a;
+      border-color: rgba(148, 163, 184, 0.32);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+    }
+    .serie-dropdown-wrap.aberto .serie-menu {
+      display: flex;
+    }
+    .serie-menu-item {
+      border: 0;
+      background: transparent;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    body.slide-dark .serie-menu-item { color: #e2e8f0; }
+    .serie-menu-item:hover { background: #eff6ff; color: #1d4ed8; }
+    body.slide-dark .serie-menu-item:hover { background: rgba(34, 211, 238, 0.16); color: #67e8f9; }
+    .serie-menu-item.ativa {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #ffffff;
+    }
+    .serie-menu-item.ativa::after {
+      content: '✓';
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    /* Seletor de série em destaque na capa */
+    .capa-serie-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .capa-serie-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .capa-serie-btn {
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .capa-serie-btn.ativa {
+      border-color: var(--cyan-neon);
+      background: rgba(34, 211, 238, 0.18);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+    }
+
+    /* Papel + Digital */
+    .dupla-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .dupla-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .dupla-card.obrigatorio {
+      border-color: #2563eb;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%);
+    }
+    .dupla-card.caderno {
+      border-color: #059669;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%);
+    }
+    .dupla-card.digital {
+      border-color: #7c3aed;
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 55%);
+    }
+    .selo-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .selo-azul { background: #dbeafe; color: #1d4ed8; }
+    .selo-verde { background: #d1fae5; color: #047857; }
+    .selo-roxo { background: #ede9fe; color: #6d28d9; }
+    .selo-ambar { background: #fef3c7; color: #b45309; }
+    .selo-rosa { background: #ffe4e6; color: #be123c; }
+
+    .destaque-regra {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      border-left: 5px solid #fbbf24;
+    }
+
+    /* Comparativo Tela Grande x Celular */
+    .telas-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .tela-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tela-card.recomendada {
+      border: 2px solid #2563eb;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+      background: linear-gradient(160deg, #eff6ff 0%, #ffffff 60%);
+    }
+    .lista-check {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-sec);
+    }
+    .lista-check li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .lista-check li strong { color: var(--text-main); }
+
+    /* Elenco da campanha (Slide 6) */
+    .campanha-banner {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(34, 211, 238, 0.32);
+    }
+    .campanha-elenco {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      min-height: 148px;
+    }
+    .campanha-elenco img {
+      height: 132px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
+    }
+    .campanha-elenco .membro-cast {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .campanha-elenco .membro-cast span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    /* Comemoração moonwalk */
+    .comemoracao-palco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1.5px solid rgba(34, 211, 238, 0.24);
+      overflow: hidden;
+    }
+    .comemoracao-palco.festa-ativa .pedro-moon {
+      animation: moonwalkTurbo 1.3s ease-in-out !important;
+    }
+    @keyframes moonwalkTurbo {
+      0% { transform: translateX(0) scale(1); }
+      30% { transform: translateX(-42px) rotate(-6deg) scale(1.1); }
+      68% { transform: translateX(34px) rotate(6deg) scale(1.1); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    /* Passo Favorito */
+    .fav-mockup {
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: #e2e8f0;
+      border: 1.5px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+    }
+    .fav-barra {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e293b;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-family: ui-monospace, Menlo, monospace;
+      color: #cbd5e1;
+    }
+    .fav-estrela {
+      margin-left: auto;
+      font-size: 1.15rem;
+      color: #fbbf24;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .fav-estrela:hover { transform: scale(1.25) rotate(12deg); }
+
+    /* Codinome Visor */
+    .codinome-visor {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.88));
+      border: 2px solid rgba(34, 211, 238, 0.52);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.16);
+    }
+    .codinome-visor img {
+      height: 128px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(34, 211, 238, 0.35));
+      animation: cmatLoboFesta 1.7s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .codinome-visor img.pop-novo {
+      animation: cmatAvatarPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .turma-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .turma-chip {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      color: #67e8f9;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Slide 9 — Memória do Navegador + Passaporte */
+    .memoria-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .alerta-gaveta {
+      background: linear-gradient(155deg, #fff1f2 0%, #ffffff 65%);
+      border: 2px solid #fb7185;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .passaporte-demo {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border: 2px solid #06b6d4;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 28px rgba(6, 182, 212, 0.18);
+    }
+    .codigo-caixa {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px dashed rgba(34, 211, 238, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #67e8f9;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .mini-pills-aparelho {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mini-pill-warn {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+
+    /* Passo a passo Salvar x Recuperar Passaporte (Slide 10) */
+    .pass-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pass-step-card {
+      border-radius: 18px;
+      padding: 20px;
+      background: rgba(17, 28, 51, 0.92);
+      border: 1.5px solid rgba(34, 211, 238, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pass-step-card.recuperar {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .mini-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mini-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .mini-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #06b6d4;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pass-step-card.recuperar .mini-num {
+      background: #34d399;
+    }
+    .pass-o-que-volta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    /* Arena Kahoot */
+    .fases-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .fases-wrap.duas-fases {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fase-card {
+      border-radius: 16px;
+      padding: 20px;
+      background: rgba(17, 28, 51, 0.92);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fase-card.f1 { border-color: rgba(34, 211, 238, 0.5); }
+    .fase-card.f2 { border-color: rgba(52, 211, 153, 0.5); }
+    .fase-card.f3 { border-color: rgba(251, 191, 36, 0.55); }
+    .fase-num {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .fase-card.f1 .fase-num { color: var(--cyan-neon); }
+    .fase-card.f2 .fase-num { color: var(--emerald-neon); }
+    .fase-card.f3 .fase-num { color: var(--gold-neon); }
+
+    /* Segredo oculto */
+    .segredo-gatilho {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.1);
+      color: var(--gold-neon);
+      font-family: var(--font-math);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .segredo-gatilho:hover {
+      transform: scale(1.14) rotate(8deg);
+      background: rgba(251, 191, 36, 0.25);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+    }
+    .segredo-revelado {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(34, 211, 238, 0.14));
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      color: #fef3c7;
+      font-size: 0.88rem;
+    }
+    .segredo-revelado.ativo { display: block; }
+
+    /* Checklist interativo do 1º acesso */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .chk-item:hover { border-color: #2563eb; transform: translateY(-1px); }
+    .chk-item.feito {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .chk-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.18s ease;
+    }
+    .chk-item.feito .chk-box {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+    .chk-titulo {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .chk-desc {
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .chk-item.chk-destaque { grid-column: 1 / -1; }
+    .chk-progresso-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chk-barra {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .chk-barra-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    /* Fila final de avatares */
+    .fila-avatares-final {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .fila-avatares-final img {
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.38));
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .dupla-grid, .telas-grid, .campanha-banner, .memoria-grid, .pass-steps-grid, .fases-wrap, .fases-wrap.duas-fases, .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+      .chk-item.chk-destaque { grid-column: auto; }
+      .serie-btn { padding: 4px 8px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pitch-progress-bar"><div class="pitch-progress-fill" id="pitch-progress-fill"></div></div>
+
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <header class="pitch-topbar">
+    <div class="pitch-brand">
+      <span class="pitch-brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19L12 5l8 14H4z"></path>
+          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span>CMAT — Primeiros Passos</span>
+      <div class="serie-dropdown-wrap" id="serie-dropdown-wrap">
+        <button type="button" class="pitch-pill-publico pitch-pill-select" id="btn-pill-serie" aria-haspopup="listbox" aria-expanded="false" title="Trocar série da apresentação">
+          <span id="pill-serie-topo">7º Ano</span>
+          <span class="serie-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="serie-menu" role="listbox" aria-label="Selecionar série">
+          <button type="button" class="serie-menu-item" role="option" data-set-serie="7ano">7º Ano</button>
+          <button type="button" class="serie-menu-item" role="option" data-set-serie="8ano">8º Ano</button>
+          <button type="button" class="serie-menu-item" role="option" data-set-serie="9ano">9º Ano</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pitch-top-actions">
+      <button type="button" class="pitch-btn-icon" id="btn-tela-cheia" aria-label="Tela cheia" title="Tela cheia (F)">
+        <svg id="icone-tela-cheia" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PALCO DE SLIDES ==================== -->
+  <main class="pitch-deck" aria-live="polite">
+
+    <!-- SLIDE 1: CAPA / GANCHO -->
+    <section class="slide tema-hero" data-tempo="0:45">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <span class="kicker">★ Primeira Aula • Guia de 1º Acesso 2027</span>
+            <h1 class="slide-titulo">
+              E se a Matemática saísse do papel e virasse um <span class="destaque">laboratório vivo</span>?
+            </h1>
+            <p class="slide-sub">
+              Conheça a <strong>CMAT — Central de Matemática</strong> e os <strong>passos essenciais</strong> do seu primeiro acesso para aproveitar tudo ao máximo o ano inteiro.
+            </p>
+
+            <div class="capa-serie-wrap">
+              <span class="capa-serie-label">Turma:</span>
+              <button type="button" class="capa-serie-btn" data-set-serie="7ano">7º Ano</button>
+              <button type="button" class="capa-serie-btn" data-set-serie="8ano">8º Ano</button>
+              <button type="button" class="capa-serie-btn" data-set-serie="9ano">9º Ano</button>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn-acao neon" onclick="window.CMAT_PITCH.proximo()">Começar a Missão →</button>
+            </div>
+          </div>
+
+          <div class="palco-personagens">
+            <div class="personagem-wrap anim-entrada-esq">
+              <div class="balao-fala">
+                <span class="falante">Prof. Pedro Ivo</span>
+                Galera, este ano a Matemática tem movimento, desafio e muita descoberta!
+              </div>
+              <img class="personagem-img anim-aura" src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo" />
+            </div>
+            <div class="personagem-wrap anim-entrada-dir">
+              <div class="balao-fala lobo">
+                <span class="falante">Lobo • Mascote</span>
+                E eu vou te mostrar o que fazer no 1º acesso para você já começar voando!
+              </div>
+              <img class="personagem-img anim-lobo-festa" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo mascote CMAT" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Capturar a atenção da turma e já selecionar a série correta (7º, 8º ou 9º Ano) nos botões da capa ou da barra superior.</p>
+        <p><strong>Fala sugerida:</strong> "Pessoal, bem-vindos! Hoje eu vou apresentar a CMAT — nossa Central de Matemática — e mostrar os primeiros passos essenciais para vocês configurarem tudo direitinho logo no primeiro acesso e tirarem o máximo proveito durante o ano."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: O MAPA DA CMAT -->
+    <section class="slide" data-tempo="0:45">
+      <div class="slide-inner">
+        <span class="kicker">01 • Como a CMAT funciona</span>
+        <h2 class="slide-titulo">Tudo organizado no ritmo do <span class="destaque">seu material físico</span></h2>
+        <p class="slide-sub" id="texto-mapa-serie">Estrutura oficial 2027 da sua série, sempre conectada ao livro que usamos em sala.</p>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa">📚</span> 100% Alinhada</div>
+            <p class="card-texto" id="card-estrutura-serie">Cada módulo na tela corresponde diretamente ao seu livro físico. Abriu o capítulo certo, está tudo lá.</p>
+          </article>
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa verde">🧭</span> Menu ☰ Índice</div>
+            <p class="card-texto">Gaveta lateral retrátil para saltar entre livros, capítulos, laboratórios e revisões em um clique.</p>
+          </article>
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa roxo">✨</span> Tela Limpa</div>
+            <p class="card-texto">Sem anúncios, sem poluição visual e sem distrações — foco total para entender a matéria com clareza.</p>
+          </article>
+          <article class="card">
+            <div class="card-titulo"><span class="icone-caixa ambar">⚡</span> Leve e Rápida</div>
+            <p class="card-texto">Abre em segundos no computador, no tablet ou no celular, direto pelo navegador — sem precisar instalar nada.</p>
+          </article>
+        </div>
+
+        <div class="barra-personagens">
+          <img class="anim-pedro-pulo" src="../assets/img/celebracoes/pedro_pulo.png" alt="Prof. Pedro Ivo pulando" />
+          <div class="falas">
+            <div class="balao-fala" style="max-width:none;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Os livros vão sendo liberados no ritmo das nossas aulas — assim ninguém se perde no caminho.
+            </div>
+            <div class="balao-fala lobo" style="max-width:none;">
+              <span class="falante">Lobo • Mascote</span>
+              Faltou a uma aula ou quer revisar antes da prova? É só abrir o módulo na CMAT!
+            </div>
+          </div>
+          <img class="anim-lobo-carimbo" src="../assets/img/celebracoes/lobo_selo.png" alt="Lobo selo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Explicar rapidamente a organização dos livros/módulos e o conceito de Tela Limpa.</p>
+        <p><strong>Fala sugerida:</strong> "Você nunca vai ficar perdido procurando conteúdo. A CMAT espelha o nosso livro físico — mudou de capítulo na sala, você já encontra o módulo certo, o laboratório e a revisão ali dentro."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: APOSTILA + CADERNO + CMAT -->
+    <section class="slide" data-tempo="0:55">
+      <div class="slide-inner">
+        <span class="kicker">02 • A Regra de Ouro das Aulas</span>
+        <h2 class="slide-titulo">Papel + Digital: a <span class="destaque">dupla que faz você evoluir</span></h2>
+        <p class="slide-sub">Ter a CMAT é incrível — mas a Matemática de verdade nasce quando você escreve, testa e pensa no papel.</p>
+
+        <div class="dupla-grid">
+          <article class="dupla-card obrigatorio">
+            <span class="selo-inline selo-azul">Obrigatório em aula</span>
+            <h3 class="card-titulo">📘 Apostila (Livro Físico)</h3>
+            <p class="card-texto">Traga <strong>sempre</strong> para a sala! É nela que acompanhamos a teoria, os exemplos e os <strong>Exercícios Propostos</strong> das tarefas.</p>
+          </article>
+
+          <article class="dupla-card caderno">
+            <span class="selo-inline selo-verde">Em aula e em casa</span>
+            <h3 class="card-titulo">📓 Caderno de Anotações</h3>
+            <p class="card-texto">Seu laboratório no papel: anote <strong>raciocínios, contas passo a passo, dicas e dúvidas</strong> tanto na sala quanto estudando em casa.</p>
+          </article>
+
+          <article class="dupla-card digital">
+            <span class="selo-inline selo-roxo">Seu reforço interativo</span>
+            <h3 class="card-titulo">💻 CMAT Digital</h3>
+            <p class="card-texto">Simulações visuais, <strong>Estudo Guiado</strong>, Arena <em>Kahoot!</em>, jogos e envio das tarefas para turbinar o que você fez no papel.</p>
+          </article>
+        </div>
+
+        <div class="destaque-regra">
+          <span style="font-size:1.5rem;">⚠️</span>
+          <div>
+            <strong>Combinado oficial:</strong> a CMAT <strong>não substitui</strong> a apostila nem o caderno. Na hora da prova, quem raciocina com a mão treinada no papel tem uma vantagem gigante!
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:55):</strong> Reforçar de forma firme, porém leve, a obrigatoriedade da apostila em aula e do caderno em casa e na escola.</p>
+        <p><strong>Fala sugerida:</strong> "Combinado número um do ano: apostila SEMPRE na mochila em dia de aula e caderno aberto para registrar os cálculos em sala e em casa. A CMAT potencializa o seu estudo, mas é no papel que o cérebro fixa o raciocínio para a prova."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: TELA GRANDE VS CELULAR -->
+    <section class="slide" data-tempo="0:50">
+      <div class="slide-inner">
+        <span class="kicker">03 • Onde acessar?</span>
+        <h2 class="slide-titulo">Todas as telas valem — mas a <span class="destaque">tela grande dá vantagem</span>!</h2>
+        <p class="slide-sub">Você pode estudar de qualquer aparelho. Só saiba quando cada tela brilha mais:</p>
+
+        <div class="telas-grid">
+          <article class="tela-card recomendada">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <h3 class="card-titulo" style="font-size:1.18rem;">🖥️ Computador ou Tablet</h3>
+              <span class="selo-inline selo-azul">★ Melhor experiência</span>
+            </div>
+            <ul class="lista-check">
+              <li><span>✅</span><span><strong>Laboratórios e gráficos</strong> muito mais amplos para arrastar e enxergar detalhes.</span></li>
+              <li><span>✅</span><span><strong>Jogos e campanhas</strong> com visão completa do mapa, cenários e botões confortáveis.</span></li>
+              <li><span>✅</span><span><strong>Estudo com livro ao lado:</strong> fica fácil olhar o módulo na tela e resolver no caderno.</span></li>
+              <li><span>✅</span><span><strong>Menos distrações</strong> de notificações enquanto você revisa para a prova.</span></li>
+            </ul>
+          </article>
+
+          <article class="tela-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <h3 class="card-titulo" style="font-size:1.18rem;">📱 Celular</h3>
+              <span class="selo-inline selo-verde">Super válido!</span>
+            </div>
+            <ul class="lista-check">
+              <li><span>👍</span><span>Excelente para <strong>revisar fórmulas</strong> e resumos rápidos no caminho ou no sofá.</span></li>
+              <li><span>👍</span><span>Ótimo para acessar a <strong>Arena <em>Kahoot!</em></strong> e conferir os exercícios de tarefa.</span></li>
+              <li><span>👍</span><span>Ideal para mandar respostas no <strong>Formulário Google</strong> pelo Google Sala de Aula.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="barra-personagens" style="padding:10px 16px;">
+          <img class="anim-lobo-festa" style="height:66px;" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo" />
+          <div class="balao-fala lobo" style="max-width:none;">
+            <span class="falante">Lobo • Dica de Acesso</span>
+            <strong>Regra prática:</strong> prefira sempre que possível o <strong>computador ou tablet</strong> para laboratórios e jogos — e deixe o celular como aliado rápido! E <strong>atenção</strong>: logo mais vamos te contar um segredo sobre trocar de aparelho…
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:50):</strong> Mostrar que computador/tablet entregam a melhor experiência, sem excluir quem só tem celular, e criar gancho para o alerta de pontuação por dispositivo.</p>
+        <p><strong>Fala sugerida:</strong> "Dá para usar no celular? Dá sim, tudo é adaptado! Mas se você tiver computador ou tablet em casa, a experiência nos laboratórios, gráficos e jogos fica bem melhor — e ainda te ajuda a estudar com o caderno aberto ao lado."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: LABORATÓRIOS INTERATIVOS -->
+    <section class="slide" data-tempo="1:20">
+      <div class="slide-inner">
+        <span class="kicker">04 • Experimente ao vivo</span>
+        <h2 class="slide-titulo">Laboratórios Interativos: <span class="destaque">mexa e descubra o porquê</span></h2>
+
+        <div class="lab-preview-card" role="button" tabindex="0" onclick="window.CMAT_PITCH.abrirLab('lab-misturador.html')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.CMAT_PITCH.abrirLab('lab-misturador.html');}" title="Clique para abrir o Misturador de Razão e Diluição em página inteira">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span class="lab-preview-pill">🧪 Experimento em Página Inteira</span>
+            <h3 style="font-size:1.4rem; font-weight:900; color:var(--text-main); line-height:1.18;">Misturador de Razão e Diluição</h3>
+            <p class="card-texto" style="font-size:0.95rem;">
+              Misture <strong>Suco concentrado</strong> e <strong>Água</strong> no frasco graduado, veja a simplificação automática da razão em tempo real e encare os modos <strong>Exploração Livre</strong>, <strong>Alvo de Mistura</strong> e <strong>Desafio</strong>!
+            </p>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <span class="btn-acao">🧪 Abrir Experimento Agora →</span>
+            </div>
+
+            <div class="barra-personagens" style="padding:10px 14px; margin-top:4px;">
+              <img class="anim-lobo-festa" style="height:68px;" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo empolgado" />
+              <div class="balao-fala lobo" style="max-width:none; font-size:0.86rem;">
+                <span class="falante">Lobo • Mascote</span>
+                Testando ao vivo você enxerga na hora por que a regra funciona — e nunca mais esquece!
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-preview-beaker">
+            <svg viewBox="0 0 430 330" role="img" aria-label="Prévia do Misturador de Razão e Diluição">
+              <defs>
+                <clipPath id="clip-prev-pp">
+                  <rect x="96" y="24" width="124" height="244" rx="4"></rect>
+                </clipPath>
+              </defs>
+              <rect x="96" y="24" width="124" height="244" fill="#ffffff"></rect>
+              <g clip-path="url(#clip-prev-pp)">
+                <rect x="96" y="97" width="124" height="122" fill="#38bdf8"></rect>
+                <rect x="96" y="219" width="124" height="49" fill="#7c3aed"></rect>
+                <line x1="96" y1="219" x2="220" y2="219" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="4 3"></line>
+                <text x="158" y="158" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#0c4a6e">Água</text>
+                <text x="158" y="244" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#ffffff">Suco</text>
+              </g>
+              <path d="M94 18 L94 266 Q94 270 99 270 L217 270 Q222 270 222 266 L222 18" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"></path>
+              <line x1="88" y1="18" x2="228" y2="18" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"></line>
+              <g font-family="sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="end">
+                <line x1="84" y1="24" x2="94" y2="24" stroke="#334155" stroke-width="1.5"></line><text x="80" y="28">1 000 mL</text>
+                <line x1="84" y1="73" x2="94" y2="73" stroke="#334155" stroke-width="1.5"></line><text x="80" y="77">800 mL</text>
+                <line x1="84" y1="122" x2="94" y2="122" stroke="#334155" stroke-width="1.5"></line><text x="80" y="126">600 mL</text>
+                <line x1="84" y1="171" x2="94" y2="171" stroke="#334155" stroke-width="1.5"></line><text x="80" y="175">400 mL</text>
+                <line x1="84" y1="219" x2="94" y2="219" stroke="#334155" stroke-width="1.5"></line><text x="80" y="223">200 mL</text>
+                <line x1="84" y1="268" x2="94" y2="268" stroke="#334155" stroke-width="1.5"></line><text x="80" y="272">0 mL</text>
+              </g>
+              <line x1="224" y1="97" x2="244" y2="97" stroke="#2563eb" stroke-width="2"></line>
+              <rect x="244" y="83" width="174" height="28" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"></rect>
+              <text x="331" y="97" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="11.5" font-weight="800" fill="#2563eb">Volume Total: 700 mL</text>
+              <line x1="224" y1="219" x2="244" y2="219" stroke="#7c3aed" stroke-width="2"></line>
+              <rect x="244" y="205" width="174" height="28" rx="7" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"></rect>
+              <text x="331" y="219" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed">Concentrado: 200 mL</text>
+              <rect x="244" y="142" width="174" height="34" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"></rect>
+              <text x="331" y="159" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#0f172a">200 / 500 = 2 : 5</text>
+              <text x="418" y="318" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:20):</strong> Abrir o <strong>Misturador de Razão e Diluição</strong> em tela cheia para a turma ver um laboratório real em ação.</p>
+        <p><strong>Fala sugerida:</strong> "Em vez de só decorar fórmula, vocês experimentam! Vou clicar aqui no Misturador e vocês me dizem quanto de água e quanto de suco eu coloco..." (Pressione ESC ou clique em Voltar à Apresentação para retornar.)</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: MODO DESAFIO & CAMPANHA DA SÉRIE (ADAPTÁVEL!) -->
+    <section class="slide tema-escuro" data-tempo="1:05">
+      <div class="slide-inner">
+        <span class="kicker">05 • Revisão &amp; Desafios</span>
+        <h2 class="slide-titulo">Fechou o capítulo? Entre no <span class="destaque" id="titulo-campanha-serie">Modo Desafio</span>!</h2>
+
+        <div class="campanha-banner">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <span class="selo-inline" style="background:rgba(34,211,238,0.18); color:#67e8f9; border:1px solid rgba(34,211,238,0.4);" id="badge-campanha-serie">Campanha 2027</span>
+            <h3 style="font-size:1.3rem; font-weight:900; color:#f8fafc;" id="nome-campanha-serie">Sinal Fantasma</h3>
+            <p style="font-size:0.93rem; color:#cbd5e1; line-height:1.48;" id="desc-campanha-serie"></p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="turma-chip">📘 Estudo Guiado (Caderno de Revisão)</span>
+              <span class="turma-chip" style="color:#fde68a; border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.12);">🎮 Jogos &amp; Pontuação</span>
+            </div>
+          </div>
+
+          <div class="campanha-elenco" id="elenco-campanha-serie"></div>
+        </div>
+
+        <div class="comemoracao-palco" id="palco-festa-pp">
+          <img class="personagem-img compacto pedro-moon anim-moonwalk-loop" style="height:106px;" src="../assets/img/celebracoes/pedro_moonwalk.png" alt="Prof. Pedro Ivo fazendo moonwalk" />
+          <div style="display:flex; flex-direction:column; gap:8px; max-width:440px;">
+            <div class="balao-fala" style="max-width:none; font-size:0.88rem;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Mandou bem no desafio? Rola até passinho de comemoração na tela!
+            </div>
+            <button type="button" class="btn-acao neon" id="btn-testar-festa" style="width:fit-content; padding:8px 16px; font-size:0.86rem;">🎉 Testar Comemoração!</button>
+          </div>
+          <img class="personagem-img compacto anim-lobo-festa" style="height:104px;" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo comemorando" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:05):</strong> Mostrar o universo visual da série (Sinal Fantasma no 7º, Vila Brisa no 8º, Missão 23 Capítulos no 9º) e arrancar risadas com a comemoração.</p>
+        <p><strong>Fala sugerida:</strong> "Quando o capítulo termina, a CMAT muda para o visual escuro do Modo Revisão &amp; Desafios. Ali fica o Estudo Guiado para revisar antes da prova e os nossos desafios com os personagens da série!"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PASSO 1 — SALVAR O LINK NOS FAVORITOS -->
+    <section class="slide" data-tempo="0:45">
+      <div class="slide-inner">
+        <span class="kicker">Passo 1 de 6 • Primeiro Acesso</span>
+        <h2 class="slide-titulo">Entre pelo <span class="destaque">link certo</span> e salve nos Favoritos</h2>
+        <p class="slide-sub">O primeiro hábito dos alunos mais organizados é deixar a CMAT a <strong>1 clique</strong> de distância.</p>
+
+        <div class="split-stage">
+          <div class="fav-mockup">
+            <div style="font-size:0.75rem; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em;">Barra do seu navegador</div>
+            <div class="fav-barra">
+              <span>🔒</span>
+              <span id="fav-url-demo">CMAT • 7º Ano — Livros e Capítulos</span>
+              <span class="fav-estrela" id="btn-estrela-fav" title="Clique para favoritar!">☆</span>
+            </div>
+            <div id="fav-msg-demo" style="font-size:0.84rem; color:#94a3b8;">Clique na estrela ☆ acima para simular o favorito!</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <article class="card">
+              <div class="card-titulo"><span class="icone-caixa">💻</span> No computador ou tablet</div>
+              <p class="card-texto">Aperte <strong>Ctrl + D</strong> (ou toque na estrela da barra de endereço) e salve na pasta de favoritos da escola.</p>
+            </article>
+            <article class="card">
+              <div class="card-titulo"><span class="icone-caixa verde">📱</span> No celular</div>
+              <p class="card-texto">Use o menu do navegador → <strong>“Adicionar à tela inicial”</strong> para criar o ícone direto da CMAT.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="destaque-regra">
+          <span style="font-size:1.35rem;">📌</span>
+          <div><strong>Dica de ouro:</strong> nunca perca tempo na véspera da prova procurando link perdido em conversa antiga. Salvou hoje, está pronto o ano todo!</div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Garantir que todo mundo saiba criar o atalho no 1º acesso para não perder o link oficial da série.</p>
+        <p><strong>Fala sugerida:</strong> "No primeiro acesso, antes mesmo de sair explorando: clique na estrela e salve a página da nossa série nos Favoritos — ou na tela inicial do celular. Cinco segundos hoje te economizam o ano inteiro."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PASSO 2 — PERFIL, TURMA, AVATAR E CODINOME -->
+    <section class="slide tema-escuro" data-tempo="1:15">
+      <div class="slide-inner">
+        <span class="kicker">Passo 2 de 6 • Primeiro Acesso</span>
+        <h2 class="slide-titulo">Monte seu <span class="destaque">Perfil</span>, <span class="destaque">Avatar</span> e <span class="destaque">Codinome Seguro</span></h2>
+
+        <div class="split-stage">
+          <div class="grade-avatares" id="grade-avatares-pp">
+            <div class="avatar-card selecionado" data-avatar="astro" data-nome="Astronauta Pi">
+              <img src="../assets/img/celebracoes/astro_festa.png" alt="Astronauta Pi" />
+              <div class="avatar-nome">Astronauta Pi</div>
+              <div class="avatar-tag">Inicial</div>
+            </div>
+            <div class="avatar-card" data-avatar="robo" data-nome="Robô Geo">
+              <img src="../assets/img/celebracoes/robo_festa.png" alt="Robô Geo" />
+              <div class="avatar-nome">Robô Geo</div>
+              <div class="avatar-tag">Inicial</div>
+            </div>
+            <div class="avatar-card" data-avatar="coruja" data-nome="Coruja Lógica">
+              <img src="../assets/img/celebracoes/coruja_festa.png" alt="Coruja Lógica" />
+              <div class="avatar-nome">Coruja Lógica</div>
+              <div class="avatar-tag">Inicial</div>
+            </div>
+            <div class="avatar-card" data-avatar="raposa" data-nome="Raposa Áurea">
+              <img src="../assets/img/celebracoes/raposa_festa.png" alt="Raposa Áurea" />
+              <div class="avatar-nome">Raposa Áurea</div>
+              <div class="avatar-tag">Inicial</div>
+            </div>
+            <div class="avatar-card" data-avatar="nave" data-nome="Nave Vetor">
+              <img src="../assets/img/celebracoes/nave_festa.png" alt="Nave Vetor" />
+              <div class="avatar-nome">Nave Vetor</div>
+              <div class="avatar-tag">Inicial</div>
+            </div>
+            <div class="avatar-card" data-avatar="gato" data-nome="Gato Cartesiano">
+              <img src="../assets/img/celebracoes/gato_festa.png" alt="Gato Cartesiano" />
+              <div class="avatar-nome">Gato Cartesiano</div>
+              <div class="avatar-tag">Inicial</div>
+            </div>
+            <div class="avatar-card lendario oculto" data-avatar="dragao" data-nome="Dragão Fractal" title="Clique para espiar este avatar lendário!">
+              <img src="../assets/img/celebracoes/dragao_festa.png" alt="Dragão Fractal" />
+              <div class="avatar-nome">Dragão Fractal</div>
+              <div class="avatar-tag">★ 3 estrelas</div>
+            </div>
+            <div class="avatar-card lendario oculto" data-avatar="fenix" data-nome="Fênix Quântica" title="Clique para espiar este avatar lendário!">
+              <img src="../assets/img/celebracoes/fenix_festa.png" alt="Fênix Quântica" />
+              <div class="avatar-nome">Fênix Quântica</div>
+              <div class="avatar-tag">★ Lendário</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="codinome-visor">
+              <img id="preview-avatar-img" src="../assets/img/celebracoes/astro_festa.png" alt="Avatar selecionado" />
+              <div>
+                <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan-neon); font-weight:800;">Seu Cartão na CMAT</div>
+                <div id="preview-codinome" style="font-size:1.18rem; font-weight:900; color:#fff; margin:3px 0;">Explorador de Pitágoras</div>
+                <div id="preview-avatar-lbl" style="font-size:0.84rem; color:#cbd5e1; font-weight:700;">Avatar: Astronauta Pi</div>
+                <div class="turma-chips" id="turmas-perfil-chips"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-acao neon" id="btn-sortear-codinome" style="font-size:0.86rem; padding:9px 15px;">🎲 Sortear Codinome</button>
+              <button type="button" class="btn-acao ouro" id="btn-revelar-lendarios" style="font-size:0.86rem; padding:9px 15px;">✨ Espiar Lendários</button>
+            </div>
+
+            <div class="balao-fala lobo" style="max-width:none; font-size:0.88rem;">
+              <span class="falante">Lobo • Turma &amp; Privacidade</span>
+              <strong>Passo essencial:</strong> confira se marcou a <strong>sua turma correta</strong>! No <strong>Ranking TOP 5</strong> você aparece só com seu <strong>Codinome Seguro</strong> — diversão com privacidade total.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:15):</strong> Explicar como escolher turma certa, avatar e codinome seguro, e mostrar os 2 avatares lendários.</p>
+        <p><strong>Fala sugerida:</strong> "No primeiro acesso, abra o seu Perfil na barra superior: marque a turma certa, escolha sua cor, seu avatar e seu Codinome Seguro. É ele que aparece no Ranking TOP 5!"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PASSO 3 — ONDE FICA SALVA A PONTUAÇÃO (EXPLICAÇÃO DIDÁTICA!) -->
+    <section class="slide" data-tempo="1:15">
+      <div class="slide-inner">
+        <span class="kicker">Passo 3 de 6 • O MAIS IMPORTANTE!</span>
+        <h2 class="slide-titulo">Onde fica salva sua <span class="destaque">pontuação</span>? (Não perca nada!)</h2>
+        <p class="slide-sub">Pense no seu navegador como o <strong>console de um videogame</strong>: o progresso fica guardado dentro <em>daquele</em> aparelho.</p>
+
+        <div class="memoria-grid">
+          <article class="alerta-gaveta">
+            <span class="selo-inline selo-rosa">⚠️ Atenção de Ouro</span>
+            <h3 class="card-titulo" style="font-size:1.12rem;">É como um “cartão de memória” dentro do navegador</h3>
+            <p class="card-texto" style="font-size:0.92rem;">
+              Suas <strong>estrelas, avatares lendários, conquistas e segredos</strong> ficam salvos <strong>apenas no dispositivo e no navegador</strong> que você usou (ex.: só no Chrome do seu computador).
+            </p>
+            <div style="font-size:0.86rem; font-weight:800; color:#9f1239; margin-top:2px;">O que pode ZERAR sua pontuação:</div>
+            <div class="mini-pills-aparelho">
+              <span class="mini-pill-warn">🧹 Limpar dados do navegador</span>
+              <span class="mini-pill-warn">🕵️ Usar aba anônima</span>
+              <span class="mini-pill-warn">📱⇄💻 Trocar de aparelho sem código</span>
+            </div>
+            <p class="card-texto" style="font-size:0.84rem; color:#475569; margin-top:2px;">
+              <strong>Traduzindo:</strong> apagar o “histórico e dados de sites” do navegador é como apagar o progresso salvo do seu jogo — volta tudo para o zero!
+            </p>
+          </article>
+
+          <article class="passaporte-demo">
+            <div>
+              <span class="selo-inline" style="background:rgba(34,211,238,0.18); color:#67e8f9; border:1px solid rgba(34,211,238,0.4);">🔑 Chave Única Permanente</span>
+              <h3 style="font-size:1.18rem; font-weight:900; margin-top:8px;">Salve UMA vez para o ano todo!</h3>
+              <p style="font-size:0.88rem; color:#cbd5e1; line-height:1.45; margin-top:4px;">
+                A CMAT gera uma <strong>chave única e permanente</strong> só para você. Seu progresso sincroniza sozinho — mesmo que você mude de codinome ou avatar depois!
+              </p>
+            </div>
+
+            <div class="codigo-caixa" id="codigo-passaporte-demo" style="font-size:1.08rem; font-weight:900; text-align:center; letter-spacing:0.08em;">CMAT-K7P2-9X4M</div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn-acao neon" id="btn-copiar-demo" style="justify-content:center; font-size:0.88rem; padding:10px 16px;">📋 Simular: Copiar Minha Chave</button>
+              <div id="msg-copiar-demo" style="font-size:0.8rem; color:#94a3b8; text-align:center;">Guarde essa chave única no e-mail, Google Keep ou bloco de notas!</div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:15):</strong> Explicar de forma super simples e memorável que a pontuação é salva por dispositivo/navegador e pode zerar se apagarem os dados do navegador — e apresentar o código do Passaporte (<code>CMAT-...</code>) como salvação.</p>
+        <p><strong>Fala sugerida:</strong> "Imagina que você está na fase final de um jogo e apaga o cartão de memória. É exatamente isso que acontece se você limpar os dados do navegador ou usar aba anônima! Por isso, na CMAT existe o código do Passaporte: ele começa com CMAT-. Sempre que você conquistar algo importante, copie e guarde no seu e-mail ou no bloco de notas — se trocar de aparelho, é só colar!"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PASSO A PASSO DA CHAVE ÚNICA PERMANENTE -->
+    <section class="slide tema-escuro" data-tempo="1:00">
+      <div class="slide-inner">
+        <span class="kicker">Passo 3 • Chave Única Permanente</span>
+        <h2 class="slide-titulo">Guarde <span class="destaque">1 única chave</span> e recupere tudo quando quiser</h2>
+        <p class="slide-sub">Sem senha e sem ficar gerando códigos novos: salvou no 1º dia, vale para o ano inteiro — até 7 meses depois!</p>
+
+        <div class="pass-steps-grid">
+          <article class="pass-step-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <h3 class="card-titulo" style="font-size:1.12rem; color:#67e8f9;">📤 No 1º Acesso (só 1 vez!)</h3>
+              <span class="selo-inline" style="background:rgba(34,211,238,0.18); color:#67e8f9; border:1px solid rgba(34,211,238,0.4);">Sincroniza sozinho</span>
+            </div>
+            <ol class="mini-steps">
+              <li><span class="mini-num">1</span><span>Clique no botão do <strong>seu Perfil</strong> no canto superior da CMAT.</span></li>
+              <li><span class="mini-num">2</span><span>Entre na aba <strong>🎨 Perfil &amp; Skins</strong> e veja sua chave <strong>CMAT-XXXX-XXXX</strong>.</span></li>
+              <li><span class="mini-num">3</span><span>Toque em <strong>📋 Copiar minha chave</strong> e guarde no seu <strong>e-mail, Google Keep ou caderno</strong>.</span></li>
+            </ol>
+          </article>
+
+          <article class="pass-step-card recuperar">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <h3 class="card-titulo" style="font-size:1.12rem; color:#6ee7b7;">📥 Em outro aparelho (a qualquer hora!)</h3>
+              <span class="selo-inline" style="background:rgba(52,211,153,0.18); color:#6ee7b7; border:1px solid rgba(52,211,153,0.4);">Sempre atualizado</span>
+            </div>
+            <ol class="mini-steps">
+              <li><span class="mini-num">1</span><span>No novo aparelho/navegador, abra o <strong>seu Perfil</strong> e vá em <strong>🎨 Perfil &amp; Skins</strong>.</span></li>
+              <li><span class="mini-num">2</span><span>Cole sua <strong>chave única do 1º dia</strong> no campo <em>Recuperar progresso</em>.</span></li>
+              <li><span class="mini-num">3</span><span>Clique em <strong>Recuperar</strong> — pronto, volta exatamente onde você parou!</span></li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="pass-o-que-volta">
+          <span>✅ Codinome &amp; Turma</span>
+          <span>•</span>
+          <span>✅ Avatar &amp; Cor</span>
+          <span>•</span>
+          <span>✅ Estrelas &amp; Ranking atualizado</span>
+          <span>•</span>
+          <span>✅ Easter Eggs</span>
+          <span>•</span>
+          <span>✅ Avanço das Campanhas</span>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:00):</strong> Destacar que a chave é <strong>única para o ano inteiro</strong> — não precisa gerar códigos novos todo mês. Se o aluno trocar o codinome ou avatar, o progresso e a posição no ranking são atualizados automaticamente.</p>
+        <p><strong>Fala sugerida:</strong> "Você só precisa guardar essa chave UMA vez hoje! Toda vez que você joga, acha um segredo ou até troca de nome e avatar, a CMAT atualiza tudo sozinha nessa mesma chave — e no ranking seu nome novo aparece mantendo sua pontuação!"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PASSO 4 — ROTINA DE TAREFAS -->
+    <section class="slide" data-tempo="0:55">
+      <div class="slide-inner">
+        <span class="kicker">Passo 4 de 6 • Rotina que funciona</span>
+        <h2 class="slide-titulo">Tarefas de Casa: <span class="destaque">3 passos claros e justos</span></h2>
+        <p class="slide-sub">Na aba <strong>Em Sala &amp; Tarefa</strong> de cada módulo, você sempre sabe exatamente o que fazer.</p>
+
+        <div class="fluxo-passos">
+          <article class="passo-card">
+            <span class="passo-num">1</span>
+            <h3 class="card-titulo">Resolva no Livro Físico</h3>
+            <p class="card-texto">Faça os <strong>Exercícios Propostos</strong> no seu livro e deixe os cálculos organizados no caderno.</p>
+          </article>
+          <article class="passo-card">
+            <span class="passo-num roxo">2</span>
+            <h3 class="card-titulo">Envie no Formulário Google</h3>
+            <p class="card-texto">Acesse pelo <strong>Google Sala de Aula</strong> e registre suas respostas. <strong>Nota e gabarito ficam ocultos</strong> até a correção!</p>
+          </article>
+          <article class="passo-card">
+            <span class="passo-num verde">3</span>
+            <h3 class="card-titulo">Top 3 de Dúvidas em Sala</h3>
+            <p class="card-texto">Na aula seguinte, resolvemos juntos os 3 exercícios mais desafiadores da turma e liberamos o gabarito oficial.</p>
+          </article>
+        </div>
+
+        <div class="barra-personagens">
+          <img class="anim-pedro-corrida" src="../assets/img/celebracoes/pedro_corrida.png" alt="Prof. Pedro Ivo em ritmo" />
+          <div class="falas">
+            <div class="balao-fala" style="max-width:none;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Errar na tarefa não é problema — é o mapa que me mostra onde ajudar você <strong>antes</strong> da prova!
+            </div>
+            <div class="balao-fala lobo" style="max-width:none;">
+              <span class="falante">Lobo • Dica de Ouro</span>
+              Envie sempre antes da aula de correção para garantir sua entrega em dia no Diário de Tarefas!
+            </div>
+          </div>
+          <img class="anim-lobo-carimbo" src="../assets/img/celebracoes/lobo_selo.png" alt="Lobo selo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:55):</strong> Deixar cristalino o fluxo livro físico → Formulário Google no Google Sala de Aula → correção Top 3.</p>
+        <p><strong>Fala sugerida:</strong> "Faz no papel, lança no Formulário pelo Google Sala de Aula. A nota e o gabarito ficam ocultos de propósito até a gente corrigir juntos na aula seguinte — assim ninguém copia resposta e todo mundo aprende de verdade."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: PASSO 5 — ARENA KAHOOT! (ADAPTÁVEL!) -->
+    <section class="slide tema-escuro" data-tempo="0:55">
+      <div class="slide-inner">
+        <span class="kicker">Passo 5 de 6 • Arena Kahoot!</span>
+        <h2 class="slide-titulo" id="titulo-arena-serie"><span class="destaque">35 questões por capítulo</span> em 2 fases</h2>
+        <p class="slide-sub" id="sub-arena-serie">Treino inteligente para descobrir as pegadinhas antes da prova — nunca na hora da prova.</p>
+
+        <div class="fases-wrap duas-fases" id="grid-arena-fases"></div>
+
+        <div class="barra-personagens">
+          <img class="anim-lobo-festa" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo na Arena" />
+          <div class="falas">
+            <div class="balao-fala lobo" style="max-width:none;" id="fala-lobo-arena"></div>
+            <div class="balao-fala" style="max-width:none;">
+              <span class="falante">Prof. Pedro Ivo</span>
+              Não deixe a revisão assíncrona só para a véspera da prova — jogue logo que fecharmos cada capítulo!
+            </div>
+          </div>
+          <img class="anim-pedro-pulo" src="../assets/img/celebracoes/pedro_pulo.png" alt="Prof. Pedro Ivo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:55):</strong> Explicar o formato exato da Arena Kahoot! da série (35 questões / 2 fases no 7º e 8º Ano; 45 questões / 3 fases no 9º Ano).</p>
+        <p><strong>Fala sugerida:</strong> "Toda vez que fechamos um capítulo, a Arena Kahoot! vira o nosso treino oficial. Em sala fazemos a Fase 1 juntos — e a revisão completa já fica aberta para você praticar no seu ritmo em casa."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PASSO 6 — SEGREDOS & COLABORADORES -->
+    <section class="slide tema-escuro" data-tempo="1:00">
+      <button type="button" class="segredo-gatilho" id="btn-segredo-slide" title="O que será isso?">π</button>
+      <div class="slide-inner">
+        <span class="kicker">Passo 6 de 6 • Vá Além do Básico</span>
+        <h2 class="slide-titulo">Segredos Ocultos &amp; <span class="destaque">Colaboradores da CMAT</span></h2>
+        <p class="slide-sub">Quem explora com atenção descobre surpresas — e ainda ajuda a deixar a plataforma cada vez mais perfeita!</p>
+
+        <div class="grid-2" style="gap:18px;">
+          <article class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card-titulo"><span class="icone-caixa ambar">🔍</span> Passaporte &amp; Segredos</div>
+            <p class="card-texto">Testando combinações especiais nos <strong>laboratórios</strong>, achando <strong>símbolos discretos</strong> ou descobrindo <strong>gatilhos secretos</strong>, você desbloqueia curiosidades da história da Matemática, soma pontos e preenche seu Passaporte com insígnias!</p>
+            <p class="card-texto" style="font-size:0.84rem; color:#fde68a;"><em>Dica: tem um segredo escondido bem aqui neste slide… já encontrou?</em></p>
+            <div class="segredo-revelado" id="caixa-segredo-revelado">
+              <strong>★ Segredo Descoberto!</strong> Você achou o símbolo <strong>π</strong>! Na CMAT, os segredos funcionam exatamente assim — valem pontos e insígnias no seu Passaporte!
+            </div>
+          </article>
+
+          <article class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card-titulo"><span class="icone-caixa verde">🛠️</span> Você é Colaborador da CMAT!</div>
+            <p class="card-texto">Achou erro de <strong>conta, sinal, gabarito, digitação ou botão</strong>? Anote o <strong>Livro • Módulo • Questão</strong> (ou tire um print) e avise o <strong>Prof. Pedro Ivo</strong> em sala ou pelo canal da CMAT.</p>
+            <div style="padding:10px 12px; border-radius:12px; background:rgba(52,211,153,0.14); border:1px solid rgba(52,211,153,0.4); color:#a7f3d0; font-size:0.88rem; font-weight:700;">
+              ★ Erro real confirmado = correção para toda a turma + <strong>bonificação garantida!</strong>
+            </div>
+          </article>
+        </div>
+
+        <div class="barra-personagens" style="padding:10px 16px;">
+          <img class="anim-lobo-carimbo" style="height:68px;" src="../assets/img/celebracoes/lobo_selo.png" alt="Lobo selo colaborador" />
+          <div class="balao-fala lobo" style="max-width:none; font-size:0.88rem;">
+            <span class="falante">Lobo • Caçador de Segredos &amp; Falhas</span>
+            Quem encontra um erro estudando prova que está prestando atenção de verdade — isso vale reconhecimento!
+          </div>
+          <img class="anim-pedro-pulo" style="height:68px;" src="../assets/img/celebracoes/pedro_pulo.png" alt="Prof. Pedro Ivo" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:00):</strong> Criar curiosidade com os segredos (clique no <code>π</code> no canto superior direito!) e dar protagonismo aos alunos como Colaboradores da CMAT.</p>
+        <p><strong>Fala sugerida:</strong> "Tem um detalhe escondido aqui nesse slide — alguém viu?" (Clique no π!) "E tem mais: se acharem qualquer erro estudando, me avisem com o print ou o número do módulo. Confirmou? Eu corrijo para todo mundo e vocês ganham bonificação!"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: CHECKLIST INTERATIVO DO 1º ACESSO -->
+    <section class="slide" data-tempo="1:00">
+      <div class="slide-inner">
+        <span class="kicker">Missão de Hoje • Checklist Interativo</span>
+        <h2 class="slide-titulo">Antes de sair da aula, <span class="destaque">garanta os 7 passos</span></h2>
+
+        <div class="chk-progresso-wrap">
+          <div class="chk-barra"><div class="chk-barra-fill" id="chk-barra-fill"></div></div>
+          <strong id="chk-status" style="font-size:0.9rem; color:#2563eb; white-space:nowrap;">0 / 7 concluídos</strong>
+        </div>
+
+        <div class="checklist-grid" id="checklist-primeiro-acesso">
+          <button type="button" class="chk-item">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">1. Link salvo nos Favoritos</div>
+              <div class="chk-desc">Página da série fixada no navegador ou na tela inicial do celular.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chk-item">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">2. Perfil + Turma + Codinome</div>
+              <div class="chk-desc">Turma certa marcada, avatar escolhido e Codinome Seguro definido.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chk-item">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">3. Chave Única Permanente guardada</div>
+              <div class="chk-desc">Chave <strong>CMAT-XXXX-XXXX</strong> copiada no e-mail, Google Keep ou notas (vale para o ano todo!).</div>
+            </div>
+          </button>
+
+          <button type="button" class="chk-item">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">4. Apostila + Caderno prontos</div>
+              <div class="chk-desc">Livro físico sempre em aula e caderno separado para contas e dúvidas.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chk-item">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">5. Google Sala de Aula conferido</div>
+              <div class="chk-desc">Sei exatamente onde abrir o Formulário Google das tarefas.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chk-item">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">6. Regra da tela lembrada</div>
+              <div class="chk-desc">Sei que todas as telas valem — e computador/tablet facilitam labs e jogos.</div>
+            </div>
+          </button>
+
+          <button type="button" class="chk-item chk-destaque">
+            <span class="chk-box"></span>
+            <div>
+              <div class="chk-titulo">7. Primeiro módulo aberto e ☰ Índice testado!</div>
+              <div class="chk-desc">Entrei no Livro 1, explorei as abas e já sei me localizar sozinho na CMAT.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:00):</strong> Fazer o fechamento prático clicando em cada item junto com a turma no projetor. Ao marcar 7/7, chovem confetes!</p>
+        <p><strong>Fala sugerida:</strong> "Vamos conferir rapidinho? Quem já sabe fazer cada um desses 7 passos? Quando a gente completar todos, a turma está oficialmente pronta para começar o ano na CMAT!"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: ENCERRAMENTO -->
+    <section class="slide tema-escuro" data-tempo="0:40" data-confete="auto">
+      <div class="slide-inner" style="text-align:center; align-items:center;">
+        <span class="kicker">★ Missão Liberada • 2027</span>
+        <h2 class="slide-titulo">A CMAT está pronta. <span class="destaque">Agora é com vocês!</span></h2>
+        <p class="slide-sub" style="text-align:center;">
+          Apostila &amp; caderno em mãos • Perfil salvo • Passaporte guardado • Curiosidade ligada.
+        </p>
+
+        <div class="palco-personagens" style="margin-top:4px;">
+          <img class="personagem-img compacto anim-pedro-pulo" src="../assets/img/celebracoes/pedro_confetes.png" alt="Prof. Pedro Ivo com confetes" />
+          <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
+            <div class="balao-fala" style="text-align:left;">
+              <span class="falante">Prof. Pedro Ivo &amp; Lobo</span>
+              Nosso objetivo este ano é simples: fazer você <strong>entender</strong>, <strong>confiar no seu raciocínio</strong> e se <strong>surpreender</strong> com o que é capaz de fazer em Matemática!
+            </div>
+            <a id="btn-abrir-cmat-final" href="../7ano/index.html" class="btn-acao neon" style="text-decoration:none;">🚀 Abrir a CMAT — 7º Ano →</a>
+          </div>
+          <img class="personagem-img compacto anim-lobo-festa" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo comemorando" />
+        </div>
+
+        <div class="fila-avatares-final" aria-label="Todos os 8 avatares da CMAT">
+          <img class="anim-onda-avatar" style="animation-delay:0s;" src="../assets/img/celebracoes/astro_festa.png" alt="Astronauta Pi" />
+          <img class="anim-onda-avatar" style="animation-delay:0.12s;" src="../assets/img/celebracoes/robo_festa.png" alt="Robô Geo" />
+          <img class="anim-onda-avatar" style="animation-delay:0.24s;" src="../assets/img/celebracoes/coruja_festa.png" alt="Coruja Lógica" />
+          <img class="anim-onda-avatar" style="animation-delay:0.36s;" src="../assets/img/celebracoes/raposa_festa.png" alt="Raposa Áurea" />
+          <img class="anim-onda-avatar" style="animation-delay:0.48s;" src="../assets/img/celebracoes/nave_festa.png" alt="Nave Vetor" />
+          <img class="anim-onda-avatar" style="animation-delay:0.6s;" src="../assets/img/celebracoes/gato_festa.png" alt="Gato Cartesiano" />
+          <img class="anim-onda-avatar" style="animation-delay:0.72s;" src="../assets/img/celebracoes/dragao_festa.png" alt="Dragão Fractal" />
+          <img class="anim-onda-avatar" style="animation-delay:0.84s;" src="../assets/img/celebracoes/fenix_festa.png" alt="Fênix Quântica" />
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:40):</strong> Encerrar com energia alta e clicar no botão final para abrir diretamente a página inicial da série selecionada.</p>
+        <p><strong>Fala sugerida:</strong> "Bem-vindos à CMAT! Vamos juntos fazer um ano incrível — bora abrir o nosso primeiro módulo!"</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ROTEIRO DO APRESENTADOR (TECLA N) ==================== -->
+  <aside class="roteiro-drawer" id="roteiro-drawer" aria-label="Roteiro do Apresentador">
+    <div class="roteiro-topo">
+      <strong>📋 Roteiro de Fala</strong>
+      <span class="roteiro-tempo" id="roteiro-tempo">Tempo sugerido: ~1 min</span>
+    </div>
+    <div class="roteiro-texto" id="roteiro-conteudo"></div>
+  </aside>
+
+  <!-- ==================== RODAPÉ & NAVEGAÇÃO ==================== -->
+  <footer class="pitch-footer">
+    <div class="pitch-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></div>
+    <div class="pitch-nav-controles">
+      <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
+      <div class="pitch-dots" id="pitch-dots"></div>
+      <span class="pitch-contador" id="pitch-contador">1 / 15</span>
+      <button type="button" class="btn-nav" id="btn-slide-prox">Próximo →</button>
+    </div>
+  </footer>
+
+  <div class="lab-overlay" id="lab-overlay" aria-label="Laboratório Interativo em Página Inteira">
+    <iframe id="lab-overlay-iframe" title="Misturador de Razão e Diluição"></iframe>
+  </div>
+
+  <canvas id="pitch-confetti-canvas"></canvas>
+
+  <script src="pitch-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== DADOS ADAPTÁVEIS POR SÉRIE (2027) ==================== */
+      var SERIES = {
+        '7ano': {
+          rotulo: '7º Ano',
+          mapaSub: 'Estrutura oficial 2027 (Coleção Infinito): <strong>6 Livros por Eixos Temáticos</strong> • Matemática (150 módulos) + Geometria (30 módulos).',
+          cardEstrutura: 'Cada módulo segue o padrão <strong>Livro • Eixo Temático • Matemática/Geometria • Módulo</strong>, espelhando seu livro físico.',
+          campanhaBadge: 'Campanha 7º Ano • 6 Fendas',
+          campanhaTitulo: 'Sinal Fantasma',
+          campanhaDesc: 'Encare <strong>6 grandes fases</strong> (uma por livro) para restaurar o sinal da cidade e derrotar vilões como o <em>Barão do Zero Absoluto</em> e o <em>Ilusionista dos Espelhos</em> usando Matemática de verdade!',
+          elenco: [
+            { img: '../assets/img/jogo-7ano/vilao-barao-zero.png', nome: 'Barão do Zero' },
+            { img: '../assets/img/jogo-7ano/vilao-ilusionista.png', nome: 'Ilusionista' },
+            { img: '../assets/img/jogo-7ano/vilao-mestre-feixes.png', nome: 'Mestre dos Feixes' }
+          ],
+          favUrl: 'CMAT • 7º Ano — Livros e Capítulos',
+          turmas: ['7º 1', '7º 2'],
+          arenaTitulo: '<span class="destaque">35 questões por capítulo</span> em 2 fases',
+          arenaSub: 'Padrão 2027 do 7º Ano: fechamento rápido em sala + revisão completa para treinar em casa.',
+          arenaFases: [
+            { cls: 'f1', num: '10', titulo: 'Fase 1 — Em Sala', texto: 'Fechamento rápido e eletrizante ao vivo com a turma toda, comandado pelo professor no projetor.' },
+            { cls: 'f2', num: '25', titulo: 'Fase 2 — Revisão Completa', texto: 'Revisão geral assíncrona aberta desde o início do capítulo para praticar em casa, antes das provas e Avaliações Nacionais.' }
+          ],
+          arenaLobo: '<span class="falante">Lobo • Arena Kahoot!</span>10 + 25 = 35 chances por capítulo para testar sua agilidade e chegar tranquilo na avaliação!',
+          urlFinal: '../7ano/index.html',
+          passaporteDemo: 'CMAT-K7P2-9X4M'
+        },
+        '8ano': {
+          rotulo: '8º Ano',
+          mapaSub: 'Estrutura oficial 2027: <strong>9 Livros • 12 Grupos • 22 Capítulos</strong> (180 módulos ao longo do ano).',
+          cardEstrutura: 'Cada módulo segue o padrão <strong>Livro • Grupo • Módulo</strong>, espelhando diretamente o seu livro físico.',
+          campanhaBadge: 'Campanha 8º Ano • 12 Fases',
+          campanhaTitulo: 'Vila Brisa: O Verão que Tentaram Cancelar',
+          campanhaDesc: 'Junte-se a <strong>Tainá, Breno e Malu</strong> para libertar os 12 marcos de Vila Brisa dos planos de <strong>Mr. PIB</strong> e da Corporação Cinza-Chumbo!',
+          elenco: [
+            { img: '../assets/img/jogo-8ano/amigo-taina.png', nome: 'Tainá' },
+            { img: '../assets/img/jogo-8ano/amigo-breno.png', nome: 'Breno' },
+            { img: '../assets/img/jogo-8ano/amigo-malu.png', nome: 'Malu' },
+            { img: '../assets/img/jogo-8ano/mr-pib-confiante.png', nome: 'Mr. PIB' }
+          ],
+          favUrl: 'CMAT • 8º Ano — Livros e Capítulos',
+          turmas: ['8º 1', '8º 2'],
+          arenaTitulo: '<span class="destaque">35 questões por capítulo</span> em 2 fases',
+          arenaSub: 'Padrão 2027 do 8º Ano: fechamento rápido em sala + revisão completa para treinar em casa.',
+          arenaFases: [
+            { cls: 'f1', num: '10', titulo: 'Fase 1 — Em Sala', texto: 'Fechamento rápido e eletrizante ao vivo com a turma toda, comandado pelo professor no projetor.' },
+            { cls: 'f2', num: '25', titulo: 'Fase 2 — Revisão Completa', texto: 'Revisão geral assíncrona aberta desde o início do capítulo para praticar em casa, antes das provas e Avaliações Nacionais.' }
+          ],
+          arenaLobo: '<span class="falante">Lobo • Arena Kahoot!</span>10 + 25 = 35 chances por capítulo para testar sua agilidade e chegar tranquilo na avaliação!',
+          urlFinal: '../8ano/index.html',
+          passaporteDemo: 'CMAT-B8M4-7R2Q'
+        },
+        '9ano': {
+          rotulo: '9º Ano',
+          mapaSub: 'Estrutura oficial 2027: <strong>9 Livros • 12 Grupos • 23 Capítulos</strong> (180 módulos • 100 segredos ocultos!).',
+          cardEstrutura: 'Cada módulo segue o padrão <strong>Livro • Grupo • Módulo</strong>, espelhando diretamente o seu livro físico.',
+          campanhaBadge: 'Desafios 9º Ano • 23 Capítulos',
+          campanhaTitulo: 'Modo Desafio + 100 Segredos',
+          campanhaDesc: 'Ao fechar cada capítulo, entre no visual escuro com <strong>Estudo Guiado</strong>, jogos interativos, comemorações animadas e uma caçada a <strong>100 segredos matemáticos</strong> espalhados pela CMAT!',
+          elenco: [
+            { img: '../assets/img/celebracoes/astro_festa.png', nome: 'Astronauta Pi' },
+            { img: '../assets/img/celebracoes/dragao_festa.png', nome: 'Dragão Fractal' },
+            { img: '../assets/img/celebracoes/fenix_festa.png', nome: 'Fênix Quântica' }
+          ],
+          favUrl: 'CMAT • 9º Ano — Livros e Capítulos',
+          turmas: ['9º 1'],
+          arenaTitulo: '<span class="destaque">45 questões por capítulo</span> em 3 fases progressivas',
+          arenaSub: 'Escada completa de treino do 9º Ano para chegar voando nas provas e Avaliações Nacionais.',
+          arenaFases: [
+            { cls: 'f1', num: '10', titulo: 'Fase 1 — Em Sala', texto: 'Fechamento rápido e eletrizante ao vivo com a turma toda, comandado pelo professor no projetor.' },
+            { cls: 'f2', num: '15', titulo: 'Fase 2 — Assíncrona', texto: 'Revisão intermediária liberada desde o início do capítulo para você treinar em casa no seu ritmo.' },
+            { cls: 'f3', num: '20', titulo: 'Fase 3 — Aprofundamento', texto: 'Desafio completo para consolidar o conteúdo e chegar preparado nas provas e Avaliações Nacionais.' }
+          ],
+          arenaLobo: '<span class="falante">Lobo • Arena Kahoot!</span>10 + 15 + 20 = 45 chances por capítulo para testar sua agilidade e chegar tranquilo na avaliação!',
+          urlFinal: '../index.html',
+          passaporteDemo: 'CMAT-W5N9-3D6T'
+        }
+      };
+
+      var CHAVE_SERIE = 'cmat_pitch_serie_2027';
+
+      function aplicarSerie(id) {
+        var s = SERIES[id] || SERIES['7ano'];
+        try { localStorage.setItem(CHAVE_SERIE, id); } catch (e) {}
+
+        document.querySelectorAll('[data-set-serie]').forEach(function (btn) {
+          btn.classList.toggle('ativa', btn.getAttribute('data-set-serie') === id);
+        });
+
+        var pillTopo = document.getElementById('pill-serie-topo');
+        if (pillTopo) pillTopo.textContent = s.rotulo;
+
+        var mapaSub = document.getElementById('texto-mapa-serie');
+        if (mapaSub) mapaSub.innerHTML = s.mapaSub;
+
+        var cardEst = document.getElementById('card-estrutura-serie');
+        if (cardEst) cardEst.innerHTML = s.cardEstrutura;
+
+        var campBadge = document.getElementById('badge-campanha-serie');
+        var campNome = document.getElementById('nome-campanha-serie');
+        var campDesc = document.getElementById('desc-campanha-serie');
+        var campTit = document.getElementById('titulo-campanha-serie');
+        var campElenco = document.getElementById('elenco-campanha-serie');
+        if (campBadge) campBadge.textContent = s.campanhaBadge;
+        if (campNome) campNome.textContent = s.campanhaTitulo;
+        if (campTit) campTit.textContent = (id === '9ano') ? 'Modo Desafio' : s.campanhaTitulo.split(':')[0];
+        if (campDesc) campDesc.innerHTML = s.campanhaDesc;
+        if (campElenco) {
+          campElenco.innerHTML = s.elenco.map(function (m) {
+            return '<div class="membro-cast"><img src="' + m.img + '" alt="' + m.nome + '" /><span>' + m.nome + '</span></div>';
+          }).join('');
+        }
+
+        var favUrl = document.getElementById('fav-url-demo');
+        if (favUrl) favUrl.textContent = s.favUrl;
+
+        var turmasWrap = document.getElementById('turmas-perfil-chips');
+        if (turmasWrap) {
+          turmasWrap.innerHTML = '<span style="font-size:0.72rem;color:#94a3b8;font-weight:700;align-self:center;">Turmas:</span>' +
+            s.turmas.map(function (t) { return '<span class="turma-chip">' + t + '</span>'; }).join('');
+        }
+
+        var arenaTit = document.getElementById('titulo-arena-serie');
+        var arenaSub = document.getElementById('sub-arena-serie');
+        var arenaGrid = document.getElementById('grid-arena-fases');
+        var arenaLobo = document.getElementById('fala-lobo-arena');
+        if (arenaTit) arenaTit.innerHTML = s.arenaTitulo;
+        if (arenaSub) arenaSub.textContent = s.arenaSub;
+        if (arenaLobo) arenaLobo.innerHTML = s.arenaLobo;
+        if (arenaGrid) {
+          arenaGrid.classList.toggle('duas-fases', s.arenaFases.length === 2);
+          arenaGrid.innerHTML = s.arenaFases.map(function (f) {
+            return '<article class="fase-card ' + f.cls + '">' +
+              '<span class="fase-num">' + f.num + '</span>' +
+              '<h3 class="card-titulo">' + f.titulo + '</h3>' +
+              '<p class="card-texto">' + f.texto + '</p>' +
+            '</article>';
+          }).join('');
+        }
+
+        var codDemo = document.getElementById('codigo-passaporte-demo');
+        if (codDemo) codDemo.textContent = s.passaporteDemo;
+
+        var btnFinal = document.getElementById('btn-abrir-cmat-final');
+        if (btnFinal) {
+          btnFinal.setAttribute('href', s.urlFinal);
+          btnFinal.textContent = '🚀 Abrir a CMAT — ' + s.rotulo + ' →';
+        }
+      }
+
+      var dropWrap = document.getElementById('serie-dropdown-wrap');
+      var btnPillSerie = document.getElementById('btn-pill-serie');
+      function fecharDropdownSerie() {
+        if (!dropWrap) return;
+        dropWrap.classList.remove('aberto');
+        if (btnPillSerie) btnPillSerie.setAttribute('aria-expanded', 'false');
+      }
+      if (btnPillSerie && dropWrap) {
+        btnPillSerie.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var aberto = dropWrap.classList.toggle('aberto');
+          btnPillSerie.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!dropWrap.contains(e.target)) fecharDropdownSerie();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') fecharDropdownSerie();
+        });
+      }
+
+      document.querySelectorAll('[data-set-serie]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          aplicarSerie(btn.getAttribute('data-set-serie'));
+          fecharDropdownSerie();
+        });
+      });
+
+      /* ==================== ÍCONE DINÂMICO DE TELA CHEIA ==================== */
+      var btnTela = document.getElementById('btn-tela-cheia');
+      var iconeTela = document.getElementById('icone-tela-cheia');
+      function atualizarIconeTelaCheia() {
+        if (!iconeTela || !btnTela) return;
+        var ativo = !!document.fullscreenElement;
+        btnTela.setAttribute('aria-label', ativo ? 'Retornar ao padrão' : 'Tela cheia');
+        btnTela.setAttribute('title', ativo ? 'Retornar ao padrão (F ou Esc)' : 'Tela cheia (F)');
+        iconeTela.innerHTML = ativo
+          ? '<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>'
+          : '<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>';
+      }
+      document.addEventListener('fullscreenchange', atualizarIconeTelaCheia);
+      atualizarIconeTelaCheia();
+
+      var serieInicial = '7ano';
+      try {
+        var salva = localStorage.getItem(CHAVE_SERIE);
+        if (salva && SERIES[salva]) serieInicial = salva;
+      } catch (e) {}
+      aplicarSerie(serieInicial);
+
+      /* ==================== FAVORITO SIMULADO (SLIDE 7) ==================== */
+      var btnEstrela = document.getElementById('btn-estrela-fav');
+      var msgFav = document.getElementById('fav-msg-demo');
+      if (btnEstrela && msgFav) {
+        var favoritado = false;
+        btnEstrela.addEventListener('click', function () {
+          favoritado = !favoritado;
+          btnEstrela.textContent = favoritado ? '★' : '☆';
+          msgFav.innerHTML = favoritado
+            ? '<strong style="color:#34d399;">✓ Favoritado!</strong> Agora a CMAT fica sempre a 1 clique no seu navegador.'
+            : 'Clique na estrela ☆ acima para simular o favorito!';
+          if (favoritado && window.CMAT_PITCH) window.CMAT_PITCH.confetes(35);
+        });
+      }
+
+      /* ==================== TESTE DE COMEMORAÇÃO (SLIDE 6) ==================== */
+      var btnFesta = document.getElementById('btn-testar-festa');
+      var palcoFesta = document.getElementById('palco-festa-pp');
+      if (btnFesta && palcoFesta) {
+        btnFesta.addEventListener('click', function () {
+          palcoFesta.classList.remove('festa-ativa');
+          void palcoFesta.offsetWidth;
+          palcoFesta.classList.add('festa-ativa');
+          if (window.CMAT_PITCH) window.CMAT_PITCH.confetes(90);
+          setTimeout(function () { palcoFesta.classList.remove('festa-ativa'); }, 1350);
+        });
+      }
+
+      /* ==================== VITRINE DE AVATARES & CODINOMES (SLIDE 8) ==================== */
+      var titulos = ['Explorador', 'Piloto', 'Mestre', 'Guardião', 'Estrategista', 'Navegador', 'Pioneiro', 'Alquimista', 'Cientista'];
+      var sobrenomes = ['de Pitágoras', 'da Parábola', 'Áureo', 'do Vetor', 'Estelar', 'de Tales', 'dos Reais', 'do Infinito', 'de Euclides'];
+      var gradeAvatares = document.getElementById('grade-avatares-pp');
+      var previewImg = document.getElementById('preview-avatar-img');
+      var previewNome = document.getElementById('preview-codinome');
+      var previewLbl = document.getElementById('preview-avatar-lbl');
+      var btnSortear = document.getElementById('btn-sortear-codinome');
+      var btnLendarios = document.getElementById('btn-revelar-lendarios');
+
+      function animarPreviewAvatar() {
+        if (!previewImg) return;
+        previewImg.classList.remove('pop-novo');
+        void previewImg.offsetWidth;
+        previewImg.classList.add('pop-novo');
+        setTimeout(function () { previewImg.classList.remove('pop-novo'); }, 560);
+      }
+
+      if (gradeAvatares) {
+        gradeAvatares.addEventListener('click', function (e) {
+          var card = e.target.closest('.avatar-card');
+          if (!card) return;
+          if (card.classList.contains('oculto')) {
+            card.classList.remove('oculto');
+            if (window.CMAT_PITCH) window.CMAT_PITCH.confetes(60);
+          }
+          gradeAvatares.querySelectorAll('.avatar-card').forEach(function (c) { c.classList.remove('selecionado'); });
+          card.classList.add('selecionado');
+          var img = card.querySelector('img');
+          if (previewImg && img) {
+            previewImg.src = img.getAttribute('src');
+            animarPreviewAvatar();
+          }
+          if (previewLbl) previewLbl.textContent = 'Avatar: ' + (card.getAttribute('data-nome') || '');
+        });
+      }
+
+      if (btnSortear && previewNome) {
+        btnSortear.addEventListener('click', function () {
+          var t = titulos[Math.floor(Math.random() * titulos.length)];
+          var s = sobrenomes[Math.floor(Math.random() * sobrenomes.length)];
+          previewNome.textContent = t + ' ' + s;
+          animarPreviewAvatar();
+        });
+      }
+
+      if (btnLendarios && gradeAvatares) {
+        btnLendarios.addEventListener('click', function () {
+          var ocultos = gradeAvatares.querySelectorAll('.avatar-card.oculto');
+          if (ocultos.length > 0) {
+            ocultos.forEach(function (c) { c.classList.remove('oculto'); });
+            if (window.CMAT_PITCH) window.CMAT_PITCH.confetes(70);
+            btnLendarios.textContent = '🔒 Ocultar Silhuetas';
+          } else {
+            gradeAvatares.querySelectorAll('.avatar-card.lendario').forEach(function (c) { c.classList.add('oculto'); });
+            btnLendarios.textContent = '✨ Espiar Lendários';
+          }
+        });
+      }
+
+      /* ==================== SIMULAR CÓPIA DO PASSAPORTE (SLIDE 9) ==================== */
+      var btnCopiarDemo = document.getElementById('btn-copiar-demo');
+      var msgCopiarDemo = document.getElementById('msg-copiar-demo');
+      var codDemoEl = document.getElementById('codigo-passaporte-demo');
+      if (btnCopiarDemo && msgCopiarDemo) {
+        btnCopiarDemo.addEventListener('click', function () {
+          var txt = codDemoEl ? codDemoEl.textContent.trim() : '';
+          if (navigator.clipboard && navigator.clipboard.writeText && txt) {
+            navigator.clipboard.writeText(txt).catch(function () {});
+          }
+          msgCopiarDemo.innerHTML = '<strong style="color:#34d399;">✓ Chave de exemplo copiada!</strong> No seu Perfil real, guarde sua chave <code>CMAT-XXXX-XXXX</code> uma única vez.';
+          btnCopiarDemo.textContent = '✓ Copiada! Vale o ano todo!';
+          setTimeout(function () {
+            btnCopiarDemo.textContent = '📋 Simular: Copiar Minha Chave';
+          }, 2600);
+        });
+      }
+
+      /* ==================== SEGREDO OCULTO (SLIDE 12) ==================== */
+      var btnSegredo = document.getElementById('btn-segredo-slide');
+      var caixaSegredo = document.getElementById('caixa-segredo-revelado');
+      if (btnSegredo && caixaSegredo) {
+        btnSegredo.addEventListener('click', function () {
+          caixaSegredo.classList.add('ativo');
+          if (window.CMAT_PITCH) window.CMAT_PITCH.confetes(85);
+        });
+      }
+
+      /* ==================== CHECKLIST INTERATIVO (SLIDE 13) ==================== */
+      var chkWrap = document.getElementById('checklist-primeiro-acesso');
+      var chkFill = document.getElementById('chk-barra-fill');
+      var chkStatus = document.getElementById('chk-status');
+      if (chkWrap) {
+        var itens = Array.prototype.slice.call(chkWrap.querySelectorAll('.chk-item'));
+        function atualizarChecklist() {
+          var feitos = itens.filter(function (el) { return el.classList.contains('feito'); }).length;
+          var total = itens.length;
+          if (chkFill) chkFill.style.width = ((feitos / total) * 100) + '%';
+          if (chkStatus) chkStatus.textContent = feitos + ' / ' + total + ' concluídos';
+          if (feitos === total && window.CMAT_PITCH) {
+            window.CMAT_PITCH.confetes(95);
+          }
+        }
+        itens.forEach(function (el) {
+          el.addEventListener('click', function () {
+            var ativo = el.classList.toggle('feito');
+            var box = el.querySelector('.chk-box');
+            if (box) box.textContent = ativo ? '✓' : '';
+            atualizarChecklist();
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

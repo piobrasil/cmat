@@ -1,19 +1,18 @@
 /**
- * CMAT — Ranking TOP 5 Compartilhado entre Dispositivos (Google Apps Script - Opcional)
+ * CMAT — Ranking TOP 5 + Chave Única Permanente de Passaporte (Google Apps Script)
  *
- * Por padrão, a CMAT opera 100% offline usando localStorage no navegador do aluno.
- * Caso deseje compartilhar o TOP 5 entre vários dispositivos
- * conectados à internet, publique este script seguindo os passos abaixo:
+ * Planilha vinculada (aba "Passaportes" criada automaticamente):
+ *   ID: 1E7pArCK3ILKlqq7XeqxO-P3-b_wlGgWjjFvrJx5FHgE
  *
- * 1. Acesse https://script.google.com e crie um "Novo projeto".
- * 2. Cole todo este arquivo e salve.
- * 3. Clique em "Implantar" -> "Nova implantação":
- *    - Tipo: "App da Web"
- *    - Executar como: "Eu"
- *    - Quem pode acessar: "Qualquer pessoa"
- * 4. Copie a URL gerada (/exec) e cole em URL_RANKING_REMOTO no arquivo
- *    assets/js/cmat-perfil.js.
+ * Para atualizar a implantação mantendo a MESMA URL (/exec):
+ * 1. Abra seu projeto em https://script.google.com/home/projects/1vQK5EhO71arAsO76bx1tqwVAGMQbLxe0ZXkQLKm6JISJgeXs0DIYUa7R/edit
+ * 2. Substitua todo o código por este arquivo e salve (Ctrl+S / Cmd+S).
+ * 3. Clique em "Implantar" -> "Gerenciar implantações" -> ícone de lápis (Editar).
+ * 4. Em "Versão", escolha "Nova versão" e clique em "Implantar".
+ *    (Na primeira vez após salvar, autorize o acesso à Planilha Google quando solicitado.)
  */
+
+const SPREADSHEET_ID = '1E7pArCK3ILKlqq7XeqxO-P3-b_wlGgWjjFvrJx5FHgE';
 
 const TITULOS_VALIDOS = [
   'Explorador', 'Piloto', 'Mestre', 'Guardião', 'Estrategista', 'Navegador',
@@ -28,10 +27,65 @@ const SOBRENOMES_VALIDOS = [
 // Turmas ativas em 2027 (7º, 8º e 9º Anos). Para 2028, basta incluir '9º 2' se necessário.
 const TURMAS_VALIDAS = ['9º 1', '8º 1', '8º 2', '7º 1', '7º 2'];
 
+const REGEX_CHAVE_PASSAPORTE = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
+
+const CHAVES_BACKUP_EXTRAS = [
+  'cmat_easter_eggs_v1',
+  'cmat_easter_eggs_8ano_v1',
+  'cmat_sinal_fantasma_v1',
+  'cmat_vila_brisa_v1'
+];
+
 function responderJson(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function obterPlanilha() {
+  if (SPREADSHEET_ID) {
+    try {
+      return SpreadsheetApp.openById(SPREADSHEET_ID);
+    } catch (e) {}
+  }
+  try {
+    return SpreadsheetApp.getActiveSpreadsheet();
+  } catch (e) {
+    return null;
+  }
+}
+
+function obterAbaPassaportes(ss) {
+  if (!ss) return null;
+  let aba = ss.getSheetByName('Passaportes');
+  if (!aba) {
+    aba = ss.insertSheet('Passaportes');
+    aba.appendRow(['Chave', 'Codinome', 'Turma', 'Avatar', 'Cor', 'Estrelas', 'AtualizadoEm', 'DadosJSON']);
+    aba.setFrozenRows(1);
+  }
+  return aba;
+}
+
+function chaveEhValida(chave) {
+  return REGEX_CHAVE_PASSAPORTE.test(String(chave || '').trim().toUpperCase());
+}
+
+function gerarHashChave(chave) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(chave || '').trim().toUpperCase());
+  let hex = '';
+  for (let i = 0; i < 8; i++) {
+    const b = (bytes[i] < 0 ? bytes[i] + 256 : bytes[i]).toString(16);
+    hex += (b.length === 1 ? '0' : '') + b;
+  }
+  return 'h_' + hex;
+}
+
+function sanitizarParaPublico(lista) {
+  return (lista || []).map(item => {
+    const copia = Object.assign({}, item);
+    delete copia.cid;
+    return copia;
+  });
 }
 
 function codinomeEhValido(nome) {
@@ -41,19 +95,188 @@ function codinomeEhValido(nome) {
   );
 }
 
+function contarEstrelas(progresso) {
+  if (!progresso || typeof progresso !== 'object') return 0;
+  let soma = 0;
+  Object.keys(progresso).forEach(k => {
+    soma += Number((progresso[k] && progresso[k].estrelas) || 0);
+  });
+  return soma;
+}
+
 function ordenarRanking(lista) {
   const mapa = {};
   (lista || []).forEach(item => {
-    const chave = item.nome + '|' + item.turma;
+    const chave = item.cid ? ('cid|' + item.cid) : (item.nome + '|' + item.turma);
     const prev = mapa[chave];
     if (!prev || item.pontos > prev.pontos || (item.pontos === prev.pontos && item.acertos > prev.acertos)) {
       mapa[chave] = item;
+    } else if (prev && item.cid && item.ts >= prev.ts) {
+      // Mantém melhor pontuação, mas atualiza nome/turma/avatar/cor se mais recente
+      prev.nome = item.nome;
+      prev.turma = item.turma;
+      prev.skin = item.skin;
+      prev.cor = item.cor;
     }
   });
   return Object.keys(mapa)
     .map(k => mapa[k])
     .sort((a, b) => (b.pontos - a.pontos) || (b.acertos - a.acertos) || (b.ts - a.ts))
     .slice(0, 100);
+}
+
+function atualizarPerfilNosRankings(cid, novoNome, novaTurma, novaSkin, novaCor) {
+  if (!cid || !codinomeEhValido(novoNome)) return 0;
+  const props = PropertiesService.getScriptProperties();
+  const allProps = props.getProperties();
+  let atualizados = 0;
+
+  Object.keys(allProps).forEach(propKey => {
+    if (propKey.indexOf('TOP5_') !== 0) return;
+    let lista;
+    try {
+      lista = JSON.parse(allProps[propKey]);
+    } catch (e) {
+      return;
+    }
+    if (!Array.isArray(lista)) return;
+
+    let mudou = false;
+    lista.forEach(item => {
+      if (item && item.cid === cid) {
+        if (item.nome !== novoNome || item.turma !== novaTurma || item.skin !== novaSkin || item.cor !== novaCor) {
+          item.nome = novoNome;
+          item.turma = novaTurma;
+          item.skin = novaSkin;
+          item.cor = novaCor;
+          mudou = true;
+          atualizados++;
+        }
+      }
+    });
+
+    if (mudou) {
+      const ranking = ordenarRanking(lista);
+      props.setProperty(propKey, JSON.stringify(ranking));
+    }
+  });
+
+  return atualizados;
+}
+
+function buscarPassaporte(chaveBruta) {
+  const chave = String(chaveBruta || '').trim().toUpperCase();
+  if (!chaveEhValida(chave)) {
+    return responderJson({ ok: false, erro: 'Formato de chave inválido. Use o padrão CMAT-XXXX-XXXX.' });
+  }
+  const ss = obterPlanilha();
+  const aba = obterAbaPassaportes(ss);
+  if (!aba) {
+    return responderJson({ ok: false, erro: 'Planilha de Passaportes não disponível.' });
+  }
+  const ultimaLinha = aba.getLastRow();
+  if (ultimaLinha < 2) {
+    return responderJson({ ok: false, erro: 'Chave não encontrada. Confira se digitou corretamente.' });
+  }
+  const valores = aba.getRange(2, 1, ultimaLinha - 1, 8).getValues();
+  for (let i = 0; i < valores.length; i++) {
+    if (String(valores[i][0] || '').trim().toUpperCase() === chave) {
+      let dados = {};
+      try { dados = JSON.parse(String(valores[i][7] || '{}')); } catch (e) {}
+      return responderJson({
+        ok: true,
+        chave: chave,
+        atualizadoEm: String(valores[i][6] || ''),
+        dados: dados
+      });
+    }
+  }
+  return responderJson({ ok: false, erro: 'Chave não encontrada. Confira se digitou corretamente.' });
+}
+
+function salvarPassaporte(corpo) {
+  const chave = String(corpo.chave || '').trim().toUpperCase();
+  if (!chaveEhValida(chave)) {
+    return responderJson({ ok: false, erro: 'Chave de Passaporte inválida.' });
+  }
+  const dados = corpo.dados && typeof corpo.dados === 'object' ? corpo.dados : {};
+  const t = parseInt(dados.t, 10);
+  const s = parseInt(dados.s, 10);
+  const idxT = (!isNaN(t) && t >= 0 && t < TITULOS_VALIDOS.length) ? t : 0;
+  const idxS = (!isNaN(s) && s >= 0 && s < SOBRENOMES_VALIDOS.length) ? s : 0;
+  const codinome = TITULOS_VALIDOS[idxT] + ' ' + SOBRENOMES_VALIDOS[idxS];
+  const turma = TURMAS_VALIDAS.indexOf(dados.u) !== -1 ? dados.u : '9º 1';
+  const skin = String(dados.k || 'astro').slice(0, 30);
+  const cor = /^#[0-9a-f]{6}$/i.test(String(dados.c || '')) ? String(dados.c) : '#22d3ee';
+  const progresso = (dados.p && typeof dados.p === 'object') ? dados.p : {};
+  const estrelas = contarEstrelas(progresso);
+
+  const extrasLimpos = {};
+  if (dados.e && typeof dados.e === 'object') {
+    CHAVES_BACKUP_EXTRAS.forEach(k => {
+      if (dados.e[k] && typeof dados.e[k] === 'object') {
+        extrasLimpos[k] = dados.e[k];
+      }
+    });
+  }
+
+  const pacote = {
+    v: 2,
+    t: idxT,
+    s: idxS,
+    u: turma,
+    k: skin,
+    c: cor,
+    p: progresso,
+    e: extrasLimpos
+  };
+  const jsonStr = JSON.stringify(pacote);
+  if (jsonStr.length > 48000) {
+    return responderJson({ ok: false, erro: 'Dados do Passaporte excederam o limite permitido.' });
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = obterPlanilha();
+    const aba = obterAbaPassaportes(ss);
+    if (!aba) {
+      return responderJson({ ok: false, erro: 'Planilha de Passaportes não disponível.' });
+    }
+    const agora = new Date().toISOString();
+    const ultimaLinha = aba.getLastRow();
+    let linhaAlvo = -1;
+    if (ultimaLinha >= 2) {
+      const chavesCol = aba.getRange(2, 1, ultimaLinha - 1, 1).getValues();
+      for (let i = 0; i < chavesCol.length; i++) {
+        if (String(chavesCol[i][0] || '').trim().toUpperCase() === chave) {
+          linhaAlvo = i + 2;
+          break;
+        }
+      }
+    }
+
+    const registroLinha = [chave, codinome, turma, skin, cor, estrelas, agora, jsonStr];
+    if (linhaAlvo !== -1) {
+      aba.getRange(linhaAlvo, 1, 1, 8).setValues([registroLinha]);
+    } else {
+      aba.appendRow(registroLinha);
+    }
+
+    // Atualiza automaticamente nome/turma/avatar/cor nos Rankings TOP 5 para esta chave!
+    const cid = gerarHashChave(chave);
+    const rankingsAtualizados = atualizarPerfilNosRankings(cid, codinome, turma, skin, cor);
+
+    return responderJson({
+      ok: true,
+      tipo: 'salvar_passaporte',
+      chave: chave,
+      atualizadoEm: agora,
+      rankingsAtualizados: rankingsAtualizados
+    });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function doGet(e) {
@@ -66,13 +289,17 @@ function doGet(e) {
     return responderJson({ ok: true, tipo: 'easter_eggs', contadores: contadores });
   }
 
+  if (tipo === 'passaporte') {
+    return buscarPassaporte(e && e.parameter && e.parameter.chave);
+  }
+
   const atividade = String((e && e.parameter && e.parameter.atividade) || '').trim();
   if (!atividade) {
     return responderJson({ ok: false, erro: 'Parâmetro atividade obrigatório.' });
   }
   const bruto = props.getProperty('TOP5_' + atividade);
   const lista = bruto ? JSON.parse(bruto) : [];
-  return responderJson({ ok: true, atividade: atividade, top5: lista });
+  return responderJson({ ok: true, atividade: atividade, top5: sanitizarParaPublico(lista) });
 }
 
 function registrarEasterEgg(corpo) {
@@ -100,9 +327,9 @@ function registrarEasterEgg(corpo) {
   }
   props.setProperty('EE_CONTADORES', JSON.stringify(contadores));
 
-  // Se o script estiver vinculado a uma Planilha Google, registra também na aba "EasterEggs"
+  // Registra também na aba "EasterEggs" da planilha vinculada
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = obterPlanilha();
     if (ss) {
       let aba = ss.getSheetByName('EasterEggs');
       if (!aba) {
@@ -122,6 +349,10 @@ function doPost(e) {
     if (corpo.tipo === 'easter_egg') {
       return registrarEasterEgg(corpo);
     }
+    if (corpo.tipo === 'salvar_passaporte') {
+      return salvarPassaporte(corpo);
+    }
+
     const atividade = String(corpo.atividade || '').trim();
     const reg = corpo.registro || {};
 
@@ -135,13 +366,14 @@ function doPost(e) {
     const pontos = Math.max(0, Math.min(10000, Math.round(Number(reg.pontos || 0))));
     const acertos = Math.max(0, Math.min(20, Math.round(Number(reg.acertos || 0))));
     const total = Math.max(1, Math.min(20, Math.round(Number(reg.total || 8))));
+    const cid = chaveEhValida(reg.chave) ? gerarHashChave(reg.chave) : '';
 
     const props = PropertiesService.getScriptProperties();
     const chave = 'TOP5_' + atividade;
     const bruto = props.getProperty(chave);
     const lista = bruto ? JSON.parse(bruto) : [];
 
-    lista.push({
+    const entrada = {
       nome: reg.nome,
       turma: turma,
       skin: String(reg.skin || 'astro'),
@@ -150,12 +382,15 @@ function doPost(e) {
       acertos: acertos,
       total: total,
       ts: Date.now()
-    });
+    };
+    if (cid) entrada.cid = cid;
+    lista.push(entrada);
 
     const ranking = ordenarRanking(lista);
     props.setProperty(chave, JSON.stringify(ranking));
 
-    return responderJson({ ok: true, atividade: atividade, top5: ranking.slice(0, 5), geral: ranking });
+    const rankingPub = sanitizarParaPublico(ranking);
+    return responderJson({ ok: true, atividade: atividade, top5: rankingPub.slice(0, 5), geral: rankingPub });
   } catch (err) {
     return responderJson({ ok: false, erro: 'Erro ao registrar pontuação.' });
   }
