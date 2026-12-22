@@ -1,6 +1,6 @@
 /* =========================================================================
-   CMAT — Desafios Universais do Livro 7 • Grupo 9 (4 Laboratórios × 27q = 108q)
-   Módulos 136–137, 138–140, 141, 142–143
+   CMAT — Desafios Universais do Livro 7 • Grupo 9 (7 Laboratórios × 27q = 189q)
+   Módulos 133, 134–135, 136–137, 138–140, 141, 142–143, 144
    Prof. Pedro Ivo Brasil
    ========================================================================= */
 (function () {
@@ -170,6 +170,129 @@
           { enunciado: 'Duas cordas se cruzam em P: a primeira tem trechos <strong>2x</strong> e <strong>3x</strong>; a segunda tem trechos <strong>6</strong> e <strong>16</strong>. Quanto vale <strong>x</strong>?', opcoes: ['4', '6', '8', '2'], correta: 0, explicacao: '6x<sup>2</sup> = 96 ⇒ x<sup>2</sup> = 16 ⇒ x = 4.' },
           { enunciado: 'Uma ponte tem arco circular de vão (corda) <strong>12 m</strong> e flecha (altura do arco) <strong>2 m</strong>. Qual é o <strong>raio R</strong> desse arco?', opcoes: ['10 m', '8 m', '12 m', '6 m'], correta: 0, explicacao: '6·6 = 2·(2R − 2) ⇒ 36 = 4R − 4 ⇒ 4R = 40 ⇒ R = 10 m.' },
           { enunciado: 'Se a potência de um ponto exterior P em relação a uma circunferência de raio <strong>R = 9 cm</strong> é <strong>144</strong>, qual é a distância <strong>d</strong> de P ao centro?', opcoes: ['15 cm', '12 cm', '18 cm', '21 cm'], correta: 0, explicacao: 'd<sup>2</sup> − 81 = 144 ⇒ d<sup>2</sup> = 225 ⇒ d = 15 cm.' }
+        ]
+      }
+    },
+
+    'l7-painel-elem': {
+      idAtividade: 'lab-mod-133-circunferencia-circulo',
+      titulo: 'Desafio: Circunferência, Círculo e Posições Relativas',
+      tituloTop5: 'Desafio Circunferência e Círculo (Mód. 133)',
+      banco: {
+        nivel1: [
+          { enunciado: 'Qual é a diferença fundamental entre <strong>circunferência</strong> e <strong>círculo</strong>?', opcoes: ['A circunferência é apenas a borda; o círculo inclui o interior', 'São exatamente a mesma coisa', 'O círculo é só a borda', 'A circunferência tem área maior'], correta: 0, explicacao: 'Circunferência é a linha de contorno; círculo é a região plana limitada por ela.' },
+          { enunciado: 'Qual é a maior corda possível em uma circunferência de raio <strong>R = 7 cm</strong>?', opcoes: ['14 cm (diâmetro)', '7 cm', '21 cm', '3,5 cm'], correta: 0, explicacao: 'O diâmetro (d = 2R) é sempre a maior corda da circunferência.' },
+          { enunciado: 'Se a distância de um ponto P ao centro O é <strong>d = 5 cm</strong> e o raio é <strong>R = 8 cm</strong>, o ponto P é:', opcoes: ['Interno', 'Externo', 'Pertencente à circunferência', 'Tangente'], correta: 0, explicacao: 'Como d < R (5 < 8), P está no interior.' },
+          { enunciado: 'Uma reta <strong>tangente</strong> tem quantos pontos em comum com a circunferência?', opcoes: ['Exatamente 1 ponto', '2 pontos', 'Nenhum ponto', 'Infinitos pontos'], correta: 0, explicacao: 'A tangente toca a circunferência em um único ponto e é perpendicular ao raio.' },
+          { enunciado: 'Uma reta <strong>secante</strong> corta a circunferência em:', opcoes: ['2 pontos distintos', '1 ponto', '0 pontos', '3 pontos'], correta: 0, explicacao: 'Toda reta secante tem distância d < R e corta a borda em 2 pontos.' },
+          { enunciado: 'Qual é o ângulo formado entre uma reta <strong>tangente</strong> e o <strong>raio</strong> traçado até o ponto de tangência?', opcoes: ['90° (reto)', '45°', '60°', '180°'], correta: 0, explicacao: 'Propriedade fundamental: tangente ⊥ raio no ponto de contato.' },
+          { enunciado: 'Uma circunferência tem diâmetro <strong>18 cm</strong>. Quanto mede o seu <strong>raio</strong>?', opcoes: ['9 cm', '36 cm', '18 cm', '4,5 cm'], correta: 0, explicacao: 'R = d/2 = 18/2 = 9 cm.' },
+          { enunciado: 'Se a distância de uma reta ao centro é <strong>d = 10 cm</strong> e o raio é <strong>R = 6 cm</strong>, a reta é:', opcoes: ['Externa', 'Tangente', 'Secante', 'Diâmetro'], correta: 0, explicacao: 'Como d > R (10 > 6), não há interseção.' },
+          { enunciado: 'Um segmento que liga dois pontos quaisquer da circunferência chama-se:', opcoes: ['Corda', 'Raio', 'Flecha', 'Setor'], correta: 0, explicacao: 'Corda une dois pontos da circunferência; quando passa pelo centro, é diâmetro.' }
+        ],
+        nivel2: [
+          { enunciado: 'Uma corda dista <strong>6 cm</strong> do centro de uma circunferência de raio <strong>10 cm</strong>. Qual é o comprimento da corda?', opcoes: ['16 cm', '8 cm', '12 cm', '20 cm'], correta: 0, explicacao: 'Metade da corda = √(10² − 6²) = 8 ⇒ corda = 16 cm.' },
+          { enunciado: 'Um ponto P está a <strong>13 cm</strong> do centro de uma circunferência de raio <strong>5 cm</strong>. Quanto mede o segmento tangente PT?', opcoes: ['12 cm', '8 cm', '18 cm', '10 cm'], correta: 0, explicacao: 'PT² + 5² = 13² ⇒ PT = 12 cm.' },
+          { enunciado: 'Uma corda de <strong>24 cm</strong> está em uma circunferência de raio <strong>13 cm</strong>. Qual é a distância da corda ao centro?', opcoes: ['5 cm', '12 cm', '7 cm', '11 cm'], correta: 0, explicacao: 'd = √(13² − 12²) = 5 cm.' },
+          { enunciado: 'Uma reta tangencia uma circunferência de diâmetro <strong>14 cm</strong>. Qual é a distância dessa reta ao centro?', opcoes: ['7 cm', '14 cm', '3,5 cm', '28 cm'], correta: 0, explicacao: 'Na tangência, d = R = 14/2 = 7 cm.' },
+          { enunciado: 'Duas circunferências de raios <strong>8 cm e 5 cm</strong> são tangentes <strong>externamente</strong>. Qual é a distância entre os centros?', opcoes: ['13 cm', '3 cm', '40 cm', '10 cm'], correta: 0, explicacao: 'Tangentes externas: d = R + r = 8 + 5 = 13 cm.' },
+          { enunciado: 'Duas circunferências de raios <strong>9 cm e 4 cm</strong> são tangentes <strong>internamente</strong>. Qual é a distância entre os centros?', opcoes: ['5 cm', '13 cm', '6 cm', '3 cm'], correta: 0, explicacao: 'Tangentes internas: d = R − r = 9 − 4 = 5 cm.' },
+          { enunciado: 'Qual é a medida da <strong>flecha</strong> de uma corda de <strong>16 cm</strong> numa circunferência de raio <strong>10 cm</strong>?', opcoes: ['4 cm', '6 cm', '2 cm', '8 cm'], correta: 0, explicacao: 'd = 6 cm ⇒ flecha = R − d = 10 − 6 = 4 cm.' },
+          { enunciado: 'Um ponto P pertence à circunferência de centro O(0,0) e raio 5. Qual par ordenado pode ser P?', opcoes: ['(3, 4)', '(2, 4)', '(4, 4)', '(1, 5)'], correta: 0, explicacao: '3² + 4² = 25 = 5².' },
+          { enunciado: 'De um ponto externo P traçam-se as duas tangentes PA e PB. Se <strong>PA = 3x − 2</strong> e <strong>PB = x + 8</strong>, quanto vale <strong>x</strong>?', opcoes: ['5', '3', '4', '6'], correta: 0, explicacao: 'PA = PB ⇒ 3x − 2 = x + 8 ⇒ 2x = 10 ⇒ x = 5.' }
+        ],
+        nivel3: [
+          { enunciado: 'Uma circunferência de raio <strong>R = 10 cm</strong> está inscrita em um quadrado. Qual é a distância do centro até cada vértice do quadrado?', opcoes: ['10' + r('2') + ' cm', '20 cm', '10 cm', '5' + r('2') + ' cm'], correta: 0, explicacao: 'Lado = 20; metade da diagonal = (20√2)/2 = 10√2 cm.' },
+          { enunciado: 'Três circunferências idênticas de raio <strong>3 cm</strong> são tangentes externamente duas a duas. Qual é o perímetro do triângulo formado pelos centros?', opcoes: ['18 cm', '9 cm', '12 cm', '27 cm'], correta: 0, explicacao: 'Cada lado = 3 + 3 = 6 cm ⇒ P = 3 × 6 = 18 cm.' },
+          { enunciado: 'Uma reta dista <strong>x + 1</strong> do centro de uma circunferência de raio <strong>7 cm</strong>. Para que ela seja <strong>secante</strong>, devemos ter:', opcoes: ['−1 ≤ x < 6', 'x > 6', 'x = 6', 'x > 7'], correta: 0, explicacao: 'Distância não negativa e menor que R: 0 ≤ x + 1 < 7 ⇒ −1 ≤ x < 6.' },
+          { enunciado: 'De um ponto P externo traçam-se duas tangentes PA e PB formando ângulo de <strong>60°</strong>. Se R = 5 cm, quanto mede <strong>OP</strong>?', opcoes: ['10 cm', '5' + r('3') + ' cm', '5' + r('2') + ' cm', '15 cm'], correta: 0, explicacao: 'No triângulo retângulo OAP, sen 30° = 5/OP ⇒ OP = 10 cm.' },
+          { enunciado: 'Uma corda AB de <strong>12 cm</strong> está paralela a outra corda CD de <strong>16 cm</strong> em lados opostos do centro, com raio <strong>10 cm</strong>. Qual é a distância entre AB e CD?', opcoes: ['14 cm', '2 cm', '12 cm', '10 cm'], correta: 0, explicacao: 'd₁ = √(100−36) = 8; d₂ = √(100−64) = 6 ⇒ 8 + 6 = 14 cm.' },
+          { enunciado: 'Se as mesmas cordas (<strong>12 cm</strong> e <strong>16 cm</strong>, R = 10 cm) estiverem do <strong>mesmo lado</strong> do centro, a distância entre elas será:', opcoes: ['2 cm', '14 cm', '4 cm', '6 cm'], correta: 0, explicacao: 'Mesmo lado: |8 − 6| = 2 cm.' },
+          { enunciado: 'Um quadrilátero ABCD está circunscrito a uma circunferência. Se AB = 7, BC = 9 e CD = 11, quanto mede <strong>AD</strong> (Teorema de Pitot)?', opcoes: ['9', '7', '13', '10'], correta: 0, explicacao: 'AB + CD = BC + AD ⇒ 7 + 11 = 9 + AD ⇒ AD = 9.' },
+          { enunciado: 'A distância entre os centros de duas circunferências de raios <strong>R = 10 e r = 4</strong> é <strong>d = 6</strong>. Elas são:', opcoes: ['Tangentes internas', 'Tangentes externas', 'Secantes', 'Externas'], correta: 0, explicacao: 'd = R − r (6 = 10 − 4) ⇒ tangentes internamente.' },
+          { enunciado: 'Em uma circunferência, uma corda de comprimento <strong>R√2</strong> subentende um ângulo central de:', opcoes: ['90°', '60°', '120°', '45°'], correta: 0, explicacao: 'Triângulo retângulo isósceles de catetos R e hipotenusa R√2.' }
+        ]
+      }
+    },
+
+    'l7-painel-ic': {
+      idAtividade: 'lab-mod-134-135-poligonos-insc-circ',
+      titulo: 'Desafio: Polígonos Inscritos e Circunscritos',
+      tituloTop5: 'Desafio Inscritos & Circunscritos (Mód. 134–135)',
+      banco: {
+        nivel1: [
+          { enunciado: 'Um polígono está <strong>inscrito</strong> em uma circunferência quando:', opcoes: ['Todos os seus vértices pertencem à circunferência', 'Todos os seus lados tangenciam a circunferência', 'Seu centro fica fora da circunferência', 'Seus lados são curvos'], correta: 0, explicacao: 'Inscrito = vértices sobre a borda; circunscrito = lados tangentes à borda.' },
+          { enunciado: 'Qual é o <strong>ângulo central</strong> de um hexágono regular inscrito?', opcoes: ['60°', '120°', '90°', '72°'], correta: 0, explicacao: 'α_c = 360° / 6 = 60°.' },
+          { enunciado: 'Qual é o <strong>ângulo central</strong> de um quadrado inscrito em uma circunferência?', opcoes: ['90°', '45°', '60°', '120°'], correta: 0, explicacao: 'α_c = 360° / 4 = 90°.' },
+          { enunciado: 'No <strong>hexágono regular inscrito</strong> de raio R, o comprimento do lado <strong>ℓ₆</strong> é:', opcoes: ['R', 'R' + r('2'), 'R' + r('3'), '2R'], correta: 0, explicacao: 'O hexágono divide-se em 6 triângulos equiláteros de lado R.' },
+          { enunciado: 'Em um polígono regular <strong>circunscrito</strong>, o apótema do polígono é igual ao:', opcoes: ['Raio R da circunferência', 'Diâmetro 2R', 'Lado ℓ', 'Metade do raio'], correta: 0, explicacao: 'Como os lados tangenciam a circunferência, a distância do centro ao lado é R.' },
+          { enunciado: 'Qual é a medida do <strong>ângulo central</strong> de um triângulo equilátero inscrito?', opcoes: ['120°', '60°', '90°', '180°'], correta: 0, explicacao: 'α_c = 360° / 3 = 120°.' },
+          { enunciado: 'Em um <strong>quadrado circunscrito</strong> a uma circunferência de raio <strong>R = 5 cm</strong>, o lado do quadrado mede:', opcoes: ['10 cm', '5 cm', '5' + r('2') + ' cm', '20 cm'], correta: 0, explicacao: 'O lado coincide com o diâmetro: ℓ = 2R = 10 cm.' },
+          { enunciado: 'No método de Arquimedes, conforme o número de lados n aumenta, os polígonos inscritos e circunscritos aproximam-se de:', opcoes: ['Da própria circunferência / círculo', 'De um quadrado', 'De um retângulo', 'De uma reta'], correta: 0, explicacao: 'Ambos convergem para o comprimento 2πR e área πR².' },
+          { enunciado: 'Qual é o ângulo central de um <strong>pentágono regular</strong>?', opcoes: ['72°', '60°', '108°', '54°'], correta: 0, explicacao: '360° / 5 = 72°.' }
+        ],
+        nivel2: [
+          { enunciado: 'Um <strong>quadrado inscrito</strong> em uma circunferência de raio <strong>R = 6 cm</strong> tem lado igual a:', opcoes: ['6' + r('2') + ' cm', '12 cm', '6' + r('3') + ' cm', '3' + r('2') + ' cm'], correta: 0, explicacao: 'ℓ₄ = R√2 = 6√2 cm.' },
+          { enunciado: 'Qual é o <strong>apótema</strong> de um quadrado inscrito numa circunferência de raio <strong>R = 8 cm</strong>?', opcoes: ['4' + r('2') + ' cm', '4 cm', '8' + r('2') + ' cm', '4' + r('3') + ' cm'], correta: 0, explicacao: 'a₄ = R√2/2 = 4√2 cm.' },
+          { enunciado: 'Um <strong>triângulo equilátero inscrito</strong> em circunferência de raio <strong>R = 10 cm</strong> tem apótema igual a:', opcoes: ['5 cm', '10 cm', '5' + r('3') + ' cm', '10' + r('3') + ' cm'], correta: 0, explicacao: 'a₃ = R/2 = 10/2 = 5 cm.' },
+          { enunciado: 'Qual é a <strong>área</strong> de um quadrado <strong>inscrito</strong> em um círculo de raio <strong>R = 5 cm</strong>?', opcoes: ['50 cm²', '100 cm²', '25 cm²', '75 cm²'], correta: 0, explicacao: 'ℓ = 5√2 ⇒ A = ℓ² = 50 cm² (ou 2R²).' },
+          { enunciado: 'Qual é a <strong>área</strong> de um quadrado <strong>circunscrito</strong> ao mesmo círculo de raio <strong>R = 5 cm</strong>?', opcoes: ['100 cm²', '50 cm²', '25 cm²', '200 cm²'], correta: 0, explicacao: 'ℓ = 2R = 10 ⇒ A = 100 cm².' },
+          { enunciado: 'Um <strong>hexágono regular</strong> está inscrito numa circunferência de raio <strong>R = 4 cm</strong>. Seu apótema mede:', opcoes: ['2' + r('3') + ' cm', '4' + r('3') + ' cm', '2 cm', '4 cm'], correta: 0, explicacao: 'a₆ = R√3/2 = 2√3 cm.' },
+          { enunciado: 'Qual é o perímetro de um <strong>hexágono regular inscrito</strong> em circunferência de diâmetro <strong>12 cm</strong>?', opcoes: ['36 cm', '72 cm', '24 cm', '18 cm'], correta: 0, explicacao: 'R = 6 ⇒ ℓ = 6 ⇒ P = 6 × 6 = 36 cm.' },
+          { enunciado: 'Um <strong>triângulo equilátero</strong> tem apótema <strong>a₃ = 4 cm</strong> quando inscrito em uma circunferência. Qual é o raio R?', opcoes: ['8 cm', '4 cm', '12 cm', '4' + r('3') + ' cm'], correta: 0, explicacao: 'R = 2·a₃ = 8 cm.' },
+          { enunciado: 'A razão entre a área do quadrado <strong>circunscrito</strong> e a do quadrado <strong>inscrito</strong> na mesma circunferência é:', opcoes: ['2', '4', r('2'), '1,5'], correta: 0, explicacao: '4R² / 2R² = 2.' }
+        ],
+        nivel3: [
+          { enunciado: 'Qual é a área de um <strong>hexágono regular circunscrito</strong> a uma circunferência de raio <strong>R = 3 cm</strong>?', opcoes: ['18' + r('3') + ' cm²', '9' + r('3') + ' cm²', '27' + r('3') + ' cm²', '12' + r('3') + ' cm²'], correta: 0, explicacao: 'a = R = 3 = ℓ√3/2 ⇒ ℓ = 2√3 ⇒ A = 6·(12√3/4) = 18√3 cm².' },
+          { enunciado: 'A razão entre o perímetro do hexágono regular <strong>inscrito</strong> e o diâmetro <strong>2R</strong> é:', opcoes: ['3', '3,14', '2' + r('3'), '6'], correta: 0, explicacao: '6R / 2R = 3 (limite inferior clássico de π).' },
+          { enunciado: 'A razão entre o perímetro do hexágono regular <strong>circunscrito</strong> e o diâmetro <strong>2R</strong> é:', opcoes: ['2' + r('3') + ' ≈ 3,464', '3', '4', r('3')], correta: 0, explicacao: 'ℓ = 2R/√3 ⇒ P/(2R) = 6/√3 = 2√3 ≈ 3,464.' },
+          { enunciado: 'Um <strong>triângulo equilátero circunscrito</strong> a um círculo de raio <strong>R = 2 cm</strong> tem lado igual a:', opcoes: ['4' + r('3') + ' cm', '2' + r('3') + ' cm', '6 cm', '4 cm'], correta: 0, explicacao: 'h = 3R = 6 = ℓ√3/2 ⇒ ℓ = 4√3 cm.' },
+          { enunciado: 'Um mesmo círculo tem um triângulo equilátero inscrito (área Aᵢ) e outro circunscrito (área A_c). A razão <strong>A_c / Aᵢ</strong> vale:', opcoes: ['4', '2', '3', r('3')], correta: 0, explicacao: 'Os lados têm razão 2:1, logo as áreas têm razão 2² = 4.' },
+          { enunciado: 'Qual é a medida do lado de um <strong>octógono regular inscrito</strong> em função de R?', opcoes: ['2R·sen 22,5°', '2R·sen 45°', 'R·cos 22,5°', '2R·tg 22,5°'], correta: 0, explicacao: 'ℓ_n = 2R·sen(180°/n) ⇒ 180°/8 = 22,5°.' },
+          { enunciado: 'Se um quadrado tem lado <strong>8 cm</strong>, qual é a razão entre o raio da circunferência circunscrita e o da inscrita?', opcoes: [r('2'), '2', r('3'), '1,5'], correta: 0, explicacao: 'R = 4√2 e r = 4 ⇒ R/r = √2.' },
+          { enunciado: 'O apótema de um hexágono regular inscrito mede <strong>6 cm</strong>. Quanto mede o seu <strong>lado</strong>?', opcoes: ['4' + r('3') + ' cm', '6' + r('3') + ' cm', '12 cm', '3' + r('3') + ' cm'], correta: 0, explicacao: 'ℓ√3/2 = 6 ⇒ ℓ = 12/√3 = 4√3 cm.' },
+          { enunciado: 'Para qualquer polígono regular de <strong>n lados</strong> circunscrito a um círculo de raio R, o semiperímetro p e a área A obedecem:', opcoes: ['A = p · R', 'A = 2p · R', 'A = p · R / 2', 'A = n · R²'], correta: 0, explicacao: 'Como o apótema é o próprio raio R, A = p · a = p · R.' }
+        ]
+      }
+    },
+
+    'l7-painel-pot': {
+      idAtividade: 'lab-mod-144-potencia-ponto',
+      titulo: 'Desafio: Potência de um Ponto na Circunferência',
+      tituloTop5: 'Desafio Potência de um Ponto (Mód. 144)',
+      banco: {
+        nivel1: [
+          { enunciado: 'Qual é a definição da <strong>potência de um ponto P</strong> em relação a uma circunferência de centro O e raio R (com d = OP)?', opcoes: ['Pot(P) = d² − R²', 'Pot(P) = d − R', 'Pot(P) = d² + R²', 'Pot(P) = R² − d'], correta: 0, explicacao: 'Pot(P) = d² − R², positiva fora, nula sobre e negativa dentro.' },
+          { enunciado: 'Quando o ponto P está <strong>sobre a circunferência</strong> (d = R), sua potência vale:', opcoes: ['0', 'R', 'R²', '2R'], correta: 0, explicacao: 'd² − R² = R² − R² = 0.' },
+          { enunciado: 'Um ponto P está a <strong>d = 5 cm</strong> do centro de uma circunferência de raio <strong>R = 3 cm</strong>. Quanto vale <strong>Pot(P)</strong>?', opcoes: ['+16', '−16', '+4', '+34'], correta: 0, explicacao: '5² − 3² = 25 − 9 = +16.' },
+          { enunciado: 'Se P é <strong>interno</strong> à circunferência, o sinal de <strong>Pot(P)</strong> é sempre:', opcoes: ['Negativo (< 0)', 'Positivo (> 0)', 'Zero (= 0)', 'Indeterminado'], correta: 0, explicacao: 'Como d < R, temos d² − R² < 0.' },
+          { enunciado: 'Para um ponto externo P com <strong>Pot(P) = 25</strong>, quanto mede o segmento tangente <strong>PT</strong>?', opcoes: ['5', '25', '12,5', r('5')], correta: 0, explicacao: 'PT² = Pot(P) = 25 ⇒ PT = 5.' },
+          { enunciado: 'Para P no <strong>centro O</strong> da circunferência de raio R = 4, quanto vale Pot(O)?', opcoes: ['−16', '+16', '0', '−4'], correta: 0, explicacao: 'd = 0 ⇒ 0² − 4² = −16.' },
+          { enunciado: 'Se duas cordas AB e CD se cruzam no ponto interno P, vale:', opcoes: ['PA · PB = PC · PD', 'PA + PB = PC + PD', 'PA / PB = PC · PD', 'PA² = PC · PD'], correta: 0, explicacao: 'O produto dos segmentos de qualquer corda por P é igual a |Pot(P)|.' },
+          { enunciado: 'Qual relação unifica uma secante (A, B) e uma tangente (T) traçadas do mesmo ponto externo P?', opcoes: ['PT² = PA · PB', 'PT = PA + PB', 'PT = PA · PB', 'PT² = PB − PA'], correta: 0, explicacao: 'Ambas valem exatamente Pot(P) = d² − R².' },
+          { enunciado: 'Um ponto tem <strong>Pot(P) = −9</strong>. Ele está:', opcoes: ['Dentro da circunferência', 'Fora da circunferência', 'Sobre a circunferência', 'No infinito'], correta: 0, explicacao: 'Potência negativa indica ponto interno (d < R).' }
+        ],
+        nivel2: [
+          { enunciado: 'Um ponto interno P tem <strong>d = 3 cm</strong> e <strong>R = 5 cm</strong>. Quanto vale o produto <strong>PA · PB</strong> de qualquer corda que passe por P?', opcoes: ['16', '−16', '4', '34'], correta: 0, explicacao: '|Pot(P)| = R² − d² = 25 − 9 = 16.' },
+          { enunciado: 'Uma secante passa por P com <strong>PA = 4 cm</strong> e <strong>PB = 9 cm</strong>. Quanto mede o segmento tangente <strong>PT</strong>?', opcoes: ['6 cm', '13 cm', '5 cm', '36 cm'], correta: 0, explicacao: 'PT² = 4 · 9 = 36 ⇒ PT = 6 cm.' },
+          { enunciado: 'Um ponto P está a <strong>d = 10 cm</strong> do centro e sua potência vale <strong>+36</strong>. Qual é o raio R?', opcoes: ['8 cm', '6 cm', '14 cm', '12 cm'], correta: 0, explicacao: '100 − R² = 36 ⇒ R² = 64 ⇒ R = 8 cm.' },
+          { enunciado: 'Em uma circunferência de raio <strong>R = 6</strong>, um ponto externo tem <strong>PT = 8</strong>. Qual é a distância <strong>d = OP</strong>?', opcoes: ['10', '14', '2' + r('7'), '12'], correta: 0, explicacao: 'd² − 36 = 64 ⇒ d² = 100 ⇒ d = 10.' },
+          { enunciado: 'Duas cordas se cruzam em P: PA = 3, PB = 8 e PC = 4. Quanto mede <strong>PD</strong>?', opcoes: ['6', '12', '5', '9'], correta: 0, explicacao: '3 · 8 = 4 · PD ⇒ PD = 6.' },
+          { enunciado: 'Duas secantes partem de P: PA = 4, AB = 5 (logo PB = 9) e PC = 3. Quanto mede <strong>CD</strong>?', opcoes: ['9', '12', '6', '15'], correta: 0, explicacao: '4 · 9 = 3 · PD ⇒ PD = 12 ⇒ CD = PD − PC = 12 − 3 = 9.' },
+          { enunciado: 'Se <strong>Pot(P) = −20</strong> e o raio é <strong>R = 6</strong>, qual é a distância <strong>d = OP</strong>?', opcoes: ['4', '2', '8', '5'], correta: 0, explicacao: 'd² − 36 = −20 ⇒ d² = 16 ⇒ d = 4.' },
+          { enunciado: 'O ponto P tem <strong>d = 13</strong> e <strong>PT = 12</strong>. Qual é o raio da circunferência?', opcoes: ['5', '1', '7', '6'], correta: 0, explicacao: '169 − R² = 144 ⇒ R² = 25 ⇒ R = 5.' },
+          { enunciado: 'Qual é o valor de <strong>Pot(P)</strong> para P(7, 0) na circunferência x² + y² = 25?', opcoes: ['+24', '−24', '+2', '+49'], correta: 0, explicacao: 'd² = 49, R² = 25 ⇒ 49 − 25 = +24.' }
+        ],
+        nivel3: [
+          { enunciado: 'A <strong>menor corda</strong> que passa por um ponto interno P de uma circunferência de raio <strong>R = 10 cm</strong> e <strong>d = 6 cm</strong> mede:', opcoes: ['16 cm', '8 cm', '12 cm', '20 cm'], correta: 0, explicacao: 'É a corda perpendicular a OP: PA = PB = √(100 − 36) = 8 ⇒ AB = 16 cm.' },
+          { enunciado: 'Para uma tangente <strong>PT = 12</strong> e uma secante com <strong>PA = 8</strong>, quanto mede a <strong>corda interna AB</strong>?', opcoes: ['10', '18', '16', '14'], correta: 0, explicacao: '8 · PB = 144 ⇒ PB = 18 ⇒ AB = 18 − 8 = 10.' },
+          { enunciado: 'Se um ponto P dista <strong>2R</strong> do centro O, qual é o comprimento do segmento tangente <strong>PT</strong> em função de R?', opcoes: ['R' + r('3'), 'R' + r('2'), '2R', 'R' + r('5')], correta: 0, explicacao: 'PT² = (2R)² − R² = 3R² ⇒ PT = R√3.' },
+          { enunciado: 'Duas circunferências têm raios 5 e 3 e centros a distância 10. O ponto P sobre a reta dos centros com <strong>Pot₁(P) = Pot₂(P)</strong> (eixo radical) está a que distância do centro maior?', opcoes: ['5,8', '5,0', '6,2', '4,2'], correta: 0, explicacao: 'x² − 25 = (10−x)² − 9 ⇒ 20x = 116 ⇒ x = 5,8.' },
+          { enunciado: 'Um ponto externo P tem potência <strong>11</strong> e uma secante por P tem parte externa <strong>PA = x</strong> e corda interna <strong>AB = 10</strong>. Quanto vale <strong>x</strong>?', opcoes: ['1', '2', '3', '11'], correta: 0, explicacao: 'x(x + 10) = 11 ⇒ x² + 10x − 11 = 0 ⇒ x = 1.' },
+          { enunciado: 'Se uma corda é dividida por P em <strong>PA = 2</strong> e <strong>PB = 8</strong> em uma circunferência de raio <strong>R = 6</strong>, qual é a distância <strong>OP</strong>?', opcoes: [r('20') + ' = 2' + r('5'), '4', '2' + r('3'), '5'], correta: 0, explicacao: 'R² − d² = PA·PB = 16 ⇒ 36 − d² = 16 ⇒ d² = 20 ⇒ d = 2√5.' },
+          { enunciado: 'Um ponto P está fora de uma circunferência de raio <strong>R = 5</strong>. A menor distância de P até a borda é <strong>3</strong> e a maior é <strong>13</strong>. Qual é a potência de P?', opcoes: ['39', '16', '64', '24'], correta: 0, explicacao: 'A reta pelo centro é secante: PA = 3, PB = 13 ⇒ Pot = 3 · 13 = 39.' },
+          { enunciado: 'Qual é o lugar geométrico dos pontos P que possuem a mesma potência positiva <strong>k²</strong> em relação a uma circunferência de centro O e raio R?', opcoes: ['Uma circunferência concêntrica de raio √(R² + k²)', 'Uma reta', 'Um ponto', 'Duas retas paralelas'], correta: 0, explicacao: 'd² − R² = k² ⇒ d = √(R² + k²) (constante).' },
+          { enunciado: 'Em um triângulo inscrito, o produto das distâncias de um ponto interno P aos extremos de um diâmetro é <strong>15</strong>. Se o raio é <strong>R = 4</strong>, quanto vale <strong>OP</strong>?', opcoes: ['1', '2', r('7'), '3'], correta: 0, explicacao: 'R² − d² = 15 ⇒ 16 − d² = 15 ⇒ d = 1.' }
         ]
       }
     }

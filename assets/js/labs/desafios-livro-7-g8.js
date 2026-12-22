@@ -1,6 +1,6 @@
 /* =========================================================================
-   CMAT — Desafios Universais do Livro 7 • Grupo 8 (4 Laboratórios × 27q = 108q)
-   Módulos 121–123, 124–126, 127–128, 129–130
+   CMAT — Desafios Universais do Livro 7 • Grupo 8 (5 Laboratórios × 27q = 135q)
+   Módulos 121–123, 124–126, 127–128, 129–130, 131–132
    Prof. Pedro Ivo Brasil
    ========================================================================= */
 (function () {
@@ -171,6 +171,47 @@
           { enunciado: 'Num triângulo, <strong>sen Â = 0,6</strong>, <strong>sen B̂ = 0,8</strong> e <strong>a = 15 cm</strong>. Quanto mede o lado <strong>b</strong>?', opcoes: ['20 cm', '18 cm', '25 cm', '12 cm'], correta: 0, explicacao: '15/0,6 = 25 ⇒ b = 25 · 0,8 = 20 cm.' },
           { enunciado: 'Em um triângulo, <strong>a + b = 30</strong>, <strong>sen Â = 0,4</strong> e <strong>sen B̂ = 0,6</strong>. Quanto mede o lado <strong>a</strong>?', opcoes: ['12', '18', '15', '10'], correta: 0, explicacao: 'a/0,4 = b/0,6 = (a+b)/1,0 = 30 ⇒ a = 30 · 0,4 = 12.' },
           { enunciado: 'Uma circunferência tem comprimento <strong>20π cm</strong>. Qual é o comprimento do lado de um triângulo inscrito oposto a um ângulo de <strong>60°</strong>?', opcoes: ['10' + r('3') + ' cm', '20' + r('3') + ' cm', '10 cm', '5' + r('3') + ' cm'], correta: 0, explicacao: '2πR = 20π ⇒ 2R = 20 ⇒ a = 20·(' + r('3') + '/2) = 10' + r('3') + ' cm.' }
+        ]
+      }
+    },
+
+    'l7-painel-rev': {
+      idAtividade: 'lab-mod-131-132-revisao-leis',
+      titulo: 'Desafio: Lei dos Senos, Cossenos e Área Trigonométrica',
+      tituloTop5: 'Desafio Revisão de Leis (Mód. 131–132)',
+      banco: {
+        nivel1: [
+          { enunciado: 'Em um triângulo onde são dados <strong>dois lados e o ângulo entre eles (LAL)</strong>, qual ferramenta resolve o terceiro lado?', opcoes: ['Lei dos Cossenos', 'Lei dos Senos', 'Apenas Pitágoras', 'Teorema de Tales'], correta: 0, explicacao: 'No caso LAL, a² = b² + c² − 2bc·cos Â determina o lado oposto.' },
+          { enunciado: 'Conhecendo <strong>dois ângulos e um lado (ALA)</strong>, qual lei é mais direta para achar outro lado?', opcoes: ['Lei dos Senos', 'Lei dos Cossenos', 'Fórmula de Heron', 'Pitágoras'], correta: 0, explicacao: 'Conhecendo dois ângulos achamos o terceiro e aplicamos a/sen Â = b/sen B̂.' },
+          { enunciado: 'Conhecendo apenas os <strong>três lados (LLL)</strong> de um triângulo qualquer, para encontrar um ângulo usamos:', opcoes: ['Lei dos Cossenos', 'Lei dos Senos', 'Seno = CO/Hip', 'Semelhança AA'], correta: 0, explicacao: 'Isolamos cos Â = (b² + c² − a²)/(2bc).' },
+          { enunciado: 'Qual é a fórmula da <strong>área trigonométrica</strong> dados os lados b, c e o ângulo Â entre eles?', opcoes: ['A = ' + fr('b·c·sen Â', '2'), 'A = b·c·sen Â', 'A = ' + fr('b·c·cos Â', '2'), 'A = b·c·tg Â'], correta: 0, explicacao: 'A altura vale c·sen Â, logo A = (b·c·sen Â)/2.' },
+          { enunciado: 'Na Lei dos Senos, a razão constante <strong>a / sen Â</strong> equivale a:', opcoes: ['2R (diâmetro da circunferência circunscrita)', 'R (raio)', 'πR', 'Perímetro do triângulo'], correta: 0, explicacao: 'a/sen Â = b/sen B̂ = c/sen Ĉ = 2R.' },
+          { enunciado: 'Calcule a área de um triângulo com lados <strong>6 cm e 10 cm</strong> e ângulo de <strong>30°</strong> entre eles:', opcoes: ['15 cm²', '30 cm²', '60 cm²', '15' + r('3') + ' cm²'], correta: 0, explicacao: 'A = (6 · 10 · 1/2)/2 = 15 cm².' },
+          { enunciado: 'Quando o ângulo Â vale exatamente <strong>90°</strong>, a Lei dos Cossenos se reduz a:', opcoes: ['Teorema de Pitágoras (a² = b² + c²)', 'a = b + c', 'a² = b² − c²', 'a = 2bc'], correta: 0, explicacao: 'Como cos 90° = 0, o termo −2bc·cos Â desaparece.' },
+          { enunciado: 'Qual é o valor de <strong>cos 120°</strong>, muito usado em triângulos obtusângulos?', opcoes: ['−' + fr('1', '2'), fr('1', '2'), '−' + fr(r('3'), '2'), '0'], correta: 0, explicacao: 'cos 120° = −cos 60° = −1/2.' },
+          { enunciado: 'Qual é o valor de <strong>sen 150°</strong>?', opcoes: [fr('1', '2'), '−' + fr('1', '2'), fr(r('3'), '2'), '1'], correta: 0, explicacao: 'No 2º quadrante, o seno é positivo: sen 150° = sen 30° = 1/2.' }
+        ],
+        nivel2: [
+          { enunciado: 'Dois lados de um triângulo medem <strong>5 e 8</strong> formando <strong>60°</strong>. Quanto mede o terceiro lado?', opcoes: ['7', '9', r('89'), '6'], correta: 0, explicacao: 'a² = 25 + 64 − 2·5·8·(1/2) = 89 − 40 = 49 ⇒ a = 7.' },
+          { enunciado: 'Em um triângulo de lados <strong>3 e 5</strong> com ângulo obtuso de <strong>120°</strong> entre eles, o terceiro lado mede:', opcoes: ['7', '4', r('19'), '6'], correta: 0, explicacao: 'a² = 9 + 25 − 2·3·5·(−1/2) = 34 + 15 = 49 ⇒ a = 7.' },
+          { enunciado: 'Num triângulo, <strong>a = 6</strong>, <strong>Â = 30°</strong> e <strong>B̂ = 45°</strong>. Quanto mede o lado <strong>b</strong>?', opcoes: ['6' + r('2'), '3' + r('2'), '12', '6' + r('3')], correta: 0, explicacao: '6/(1/2) = b/(√2/2) ⇒ 12 = 2b/√2 ⇒ b = 6√2.' },
+          { enunciado: 'Um triângulo tem lados <strong>8 cm e 12 cm</strong> formando ângulo de <strong>60°</strong>. Qual é a sua área?', opcoes: ['24' + r('3') + ' cm²', '48' + r('3') + ' cm²', '48 cm²', '24 cm²'], correta: 0, explicacao: '(8 · 12 · √3/2)/2 = 24√3 cm².' },
+          { enunciado: 'Um triângulo de lado <strong>a = 8 cm</strong> está inscrito em uma circunferência e o ângulo oposto mede <strong>30°</strong>. Qual é o raio <strong>R</strong>?', opcoes: ['8 cm', '16 cm', '4 cm', '4' + r('3') + ' cm'], correta: 0, explicacao: '2R = 8/sen 30° = 8/(1/2) = 16 ⇒ R = 8 cm.' },
+          { enunciado: 'Um triângulo tem lados <strong>5, 7 e 8</strong>. Quanto vale o <strong>cosseno</strong> do ângulo oposto ao lado 7?', opcoes: [fr('1', '2'), '−' + fr('1', '2'), fr('1', '4'), fr('3', '4')], correta: 0, explicacao: '49 = 25 + 64 − 80·cos α ⇒ 80·cos α = 40 ⇒ cos α = 1/2 (60°).' },
+          { enunciado: 'Se os lados de um triângulo medem <strong>10 cm e 14 cm</strong> com ângulo de <strong>150°</strong> entre eles, qual é a área?', opcoes: ['35 cm²', '70 cm²', '35' + r('3') + ' cm²', '140 cm²'], correta: 0, explicacao: '(10 · 14 · 1/2)/2 = 35 cm².' },
+          { enunciado: 'Em um triângulo, <strong>a = 10</strong>, <strong>Â = 30°</strong> e <strong>B̂ = 90°</strong>. Qual é o valor de <strong>b</strong>?', opcoes: ['20', '10' + r('3'), '5', '15'], correta: 0, explicacao: '10/sen 30° = b/sen 90° ⇒ 20 = b/1 ⇒ b = 20.' },
+          { enunciado: 'Em um triângulo, o ângulo entre os lados <strong>6 e 10</strong> é obtuso e seu cosseno vale <strong>−0,2</strong>. O terceiro lado mede:', opcoes: [r('160') + ' = 4' + r('10'), '8', '12', r('112')], correta: 0, explicacao: 'a² = 36 + 100 − 2·6·10·(−0,2) = 136 + 24 = 160 ⇒ a = 4√10.' }
+        ],
+        nivel3: [
+          { enunciado: 'Dois lados consecutivos de um paralelogramo medem <strong>6 cm e 10 cm</strong> e formam ângulo de <strong>60°</strong>. Quanto mede a <strong>diagonal menor</strong>?', opcoes: ['2' + r('19') + ' cm', '14 cm', '8 cm', '4' + r('19') + ' cm'], correta: 0, explicacao: 'd² = 36 + 100 − 2·6·10·(1/2) = 76 ⇒ d = 2√19 cm.' },
+          { enunciado: 'No mesmo paralelogramo (lados <strong>6 e 10</strong>, ângulo agudo <strong>60°</strong>), o ângulo obtuso vale <strong>120°</strong>. Quanto mede a <strong>diagonal maior</strong>?', opcoes: ['14 cm', '12 cm', '2' + r('19') + ' cm', '16 cm'], correta: 0, explicacao: 'D² = 36 + 100 − 2·6·10·(−1/2) = 196 ⇒ D = 14 cm.' },
+          { enunciado: 'Um triângulo tem lados <strong>4, 5 e 6</strong>. Qual é o cosseno do <strong>maior ângulo</strong>?', opcoes: [fr('1', '8'), fr('1', '4'), '−' + fr('1', '8'), fr('3', '8')], correta: 0, explicacao: '36 = 16 + 25 − 40·cos γ ⇒ 40·cos γ = 5 ⇒ cos γ = 1/8.' },
+          { enunciado: 'Um barco navega <strong>10 km</strong> ao leste, gira <strong>60°</strong> para o nordeste (ângulo interno <strong>120°</strong>) e anda mais <strong>6 km</strong>. A distância direta ao ponto de partida é:', opcoes: ['14 km', '16 km', '8 km', '12 km'], correta: 0, explicacao: 'd² = 100 + 36 − 2·10·6·(−1/2) = 196 ⇒ d = 14 km.' },
+          { enunciado: 'Em um triângulo isósceles de lados iguais <strong>10 cm</strong> e ângulo do vértice <strong>120°</strong>, qual é a medida da base?', opcoes: ['10' + r('3') + ' cm', '10' + r('2') + ' cm', '20 cm', '15 cm'], correta: 0, explicacao: 'b² = 100 + 100 − 200·(−1/2) = 300 ⇒ b = 10√3 cm.' },
+          { enunciado: 'A área de um triângulo é <strong>20' + r('3') + ' cm²</strong>, dois lados medem <strong>8 cm e 10 cm</strong> e o ângulo entre eles é agudo. Esse ângulo mede:', opcoes: ['60°', '30°', '45°', '75°'], correta: 0, explicacao: '(8·10·sen α)/2 = 20√3 ⇒ sen α = √3/2 ⇒ α = 60°.' },
+          { enunciado: 'Em um triângulo equilátero inscrito em circunferência de raio <strong>R = 6 cm</strong>, qual é a medida do lado?', opcoes: ['6' + r('3') + ' cm', '12 cm', '6' + r('2') + ' cm', '9 cm'], correta: 0, explicacao: 'ℓ/sen 60° = 2R = 12 ⇒ ℓ = 12·(√3/2) = 6√3 cm.' },
+          { enunciado: 'Um triângulo tem lados <strong>a = 7, b = 8 e c = 9</strong>. Usando cos Â = (64+81−49)/144 = 2/3, o seno de Â vale:', opcoes: [fr(r('5'), '3'), fr('1', '3'), fr(r('3'), '2'), fr('2', '3')], correta: 0, explicacao: 'sen²Â = 1 − 4/9 = 5/9 ⇒ sen Â = √5/3.' },
+          { enunciado: 'Dois observadores A e B distam <strong>100 m</strong> e enxergam um balão C sob ângulos <strong>Â = 30°</strong> e <strong>B̂ = 105°</strong>. Qual é a distância <strong>BC</strong>?', opcoes: ['50' + r('2') + ' m', '100' + r('2') + ' m', '50 m', '50' + r('3') + ' m'], correta: 0, explicacao: 'Ĉ = 45°; 100/sen 45° = BC/sen 30° ⇒ BC = 50√2 m.' }
         ]
       }
     }

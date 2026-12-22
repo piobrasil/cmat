@@ -317,7 +317,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA11",
                 "EF09MA12"
               ],
-              "conteudo_digital": "ODA - Jogo dos montes",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 19,
@@ -349,7 +349,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA06",
                 "EF09MA07"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 20,
@@ -471,7 +471,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA02",
                 "EF09MA03"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 25,
@@ -507,7 +507,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA10",
                 "EF09MA13"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 27,
@@ -539,7 +539,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA09",
                 "EF09MA11"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 28,
@@ -576,7 +576,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA13",
                 "EF09MA14"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 30,
@@ -613,7 +613,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA09",
                 "EF09MA10"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 32,
@@ -650,7 +650,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA12",
                 "EF09MA13"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 34,
@@ -686,7 +686,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA07",
                 "EF09MA08"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 36,
@@ -744,7 +744,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA11",
                 "EF09MA12"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 37,
@@ -823,7 +823,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA09",
                 "EF09MA10"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 42,
@@ -920,7 +920,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA03",
                 "EF09MA04"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 47,
@@ -957,7 +957,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA09",
                 "EF09MA10"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 49,
@@ -1053,7 +1053,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA11",
                 "EF09MA12"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 54,
@@ -1184,7 +1184,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA17",
                 "EF09MA18"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 59,
@@ -1217,7 +1217,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA07",
                 "EF09MA08"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 60,
@@ -1253,7 +1253,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA02",
                 "EF09MA03"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 62,
@@ -1342,7 +1342,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA17",
                 "EF09MA18"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 65,
@@ -1380,7 +1380,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA06",
                 "EF09MA07"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 67,
@@ -1455,7 +1455,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA11",
                 "EF09MA12"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 71,
@@ -1521,7 +1521,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA15",
                 "EF09MA16"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 73,
@@ -1594,7 +1594,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA07",
                 "EF09MA08"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 77,
@@ -1625,7 +1625,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA12",
                 "EF09MA13"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 78,
@@ -1657,7 +1657,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA14",
                 "EF09MA15"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 79,
@@ -1742,7 +1742,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA13",
                 "EF09MA14"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 82,
@@ -1885,7 +1885,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA09",
                 "EF09MA10"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 89,
@@ -2015,7 +2015,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA13",
                 "EF09MA18"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 95,
@@ -2064,7 +2064,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MAT18",
                 "EF09MAT19"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 96,
@@ -2200,7 +2200,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA18",
                 "EF09MA19"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 102,
@@ -2259,7 +2259,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA10",
                 "EF09MA11"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 103,
@@ -2329,7 +2329,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA16",
                 "EF09MA17"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 106,
@@ -2424,7 +2424,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA14",
                 "EF09MA15"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 110,
@@ -2462,7 +2462,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA16",
                 "EF09MA17"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 112,
@@ -2498,7 +2498,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA13",
                 "EF09MA14"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 114,
@@ -2636,7 +2636,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA12",
                 "EF09MA13"
               ],
-              "conteudo_digital": "ODA - Ligando funções",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 119,
@@ -2885,7 +2885,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA08",
                 "EF09MA09"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 131,
@@ -2942,7 +2942,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA04",
                 "EF09MA05"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 133,
@@ -2975,7 +2975,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA05",
                 "EF09MA06"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 134,
@@ -3165,7 +3165,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA09",
                 "EF09MA10"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 144,
@@ -3708,7 +3708,7 @@ window.CMAT_ESTRUTURA = {
                 "EF09MA14",
                 "EF09MA15"
               ],
-              "conteudo_digital": "",
+              "conteudo_digital": "Laboratório Interativo",
               "detalhes_modulos": [
                 {
                   "modulo": 171,

@@ -74,7 +74,8 @@
         <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Diferença entre circunferência e círculo, elementos geométricos (raio, diâmetro, corda, arco) e posições relativas envolvendo retas e circunferências.</p>
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
-          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
@@ -159,7 +160,62 @@
         </div>
       </section>
 
-      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 7 • Grupo 9 • Módulo 133</span>
+          <h2 class="card-title">Explorador de Circunferência, Círculo e Posições Relativas</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Alterne entre os elementos internos (raio, diâmetro, corda e flecha) e a classificação de ponto e reta comparando a distância <strong>d</strong> com o raio <strong>R</strong>.</p>
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-l7ce-modo ativo" data-modo="elem">1. Elementos</button>
+            <button type="button" class="btn btn-outline btn-sm btn-l7ce-modo" data-modo="pos">2. Posição Relativa (d vs. R)</button>
+          </div>
+          <div class="lab-split">
+            <div>
+              <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Raio (<strong>R</strong>)</span><span class="ctrl-val" id="val-l7ce-R">4</span></div>
+                  <input type="range" id="rng-l7ce-R" min="2" max="6" step="0.5" value="4" />
+                </div>
+              <div id="l7ce-p-elem">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--red);">Abertura da corda (<strong>θ</strong>)</span><span class="ctrl-val red" id="val-l7ce-ang">110</span></div>
+                  <input type="range" id="rng-l7ce-ang" class="range-red" min="30" max="180" step="5" value="110" />
+                </div>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; margin:0.3rem 0 0.7rem; cursor:pointer;">
+                  <input type="checkbox" id="chk-l7ce-fill" checked />
+                  <span>Preencher interior (Círculo)</span>
+                </label>
+              </div>
+              <div id="l7ce-p-pos" style="display:none;">
+                <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Distância ao centro (<strong>d</strong>)</span><span class="ctrl-val purple" id="val-l7ce-d">4</span></div>
+                  <input type="range" id="rng-l7ce-d" class="range-purple" min="0" max="8" step="0.5" value="4" />
+                </div>
+              </div>
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Matemática</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="l7ce-eq" style="font-size:0.94rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="l7ce-det" style="font-size:0.83rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-l7-circ-elementos" width="460" height="320" viewBox="0 0 460 320" style="max-width:100%; height:auto;" role="img" aria-label="Explorador de circunferência, círculo e posições relativas">
+                <rect x="12" y="12" width="436" height="296" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="l7ce-cena"></g>
+                <text x="438" y="302" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div id="l7-painel-elem"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
       <section class="tab-panel" data-panel="tarefa">
         <div style="display:flex; flex-direction:column; gap:1rem;">
           <div class="grid-2">
@@ -213,6 +269,10 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-9ano-l7-extra.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/desafios-livro-7-g9.js"></script>
   <script src="../../dados/resultados-endpoints.js"></script>
   <script src="../../assets/js/cmat-resultados.js"></script>
 </body>

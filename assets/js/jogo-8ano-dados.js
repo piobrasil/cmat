@@ -218,7 +218,7 @@
     titulo: 'Fase 2 — QG da Praça Central',
     referencia: 'Livro 2 • Grupo 2 • Capítulos 5 e 6 • Módulos 19 a 36',
     cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-02.jpg',
-    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-02.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-02-restaurado.jpg',
     cenario: '../assets/img/jogo-8ano/cenario-fase-02.jpg',
     vilao: {
       nome: 'Dona Clotilde',
@@ -325,7 +325,7 @@
     titulo: 'Fase 3 — Torre do Relógio',
     referencia: 'Livro 3 • Grupo 3 • Capítulos 7 e 8 • Módulos 37 a 54',
     cenarioInterditado: '../assets/img/jogo-8ano/cenario-fase-03.jpg',
-    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-03.jpg',
+    cenarioRestaurado: '../assets/img/jogo-8ano/cenario-fase-03-restaurado.jpg',
     cenario: '../assets/img/jogo-8ano/cenario-fase-03.jpg',
     vilao: {
       nome: 'Sargento Pontual',

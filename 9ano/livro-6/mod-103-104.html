@@ -74,7 +74,8 @@
         <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Relação de dependência entre duas grandezas variáveis: variável independente (<span class="m-var">x</span>), variável dependente (<span class="m-var">y</span>), Domínio, Contradomínio e Conjunto Imagem.</p>
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
-          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
@@ -172,7 +173,50 @@
         </div>
       </section>
 
-      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 6 • Grupo 7 • Módulos 103 e 104</span>
+          <h2 class="card-title">Máquina de Função &amp; Diagrama de Flechas</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Selecione uma lei de associação e deslize a entrada <strong>x</strong> para visualizar Domínio, Contradomínio, Imagem e quando uma relação deixa de ser função.</p>
+          <div class="atalhos-row" style="margin-bottom:1rem;">
+            <button type="button" class="btn btn-outline btn-sm btn-l6fi-lei ativo" data-lei="2x+1">f(x) = 2x + 1</button>
+            <button type="button" class="btn btn-outline btn-sm btn-l6fi-lei" data-lei="x2">f(x) = x²</button>
+            <button type="button" class="btn btn-outline btn-sm btn-l6fi-lei" data-lei="3x-2">f(x) = 3x − 2</button>
+            <button type="button" class="btn btn-outline btn-sm btn-l6fi-lei" data-lei="nao">NÃO-função</button>
+          </div>
+          <div class="lab-split">
+            <div>
+              <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Entrada (<strong>x ∈ A</strong>)</span><span class="ctrl-val" id="val-l6fi-x">1</span></div>
+                  <input type="range" id="rng-l6fi-x" min="-2" max="2" step="1" value="1" />
+                </div>
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Matemática</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="l6fi-eq" style="font-size:0.94rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="l6fi-det" style="font-size:0.83rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-l6-funcao-intro" width="460" height="320" viewBox="0 0 460 320" style="max-width:100%; height:auto;" role="img" aria-label="Diagrama de flechas de função">
+                <rect x="12" y="12" width="436" height="296" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="l6fi-cena"></g>
+                <text x="438" y="302" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card cmat-demo-card" data-cmat-demo="teste-reta-vertical"></div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div id="l6-painel-fn"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
       <section class="tab-panel" data-panel="tarefa">
         <div style="display:flex; flex-direction:column; gap:1rem;">
           <div class="grid-2">
@@ -226,6 +270,12 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-demo-engine.js"></script>
+  <script src="../../assets/js/demos/demos-l6-l7.js"></script>
+  <script src="../../assets/js/labs/lab-9ano-l6-extra.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/desafios-livro-6.js"></script>
   <script src="../../dados/resultados-endpoints.js"></script>
   <script src="../../assets/js/cmat-resultados.js"></script>
 </body>

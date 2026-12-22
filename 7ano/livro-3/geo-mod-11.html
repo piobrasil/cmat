@@ -127,7 +127,8 @@
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.8rem;">
                 <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
-                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="demo">2. Demonstração</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
               <div id="painel-lab-explorar">
@@ -147,6 +148,8 @@
                   <div id="tel-3" style="font-size:0.84rem; color:var(--blue);"></div>
                 </div>
               </div>
+
+              <div id="painel-lab-demo" data-cmat-demo="compasso-angulos" data-demo-op="bissetriz" style="display:none;"></div>
 
               <div id="painel-lab-desafio" style="display:none;">
                 <div id="lab-desafio-box"></div>
@@ -213,6 +216,8 @@
 
   <script src="../../dados/estrutura-7ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-demo-engine.js"></script>
+  <script src="../../assets/js/demos/demos-fase5-7ano.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
   <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-7ano-geo-angulos.js"></script>

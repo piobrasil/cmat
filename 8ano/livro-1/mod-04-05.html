@@ -128,7 +128,8 @@
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Modo do Laboratório</div>
               <div class="atalhos-row" style="margin-bottom:0.8rem;">
                 <button type="button" class="btn btn-outline btn-sm btn-lab-modo ativo" data-modo="explorar">1. Exploração Livre</button>
-                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">2. Desafio</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="demo">2. Demonstração</button>
+                <button type="button" class="btn btn-outline btn-sm btn-lab-modo" data-modo="desafio">3. Desafio</button>
               </div>
 
               <div id="painel-lab-explorar">
@@ -179,6 +180,8 @@
                   <div style="font-size:0.84rem;"><strong>Regra prática:</strong> <span id="ger-pratico"></span></div>
                 </div>
               </div>
+
+              <div id="painel-lab-demo" data-cmat-demo="geratriz-dizima" style="display:none;"></div>
 
               <div id="painel-lab-desafio" style="display:none;">
                 <div id="lab-desafio-box"></div>
@@ -244,6 +247,8 @@
 
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/cmat-demo-engine.js"></script>
+  <script src="../../assets/js/demos/demos-fase4-8ano.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
   <script src="../../assets/js/cmat-desafio-engine.js"></script>
   <script src="../../assets/js/labs/lab-8ano-geratriz.js"></script>

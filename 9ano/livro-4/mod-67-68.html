@@ -74,7 +74,8 @@
         <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Identificação dos critérios do trinômio quadrado perfeito (TQP), fatoração em (<span class="m-var">a</span> ± <span class="m-var">b</span>)<sup>2</sup> e aplicação combinada dos casos de fatoração.</p>
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
-          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">2. Em Sala &amp; Tarefa</button>
+          <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
+          <button class="tab-btn" data-tab="tarefa" type="button" role="tab" aria-selected="false">3. Em Sala &amp; Tarefa</button>
         </div>
       </section>
 
@@ -136,7 +137,50 @@
         </div>
       </section>
 
-      <!-- ==================== ABA 2: EM SALA & TAREFA ==================== -->
+      <!-- ==================== ABA 2: LABORATÓRIO INTERATIVO ==================== -->
+      <section class="tab-panel" data-panel="lab">
+        <div class="card">
+          <span class="kicker">Laboratório Interativo • Livro 4 • Grupo 4 • Módulos 67 e 68</span>
+          <h2 class="card-title">Inspetor de Trinômio Quadrado Perfeito (TQP)</h2>
+          <p class="text-sec" style="margin-bottom:1rem;">Teste se o termo do meio <strong>b</strong> obedece exatamente a <strong>±2ac</strong> para verificar se o trinômio fecha <strong>(ax ± c)²</strong>.</p>
+          <div class="lab-split">
+            <div>
+              <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--blue);">Raiz do 1º termo (<strong>a</strong>)</span><span class="ctrl-val" id="val-l4tqp-a">2</span></div>
+                  <input type="range" id="rng-l4tqp-a" min="1" max="4" step="1" value="2" />
+                </div>
+              <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--purple);">Coeficiente central (<strong>b</strong>)</span><span class="ctrl-val purple" id="val-l4tqp-b">12</span></div>
+                  <input type="range" id="rng-l4tqp-b" class="range-purple" min="-24" max="24" step="1" value="12" />
+                </div>
+              <div class="ctrl-group">
+                  <div class="ctrl-header"><span style="color:var(--red);">Raiz do 3º termo (<strong>c</strong>)</span><span class="ctrl-val red" id="val-l4tqp-c">3</span></div>
+                  <input type="range" id="rng-l4tqp-c" class="range-red" min="1" max="6" step="1" value="3" />
+                </div>
+              <div class="telemetria-card">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Telemetria Matemática</div>
+                <div class="formula-box" style="margin:0; padding:0.65rem 0.9rem;">
+                  <div id="l4tqp-eq" style="font-size:0.94rem; font-weight:800; color:var(--blue);"></div>
+                </div>
+                <div id="l4tqp-det" style="font-size:0.83rem; color:var(--text-main); line-height:1.5;"></div>
+              </div>
+            </div>
+            <div class="lab-visual" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem; background:var(--bg-page); border:1px solid var(--border); border-radius:var(--radius-md);">
+              <svg id="svg-l4-tqp" width="460" height="320" viewBox="0 0 460 320" style="max-width:100%; height:auto;" role="img" aria-label="Inspetor de trinômio quadrado perfeito">
+                <rect x="12" y="12" width="436" height="296" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"></rect>
+                <g id="l4tqp-cena"></g>
+                <text x="438" y="302" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <div id="l4-painel-tqp"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ABA 3: EM SALA & TAREFA ==================== -->
       <section class="tab-panel" data-panel="tarefa">
         <div style="display:flex; flex-direction:column; gap:1rem;">
           <div class="grid-2">
@@ -190,6 +234,10 @@
 
   <script src="../../dados/estrutura-9ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
+  <script src="../../assets/js/labs/lab-9ano-l4-extra.js"></script>
+  <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-desafio-engine.js"></script>
+  <script src="../../assets/js/labs/desafios-livro-4-g4.js"></script>
   <script src="../../dados/resultados-endpoints.js"></script>
   <script src="../../assets/js/cmat-resultados.js"></script>
 </body>
