@@ -194,6 +194,81 @@ function buscarPassaporte(chaveBruta) {
   return responderJson({ ok: false, erro: 'Chave não encontrada. Confira se digitou corretamente.' });
 }
 
+function mesclarProgresso(antigo, novo) {
+  const out = {};
+  const a = (antigo && typeof antigo === 'object') ? antigo : {};
+  const n = (novo && typeof novo === 'object') ? novo : {};
+  Object.keys(a).concat(Object.keys(n)).forEach(id => {
+    if (out[id]) return;
+    const ra = a[id];
+    const rn = n[id];
+    if (ra && !rn) { out[id] = ra; return; }
+    if (!ra && rn) { out[id] = rn; return; }
+    out[id] = {
+      estrelas: Math.max(Number(ra.estrelas || 0), Number(rn.estrelas || 0)),
+      melhorPts: Math.max(Number(ra.melhorPts || 0), Number(rn.melhorPts || 0)),
+      melhorAcertos: Math.max(Number(ra.melhorAcertos || 0), Number(rn.melhorAcertos || 0)),
+      total: Math.max(Number(ra.total || 0), Number(rn.total || 0))
+    };
+  });
+  return out;
+}
+
+function unirArraysSemDuplicar(arrA, arrB) {
+  const vistos = {};
+  const res = [];
+  (Array.isArray(arrA) ? arrA : []).concat(Array.isArray(arrB) ? arrB : []).forEach(v => {
+    const chave = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    if (!vistos[chave]) {
+      vistos[chave] = true;
+      res.push(v);
+    }
+  });
+  return res;
+}
+
+function mesclarObjGenerico(antigo, novo) {
+  const a = (antigo && typeof antigo === 'object') ? antigo : {};
+  const n = (novo && typeof novo === 'object') ? novo : {};
+  const out = Object.assign({}, a);
+  Object.keys(n).forEach(k => {
+    const va = a[k];
+    const vn = n[k];
+    if (va === undefined || va === null) {
+      out[k] = vn;
+    } else if (Array.isArray(va) && Array.isArray(vn)) {
+      out[k] = unirArraysSemDuplicar(va, vn);
+    } else if (typeof va === 'number' && typeof vn === 'number') {
+      out[k] = Math.max(va, vn);
+    } else if (typeof va === 'boolean' && typeof vn === 'boolean') {
+      out[k] = va || vn;
+    } else if (typeof va === 'object' && typeof vn === 'object' && !Array.isArray(va) && !Array.isArray(vn)) {
+      out[k] = mesclarObjGenerico(va, vn);
+    } else {
+      out[k] = vn;
+    }
+  });
+  return out;
+}
+
+function mesclarExtras(antigos, novos) {
+  const a = (antigos && typeof antigos === 'object') ? antigos : {};
+  const n = (novos && typeof novos === 'object') ? novos : {};
+  const out = {};
+  CHAVES_BACKUP_EXTRAS.forEach(k => {
+    const oa = (a[k] && typeof a[k] === 'object') ? a[k] : null;
+    const on = (n[k] && typeof n[k] === 'object') ? n[k] : null;
+    if (oa && on) {
+      out[k] = mesclarObjGenerico(oa, on);
+    } else if (oa) {
+      out[k] = oa;
+    } else if (on) {
+      out[k] = on;
+    }
+  });
+  return out;
+}
+
 function salvarPassaporte(corpo) {
   const chave = String(corpo.chave || '').trim().toUpperCase();
   if (!chaveEhValida(chave)) {
@@ -208,31 +283,15 @@ function salvarPassaporte(corpo) {
   const turma = TURMAS_VALIDAS.indexOf(dados.u) !== -1 ? dados.u : '9º 1';
   const skin = String(dados.k || 'astro').slice(0, 30);
   const cor = /^#[0-9a-f]{6}$/i.test(String(dados.c || '')) ? String(dados.c) : '#22d3ee';
-  const progresso = (dados.p && typeof dados.p === 'object') ? dados.p : {};
-  const estrelas = contarEstrelas(progresso);
+  const progressoNovo = (dados.p && typeof dados.p === 'object') ? dados.p : {};
 
-  const extrasLimpos = {};
+  const extrasNovos = {};
   if (dados.e && typeof dados.e === 'object') {
     CHAVES_BACKUP_EXTRAS.forEach(k => {
       if (dados.e[k] && typeof dados.e[k] === 'object') {
-        extrasLimpos[k] = dados.e[k];
+        extrasNovos[k] = dados.e[k];
       }
     });
-  }
-
-  const pacote = {
-    v: 2,
-    t: idxT,
-    s: idxS,
-    u: turma,
-    k: skin,
-    c: cor,
-    p: progresso,
-    e: extrasLimpos
-  };
-  const jsonStr = JSON.stringify(pacote);
-  if (jsonStr.length > 48000) {
-    return responderJson({ ok: false, erro: 'Dados do Passaporte excederam o limite permitido.' });
   }
 
   const lock = LockService.getScriptLock();
@@ -246,6 +305,7 @@ function salvarPassaporte(corpo) {
     const agora = new Date().toISOString();
     const ultimaLinha = aba.getLastRow();
     let linhaAlvo = -1;
+    let antigoJson = {};
     if (ultimaLinha >= 2) {
       const chavesCol = aba.getRange(2, 1, ultimaLinha - 1, 1).getValues();
       for (let i = 0; i < chavesCol.length; i++) {
@@ -254,6 +314,34 @@ function salvarPassaporte(corpo) {
           break;
         }
       }
+      if (linhaAlvo !== -1) {
+        try {
+          const brutoAntigo = String(aba.getRange(linhaAlvo, 8).getValue() || '{}');
+          antigoJson = JSON.parse(brutoAntigo);
+        } catch (e) {
+          antigoJson = {};
+        }
+      }
+    }
+
+    // Mescla automática: nunca perde estrelas, Easter Eggs nem fases concluídas entre aparelhos!
+    const progressoFinal = mesclarProgresso(antigoJson.p, progressoNovo);
+    const extrasFinais = mesclarExtras(antigoJson.e, extrasNovos);
+    const estrelas = contarEstrelas(progressoFinal);
+
+    const pacote = {
+      v: 2,
+      t: idxT,
+      s: idxS,
+      u: turma,
+      k: skin,
+      c: cor,
+      p: progressoFinal,
+      e: extrasFinais
+    };
+    const jsonStr = JSON.stringify(pacote);
+    if (jsonStr.length > 48000) {
+      return responderJson({ ok: false, erro: 'Dados do Passaporte excederam o limite permitido.' });
     }
 
     const registroLinha = [chave, codinome, turma, skin, cor, estrelas, agora, jsonStr];
