@@ -20,11 +20,10 @@
  * 3. Grava automaticamente os links públicos (/viewform) na aba "7º Ano" da
  *    planilha "CMAT — Planilha-Mestre de Links".
  *
- * Cobertura atual (PDFs recebidos em livros-aluno/alunos-7ano/):
- * - Livro 1 • Matemática Cap. 1 (Mód. 1–2, 3–4, 5) + Geometria Cap. 1 (Mód. 1–5) = 8 Forms
- * - Livro 2 • Matemática Cap. 6 (Mód. 26–27, 28–29, 30) + Geometria Cap. 2 (Mód. 6–9) = 7 Forms
- * Total: 15 Forms • 50 questões 100% Múltipla Escolha com gabarito verificado.
- * (Quando os PDFs de Mat. Caps. 2–5 e Caps. 7–9 forem adicionados, basta acrescentar ao catálogo.)
+ * Cobertura atual (11 PDFs recebidos em livros-aluno/alunos-7ano/):
+ * - Livro 1 • Matemática Caps. 1 a 5 (Mód. 1–25) + Geometria Cap. 1 (Mód. 1–5) = 20 Forms
+ * - Livro 2 • Matemática Caps. 6 a 9 (Mód. 26–45) + Geometria Cap. 2 (Mód. 6–9) = 16 Forms
+ * Total: 36 Forms completos (15 originais + 21 adicionados) • 100% Múltipla Escolha com gabarito verificado.
  */
 
 var CONFIG_7ANO = {
