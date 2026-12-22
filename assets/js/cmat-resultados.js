@@ -844,7 +844,7 @@
   function alternarTravaTurma() {
     var turma = estado.turmaSelecionada;
     if (!turma || turma === 'Todas') {
-      estado.avisoAcao = 'Selecione primeiro uma turma específica (ex.: 9º1 ou 9º2) nos botões acima para consolidar e travar o horário de envio.';
+      estado.avisoAcao = 'Selecione primeiro uma turma específica nos botões acima para consolidar e travar o horário de envio.';
       renderizarModalResultados();
       return;
     }

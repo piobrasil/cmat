@@ -38,7 +38,8 @@ var PREFIXO_TITULO_FORMS = '[CMAT • 9EF]';
 
 // Turmas que devem permanecer na pergunta "Turma" dos Formulários desta série
 // (ajuste para ['8º 1', '8º 2'], etc. se usar este script em outra série)
-var TURMAS_PERMITIDAS_SERIE = ['9º 1', '9º 2'];
+// Em 2027 apenas 9º 1 está ativa. Para 2028, basta restaurar ['9º 1', '9º 2'] ou ['9º 2'].
+var TURMAS_PERMITIDAS_SERIE = ['9º 1'];
 
 // Opcional: só preencha se criar o script avulso em script.google.com em vez de Extensões -> Apps Script.
 // Se deixar vazio em um script avulso, o script cria automaticamente a planilha "CMAT — Diário de Tarefas 9º Ano" no seu Drive!
