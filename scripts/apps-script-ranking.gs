@@ -25,8 +25,8 @@ const SOBRENOMES_VALIDOS = [
   'dos Reais', 'da Potência', 'do Radiano', 'do Infinito', 'de Euclides', 'da Órbita'
 ];
 
-// Em 2027 apenas 9º 1 está ativa. Para 2028, basta restaurar ['9º 1', '9º 2'] ou ['9º 2'].
-const TURMAS_VALIDAS = ['9º 1'];
+// Turmas ativas em 2027 (7º, 8º e 9º Anos). Para 2028, basta incluir '9º 2' se necessário.
+const TURMAS_VALIDAS = ['9º 1', '8º 1', '8º 2', '7º 1', '7º 2'];
 
 function responderJson(obj) {
   return ContentService

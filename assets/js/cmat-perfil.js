@@ -21,8 +21,15 @@
     'dos Reais', 'da Potência', 'do Radiano', 'do Infinito', 'de Euclides', 'da Órbita'
   ];
 
-  // Em 2027 apenas 9º 1 está ativa. Para 2028, basta alterar para ['9º 1', '9º 2'] ou ['9º 2'].
-  var TURMAS = ['9º 1'];
+  // Turmas ativas por série (2027). Para 2028, basta restaurar '9º 2' em '9ano' se necessário.
+  var TURMAS_POR_SERIE = {
+    '9ano': ['9º 1'],
+    '8ano': ['8º 1', '8º 2'],
+    '7ano': ['7º 1', '7º 2']
+  };
+  var seriePagina = (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-serie')) || '9ano';
+  var TURMAS = TURMAS_POR_SERIE[seriePagina] || TURMAS_POR_SERIE['9ano'];
+  var TURMA_PADRAO = TURMAS[0];
 
   var CORES = [
     { id: 'ciano', nome: 'Ciano', hex: '#22d3ee' },
@@ -47,7 +54,7 @@
     return {
       t: 0,
       s: 6,
-      turma: '9º 1',
+      turma: TURMA_PADRAO,
       skin: 'astro',
       cor: '#22d3ee',
       progresso: {} // { atividadeId: { estrelas, melhorPts, melhorAcertos, total } }
@@ -80,7 +87,7 @@
     var s = parseInt(p.s, 10);
     base.t = (!isNaN(t) && t >= 0 && t < TITULOS.length) ? t : 0;
     base.s = (!isNaN(s) && s >= 0 && s < SOBRENOMES.length) ? s : 0;
-    base.turma = TURMAS.indexOf(p.turma) !== -1 ? p.turma : '9º 1';
+    base.turma = TURMAS.indexOf(p.turma) !== -1 ? p.turma : TURMA_PADRAO;
     base.cor = CORES.some(function (c) { return c.hex === p.cor; }) ? p.cor : '#22d3ee';
     base.progresso = (p.progresso && typeof p.progresso === 'object') ? p.progresso : {};
     var skinValida = SKINS.some(function (sk) { return sk.id === p.skin; });
