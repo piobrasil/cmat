@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": "2026-12-19T20:40:00-03:00",
-  "last_updated": "2026-12-22T08:32:30-03:00",
+  "last_updated": "2026-12-22T12:36:00-03:00",
   "completed": [
     "cenario-fase-04-restaurado.jpg",
     "cenario-fase-03-restaurado.jpg",
@@ -15,10 +15,7 @@
     "cenario-fase-09-restaurado.jpg",
     "cenario-fase-10-restaurado.jpg",
     "cenario-fase-12-interditado.jpg",
-    "cenario-fase-08-restaurado.jpg"
-  ],
-  "total_items": 20,
-  "pending": [
+    "cenario-fase-08-restaurado.jpg",
     "cenario-fase-11-interditado.jpg",
     "cenario-fase-11-restaurado.jpg",
     "cenario-fase-12-restaurado.jpg",
@@ -26,5 +23,7 @@
     "vilao-distorcao.png",
     "vilao-cotazero.png",
     "vilao-orbita.png"
-  ]
+  ],
+  "total_items": 20,
+  "pending": []
 }

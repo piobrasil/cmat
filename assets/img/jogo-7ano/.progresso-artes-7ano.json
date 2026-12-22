@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "started_at": "2026-12-22T17:42:00-03:00",
+  "last_updated": "2026-12-22T17:48:00-03:00",
+  "quota_reset_hint": "2026-12-26T20:10:00-03:00",
+  "optimized_existing": [
+    "cenario-fase-01-interditado.jpg",
+    "cenario-fase-01-restaurado.jpg",
+    "cenario-fase-02-interditado.jpg",
+    "cenario-fase-02-restaurado.jpg",
+    "cenario-fase-03-interditado.jpg",
+    "cenario-fase-03-restaurado.jpg",
+    "vilao-barao-zero.png",
+    "vilao-ilusionista.png"
+  ],
+  "completed_new": [
+    "mapa-sinal-fantasma.jpg",
+    "cenario-fase-04-interditado.jpg",
+    "cenario-fase-05-interditado.jpg",
+    "cenario-fase-06-interditado.jpg",
+    "vilao-mestre-feixes.png",
+    "vilao-mestre-balancas.png",
+    "vilao-arquiteto-sinal.png"
+  ],
+  "pending": [
+    "cenario-fase-04-restaurado.jpg",
+    "cenario-fase-05-restaurado.jpg",
+    "cenario-fase-06-restaurado.jpg",
+    "vilao-vendedor-milagres.png"
+  ]
+}
