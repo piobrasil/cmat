@@ -81,7 +81,7 @@
                 <h3 class="fase-titulo">Revisão Completa (25 questões)</h3>
                 <p class="fase-desc">Revisão abrangente disponível para praticar em casa, no celular ou no computador, consolidando todo o Capítulo 7 para provas internas e Avaliações Nacionais.</p>
               </div>
-              <button id="btn-kahoot-revisao" type="button" class="btn-arena ciano" data-link-codigo="L03-C07-K2">Abrir Revisão de 25 Questões</button>
+              <a href="https://create.kahoot.it/share/cmat-8ef-l03-c07-k2-angulos-de-construcoes-a-propriedades-revisao-completa-25q/3807d3c0-0239-48e3-9806-fae84fa8355c" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Revisão de 25 Questões</a>
             </div>
           </div>
         </section>
@@ -99,7 +99,7 @@
                   <span class="fase-tag ciano">Estudo Guiado</span>
                   <h3 class="fase-titulo">Caderno de Revisão — Capítulo 7</h3>
                 </div>
-                <button id="btn-estudo-guiado" type="button" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;" data-capitulo="Capítulo 7 (Ângulos – De construções a propriedades)" data-referencia="Livro 3 • Grupo 3 • Módulos 37 a 45" data-link-codigo="L03-CAD">Abrir Caderno de Estudo Guiado ↗</button>
+                <a href="https://notebook.google.com/notebook/42510c62-7c57-45e4-ac08-47c16a56b530/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
               </div>
               <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
               <div style="display:flex; flex-direction:column; gap:0.55rem;">
@@ -146,8 +146,9 @@
         <input id="campo-senha-kahoot" type="password" class="input-senha" placeholder="Digite a senha reservada..." autocomplete="off" />
         <div id="erro-senha" class="msg-erro">Senha incorreta. Este acesso é exclusivo do professor.</div>
         <div id="sucesso-senha" class="msg-sucesso">
-          <strong>Acesso liberado!</strong> O link do Kahoot! (L03-C07-K1) ainda está pendente de cadastro na Planilha-Mestre de Links — 8º Ano.<br />
-          <a id="link-contingencia-kahoot" data-url="https://kahoot.it/" href="https://kahoot.it/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">Abrir Kahoot! ↗</a>
+          <strong>Acesso liberado!</strong> Redirecionando para o Kahoot! em nova aba.<br />
+          <span style="font-size: 0.78rem; color: #a7f3d0;">Se o navegador bloquear a abertura automática, utilize o botão abaixo:</span><br />
+          <a id="link-contingencia-kahoot" data-url="https://create.kahoot.it/share/cmat-8ef-l03-c07-k1-angulos-de-construcoes-a-propriedades-em-sala-10q/75d3dbf0-3cf1-45e5-9695-7c1dfee1cc05" href="https://create.kahoot.it/share/cmat-8ef-l03-c07-k1-angulos-de-construcoes-a-propriedades-em-sala-10q/75d3dbf0-3cf1-45e5-9695-7c1dfee1cc05" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">Abrir Jogo no Kahoot! ↗</a>
         </div>
         <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem; margin-top: 1.15rem;">
           <button id="btn-cancelar-senha" type="button" class="btn btn-outline" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Cancelar</button>
@@ -177,23 +178,5 @@
   <script src="../../dados/estrutura-8ano.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
-  <script>
-    (function () {
-      var btnRev = document.getElementById('btn-kahoot-revisao');
-      if (btnRev) {
-        btnRev.addEventListener('click', function () {
-          var cod = btnRev.getAttribute('data-link-codigo') || '';
-          var k = document.getElementById('modal-info-kicker');
-          var t = document.getElementById('modal-info-titulo');
-          var c = document.getElementById('modal-info-corpo');
-          var f = document.getElementById('modal-info-fundo');
-          if (k) k.textContent = 'Arena Kahoot! • Fase 2 (25 questões)';
-          if (t) t.textContent = 'Desafio em Preparação (' + cod + ')';
-          if (c) c.innerHTML = '<p>As 25 questões da <strong>Revisão Completa</strong> deste capítulo já foram preparadas em planilha e serão liberadas aqui assim que o link for cadastrado na <strong>Planilha-Mestre de Links — 8º Ano</strong>.</p>';
-          if (f) f.classList.add('aberto');
-        });
-      }
-    })();
-  </script>
 </body>
 </html>

@@ -1,28 +1,26 @@
 {
   "version": 1,
   "started_at": "2026-12-19T20:40:00-03:00",
+  "last_updated": "2026-12-22T08:32:30-03:00",
   "completed": [
     "cenario-fase-04-restaurado.jpg",
     "cenario-fase-03-restaurado.jpg",
-    "cenario-fase-02-restaurado.jpg"
-  ],
-  "total_items": 20,
-  "quota_paused_at": "2026-12-20T16:39:46Z",
-  "quota_reset_in": "28h10m20s",
-  "last_error": "RESOURCE_EXHAUSTED (code 429): Individual quota reached. Resets in 28h10m20s.",
-  "pending": [
-    "cenario-fase-05-restaurado.jpg",
+    "cenario-fase-02-restaurado.jpg",
     "cenario-fase-06-restaurado.jpg",
+    "cenario-fase-05-restaurado.jpg",
     "cenario-fase-07-restaurado.jpg",
     "cenario-fase-08-interditado.jpg",
-    "cenario-fase-08-restaurado.jpg",
+    "cenario-fase-10-interditado.jpg",
     "cenario-fase-09-interditado.jpg",
     "cenario-fase-09-restaurado.jpg",
-    "cenario-fase-10-interditado.jpg",
     "cenario-fase-10-restaurado.jpg",
+    "cenario-fase-12-interditado.jpg",
+    "cenario-fase-08-restaurado.jpg"
+  ],
+  "total_items": 20,
+  "pending": [
     "cenario-fase-11-interditado.jpg",
     "cenario-fase-11-restaurado.jpg",
-    "cenario-fase-12-interditado.jpg",
     "cenario-fase-12-restaurado.jpg",
     "vilao-espelho.png",
     "vilao-distorcao.png",
