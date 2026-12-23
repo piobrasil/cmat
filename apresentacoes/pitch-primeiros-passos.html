@@ -401,7 +401,144 @@
       border: 1px solid #fecdd3;
     }
 
-    /* Passo a passo Salvar x Recuperar Passaporte (Slide 10) */
+    /* Slides 7 e 8: Detalhamento cinematográfico da campanha */
+    .mapa-campanha-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .mapa-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(34, 211, 238, 0.42);
+      background: #0b1120;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+    }
+    .mapa-frame img {
+      width: 100%;
+      height: 228px;
+      object-fit: cover;
+      display: block;
+    }
+    .mapa-legenda {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.96);
+    }
+    .terminal-arq9 {
+      height: 228px;
+      padding: 18px 20px;
+      background: radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.16), transparent 45%),
+                  linear-gradient(155deg, #020617 0%, #0f172a 100%);
+      font-family: ui-monospace, Menlo, monospace;
+      color: #67e8f9;
+      font-size: 0.86rem;
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+    }
+    .terminal-arq9 .term-alerta { color: #fbbf24; font-weight: 800; }
+    .terminal-arq9 .term-glitch { color: #fb7185; font-weight: 800; }
+    .terminal-arq9 .term-ok { color: #34d399; }
+    .antes-depois-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ad-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: #0f172a;
+      position: relative;
+    }
+    .ad-card img {
+      width: 100%;
+      height: 104px;
+      object-fit: cover;
+      display: block;
+    }
+    .ad-tag {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+    }
+    .ad-tag.rest { background: rgba(16, 185, 129, 0.9); color: #052e16; }
+    .historia-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(17, 28, 51, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+    }
+    .elenco-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .elenco-card {
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(17, 28, 51, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .elenco-card.aliado { border-color: rgba(34, 211, 238, 0.42); }
+    .elenco-card.vilao { border-color: rgba(251, 113, 133, 0.42); }
+    .elenco-card img {
+      height: 82px;
+      width: 68px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+    .elenco-avatar-mono {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(15, 23, 42, 0.9));
+      border: 1.5px solid rgba(34, 211, 238, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .elenco-card.vilao .elenco-avatar-mono {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(15, 23, 42, 0.9));
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+    .elenco-nome { font-size: 0.92rem; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+    .elenco-papel { font-size: 0.72rem; font-weight: 800; color: #67e8f9; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+    .elenco-card.vilao .elenco-papel { color: #fda4af; }
+    .elenco-desc { font-size: 0.78rem; color: #cbd5e1; margin-top: 3px; line-height: 1.32; }
+
+    /* Passo a passo Salvar x Recuperar Passaporte (Slide 12) */
     .pass-steps-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -624,7 +761,7 @@
 
     /* Responsividade */
     @media (max-width: 900px) {
-      .dupla-grid, .telas-grid, .campanha-banner, .memoria-grid, .pass-steps-grid, .fases-wrap, .fases-wrap.duas-fases, .checklist-grid {
+      .dupla-grid, .telas-grid, .campanha-banner, .mapa-campanha-grid, .elenco-grid-6, .memoria-grid, .pass-steps-grid, .fases-wrap, .fases-wrap.duas-fases, .checklist-grid {
         grid-template-columns: 1fr;
       }
       .chk-item.chk-destaque { grid-column: auto; }
@@ -966,7 +1103,49 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: PASSO 1 — SALVAR O LINK NOS FAVORITOS -->
+    <!-- SLIDE 7: MAPA E HISTÓRIA DA CAMPANHA (ADAPTÁVEL!) -->
+    <section class="slide tema-escuro" data-tempo="1:05">
+      <div class="slide-inner">
+        <span class="kicker" id="kicker-mapa-campanha">A História do Jogo • Fim de Cada Livro</span>
+        <h2 class="slide-titulo" id="titulo-mapa-campanha">O Mapa &amp; a <span class="destaque">Missão da Sua Série</span></h2>
+
+        <div class="mapa-campanha-grid">
+          <div class="mapa-frame" id="mapa-visual-container"></div>
+
+          <div class="historia-box">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <span class="selo-inline" id="badge-historia-campanha" style="background:rgba(34,211,238,0.18); color:#67e8f9; border:1px solid rgba(34,211,238,0.4);">Premissa Oficial</span>
+              <p id="texto-historia-campanha" style="font-size:0.9rem; color:#e2e8f0; line-height:1.48;"></p>
+            </div>
+
+            <div id="antes-depois-campanha"></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:05):</strong> Apresentar o mapa, o clima e o objetivo narrativo da campanha da série selecionada (<em>Sinal Fantasma</em>, <em>Vila Brisa</em> ou <em>Arquivo 9</em>).</p>
+        <p><strong>Fala sugerida:</strong> "Ao terminar cada livro/grupo, você avança nesse mapa vivo! Cada vitória transforma o lugar — ou desbloqueia um setor da escola — usando exatamente a Matemática que estudamos naquele capítulo."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: ELENCO, ALIADOS & VILÕES DA CAMPANHA (ADAPTÁVEL!) -->
+    <section class="slide tema-escuro" data-tempo="1:00">
+      <div class="slide-inner">
+        <span class="kicker" id="kicker-elenco-campanha">Quem está nessa missão?</span>
+        <h2 class="slide-titulo" id="titulo-elenco-campanha">Aliados &amp; <span class="destaque">Vilões da Campanha</span></h2>
+        <p class="slide-sub" id="sub-elenco-campanha">Conheça os personagens que você vai encontrar ao longo do ano!</p>
+
+        <div class="elenco-grid-6" id="grid-elenco-detalhado"></div>
+
+        <div style="display:flex; align-items:center; justify-content:center; gap:10px; font-size:0.84rem; color:#94a3b8; font-weight:700;" id="nota-elenco-campanha"></div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:00):</strong> Gerar identificação imediata com os aliados e curiosidade sobre os vilões/sub-rotinas que os alunos vão enfrentar em cada livro/grupo.</p>
+        <p><strong>Fala sugerida:</strong> "Esses são os personagens da nossa campanha deste ano! Em cada fase você encontra um desafio temático e conta com habilidades especiais dos seus aliados para vencer."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PASSO 1 — SALVAR O LINK NOS FAVORITOS -->
     <section class="slide" data-tempo="0:45">
       <div class="slide-inner">
         <span class="kicker">Passo 1 de 6 • Primeiro Acesso</span>
@@ -1436,7 +1615,7 @@
     <div class="pitch-nav-controles">
       <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
       <div class="pitch-dots" id="pitch-dots"></div>
-      <span class="pitch-contador" id="pitch-contador">1 / 15</span>
+      <span class="pitch-contador" id="pitch-contador">1 / 17</span>
       <button type="button" class="btn-nav" id="btn-slide-prox">Próximo →</button>
     </div>
   </footer>
@@ -1476,7 +1655,21 @@
           ],
           arenaLobo: '<span class="falante">Lobo • Arena Kahoot!</span>10 + 25 = 35 chances por capítulo para testar sua agilidade e chegar tranquilo na avaliação!',
           urlFinal: '../7ano/index.html',
-          passaporteDemo: 'CMAT-K7P2-9X4M'
+          passaporteDemo: 'CMAT-K7P2-9X4M',
+          mapaHtml: '<img src="../assets/img/jogo-7ano/mapa-sinal-fantasma.jpg" alt="Mapa Sinal Fantasma" /><div class="mapa-legenda"><span>🗺️ Mapa Vivo • 6 Grandes Fendas</span><span style="color:#67e8f9;">Livros 1 a 6</span></div>',
+          historiaBadge: '7º Ano • Sinal Fantasma',
+          historiaTexto: 'Seis fendas abriram distorções em pontos da cidade! Com seu personagem e sua turma, você resolve enigmas matemáticos de cada livro para derrotar a <strong>Liga dos Trapaceiros</strong> e restaurar o sinal da cidade inteira.',
+          antesDepoisHtml: '<div class="antes-depois-wrap"><div class="ad-card"><img src="../assets/img/jogo-7ano/cenario-fase-01-interditado.jpg" alt="Parque interditado" /><span class="ad-tag">Interditado</span></div><div class="ad-card"><img src="../assets/img/jogo-7ano/cenario-fase-01-restaurado.jpg" alt="Parque restaurado" /><span class="ad-tag rest">Restaurado ★</span></div></div>',
+          elencoSub: 'Os 6 chefes das fendas — um por Livro da Coleção Infinito 2027:',
+          elencoDetalhado: [
+            { tipo: 'vilao', img: '../assets/img/jogo-7ano/vilao-barao-zero.png', nome: 'Barão do Zero Absoluto', papel: 'Fase 1 • Livro 1', desc: 'Parque do Zero Absoluto' },
+            { tipo: 'vilao', img: '../assets/img/jogo-7ano/vilao-ilusionista.png', nome: 'Ilusionista dos Espelhos', papel: 'Fase 2 • Livro 2', desc: 'Galeria dos Espelhos Giratórios' },
+            { tipo: 'vilao', img: '../assets/img/jogo-7ano/vilao-mestre-feixes.png', nome: 'Mestre dos Feixes Tortos', papel: 'Fase 3 • Livro 3', desc: 'Torre dos Feixes Tortos' },
+            { tipo: 'vilao', img: '../assets/img/jogo-7ano/vilao-mestre-balancas.png', nome: 'Mestre das Balanças', papel: 'Fase 4 • Livro 4', desc: 'Oficina da Balança' },
+            { tipo: 'vilao', img: '../assets/img/jogo-7ano/vilao-vendedor-milagres.png', nome: 'Vendedora de Milagres', papel: 'Fase 5 • Livro 5', desc: 'Feira das Proporções' },
+            { tipo: 'vilao', img: '../assets/img/jogo-7ano/vilao-arquiteto-sinal.png', nome: 'Arquiteto do Sinal', papel: 'Fase 6 • Livro 6', desc: 'Observatório Central' }
+          ],
+          elencoNota: 'Escolha entre 6 protagonistas e 4 papéis (Estrategista, Decifrador, Destemido ou Agregador)!'
         },
         '8ano': {
           rotulo: '8º Ano',
@@ -1501,19 +1694,33 @@
           ],
           arenaLobo: '<span class="falante">Lobo • Arena Kahoot!</span>10 + 25 = 35 chances por capítulo para testar sua agilidade e chegar tranquilo na avaliação!',
           urlFinal: '../8ano/index.html',
-          passaporteDemo: 'CMAT-B8M4-7R2Q'
+          passaporteDemo: 'CMAT-B8M4-7R2Q',
+          mapaHtml: '<img src="../assets/img/jogo-8ano/mapa-vila-brisa.jpg" alt="Mapa Vila Brisa" /><div class="mapa-legenda"><span>🗺️ Mapa Vivo • 12 Marcos de Vila Brisa</span><span style="color:#67e8f9;">Grupos 1 a 12</span></div>',
+          historiaBadge: '8º Ano • Vila Brisa',
+          historiaTexto: 'A <strong>Corporação Cinza-Chumbo</strong> e <strong>Mr. PIB</strong> interditaram os lugares mais legais de Vila Brisa! Você e sua turma enfrentam <strong>12 fases</strong> (1 por grupo) para devolver cor, vida e alegria ao verão da cidade.',
+          antesDepoisHtml: '<div class="antes-depois-wrap"><div class="ad-card"><img src="../assets/img/jogo-8ano/cenario-fase-01-interditado.jpg" alt="Beco interditado" /><span class="ad-tag">Interditado</span></div><div class="ad-card"><img src="../assets/img/jogo-8ano/cenario-fase-01-restaurado.jpg" alt="Beco restaurado" /><span class="ad-tag rest">Restaurado ★</span></div></div>',
+          elencoSub: 'Sua turma inseparável + os primeiros antagonistas de Vila Brisa:',
+          elencoDetalhado: [
+            { tipo: 'aliado', img: '../assets/img/jogo-8ano/amigo-taina.png', nome: 'Tainá', papel: 'Aliada • Observadora', desc: 'Enxerga pistas ocultas em cada desafio.' },
+            { tipo: 'aliado', img: '../assets/img/jogo-8ano/amigo-breno.png', nome: 'Breno', papel: 'Aliado • Improvisador', desc: 'Sempre inventa um atalho esperto.' },
+            { tipo: 'aliado', img: '../assets/img/jogo-8ano/amigo-malu.png', nome: 'Malu', papel: 'Aliada • Coração', desc: 'Mantém a sintonia da turma lá em cima.' },
+            { tipo: 'vilao', img: '../assets/img/jogo-8ano/mr-pib-confiante.png', nome: 'Mr. PIB', papel: 'Antagonista Central', desc: 'Comanda a Corporação Cinza-Chumbo.' },
+            { tipo: 'vilao', img: '../assets/img/jogo-8ano/vilao-severino.png', nome: 'Seu Severino', papel: 'Fase 1 • Beco', desc: 'Fiscal do Silêncio no Beco do Sinal Fraco.' },
+            { tipo: 'vilao', img: '../assets/img/jogo-8ano/vilao-lucia.png', nome: 'Dona Lúcia', papel: 'Vilã de Fase', desc: 'Mais um obstáculo rumo à Torre final!' }
+          ],
+          elencoNota: 'Escolha entre 6 heróis da orla e libere todos os 12 marcos ao longo dos Livros 1 a 9!'
         },
         '9ano': {
           rotulo: '9º Ano',
           mapaSub: 'Estrutura oficial 2027: <strong>9 Livros • 12 Grupos • 23 Capítulos</strong> (180 módulos • 100 segredos ocultos!).',
           cardEstrutura: 'Cada módulo segue o padrão <strong>Livro • Grupo • Módulo</strong>, espelhando diretamente o seu livro físico.',
-          campanhaBadge: 'Desafios 9º Ano • 23 Capítulos',
-          campanhaTitulo: 'Modo Desafio + 100 Segredos',
-          campanhaDesc: 'Ao fechar cada capítulo, entre no visual escuro com <strong>Estudo Guiado</strong>, jogos interativos, comemorações animadas e uma caçada a <strong>100 segredos matemáticos</strong> espalhados pela CMAT!',
+          campanhaBadge: 'Campanha 9º Ano • 12 Setores',
+          campanhaTitulo: 'Arquivo 9: O Algoritmo da Escola',
+          campanhaDesc: 'A rede da escola pisca e um terminal misterioso revela o sistema <strong>VÉRTICE-9</strong>! Desligue as <strong>12 Sub-rotinas</strong> (1 por grupo) com <strong>Íris, Caio e Bela</strong> — e desbloqueie os 12 minigames 2D/3D do 9º Ano.',
           elenco: [
-            { img: '../assets/img/celebracoes/astro_festa.png', nome: 'Astronauta Pi' },
-            { img: '../assets/img/celebracoes/dragao_festa.png', nome: 'Dragão Fractal' },
-            { img: '../assets/img/celebracoes/fenix_festa.png', nome: 'Fênix Quântica' }
+            { img: '../assets/img/celebracoes/astro_festa.png', nome: 'Equipe ARQ-9' },
+            { img: '../assets/img/celebracoes/dragao_festa.png', nome: 'Sub-rotinas' },
+            { img: '../assets/img/celebracoes/fenix_festa.png', nome: 'Núcleo Final' }
           ],
           favUrl: 'CMAT • 9º Ano — Livros e Capítulos',
           turmas: ['9º 1'],
@@ -1526,7 +1733,21 @@
           ],
           arenaLobo: '<span class="falante">Lobo • Arena Kahoot!</span>10 + 15 + 20 = 45 chances por capítulo para testar sua agilidade e chegar tranquilo na avaliação!',
           urlFinal: '../index.html',
-          passaporteDemo: 'CMAT-W5N9-3D6T'
+          passaporteDemo: 'CMAT-W5N9-3D6T',
+          mapaHtml: '<div class="terminal-arq9"><div>&gt; ACESSO PARCIAL DETECTADO: <span class="term-ok">/ARQUIVO_9</span></div><div class="term-alerta">&gt; SISTEMA ATIVO: VÉRTICE-9</div><div class="term-glitch">&gt; ALERTA: 12 SETORES BLOQUEADOS</div><div style="color:#cbd5e1;">&gt; Lab Químico → Servidores → Pátio → Torre → Terraço → … → Núcleo</div><div class="term-ok">&gt; STATUS: AGUARDANDO EQUIPE ARQ-9 _</div></div><div class="mapa-legenda"><span>🖥️ Dossiê Digital • 12 Setores (1 por Grupo)</span><span style="color:#fbbf24;">Artes em breve</span></div>',
+          historiaBadge: '9º Ano • Arquivo 9 (Thriller Escolar)',
+          historiaTexto: 'Numa sexta comum, a rede da escola muda sozinha: gráficos distorcem, portões exigem códigos algébricos e câmeras criam pontos cegos. A <strong>Equipe ARQ-9</strong> precisa desligar os <strong>12 setores</strong> e acessar os <strong>12 simuladores 2D/3D</strong> antes que o <strong>VÉRTICE-9</strong> assuma o controle.',
+          antesDepoisHtml: '<div style="padding:11px 13px; border-radius:12px; background:rgba(34,211,238,0.1); border:1px dashed rgba(34,211,238,0.45); font-size:0.8rem; color:#bae6fd; line-height:1.4;"><strong>🧩 Integração total:</strong> cada setor desbloqueia um conceito no Dossiê e abre direto o jogo do grupo (<em>Misturas, Portais, Sombras, Canhão, Parábola, Super Trunfo… até o Isométrico!</em>).</div>',
+          elencoSub: 'A Equipe ARQ-9 e as Sub-rotinas do VÉRTICE-9 (ilustrações oficiais em produção):',
+          elencoDetalhado: [
+            { tipo: 'aliado', mono: '📊', nome: 'Íris', papel: 'Aliada • Análise de Dados', desc: 'Scan de Sintaxe: elimina 1 alternativa errada.' },
+            { tipo: 'aliado', mono: '⚡', nome: 'Caio', papel: 'Aliado • Hardware', desc: 'Overclock: causa dano extra no chefe do setor.' },
+            { tipo: 'aliado', mono: '🛡️', nome: 'Bela', papel: 'Aliada • Comunicação', desc: 'Protocolo Estável: recupera +25 de Integridade.' },
+            { tipo: 'vilao', mono: '👁️', nome: 'VÉRTICE-9', papel: 'Antagonista Central', desc: 'O algoritmo autônomo que comanda os 12 setores.' },
+            { tipo: 'vilao', mono: '🧪', nome: 'DILUTOR • CRIPTO-R • PARALAXE', papel: 'Setores 01 a 03', desc: 'Misturas, radicais e sombras no pátio.' },
+            { tipo: 'vilao', mono: '📐', nome: 'DISCRIMINANTE • AZIMUTE • APEX', papel: 'Setores 05 a 07', desc: 'Bhaskara, trigonometria e parábolas.' }
+          ],
+          elencoNota: '✨ Prévia conceitual baseada na Bíblia Arquivo 9 — artes finais serão adicionadas em breve!'
         }
       };
 
@@ -1598,6 +1819,37 @@
         if (btnFinal) {
           btnFinal.setAttribute('href', s.urlFinal);
           btnFinal.textContent = '🚀 Abrir a CMAT — ' + s.rotulo + ' →';
+        }
+
+        // Slides 7 e 8: Mapa, História, Antes/Depois e Elenco detalhado
+        var mapaVisual = document.getElementById('mapa-visual-container');
+        var histBadge = document.getElementById('badge-historia-campanha');
+        var histTexto = document.getElementById('texto-historia-campanha');
+        var adWrap = document.getElementById('antes-depois-campanha');
+        var elencoSub = document.getElementById('sub-elenco-campanha');
+        var elencoGrid = document.getElementById('grid-elenco-detalhado');
+        var elencoNota = document.getElementById('nota-elenco-campanha');
+
+        if (mapaVisual && s.mapaHtml) mapaVisual.innerHTML = s.mapaHtml;
+        if (histBadge && s.historiaBadge) histBadge.textContent = s.historiaBadge;
+        if (histTexto && s.historiaTexto) histTexto.innerHTML = s.historiaTexto;
+        if (adWrap && s.antesDepoisHtml) adWrap.innerHTML = s.antesDepoisHtml;
+        if (elencoSub && s.elencoSub) elencoSub.textContent = s.elencoSub;
+        if (elencoNota && s.elencoNota) elencoNota.textContent = s.elencoNota;
+        if (elencoGrid && Array.isArray(s.elencoDetalhado)) {
+          elencoGrid.innerHTML = s.elencoDetalhado.map(function (c) {
+            var visual = c.img
+              ? '<img src="' + c.img + '" alt="' + c.nome + '" />'
+              : '<div class="elenco-avatar-mono" aria-hidden="true">' + (c.mono || '★') + '</div>';
+            return '<article class="elenco-card ' + (c.tipo || '') + '">' +
+              visual +
+              '<div>' +
+                '<div class="elenco-nome">' + c.nome + '</div>' +
+                '<div class="elenco-papel">' + c.papel + '</div>' +
+                '<div class="elenco-desc">' + c.desc + '</div>' +
+              '</div>' +
+            '</article>';
+          }).join('');
         }
       }
 
