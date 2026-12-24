@@ -308,7 +308,12 @@
             '<span class="nav-item-top">⚡ Sinal Fantasma • Campanha (7º Ano)</span>' +
             '<span class="nav-item-sub">Mapa das Fendas, Enigmas e Duelos</span>' +
           '</a>')
-        : '');
+        : (serie === '9ano'
+          ? ('<a class="nav-item' + (paginaAtual === '9ano/arquivo-9.html' ? ' ativo' : '') + '" href="' + base + '9ano/arquivo-9.html">' +
+              '<span class="nav-item-top">🗂️ Arquivo 9 • Campanha (9º Ano)</span>' +
+              '<span class="nav-item-sub">Mapa da Rede, Enigmas e Duelos</span>' +
+            '</a>')
+          : ''));
 
     html +=
       '<a class="nav-item' + ativoInicio + '" href="' + base + paginaInicio + '">' +
@@ -1548,7 +1553,7 @@
 
   function carregarSaibaMaisJogos() {
     if (!document.body || window.CMAT_JOGO_SAIBA_MAIS) return;
-    if (!document.querySelector('main section a[href*="sinal-fantasma.html"], main section a[href*="vila-brisa.html"]')) return;
+    if (!document.querySelector('main section a[href*="sinal-fantasma.html"], main section a[href*="vila-brisa.html"], main section a[href*="arquivo-9.html"]')) return;
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
     var sc = document.createElement('script');
     sc.src = base + 'assets/js/cmat-jogo-saiba-mais.js';

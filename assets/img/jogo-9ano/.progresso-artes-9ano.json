@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "created_at": "2026-12-23T12:11:00-03:00",
+  "quota_reset_hint": "2026-12-26T20:10:00-03:00",
+  "priority_before_this_queue": [
+    "jogo-7ano/cenario-fase-04-restaurado.jpg",
+    "jogo-7ano/cenario-fase-05-restaurado.jpg",
+    "jogo-7ano/cenario-fase-06-restaurado.jpg",
+    "jogo-7ano/vilao-vendedor-milagres.png"
+  ],
+  "completed": [],
+  "pending_wave_1": [
+    "mapa-arquivo-9.jpg",
+    "amigo-iris.png",
+    "amigo-caio.png",
+    "amigo-bela.png",
+    "vilao-vertice-9.png"
+  ],
+  "pending_wave_2": [
+    "heroi-01.png",
+    "heroi-02.png",
+    "heroi-03.png",
+    "heroi-04.png",
+    "heroi-05.png",
+    "heroi-06.png"
+  ],
+  "pending_wave_3": [
+    "vilao-dilutor.png",
+    "vilao-cripto-r.png",
+    "vilao-paralaxe.png",
+    "vilao-espinho.png",
+    "vilao-discriminante.png",
+    "vilao-azimute.png",
+    "vilao-apex.png",
+    "vilao-corta-fogo.png",
+    "vilao-orbita.png",
+    "vilao-balancete.png",
+    "vilao-probabilis.png"
+  ]
+}

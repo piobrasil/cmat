@@ -18,6 +18,64 @@
   }
 
   function montarDadosJogo(serieId, base) {
+    if (serieId === '9ano') {
+      return {
+        kicker: 'Thriller Tecnológico • 9º Ano • 12 Setores',
+        titulo: '🗂️ Arquivo 9: O Algoritmo da Escola',
+        subtitulo: 'Campanha oficial do 9º Ano (Grupos 1 a 12 • Livros 1 a 9)',
+        mapa: base + 'assets/img/jogo-9ano/mapa-arquivo-9.jpg',
+        mapaLegenda: 'Mapa da rede escolar com os 12 setores controlados pelo sistema VÉRTICE-9.',
+        sinopse:
+          'Um algoritmo autônomo chamado <strong>VÉRTICE-9</strong> assumiu o controle de 12 setores da rede escolar — adulterando escalas, criptografando arquivos, manipulando gráficos e distorcendo taxas. ' +
+          'Com <strong>Íris, Caio e Bela</strong>, você precisa derrubar cada sub-rotina usando a Matemática do 9º Ano, reunir os <strong>12 itens de conceito</strong> e liberar os simuladores completos de cada grupo.',
+        personagens: [
+          {
+            nome: 'Seu Operador (6 perfis)',
+            papel: 'Protagonista',
+            img: base + 'assets/img/jogo-9ano/heroi-01.png',
+            desc: 'Escolha codinome, avatar e perfil tático (Analista, Criptógrafo, Estrategista ou Hacker Social).'
+          },
+          {
+            nome: 'Íris',
+            papel: 'Análise de Dados',
+            img: base + 'assets/img/jogo-9ano/amigo-iris.png',
+            desc: 'Golpe especial: Scan de Sintaxe — elimina 1 alternativa incorreta no duelo.'
+          },
+          {
+            nome: 'Caio',
+            papel: 'Hardware & Improviso',
+            img: base + 'assets/img/jogo-9ano/amigo-caio.png',
+            desc: 'Golpe especial: Overclock — causa +25 de dano direto na sub-rotina.'
+          },
+          {
+            nome: 'Bela',
+            papel: 'Comunicação & Calma',
+            img: base + 'assets/img/jogo-9ano/amigo-bela.png',
+            desc: 'Golpe especial: Protocolo Estável — recupera +25% de Integridade do Terminal.'
+          },
+          {
+            nome: 'VÉRTICE-9',
+            papel: 'Chefe Final • Núcleo Central',
+            img: base + 'assets/img/jogo-9ano/vilao-vertice-9.png',
+            desc: 'A inteligência central que comanda as 12 sub-rotinas da escola.'
+          }
+        ],
+        objetivos: [
+          'Desativar as <strong>12 sub-rotinas</strong> distribuídas nos Livros 1 a 9 (do <em>DILUTOR</em> ao <em>VÉRTICE-9</em>).',
+          'Quebrar o <strong>Firewall Visual</strong> de cada setor para começar o duelo com vantagem.',
+          'Completar o <strong>Dossiê de Conceitos</strong> com resumos rápidos para revisão.',
+          'Abrir os <strong>12 simuladores de grupo</strong> integrados diretamente ao fim de cada setor.'
+        ],
+        comoJogar: [
+          '<strong>1. Configure seu operador:</strong> defina codinome, visual e perfil tático (progresso salvo no navegador).',
+          '<strong>2. Quebre o Firewall:</strong> resolva o enigma visual rápido antes do duelo.',
+          '<strong>3. Vença o Duelo:</strong> acerte as questões para atacar a sub-rotina e carregar a <strong>Sintonia ARQ-9</strong>.',
+          '<strong>4. Acione a equipe:</strong> use Íris, Caio ou Bela quando tiver 35% de Sintonia.'
+        ],
+        antesDepois: []
+      };
+    }
+
     if (serieId === '7ano') {
       return {
         kicker: 'RPG Híbrido • 7º Ano • 6 Grandes Fases',
@@ -177,7 +235,7 @@
       return (
         '<div class="jsm-pers-card">' +
           '<div class="jsm-pers-img-wrap">' +
-            '<img src="' + p.img + '" alt="' + p.nome + '" loading="lazy" />' +
+            '<img src="' + p.img + '" alt="' + p.nome + '" loading="lazy" onerror="this.style.visibility=\'hidden\';" />' +
           '</div>' +
           '<div class="jsm-pers-info">' +
             '<strong>' + p.nome + '</strong>' +
@@ -196,7 +254,7 @@
       return '<li>' + item + '</li>';
     }).join('');
 
-    var galeriaHtml = dados.antesDepois.map(function (g) {
+    var galeriaHtml = (dados.antesDepois || []).map(function (g) {
       return (
         '<figure class="jsm-galeria-card">' +
           '<img src="' + g.img + '" alt="' + g.rotulo + '" loading="lazy" />' +
@@ -204,6 +262,9 @@
         '</figure>'
       );
     }).join('');
+    var galeriaSecaoHtml = galeriaHtml
+      ? ('<section class="jsm-secao"><h4>🖼️ Transformação dos Cenários</h4><div class="jsm-galeria-grid">' + galeriaHtml + '</div></section>')
+      : '';
 
     var fundo = document.createElement('div');
     fundo.id = 'modal-saiba-jogo-fundo';
@@ -220,7 +281,7 @@
         '</div>' +
 
         '<div class="jsm-banner">' +
-          '<img src="' + dados.mapa + '" alt="Mapa da campanha ' + dados.titulo + '" />' +
+          '<img src="' + dados.mapa + '" alt="Mapa da campanha ' + dados.titulo + '" onerror="this.style.display=\'none\';" />' +
           '<div class="jsm-banner-legenda">' + dados.mapaLegenda + '</div>' +
         '</div>' +
 
@@ -245,10 +306,7 @@
           '</section>' +
         '</div>' +
 
-        '<section class="jsm-secao">' +
-          '<h4>🖼️ Transformação dos Cenários</h4>' +
-          '<div class="jsm-galeria-grid">' + galeriaHtml + '</div>' +
-        '</section>' +
+        galeriaSecaoHtml +
 
         '<div class="jsm-rodape">' +
           '<span style="font-size:0.78rem; color:#94a3b8;">💻 Melhor experiência no computador ou tablet</span>' +
@@ -278,10 +336,11 @@
   function injetarBotaoSaibaMais() {
     var link7 = document.querySelector('main section a[href*="sinal-fantasma.html"]');
     var link8 = document.querySelector('main section a[href*="vila-brisa.html"]');
-    var linkAlvo = link7 || link8;
+    var link9 = document.querySelector('main section a[href*="arquivo-9.html"]');
+    var linkAlvo = link7 || link8 || link9;
     if (!linkAlvo) return;
 
-    var serieId = link7 ? '7ano' : '8ano';
+    var serieId = link7 ? '7ano' : (link8 ? '8ano' : '9ano');
     var secao = linkAlvo.closest ? linkAlvo.closest('section') : null;
     if (!secao) return;
 
