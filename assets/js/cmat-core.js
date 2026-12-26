@@ -289,26 +289,184 @@
     }
   }
 
-  function renderizarCardContinuar() {
-    var container = document.querySelector('.hero-inicio');
-    if (!container || byId('cmat-continuar-bar')) return;
-    var ult = obterUltimoAcesso();
-    if (!ult) return;
+  function primeiroModuloDisponivel(estrutura) {
+    if (!estrutura || !Array.isArray(estrutura.livros)) return null;
+    var ordenados = ordenarLivros(estrutura.livros, livroInicialAtual);
+    for (var i = 0; i < ordenados.length; i++) {
+      var livro = ordenados[i];
+      if (!livroEstaLiberado(livro.numero)) continue;
+      var caps = livro.capitulos || [];
+      for (var c = 0; c < caps.length; c++) {
+        var cap = caps[c];
+        var blocos = cap.blocos || [];
+        for (var b = 0; b < blocos.length; b++) {
+          var bl = blocos[b];
+          if (bl.status === 'pronto' && bl.arquivo) {
+            return {
+              arquivo: bl.arquivo,
+              titulo: bl.rotulo_modulos + ' • ' + bl.titulo,
+              contexto: 'Livro ' + livro.numero + ' • Cap. ' + cap.numero + ' — ' + cap.titulo,
+              livroNumero: livro.numero
+            };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderizarSlotContinuar(estrutura) {
+    var slot = byId('cmat-slot-continuar');
+    if (!slot) return;
     var base = normalizarBase(document.body.getAttribute('data-base') || './');
-    var bar = document.createElement('a');
-    bar.id = 'cmat-continuar-bar';
-    bar.className = 'cmat-continuar-bar';
-    bar.href = base + ult.arquivo;
-    bar.innerHTML =
-      '<div class="cmat-continuar-info">' +
-        '<span class="cmat-continuar-kicker">Continuar de onde parei</span>' +
-        '<strong class="cmat-continuar-titulo"></strong>' +
-        '<span class="cmat-continuar-sub"></span>' +
+    var ult = obterUltimoAcesso();
+    var ehRetomada = true;
+
+    if (!ult || (ult.livroNumero && !livroEstaLiberado(ult.livroNumero))) {
+      ult = primeiroModuloDisponivel(estrutura);
+      ehRetomada = false;
+    }
+
+    if (!ult) {
+      slot.className = 'cmat-faixa-card cmat-faixa-continuar vazio';
+      slot.removeAttribute('href');
+      slot.innerHTML =
+        '<span class="cmat-faixa-kicker">Último acesso</span>' +
+        '<strong class="cmat-faixa-titulo">Escolha um livro abaixo</strong>' +
+        '<span class="cmat-faixa-sub">Seu progresso aparece aqui</span>';
+      return;
+    }
+
+    slot.className = 'cmat-faixa-card cmat-faixa-continuar';
+    slot.href = base + ult.arquivo;
+    slot.innerHTML =
+      '<div class="cmat-faixa-continuar-corpo">' +
+        '<span class="cmat-faixa-kicker">' + (ehRetomada ? 'Continuar de onde parei' : 'Comece por aqui') + '</span>' +
+        '<strong class="cmat-faixa-titulo"></strong>' +
+        '<span class="cmat-faixa-sub"></span>' +
       '</div>' +
-      '<span class="cmat-continuar-cta">Retomar →</span>';
-    bar.querySelector('.cmat-continuar-titulo').textContent = ult.titulo;
-    bar.querySelector('.cmat-continuar-sub').textContent = ult.contexto || '';
-    container.appendChild(bar);
+      '<span class="cmat-faixa-seta" aria-hidden="true">→</span>';
+    slot.querySelector('.cmat-faixa-titulo').textContent = ult.titulo;
+    slot.querySelector('.cmat-faixa-sub').textContent = ult.contexto || '';
+  }
+
+  function iniciarBuscaInicio(estrutura) {
+    var input = byId('cmat-busca-inicio');
+    var drop = byId('cmat-busca-inicio-drop');
+    if (!input || !drop || input.getAttribute('data-bound') === '1') return;
+    input.setAttribute('data-bound', '1');
+
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+
+    function coletarItens() {
+      var lista = [];
+      if (!estrutura || !Array.isArray(estrutura.livros)) return lista;
+      var ordenados = ordenarLivros(estrutura.livros, livroInicialAtual);
+      ordenados.forEach(function (livro) {
+        var liberado = livroEstaLiberado(livro.numero);
+        var rotGrupo = livro.rotulo_grupos || ('Grupo ' + livro.grupo_numero);
+        (livro.capitulos || []).forEach(function (cap) {
+          var prefixo = (cap.componente ? cap.componente + ' • ' : '') + 'Livro ' + livro.numero + ' • Cap. ' + cap.numero;
+          (cap.blocos || []).forEach(function (bl) {
+            lista.push({
+              titulo: bl.rotulo_modulos + ' • ' + bl.titulo,
+              sub: prefixo + ' — ' + cap.titulo,
+              busca: normalizarBusca([bl.rotulo_modulos, bl.titulo, bl.subtitulo_curto, bl.conteudo_digital, cap.titulo, cap.componente, rotGrupo, 'livro ' + livro.numero, 'cap ' + cap.numero].join(' ')),
+              arquivo: (liberado && bl.status === 'pronto') ? (base + bl.arquivo) : '',
+              liberado: liberado && bl.status === 'pronto',
+              livroNumero: livro.numero
+            });
+          });
+          if (cap.revisao) {
+            var revTit = (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero;
+            lista.push({
+              titulo: revTit,
+              sub: prefixo + ' — ' + cap.titulo,
+              busca: normalizarBusca([revTit, 'revisao kahoot estudo guiado jornada desafio jogo', cap.titulo, cap.componente, rotGrupo, 'livro ' + livro.numero, 'cap ' + cap.numero].join(' ')),
+              arquivo: (liberado && cap.revisao.status === 'pronto') ? (base + cap.revisao.arquivo) : '',
+              liberado: liberado && cap.revisao.status === 'pronto',
+              livroNumero: livro.numero
+            });
+          }
+        });
+      });
+      return lista;
+    }
+
+    function fecharDrop() {
+      drop.style.display = 'none';
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    function atualizar() {
+      var q = normalizarBusca(input.value.trim());
+      if (!q) {
+        fecharDrop();
+        drop.innerHTML = '';
+        return;
+      }
+      var itens = coletarItens().filter(function (it) { return it.busca.indexOf(q) !== -1; });
+      if (!itens.length) {
+        drop.innerHTML = '<div class="cmat-busca-vazio">Nenhum módulo encontrado para “' + input.value.trim().replace(/[<>&"]/g, '') + '”.</div>';
+        drop.style.display = 'block';
+        input.setAttribute('aria-expanded', 'true');
+        return;
+      }
+
+      var maxExib = 8;
+      var html = itens.slice(0, maxExib).map(function (it) {
+        var titEsc = it.titulo.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var subEsc = it.sub.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        if (it.liberado && it.arquivo) {
+          return '<a class="cmat-busca-item" href="' + it.arquivo + '">' +
+            '<span class="cmat-busca-item-tit">' + titEsc + '</span>' +
+            '<span class="cmat-busca-item-sub">' + subEsc + '</span>' +
+          '</a>';
+        }
+        return '<div class="cmat-busca-item bloqueado" aria-disabled="true">' +
+          '<span class="cmat-busca-item-tit">🔒 ' + titEsc + '</span>' +
+          '<span class="cmat-busca-item-sub">' + subEsc + ' • Livro ainda fechado</span>' +
+        '</div>';
+      }).join('');
+
+      if (itens.length > maxExib) {
+        html += '<div class="cmat-busca-mais">+ ' + (itens.length - maxExib) + ' resultado(s) — refine a busca ou use o ☰ Índice.</div>';
+      }
+      drop.innerHTML = html;
+      drop.style.display = 'block';
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    input.addEventListener('input', atualizar);
+    input.addEventListener('focus', function () {
+      if (input.value.trim()) atualizar();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        input.value = '';
+        fecharDrop();
+        input.blur();
+      } else if (e.key === 'Enter') {
+        var primeiro = drop.querySelector('a.cmat-busca-item');
+        if (primeiro) {
+          e.preventDefault();
+          window.location.href = primeiro.getAttribute('href');
+        }
+      }
+    });
+
+    document.addEventListener('click', function (ev) {
+      var wrap = byId('cmat-slot-busca');
+      if (wrap && !wrap.contains(ev.target)) {
+        fecharDrop();
+      }
+    });
+  }
+
+  function renderizarCardContinuar(estrutura) {
+    var est = estrutura || window.CMAT_ESTRUTURA;
+    renderizarSlotContinuar(est);
+    iniciarBuscaInicio(est);
   }
 
   function byId(id) {
@@ -422,6 +580,7 @@
           : ''));
 
     html +=
+      '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<a class="nav-item' + ativoInicio + '" href="' + base + paginaInicio + '">' +
         '<span class="nav-item-top">Início • Livros e Capítulos (' + rotuloAno + ')</span>' +
         '<span class="nav-item-sub">Visão geral dos capítulos e módulos do ' + rotuloAno + '</span>' +
@@ -435,7 +594,8 @@
         '<span class="nav-item-top cmat-caderno-btn-gaveta"><span>📓 Caderno de Erros</span><span id="cmat-caderno-badge" class="cmat-caderno-badge" style="display:none;">0</span></span>' +
         '<span class="nav-item-sub">Revisar questões que você errou nesta série</span>' +
       '</button>' +
-      '<div class="gaveta-separador"></div>';
+      '<div class="gaveta-separador"></div>' +
+      '</div>';
 
     var livrosOrdenados = ordenarLivros(estrutura.livros, livroInicialAtual);
 
@@ -585,6 +745,8 @@
       if (inputBusca) {
         inputBusca.addEventListener('input', function () {
           var q = normalizarBusca(inputBusca.value.trim());
+          var fixos = byId('gaveta-fixos');
+          if (fixos) fixos.style.display = q ? 'none' : '';
           var grupos = container.querySelectorAll('details.gaveta-grupo');
           var encontrouAlgo = false;
 
@@ -596,27 +758,42 @@
               return;
             }
             var sumTxt = normalizarBusca((det.querySelector('summary') || {}).textContent || '');
-            var itens = det.querySelectorAll('.nav-item');
+            var bateuLivro = sumTxt.indexOf(q) !== -1;
+            var corpoGrupo = det.querySelector('.gaveta-grupo-corpo');
             var bateuGrupo = false;
-            var caps = det.querySelectorAll('.gaveta-cap-titulo');
-            caps.forEach(function (c) { c.style.display = 'none'; });
 
-            itens.forEach(function (item) {
-              var txt = normalizarBusca(item.textContent || '');
-              var bateu = txt.indexOf(q) !== -1 || sumTxt.indexOf(q) !== -1;
-              item.style.display = bateu ? '' : 'none';
-              if (bateu) {
-                bateuGrupo = true;
-                var prev = item.previousElementSibling;
-                while (prev) {
-                  if (prev.classList && prev.classList.contains('gaveta-cap-titulo')) {
-                    prev.style.display = '';
-                    break;
-                  }
-                  prev = prev.previousElementSibling;
+            if (corpoGrupo) {
+              var filhos = Array.prototype.slice.call(corpoGrupo.children);
+              var capAtualEl = null;
+              var capAtualBateu = false;
+              var capTeveItem = false;
+
+              function fecharCapAnterior() {
+                if (capAtualEl) {
+                  capAtualEl.style.display = (capTeveItem || capAtualBateu) ? '' : 'none';
                 }
               }
-            });
+
+              filhos.forEach(function (el) {
+                if (el.classList.contains('gaveta-cap-titulo')) {
+                  fecharCapAnterior();
+                  capAtualEl = el;
+                  capAtualBateu = normalizarBusca(el.textContent || '').indexOf(q) !== -1;
+                  capTeveItem = false;
+                  el.style.display = 'none';
+                } else if (el.classList.contains('nav-item')) {
+                  var txt = normalizarBusca(el.textContent || '');
+                  var bateu = bateuLivro || capAtualBateu || txt.indexOf(q) !== -1;
+                  el.style.display = bateu ? '' : 'none';
+                  if (bateu) {
+                    capTeveItem = true;
+                    bateuGrupo = true;
+                  }
+                }
+              });
+              fecharCapAnterior();
+            }
+
             det.style.display = bateuGrupo ? '' : 'none';
             if (bateuGrupo) {
               det.open = true;
@@ -637,7 +814,7 @@
       gavetaEl.appendChild(ass);
     }
     registrarUltimoAcesso(estrutura);
-    renderizarCardContinuar();
+    renderizarCardContinuar(estrutura);
     renderizarNavegacaoSequencial(estrutura);
   }
 

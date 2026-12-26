@@ -80,17 +80,35 @@
         </p>
       </section>
 
-      <a class="cmat-campanha-card tema-8ano" href="vila-brisa.html" aria-label="Abrir campanha Vila Brisa do 8º Ano">
-        <div class="cmat-campanha-texto">
-          <span class="cmat-campanha-kicker">Campanha Oficial • 8º Ano</span>
-          <strong class="cmat-campanha-titulo">Vila Brisa — O Verão que Tentaram Cancelar</strong>
-          <span class="cmat-campanha-desc">Explore as 12 fases do mapa vivo, enfrente os vilões com matemática e restaure cada ponto turístico de Vila Brisa.</span>
-          <span class="cmat-campanha-cta">Jogar campanha →</span>
+      <section class="cmat-faixa-inicio" aria-label="Atalhos rápidos do 8º Ano">
+        <a id="cmat-slot-continuar" class="cmat-faixa-card cmat-faixa-continuar" href="livro-1/mod-01-02.html">
+          <div class="cmat-faixa-continuar-corpo">
+            <span class="cmat-faixa-kicker">Comece por aqui</span>
+            <strong class="cmat-faixa-titulo">Carregando...</strong>
+            <span class="cmat-faixa-sub">Seu último acesso aparece aqui</span>
+          </div>
+          <span class="cmat-faixa-seta" aria-hidden="true">→</span>
+        </a>
+
+        <div id="cmat-slot-busca" class="cmat-faixa-card cmat-faixa-busca">
+          <label for="cmat-busca-inicio" class="cmat-faixa-kicker">Busca rápida</label>
+          <div class="cmat-busca-input-wrap">
+            <svg class="cmat-busca-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+            <input id="cmat-busca-inicio" type="search" class="cmat-busca-inicio-input" placeholder="Módulo, capítulo ou tema..." autocomplete="off" aria-expanded="false" aria-controls="cmat-busca-inicio-drop" />
+          </div>
+          <div id="cmat-busca-inicio-drop" class="cmat-busca-drop" role="listbox" style="display:none;"></div>
         </div>
-        <div class="cmat-campanha-media">
-          <img src="../assets/img/jogo-8ano/mapa-vila-brisa.jpg" alt="Mapa da campanha Vila Brisa do 8º Ano" loading="lazy" />
-        </div>
-      </a>
+
+        <a class="cmat-faixa-card cmat-campanha-mini tema-8ano" href="vila-brisa.html" aria-label="Abrir campanha Vila Brisa do 8º Ano">
+          <img class="cmat-campanha-mini-img" src="../assets/img/jogo-8ano/mapa-vila-brisa.jpg" alt="" loading="lazy" />
+          <div class="cmat-faixa-continuar-corpo">
+            <span class="cmat-faixa-kicker">Campanha • 8º Ano</span>
+            <strong class="cmat-faixa-titulo">Vila Brisa</strong>
+            <span class="cmat-faixa-sub">12 fases • Mapa Vivo</span>
+          </div>
+          <span class="cmat-faixa-seta" aria-hidden="true">→</span>
+        </a>
+      </section>
 
       <section id="grade-livros" class="grid-3" aria-label="Livros e Capítulos do 8º Ano"></section>
     </div>
