@@ -424,6 +424,105 @@ function limparTestesZeroPontos() {
   return removidos;
 }
 
+/**
+ * ZERA TODOS os dados de uso na nuvem (Planilha + Rankings TOP 5 + Easter Eggs):
+ *  - Limpa linhas de dados (2..fim) das abas "Passaportes" e "EasterEggs" (preserva cabeçalho linha 1)
+ *  - Remove todas as ScriptProperties que começam com "TOP5_" e a chave "EE_CONTADORES"
+ *  - Preserva SENHA_PAINEL e demais configurações (NÃO mexe em ordem/trava de livros, Diários nem Colaboradores)
+ *
+ * Execute manualmente no editor do Apps Script OU agende para 24/01/2027 via agendarZeragem24Janeiro().
+ */
+function zerarTudoCmat() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  const resumo = {
+    abaPassaportesApagadas: 0,
+    abaEasterEggsApagadas: 0,
+    rankingsApagados: 0,
+    easterEggContadoresApagado: false,
+    executadoEm: new Date().toISOString()
+  };
+
+  try {
+    // 1. Limpar abas da planilha (preservando cabeçalho da linha 1)
+    const ss = obterPlanilha();
+    if (ss) {
+      ['Passaportes', 'EasterEggs'].forEach(nomeAba => {
+        const aba = ss.getSheetByName(nomeAba);
+        if (!aba) return;
+        const ultimaLinha = aba.getLastRow();
+        if (ultimaLinha >= 2) {
+          const qtd = ultimaLinha - 1;
+          aba.getRange(2, 1, qtd, Math.max(1, aba.getMaxColumns())).clearContent();
+          if (nomeAba === 'Passaportes') resumo.abaPassaportesApagadas = qtd;
+          if (nomeAba === 'EasterEggs') resumo.abaEasterEggsApagadas = qtd;
+        }
+      });
+    }
+
+    // 2. Limpar rankings TOP5_* e contadores EE_CONTADORES (preserva SENHA_PAINEL e outras configs)
+    const props = PropertiesService.getScriptProperties();
+    const todas = props.getProperties();
+    Object.keys(todas).forEach(chave => {
+      if (chave.indexOf('TOP5_') === 0) {
+        props.deleteProperty(chave);
+        resumo.rankingsApagados += 1;
+      } else if (chave === 'EE_CONTADORES') {
+        props.deleteProperty(chave);
+        resumo.easterEggContadoresApagado = true;
+      }
+    });
+
+    // 3. Remove o gatilho de uso único após rodar (se existir)
+    if (typeof ScriptApp !== 'undefined' && ScriptApp.getProjectTriggers) {
+      ScriptApp.getProjectTriggers().forEach(tr => {
+        if (tr.getHandlerFunction && tr.getHandlerFunction() === 'zerarTudoCmat') {
+          ScriptApp.deleteTrigger(tr);
+        }
+      });
+    }
+
+    Logger.log('CMAT zerada com sucesso: ' + JSON.stringify(resumo));
+    return resumo;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Agenda a execução automática de zerarTudoCmat() na noite de 24/01/2027 às 23:00 (horário de Brasília).
+ * Remove qualquer agendamento anterior duplicado antes de criar o novo.
+ * Execute 1 única vez pelo editor do Apps Script (selecione a função no topo e clique em "Executar").
+ */
+function agendarZeragem24Janeiro() {
+  cancelarZeragemAgendada();
+  const dataAlvo = new Date('2027-01-24T23:00:00-03:00');
+  if (dataAlvo.getTime() <= Date.now()) {
+    throw new Error('A data 24/01/2027 23:00 BRT já passou. Ajuste a data antes de agendar.');
+  }
+  const trigger = ScriptApp.newTrigger('zerarTudoCmat')
+    .timeBased()
+    .at(dataAlvo)
+    .create();
+  Logger.log('Zeragem agendada para ' + dataAlvo.toISOString() + ' (24/01/2027 23:00 BRT) • ID: ' + trigger.getUniqueId());
+  return { ok: true, agendadoPara: dataAlvo.toISOString(), triggerId: trigger.getUniqueId() };
+}
+
+/**
+ * Cancela qualquer agendamento pendente de zerarTudoCmat().
+ */
+function cancelarZeragemAgendada() {
+  let removidos = 0;
+  ScriptApp.getProjectTriggers().forEach(tr => {
+    if (tr.getHandlerFunction && tr.getHandlerFunction() === 'zerarTudoCmat') {
+      ScriptApp.deleteTrigger(tr);
+      removidos += 1;
+    }
+  });
+  Logger.log('Agendamentos de zerarTudoCmat removidos: ' + removidos);
+  return removidos;
+}
+
 function obterEngajamentoPainel(token) {
   const props = PropertiesService.getScriptProperties();
   const senhaEsperada = String(props.getProperty('SENHA_PAINEL') || 'cmat').trim().toLowerCase();
