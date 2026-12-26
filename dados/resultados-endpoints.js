@@ -14,7 +14,7 @@
 window.CMAT_RESULTADOS_ENDPOINT_CENTRAL = window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || 'https://script.google.com/macros/s/AKfycbxRprDJ0ClsAqe44AZeR3vToiVPCvaf5vH44PmgUimZuxYOPZ48Uz0iIW11l-zI4tV7KA/exec';
 
 // 8º Ano (94 módulos) — já ativo:
-window.CMAT_RESULTADOS_ENDPOINT_8ANO = window.CMAT_RESULTADOS_ENDPOINT_8ANO || 'https://script.google.com/macros/s/AKfycbyQ4zMSPz4PR9HWs6VhrBaS1Ka89fGeZqtkruAliejLTo1FQHAk6EG5CL_sp0th1nAo/exec';
+window.CMAT_RESULTADOS_ENDPOINT_8ANO = window.CMAT_RESULTADOS_ENDPOINT_8ANO || 'https://script.google.com/macros/s/AKfycbyvh4zIzf9RrupI0pObSammhDqpMRjBirFVhSLUj3ZlNKDxiK-HmExo00ONYUagxoLaxw/exec';
 
 // 7º Ano (117 módulos) — já ativo:
 window.CMAT_RESULTADOS_ENDPOINT_7ANO = window.CMAT_RESULTADOS_ENDPOINT_7ANO || 'https://script.google.com/macros/s/AKfycbzIWzgyM2F-2XMtnOgReKiDs8OnsC5RzSSCD2xlTtI2VrJhrleI6MAWN_7pT6VOnDVLUA/exec';
