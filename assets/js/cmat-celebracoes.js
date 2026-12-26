@@ -13,7 +13,9 @@
     coruja: 'coruja_festa.png',
     raposa: 'raposa_festa.png',
     gato: 'gato_festa.png',
+    lince: 'lince_festa.png',
     dragao: 'dragao_festa.png',
+    coroa: 'coroa_festa.png',
     fenix: 'fenix_festa.png',
     nave: 'nave_festa.png',
     lobo: 'lobo_festa.png'

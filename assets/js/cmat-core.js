@@ -1443,6 +1443,9 @@
               '<button id="btn-cancelar-serie" type="button" class="btn btn-outline">Cancelar</button>' +
               '<button id="btn-confirmar-serie" type="submit" class="btn btn-blue">Abrir série</button>' +
             '</div>' +
+            '<div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #cbd5e1; text-align:center;">' +
+              '<a href="' + normalizarBase(document.body.getAttribute('data-base') || './') + 'painel-professor.html" class="btn btn-outline btn-sm" style="display:inline-flex; align-items:center; gap:0.35rem; text-decoration:none;">📊 Abrir Painel de Engajamento do Professor</a>' +
+            '</div>' +
           '</form>' +
         '</div>';
       document.body.appendChild(fundo);
