@@ -101,6 +101,8 @@
       pontos: 0,
       acertos: 0,
       combo: 0,
+      erros: [],
+      modoRevisaoErros: false,
       respondida: false,
       animFim: null,
       treino: !!statusInit.bloqueado,
@@ -140,14 +142,17 @@
         '</button>';
       }).join('');
 
-      var avisoTreino = state.treino
-        ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre:</strong> você já fez 3 rodadas valendo neste desafio recentemente. Continue praticando à vontade — estrelas e ranking voltam a valer em cerca de ' + (state.minutosTreino || 30) + ' min!</div>'
-        : '';
+      var rotuloTopo = state.modoRevisaoErros ? 'Revisão de Erros' : (state.treino ? 'Treino Livre' : 'Desafio');
+      var avisoTreino = state.modoRevisaoErros
+        ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#2563eb; background:#eff6ff; color:#1e40af;"><strong>Revisão dos seus erros:</strong> pratique apenas as questões que você errou — esta rodada é só estudo e não altera ranking nem estrelas.</div>'
+        : (state.treino
+            ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre:</strong> você já fez 3 rodadas valendo neste desafio recentemente. Continue praticando à vontade — estrelas e ranking voltam a valer em cerca de ' + (state.minutosTreino || 30) + ' min!</div>'
+            : '');
 
       container.innerHTML =
         '<div class="desafio-wrap">' +
           '<div class="desafio-topo">' +
-            '<span class="kicker" style="margin:0;">' + (state.treino ? 'Treino Livre' : 'Desafio') + ' • Questão ' + (state.indice + 1) + ' de ' + state.rodada.length + '</span>' +
+            '<span class="kicker" style="margin:0;">' + rotuloTopo + ' • Questão ' + (state.indice + 1) + ' de ' + state.rodada.length + '</span>' +
             '<span style="font-size:0.78rem; font-weight:800; color:var(--text-sec);">' + state.pontos + ' pts' + (state.combo >= 2 ? ' • 🔥 ' + state.combo + 'x' : '') + '</span>' +
           '</div>' +
           avisoTreino +
@@ -196,6 +201,16 @@
             }
           } else {
             state.combo = 0;
+            if (!state.modoRevisaoErros) {
+              state.erros.push({
+                nivel: q.nivel,
+                enunciado: q.enunciado,
+                opcoes: q.opcoes.slice(),
+                correta: q.correta,
+                explicacao: q.explicacao,
+                visual: q.visual || null
+              });
+            }
             fb.className = 'desafio-feedback erro';
             fb.innerHTML = '<strong>Quase!</strong> ' + q.explicacao;
           }
@@ -216,7 +231,11 @@
       pararAnimFim();
       var resPerfil = { estrelas: 0, desbloqueios: [] };
       var notaRodada = '';
-      if (state.treino) {
+      if (state.modoRevisaoErros) {
+        if (state.rodada.length > 0 && state.acertos >= state.rodada.length) resPerfil.estrelas = 3;
+        else if (state.rodada.length > 0 && state.acertos >= Math.ceil(state.rodada.length * 0.5)) resPerfil.estrelas = 1;
+        notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; border-color:#2563eb; background:#eff6ff; color:#1e40af;"><strong>Revisão de erros concluída!</strong> Você acertou <strong>' + state.acertos + ' de ' + state.rodada.length + '</strong> questões que havia errado.</div>';
+      } else if (state.treino) {
         if (state.rodada.length > 0) {
           if (state.acertos >= state.rodada.length) resPerfil.estrelas = 3;
           else if (state.acertos >= Math.ceil(state.rodada.length * 0.75)) resPerfil.estrelas = 2;
@@ -253,6 +272,22 @@
       var desbHtml = (resPerfil.desbloqueios && resPerfil.desbloqueios.length)
         ? '<div class="exemplo-box" style="margin:0; text-align:left;"><strong>Nova skin desbloqueada:</strong> ' + resPerfil.desbloqueios.join(', ') + '! Confira no seu perfil no topo.</div>'
         : '';
+      var lembChaveHtml = (window.CMAT_PERFIL && !state.modoRevisaoErros && perfil && perfil.chave &&
+        state.rodada.length >= 8 && state.acertos >= state.rodada.length &&
+        typeof window.CMAT_PERFIL.chaveFoiConfirmada === 'function' && !window.CMAT_PERFIL.chaveFoiConfirmada())
+        ? '<div id="cmat-lemb-chave-box" class="exemplo-box" style="margin:0; text-align:left; border-color:#0d9488; background:#f0fdfa; color:#115e59;">' +
+            '<strong>🔑 Parabéns pelo seu 8/8! Guarde sua chave única:</strong> <code style="font-weight:800; letter-spacing:0.05em;">' + perfil.chave + '</code>' +
+            '<div style="font-size:0.76rem; margin-top:0.2rem;">Salve no e-mail ou notas para nunca perder suas estrelas se trocar de aparelho ou limpar o navegador.</div>' +
+            '<div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.45rem;">' +
+              '<button id="cmat-lemb-copiar" type="button" class="btn btn-blue btn-sm">Copiar chave</button>' +
+              '<button id="cmat-lemb-ok" type="button" class="btn btn-outline btn-sm">Já salvei</button>' +
+            '</div>' +
+          '</div>'
+        : '';
+      var qtdErros = (!state.modoRevisaoErros && Array.isArray(state.erros)) ? state.erros.length : 0;
+      var btnErrosHtml = qtdErros > 0
+        ? '<button id="cmat-des-refazer-erros" type="button" class="btn btn-outline btn-sm">Refazer só as que errei (' + qtdErros + ')</button>'
+        : '';
 
       container.innerHTML =
         '<div class="desafio-wrap">' +
@@ -265,9 +300,11 @@
             (resPerfil.estrelas >= 1 ? '<div id="cmat-des-celebracao" style="width:100%; max-width:340px; height:156px; margin:0.2rem auto;"></div>' : '') +
             '<div style="font-size:1.18rem; font-weight:900; color:var(--blue);">' + state.acertos + ' / ' + state.rodada.length + ' acertos • ' + state.pontos + ' pontos</div>' +
             desbHtml +
+            lembChaveHtml +
             notaRodada +
             '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem; margin-top:0.25rem;">' +
               '<button id="cmat-des-nova" type="button" class="btn btn-blue btn-sm">Nova Rodada!</button>' +
+              btnErrosHtml +
               '<button id="cmat-des-perfil" type="button" class="btn btn-outline btn-sm">Personalizar Perfil</button>' +
             '</div>' +
           '</div>' +
@@ -297,7 +334,53 @@
       }
 
       var btnNova = document.getElementById('cmat-des-nova');
+      var btnErros = document.getElementById('cmat-des-refazer-erros');
       var btnPerf = document.getElementById('cmat-des-perfil');
+      var btnLCopiar = document.getElementById('cmat-lemb-copiar');
+      var btnLOk = document.getElementById('cmat-lemb-ok');
+      var boxLemb = document.getElementById('cmat-lemb-chave-box');
+      if (btnLCopiar && perfil && perfil.chave) {
+        btnLCopiar.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(perfil.chave).catch(function () {});
+          }
+          if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.marcarChaveConfirmada === 'function') {
+            window.CMAT_PERFIL.marcarChaveConfirmada();
+          }
+          if (boxLemb) boxLemb.innerHTML = '<strong>✓ Chave copiada:</strong> <code>' + perfil.chave + '</code>. Guarde em local seguro!';
+        });
+      }
+      if (btnLOk) {
+        btnLOk.addEventListener('click', function () {
+          if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.marcarChaveConfirmada === 'function') {
+            window.CMAT_PERFIL.marcarChaveConfirmada();
+          }
+          if (boxLemb) boxLemb.style.display = 'none';
+        });
+      }
+      if (btnErros) {
+        btnErros.addEventListener('click', function () {
+          pararAnimFim();
+          var listaErros = state.erros.map(function (entry) {
+            var ordem = embaralhar([0, 1, 2, 3]);
+            return {
+              nivel: entry.nivel,
+              enunciado: entry.enunciado,
+              opcoes: ordem.map(function (idx) { return entry.opcoes[idx]; }),
+              correta: ordem.indexOf(entry.correta),
+              explicacao: entry.explicacao,
+              visual: entry.visual || null
+            };
+          });
+          state.rodada = listaErros;
+          state.indice = 0;
+          state.pontos = 0;
+          state.acertos = 0;
+          state.combo = 0;
+          state.modoRevisaoErros = true;
+          renderQuestao();
+        });
+      }
       if (btnNova) {
         btnNova.addEventListener('click', function () {
           pararAnimFim();
@@ -307,6 +390,8 @@
           state.pontos = 0;
           state.acertos = 0;
           state.combo = 0;
+          state.erros = [];
+          state.modoRevisaoErros = false;
           state.treino = !!stProx.bloqueado;
           state.minutosTreino = stProx.minutosRestantes || 0;
           renderQuestao();
@@ -329,6 +414,8 @@
         state.pontos = 0;
         state.acertos = 0;
         state.combo = 0;
+        state.erros = [];
+        state.modoRevisaoErros = false;
         state.treino = !!stProx.bloqueado;
         state.minutosTreino = stProx.minutosRestantes || 0;
         renderQuestao();

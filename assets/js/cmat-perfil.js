@@ -46,7 +46,9 @@
     { id: 'raposa', nome: 'Raposa Áurea', requisito: null },
     { id: 'nave', nome: 'Nave Vetor', requisito: null },
     { id: 'gato', nome: 'Gato Cartesiano', requisito: null },
+    { id: 'lince', nome: 'Lince Geométrico', requisito: '12 ★ e 2× 8/8', minEstrelas: 12, minPerfeitos: 2 },
     { id: 'dragao', nome: 'Dragão Fractal', requisito: '30 ★ e 6× 8/8', minEstrelas: 30, minPerfeitos: 6 },
+    { id: 'coroa', nome: 'Coroa de Euler', requisito: '60 ★ e 12× 8/8', minEstrelas: 60, minPerfeitos: 12 },
     { id: 'fenix', nome: 'Fênix Quântica', requisito: '90 ★ e 20× 8/8', minEstrelas: 90, minPerfeitos: 20 }
   ];
 
@@ -196,8 +198,14 @@
 
   function skinDesbloqueada(skinId, p) {
     var perfil = p || carregarPerfil();
+    if (skinId === 'lince') {
+      return totalEstrelas(perfil) >= 12 && totalDesafiosPerfeitos(perfil) >= 2;
+    }
     if (skinId === 'dragao') {
       return totalEstrelas(perfil) >= 30 && totalDesafiosPerfeitos(perfil) >= 6;
+    }
+    if (skinId === 'coroa') {
+      return totalEstrelas(perfil) >= 60 && totalDesafiosPerfeitos(perfil) >= 12;
     }
     if (skinId === 'fenix') {
       return totalEstrelas(perfil) >= 90 && totalDesafiosPerfeitos(perfil) >= 20;
@@ -245,6 +253,20 @@
         '<circle cx="16" cy="18" r="9" fill="#1e293b" stroke="' + c + '" stroke-width="2"/>' +
         '<circle cx="12.5" cy="17" r="1.7" fill="' + c + '"/><circle cx="19.5" cy="17" r="1.7" fill="' + c + '"/>' +
         '<path d="M14 21 Q16 23 18 21" fill="none" stroke="#f8fafc" stroke-width="1.6"/>';
+    } else if (skinId === 'lince') {
+      corpo =
+        '<polygon points="7,12 10,4 14,10" fill="' + c + '"/>' +
+        '<polygon points="25,12 22,4 18,10" fill="' + c + '"/>' +
+        '<polygon points="16,9 26,16 21,26 11,26 6,16" fill="#1e293b" stroke="' + c + '" stroke-width="2"/>' +
+        '<polygon points="10,16 14,15 13,18" fill="#fbbf24"/>' +
+        '<polygon points="22,16 18,15 19,18" fill="#fbbf24"/>' +
+        '<polygon points="16,19 14,22 18,22" fill="' + c + '"/>';
+    } else if (skinId === 'coroa') {
+      corpo =
+        '<polygon points="6,23 7,10 12,15 16,6 20,15 25,10 26,23" fill="#1e293b" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/>' +
+        '<circle cx="16" cy="6" r="2" fill="' + c + '"/>' +
+        '<circle cx="12" cy="19" r="1.6" fill="' + c + '"/><circle cx="20" cy="19" r="1.6" fill="' + c + '"/>' +
+        '<rect x="7" y="23" width="18" height="3" rx="1.5" fill="#fbbf24"/>';
     } else if (skinId === 'dragao') {
       corpo =
         '<polygon points="6,11 12,15 9,20" fill="#fbbf24"/>' +
@@ -311,7 +333,7 @@
       ctx.moveTo(-r * 0.35, r * 0.32);
       ctx.lineTo(r * 0.35, r * 0.32);
       ctx.stroke();
-    } else if (skinId === 'dragao' || skinId === 'fenix') {
+    } else if (skinId === 'dragao' || skinId === 'fenix' || skinId === 'lince' || skinId === 'coroa') {
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       ctx.moveTo(0, -r * 0.78);
@@ -549,7 +571,9 @@
 
     var estrelas = calcularEstrelas(acertos, total);
 
+    var antesLince = skinDesbloqueada('lince', perfil);
     var antesDragao = skinDesbloqueada('dragao', perfil);
+    var antesCoroa = skinDesbloqueada('coroa', perfil);
     var antesFenix = skinDesbloqueada('fenix', perfil);
 
     var atual = perfil.progresso[atividadeId] || { estrelas: 0, melhorPts: 0, melhorAcertos: 0, total: total };
@@ -563,7 +587,9 @@
     perfil = salvarPerfil(perfil);
 
     var desbloqueios = [];
+    if (!antesLince && skinDesbloqueada('lince', perfil)) desbloqueios.push('Lince Geométrico');
     if (!antesDragao && skinDesbloqueada('dragao', perfil)) desbloqueios.push('Dragão Fractal');
+    if (!antesCoroa && skinDesbloqueada('coroa', perfil)) desbloqueios.push('Coroa de Euler');
     if (!antesFenix && skinDesbloqueada('fenix', perfil)) desbloqueios.push('Fênix Quântica');
 
     var rankings = lerRankings();
@@ -1456,6 +1482,7 @@
         campoChaveUnica.value = ch;
         campoChaveUnica.focus();
         campoChaveUnica.select();
+        marcarChaveConfirmada();
         sincronizarPassaporteNuvem();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(ch).then(function () {
@@ -1610,6 +1637,22 @@
     return obterStatusConsecutivas(idJogo);
   }
 
+  var CHAVE_CONFIRMADA = 'cmat_chave_salva_v1';
+
+  function chaveFoiConfirmada() {
+    try {
+      return !!(window.localStorage && window.localStorage.getItem(CHAVE_CONFIRMADA) === '1');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function marcarChaveConfirmada() {
+    try {
+      if (window.localStorage) window.localStorage.setItem(CHAVE_CONFIRMADA, '1');
+    } catch (e) {}
+  }
+
   window.CMAT_PERFIL = {
     TITULOS: TITULOS,
     SOBRENOMES: SOBRENOMES,
@@ -1618,6 +1661,8 @@
     SKINS: SKINS,
     LIMITE_CONSECUTIVAS: LIMITE_CONSECUTIVAS,
     limitePontosAtividade: limitePontosAtividade,
+    chaveFoiConfirmada: chaveFoiConfirmada,
+    marcarChaveConfirmada: marcarChaveConfirmada,
     carregarPerfil: carregarPerfil,
     salvarPerfil: salvarPerfil,
     getCodinome: getCodinome,

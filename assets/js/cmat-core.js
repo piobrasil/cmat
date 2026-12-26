@@ -1561,6 +1561,24 @@
     document.body.appendChild(sc);
   }
 
+  function iniciarPWA() {
+    if (!document.body || !document.head) return;
+    var proto = window.location ? window.location.protocol : '';
+    var host = window.location ? window.location.hostname : '';
+    var seguro = proto === 'https:' || host === '127.0.0.1' || host === 'localhost';
+    if (!seguro) return;
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    if (!document.querySelector('link[rel="manifest"]')) {
+      var lk = document.createElement('link');
+      lk.rel = 'manifest';
+      lk.href = base + 'manifest.webmanifest';
+      document.head.appendChild(lk);
+    }
+    if ('serviceWorker' in navigator && typeof navigator.serviceWorker.register === 'function') {
+      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();
@@ -1574,6 +1592,7 @@
     carregarCelebracoes();
     carregarColaboradores();
     carregarSaibaMaisJogos();
+    iniciarPWA();
 
     var btnAbrirInd = byId('btn-abrir-indice');
     var btnFecharInd = byId('btn-fechar-indice');

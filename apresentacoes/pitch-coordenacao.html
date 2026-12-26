@@ -313,6 +313,30 @@
       user-select: none;
     }
 
+    /* Slide 12: levemente mais alto na tela regular; reequilibrado e centralizado em tela cheia */
+    .slide-fecho-exec {
+      justify-content: flex-start;
+      padding-top: 52px;
+    }
+
+    body.modo-palco-limpo.em-tela-cheia .slide-fecho-exec,
+    :fullscreen body.modo-palco-limpo .slide-fecho-exec {
+      justify-content: center;
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+
+    body.modo-palco-limpo.em-tela-cheia .slide-fecho-exec .slide-inner,
+    :fullscreen body.modo-palco-limpo .slide-fecho-exec .slide-inner {
+      gap: 24px;
+    }
+
+    body.modo-palco-limpo.em-tela-cheia .slide-fecho-exec .logo-csb-canto,
+    :fullscreen body.modo-palco-limpo .slide-fecho-exec .logo-csb-canto {
+      width: clamp(104px, 11vw, 132px);
+      margin-bottom: 14px;
+    }
+
     @media (max-width: 960px) {
       .logo-csb-canto {
         width: 74px;
@@ -971,7 +995,7 @@
     </section>
 
     <!-- SLIDE 12: FECHO / REGISTRO FORMAL -->
-    <section class="slide tema-exec-capa tema-escuro" data-tempo="0:25">
+    <section class="slide tema-exec-capa tema-escuro slide-fecho-exec" data-tempo="0:25">
       <div class="slide-inner" style="max-width:980px;">
         <img class="logo-csb-canto" src="../assets/img/logo-colegio-sao-benedito.png" alt="Colégio São Benedito" />
         <h2 class="slide-titulo">Tecnologia discreta, <span class="destaque">método rigoroso</span> e escola à frente.</h2>

@@ -402,6 +402,105 @@ function salvarPassaporte(corpo) {
   }
 }
 
+/**
+ * Remove registros de teste antigos (0 pts e 0 acertos de "Explorador dos Reais")
+ * de TOP5_jogo-grupo-07. Execute manualmente 1 vez pelo editor do Apps Script.
+ */
+function limparTestesZeroPontos() {
+  const props = PropertiesService.getScriptProperties();
+  const chave = 'TOP5_jogo-grupo-07';
+  const bruto = props.getProperty(chave);
+  if (!bruto) {
+    Logger.log('Nenhum registro em ' + chave + '.');
+    return 0;
+  }
+  const lista = JSON.parse(bruto);
+  const filtrada = lista.filter(item =>
+    !(item && item.nome === 'Explorador dos Reais' && Number(item.pontos || 0) === 0 && Number(item.acertos || 0) === 0)
+  );
+  const removidos = lista.length - filtrada.length;
+  props.setProperty(chave, JSON.stringify(filtrada));
+  Logger.log('Registros de teste removidos de ' + chave + ': ' + removidos);
+  return removidos;
+}
+
+function obterEngajamentoPainel(token) {
+  const props = PropertiesService.getScriptProperties();
+  const senhaEsperada = String(props.getProperty('SENHA_PAINEL') || 'cmat').trim().toLowerCase();
+  const recebido = String(token || '').trim().toLowerCase();
+  if (!recebido || recebido !== senhaEsperada) {
+    return responderJson({ ok: false, erro: 'Senha do painel inválida.' });
+  }
+
+  const ss = obterPlanilha();
+  const aba = obterAbaPassaportes(ss);
+  const alunos = [];
+  const porAtividade = {};
+
+  if (aba && aba.getLastRow() >= 2) {
+    const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues();
+    linhas.forEach(row => {
+      const codinome = String(row[1] || 'Aluno');
+      const turma = String(row[2] || '9º 1');
+      let dados = {};
+      try { dados = JSON.parse(String(row[7] || '{}')); } catch (e) {}
+      const prog = (dados && dados.p && typeof dados.p === 'object') ? dados.p : {};
+      const chavesProg = Object.keys(prog);
+      let estrelas = 0;
+      let perfeitos = 0;
+      chavesProg.forEach(ativ => {
+        const it = sanitizarItemProgresso(ativ, prog[ativ]);
+        if (!it) return;
+        estrelas += it.estrelas;
+        if (it.total >= 8 && it.melhorAcertos >= it.total) perfeitos++;
+        if (!porAtividade[ativ]) porAtividade[ativ] = { id: ativ, tentativas: 0, somaPct: 0, perfeitos: 0 };
+        porAtividade[ativ].tentativas++;
+        porAtividade[ativ].somaPct += (it.total > 0 ? (it.melhorAcertos / it.total) * 100 : 0);
+        if (it.total >= 8 && it.melhorAcertos >= it.total) porAtividade[ativ].perfeitos++;
+      });
+
+      let reliquias = 0;
+      const extras = (dados && dados.e && typeof dados.e === 'object') ? dados.e : {};
+      ['cmat_easter_eggs_v1', 'cmat_easter_eggs_8ano_v1'].forEach(k => {
+        if (extras[k] && extras[k].descobertos && typeof extras[k].descobertos === 'object') {
+          reliquias += Object.keys(extras[k].descobertos).length;
+        }
+      });
+
+      alunos.push({
+        nome: codinome,
+        turma: turma,
+        estrelas: estrelas,
+        perfeitos: perfeitos,
+        atividades: chavesProg.length,
+        reliquias: reliquias,
+        atualizadoEm: String(row[6] || '')
+      });
+    });
+  }
+
+  alunos.sort((a, b) => (b.estrelas - a.estrelas) || (b.perfeitos - a.perfeitos) || (b.reliquias - a.reliquias));
+  const atividades = Object.keys(porAtividade)
+    .map(k => {
+      const a = porAtividade[k];
+      return {
+        id: a.id,
+        alunos: a.tentativas,
+        mediaPct: a.tentativas > 0 ? Math.round(a.somaPct / a.tentativas) : 0,
+        perfeitos: a.perfeitos
+      };
+    })
+    .sort((a, b) => (a.mediaPct - b.mediaPct) || (b.alunos - a.alunos));
+
+  return responderJson({
+    ok: true,
+    tipo: 'engajamento',
+    geradoEm: new Date().toISOString(),
+    alunos: alunos,
+    atividades: atividades
+  });
+}
+
 function doGet(e) {
   const tipo = String((e && e.parameter && e.parameter.tipo) || '').trim();
   const props = PropertiesService.getScriptProperties();
@@ -410,6 +509,10 @@ function doGet(e) {
     const bruto = props.getProperty('EE_CONTADORES');
     const contadores = bruto ? JSON.parse(bruto) : {};
     return responderJson({ ok: true, tipo: 'easter_eggs', contadores: contadores });
+  }
+
+  if (tipo === 'engajamento') {
+    return obterEngajamentoPainel(e && e.parameter && e.parameter.chave);
   }
 
   if (tipo === 'passaporte') {

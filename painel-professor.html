@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Painel de Engajamento do Professor</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/cmat.css" />
+  <style>
+    .painel-wrap { max-width: 1080px; margin: 1.4rem auto 3rem; padding: 0 1rem; }
+    .painel-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0 1.25rem; }
+    .painel-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0.9rem 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .painel-kpi-num { font-size: 1.6rem; font-weight: 900; color: var(--blue); line-height: 1.1; }
+    .painel-kpi-lbl { font-size: 0.78rem; color: var(--text-sec); margin-top: 0.2rem; font-weight: 600; }
+    .painel-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.15rem 1.2rem; margin-bottom: 1.1rem; }
+    .painel-tabela-wrap { overflow-x: auto; }
+    .painel-tabela { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .painel-tabela th, .painel-tabela td { padding: 0.55rem 0.65rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .painel-tabela th { background: #f8fafc; font-weight: 800; color: #334155; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .painel-barra { display: inline-block; width: 90px; height: 8px; background: #e2e8f0; border-radius: 99px; vertical-align: middle; margin-right: 0.45rem; overflow: hidden; }
+    .painel-barra > span { display: block; height: 100%; border-radius: 99px; }
+    .painel-filtros { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 0.85rem; }
+    .painel-login { max-width: 420px; margin: 2.5rem auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.4rem; }
+  </style>
+</head>
+<body data-base="./" data-pagina="painel-professor.html">
+  <header class="topbar">
+    <a href="index.html" class="brand" style="text-decoration:none;">CMAT — Painel do Professor</a>
+    <span class="topbar-loc">Engajamento &amp; Diagnóstico • 2027</span>
+  </header>
+
+  <main class="painel-wrap">
+    <div id="painel-login-box" class="painel-login">
+      <span class="kicker">Acesso Restrito • Professor</span>
+      <h1 class="card-title" style="font-size:1.25rem; margin-bottom:0.4rem;">Painel de Engajamento</h1>
+      <p style="font-size:0.86rem; color:var(--text-sec); margin-bottom:0.9rem;">
+        Informe a senha do painel configurada no Apps Script (padrão inicial: <code>cmat</code>). Nenhum código-chave pessoal de aluno é exibido.
+      </p>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <input id="painel-senha" type="password" class="passaporte-campo" placeholder="Senha do professor" style="flex:1; min-width:170px;" />
+        <button id="painel-entrar" type="button" class="btn btn-blue">Entrar</button>
+      </div>
+      <div id="painel-login-erro" style="font-size:0.8rem; color:#dc2626; margin-top:0.5rem; font-weight:700;"></div>
+    </div>
+
+    <div id="painel-conteudo" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+        <div>
+          <span class="kicker">Diagnóstico Agregado • Sem Dados Pessoais</span>
+          <h1 class="card-title" style="font-size:1.35rem; margin:0;">Engajamento das Turmas</h1>
+          <div id="painel-atualizado" style="font-size:0.78rem; color:var(--text-sec); margin-top:0.15rem;"></div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="painel-recarregar" type="button" class="btn btn-outline btn-sm">Atualizar</button>
+          <button id="painel-csv" type="button" class="btn btn-blue btn-sm">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="painel-filtros" style="margin-top:0.9rem;">
+        <label for="painel-filtro-turma" style="font-size:0.8rem; font-weight:800;">Turma:</label>
+        <select id="painel-filtro-turma" class="perfil-select" style="width:auto; min-width:130px;">
+          <option value="TODAS">Todas</option>
+          <option value="7º 1">7º 1</option>
+          <option value="7º 2">7º 2</option>
+          <option value="8º 1">8º 1</option>
+          <option value="8º 2">8º 2</option>
+          <option value="9º 1">9º 1</option>
+        </select>
+      </div>
+
+      <div class="painel-kpis" id="painel-kpis"></div>
+
+      <section class="painel-card">
+        <span class="kicker">Diagnóstico para Aula Seguinte</span>
+        <h2 class="card-title" style="font-size:1.05rem; margin-bottom:0.65rem;">Atividades com menor taxa média de acerto</h2>
+        <div class="painel-tabela-wrap">
+          <table class="painel-tabela" id="painel-tab-ativ">
+            <thead>
+              <tr><th>Atividade</th><th>Alunos</th><th>Média de acerto</th><th>Gabaritos 8/8</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="painel-card">
+        <span class="kicker">Ranking Agregado</span>
+        <h2 class="card-title" style="font-size:1.05rem; margin-bottom:0.65rem;">Desempenho por codinome</h2>
+        <div class="painel-tabela-wrap">
+          <table class="painel-tabela" id="painel-tab-alunos">
+            <thead>
+              <tr><th>#</th><th>Codinome</th><th>Turma</th><th>Estrelas ★</th><th>8/8</th><th>Atividades</th><th>Relíquias</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
+      var dadosAtuais = null;
+      var senhaAtual = '';
+
+      function el(id) { return document.getElementById(id); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+      function render() {
+        if (!dadosAtuais) return;
+        var turmaSel = el('painel-filtro-turma').value;
+        var alunos = (dadosAtuais.alunos || []).filter(function (a) {
+          return turmaSel === 'TODAS' || a.turma === turmaSel;
+        });
+        var somaEst = 0, somaPerf = 0, somaRel = 0;
+        alunos.forEach(function (a) {
+          somaEst += Number(a.estrelas || 0);
+          somaPerf += Number(a.perfeitos || 0);
+          somaRel += Number(a.reliquias || 0);
+        });
+        el('painel-kpis').innerHTML =
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + alunos.length + '</div><div class="painel-kpi-lbl">Alunos registrados</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaEst.toLocaleString('pt-BR') + ' ★</div><div class="painel-kpi-lbl">Estrelas acumuladas</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaPerf + '</div><div class="painel-kpi-lbl">Desafios 8/8</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaRel + '</div><div class="painel-kpi-lbl">Relíquias descobertas</div></div>';
+
+        var tbAl = el('painel-tab-alunos').querySelector('tbody');
+        tbAl.innerHTML = alunos.length
+          ? alunos.map(function (a, i) {
+              return '<tr><td>' + (i + 1) + 'º</td><td><strong>' + esc(a.nome) + '</strong></td><td>' + esc(a.turma) + '</td><td>' + a.estrelas + ' ★</td><td>' + a.perfeitos + '</td><td>' + a.atividades + '</td><td>' + a.reliquias + '</td></tr>';
+            }).join('')
+          : '<tr><td colspan="7" style="color:var(--text-sec);">Nenhum aluno nesta seleção ainda.</td></tr>';
+
+        var ativs = dadosAtuais.atividades || [];
+        var tbAt = el('painel-tab-ativ').querySelector('tbody');
+        tbAt.innerHTML = ativs.length
+          ? ativs.map(function (at) {
+              var cor = at.mediaPct < 55 ? '#dc2626' : (at.mediaPct < 75 ? '#d97706' : '#16a34a');
+              return '<tr><td><code>' + esc(at.id) + '</code></td><td>' + at.alunos + '</td><td><span class="painel-barra"><span style="width:' + at.mediaPct + '%; background:' + cor + ';"></span></span><strong>' + at.mediaPct + '%</strong></td><td>' + at.perfeitos + '</td></tr>';
+            }).join('')
+          : '<tr><td colspan="4" style="color:var(--text-sec);">Nenhuma atividade sincronizada ainda.</td></tr>';
+
+        el('painel-atualizado').textContent = 'Última leitura: ' + new Date(dadosAtuais.geradoEm || Date.now()).toLocaleString('pt-BR');
+      }
+
+      function carregar(senha) {
+        var err = el('painel-login-erro');
+        err.textContent = 'Carregando…';
+        fetch(ENDPOINT + '?tipo=engajamento&chave=' + encodeURIComponent(senha))
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (!res || !res.ok) {
+              err.textContent = (res && res.erro) || 'Não foi possível carregar o painel.';
+              return;
+            }
+            senhaAtual = senha;
+            dadosAtuais = res;
+            err.textContent = '';
+            el('painel-login-box').style.display = 'none';
+            el('painel-conteudo').style.display = 'block';
+            render();
+          })
+          .catch(function () {
+            err.textContent = 'Erro de conexão com o Apps Script.';
+          });
+      }
+
+      function exportarCsv() {
+        if (!dadosAtuais) return;
+        var turmaSel = el('painel-filtro-turma').value;
+        var alunos = (dadosAtuais.alunos || []).filter(function (a) {
+          return turmaSel === 'TODAS' || a.turma === turmaSel;
+        });
+        var linhas = ['Codinome;Turma;Estrelas;Perfeitos_8_8;Atividades;Reliquias'];
+        alunos.forEach(function (a) {
+          linhas.push([a.nome, a.turma, a.estrelas, a.perfeitos, a.atividades, a.reliquias].join(';'));
+        });
+        var blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'cmat-engajamento-' + turmaSel.replace(/\s+/g, '') + '.csv';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      el('painel-entrar').addEventListener('click', function () {
+        var s = (el('painel-senha').value || '').trim();
+        if (!s) { el('painel-login-erro').textContent = 'Digite a senha.'; return; }
+        carregar(s);
+      });
+      el('painel-senha').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') el('painel-entrar').click();
+      });
+      el('painel-filtro-turma').addEventListener('change', render);
+      el('painel-recarregar').addEventListener('click', function () { if (senhaAtual) carregar(senhaAtual); });
+      el('painel-csv').addEventListener('click', exportarCsv);
+    })();
+  </script>
+</body>
+</html>
