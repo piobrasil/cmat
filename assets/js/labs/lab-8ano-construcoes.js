@@ -125,6 +125,12 @@
     var telDesc = document.getElementById('geo-tel-desc');
     var telProp = document.getElementById('geo-tel-prop');
     var camada = document.getElementById('camada-geo-dinamica');
+    var tools = window.CMAT_DEMO && window.CMAT_DEMO.tools;
+    var gTools = tools ? tools.camada(svg, 'cmat-tools-geo-const') : null;
+    var toggleTools = tools ? tools.criarToggle(document.getElementById('painel-lab-explorar'), desenhar, {
+      titulo: 'Régua, compasso e esquadro',
+      dicaInativo: 'Dica: ative para apoiar os instrumentos reais sobre cada passo da construção!'
+    }) : null;
 
     function desenhar() {
       var h = '';
@@ -253,6 +259,58 @@
       }
 
       camada.innerHTML = h;
+
+      if (gTools) {
+        while (gTools.firstChild) gTools.removeChild(gTools.firstChild);
+        if (toggleTools && toggleTools.isAtivo()) {
+          if (cena === 'mediatriz') {
+            var mCx = 220, mCy = 165, mHalf = compSeg / 2;
+            var mAx = mCx - mHalf, mBx = mCx + mHalf;
+            var mR = Math.round(compSeg * 0.68);
+            var mCm = (compSeg / 20).toFixed(1).replace('.', ',') + ' cm';
+            if (passo === 0) {
+              tools.regua(gTools, mAx, mCy, mBx, mCy, { side: 1, margin: 16, graduada: true, tickStep: 10, width: 20, label: mCm, opacity: 0.88 });
+              tools.lapis(gTools, mBx, mCy, { cor: '#0f172a', angleDeg: -42, opacity: 0.92 });
+            } else if (passo === 1) {
+              var tA = tools.arcTip(mAx, mCy, mR, 38);
+              tools.compasso(gTools, mAx, mCy, tA[0], tA[1], { cor: '#7c3aed', legLen: 92, opacity: 0.94 });
+            } else if (passo === 2) {
+              var tB = tools.arcTip(mBx, mCy, mR, 142);
+              tools.compasso(gTools, mBx, mCy, tB[0], tB[1], { cor: '#0284c7', legLen: 92, opacity: 0.94 });
+            } else {
+              tools.regua(gTools, mCx, 286, mCx, 30, { side: -1, margin: 8, graduada: false, width: 20, label: 'régua', opacity: 0.84 });
+              tools.lapis(gTools, mCx, 46, { cor: '#16a34a', angleDeg: -32, opacity: 0.92 });
+            }
+          } else if (cena === 'bissetriz') {
+            var bOx = 85, bOy = 245, bRad = anguloGraus * Math.PI / 180, bR1 = 110;
+            var bP2x = bOx + bR1 * Math.cos(bRad), bP2y = bOy - bR1 * Math.sin(bRad);
+            var bMid = bRad / 2;
+            var bDCross = bR1 * Math.cos(bMid) + Math.sqrt(Math.max(100, 95 * 95 - Math.pow(bR1 * Math.sin(bMid), 2)));
+            var bPx = bOx + bDCross * Math.cos(bMid), bPy = bOy - bDCross * Math.sin(bMid);
+            if (passo === 0) {
+              tools.transferidor(gTools, bOx, bOy, 72, 0, { opacity: 0.72 });
+            } else if (passo === 1) {
+              var tb1 = tools.arcTip(bOx, bOy, bR1, anguloGraus / 2);
+              tools.compasso(gTools, bOx, bOy, tb1[0], tb1[1], { cor: '#7c3aed', legLen: 88, opacity: 0.94 });
+            } else if (passo === 2) {
+              tools.compasso(gTools, bP2x, bP2y, bPx, bPy, { cor: '#0284c7', legLen: 86, opacity: 0.94 });
+            } else {
+              var bEx = bOx + 255 * Math.cos(bMid), bEy = bOy - 255 * Math.sin(bMid);
+              tools.regua(gTools, bOx, bOy, bEx, bEy, { side: 1, margin: 14, graduada: false, width: 20, label: 'régua', opacity: 0.84 });
+              tools.lapis(gTools, bEx, bEy, { cor: '#16a34a', angleDeg: -38, opacity: 0.92 });
+            }
+          } else {
+            if (anguloGraus === 0) {
+              tools.regua(gTools, 88, 200, 88, 108, { side: -1, graduada: false, width: 16, margin: 10, opacity: 0.76 });
+              tools.esquadro(gTools, 88, 125, 0, { leg1: 92, leg2: 44, flip: -1, opacity: 0.78 });
+            } else if (anguloGraus === 90) {
+              tools.esquadro(gTools, 220, 185, 0, { leg1: 72, leg2: 64, flip: 1, opacity: 0.76 });
+            } else {
+              tools.transferidor(gTools, 220, 185, 76, 0, { opacity: 0.68 });
+            }
+          }
+        }
+      }
     }
 
     function atualizarControlesCena() {

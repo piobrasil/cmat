@@ -308,13 +308,75 @@
       background: var(--blue-soft);
     }
 
+    .btn-mini.ativo {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .btn-instrumentos {
+      appearance: none;
+      border: 1.5px solid #6366f1;
+      background: #eef2ff;
+      color: #4338ca;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-instrumentos.ativo {
+      background: #4f46e5;
+      border-color: #4338ca;
+      color: #ffffff;
+    }
+
+    .geo-status-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.44;
+      color: var(--text-sec);
+    }
+
+    .geo-status-box strong {
+      color: var(--text-main);
+    }
+
+    .passo-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pit-kpi {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-family: var(--font-math);
+    }
+
     @media (max-width: 960px) {
       .arq-fluxo { grid-template-columns: 1fr; }
       .arq-seta { transform: rotate(90deg); }
     }
   </style>
 </head>
-<body class="modo-palco-limpo" data-timer-segundos="720">
+<body class="modo-palco-limpo" data-timer-segundos="900">
   <div class="pitch-progress-bar"><div class="pitch-progress-fill" id="pitch-progress-fill"></div></div>
 
   <header class="pitch-topbar">
@@ -331,7 +393,7 @@
     <div class="pitch-top-actions">
       <a class="pitch-btn-top" href="index.html">← Hub</a>
       <button type="button" class="pitch-btn-top" id="btn-timer" title="Cronômetro (T)">
-        <span aria-hidden="true">⏱</span> <span id="timer-texto">12:00</span>
+        <span aria-hidden="true">⏱</span> <span id="timer-texto">15:00</span>
       </button>
       <button type="button" class="pitch-btn-top" id="btn-roteiro" title="Roteiro de fala (N)">Roteiro (N)</button>
       <button type="button" class="pitch-btn-top" id="btn-tela-cheia" title="Tela cheia (F)">Tela Cheia (F)</button>
@@ -360,7 +422,7 @@
             <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--blue);">Roteiro desta conversa</div>
             <div style="display:flex; flex-direction:column; gap:10px; font-size:0.95rem; color:var(--text-sec);">
               <div><strong style="color:var(--text-main);">1.</strong> As dores reais que todo mundo vive em sala</div>
-              <div><strong style="color:var(--text-main);">2.</strong> Um exemplo prático ao vivo (antes × depois)</div>
+              <div><strong style="color:var(--text-main);">2.</strong> Três exemplos práticos ao vivo (álgebra e geometria)</div>
               <div><strong style="color:var(--text-main);">3.</strong> Três jeitos leves de usar — sem complicação</div>
               <div><strong style="color:var(--text-main);">4.</strong> Como o molde se adapta a outras matérias</div>
               <div><strong style="color:var(--text-main);">5.</strong> Transparência total: onde entrou IA e onde entrou professor</div>
@@ -450,7 +512,7 @@
     <!-- SLIDE 4: DEMO AO VIVO (ANTES × DEPOIS) -->
     <section class="slide tema-colegas" data-tempo="1:45">
       <div class="slide-inner">
-        <span class="kicker">03 • Exemplo prático</span>
+        <span class="kicker">03 • Exemplo prático 1 de 3 — Álgebra</span>
         <h2 class="slide-titulo">Menos fala para descrever, <span class="destaque">mais tempo para pensar junto</span></h2>
 
         <div class="comparativo-topo">
@@ -499,10 +561,113 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: 3 MODOS DE USAR -->
+    <!-- SLIDE 5: DEMO AO VIVO — RÉGUA E COMPASSO (8º ANO MÓD. 1 E 2) -->
+    <section class="slide tema-colegas" data-tempo="1:50">
+      <div class="slide-inner">
+        <span class="kicker">04 • Exemplo prático 2 de 3 — Geometria com régua e compasso</span>
+        <h2 class="slide-titulo">Construção geométrica <span class="destaque">passo a passo, sem rabisco</span></h2>
+
+        <div class="lab-box">
+          <div class="lab-canvas-wrap">
+            <svg id="svg-col-construcoes" viewBox="0 0 440 320" role="img" aria-label="Mesa interativa de régua e compasso">
+              <rect x="0" y="0" width="440" height="320" rx="10" fill="#ffffff" />
+              <g id="camada-col-geo"></g>
+              <g id="camada-col-geo-tools"></g>
+              <text x="430" y="311" text-anchor="end" font-size="9.5" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Prof. Pedro Ivo Brasil</text>
+            </svg>
+          </div>
+
+          <div class="lab-controles">
+            <div class="preset-mini" role="tablist" aria-label="Escolha a construção geométrica">
+              <button type="button" class="btn-mini btn-col-cena ativo" data-cena="mediatriz">Mediatriz</button>
+              <button type="button" class="btn-mini btn-col-cena" data-cena="bissetriz">Bissetriz</button>
+              <button type="button" class="btn-mini btn-col-cena" data-cena="retas">Retas coplanares</button>
+            </div>
+
+            <button type="button" class="btn-instrumentos ativo" id="btn-col-tools" aria-pressed="true">
+              <span>Instrumentos (régua, compasso e esquadro): LIGADOS</span>
+            </button>
+
+            <div class="controle-linha" id="wrap-col-passo">
+              <label for="rng-col-passo"><span>Etapa da construção</span><span id="val-col-passo">Passo 3 / 3</span></label>
+              <input type="range" id="rng-col-passo" min="0" max="3" step="1" value="3" />
+              <div class="passo-btns">
+                <button type="button" class="btn-mini" id="btn-col-passo-ant">← Passo anterior</button>
+                <button type="button" class="btn-mini" id="btn-col-passo-prox">Próximo passo →</button>
+              </div>
+            </div>
+
+            <div class="controle-linha">
+              <label for="rng-col-param"><span id="lbl-col-param">Comprimento do segmento AB</span><span id="val-col-param">9,0 cm</span></label>
+              <input type="range" id="rng-col-param" min="100" max="260" step="20" value="180" />
+            </div>
+
+            <div class="geo-status-box">
+              <div id="col-geo-titulo" style="font-weight:800; color:var(--text-main); margin-bottom:3px;"></div>
+              <div id="col-geo-desc"></div>
+              <div id="col-geo-prop" style="margin-top:5px; font-size:0.8rem; color:var(--blue);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:50):</strong> Um dos maiores "momentos uau" em sala de aula — construído a partir dos Módulos 1 e 2 do 8º Ano.</p>
+        <p><strong>Dica:</strong> Comece no Passo 0 e clique em "Próximo passo →" até o Passo 3 com os instrumentos ligados. Depois troque para <strong>Bissetriz</strong> e altere a abertura do ângulo ao vivo.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DEMO AO VIVO — BANCADA PITAGÓRICA -->
+    <section class="slide tema-colegas" data-tempo="1:20">
+      <div class="slide-inner">
+        <span class="kicker">05 • Exemplo prático 3 de 3 — Área &amp; teorema</span>
+        <h2 class="slide-titulo">Do "decore a fórmula" para a <span class="destaque">área visível de longe</span></h2>
+
+        <div class="lab-box">
+          <div class="lab-canvas-wrap">
+            <svg id="svg-col-pitagoras" viewBox="0 0 440 320" role="img" aria-label="Demonstração visual do Teorema de Pitágoras">
+              <rect x="0" y="0" width="440" height="320" rx="10" fill="#ffffff" />
+              <g id="camada-col-pit"></g>
+              <text x="430" y="311" text-anchor="end" font-size="9.5" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Prof. Pedro Ivo Brasil</text>
+            </svg>
+          </div>
+
+          <div class="lab-controles">
+            <div class="pit-kpi" id="col-pit-eq">3² + 4² = 9 + 16 = 25</div>
+
+            <div class="controle-linha">
+              <label for="rng-col-pit-b"><span>Cateto b (base)</span><span id="val-col-pit-b">3 u</span></label>
+              <input type="range" id="rng-col-pit-b" min="2" max="12" step="1" value="3" />
+            </div>
+
+            <div class="controle-linha">
+              <label for="rng-col-pit-c"><span>Cateto c (altura)</span><span id="val-col-pit-c">4 u</span></label>
+              <input type="range" id="rng-col-pit-c" min="2" max="12" step="1" value="4" />
+            </div>
+
+            <div class="preset-mini" aria-label="Ternos pitagóricos famosos">
+              <button type="button" class="btn-mini btn-col-pit" data-b="3" data-c="4">3–4–5</button>
+              <button type="button" class="btn-mini btn-col-pit" data-b="6" data-c="8">6–8–10</button>
+              <button type="button" class="btn-mini btn-col-pit" data-b="5" data-c="12">5–12–13</button>
+              <button type="button" class="btn-mini btn-col-pit" data-b="8" data-c="15">8–15–17</button>
+            </div>
+
+            <div class="geo-status-box">
+              <div id="col-pit-hip"></div>
+              <div id="col-pit-terno" style="margin-top:4px; font-size:0.81rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (1:20):</strong> Mesmo colegas que não são de Matemática entendem visualmente na hora que a área dos dois quadrados menores soma a área do quadrado maior.</p>
+        <p><strong>Dica:</strong> Teste 3–4–5, depois arraste um cateto em 1 unidade para mostrar a raiz irracional aparecendo em tempo real.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 3 MODOS DE USAR -->
     <section class="slide tema-colegas" data-tempo="1:00">
       <div class="slide-inner">
-        <span class="kicker">04 • Baixa barreira de entrada</span>
+        <span class="kicker">06 • Baixa barreira de entrada</span>
         <h2 class="slide-titulo">Três jeitos de usar — <span class="destaque">você escolhe até onde faz sentido</span></h2>
         <p class="slide-sub">Ninguém precisa adotar "um pacote inteiro". Dá para usar só uma fatia pequena na sua aula.</p>
 
@@ -538,7 +703,7 @@
     <!-- SLIDE 6: ARQUITETURA DESACOPLÁVEL -->
     <section class="slide tema-colegas" data-tempo="1:15">
       <div class="slide-inner">
-        <span class="kicker">05 • O pulo do gato técnico (simples de entender)</span>
+        <span class="kicker">07 • O pulo do gato técnico (simples de entender)</span>
         <h2 class="slide-titulo">O motor é um só. <span class="destaque">O conteúdo é desacoplável.</span></h2>
         <p class="slide-sub">Em vez de "um site amarrado a um único livro ou matéria", a estrutura separa <strong>quem exibe</strong> do <strong>que é ensinado</strong>.</p>
 
@@ -580,7 +745,7 @@
     <!-- SLIDE 7: TRANSPARÊNCIA — IA + PROFESSOR -->
     <section class="slide tema-colegas" data-tempo="1:15">
       <div class="slide-inner">
-        <span class="kicker">06 • Transparência total</span>
+        <span class="kicker">08 • Transparência total</span>
         <h2 class="slide-titulo">Vamos falar claro: <span class="destaque">onde entrou IA — e onde entrou professor</span></h2>
         <p class="slide-sub">Sim, usei inteligência artificial como ferramenta de apoio no desenvolvimento. E o motivo de funcionar de verdade está justamente na divisão de papéis.</p>
 
@@ -618,7 +783,7 @@
     <!-- SLIDE 8: APRENDIZADOS REAIS (HUMILDADE + SOLIDEZ) -->
     <section class="slide tema-colegas" data-tempo="1:00">
       <div class="slide-inner">
-        <span class="kicker">07 • Sem maquiagem</span>
+        <span class="kicker">09 • Sem maquiagem</span>
         <h2 class="slide-titulo">O que já aprendemos <span class="destaque">testando na prática</span></h2>
         <p class="slide-sub">Um projeto vivo tem acertos, ajustes e coisas que só aparecem quando vai para o projetor de verdade.</p>
 
@@ -661,7 +826,7 @@
     <!-- SLIDE 9: IMAGINA FORA DA MATEMÁTICA -->
     <section class="slide tema-colegas" data-tempo="0:55">
       <div class="slide-inner">
-        <span class="kicker">08 • E se não fosse só Matemática?</span>
+        <span class="kicker">10 • E se não fosse só Matemática?</span>
         <h2 class="slide-titulo">O mesmo molde conversa com <span class="destaque">qualquer disciplina</span></h2>
         <p class="slide-sub">Cada área tem um conceito abstrato que fica muito mais claro quando o aluno pode mexer, comparar ou testar.</p>
 
@@ -699,7 +864,7 @@
     <!-- SLIDE 10: FECHO — PORTA ABERTA (3 NÍVEIS) -->
     <section class="slide tema-colegas" data-tempo="1:00">
       <div class="slide-inner">
-        <span class="kicker">09 • Sem pressão, porta aberta</span>
+        <span class="kicker">11 • Sem pressão, porta aberta</span>
         <h2 class="slide-titulo">Se algo aqui fez sentido, <span class="destaque">existem 3 jeitos bem simples de continuar</span></h2>
         <p class="slide-sub">Nenhum exige compromisso longo. Escolha o tamanho da conversa que combina com a sua rotina agora.</p>
 
@@ -751,13 +916,14 @@
     <div class="pitch-nav-controles">
       <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
       <div class="pitch-dots" id="pitch-dots"></div>
-      <span class="pitch-contador" id="pitch-contador">1 / 10</span>
+      <span class="pitch-contador" id="pitch-contador">1 / 12</span>
       <button type="button" class="btn-nav" id="btn-slide-prox">Próximo →</button>
     </div>
   </footer>
 
   <canvas id="pitch-confetti-canvas"></canvas>
 
+  <script src="../assets/js/cmat-demo-engine.js"></script>
   <script src="pitch-core.js"></script>
   <script>
     (function () {
@@ -903,6 +1069,381 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ativar(); }
         });
       });
+
+      /* ==================== MESA DE RÉGUA E COMPASSO (SLIDE 5 — 8º ANO MÓD. 1–2) ==================== */
+      var camadaGeo = document.getElementById('camada-col-geo');
+      var gGeoTools = document.getElementById('camada-col-geo-tools');
+      var rngGeoPasso = document.getElementById('rng-col-passo');
+      var valGeoPasso = document.getElementById('val-col-passo');
+      var rngGeoParam = document.getElementById('rng-col-param');
+      var valGeoParam = document.getElementById('val-col-param');
+      var lblGeoParam = document.getElementById('lbl-col-param');
+      var wrapGeoPasso = document.getElementById('wrap-col-passo');
+      var btnGeoAnt = document.getElementById('btn-col-passo-ant');
+      var btnGeoProx = document.getElementById('btn-col-passo-prox');
+      var btnGeoTools = document.getElementById('btn-col-tools');
+      var geoTitulo = document.getElementById('col-geo-titulo');
+      var geoDesc = document.getElementById('col-geo-desc');
+      var geoProp = document.getElementById('col-geo-prop');
+      var btnsGeoCena = document.querySelectorAll('.btn-col-cena');
+      var geoTools = (window.CMAT_DEMO && window.CMAT_DEMO.tools) ? window.CMAT_DEMO.tools : null;
+
+      var geoCena = 'mediatriz';
+      var geoPasso = 3;
+      var geoAngulo = 64;
+      var geoCompSeg = 180;
+      var geoMostrarTools = true;
+
+      function desenharGeo() {
+        if (!camadaGeo) return;
+        var h = '';
+        for (var gx = 20; gx <= 420; gx += 20) {
+          h += '<line x1="' + gx + '" y1="16" x2="' + gx + '" y2="296" stroke="#e2e8f0" stroke-width="0.8"/>';
+        }
+        for (var gy = 16; gy <= 296; gy += 20) {
+          h += '<line x1="20" y1="' + gy + '" x2="420" y2="' + gy + '" stroke="#e2e8f0" stroke-width="0.8"/>';
+        }
+
+        if (geoCena === 'mediatriz') {
+          var cx = 220, cy = 160;
+          var half = geoCompSeg / 2;
+          var ax = cx - half, bx = cx + half;
+          var r = Math.round(geoCompSeg * 0.68);
+          var dy = Math.sqrt(Math.max(100, r * r - half * half));
+
+          h += '<line x1="' + ax + '" y1="' + cy + '" x2="' + bx + '" y2="' + cy + '" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>';
+          h += '<circle cx="' + ax + '" cy="' + cy + '" r="4.5" fill="#2563eb"/><text x="' + (ax - 14) + '" y="' + (cy + 5) + '" font-size="13" font-weight="800" fill="#1e3a8a">A</text>';
+          h += '<circle cx="' + bx + '" cy="' + cy + '" r="4.5" fill="#2563eb"/><text x="' + (bx + 8) + '" y="' + (cy + 5) + '" font-size="13" font-weight="800" fill="#1e3a8a">B</text>';
+
+          if (geoPasso >= 1) {
+            h += '<circle cx="' + ax + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85"/>';
+          }
+          if (geoPasso >= 2) {
+            h += '<circle cx="' + bx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85"/>';
+            h += '<circle cx="' + cx + '" cy="' + (cy - dy).toFixed(1) + '" r="4" fill="#dc2626"/>';
+            h += '<circle cx="' + cx + '" cy="' + (cy + dy).toFixed(1) + '" r="4" fill="#dc2626"/>';
+            h += '<text x="' + (cx + 8) + '" y="' + (cy - dy + 4).toFixed(1) + '" font-size="12" font-weight="700" fill="#dc2626">P</text>';
+            h += '<text x="' + (cx + 8) + '" y="' + (cy + dy + 4).toFixed(1) + '" font-size="12" font-weight="700" fill="#dc2626">Q</text>';
+          }
+          if (geoPasso >= 3) {
+            h += '<line x1="' + cx + '" y1="26" x2="' + cx + '" y2="292" stroke="#16a34a" stroke-width="2.6"/>';
+            h += '<rect x="' + cx + '" y="' + (cy - 12) + '" width="12" height="12" fill="none" stroke="#16a34a" stroke-width="1.8"/>';
+            h += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#16a34a"/>';
+            h += '<text x="' + (cx + 16) + '" y="' + (cy + 16) + '" font-size="12" font-weight="800" fill="#15803d">M (Ponto médio)</text>';
+            h += '<text x="' + (cx + 8) + '" y="40" font-size="12" font-weight="800" fill="#15803d">m (mediatriz)</text>';
+          }
+
+          var cmTot = (geoCompSeg / 20).toFixed(1).replace('.', ',');
+          var cmMet = (geoCompSeg / 40).toFixed(1).replace('.', ',');
+          if (geoTitulo) geoTitulo.textContent = 'Construção da Mediatriz (Passo ' + geoPasso + ' de 3)';
+          var dMed = [
+            'Segmento AB de ' + cmTot + ' cm pronto sobre a malha.',
+            'Passo 1: Compasso em A com abertura maior que a metade de AB.',
+            'Passo 2: Mesma abertura em B — os arcos se cruzam em P e Q.',
+            'Passo 3: Reta PQ é a mediatriz m: 90° com AB e AM = MB = ' + cmMet + ' cm.'
+          ];
+          if (geoDesc) geoDesc.textContent = dMed[geoPasso];
+          if (geoProp) geoProp.innerHTML = '<strong>Propriedade:</strong> todo ponto da mediatriz é equidistante de A e B (PA = PB).';
+        } else if (geoCena === 'bissetriz') {
+          var ox = 85, oy = 240, len = 270;
+          var rad = geoAngulo * Math.PI / 180;
+          var x2 = ox + len * Math.cos(rad), y2 = oy - len * Math.sin(rad);
+          var r1 = 110;
+          var p1x = ox + r1, p1y = oy;
+          var p2x = ox + r1 * Math.cos(rad), p2y = oy - r1 * Math.sin(rad);
+
+          h += '<line x1="' + ox + '" y1="' + oy + '" x2="' + (ox + len) + '" y2="' + oy + '" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>';
+          h += '<line x1="' + ox + '" y1="' + oy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>';
+          h += '<circle cx="' + ox + '" cy="' + oy + '" r="4.5" fill="#2563eb"/><text x="' + (ox - 16) + '" y="' + (oy + 5) + '" font-size="13" font-weight="800" fill="#1e3a8a">O</text>';
+
+          if (geoPasso >= 1) {
+            h += '<path d="M ' + p1x + ' ' + p1y + ' A ' + r1 + ' ' + r1 + ' 0 0 0 ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1) + '" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 3"/>';
+            h += '<circle cx="' + p1x + '" cy="' + p1y + '" r="3.8" fill="#7c3aed"/>';
+            h += '<circle cx="' + p2x.toFixed(1) + '" cy="' + p2y.toFixed(1) + '" r="3.8" fill="#7c3aed"/>';
+          }
+          var midRad = rad / 2;
+          var dCross = r1 * Math.cos(midRad) + Math.sqrt(Math.max(100, 95 * 95 - Math.pow(r1 * Math.sin(midRad), 2)));
+          var px = ox + dCross * Math.cos(midRad), py = oy - dCross * Math.sin(midRad);
+          if (geoPasso >= 2) {
+            h += '<circle cx="' + p1x + '" cy="' + p1y + '" r="95" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.75"/>';
+            h += '<circle cx="' + p2x.toFixed(1) + '" cy="' + p2y.toFixed(1) + '" r="95" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.75"/>';
+            h += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.2" fill="#dc2626"/>';
+            h += '<text x="' + (px + 8).toFixed(1) + '" y="' + (py + 4).toFixed(1) + '" font-size="12" font-weight="800" fill="#dc2626">P</text>';
+          }
+          var metade = (geoAngulo / 2).toFixed(1).replace('.', ',');
+          if (geoPasso >= 3) {
+            var bxEnd = ox + 260 * Math.cos(midRad), byEnd = oy - 260 * Math.sin(midRad);
+            h += '<line x1="' + ox + '" y1="' + oy + '" x2="' + bxEnd.toFixed(1) + '" y2="' + byEnd.toFixed(1) + '" stroke="#16a34a" stroke-width="2.6"/>';
+            h += '<text x="' + (bxEnd - 10).toFixed(1) + '" y="' + (byEnd - 8).toFixed(1) + '" font-size="12" font-weight="800" fill="#15803d">Bissetriz (' + metade + '°)</text>';
+          }
+
+          if (geoTitulo) geoTitulo.textContent = 'Construção da Bissetriz — ' + geoAngulo + '° (Passo ' + geoPasso + ' de 3)';
+          var dBis = [
+            'Ângulo AÔB de abertura ' + geoAngulo + '° pronto sobre a malha.',
+            'Passo 1: Compasso em O traçando um arco que corta os dois lados.',
+            'Passo 2: Mesma abertura nos dois cortes para determinar o ponto P.',
+            'Passo 3: Semirreta OP divide AÔB em dois ângulos congruentes de ' + metade + '°.'
+          ];
+          if (geoDesc) geoDesc.textContent = dBis[geoPasso];
+          if (geoProp) geoProp.innerHTML = '<strong>Relação:</strong> m(AÔP) = m(PÔB) = ' + metade + '°.';
+        } else {
+          var yBase = 182;
+          h += '<line x1="40" y1="' + yBase + '" x2="400" y2="' + yBase + '" stroke="#2563eb" stroke-width="3"/>';
+          h += '<text x="392" y="' + (yBase - 10) + '" font-size="13" font-weight="800" fill="#1d4ed8">r</text>';
+
+          if (geoAngulo === 0) {
+            h += '<line x1="40" y1="122" x2="400" y2="122" stroke="#16a34a" stroke-width="3"/>';
+            h += '<text x="392" y="112" font-size="13" font-weight="800" fill="#15803d">s</text>';
+            if (geoTitulo) geoTitulo.textContent = 'Retas Paralelas Distintas (r // s)';
+            if (geoDesc) geoDesc.textContent = 'Mesmo plano e distância constante — nunca se cruzam (r ∩ s = ∅).';
+            if (geoProp) geoProp.innerHTML = '<strong>Ângulo entre elas:</strong> 0° (mesma direção).';
+          } else if (geoAngulo === 90) {
+            h += '<line x1="220" y1="40" x2="220" y2="282" stroke="#dc2626" stroke-width="3"/>';
+            h += '<rect x="220" y="' + (yBase - 14) + '" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="2"/>';
+            h += '<circle cx="220" cy="' + yBase + '" r="4.5" fill="#0f172a"/>';
+            h += '<text x="230" y="54" font-size="13" font-weight="800" fill="#dc2626">s</text>';
+            if (geoTitulo) geoTitulo.textContent = 'Retas Concorrentes Perpendiculares (r ⊥ s)';
+            if (geoDesc) geoDesc.textContent = 'Cruzam-se em um único ponto formando quatro ângulos retos de 90°.';
+            if (geoProp) geoProp.innerHTML = '<strong>Interseção:</strong> 1 ponto • <strong>Ângulo:</strong> 90°.';
+          } else {
+            var radR = geoAngulo * Math.PI / 180;
+            var dx = 155 * Math.cos(radR), dy2 = 155 * Math.sin(radR);
+            h += '<line x1="' + (220 - dx).toFixed(1) + '" y1="' + (yBase + dy2).toFixed(1) + '" x2="' + (220 + dx).toFixed(1) + '" y2="' + (yBase - dy2).toFixed(1) + '" stroke="#7c3aed" stroke-width="3"/>';
+            h += '<circle cx="220" cy="' + yBase + '" r="4.5" fill="#0f172a"/>';
+            h += '<text x="' + (220 + dx - 8).toFixed(1) + '" y="' + (yBase - dy2 - 8).toFixed(1) + '" font-size="13" font-weight="800" fill="#6d28d9">s</text>';
+            if (geoTitulo) geoTitulo.textContent = 'Retas Concorrentes Oblíquas (' + geoAngulo + '°)';
+            if (geoDesc) geoDesc.textContent = 'Formam dois ângulos agudos (' + Math.min(geoAngulo, 180 - geoAngulo) + '°) e dois obtusos (' + Math.max(geoAngulo, 180 - geoAngulo) + '°).';
+            if (geoProp) geoProp.innerHTML = '<strong>Suplementar:</strong> ' + (180 - geoAngulo) + '°.';
+          }
+        }
+        camadaGeo.innerHTML = h;
+
+        if (gGeoTools) {
+          while (gGeoTools.firstChild) gGeoTools.removeChild(gGeoTools.firstChild);
+          if (geoTools && geoMostrarTools) {
+            if (geoCena === 'mediatriz') {
+              var mCx = 220, mCy = 160, mHalf = geoCompSeg / 2;
+              var mAx = mCx - mHalf, mBx = mCx + mHalf;
+              var mR = Math.round(geoCompSeg * 0.68);
+              var mCm = (geoCompSeg / 20).toFixed(1).replace('.', ',') + ' cm';
+              if (geoPasso === 0) {
+                geoTools.regua(gGeoTools, mAx, mCy, mBx, mCy, { side: 1, margin: 16, graduada: true, tickStep: 10, width: 20, label: mCm, opacity: 0.9 });
+                geoTools.lapis(gGeoTools, mBx, mCy, { cor: '#0f172a', angleDeg: -42, opacity: 0.94 });
+              } else if (geoPasso === 1) {
+                var tA = geoTools.arcTip(mAx, mCy, mR, 38);
+                geoTools.compasso(gGeoTools, mAx, mCy, tA[0], tA[1], { cor: '#7c3aed', legLen: 92, opacity: 0.95 });
+              } else if (geoPasso === 2) {
+                var tB = geoTools.arcTip(mBx, mCy, mR, 142);
+                geoTools.compasso(gGeoTools, mBx, mCy, tB[0], tB[1], { cor: '#0284c7', legLen: 92, opacity: 0.95 });
+              } else {
+                geoTools.regua(gGeoTools, mCx, 282, mCx, 28, { side: -1, margin: 8, graduada: false, width: 20, label: 'régua', opacity: 0.85 });
+                geoTools.lapis(gGeoTools, mCx, 44, { cor: '#16a34a', angleDeg: -32, opacity: 0.94 });
+              }
+            } else if (geoCena === 'bissetriz') {
+              var bOx = 85, bOy = 240, bRad = geoAngulo * Math.PI / 180, bR1 = 110;
+              var bP2x = bOx + bR1 * Math.cos(bRad), bP2y = bOy - bR1 * Math.sin(bRad);
+              var bMid = bRad / 2;
+              var bDCross = bR1 * Math.cos(bMid) + Math.sqrt(Math.max(100, 95 * 95 - Math.pow(bR1 * Math.sin(bMid), 2)));
+              var bPx = bOx + bDCross * Math.cos(bMid), bPy = bOy - bDCross * Math.sin(bMid);
+              if (geoPasso === 0) {
+                geoTools.transferidor(gGeoTools, bOx, bOy, 72, 0, { opacity: 0.74 });
+              } else if (geoPasso === 1) {
+                var tb1 = geoTools.arcTip(bOx, bOy, bR1, geoAngulo / 2);
+                geoTools.compasso(gGeoTools, bOx, bOy, tb1[0], tb1[1], { cor: '#7c3aed', legLen: 88, opacity: 0.95 });
+              } else if (geoPasso === 2) {
+                geoTools.compasso(gGeoTools, bP2x, bP2y, bPx, bPy, { cor: '#0284c7', legLen: 86, opacity: 0.95 });
+              } else {
+                var bEx = bOx + 255 * Math.cos(bMid), bEy = bOy - 255 * Math.sin(bMid);
+                geoTools.regua(gGeoTools, bOx, bOy, bEx, bEy, { side: 1, margin: 14, graduada: false, width: 20, label: 'régua', opacity: 0.85 });
+                geoTools.lapis(gGeoTools, bEx, bEy, { cor: '#16a34a', angleDeg: -38, opacity: 0.94 });
+              }
+            } else {
+              if (geoAngulo === 0) {
+                geoTools.regua(gGeoTools, 88, 198, 88, 104, { side: -1, graduada: false, width: 16, margin: 10, opacity: 0.78 });
+                geoTools.esquadro(gGeoTools, 88, 122, 0, { leg1: 92, leg2: 44, flip: -1, opacity: 0.8 });
+              } else if (geoAngulo === 90) {
+                geoTools.esquadro(gGeoTools, 220, 182, 0, { leg1: 72, leg2: 64, flip: 1, opacity: 0.78 });
+              } else {
+                geoTools.transferidor(gGeoTools, 220, 182, 76, 0, { opacity: 0.7 });
+              }
+            }
+          }
+        }
+      }
+
+      function atualizarControlesGeo() {
+        if (!rngGeoParam || !lblGeoParam || !valGeoParam || !wrapGeoPasso) return;
+        if (geoCena === 'mediatriz') {
+          wrapGeoPasso.style.display = 'flex';
+          lblGeoParam.textContent = 'Comprimento do segmento AB';
+          rngGeoParam.min = '100'; rngGeoParam.max = '260'; rngGeoParam.step = '20';
+          rngGeoParam.value = String(geoCompSeg);
+          valGeoParam.textContent = (geoCompSeg / 20).toFixed(1).replace('.', ',') + ' cm';
+        } else if (geoCena === 'bissetriz') {
+          wrapGeoPasso.style.display = 'flex';
+          lblGeoParam.textContent = 'Abertura do ângulo AÔB';
+          rngGeoParam.min = '24'; rngGeoParam.max = '120'; rngGeoParam.step = '4';
+          if (geoAngulo < 24 || geoAngulo > 120) geoAngulo = 64;
+          rngGeoParam.value = String(geoAngulo);
+          valGeoParam.textContent = geoAngulo + '°';
+        } else {
+          wrapGeoPasso.style.display = 'none';
+          lblGeoParam.textContent = 'Inclinação da reta s (0° = paralelas, 90° = perpendiculares)';
+          rngGeoParam.min = '0'; rngGeoParam.max = '135'; rngGeoParam.step = '15';
+          geoAngulo = Math.round(geoAngulo / 15) * 15;
+          rngGeoParam.value = String(geoAngulo);
+          valGeoParam.textContent = geoAngulo + '°';
+        }
+        if (valGeoPasso) valGeoPasso.textContent = 'Passo ' + geoPasso + ' / 3';
+        if (rngGeoPasso) rngGeoPasso.value = String(geoPasso);
+        desenharGeo();
+      }
+
+      btnsGeoCena.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btnsGeoCena.forEach(function (b) { b.classList.remove('ativo'); });
+          btn.classList.add('ativo');
+          geoCena = btn.getAttribute('data-cena');
+          atualizarControlesGeo();
+        });
+      });
+
+      if (rngGeoPasso) {
+        rngGeoPasso.addEventListener('input', function () {
+          geoPasso = parseInt(rngGeoPasso.value, 10);
+          if (valGeoPasso) valGeoPasso.textContent = 'Passo ' + geoPasso + ' / 3';
+          desenharGeo();
+        });
+      }
+      if (btnGeoAnt) {
+        btnGeoAnt.addEventListener('click', function () {
+          geoPasso = Math.max(0, geoPasso - 1);
+          if (rngGeoPasso) rngGeoPasso.value = String(geoPasso);
+          if (valGeoPasso) valGeoPasso.textContent = 'Passo ' + geoPasso + ' / 3';
+          desenharGeo();
+        });
+      }
+      if (btnGeoProx) {
+        btnGeoProx.addEventListener('click', function () {
+          geoPasso = Math.min(3, geoPasso + 1);
+          if (rngGeoPasso) rngGeoPasso.value = String(geoPasso);
+          if (valGeoPasso) valGeoPasso.textContent = 'Passo ' + geoPasso + ' / 3';
+          desenharGeo();
+        });
+      }
+      if (rngGeoParam) {
+        rngGeoParam.addEventListener('input', function () {
+          var v = parseInt(rngGeoParam.value, 10);
+          if (geoCena === 'mediatriz') {
+            geoCompSeg = v;
+            if (valGeoParam) valGeoParam.textContent = (geoCompSeg / 20).toFixed(1).replace('.', ',') + ' cm';
+          } else {
+            geoAngulo = v;
+            if (valGeoParam) valGeoParam.textContent = geoAngulo + '°';
+          }
+          desenharGeo();
+        });
+      }
+      if (btnGeoTools) {
+        btnGeoTools.addEventListener('click', function () {
+          geoMostrarTools = !geoMostrarTools;
+          btnGeoTools.classList.toggle('ativo', geoMostrarTools);
+          btnGeoTools.setAttribute('aria-pressed', geoMostrarTools ? 'true' : 'false');
+          btnGeoTools.innerHTML = '<span>Instrumentos (régua, compasso e esquadro): ' + (geoMostrarTools ? 'LIGADOS' : 'DESLIGADOS') + '</span>';
+          desenharGeo();
+        });
+      }
+      atualizarControlesGeo();
+
+      /* ==================== BANCADA PITAGÓRICA (SLIDE 6) ==================== */
+      var camadaPit = document.getElementById('camada-col-pit');
+      var rngPitB = document.getElementById('rng-col-pit-b');
+      var rngPitC = document.getElementById('rng-col-pit-c');
+      var valPitB = document.getElementById('val-col-pit-b');
+      var valPitC = document.getElementById('val-col-pit-c');
+      var pitEq = document.getElementById('col-pit-eq');
+      var pitHip = document.getElementById('col-pit-hip');
+      var pitTerno = document.getElementById('col-pit-terno');
+
+      function desenharPit() {
+        if (!camadaPit || !rngPitB || !rngPitC) return;
+        var b = parseInt(rngPitB.value, 10);
+        var c = parseInt(rngPitC.value, 10);
+        var b2 = b * b, c2 = c * c;
+        var a2 = b2 + c2;
+        var a = Math.sqrt(a2);
+        var inteiro = Math.abs(a - Math.round(a)) < 1e-9;
+
+        if (valPitB) valPitB.textContent = b + ' u';
+        if (valPitC) valPitC.textContent = c + ' u';
+        if (pitEq) pitEq.innerHTML = b + '<sup>2</sup> + ' + c + '<sup>2</sup> = ' + b2 + ' + ' + c2 + ' = ' + a2;
+        if (pitHip) {
+          pitHip.innerHTML = '<strong>Hipotenusa (a):</strong> ' + (inteiro
+            ? ('√' + a2 + ' = <strong style="color:#15803d;">' + Math.round(a) + ' u</strong>')
+            : ('√' + a2 + ' ≈ <strong style="color:#6d28d9;">' + a.toFixed(2).replace('.', ',') + ' u</strong>'));
+        }
+        if (pitTerno) {
+          pitTerno.textContent = inteiro
+            ? ('Terno pitagórico exato: (' + b + ', ' + c + ', ' + Math.round(a) + ').')
+            : ('Hipotenusa irracional (√' + a2 + ') — útil para discutir aproximações e raízes.');
+        }
+
+        // Escala automática garantindo que os 3 quadrados caibam com folga em 440x320
+        var soma = b + c;
+        var esc = Math.min(20, 260 / (soma + 1.5), 250 / (soma + 1.5));
+        var bw = b * esc, ch = c * esc;
+        var minX = -ch, maxX = bw + ch;
+        var minY = -(ch + bw), maxY = bw;
+        var shapeW = maxX - minX, shapeH = maxY - minY;
+        var ox = (440 - shapeW) / 2 - minX;
+        var oy = (292 - shapeH) / 2 - minY + 6;
+        var bx = ox + bw, by = oy;
+        var cx = ox, cy = oy - ch;
+
+        var h = '';
+        for (var gx = 20; gx <= 420; gx += 20) {
+          h += '<line x1="' + gx + '" y1="16" x2="' + gx + '" y2="296" stroke="#e2e8f0" stroke-width="0.8"/>';
+        }
+        for (var gy = 16; gy <= 296; gy += 20) {
+          h += '<line x1="20" y1="' + gy + '" x2="420" y2="' + gy + '" stroke="#e2e8f0" stroke-width="0.8"/>';
+        }
+
+        // Quadrado b² (embaixo)
+        h += '<rect x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bw.toFixed(1) + '" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" opacity="0.88"/>';
+        h += '<text x="' + (ox + bw / 2).toFixed(1) + '" y="' + (oy + bw / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">b²=' + b2 + '</text>';
+
+        // Quadrado c² (à esquerda)
+        h += '<rect x="' + (ox - ch).toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + ch.toFixed(1) + '" height="' + ch.toFixed(1) + '" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" opacity="0.88"/>';
+        h += '<text x="' + (ox - ch / 2).toFixed(1) + '" y="' + (cy + ch / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">c²=' + c2 + '</text>';
+
+        // Quadrado a² sobre a hipotenusa
+        var vx = bx - cx, vy = oy - cy;
+        var nx = vy, ny = -vx;
+        var p1 = cx.toFixed(1) + ',' + cy.toFixed(1);
+        var p2 = bx.toFixed(1) + ',' + by.toFixed(1);
+        var p3 = (bx + nx).toFixed(1) + ',' + (by + ny).toFixed(1);
+        var p4 = (cx + nx).toFixed(1) + ',' + (cy + ny).toFixed(1);
+        var mxA = (cx + bx + nx) / 2, myA = (cy + by + ny) / 2;
+        h += '<polygon points="' + p1 + ' ' + p2 + ' ' + p3 + ' ' + p4 + '" fill="#dcfce7" stroke="#16a34a" stroke-width="2" opacity="0.88"/>';
+        h += '<text x="' + mxA.toFixed(1) + '" y="' + (myA + 4).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">a²=' + a2 + '</text>';
+
+        // Triângulo retângulo central
+        h += '<polygon points="' + ox.toFixed(1) + ',' + oy.toFixed(1) + ' ' + bx.toFixed(1) + ',' + by.toFixed(1) + ' ' + cx.toFixed(1) + ',' + cy.toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>';
+        h += '<rect x="' + ox.toFixed(1) + '" y="' + (oy - 10).toFixed(1) + '" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.8"/>';
+
+        camadaPit.innerHTML = h;
+      }
+
+      if (rngPitB) rngPitB.addEventListener('input', desenharPit);
+      if (rngPitC) rngPitC.addEventListener('input', desenharPit);
+      document.querySelectorAll('.btn-col-pit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (rngPitB) rngPitB.value = btn.getAttribute('data-b');
+          if (rngPitC) rngPitC.value = btn.getAttribute('data-c');
+          desenharPit();
+        });
+      });
+      desenharPit();
     })();
   </script>
 </body>

@@ -463,10 +463,98 @@
     });
   }
 
+  function renderizarProgressoLivros(estrutura) {
+    var grade = byId('grade-livros');
+    if (!grade || !estrutura || !Array.isArray(estrutura.livros)) return;
+
+    var perfil = null;
+    var mapaAtiv = {};
+    try {
+      var rawP = window.localStorage.getItem('cmat_perfil_v1');
+      perfil = rawP ? JSON.parse(rawP) : null;
+      var rawM = window.localStorage.getItem('cmat_atividades_mapa_v1');
+      mapaAtiv = rawM ? JSON.parse(rawM) : {};
+    } catch (e) {}
+
+    var prog = (perfil && perfil.progresso && typeof perfil.progresso === 'object') ? perfil.progresso : {};
+    var serie = getSerieAtual();
+    var livrosOrdenados = ordenarLivros(estrutura.livros, livroInicialAtual);
+    var cards = grade.querySelectorAll('article.card');
+    if (!cards.length) return;
+
+    function atividadePertenceAoLivro(idAtiv, livro) {
+      var pag = mapaAtiv[idAtiv];
+      if (pag) {
+        var prefSerie = serie === '9ano' ? '9ano/' : (serie + '/');
+        if (pag.indexOf(prefSerie + 'livro-' + livro.numero + '/') === 0) return true;
+        return false;
+      }
+      var lPad = livro.numero < 10 ? ('0' + livro.numero) : String(livro.numero);
+      if (serie === '8ano') {
+        return idAtiv.indexOf('lab-8ef-l' + lPad + '-') === 0;
+      }
+      if (serie === '9ano') {
+        var grupos = Array.isArray(livro.grupos) ? livro.grupos : (livro.grupo_numero ? [livro.grupo_numero] : []);
+        for (var g = 0; g < grupos.length; g++) {
+          var gp = grupos[g] < 10 ? ('0' + grupos[g]) : String(grupos[g]);
+          if (idAtiv === 'jogo-grupo-' + gp) return true;
+        }
+        var mMod = idAtiv.match(/mod-(\d+)/);
+        if (mMod) {
+          var modNum = parseInt(mMod[1], 10);
+          var caps = livro.capitulos || [];
+          for (var c = 0; c < caps.length; c++) {
+            var blocos = caps[c].blocos || [];
+            for (var b = 0; b < blocos.length; b++) {
+              if (Array.isArray(blocos[b].modulos) && blocos[b].modulos.indexOf(modNum) !== -1) return true;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    livrosOrdenados.forEach(function (livro, idx) {
+      var card = cards[idx];
+      if (!card) return;
+      var antigo = card.querySelector('.livro-prog-wrap');
+      if (antigo && antigo.parentNode) antigo.parentNode.removeChild(antigo);
+
+      var estrelas = 0;
+      var feitas = 0;
+      Object.keys(prog).forEach(function (idAtiv) {
+        var item = prog[idAtiv];
+        if (!item || !atividadePertenceAoLivro(idAtiv, livro)) return;
+        feitas++;
+        estrelas += Number(item.estrelas || 0);
+      });
+
+      if (feitas <= 0 && estrelas <= 0) return;
+
+      var totalRef = 0;
+      (livro.capitulos || []).forEach(function (cap) {
+        totalRef += (cap.blocos || []).length;
+        if (cap.revisao && cap.revisao.tem_jogo) totalRef += 1;
+      });
+      var pct = totalRef > 0 ? Math.min(100, Math.round((feitas / totalRef) * 100)) : 0;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'livro-prog-wrap';
+      wrap.innerHTML =
+        '<div class="livro-prog-meta">' +
+          '<span>' + feitas + (totalRef ? '/' + totalRef : '') + ' desafio(s)</span>' +
+          '<strong>' + estrelas + ' ★</strong>' +
+        '</div>' +
+        '<div class="livro-prog-trilha"><div class="livro-prog-fill" style="width:' + pct + '%;"></div></div>';
+      card.appendChild(wrap);
+    });
+  }
+
   function renderizarCardContinuar(estrutura) {
     var est = estrutura || window.CMAT_ESTRUTURA;
     renderizarSlotContinuar(est);
     iniciarBuscaInicio(est);
+    setTimeout(function () { renderizarProgressoLivros(est); }, 0);
   }
 
   function byId(id) {
@@ -546,6 +634,78 @@
   function normalizarBase(base) {
     if (!base) return './';
     return base.endsWith('/') ? base : (base + '/');
+  }
+
+  function ativarLinkTopoGaveta() {
+    var topo = document.querySelector('#gaveta .gaveta-topo');
+    if (!topo || topo.querySelector('.gaveta-topo-link')) return;
+
+    var blocoTexto = null;
+    for (var i = 0; i < topo.children.length; i++) {
+      if (topo.children[i].tagName === 'DIV') {
+        blocoTexto = topo.children[i];
+        break;
+      }
+    }
+    if (!blocoTexto) return;
+
+    var base = normalizarBase(document.body.getAttribute('data-base') || './');
+    var paginaAtual = document.body.getAttribute('data-pagina') || '';
+    var serie = getSerieAtual();
+    var paginaInicio = (serie && serie !== '9ano') ? (serie + '/index.html') : 'index.html';
+    var rotuloAno = serie === '8ano' ? '8º Ano' : (serie === '7ano' ? '7º Ano' : (serie === '6ano' ? '6º Ano' : '9º Ano'));
+    var estaNoInicio = (paginaAtual === paginaInicio);
+
+    var link = document.createElement('a');
+    link.className = 'gaveta-topo-link' + (estaNoInicio ? ' em-inicio' : '');
+    link.href = base + paginaInicio;
+    link.title = 'Ir para a página inicial — CMAT ' + rotuloAno;
+    link.setAttribute('aria-label', 'Ir para a página inicial da CMAT — ' + rotuloAno);
+    if (estaNoInicio) {
+      link.setAttribute('aria-current', 'page');
+    }
+
+    var ico = document.createElement('span');
+    ico.className = 'gaveta-topo-ico';
+    ico.setAttribute('aria-hidden', 'true');
+    ico.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M3 10.5L12 3l9 7.5"></path>' +
+        '<path d="M5 9.8V20a1 1 0 0 0 1 1h4.5v-5.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V21H18a1 1 0 0 0 1-1V9.8"></path>' +
+      '</svg>';
+
+    var textos = document.createElement('span');
+    textos.className = 'gaveta-topo-textos';
+    while (blocoTexto.firstChild) {
+      textos.appendChild(blocoTexto.firstChild);
+    }
+
+    var tituloTopo = textos.querySelector ? textos.querySelector('strong') : null;
+    if (!tituloTopo) {
+      for (var j = 0; j < textos.children.length; j++) {
+        if (textos.children[j].tagName === 'STRONG') {
+          tituloTopo = textos.children[j];
+          break;
+        }
+      }
+    }
+    if (tituloTopo) {
+      var txtTitulo = (tituloTopo.textContent || '').trim();
+      if (txtTitulo && !/^CMAT\b/i.test(txtTitulo)) {
+        tituloTopo.textContent = 'CMAT • ' + txtTitulo;
+      }
+    }
+
+    if (!estaNoInicio) {
+      var acao = document.createElement('span');
+      acao.className = 'gaveta-topo-acao';
+      acao.textContent = '← Página inicial';
+      textos.appendChild(acao);
+    }
+
+    link.appendChild(ico);
+    link.appendChild(textos);
+    topo.replaceChild(link, blocoTexto);
   }
 
   function renderizarMenuLateral(estrutura) {
@@ -1987,6 +2147,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    ativarLinkTopoGaveta();
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();
     iniciarControleTrocaSerie();

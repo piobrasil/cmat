@@ -361,12 +361,17 @@
     ctx.restore();
   }
 
-  /* ---------- Passaporte CMAT Offline (v2: Perfil + Atividades + Easter Eggs + Campanhas) ---------- */
+  /* ---------- Passaporte CMAT Offline (v2: Perfil + Atividades + Easter Eggs + Campanhas + Caderno de Erros) ---------- */
   var CHAVES_BACKUP_EXTRAS = [
     'cmat_easter_eggs_v1',
     'cmat_easter_eggs_8ano_v1',
+    'cmat_easter_eggs_7ano_v1',
     'cmat_sinal_fantasma_v1',
-    'cmat_vila_brisa_v1'
+    'cmat_vila_brisa_v1',
+    'cmat_arquivo9_v1',
+    'cmat_caderno_erros_7ano_v1',
+    'cmat_caderno_erros_8ano_v1',
+    'cmat_caderno_erros_9ano_v1'
   ];
 
   function paraBase64Url(str) {
@@ -912,7 +917,17 @@
   }
 
   /* ---------- Integração com Easter Eggs & Insígnias da Jornada ---------- */
-  var CHAVE_EGGS = 'cmat_easter_eggs_v1';
+  function serieAtualPerfil() {
+    return (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-serie')) || '9ano';
+  }
+
+  function chaveEggsSerie() {
+    var s = serieAtualPerfil();
+    if (s === '8ano') return 'cmat_easter_eggs_8ano_v1';
+    if (s === '7ano') return 'cmat_easter_eggs_7ano_v1';
+    return 'cmat_easter_eggs_v1';
+  }
+
   var filtroReliquiasAtual = 'todos';
   var ROTULO_CLASSE_EE = {
     gatilho: 'Gatilho Secreto',
@@ -922,18 +937,24 @@
   };
 
   function pistaDaPagina(pagina) {
-    if (!pagina || pagina === 'index.html') return 'Página Inicial';
+    var s = serieAtualPerfil();
+    var rotSerie = s === '7ano' ? '7º Ano' : (s === '8ano' ? '8º Ano' : (s === '6ano' ? '6º Ano' : '9º Ano'));
+    if (!pagina || pagina === 'index.html' || pagina.slice(-11) === '/index.html') return 'Página Inicial';
     var mLiv = pagina.match(/livro-(\d+)/);
-    var mMod = pagina.match(/mod-(\d+(?:-\d+)?)/);
+    var mGeoRev = pagina.match(/revisao-geo-cap-(\d+)/);
     var mRev = pagina.match(/revisao-cap-(\d+)/);
-    var pref = mLiv ? ('Livro ' + parseInt(mLiv[1], 10)) : '9º Ano';
+    var mGeoMod = pagina.match(/geo-mod-(\d+(?:-\d+)?)/);
+    var mMod = pagina.match(/mod-(\d+(?:-\d+)?)/);
+    var pref = mLiv ? ('Livro ' + parseInt(mLiv[1], 10)) : rotSerie;
+    if (mGeoRev) return pref + ' • Revisão Geo Cap. ' + parseInt(mGeoRev[1], 10);
     if (mRev) return pref + ' • Revisão Cap. ' + parseInt(mRev[1], 10);
+    if (mGeoMod) return pref + ' • Geo Mód. ' + mGeoMod[1].replace('-', '–');
     if (mMod) return pref + ' • Mód. ' + mMod[1].replace('-', '–');
     return pref;
   }
 
   function lerDadosEggs() {
-    var est = lerJSON(CHAVE_EGGS, { descobertos: {} });
+    var est = lerJSON(chaveEggsSerie(), { descobertos: {} });
     var desc = (est && est.descobertos && typeof est.descobertos === 'object') ? est.descobertos : {};
     var cat = (window.CMAT_EASTER_EGGS && Array.isArray(window.CMAT_EASTER_EGGS.eggs)) ? window.CMAT_EASTER_EGGS.eggs : [];
     var encontrados = 0;
@@ -1532,7 +1553,7 @@
     p.progresso = {};
     try {
       if (window.localStorage) {
-        window.localStorage.removeItem(CHAVE_EGGS);
+        window.localStorage.removeItem(chaveEggsSerie());
         window.localStorage.removeItem('cmat_meus_top5_v1');
         window.localStorage.removeItem(CHAVE_RANKINGS);
       }

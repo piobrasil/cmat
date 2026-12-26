@@ -7,14 +7,18 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v2';
+var CACHE_NOME = 'cmat-pwa-v3';
 var PRECACHE = [
   './',
   './index.html',
+  './404.html',
+  './painel-professor.html',
   './manifest.webmanifest',
   './favicon.svg',
   './favicon.png',
   './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
   './assets/css/cmat.css',
   './assets/css/cmat-jogos.css',
   './assets/js/cmat-core.js',

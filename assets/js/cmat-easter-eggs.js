@@ -9,8 +9,10 @@
   'use strict';
 
   var SERIE_ATUAL = (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-serie')) || '9ano';
-  var CHAVE_STORAGE = SERIE_ATUAL === '8ano' ? 'cmat_easter_eggs_8ano_v1' : 'cmat_easter_eggs_v1';
-  var URL_TELEMETRIA_EGGS = ''; // Opcional: URL /exec de scripts/apps-script-ranking.gs
+  var CHAVE_STORAGE = SERIE_ATUAL === '8ano'
+    ? 'cmat_easter_eggs_8ano_v1'
+    : (SERIE_ATUAL === '7ano' ? 'cmat_easter_eggs_7ano_v1' : 'cmat_easter_eggs_v1');
+  var URL_TELEMETRIA_EGGS = window.CMAT_RANKING_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
   var animModalAtual = null;
 
   function pararAnimModal() {

@@ -230,20 +230,77 @@
           var P1 = [O1x + r, O1y], Q1 = [O1x + r * Math.cos(rad), O1y - r * Math.sin(rad)];
           var P2 = [O2x + r, O2y], Q2 = [O2x + r * Math.cos(rad), O2y - r * Math.sin(rad)];
           var chord = Math.hypot(Q1[0] - P1[0], Q1[1] - P1[1]);
+          var angQ = Math.atan2(P2[1] - Q2[1], Q2[0] - P2[0]) * 180 / Math.PI;
+          var angQ1 = Math.atan2(P1[1] - Q1[1], Q1[0] - P1[0]) * 180 / Math.PI;
 
-          if (p1 > 0.01) {
-            g.appendChild(h.el('path', { d: h.arcPath(O1x, O1y, r, -5, h.lerp(-5, ang + 10, p1)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
-            g.appendChild(h.el('path', { d: h.arcPath(O2x, O2y, r, -5, h.lerp(-5, ang + 15, p1)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
+          // Sub-etapas fluidas para o compasso realmente transportar cada abertura
+          var c1a = h.easeInOut(h.subT(t, 0.04, 0.20));   // arco em O
+          var cLift1 = h.subT(t, 0.20, 0.25);              // levanta O -> O'
+          var c1b = h.easeInOut(h.subT(t, 0.25, 0.40));   // arco em O'
+          var cLift2 = h.subT(t, 0.40, 0.45);              // levanta O' -> P (mede corda)
+          var cMeas = h.easeInOut(h.subT(t, 0.45, 0.56));  // abre até Q medindo d
+          var cLift3 = h.subT(t, 0.56, 0.62);              // levanta P -> P' (mantém d!)
+          var c2 = h.easeInOut(h.subT(t, 0.62, 0.78));    // arco de raio d em P'
+          var c3 = h.easeInOut(h.subT(t, 0.82, 0.96));    // régua + lápis O' -> Q'
+
+          if (c1a > 0.01) {
+            g.appendChild(h.el('path', { d: h.arcPath(O1x, O1y, r, -5, h.lerp(-5, ang + 10, c1a)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
+            g.appendChild(h.el('circle', { cx: P1[0], cy: P1[1], r: 3.5, fill: '#2563eb' }));
+            if (c1a > 0.85) g.appendChild(h.el('circle', { cx: Q1[0], cy: Q1[1], r: 3.5, fill: '#2563eb' }));
           }
-          if (p2 > 0.01) {
-            g.appendChild(h.el('line', { x1: P1[0], y1: P1[1], x2: Q1[0], y2: Q1[1], stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '4 3', opacity: p2 }));
-            var angQ = Math.atan2(P2[1] - Q2[1], Q2[0] - P2[0]) * 180 / Math.PI;
-            g.appendChild(h.el('path', { d: h.arcPath(P2[0], P2[1], chord, angQ - 20, h.lerp(angQ - 20, angQ + 18, p2)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
-            if (p2 > 0.7) g.appendChild(h.el('circle', { cx: Q2[0], cy: Q2[1], r: 4.5, fill: '#dc2626' }));
+          if (c1b > 0.01) {
+            g.appendChild(h.el('path', { d: h.arcPath(O2x, O2y, r, -5, h.lerp(-5, ang + 15, c1b)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
+            g.appendChild(h.el('circle', { cx: P2[0], cy: P2[1], r: 3.5, fill: '#2563eb' }));
           }
-          if (p3 > 0.01) {
-            g.appendChild(h.el('line', { x1: O2x, y1: O2y, x2: O2x + L * p3 * Math.cos(rad), y2: O2y - L * p3 * Math.sin(rad), stroke: '#16a34a', 'stroke-width': 2.8 }));
-            h.txt(g, O2x + 56, O2y - 16, ang + '° ✓', { fill: '#15803d', size: 12, weight: 800, opacity: p3 });
+          if (cMeas > 0.01) {
+            g.appendChild(h.el('line', { x1: P1[0], y1: P1[1], x2: h.lerp(P1[0], Q1[0], cMeas), y2: h.lerp(P1[1], Q1[1], cMeas), stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '4 3', opacity: Math.max(0.4, cMeas) }));
+          }
+          if (c2 > 0.01) {
+            g.appendChild(h.el('path', { d: h.arcPath(P2[0], P2[1], chord, angQ - 20, h.lerp(angQ - 20, angQ + 18, c2)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
+            if (c2 > 0.62) g.appendChild(h.el('circle', { cx: Q2[0], cy: Q2[1], r: 4.5, fill: '#dc2626' }));
+          }
+          if (c3 > 0.01) {
+            g.appendChild(h.el('line', { x1: O2x, y1: O2y, x2: O2x + L * c3 * Math.cos(rad), y2: O2y - L * c3 * Math.sin(rad), stroke: '#16a34a', 'stroke-width': 2.8 }));
+            h.txt(g, O2x + 56, O2y - 16, ang + '° ✓', { fill: '#15803d', size: 12, weight: 800, opacity: c3 });
+          }
+
+          if (h.tools) {
+            var tc = h.tools;
+            var sO1end = { needle: [O1x, O1y], r: r, ang: ang + 10 };
+            var sO2ini = { needle: [O2x, O2y], r: r, ang: -5 };
+            var sO2end = { needle: [O2x, O2y], r: r, ang: ang + 15 };
+            var sP1ini = { needle: P1, r: Math.max(24, chord * 0.45), ang: angQ1 };
+            var sP1end = { needle: P1, r: chord, ang: angQ1 };
+            var sP2ini = { needle: P2, r: chord, ang: angQ - 20 };
+
+            if (t < 0.20) {
+              var tpO1 = tc.arcTip(O1x, O1y, r, h.lerp(-5, ang + 10, c1a));
+              tc.compasso(g, O1x, O1y, tpO1[0], tpO1[1], { cor: '#2563eb', legLen: 84, opacity: t < 0.04 ? 0.92 : 1 });
+            } else if (t < 0.25) {
+              var m1 = tc.interpCompasso(sO1end, sO2ini, cLift1);
+              tc.compasso(g, m1.needle[0], m1.needle[1], m1.tip[0], m1.tip[1], { cor: '#2563eb', legLen: 84, lift: m1.lift });
+            } else if (t < 0.40) {
+              var tpO2 = tc.arcTip(O2x, O2y, r, h.lerp(-5, ang + 15, c1b));
+              tc.compasso(g, O2x, O2y, tpO2[0], tpO2[1], { cor: '#2563eb', legLen: 84 });
+            } else if (t < 0.45) {
+              var m2 = tc.interpCompasso(sO2end, sP1ini, cLift2);
+              tc.compasso(g, m2.needle[0], m2.needle[1], m2.tip[0], m2.tip[1], { cor: '#7c3aed', legLen: 84, lift: m2.lift });
+            } else if (t < 0.56) {
+              var tpM = tc.arcTip(P1[0], P1[1], h.lerp(Math.max(24, chord * 0.45), chord, cMeas), angQ1);
+              tc.compasso(g, P1[0], P1[1], tpM[0], tpM[1], { cor: '#7c3aed', legLen: 84 });
+            } else if (t < 0.62) {
+              var m3 = tc.interpCompasso(sP1end, sP2ini, cLift3);
+              tc.compasso(g, m3.needle[0], m3.needle[1], m3.tip[0], m3.tip[1], { cor: '#7c3aed', legLen: 84, lift: m3.lift });
+            } else if (t < 0.78) {
+              var tpP2 = tc.arcTip(P2[0], P2[1], chord, h.lerp(angQ - 20, angQ + 18, c2));
+              tc.compasso(g, P2[0], P2[1], tpP2[0], tpP2[1], { cor: '#7c3aed', legLen: 84 });
+            } else {
+              var opRc = tc.envelope(h.subT(t, 0.78, 1.0), 0.16, 0.18);
+              tc.regua(g, O2x, O2y, O2x + L * Math.cos(rad), O2y - L * Math.sin(rad), { side: 1, margin: 14, graduada: false, width: 20, label: 'régua', opacity: opRc });
+              if (t >= 0.80 && t <= 0.99) {
+                tc.lapis(g, O2x + L * c3 * Math.cos(rad), O2y - L * c3 * Math.sin(rad), { cor: '#16a34a', angleDeg: -38, opacity: opRc, drawing: c3 > 0.01 && c3 < 0.99 });
+              }
+            }
           }
           g.appendChild(h.el('rect', { x: 24, y: 256, width: 412, height: 32, rx: 8, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
           h.txt(g, 230, 276, 'Mesmo raio r e mesma corda d ⇒ Ângulo copiado = ' + ang + '°', { fill: '#0f172a', size: 11.5, weight: 800 });
@@ -260,26 +317,65 @@
         var hX = Math.sqrt(Math.max(4, r2 * r2 - (dPQ / 2) * (dPQ / 2)));
         var mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
         var X = [mx + hX * Math.cos(mRad), my - hX * Math.sin(mRad)];
+        var aPX = Math.atan2(P[1] - X[1], X[0] - P[0]) * 180 / Math.PI;
+        var aQX = Math.atan2(Q[1] - X[1], X[0] - Q[0]) * 180 / Math.PI;
 
-        if (p1 > 0.01) {
-          g.appendChild(h.el('path', { d: h.arcPath(Ox, Oy, rb, -4, h.lerp(-4, ang + 4, p1)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
+        var b1 = h.easeInOut(h.subT(t, 0.06, 0.30));
+        var bLift1 = h.subT(t, 0.30, 0.36);
+        var b2a = h.easeInOut(h.subT(t, 0.36, 0.54));
+        var bLift2 = h.subT(t, 0.54, 0.60);
+        var b2b = h.easeInOut(h.subT(t, 0.60, 0.76));
+        var b3 = h.easeInOut(h.subT(t, 0.80, 0.96));
+
+        if (b1 > 0.01) {
+          g.appendChild(h.el('path', { d: h.arcPath(Ox, Oy, rb, -4, h.lerp(-4, ang + 4, b1)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2 }));
           g.appendChild(h.el('circle', { cx: P[0], cy: P[1], r: 4, fill: '#2563eb' }));
-          if (p1 > 0.85) g.appendChild(h.el('circle', { cx: Q[0], cy: Q[1], r: 4, fill: '#2563eb' }));
+          if (b1 > 0.85) g.appendChild(h.el('circle', { cx: Q[0], cy: Q[1], r: 4, fill: '#2563eb' }));
         }
-        if (p2 > 0.01) {
-          var aPX = Math.atan2(P[1] - X[1], X[0] - P[0]) * 180 / Math.PI;
-          var aQX = Math.atan2(Q[1] - X[1], X[0] - Q[0]) * 180 / Math.PI;
-          g.appendChild(h.el('path', { d: h.arcPath(P[0], P[1], r2, aPX - 22, h.lerp(aPX - 22, aPX + 22, p2)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.1, 'stroke-dasharray': '5 3' }));
-          g.appendChild(h.el('path', { d: h.arcPath(Q[0], Q[1], r2, aQX - 22, h.lerp(aQX - 22, aQX + 22, p2)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.1, 'stroke-dasharray': '5 3' }));
-          if (p2 > 0.7) {
+        if (b2a > 0.01) {
+          g.appendChild(h.el('path', { d: h.arcPath(P[0], P[1], r2, aPX - 22, h.lerp(aPX - 22, aPX + 22, b2a)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.1, 'stroke-dasharray': '5 3' }));
+        }
+        if (b2b > 0.01) {
+          g.appendChild(h.el('path', { d: h.arcPath(Q[0], Q[1], r2, aQX - 22, h.lerp(aQX - 22, aQX + 22, b2b)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.1, 'stroke-dasharray': '5 3' }));
+          if (b2b > 0.65) {
             g.appendChild(h.el('circle', { cx: X[0], cy: X[1], r: 4.5, fill: '#dc2626' }));
             h.txt(g, X[0] + 12, X[1] - 6, 'X', { fill: '#b91c1c', size: 11.5, weight: 800 });
           }
         }
-        if (p3 > 0.01) {
-          g.appendChild(h.el('line', { x1: Ox, y1: Oy, x2: Ox + Lb * p3 * Math.cos(mRad), y2: Oy - Lb * p3 * Math.sin(mRad), stroke: '#16a34a', 'stroke-width': 2.8 }));
-          g.appendChild(h.el('path', { d: h.wedgePath(Ox, Oy, 48, 0, mid), fill: 'rgba(22,163,74,0.18)', stroke: '#16a34a', 'stroke-width': 1.5, opacity: p3 }));
-          g.appendChild(h.el('path', { d: h.wedgePath(Ox, Oy, 56, mid, ang), fill: 'rgba(37,99,235,0.14)', stroke: '#2563eb', 'stroke-width': 1.5, opacity: p3 }));
+        if (b3 > 0.01) {
+          g.appendChild(h.el('line', { x1: Ox, y1: Oy, x2: Ox + Lb * b3 * Math.cos(mRad), y2: Oy - Lb * b3 * Math.sin(mRad), stroke: '#16a34a', 'stroke-width': 2.8 }));
+          g.appendChild(h.el('path', { d: h.wedgePath(Ox, Oy, 48, 0, mid), fill: 'rgba(22,163,74,0.18)', stroke: '#16a34a', 'stroke-width': 1.5, opacity: b3 }));
+          g.appendChild(h.el('path', { d: h.wedgePath(Ox, Oy, 56, mid, ang), fill: 'rgba(37,99,235,0.14)', stroke: '#2563eb', 'stroke-width': 1.5, opacity: b3 }));
+        }
+
+        if (h.tools) {
+          var tb = h.tools;
+          var sbO1 = { needle: [Ox, Oy], r: rb, ang: ang + 4 };
+          var sbP0 = { needle: P, r: r2, ang: aPX - 22 };
+          var sbP1 = { needle: P, r: r2, ang: aPX + 22 };
+          var sbQ0 = { needle: Q, r: r2, ang: aQX - 22 };
+          if (t < 0.30) {
+            var tpB1 = tb.arcTip(Ox, Oy, rb, h.lerp(-4, ang + 4, b1));
+            tb.compasso(g, Ox, Oy, tpB1[0], tpB1[1], { cor: '#2563eb', legLen: 88, opacity: t < 0.06 ? 0.92 : 1 });
+          } else if (t < 0.36) {
+            var mb1 = tb.interpCompasso(sbO1, sbP0, bLift1);
+            tb.compasso(g, mb1.needle[0], mb1.needle[1], mb1.tip[0], mb1.tip[1], { cor: '#7c3aed', legLen: 88, lift: mb1.lift });
+          } else if (t < 0.54) {
+            var tpB2 = tb.arcTip(P[0], P[1], r2, h.lerp(aPX - 22, aPX + 22, b2a));
+            tb.compasso(g, P[0], P[1], tpB2[0], tpB2[1], { cor: '#7c3aed', legLen: 88 });
+          } else if (t < 0.60) {
+            var mb2 = tb.interpCompasso(sbP1, sbQ0, bLift2);
+            tb.compasso(g, mb2.needle[0], mb2.needle[1], mb2.tip[0], mb2.tip[1], { cor: '#7c3aed', legLen: 88, lift: mb2.lift });
+          } else if (t < 0.76) {
+            var tpB3 = tb.arcTip(Q[0], Q[1], r2, h.lerp(aQX - 22, aQX + 22, b2b));
+            tb.compasso(g, Q[0], Q[1], tpB3[0], tpB3[1], { cor: '#7c3aed', legLen: 88 });
+          } else {
+            var opRb = tb.envelope(h.subT(t, 0.76, 1.0), 0.14, 0.16);
+            tb.regua(g, Ox, Oy, Ox + Lb * Math.cos(mRad), Oy - Lb * Math.sin(mRad), { side: 1, margin: 14, graduada: false, width: 20, label: 'régua', opacity: opRb });
+            if (t >= 0.78 && t <= 0.99) {
+              tb.lapis(g, Ox + Lb * b3 * Math.cos(mRad), Oy - Lb * b3 * Math.sin(mRad), { cor: '#16a34a', angleDeg: -38, opacity: opRb, drawing: b3 > 0.01 && b3 < 0.99 });
+            }
+          }
         }
         g.appendChild(h.el('rect', { x: 24, y: 256, width: 412, height: 32, rx: 8, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
         h.txt(g, 230, 276, 'Bissetriz divide ' + ang + '° em duas partes congruentes de ' + mid + '°', { fill: '#0f172a', size: 11.5, weight: 800 });
@@ -544,11 +640,25 @@
           g.appendChild(h.el('polygon', { points: h.polyPts([[Ax, Ay], [Bx, Ay], [Cx, Cy]]), fill: 'rgba(22,163,74,0.22)', stroke: '#16a34a', 'stroke-width': 2.5 }));
           g.appendChild(h.el('circle', { cx: Cx, cy: Cy, r: 5, fill: '#16a34a' }));
           h.txt(g, Cx, Cy - 12, 'Fechou! (4 + ' + h.fmt(c, 1) + ' > 10)', { fill: '#15803d', size: 11.5, weight: 800 });
+          if (h.tools && t < 0.96) {
+            var opC = h.tools.envelope(h.subT(t, 0.72, 0.96), 0.14, 0.25);
+            h.tools.regua(g, Ax, Ay, Cx, Cy, { side: 1, margin: 12, graduada: true, tickStep: 12, width: 18, opacity: opC * 0.8 });
+            h.tools.lapis(g, Cx, Cy, { cor: '#16a34a', angleDeg: -40, opacity: opC });
+          }
         } else {
           var angT = h.lerp(45, 5, h.easeInOut(h.subT(t, 0.05, 0.40))) * Math.PI / 180;
-          g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: Ax + b * esc * Math.cos(angT), y2: Ay - b * esc * Math.sin(angT), stroke: '#2563eb', 'stroke-width': 3 }));
-          g.appendChild(h.el('line', { x1: Bx, y1: Ay, x2: Bx - c * esc * Math.cos(angT), y2: Ay - c * esc * Math.sin(angT), stroke: '#7c3aed', 'stroke-width': 3 }));
+          var exA = Ax + b * esc * Math.cos(angT), eyA = Ay - b * esc * Math.sin(angT);
+          var exB = Bx - c * esc * Math.cos(angT), eyB = Ay - c * esc * Math.sin(angT);
+          g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: exA, y2: eyA, stroke: '#2563eb', 'stroke-width': 3 }));
+          g.appendChild(h.el('line', { x1: Bx, y1: Ay, x2: exB, y2: eyB, stroke: '#7c3aed', 'stroke-width': 3 }));
           h.txt(g, 230, 82, '4 + ' + h.fmt(c, 1) + ' ≤ 10 ⇒ Arcos não se tocam!', { fill: '#dc2626', size: 12, weight: 800 });
+          if (h.tools) {
+            if (t < 0.36) {
+              h.tools.compasso(g, Ax, Ay, exA, eyA, { cor: '#2563eb', legLen: 88, opacity: 0.92 });
+            } else {
+              h.tools.compasso(g, Bx, Ay, exB, eyB, { cor: '#7c3aed', legLen: 94, opacity: 0.92 });
+            }
+          }
         }
         g.appendChild(h.el('rect', { x: 24, y: 256, width: 412, height: 32, rx: 8, fill: ok ? '#f0fdf4' : '#fef2f2', stroke: ok ? '#86efac' : '#fca5a5', 'stroke-width': 1.4 }));
         h.txt(g, 230, 276, ok ? 'b + c = ' + h.fmt(b + c, 1) + ' > 10  ⇒  Triângulo EXISTE!' : 'b + c = ' + h.fmt(b + c, 1) + ' ≤ 10  ⇒  Impossível fechar!', { fill: ok ? '#15803d' : '#b91c1c', size: 11.5, weight: 800 });
@@ -578,8 +688,11 @@
       g.appendChild(h.el('path', { d: h.wedgePath(bx, by, R, 130, 180), fill: 'rgba(124,58,237,0.34)', stroke: '#7c3aed', 'stroke-width': 2 }));
 
       if (pFin > 0.05) {
+        if (h.tools) {
+          h.tools.transferidor(g, Px, Py, 56, 0, { opacity: pFin * 0.72 });
+        }
         g.appendChild(h.el('path', { d: h.arcPath(Px, Py, R + 8, 0, 180), fill: 'none', stroke: '#dc2626', 'stroke-width': 2.2, opacity: pFin }));
-        h.txt(g, Px, Py - R - 16, '60° + 70° + 50° = 180°!', { fill: '#b91c1c', size: 12.5, weight: 800, opacity: pFin });
+        h.txt(g, Px, Py - R - 24, '60° + 70° + 50° = 180°!', { fill: '#b91c1c', size: 12.5, weight: 800, opacity: pFin });
       }
 
       g.appendChild(h.el('rect', { x: 24, y: 256, width: 412, height: 32, rx: 8, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 1.2 }));

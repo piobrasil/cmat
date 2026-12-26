@@ -108,11 +108,28 @@
       });
 
       // Paralelas intermediárias (subdivisão em 5 faixas)
+      var subRows = [1, 3, 4];
       if (pSub > 0.01) {
-        [1, 3, 4].forEach(function (k) {
+        subRows.forEach(function (k, idx) {
           var yy = yTop + k * dy;
-          g.appendChild(h.el('line', { x1: 38, y1: yy, x2: h.lerp(38, 422, pSub), y2: yy, stroke: '#16a34a', 'stroke-width': 1.5, 'stroke-dasharray': '5 3', opacity: pSub }));
+          var pk = h.easeInOut(h.subT(pSub, idx * 0.25, idx * 0.25 + 0.50));
+          if (pk > 0.01) {
+            g.appendChild(h.el('line', { x1: 38, y1: yy, x2: h.lerp(38, 422, pk), y2: yy, stroke: '#16a34a', 'stroke-width': 1.5, 'stroke-dasharray': '5 3', opacity: Math.min(1, pk * 1.4) }));
+          }
         });
+      }
+
+      // Esquadro deslizante apoiado em régua vertical + lápis traçando as paralelas
+      if (h.tools && t >= 0.14 && t < 0.62) {
+        var opEq = h.tools.envelope(h.subT(t, 0.14, 0.62), 0.12, 0.16);
+        var activeRowIdx = pSub < 0.34 ? 0 : (pSub < 0.68 ? 1 : 2);
+        var pkNow = h.easeInOut(h.subT(pSub, activeRowIdx * 0.25, activeRowIdx * 0.25 + 0.50));
+        var yNow = yTop + subRows[activeRowIdx] * dy;
+        h.tools.regua(g, 38, yTop - 6, 38, yBot + 6, { side: -1, graduada: true, tickStep: 12, width: 15, margin: 10, opacity: opEq * 0.64 });
+        h.tools.esquadro(g, 54, yNow, 0, { leg1: 92, leg2: 46, flip: -1, opacity: opEq * 0.64 });
+        if (pkNow > 0.01 && pkNow < 0.99) {
+          h.tools.lapis(g, h.lerp(38, 422, pkNow), yNow, { cor: '#16a34a', angleDeg: -42, opacity: opEq });
+        }
       }
 
       // Transversal t1 (quase vertical) e t2 (inclinada)
@@ -749,6 +766,20 @@
         g.appendChild(h.el('line', { x1: cx, y1: cy, x2: h.lerp(cx, M[0], p2), y2: h.lerp(cy, M[1], p2), stroke: '#dc2626', 'stroke-width': 2.8 }));
       }
       g.appendChild(h.el('circle', { cx: cx, cy: cy, r: 4, fill: '#0f172a' }));
+
+      // Ferramentas reais: régua + lápis nos raios R; esquadro + lápis no apótema perpendicular
+      if (h.tools) {
+        if (t >= 0.14 && t < 0.48) {
+          var opRp = h.tools.envelope(h.subT(t, 0.14, 0.48), 0.15, 0.16);
+          h.tools.regua(g, cx, cy, A[0], A[1], { side: 1, margin: 12, graduada: false, width: 17, opacity: opRp * 0.78 });
+          h.tools.lapis(g, h.lerp(cx, A[0], p1), h.lerp(cy, A[1], p1), { cor: '#7c3aed', angleDeg: -42, opacity: opRp });
+        } else if (t >= 0.48 && t < 0.88) {
+          var opAp = h.tools.envelope(h.subT(t, 0.48, 0.88), 0.14, 0.18);
+          var angSide = Math.atan2(-(B[1] - A[1]), B[0] - A[0]) * 180 / Math.PI;
+          h.tools.esquadro(g, M[0], M[1], angSide, { leg1: 52, leg2: 40, flip: 1, opacity: opAp * 0.72 });
+          h.tools.lapis(g, h.lerp(cx, M[0], p2), h.lerp(cy, M[1], p2), { cor: '#dc2626', angleDeg: -40, opacity: opAp });
+        }
+      }
 
       // Cartão à direita
       g.appendChild(h.el('rect', { x: 284, y: 44, width: 158, height: 184, rx: 10, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.4 }));

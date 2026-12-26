@@ -37,6 +37,7 @@
       var ang = 0;
       var pal = ['#eff6ff', '#f5f3ff', '#f0fdf4', '#fef3c7'];
 
+      var activeLeg = null;
       for (var k = 1; k <= nMax; k++) {
         var fk = h.clamp(prog - (k - 1), 0, 1);
         if (fk <= 0.01) break;
@@ -55,6 +56,10 @@
         g.appendChild(h.el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#dc2626', 'stroke-width': 2.2 }));
         g.appendChild(h.el('line', { x1: cx, y1: cy, x2: x2, y2: y2, stroke: isExact ? '#16a34a' : '#2563eb', 'stroke-width': 2.2 }));
 
+        if (fk > 0.01 && fk < 0.99) {
+          activeLeg = { x1: x1, y1: y1, x2: x2, y2: y2, angDeg: (ang * 180 / Math.PI) + 180, isExact: isExact };
+        }
+
         if (fk > 0.85) {
           // Coloca rótulo fora do vértice (r1 + 16px) para evitar qualquer colisão interna
           var lx = cx + (r1 + 16) * Math.cos(angNext);
@@ -68,6 +73,10 @@
         ang += dAng;
       }
       g.appendChild(h.el('circle', { cx: cx, cy: cy, r: 4, fill: '#0f172a' }));
+      if (h.tools && activeLeg && t > 0.01 && t < 0.99) {
+        h.tools.esquadro(g, activeLeg.x1, activeLeg.y1, activeLeg.angDeg, { leg1: 42, leg2: 40, flip: -1, opacity: 0.72 });
+        h.tools.lapis(g, activeLeg.x2, activeLeg.y2, { cor: '#dc2626', angleDeg: -42, opacity: 0.92 });
+      }
       g.appendChild(h.el('rect', { x: 24, y: 256, width: 412, height: 32, rx: 8, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 1.2 }));
       h.txt(g, 230, 276, 'Pitágoras encadeado: (√n)² + 1² = n + 1  ⇒  próxima hipotenusa = √(n + 1)', { fill: '#0f172a', size: 11.2, weight: 800 });
     }

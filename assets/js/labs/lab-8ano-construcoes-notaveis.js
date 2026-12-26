@@ -34,6 +34,12 @@
     iniciado = true;
     var rng = document.getElementById('rng-cg2-e'), val = document.getElementById('val-cg2-e');
     var elRes = document.getElementById('cg2-res'), camada = document.getElementById('camada-cg2-dinamica');
+    var tools = window.CMAT_DEMO && window.CMAT_DEMO.tools;
+    var gTools = tools ? tools.camada(svg, 'cmat-tools-cg2') : null;
+    var toggleTools = tools ? tools.criarToggle(document.getElementById('painel-lab-explorar'), desenhar, {
+      titulo: 'Régua e compasso',
+      dicaInativo: 'Dica: ative para apoiar o compasso e a régua em cada etapa da mediatriz!'
+    }) : null;
     function desenhar() {
       var e = parseInt(rng.value, 10);
       val.textContent = 'Etapa ' + e + ' / 3';
@@ -55,6 +61,24 @@
         elRes.textContent = 'Etapa 3: Ligue P e Q — mediatriz pronta (90° no ponto médio M)!';
       }
       camada.innerHTML = h;
+
+      if (gTools) {
+        while (gTools.firstChild) gTools.removeChild(gTools.firstChild);
+        if (toggleTools && toggleTools.isAtivo()) {
+          if (e === 0) {
+            tools.regua(gTools, 120, 142, 320, 142, { side: 1, margin: 16, graduada: true, tickStep: 12, width: 20, label: 'régua', opacity: 0.88 });
+            tools.lapis(gTools, 320, 142, { cor: '#0f172a', angleDeg: -42, opacity: 0.92 });
+          } else if (e === 1) {
+            var tc1 = tools.arcTip(120, 142, 130, 40);
+            tools.compasso(gTools, 120, 142, tc1[0], tc1[1], { cor: '#2563eb', legLen: 92, opacity: 0.94 });
+          } else if (e === 2) {
+            tools.compasso(gTools, 320, 142, 220, 59, { cor: '#7c3aed', legLen: 92, opacity: 0.94 });
+          } else {
+            tools.regua(gTools, 220, 254, 220, 26, { side: -1, margin: 8, graduada: false, width: 20, label: 'régua', opacity: 0.84 });
+            tools.lapis(gTools, 220, 44, { cor: '#16a34a', angleDeg: -32, opacity: 0.92 });
+          }
+        }
+      }
     }
     rng.addEventListener('input', desenhar);
     var btnsModo = document.querySelectorAll('.btn-lab-modo');

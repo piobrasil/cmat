@@ -32,8 +32,13 @@ const REGEX_CHAVE_PASSAPORTE = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
 const CHAVES_BACKUP_EXTRAS = [
   'cmat_easter_eggs_v1',
   'cmat_easter_eggs_8ano_v1',
+  'cmat_easter_eggs_7ano_v1',
   'cmat_sinal_fantasma_v1',
-  'cmat_vila_brisa_v1'
+  'cmat_vila_brisa_v1',
+  'cmat_arquivo9_v1',
+  'cmat_caderno_erros_7ano_v1',
+  'cmat_caderno_erros_8ano_v1',
+  'cmat_caderno_erros_9ano_v1'
 ];
 
 function responderJson(obj) {
@@ -560,7 +565,7 @@ function obterEngajamentoPainel(token) {
 
       let reliquias = 0;
       const extras = (dados && dados.e && typeof dados.e === 'object') ? dados.e : {};
-      ['cmat_easter_eggs_v1', 'cmat_easter_eggs_8ano_v1'].forEach(k => {
+      ['cmat_easter_eggs_v1', 'cmat_easter_eggs_8ano_v1', 'cmat_easter_eggs_7ano_v1'].forEach(k => {
         if (extras[k] && extras[k].descobertos && typeof extras[k].descobertos === 'object') {
           reliquias += Object.keys(extras[k].descobertos).length;
         }

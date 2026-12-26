@@ -485,6 +485,15 @@
         var minRest = stNow.minutosRestantes || state.minutosTreino || 30;
         notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre concluído!</strong> Esta rodada não alterou suas estrelas nem o ranking. O modo valendo volta em cerca de ' + minRest + ' min — experimente outro módulo enquanto isso!</div>';
       } else if (window.CMAT_PERFIL && idAtiv) {
+        try {
+          var pagAtual = (document.body && document.body.getAttribute('data-pagina')) || '';
+          if (pagAtual) {
+            var rawMapa = window.localStorage.getItem('cmat_atividades_mapa_v1');
+            var mapaAtiv = rawMapa ? JSON.parse(rawMapa) : {};
+            mapaAtiv[idAtiv] = pagAtual;
+            window.localStorage.setItem('cmat_atividades_mapa_v1', JSON.stringify(mapaAtiv));
+          }
+        } catch (e) {}
         resPerfil = window.CMAT_PERFIL.registrarPontuacao(idAtiv, {
           acertos: state.acertos,
           total: state.rodada.length,

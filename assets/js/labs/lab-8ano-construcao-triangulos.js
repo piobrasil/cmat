@@ -113,6 +113,12 @@
     var valPasso = document.getElementById('val-tc-passo');
     var elDesc = document.getElementById('tc-desc');
     var camada = document.getElementById('camada-tc-dinamica');
+    var tools = window.CMAT_DEMO && window.CMAT_DEMO.tools;
+    var gTools = tools ? tools.camada(svg, 'cmat-tools-triconst') : null;
+    var toggleTools = tools ? tools.criarToggle(document.getElementById('painel-lab-explorar'), desenhar, {
+      titulo: 'Régua e compasso',
+      dicaInativo: 'Dica: ative para ver a régua graduada e o compasso posicionados em cada etapa!'
+    }) : null;
 
     function desenhar() {
       valPasso.textContent = 'Etapa ' + passo + ' / 3';
@@ -157,6 +163,24 @@
       }
 
       camada.innerHTML = h;
+
+      if (gTools) {
+        while (gTools.firstChild) gTools.removeChild(gTools.firstChild);
+        if (toggleTools && toggleTools.isAtivo()) {
+          if (passo === 0) {
+            tools.regua(gTools, ax, ay, bx, by, { side: 1, margin: 16, graduada: true, tickStep: 15, width: 20, label: '6 cm', opacity: 0.88 });
+            tools.lapis(gTools, bx, by, { cor: '#0f172a', angleDeg: -42, opacity: 0.92 });
+          } else if (passo === 1) {
+            var tpA = tools.arcTip(ax, ay, rA, 50);
+            tools.compasso(gTools, ax, ay, tpA[0], tpA[1], { cor: '#7c3aed', legLen: 94, opacity: 0.94 });
+          } else if (passo === 2) {
+            tools.compasso(gTools, bx, by, cx, cy, { cor: '#0284c7', legLen: 90, opacity: 0.94 });
+          } else {
+            tools.regua(gTools, ax, ay, cx, cy, { side: 1, margin: 14, graduada: true, tickStep: 15, width: 19, label: '5 cm', opacity: 0.84 });
+            tools.lapis(gTools, cx, cy, { cor: '#16a34a', angleDeg: -40, opacity: 0.92 });
+          }
+        }
+      }
     }
 
     rngPasso.addEventListener('input', function () {

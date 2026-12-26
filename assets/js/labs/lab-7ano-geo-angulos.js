@@ -45,6 +45,12 @@
     var elTel2 = document.getElementById('tel-2');
     var elTel3 = document.getElementById('tel-3');
     var camada = document.getElementById('camada-dinamica');
+    var tools = window.CMAT_DEMO && window.CMAT_DEMO.tools;
+    var gTools = tools ? tools.camada(svg, 'cmat-tools-7ano-ang') : null;
+    var toggleTools = tools ? tools.criarToggle(document.getElementById('painel-lab-explorar'), desenhar, {
+      titulo: 'Compasso, régua e transferidor',
+      dicaInativo: 'Dica: ative para ver as ferramentas acompanhando o ângulo em tempo real!'
+    }) : null;
 
     function classificar(a) {
       if (a === 0) return 'Nulo';
@@ -130,6 +136,30 @@
       }
 
       camada.innerHTML = h;
+
+      if (gTools) {
+        while (gTools.firstChild) gTools.removeChild(gTools.firstChild);
+        if (toggleTools && toggleTools.isAtivo()) {
+          if (modo === 'compasso') {
+            var trC = 72, tRadC = ang * Math.PI / 180;
+            var to2x = 248, to2y = 224;
+            var tPx = to2x + trC, tPy = to2y;
+            var tQx = to2x + trC * Math.cos(tRadC), tQy = to2y - trC * Math.sin(tRadC);
+            tools.regua(gTools, to2x, to2y, to2x + 135, to2y, { side: 1, margin: 10, graduada: false, width: 16, opacity: 0.72 });
+            tools.compasso(gTools, tPx, tPy, tQx, tQy, { cor: '#dc2626', legLen: 88, opacity: 0.94 });
+          } else if (modo === 'opv') {
+            tools.transferidor(gTools, 220, 155, 84, 0, { opacity: 0.66 });
+          } else {
+            var tox = 110, toy = 235, tL = 210, tRadB = (ang / 2) * Math.PI / 180;
+            tools.transferidor(gTools, tox, toy, 92, 0, { opacity: 0.62 });
+            if (modo === 'bissetriz') {
+              var tmx = tox + (tL - 15) * Math.cos(tRadB), tmy = toy - (tL - 15) * Math.sin(tRadB);
+              tools.regua(gTools, tox, toy, tmx, tmy, { side: 1, margin: 10, graduada: false, width: 17, opacity: 0.78 });
+              tools.lapis(gTools, tmx, tmy, { cor: '#16a34a', angleDeg: -38, opacity: 0.92 });
+            }
+          }
+        }
+      }
     }
 
     document.querySelectorAll('.btn-cena-ang').forEach(function (btn) {

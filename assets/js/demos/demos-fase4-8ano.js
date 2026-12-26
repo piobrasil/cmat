@@ -69,10 +69,13 @@
         h.txt(g, xA + 10, yA + 4, 'A', { fill: '#0f172a', size: 12, weight: 800 });
         h.txt(g, xB + 8, yB - 6, 'B', { fill: '#0f172a', size: 12, weight: 800 });
 
-        var p1 = h.easeInOut(h.subT(t, 0.08, 0.34));
-        var p2 = h.easeInOut(h.subT(t, 0.36, 0.60));
-        var p3 = h.easeInOut(h.subT(t, 0.56, 0.78));
-        var p4 = h.easeInOut(h.subT(t, 0.78, 1.0));
+        var p1 = h.easeInOut(h.subT(t, 0.08, 0.32));
+        var pLift1 = h.subT(t, 0.32, 0.38);
+        var p2 = h.easeInOut(h.subT(t, 0.38, 0.56));
+        var pLift2 = h.subT(t, 0.56, 0.62);
+        var p3 = h.easeInOut(h.subT(t, 0.62, 0.78));
+        var p4 = h.easeInOut(h.subT(t, 0.80, 0.97));
+        var tools = h.tools;
 
         // Arco 1 centrado em O
         if (p1 > 0.01) {
@@ -99,13 +102,48 @@
           }
         }
         // Bissetriz OX
+        var ex = Ox + L * p4 * ux, ey = Oy + L * p4 * uy;
         if (p4 > 0.01) {
-          var ex = Ox + L * p4 * ux, ey = Oy + L * p4 * uy;
           g.appendChild(h.el('line', { x1: Ox, y1: Oy, x2: ex, y2: ey, stroke: '#16a34a', 'stroke-width': 2.8 }));
           if (p4 > 0.5) {
             g.appendChild(h.el('path', { d: h.arcPath(Ox, Oy, 48, a1, aMid), fill: 'none', stroke: '#16a34a', 'stroke-width': 2 }));
             g.appendChild(h.el('path', { d: h.arcPath(Ox, Oy, 56, aMid, a2), fill: 'none', stroke: '#16a34a', 'stroke-width': 2 }));
             h.txt(g, 330, 82, '25° = 25° ✓', { fill: '#15803d', size: 12.5, weight: 800, opacity: h.subT(p4, 0.5, 1) });
+          }
+        }
+
+        // Ferramentas reais: compasso articulado + régua lisa + lápis
+        if (tools) {
+          var sO0 = { needle: [Ox, Oy], r: r1, ang: a1 - 4 };
+          var sO1 = { needle: [Ox, Oy], r: r1, ang: a2 + 4 };
+          var sP0 = { needle: [Px, Py], r: r2, ang: 32 };
+          var sP1 = { needle: [Px, Py], r: r2, ang: 86 };
+          var sQ0 = { needle: [Qx, Qy], r: r2, ang: -16 };
+          var sQ1 = { needle: [Qx, Qy], r: r2, ang: 36 };
+          if (t < 0.32) {
+            var aNow = h.lerp(a1 - 4, a2 + 4, p1);
+            var tipO = tools.arcTip(Ox, Oy, r1, aNow);
+            tools.compasso(g, Ox, Oy, tipO[0], tipO[1], { cor: '#2563eb', legLen: 88, opacity: t < 0.08 ? 0.92 : 1 });
+          } else if (t < 0.38) {
+            var ic1 = tools.interpCompasso(sO1, sP0, pLift1);
+            tools.compasso(g, ic1.needle[0], ic1.needle[1], ic1.tip[0], ic1.tip[1], { cor: '#7c3aed', legLen: 88, lift: ic1.lift });
+          } else if (t < 0.56) {
+            var aNowP = h.lerp(32, 86, p2);
+            var tipP = tools.arcTip(Px, Py, r2, aNowP);
+            tools.compasso(g, Px, Py, tipP[0], tipP[1], { cor: '#7c3aed', legLen: 88 });
+          } else if (t < 0.62) {
+            var ic2 = tools.interpCompasso(sP1, sQ0, pLift2);
+            tools.compasso(g, ic2.needle[0], ic2.needle[1], ic2.tip[0], ic2.tip[1], { cor: '#7c3aed', legLen: 88, lift: ic2.lift });
+          } else if (t < 0.78) {
+            var aNowQ = h.lerp(-16, 36, p3);
+            var tipQ = tools.arcTip(Qx, Qy, r2, aNowQ);
+            tools.compasso(g, Qx, Qy, tipQ[0], tipQ[1], { cor: '#7c3aed', legLen: 88 });
+          } else {
+            var opR = tools.envelope(h.subT(t, 0.78, 1.0), 0.14, 0.16);
+            tools.regua(g, Ox, Oy, Ox + L * ux, Oy + L * uy, { side: 1, margin: 16, graduada: false, width: 22, label: 'régua', opacity: opR });
+            if (t >= 0.79 && t <= 0.99) {
+              tools.lapis(g, ex, ey, { cor: '#16a34a', angleDeg: -38, opacity: opR, drawing: p4 > 0.01 && p4 < 0.99 });
+            }
           }
         }
         h.txt(g, 230, 286, 'Bissetriz divide AÔB (50°) em dois ângulos congruentes de 25°', { fill: '#0f172a', size: 11, weight: 700 });
@@ -117,9 +155,11 @@
       var dy = Math.sqrt(R * R - 102 * 102);
       var Mx = 230, My = 162, Px2 = Mx, Py2 = My - dy, Qx2 = Mx, Qy2 = My + dy;
 
-      var q1 = h.easeInOut(h.subT(t, 0.08, 0.36));
-      var q2 = h.easeInOut(h.subT(t, 0.38, 0.68));
-      var q3 = h.easeInOut(h.subT(t, 0.70, 1.0));
+      var q1 = h.easeInOut(h.subT(t, 0.08, 0.34));
+      var qLift = h.subT(t, 0.34, 0.42);
+      var q2 = h.easeInOut(h.subT(t, 0.42, 0.70));
+      var q3 = h.easeInOut(h.subT(t, 0.74, 0.96));
+      var toolsM = h.tools;
 
       // Segmento AB
       g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: Bx, y2: By, stroke: '#0f172a', 'stroke-width': 2.8 }));
@@ -133,13 +173,17 @@
         g.appendChild(h.el('path', { d: h.arcPath(Ax, Ay, R, -58, h.lerp(-58, 58, q1)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
         var angA = h.lerp(-58, 58, q1) * Math.PI / 180;
         if (q1 < 0.98) {
-          g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: Ax + R * Math.cos(angA), y2: Ay - R * Math.sin(angA), stroke: '#93c5fd', 'stroke-width': 1.5 }));
+          g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: Ax + R * Math.cos(angA), y2: Ay - R * Math.sin(angA), stroke: '#93c5fd', 'stroke-width': 1.4 }));
         }
       }
       // Arco 2 centrado em B
       if (q2 > 0.01) {
         g.appendChild(h.el('path', { d: h.arcPath(Bx, By, R, 122, h.lerp(122, 238, q2)), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
-        if (q2 > 0.72) {
+        var angB = h.lerp(122, 238, q2) * Math.PI / 180;
+        if (q2 < 0.98) {
+          g.appendChild(h.el('line', { x1: Bx, y1: By, x2: Bx + R * Math.cos(angB), y2: By - R * Math.sin(angB), stroke: '#c4b5fd', 'stroke-width': 1.4 }));
+        }
+        if (q2 > 0.78) {
           g.appendChild(h.el('circle', { cx: Px2, cy: Py2, r: 4.5, fill: '#dc2626' }));
           g.appendChild(h.el('circle', { cx: Qx2, cy: Qy2, r: 4.5, fill: '#dc2626' }));
           h.txt(g, Px2 + 12, Py2 - 4, 'P', { fill: '#b91c1c', size: 11.5, weight: 800 });
@@ -147,15 +191,38 @@
         }
       }
       // Mediatriz PQ + ângulo reto + marcas de congruência
+      var yEnd = h.lerp(34, 272, q3);
       if (q3 > 0.01) {
-        var yTop = h.lerp(My, 34, q3), yBot = h.lerp(My, 272, q3);
-        g.appendChild(h.el('line', { x1: Mx, y1: yTop, x2: Mx, y2: yBot, stroke: '#16a34a', 'stroke-width': 2.8 }));
-        g.appendChild(h.el('rect', { x: Mx, y: My - 12, width: 12, height: 12, fill: 'none', stroke: '#16a34a', 'stroke-width': 1.8, opacity: q3 }));
-        g.appendChild(h.el('circle', { cx: Mx, cy: My, r: 4, fill: '#16a34a' }));
-        h.txt(g, Mx - 14, My - 10, 'M', { fill: '#15803d', size: 11.5, weight: 800, opacity: q3 });
+        g.appendChild(h.el('line', { x1: Mx, y1: 34, x2: Mx, y2: yEnd, stroke: '#16a34a', 'stroke-width': 2.8 }));
+        var pMarks = h.subT(q3, 0.52, 1.0);
+        g.appendChild(h.el('rect', { x: Mx, y: My - 12, width: 12, height: 12, fill: 'none', stroke: '#16a34a', 'stroke-width': 1.8, opacity: pMarks }));
+        g.appendChild(h.el('circle', { cx: Mx, cy: My, r: 4, fill: '#16a34a', opacity: pMarks }));
+        h.txt(g, Mx - 14, My - 10, 'M', { fill: '#15803d', size: 11.5, weight: 800, opacity: pMarks });
         // Marcas AM = MB
-        g.appendChild(h.el('line', { x1: (Ax + Mx) / 2, y1: Ay - 6, x2: (Ax + Mx) / 2, y2: Ay + 6, stroke: '#16a34a', 'stroke-width': 2, opacity: q3 }));
-        g.appendChild(h.el('line', { x1: (Bx + Mx) / 2, y1: Ay - 6, x2: (Bx + Mx) / 2, y2: Ay + 6, stroke: '#16a34a', 'stroke-width': 2, opacity: q3 }));
+        g.appendChild(h.el('line', { x1: (Ax + Mx) / 2, y1: Ay - 6, x2: (Ax + Mx) / 2, y2: Ay + 6, stroke: '#16a34a', 'stroke-width': 2, opacity: pMarks }));
+        g.appendChild(h.el('line', { x1: (Bx + Mx) / 2, y1: Ay - 6, x2: (Bx + Mx) / 2, y2: Ay + 6, stroke: '#16a34a', 'stroke-width': 2, opacity: pMarks }));
+      }
+
+      // Ferramentas reais: compasso articulado (A → levanta → B) + régua lisa + lápis
+      if (toolsM) {
+        var mA1 = { needle: [Ax, Ay], r: R, ang: 58 };
+        var mB0 = { needle: [Bx, By], r: R, ang: 122 };
+        if (t < 0.34) {
+          var tA = toolsM.arcTip(Ax, Ay, R, h.lerp(-58, 58, q1));
+          toolsM.compasso(g, Ax, Ay, tA[0], tA[1], { cor: '#2563eb', legLen: 94, opacity: t < 0.08 ? 0.92 : 1 });
+        } else if (t < 0.42) {
+          var icM = toolsM.interpCompasso(mA1, mB0, qLift);
+          toolsM.compasso(g, icM.needle[0], icM.needle[1], icM.tip[0], icM.tip[1], { cor: '#7c3aed', legLen: 94, lift: icM.lift });
+        } else if (t < 0.70) {
+          var tB = toolsM.arcTip(Bx, By, R, h.lerp(122, 238, q2));
+          toolsM.compasso(g, Bx, By, tB[0], tB[1], { cor: '#7c3aed', legLen: 94 });
+        } else {
+          var opRM = toolsM.envelope(h.subT(t, 0.70, 1.0), 0.14, 0.14);
+          toolsM.regua(g, Mx, 272, Mx, 34, { side: -1, margin: 10, graduada: false, width: 22, label: 'régua', opacity: opRM });
+          if (t >= 0.72 && t <= 0.99) {
+            toolsM.lapis(g, Mx, q3 > 0.01 ? yEnd : 34, { cor: '#16a34a', angleDeg: -32, opacity: opRM, drawing: q3 > 0.01 && q3 < 0.99 });
+          }
+        }
       }
       h.txt(g, 230, 294, 'Mediatriz PQ: perpendicular a AB (90°) passando pelo ponto médio M', { fill: '#0f172a', size: 10.8, weight: 700 });
     }
@@ -324,6 +391,23 @@
         h.txt(g, Ax, Ay - 14, 'α + γ + β = 180°', { fill: '#b91c1c', size: 12, weight: 800, opacity: pFin });
       }
 
+      // Ferramentas reais: esquadro desliza da base BC até A e lápis traça r ∥ BC; transferidor confirma 180°
+      if (h.tools) {
+        if (t >= 0.06 && t < 0.42) {
+          var pSlide = h.easeInOut(h.subT(t, 0.08, 0.16));
+          var opEsq = h.tools.envelope(h.subT(t, 0.06, 0.42), 0.16, 0.18);
+          var yEsq = h.lerp(By, Ay, pSlide);
+          h.tools.esquadro(g, 118, yEsq, 0, { leg1: 112, leg2: 52, flip: 1, opacity: opEsq * 0.85 });
+          h.tools.regua(g, 118, By + 18, 118, Ay - 32, { side: -1, graduada: false, width: 16, margin: 12, opacity: opEsq * 0.85 });
+          if (pR > 0.02 && pR < 0.99) {
+            h.tools.lapis(g, h.lerp(Ax, 424, pR), Ay, { cor: '#dc2626', angleDeg: -42, opacity: opEsq });
+          }
+        } else if (t >= 0.80) {
+          var opTr = h.easeInOut(h.subT(t, 0.80, 0.92)) * 0.56;
+          h.tools.transferidor(g, Ax, Ay, 52, 180, { opacity: opTr });
+        }
+      }
+
       h.txt(g, Bx + 44, By - 10, 'α=' + aDeg + '°', { fill: '#1d4ed8', size: 10.5, weight: 800 });
       h.txt(g, Cx - 46, Cy - 10, 'β=' + bDeg + '°', { fill: '#6d28d9', size: 10.5, weight: 800 });
       h.txt(g, Ax, Ay + 48, 'γ=' + gDeg + '°', { fill: '#15803d', size: 10.5, weight: 800 });
@@ -369,40 +453,52 @@
         var rB = b * esc, rC = c * esc;
         var ok = b + c > a;
 
-        var p1 = h.easeInOut(h.subT(t, 0.08, 0.38));
-        var p2 = h.easeInOut(h.subT(t, 0.38, 0.72));
-        var p3 = h.easeInOut(h.subT(t, 0.72, 1.0));
+        var pBase = h.easeInOut(h.subT(t, 0.0, 0.08));
+        var p1 = h.easeInOut(h.subT(t, 0.08, 0.36));
+        var pLift = h.subT(t, 0.36, 0.44);
+        var p2 = h.easeInOut(h.subT(t, 0.44, 0.72));
+        var p3 = h.easeInOut(h.subT(t, 0.74, 1.0));
+        var toolsT = h.tools;
 
-        // Base AB
-        g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: Bx, y2: By, stroke: '#0f172a', 'stroke-width': 3 }));
+        // Base AB (desenhada com régua graduada)
+        var bxNow = t < 0.08 ? h.lerp(Ax, Bx, pBase) : Bx;
+        g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: bxNow, y2: By, stroke: '#0f172a', 'stroke-width': 3 }));
         g.appendChild(h.el('circle', { cx: Ax, cy: Ay, r: 4.5, fill: '#2563eb' }));
-        g.appendChild(h.el('circle', { cx: Bx, cy: By, r: 4.5, fill: '#7c3aed' }));
+        if (t >= 0.06) g.appendChild(h.el('circle', { cx: Bx, cy: By, r: 4.5, fill: '#7c3aed' }));
         h.txt(g, Ax - 12, Ay + 16, 'A', { fill: '#1d4ed8', size: 11.5, weight: 800 });
         h.txt(g, Bx + 12, By + 16, 'B', { fill: '#6d28d9', size: 11.5, weight: 800 });
         h.txt(g, (Ax + Bx) / 2, Ay + 20, 'Base a = 9', { fill: '#0f172a', size: 11.5, weight: 800 });
 
         // Arco azul (b = 4)
+        var angBEnd = ok ? Math.acos((a * a + b * b - c * c) / (2 * a * b)) * 180 / Math.PI : 18;
         if (p1 > 0.01) {
           g.appendChild(h.el('path', { d: h.arcPath(Ax, Ay, rB, 0, h.lerp(0, 120, p1)), fill: 'none', stroke: '#2563eb', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
-          var angB = h.lerp(0, ok ? Math.acos((a * a + b * b - c * c) / (2 * a * b)) * 180 / Math.PI : 18, p1);
+          var angB = h.lerp(0, angBEnd, p1);
           g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: Ax + rB * Math.cos(angB * Math.PI / 180), y2: Ay - rB * Math.sin(angB * Math.PI / 180), stroke: '#2563eb', 'stroke-width': 2.4 }));
         }
         // Arco roxo (c)
+        var angCEnd = ok ? 180 - Math.acos((a * a + c * c - b * b) / (2 * a * c)) * 180 / Math.PI : 162;
         if (p2 > 0.01) {
           g.appendChild(h.el('path', { d: h.arcPath(Bx, By, rC, h.lerp(180, 60, p2), 180), fill: 'none', stroke: '#7c3aed', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' }));
-          var angC = h.lerp(180, ok ? 180 - Math.acos((a * a + c * c - b * b) / (2 * a * c)) * 180 / Math.PI : 162, p2);
+          var angC = h.lerp(180, angCEnd, p2);
           g.appendChild(h.el('line', { x1: Bx, y1: By, x2: Bx + rC * Math.cos(angC * Math.PI / 180), y2: By - rC * Math.sin(angC * Math.PI / 180), stroke: '#7c3aed', 'stroke-width': 2.4 }));
         }
 
         // Conclusão
+        var Cx = Ax, Cy = Ay;
         if (ok) {
           var dx = (a * a + b * b - c * c) / (2 * a);
           var dy = Math.sqrt(Math.max(0, b * b - dx * dx));
-          var Cx = Ax + dx * esc, Cy = Ay - dy * esc;
+          Cx = Ax + dx * esc; Cy = Ay - dy * esc;
           if (p3 > 0.02) {
-            g.appendChild(h.el('polygon', { points: h.polyPts([[Ax, Ay], [Bx, By], [Cx, Cy]]), fill: 'rgba(22,163,74,0.20)', stroke: '#16a34a', 'stroke-width': 2.6, opacity: p3 }));
-            g.appendChild(h.el('circle', { cx: Cx, cy: Cy, r: 5, fill: '#16a34a', opacity: p3 }));
-            h.txt(g, Cx, Cy - 12, 'C (encontro!)', { fill: '#15803d', size: 11.5, weight: 800, opacity: p3 });
+            var pAC = h.easeInOut(h.subT(p3, 0.0, 0.45));
+            var pBC = h.easeInOut(h.subT(p3, 0.45, 0.90));
+            var pFill = h.easeInOut(h.subT(p3, 0.72, 1.0));
+            g.appendChild(h.el('polygon', { points: h.polyPts([[Ax, Ay], [Bx, By], [Cx, Cy]]), fill: 'rgba(22,163,74,0.20)', stroke: 'none', opacity: pFill }));
+            g.appendChild(h.el('line', { x1: Ax, y1: Ay, x2: h.lerp(Ax, Cx, pAC), y2: h.lerp(Ay, Cy, pAC), stroke: '#16a34a', 'stroke-width': 2.6 }));
+            if (pBC > 0.01) g.appendChild(h.el('line', { x1: Bx, y1: By, x2: h.lerp(Bx, Cx, pBC), y2: h.lerp(By, Cy, pBC), stroke: '#16a34a', 'stroke-width': 2.6 }));
+            g.appendChild(h.el('circle', { cx: Cx, cy: Cy, r: 5, fill: '#16a34a', opacity: Math.min(1, p3 * 2) }));
+            h.txt(g, Cx, Cy - 12, 'C (encontro!)', { fill: '#15803d', size: 11.5, weight: 800, opacity: Math.min(1, p3 * 2) });
           }
         } else if (p3 > 0.05) {
           var gapX1 = Ax + rB, gapX2 = Bx - rC;
@@ -412,6 +508,36 @@
           } else {
             g.appendChild(h.el('circle', { cx: gapX1, cy: Ay, r: 6, fill: '#f59e0b', opacity: p3 }));
             h.txt(g, gapX1, Ay - 18, 'Apenas tangenciam na base (área 0)!', { fill: '#b45309', size: 11, weight: 800, opacity: p3 });
+          }
+        }
+
+        // Ferramentas reais: régua graduada na base, compasso em A → levanta → compasso em B, régua+lápis fechando AC e BC
+        if (toolsT) {
+          var sA1 = { needle: [Ax, Ay], r: rB, ang: 120 };
+          var sB0 = { needle: [Bx, By], r: rC, ang: 180 };
+          if (t < 0.08) {
+            toolsT.regua(g, Ax, Ay, Bx, By, { side: 1, margin: 16, graduada: true, tickStep: 13, width: 20, label: 'a = 9', opacity: 0.92 });
+            toolsT.lapis(g, bxNow, By, { cor: '#0f172a', angleDeg: -42, drawing: t > 0.01 });
+          } else if (t < 0.36) {
+            var tipA = toolsT.arcTip(Ax, Ay, rB, h.lerp(0, 120, p1));
+            toolsT.compasso(g, Ax, Ay, tipA[0], tipA[1], { cor: '#2563eb', legLen: 88 });
+          } else if (t < 0.44) {
+            var icT = toolsT.interpCompasso(sA1, sB0, pLift);
+            toolsT.compasso(g, icT.needle[0], icT.needle[1], icT.tip[0], icT.tip[1], { cor: '#7c3aed', legLen: 92, lift: icT.lift });
+          } else if (t < 0.72) {
+            var tipB = toolsT.arcTip(Bx, By, rC, h.lerp(180, 60, p2));
+            toolsT.compasso(g, Bx, By, tipB[0], tipB[1], { cor: '#7c3aed', legLen: 92 });
+          } else if (ok && t < 0.98) {
+            var opEnd = toolsT.envelope(h.subT(t, 0.74, 0.98), 0.12, 0.16);
+            if (p3 < 0.45) {
+              var qAC = h.easeInOut(h.subT(p3, 0.0, 0.45));
+              toolsT.regua(g, Ax, Ay, Cx, Cy, { side: 1, margin: 14, graduada: true, tickStep: 13, width: 19, label: 'b = 4', opacity: opEnd });
+              toolsT.lapis(g, h.lerp(Ax, Cx, qAC), h.lerp(Ay, Cy, qAC), { cor: '#16a34a', angleDeg: -40, opacity: opEnd });
+            } else {
+              var qBC = h.easeInOut(h.subT(p3, 0.45, 0.90));
+              toolsT.regua(g, Bx, By, Cx, Cy, { side: -1, margin: 14, graduada: true, tickStep: 13, width: 19, label: 'c = ' + c, opacity: opEnd });
+              toolsT.lapis(g, h.lerp(Bx, Cx, qBC), h.lerp(By, Cy, qBC), { cor: '#16a34a', angleDeg: -38, opacity: opEnd });
+            }
           }
         }
 
@@ -772,17 +898,19 @@
         // Triângulo
         g.appendChild(h.el('polygon', { points: h.polyPts([A, B, C]), fill: '#f8fafc', stroke: '#0f172a', 'stroke-width': 2.4 }));
 
-        // Círculo inscrito ou circunscrito na etapa 4
+        // Círculo inscrito ou circunscrito na etapa 4 (traçado com compasso!)
         if (p4 > 0.02 && s.ponto === 'incentro') {
-          g.appendChild(h.el('circle', { cx: I[0], cy: I[1], r: rIn * p4, fill: 'rgba(22,163,74,0.12)', stroke: '#16a34a', 'stroke-width': 2 }));
+          g.appendChild(h.el('circle', { cx: I[0], cy: I[1], r: rIn, fill: 'rgba(22,163,74,0.12)', stroke: 'none', opacity: h.subT(p4, 0.7, 1) }));
+          g.appendChild(h.el('path', { d: h.arcPath(I[0], I[1], rIn, 0, h.lerp(0, 359.5, p4)), fill: 'none', stroke: '#16a34a', 'stroke-width': 2.1 }));
         }
         if (p4 > 0.02 && s.ponto === 'circuncentro') {
-          g.appendChild(h.el('circle', { cx: O[0], cy: O[1], r: rCirc * p4, fill: 'none', stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+          g.appendChild(h.el('path', { d: h.arcPath(O[0], O[1], rCirc, 0, h.lerp(0, 359.5, p4)), fill: 'none', stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
         }
 
         // 3 linhas notáveis crescendo progressivamente
         var ps = [p1, p2, p3];
         var cols = ['#2563eb', '#2563eb', '#7c3aed'];
+        var activeIdx = -1;
         for (var i = 0; i < 3; i++) {
           if (ps[i] > 0.01) {
             var P0 = lines[i][0], P1 = lines[i][1];
@@ -790,6 +918,7 @@
               x1: P0[0], y1: P0[1], x2: h.lerp(P0[0], P1[0], ps[i]), y2: h.lerp(P0[1], P1[1], ps[i]),
               stroke: cols[i], 'stroke-width': 2.2, 'stroke-dasharray': s.ponto === 'circuncentro' ? '5 3' : 'none'
             }));
+            if (ps[i] < 0.99 && activeIdx === -1) activeIdx = i;
           }
         }
 
@@ -798,6 +927,34 @@
           var opC = h.subT(t, 0.50, 0.68);
           g.appendChild(h.el('circle', { cx: centro[0], cy: centro[1], r: 5 + p4 * 2, fill: '#dc2626', opacity: opC }));
           h.txt(g, centro[0] + 13, centro[1] - 8, letra, { fill: '#b91c1c', size: 13, weight: 800, opacity: opC });
+        }
+
+        // Ferramentas reais: régua / esquadro + lápis nas 3 linhas; compasso nas circunferências (Incentro / Circuncentro)
+        if (h.tools) {
+          if (t < 0.80 && activeIdx >= 0) {
+            var L0 = lines[activeIdx][0], L1 = lines[activeIdx][1];
+            var pa = ps[activeIdx];
+            var lx = h.lerp(L0[0], L1[0], pa), ly = h.lerp(L0[1], L1[1], pa);
+            var usaEsquadro = (s.ponto === 'circuncentro' || s.ponto === 'ortocentro');
+            if (usaEsquadro) {
+              var ladosRef = [[B, C], [C, A], [A, B]][activeIdx];
+              var angSide = Math.atan2(-(ladosRef[1][1] - ladosRef[0][1]), ladosRef[1][0] - ladosRef[0][0]) * 180 / Math.PI;
+              var footPt = (s.ponto === 'circuncentro') ? L0 : L1;
+              h.tools.esquadro(g, footPt[0], footPt[1], angSide, { leg1: 60, leg2: 46, flip: 1, opacity: 0.78 });
+            } else {
+              h.tools.regua(g, L0[0], L0[1], L1[0], L1[1], { side: 1, margin: 12, graduada: false, width: 17, opacity: 0.76 });
+            }
+            h.tools.lapis(g, lx, ly, { cor: cols[activeIdx], angleDeg: -42, opacity: 0.95 });
+          } else if (t >= 0.80 && t < 0.99) {
+            var opCp = h.tools.envelope(h.subT(t, 0.80, 0.99), 0.14, 0.16);
+            if (s.ponto === 'incentro') {
+              var tipI = h.tools.arcTip(I[0], I[1], rIn, h.lerp(0, 359.5, p4));
+              h.tools.compasso(g, I[0], I[1], tipI[0], tipI[1], { cor: '#16a34a', legLen: 82, opacity: opCp });
+            } else if (s.ponto === 'circuncentro') {
+              var tipO = h.tools.arcTip(O[0], O[1], rCirc, h.lerp(0, 359.5, p4));
+              h.tools.compasso(g, O[0], O[1], tipO[0], tipO[1], { cor: '#16a34a', legLen: 96, opacity: opCp });
+            }
+          }
         }
 
         h.txt(g, A[0], A[1] - 10, 'A', { fill: '#0f172a', size: 11.5, weight: 800 });

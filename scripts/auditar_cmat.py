@@ -150,6 +150,26 @@ def checar_bancos_labs(erros: list[str], avisos: list[str]) -> int:
     return verificados
 
 
+def checar_imagens_js(erros: list[str], avisos: list[str]) -> int:
+    js_dir = ROOT / "assets" / "js"
+    img_re = re.compile(r'assets/img/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|gif)', re.I)
+    encontradas: set[str] = set()
+    pendentes_9ano: list[str] = []
+    for f in sorted(js_dir.rglob("*.js")):
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        for ref in img_re.findall(txt):
+            encontradas.add(ref)
+            if not (ROOT / ref).exists():
+                if ref.startswith("assets/img/jogo-9ano/"):
+                    pendentes_9ano.append(ref)
+                else:
+                    erros.append(f"[IMG] Imagem ausente referenciada em {f.relative_to(ROOT)}: {ref}")
+    if pendentes_9ano:
+        unicos = sorted(set(pendentes_9ano))
+        avisos.append(f"[IMG] {len(unicos)} arte(s) pendente(s) em assets/img/jogo-9ano/ (Arquivo 9)")
+    return len(encontradas)
+
+
 def main() -> int:
     erros: list[str] = []
     avisos: list[str] = []
@@ -157,8 +177,9 @@ def main() -> int:
     n_html = checar_htmls(erros, avisos)
     n_pares = checar_paridade_dados(erros)
     n_labs = checar_bancos_labs(erros, avisos)
+    n_imgs = checar_imagens_js(erros, avisos)
 
-    print(f"CMAT Audit • HTMLs: {n_html} | Pares dados (.json/.js): {n_pares} | Labs 7º/8º: {n_labs}")
+    print(f"CMAT Audit • HTMLs: {n_html} | Pares dados (.json/.js): {n_pares} | Labs 7º/8º: {n_labs} | Imgs em JS: {n_imgs}")
     if avisos:
         print(f"Avisos ({len(avisos)}):")
         for a in avisos:

@@ -115,6 +115,527 @@
            x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z';
   }
 
+  /* =========================================================================
+     FERRAMENTAS VIRTUAIS DE CONSTRUÇÃO GEOMÉTRICA (100% SVG offline)
+     Compasso articulado, régua (graduada ou lisa), lápis, esquadro e transferidor
+     ========================================================================= */
+  function arcTip(cx, cy, r, aDeg) {
+    var rad = aDeg * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy - r * Math.sin(rad)];
+  }
+
+  function lerpPt(p0, p1, t) {
+    return [lerp(p0[0], p1[0], t), lerp(p0[1], p1[1], t)];
+  }
+
+  function envelope(p, fadeIn, fadeOut) {
+    var fi = typeof fadeIn === 'number' ? fadeIn : 0.12;
+    var fo = typeof fadeOut === 'number' ? fadeOut : 0.12;
+    var op = 1;
+    if (fi > 0 && p < fi) op = Math.min(op, p / fi);
+    if (fo > 0 && p > 1 - fo) op = Math.min(op, (1 - p) / fo);
+    return clamp(op, 0, 1);
+  }
+
+  function interpCompasso(a, b, u) {
+    var e = easeInOut(clamp(u, 0, 1));
+    var n = lerpPt(a.needle, b.needle, e);
+    var r = lerp(a.r, b.r, e);
+    // Interpola pelo menor arco angular entre a.ang e b.ang
+    var da = b.ang - a.ang;
+    while (da > 180) da -= 360;
+    while (da < -180) da += 360;
+    var ang = a.ang + da * e;
+    var tip = arcTip(n[0], n[1], r, ang);
+    return {
+      needle: n,
+      tip: tip,
+      r: r,
+      ang: ang,
+      lift: Math.sin(Math.PI * clamp(u, 0, 1))
+    };
+  }
+
+  function drawCompasso(g, nx, ny, px, py, opts) {
+    opts = opts || {};
+    var op = opts.opacity === undefined ? 1 : clamp(opts.opacity, 0, 1);
+    if (op <= 0.01) return;
+
+    var lift = clamp(opts.lift || 0, 0, 1);
+    var dxL = lift * 5, dyL = -lift * 12;
+    nx += dxL; ny += dyL;
+    px += dxL; py += dyL;
+
+    var cor = opts.cor || '#2563eb';
+    var vx = px - nx, vy = py - ny;
+    var dist = Math.hypot(vx, vy);
+    if (dist < 4) dist = 4;
+    var ux = vx / dist, uy = vy / dist;
+    var mx = (nx + px) / 2, my = (ny + py) / 2;
+
+    // Normal apontando preferencialmente para cima no SVG (y menor)
+    var perpX = -uy, perpY = ux;
+    if (perpY > 0) { perpX = -perpX; perpY = -perpY; }
+    if (opts.flip === -1) { perpX = -perpX; perpY = -perpY; }
+
+    // Altura realista da articulação (perna de comprimento confortável ~96px)
+    var legLen = Math.max(opts.legLen || 96, dist * 0.56 + 22);
+    var hHinge = Math.sqrt(Math.max(260, legLen * legLen - (dist / 2) * (dist / 2)));
+    hHinge = Math.min(hHinge, 108);
+    var hx = mx + perpX * hHinge;
+    var hy = my + perpY * hHinge;
+
+    var grp = el('g', { 'class': 'cmat-tool-compasso', opacity: op * (1 - lift * 0.25) });
+
+    // Sombra suave quando levantado ou marca de apoio quando plantado
+    if (lift > 0.05) {
+      grp.appendChild(el('ellipse', {
+        cx: nx - dxL, cy: ny - dyL + 1, rx: 3.5 + lift * 2, ry: 1.8 + lift,
+        fill: 'rgba(15,23,42,0.18)'
+      }));
+    } else if (opts.planted !== false) {
+      grp.appendChild(el('circle', {
+        cx: nx, cy: ny, r: 6.5,
+        fill: 'rgba(15,23,42,0.08)', stroke: '#475569', 'stroke-width': 1
+      }));
+    }
+
+    // Direções unitárias de cada perna (da articulação até a ponta)
+    function unitTo(tx, ty) {
+      var ddx = tx - hx, ddy = ty - hy;
+      var dd = Math.hypot(ddx, ddy) || 1;
+      return [ddx / dd, ddy / dd, dd];
+    }
+    var u1 = unitTo(nx, ny);
+    var u2 = unitTo(px, py);
+
+    // Perna 1 (ponta seca metálica)
+    var nBaseX = nx - u1[0] * 17, nBaseY = ny - u1[1] * 17;
+    var nW = 3.6;
+    var nPx = -u1[1] * nW, nPy = u1[0] * nW;
+    // Corpo escovado da perna
+    grp.appendChild(el('polygon', {
+      points: polyPts([
+        [hx - nPx * 1.35, hy - nPy * 1.35],
+        [hx + nPx * 1.35, hy + nPy * 1.35],
+        [nBaseX + nPx * 0.65, nBaseY + nPy * 0.65],
+        [nBaseX - nPx * 0.65, nBaseY - nPy * 0.65]
+      ]),
+      fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.1, 'stroke-linejoin': 'round'
+    }));
+    // Brilho metálico
+    grp.appendChild(el('line', {
+      x1: hx + nPx * 0.3, y1: hy + nPy * 0.3, x2: nBaseX + nPx * 0.2, y2: nBaseY + nPy * 0.2,
+      stroke: '#f8fafc', 'stroke-width': 1.2
+    }));
+    // Agulha de aço
+    grp.appendChild(el('line', {
+      x1: nBaseX, y1: nBaseY, x2: nx, y2: ny,
+      stroke: '#1e293b', 'stroke-width': 1.8, 'stroke-linecap': 'round'
+    }));
+    grp.appendChild(el('circle', { cx: nx, cy: ny, r: 1.6, fill: '#0f172a' }));
+
+    // Perna 2 (porta-grafite)
+    var pSleeveStartX = px - u2[0] * 26, pSleeveStartY = py - u2[1] * 26;
+    var pLeadBaseX = px - u2[0] * 8, pLeadBaseY = py - u2[1] * 8;
+    var pPx = -u2[1] * nW, pPy = u2[0] * nW;
+    grp.appendChild(el('polygon', {
+      points: polyPts([
+        [hx - pPx * 1.35, hy - pPy * 1.35],
+        [hx + pPx * 1.35, hy + pPy * 1.35],
+        [pSleeveStartX + pPx * 0.72, pSleeveStartY + pPy * 0.72],
+        [pSleeveStartX - pPx * 0.72, pSleeveStartY - pPy * 0.72]
+      ]),
+      fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.1, 'stroke-linejoin': 'round'
+    }));
+    // Manga colorida do lápis/grafite
+    grp.appendChild(el('polygon', {
+      points: polyPts([
+        [pSleeveStartX - pPx * 0.9, pSleeveStartY - pPy * 0.9],
+        [pSleeveStartX + pPx * 0.9, pSleeveStartY + pPy * 0.9],
+        [pLeadBaseX + pPx * 0.55, pLeadBaseY + pPy * 0.55],
+        [pLeadBaseX - pPx * 0.55, pLeadBaseY - pPy * 0.55]
+      ]),
+      fill: cor, stroke: '#1e293b', 'stroke-width': 0.9, 'stroke-linejoin': 'round'
+    }));
+    // Ponta cônica apontada
+    grp.appendChild(el('polygon', {
+      points: polyPts([
+        [pLeadBaseX - pPx * 0.52, pLeadBaseY - pPy * 0.52],
+        [pLeadBaseX + pPx * 0.52, pLeadBaseY + pPy * 0.52],
+        [px, py]
+      ]),
+      fill: '#fde68a', stroke: '#334155', 'stroke-width': 0.75
+    }));
+    grp.appendChild(el('circle', { cx: px, cy: py, r: 1.9, fill: cor }));
+
+    // Barra estabilizadora / rosca central discreta
+    var br1 = [lerp(hx, nx, 0.36), lerp(hy, ny, 0.36)];
+    var br2 = [lerp(hx, px, 0.36), lerp(hy, py, 0.36)];
+    grp.appendChild(el('line', { x1: br1[0], y1: br1[1], x2: br2[0], y2: br2[1], stroke: '#64748b', 'stroke-width': 1.9 }));
+    var brMid = [(br1[0] + br2[0]) / 2, (br1[1] + br2[1]) / 2];
+    grp.appendChild(el('rect', {
+      x: brMid[0] - 4.5, y: brMid[1] - 3, width: 9, height: 6, rx: 1.5,
+      fill: '#f59e0b', stroke: '#78350f', 'stroke-width': 0.8,
+      transform: 'rotate(' + (Math.atan2(br2[1] - br1[1], br2[0] - br1[0]) * 180 / Math.PI).toFixed(1) + ' ' + brMid[0].toFixed(1) + ' ' + brMid[1].toFixed(1) + ')'
+    }));
+
+    // Cabo superior recartilhado
+    var handleTipX = hx + perpX * 22, handleTipY = hy + perpY * 22;
+    grp.appendChild(el('line', {
+      x1: hx, y1: hy, x2: handleTipX, y2: handleTipY,
+      stroke: '#334155', 'stroke-width': 7.5, 'stroke-linecap': 'round'
+    }));
+    grp.appendChild(el('line', {
+      x1: hx, y1: hy, x2: handleTipX, y2: handleTipY,
+      stroke: '#94a3b8', 'stroke-width': 4.4, 'stroke-linecap': 'round'
+    }));
+    grp.appendChild(el('line', {
+      x1: hx + perpX * 6, y1: hy + perpY * 6, x2: hx + perpX * 19, y2: hy + perpY * 19,
+      stroke: '#f1f5f9', 'stroke-width': 1.5, 'stroke-dasharray': '1.8 2.2'
+    }));
+
+    // Articulação circular metálica com parafuso dourado
+    grp.appendChild(el('circle', { cx: hx, cy: hy, r: 7.5, fill: '#94a3b8', stroke: '#1e293b', 'stroke-width': 1.3 }));
+    grp.appendChild(el('circle', { cx: hx, cy: hy, r: 4.2, fill: '#f59e0b', stroke: '#78350f', 'stroke-width': 0.9 }));
+    grp.appendChild(el('circle', { cx: hx, cy: hy, r: 1.5, fill: '#475569' }));
+
+    g.appendChild(grp);
+  }
+
+  function drawRegua(g, x1, y1, x2, y2, opts) {
+    opts = opts || {};
+    var op = opts.opacity === undefined ? 1 : clamp(opts.opacity, 0, 1);
+    if (op <= 0.01) return;
+
+    var dx = x2 - x1, dy = y2 - y1;
+    var len = Math.hypot(dx, dy);
+    if (len < 6) return;
+    var ux = dx / len, uy = dy / len;
+    var side = opts.side === -1 ? -1 : 1;
+    var nx = -uy * side, ny = ux * side;
+    var margin = opts.margin !== undefined ? opts.margin : 20;
+    var thickness = opts.width || 24;
+
+    var ax = x1 - ux * margin, ay = y1 - uy * margin;
+    var bx = x2 + ux * margin, by = y2 + uy * margin;
+    // Pequeno afastamento para a borda encostar exatamente no traço sem cobri-lo
+    var ox = nx * 1.2, oy = ny * 1.2;
+    ax += ox; ay += oy; bx += ox; by += oy;
+
+    var grp = el('g', { 'class': 'cmat-tool-regua', opacity: op });
+    var pts = [
+      [ax, ay],
+      [bx, by],
+      [bx + nx * thickness, by + ny * thickness],
+      [ax + nx * thickness, ay + ny * thickness]
+    ];
+    grp.appendChild(el('polygon', {
+      points: polyPts(pts),
+      fill: 'rgba(224,242,254,0.72)',
+      stroke: '#0369a1',
+      'stroke-width': 1.2,
+      'stroke-linejoin': 'round'
+    }));
+    // Chanfro superior branco (efeito acrílico)
+    grp.appendChild(el('line', {
+      x1: ax + nx * 2.5, y1: ay + ny * 2.5,
+      x2: bx + nx * 2.5, y2: by + ny * 2.5,
+      stroke: 'rgba(255,255,255,0.85)', 'stroke-width': 2
+    }));
+
+    // Marcações de escala (opcional)
+    var totalLen = len + 2 * margin;
+    if (opts.graduada !== false) {
+      var step = opts.tickStep || 6;
+      var nTicks = Math.floor(totalLen / step);
+      for (var i = 0; i <= nTicks; i++) {
+        var d = i * step;
+        var major = (i % 5 === 0);
+        var tLen = major ? 7.5 : (i % 2 === 0 ? 4.8 : 3.2);
+        var tx = ax + ux * d, ty = ay + uy * d;
+        grp.appendChild(el('line', {
+          x1: tx, y1: ty, x2: tx + nx * tLen, y2: ty + ny * tLen,
+          stroke: '#0c4a6e', 'stroke-width': major ? 1.05 : 0.7, opacity: major ? 0.85 : 0.55
+        }));
+      }
+    }
+
+    if (opts.label) {
+      var mx = (ax + bx) / 2 + nx * (thickness * 0.62);
+      var my = (ay + by) / 2 + ny * (thickness * 0.62);
+      var angDeg = Math.atan2(uy, ux) * 180 / Math.PI;
+      if (angDeg > 90) angDeg -= 180;
+      if (angDeg < -90) angDeg += 180;
+      txt(grp, mx, my + 3, opts.label, {
+        fill: '#0c4a6e', size: 8.6, weight: 800, opacity: 0.82,
+        rotate: 'rotate(' + angDeg.toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')'
+      });
+    }
+
+    g.appendChild(grp);
+  }
+
+  function drawLapis(g, tipX, tipY, opts) {
+    opts = opts || {};
+    var op = opts.opacity === undefined ? 1 : clamp(opts.opacity, 0, 1);
+    if (op <= 0.01) return;
+
+    var cor = opts.cor || '#16a34a';
+    var ang = opts.angleDeg !== undefined ? opts.angleDeg : -46;
+    var len = opts.len || 56;
+    var w = 8.2;
+
+    var grp = el('g', {
+      'class': 'cmat-tool-lapis',
+      opacity: op,
+      transform: 'translate(' + tipX.toFixed(1) + ',' + tipY.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')'
+    });
+
+    // Marca sutil de contato da ponta
+    if (opts.drawing !== false) {
+      grp.appendChild(el('circle', { cx: 0, cy: 0, r: 2.3, fill: cor, opacity: 0.75 }));
+    }
+    // Ponta grafite/colorida
+    grp.appendChild(el('polygon', {
+      points: '0,0 5.5,-2.1 5.5,2.1',
+      fill: cor, stroke: '#1e293b', 'stroke-width': 0.7
+    }));
+    // Cone de madeira apontada
+    grp.appendChild(el('polygon', {
+      points: '5.5,-2.1 14,-' + (w / 2) + ' 14,' + (w / 2) + ' 5.5,2.1',
+      fill: '#fde68a', stroke: '#78350f', 'stroke-width': 0.8, 'stroke-linejoin': 'round'
+    }));
+    // Corpo hexagonal amarelo clássico (3 faixas para relevo)
+    grp.appendChild(el('rect', {
+      x: 14, y: -w / 2, width: len - 22, height: w, rx: 0.6,
+      fill: '#fbbf24', stroke: '#92400e', 'stroke-width': 0.9
+    }));
+    grp.appendChild(el('rect', {
+      x: 14, y: -w / 2 + 0.5, width: len - 22, height: w * 0.30,
+      fill: '#fde68a', opacity: 0.85
+    }));
+    grp.appendChild(el('rect', {
+      x: 14, y: w * 0.16, width: len - 22, height: w * 0.28,
+      fill: '#d97706', opacity: 0.55
+    }));
+    // Virola metálica
+    grp.appendChild(el('rect', {
+      x: len - 8, y: -w / 2, width: 6, height: w,
+      fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 0.8
+    }));
+    grp.appendChild(el('line', { x1: len - 5, y1: -w / 2, x2: len - 5, y2: w / 2, stroke: '#64748b', 'stroke-width': 0.7 }));
+    // Borracha rosa
+    grp.appendChild(el('rect', {
+      x: len - 2, y: -w / 2 + 0.3, width: 6.5, height: w - 0.6, rx: 2,
+      fill: '#f472b6', stroke: '#9d174d', 'stroke-width': 0.8
+    }));
+
+    g.appendChild(grp);
+  }
+
+  function drawEsquadro(g, vx, vy, angleDeg, opts) {
+    opts = opts || {};
+    var op = opts.opacity === undefined ? 1 : clamp(opts.opacity, 0, 1);
+    if (op <= 0.01) return;
+
+    var leg1 = opts.leg1 || 74;
+    var leg2 = opts.leg2 || 56;
+    var flip = opts.flip === -1 ? -1 : 1;
+    // Transformação: vértice de 90° em (0,0), cateto 1 ao longo de +x, cateto 2 ao longo de -y (ou +y se flip=-1)
+    var sY = -flip;
+    var ix = 14, iy = 14;
+    var s1 = Math.max(10, leg1 - 36);
+    var s2 = Math.max(10, leg2 - 28);
+
+    var dOuter = 'M 0 0 L ' + leg1.toFixed(1) + ' 0 L 0 ' + (leg2 * sY).toFixed(1) + ' Z';
+    var dInner = 'M ' + ix + ' ' + (iy * sY) +
+                 ' L ' + (ix + s1).toFixed(1) + ' ' + (iy * sY) +
+                 ' L ' + ix + ' ' + ((iy + s2) * sY).toFixed(1) + ' Z';
+
+    var grp = el('g', {
+      'class': 'cmat-tool-esquadro',
+      opacity: op,
+      transform: 'translate(' + vx.toFixed(1) + ',' + vy.toFixed(1) + ') rotate(' + (-angleDeg).toFixed(1) + ')'
+    });
+
+    grp.appendChild(el('path', {
+      d: dOuter + ' ' + dInner,
+      'fill-rule': 'evenodd',
+      fill: opts.fill || 'rgba(186,230,253,0.58)',
+      stroke: opts.stroke || '#0284c7',
+      'stroke-width': 1.35,
+      'stroke-linejoin': 'round'
+    }));
+    // Marca do ângulo reto no canto
+    grp.appendChild(el('path', {
+      d: 'M 0 ' + (8 * sY) + ' L 8 ' + (8 * sY) + ' L 8 0',
+      fill: 'none', stroke: '#0369a1', 'stroke-width': 1
+    }));
+    // Ticks finos ao longo do cateto 1
+    for (var i = 1; i < Math.floor(leg1 / 7); i++) {
+      var tx = i * 7;
+      var maj = (i % 4 === 0);
+      grp.appendChild(el('line', {
+        x1: tx, y1: 0, x2: tx, y2: (maj ? 5.8 : 3.5) * sY,
+        stroke: '#0c4a6e', 'stroke-width': maj ? 0.95 : 0.6, opacity: 0.65
+      }));
+    }
+
+    g.appendChild(grp);
+  }
+
+  function drawTransferidor(g, cx, cy, r, baseAngleDeg, opts) {
+    opts = opts || {};
+    var op = opts.opacity === undefined ? 1 : clamp(opts.opacity, 0, 1);
+    if (op <= 0.01) return;
+
+    var rIn = r * 0.56;
+    var base = baseAngleDeg || 0;
+    var grp = el('g', {
+      'class': 'cmat-tool-transferidor',
+      opacity: op,
+      transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + (-base).toFixed(1) + ')'
+    });
+
+    // Corpo semicircular com recorte central (evenodd)
+    var dExt = 'M ' + (-r).toFixed(1) + ' 0 A ' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 1 ' + r.toFixed(1) + ' 0 Z';
+    var dInt = 'M ' + (-rIn).toFixed(1) + ' -6 A ' + rIn.toFixed(1) + ' ' + rIn.toFixed(1) + ' 0 0 1 ' + rIn.toFixed(1) + ' -6 Z';
+    grp.appendChild(el('path', {
+      d: dExt + ' ' + dInt,
+      'fill-rule': 'evenodd',
+      fill: 'rgba(254,243,199,0.52)',
+      stroke: '#b45309',
+      'stroke-width': 1.25
+    }));
+
+    // Mira central
+    grp.appendChild(el('line', { x1: -7, y1: 0, x2: 7, y2: 0, stroke: '#92400e', 'stroke-width': 1 }));
+    grp.appendChild(el('line', { x1: 0, y1: -7, x2: 0, y2: 2, stroke: '#92400e', 'stroke-width': 1 }));
+    grp.appendChild(el('circle', { cx: 0, cy: 0, r: 2, fill: '#b45309' }));
+
+    // Escala em graus (0° a 180°)
+    for (var deg = 0; deg <= 180; deg += 5) {
+      var rad = deg * Math.PI / 180;
+      var maj = (deg % 30 === 0);
+      var med = (deg % 10 === 0);
+      var tIn = maj ? r - 9 : (med ? r - 6 : r - 3.5);
+      grp.appendChild(el('line', {
+        x1: r * Math.cos(rad), y1: -r * Math.sin(rad),
+        x2: tIn * Math.cos(rad), y2: -tIn * Math.sin(rad),
+        stroke: '#78350f', 'stroke-width': maj ? 1.05 : 0.6, opacity: maj ? 0.9 : 0.6
+      }));
+      if (maj && deg > 0 && deg < 180 && r >= 48) {
+        var lr = r - 17;
+        txt(grp, lr * Math.cos(rad), -lr * Math.sin(rad) + 2.5, deg + '°', {
+          fill: '#78350f', size: 6.8, weight: 800, opacity: 0.85
+        });
+      }
+    }
+
+    g.appendChild(grp);
+  }
+
+  function obterCamadaFerramentas(svg, layerId) {
+    if (!svg) return null;
+    var id = layerId || 'cmat-lab-tools-layer';
+    var g = svg.querySelector('#' + id);
+    if (!g) {
+      var vb = (svg.getAttribute('viewBox') || '0 0 440 310').split(/\s+/).map(Number);
+      var vw = vb[2] || 440, vh = vb[3] || 310;
+      var clipId = id + '-clip';
+      var defs = svg.querySelector('defs');
+      if (!defs) {
+        defs = el('defs');
+        svg.insertBefore(defs, svg.firstChild);
+      }
+      if (!svg.querySelector('#' + clipId)) {
+        var cp = el('clipPath', { id: clipId });
+        cp.appendChild(el('rect', { x: 4, y: 4, width: vw - 8, height: vh - 8, rx: 8 }));
+        defs.appendChild(cp);
+      }
+      g = el('g', { id: id, 'class': 'cmat-lab-tools-layer', 'clip-path': 'url(#' + clipId + ')' });
+      g.style.pointerEvents = 'none';
+      svg.appendChild(g);
+    }
+    return g;
+  }
+
+  function criarToggleFerramentas(container, onChange, opts) {
+    opts = opts || {};
+    var ativo = !!opts.inicial;
+    var wrap = document.createElement('div');
+    wrap.className = 'cmat-tools-toggle-box';
+    wrap.style.cssText = 'margin:0 0 0.75rem;display:flex;align-items:center;';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm';
+    btn.style.cssText = 'display:inline-flex;align-items:center;gap:0.38rem;padding:0.32rem 0.72rem;font-size:0.78rem;font-weight:700;border-radius:999px;white-space:nowrap;cursor:pointer;transition:all 0.16s ease;';
+
+    var labelAtivo = opts.labelAtivo || opts.titulo || 'Ferramentas visíveis';
+    var labelInativo = opts.labelInativo || ('Mostrar ' + (opts.titulo ? opts.titulo.toLowerCase() : 'ferramentas'));
+    var iconSvgOff = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M10.5 6.8 5 21"/><path d="M13.5 6.8 19 21"/><path d="M7.5 14h9"/></svg>';
+    var iconSvgOn = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+    function atualizarUI() {
+      btn.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+      if (ativo) {
+        btn.style.background = '#4f46e5';
+        btn.style.color = '#ffffff';
+        btn.style.border = '1.5px solid #4338ca';
+        btn.innerHTML = iconSvgOn + '<span>' + labelAtivo + '</span>';
+      } else {
+        btn.style.background = '#eef2ff';
+        btn.style.color = '#4338ca';
+        btn.style.border = '1.5px dashed #6366f1';
+        btn.innerHTML = iconSvgOff + '<span>' + labelInativo + '</span>';
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      ativo = !ativo;
+      atualizarUI();
+      if (typeof onChange === 'function') onChange(ativo);
+    });
+
+    wrap.appendChild(btn);
+    if (container) {
+      var atalhos = container.querySelector ? container.querySelector('.atalhos-row') : null;
+      if (atalhos && atalhos.parentNode === container) {
+        atalhos.style.marginBottom = '0.55rem';
+        container.insertBefore(wrap, atalhos.nextSibling);
+      } else {
+        container.insertBefore(wrap, container.firstChild);
+      }
+    }
+    atualizarUI();
+
+    return {
+      el: wrap,
+      isAtivo: function () { return ativo; },
+      setAtivo: function (v) {
+        ativo = !!v;
+        atualizarUI();
+        if (typeof onChange === 'function') onChange(ativo);
+      }
+    };
+  }
+
+  var TOOLS = {
+    arcTip: arcTip,
+    lerpPt: lerpPt,
+    envelope: envelope,
+    interpCompasso: interpCompasso,
+    compasso: drawCompasso,
+    regua: drawRegua,
+    lapis: drawLapis,
+    esquadro: drawEsquadro,
+    transferidor: drawTransferidor,
+    camada: obterCamadaFerramentas,
+    criarToggle: criarToggleFerramentas
+  };
+
   var HELPERS = {
     NS: NS,
     el: el,
@@ -127,7 +648,8 @@
     fmt: fmt,
     polyPts: polyPts,
     arcPath: arcPath,
-    wedgePath: wedgePath
+    wedgePath: wedgePath,
+    tools: TOOLS
   };
 
   function register(chave, definicao) {
@@ -138,6 +660,7 @@
   function criarSvgPadrao(width, height) {
     var w = width || 460;
     var h = height || 320;
+    var clipId = 'cmat-demo-clip-' + (CONTADOR_UID++);
     var svg = el('svg', {
       'class': 'cmat-demo-svg',
       width: w,
@@ -148,11 +671,16 @@
     });
     svg.style.maxWidth = '100%';
     svg.style.height = 'auto';
+    var defs = el('defs');
+    var cp = el('clipPath', { id: clipId });
+    cp.appendChild(el('rect', { x: 8, y: 8, width: w - 16, height: h - 16, rx: 10 }));
+    defs.appendChild(cp);
+    svg.appendChild(defs);
     svg.appendChild(el('rect', {
       x: 8, y: 8, width: w - 16, height: h - 16, rx: 10,
       fill: '#ffffff', stroke: '#e2e8f0', 'stroke-width': 1.2
     }));
-    var gCena = el('g', { 'class': 'cmat-demo-cena' });
+    var gCena = el('g', { 'class': 'cmat-demo-cena', 'clip-path': 'url(#' + clipId + ')' });
     svg.appendChild(gCena);
     svg.appendChild(el('text', {
       x: w - 16,
@@ -447,12 +975,13 @@
     stepBox.appendChild(stepFormula);
     controlesCol.appendChild(stepBox);
 
+    var FATOR_DURACAO = 1.19; // ~16% mais lento para melhor acompanhamento visual
     var tAtual = 0;
     var rafId = null;
     var ultimoTs = null;
-    var duracaoMs = def.duracaoMs || 5500;
+    var duracaoMs = Math.round((def.duracaoMs || 5500) * FATOR_DURACAO);
     var alvoT = null;
-    var duracaoAlvoMs = 450;
+    var duracaoAlvoMs = Math.round(450 * FATOR_DURACAO);
 
     function etapaAtiva(t) {
       var etapas = obterEtapas();
@@ -554,7 +1083,7 @@
         return;
       }
       alvoT = destinoT;
-      duracaoAlvoMs = Math.max(260, Math.abs(destinoT - tAtual) * 900);
+      duracaoAlvoMs = Math.max(310, Math.abs(destinoT - tAtual) * 900 * FATOR_DURACAO);
       ultimoTs = null;
       btnPlay.textContent = '⏸ Pausar';
       rafId = requestAnimationFrame(tick);
@@ -627,6 +1156,7 @@
     register: register,
     montarTodos: montarTodos,
     pausarTodas: pausarTodas,
-    helpers: HELPERS
+    helpers: HELPERS,
+    tools: TOOLS
   };
 })();

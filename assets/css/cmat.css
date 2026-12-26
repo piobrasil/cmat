@@ -541,6 +541,73 @@ sub {
   border-bottom: 1px solid var(--border);
 }
 
+.gaveta-topo-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+  margin: -0.35rem 0 -0.35rem -0.45rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.gaveta-topo-link:hover,
+.gaveta-topo-link:focus-visible {
+  background-color: var(--bg-subtle);
+  outline: none;
+}
+
+.gaveta-topo-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--serie-cor, var(--blue));
+}
+
+.gaveta-topo-link:hover strong,
+.gaveta-topo-link:focus-visible strong {
+  color: var(--serie-cor, var(--blue)) !important;
+}
+
+.gaveta-topo-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.gaveta-topo-link:hover .gaveta-topo-ico {
+  transform: translateY(-1px);
+}
+
+.gaveta-topo-textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gaveta-topo-textos > strong,
+.gaveta-topo-textos > span {
+  overflow-wrap: anywhere;
+}
+
+.gaveta-topo-acao {
+  margin-top: 0.22rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--serie-cor, var(--blue));
+  line-height: 1.2;
+}
+
 .btn-fechar {
   width: 36px;
   height: 36px;
@@ -1982,7 +2049,8 @@ body[data-serie="8ano"] {
   --serie-cor: #059669;
 }
 
-body[data-serie="8ano"] .brand-mark {
+body[data-serie="8ano"] .brand-mark,
+body[data-serie="8ano"] .gaveta-topo-ico {
   background-color: #ecfdf5;
   border-color: #a7f3d0;
   color: #059669;
@@ -1992,7 +2060,8 @@ body[data-serie="7ano"] {
   --serie-cor: #7c3aed;
 }
 
-body[data-serie="7ano"] .brand-mark {
+body[data-serie="7ano"] .brand-mark,
+body[data-serie="7ano"] .gaveta-topo-ico {
   background-color: #f5f3ff;
   border-color: #ddd6fe;
   color: #7c3aed;
@@ -2002,7 +2071,8 @@ body[data-serie="6ano"] {
   --serie-cor: #d97706;
 }
 
-body[data-serie="6ano"] .brand-mark {
+body[data-serie="6ano"] .brand-mark,
+body[data-serie="6ano"] .gaveta-topo-ico {
   background-color: #fffbeb;
   border-color: #fde68a;
   color: #d97706;
@@ -4789,6 +4859,42 @@ a.cmat-faixa-card:hover .cmat-faixa-seta {
 
 body.modo-projetor .cmat-faixa-inicio {
   display: none;
+}
+
+.livro-prog-wrap {
+  margin-top: 0.72rem;
+  padding-top: 0.62rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.livro-prog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-sec);
+}
+
+.livro-prog-meta strong {
+  color: #b45309;
+}
+
+.livro-prog-trilha {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.livro-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+  transition: width 0.25s ease;
 }
 
 .cmat-demo-legenda {

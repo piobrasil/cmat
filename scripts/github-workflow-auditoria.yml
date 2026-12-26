@@ -26,10 +26,11 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Validar sintaxe dos motores JS
+      - name: Validar sintaxe dos motores JS e bancos de questões
         run: |
           node --check sw.js
           node --check dados/resultados-endpoints.js
           for f in assets/js/cmat-*.js; do
             node --check "$f"
           done
+          node scripts/auditar_questoes.js
