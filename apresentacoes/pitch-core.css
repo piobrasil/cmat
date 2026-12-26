@@ -661,8 +661,8 @@ body.slide-dark .pitch-btn-icon:hover {
 /* ==================== VITRINE DE AVATARES ==================== */
 .grade-avatares {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .avatar-card {
