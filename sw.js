@@ -1,28 +1,41 @@
 /* =========================================================================
    CMAT — Service Worker (PWA Offline-First)
-   - HTML: network-first (sempre recebe atualizações online, com fallback offline)
-   - CSS/JS/IMG/Dados locais: cache-first
+   - HTML, CSS, JS e dados locais: network-first (sempre recebe atualizações
+     online no primeiro recarregamento, com fallback imediato para cache offline)
+   - Imagens locais (.png/.jpg/.jpeg/.webp/.svg/.ico): cache-first
    - Apps Script / domínios externos: sempre network-only
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v1';
+var CACHE_NOME = 'cmat-pwa-v2';
 var PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './favicon.svg',
   './favicon.png',
+  './apple-touch-icon.png',
   './assets/css/cmat.css',
   './assets/css/cmat-jogos.css',
   './assets/js/cmat-core.js',
   './assets/js/cmat-perfil.js',
-  './assets/js/cmat-desafio-engine.js'
+  './assets/js/cmat-desafio-engine.js',
+  './assets/js/cmat-easter-eggs.js',
+  './assets/js/cmat-celebracoes.js',
+  './assets/js/cmat-colaboradores.js',
+  './assets/js/cmat-jogo-saiba-mais.js',
+  './assets/js/cmat-resultados.js',
+  './dados/resultados-endpoints.js'
 ];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NOME).then(function (cache) {
-      return cache.addAll(PRECACHE).catch(function () {});
+      return Promise.all(
+        PRECACHE.map(function (url) {
+          return cache.add(url).catch(function () {});
+        })
+      );
     }).then(function () {
       return self.skipWaiting();
     })
@@ -42,6 +55,10 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function ehImagem(pathname) {
+  return /\.(png|jpe?g|webp|gif|svg|ico)$/i.test(pathname);
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
@@ -55,32 +72,37 @@ self.addEventListener('fetch', function (event) {
   }
 
   var ehHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
-  if (ehHtml) {
+
+  // Imagens locais: cache-first (pesam mais e raramente mudam)
+  if (!ehHtml && ehImagem(url.pathname)) {
     event.respondWith(
-      fetch(req).then(function (resp) {
-        if (resp && resp.ok) {
-          var clone = resp.clone();
-          caches.open(CACHE_NOME).then(function (cache) { cache.put(req, clone); });
-        }
-        return resp;
-      }).catch(function () {
-        return caches.match(req).then(function (cached) {
-          return cached || caches.match('./index.html');
+      caches.match(req).then(function (cached) {
+        if (cached) return cached;
+        return fetch(req).then(function (resp) {
+          if (resp && resp.ok) {
+            var clone = resp.clone();
+            caches.open(CACHE_NOME).then(function (cache) { cache.put(req, clone); });
+          }
+          return resp;
         });
       })
     );
     return;
   }
 
+  // HTML, CSS, JS e dados locais: network-first com fallback offline imediato
   event.respondWith(
-    caches.match(req).then(function (cached) {
-      if (cached) return cached;
-      return fetch(req).then(function (resp) {
-        if (resp && resp.ok) {
-          var clone = resp.clone();
-          caches.open(CACHE_NOME).then(function (cache) { cache.put(req, clone); });
-        }
-        return resp;
+    fetch(req).then(function (resp) {
+      if (resp && resp.ok) {
+        var clone = resp.clone();
+        caches.open(CACHE_NOME).then(function (cache) { cache.put(req, clone); });
+      }
+      return resp;
+    }).catch(function () {
+      return caches.match(req).then(function (cached) {
+        if (cached) return cached;
+        if (ehHtml) return caches.match('./index.html');
+        return undefined;
       });
     })
   );

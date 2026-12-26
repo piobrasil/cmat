@@ -8,7 +8,7 @@
 
   var CHAVE_PERFIL = 'cmat_perfil_v1';
   var CHAVE_RANKINGS = 'cmat_rankings_v1';
-  var URL_RANKING_REMOTO = 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
+  var URL_RANKING_REMOTO = window.CMAT_RANKING_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
   var cacheSyncRemoto = {}; // { atividadeId: timestampUltimoFetch }
 
   var TITULOS = [

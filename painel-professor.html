@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Painel agregado de engajamento e diagnóstico de turmas da CMAT — Central de Matemática (acesso restrito ao professor)." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="robots" content="noindex,nofollow" />
   <title>CMAT — Painel de Engajamento do Professor</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -24,6 +27,34 @@
     .painel-barra > span { display: block; height: 100%; border-radius: 99px; }
     .painel-filtros { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 0.85rem; }
     .painel-login { max-width: 420px; margin: 2.5rem auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.4rem; }
+    .painel-acoes { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .painel-print-cabecalho { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .topbar, .painel-acoes, .painel-filtros, #painel-login-box { display: none !important; }
+      .painel-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .painel-print-cabecalho {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #1d4ed8;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.9rem;
+      }
+      .painel-print-cabecalho h2 { font-size: 1.1rem; margin: 0; color: #0f172a; }
+      .painel-print-cabecalho small { font-size: 0.78rem; color: #475569; }
+      .painel-kpis { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.75rem 0; }
+      .painel-kpi { box-shadow: none; border: 1px solid #cbd5e1; padding: 0.6rem 0.7rem; break-inside: avoid; }
+      .painel-kpi-num { font-size: 1.25rem; }
+      .painel-card { border: 1px solid #cbd5e1; box-shadow: none; padding: 0.8rem 0.9rem; break-inside: avoid; page-break-inside: avoid; }
+      .painel-tabela { font-size: 0.78rem; }
+      .painel-tabela th, .painel-tabela td { padding: 0.35rem 0.45rem; border-bottom: 1px solid #cbd5e1; }
+      .painel-tabela thead { display: table-header-group; }
+      .painel-tabela tr { break-inside: avoid; }
+      footer { position: static; border-top: 1px solid #cbd5e1; margin-top: 1rem; padding-top: 0.4rem; background: #fff !important; }
+    }
   </style>
 </head>
 <body data-base="./" data-pagina="painel-professor.html">
@@ -37,24 +68,33 @@
       <span class="kicker">Acesso Restrito • Professor</span>
       <h1 class="card-title" style="font-size:1.25rem; margin-bottom:0.4rem;">Painel de Engajamento</h1>
       <p style="font-size:0.86rem; color:var(--text-sec); margin-bottom:0.9rem;">
-        Informe a senha do painel configurada no Apps Script (padrão inicial: <code>cmat</code>). Nenhum código-chave pessoal de aluno é exibido.
+        Informe a senha do painel configurada no Apps Script. Nenhum código-chave pessoal de aluno é exibido.
       </p>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <input id="painel-senha" type="password" class="passaporte-campo" placeholder="Senha do professor" style="flex:1; min-width:170px;" />
+        <input id="painel-senha" type="password" class="passaporte-campo" placeholder="Senha do professor" autocomplete="current-password" style="flex:1; min-width:170px;" />
         <button id="painel-entrar" type="button" class="btn btn-blue">Entrar</button>
       </div>
-      <div id="painel-login-erro" style="font-size:0.8rem; color:#dc2626; margin-top:0.5rem; font-weight:700;"></div>
+      <div id="painel-login-erro" style="font-size:0.8rem; color:#dc2626; margin-top:0.5rem; font-weight:700;" role="alert"></div>
     </div>
 
     <div id="painel-conteudo" style="display:none;">
+      <div class="painel-print-cabecalho">
+        <div>
+          <h2>CMAT — Relatório de Engajamento e Diagnóstico</h2>
+          <small id="painel-print-meta">Turma: Todas</small>
+        </div>
+        <small>Prof. Pedro Ivo Brasil • Anos Finais 2027</small>
+      </div>
+
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
         <div>
           <span class="kicker">Diagnóstico Agregado • Sem Dados Pessoais</span>
           <h1 class="card-title" style="font-size:1.35rem; margin:0;">Engajamento das Turmas</h1>
           <div id="painel-atualizado" style="font-size:0.78rem; color:var(--text-sec); margin-top:0.15rem;"></div>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div class="painel-acoes">
           <button id="painel-recarregar" type="button" class="btn btn-outline btn-sm">Atualizar</button>
+          <button id="painel-imprimir" type="button" class="btn btn-outline btn-sm">Imprimir / PDF</button>
           <button id="painel-csv" type="button" class="btn btn-blue btn-sm">Exportar CSV</button>
         </div>
       </div>
@@ -103,10 +143,11 @@
 
   <footer class="rodape">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</footer>
 
+  <script src="dados/resultados-endpoints.js"></script>
   <script>
     (function () {
       'use strict';
-      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
+      var ENDPOINT = window.CMAT_RANKING_ENDPOINT || '';
       var dadosAtuais = null;
       var senhaAtual = '';
 
@@ -147,11 +188,20 @@
             }).join('')
           : '<tr><td colspan="4" style="color:var(--text-sec);">Nenhuma atividade sincronizada ainda.</td></tr>';
 
-        el('painel-atualizado').textContent = 'Última leitura: ' + new Date(dadosAtuais.geradoEm || Date.now()).toLocaleString('pt-BR');
+        var atualizadoTxt = 'Última leitura: ' + new Date(dadosAtuais.geradoEm || Date.now()).toLocaleString('pt-BR');
+        el('painel-atualizado').textContent = atualizadoTxt;
+        var pMeta = el('painel-print-meta');
+        if (pMeta) {
+          pMeta.textContent = 'Turma: ' + (turmaSel === 'TODAS' ? 'Todas' : turmaSel) + ' • ' + atualizadoTxt;
+        }
       }
 
       function carregar(senha) {
         var err = el('painel-login-erro');
+        if (!ENDPOINT) {
+          err.textContent = 'Endpoint do ranking não encontrado em dados/resultados-endpoints.js.';
+          return;
+        }
         err.textContent = 'Carregando…';
         fetch(ENDPOINT + '?tipo=engajamento&chave=' + encodeURIComponent(senha))
           .then(function (r) { return r.json(); })
@@ -201,6 +251,7 @@
       });
       el('painel-filtro-turma').addEventListener('change', render);
       el('painel-recarregar').addEventListener('click', function () { if (senhaAtual) carregar(senhaAtual); });
+      el('painel-imprimir').addEventListener('click', function () { window.print(); });
       el('painel-csv').addEventListener('click', exportarCsv);
     })();
   </script>

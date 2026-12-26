@@ -1,0 +1,35 @@
+name: Auditoria CMAT
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Executar auditoria CMAT
+        run: python3 scripts/auditar_cmat.py
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validar sintaxe dos motores JS
+        run: |
+          node --check sw.js
+          node --check dados/resultados-endpoints.js
+          for f in assets/js/cmat-*.js; do
+            node --check "$f"
+          done

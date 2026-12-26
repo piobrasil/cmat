@@ -7,6 +7,242 @@
   'use strict';
 
   var historicoSessao = {}; // { idAtividade: { n1: [], n2: [], n3: [] } }
+  var MAX_CADERNO_ERROS = 40;
+
+  function serieAtual() {
+    return (document.body && document.body.getAttribute('data-serie')) || '9ano';
+  }
+
+  function chaveCadernoErros() {
+    return 'cmat_caderno_erros_' + serieAtual() + '_v1';
+  }
+
+  function chaveErroUnico(enunciado) {
+    return String(enunciado || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 180);
+  }
+
+  function lerCadernoErros() {
+    try {
+      var raw = window.localStorage.getItem(chaveCadernoErros());
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function salvarCadernoErros(lista) {
+    try {
+      window.localStorage.setItem(chaveCadernoErros(), JSON.stringify(lista.slice(0, MAX_CADERNO_ERROS)));
+      document.dispatchEvent(new CustomEvent('cmat:caderno-erros', { detail: { total: Math.min(lista.length, MAX_CADERNO_ERROS) } }));
+    } catch (e) {}
+  }
+
+  function registrarErroPersistente(idAtiv, tituloAtiv, q) {
+    if (!q || !q.enunciado || !Array.isArray(q.opcoes) || q.opcoes.length < 2) return;
+    var chave = chaveErroUnico(q.enunciado);
+    if (!chave) return;
+    var lista = lerCadernoErros();
+    var idx = -1;
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i].chave === chave) { idx = i; break; }
+    }
+    var item = {
+      chave: chave,
+      atividadeId: idAtiv || '',
+      titulo: tituloAtiv || idAtiv || 'Desafio',
+      nivel: q.nivel || 1,
+      enunciado: q.enunciado,
+      opcoes: q.opcoes.slice(),
+      correta: q.correta,
+      explicacao: q.explicacao || '',
+      erros: idx >= 0 ? ((lista[idx].erros || 1) + 1) : 1,
+      ts: Date.now()
+    };
+    if (idx >= 0) {
+      lista.splice(idx, 1);
+    }
+    lista.unshift(item);
+    salvarCadernoErros(lista);
+  }
+
+  function removerErroPersistente(enunciado) {
+    var chave = chaveErroUnico(enunciado);
+    if (!chave) return;
+    var lista = lerCadernoErros();
+    var filtrada = lista.filter(function (it) { return it.chave !== chave; });
+    if (filtrada.length !== lista.length) {
+      salvarCadernoErros(filtrada);
+    }
+  }
+
+  function limparCadernoErros() {
+    salvarCadernoErros([]);
+  }
+
+  function abrirModalCadernoErros() {
+    var antigo = document.getElementById('cmat-erros-modal-fundo');
+    if (antigo && antigo.parentNode) antigo.parentNode.removeChild(antigo);
+
+    var fundo = document.createElement('div');
+    fundo.id = 'cmat-erros-modal-fundo';
+    fundo.className = 'cmat-erros-modal-fundo';
+    fundo.innerHTML =
+      '<div class="cmat-erros-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="cmat-erros-modal-titulo">' +
+        '<div class="cmat-erros-modal-topo">' +
+          '<div>' +
+            '<span class="kicker">Revisão Espaçada • Local</span>' +
+            '<h2 id="cmat-erros-modal-titulo" class="card-title" style="margin:0; font-size:1.18rem;">📓 Caderno de Erros</h2>' +
+          '</div>' +
+          '<button type="button" id="cmat-erros-fechar" class="btn-fechar" aria-label="Fechar Caderno de Erros">✕</button>' +
+        '</div>' +
+        '<div id="cmat-erros-modal-corpo"></div>' +
+      '</div>';
+    document.body.appendChild(fundo);
+
+    function fechar() {
+      if (fundo && fundo.parentNode) fundo.parentNode.removeChild(fundo);
+      document.removeEventListener('keydown', onEsc);
+    }
+    function onEsc(e) {
+      if (e.key === 'Escape') fechar();
+    }
+    document.addEventListener('keydown', onEsc);
+    fundo.addEventListener('click', fechar);
+    fundo.querySelector('.cmat-erros-modal-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.getElementById('cmat-erros-fechar').addEventListener('click', fechar);
+
+    var corpo = document.getElementById('cmat-erros-modal-corpo');
+    var sessao = { lista: [], idx: 0, acertos: 0, respondida: false };
+
+    function renderLista() {
+      var lista = lerCadernoErros();
+      if (!lista.length) {
+        corpo.innerHTML =
+          '<div class="exemplo-box" style="margin:0; text-align:center; padding:1.2rem;">' +
+            '<strong>Tudo limpo por aqui!</strong>' +
+            '<p class="text-sec" style="margin:0.35rem 0 0; font-size:0.86rem;">Quando você errar uma questão em qualquer desafio desta série, ela aparece automaticamente neste caderno para você revisar antes da prova.</p>' +
+          '</div>';
+        return;
+      }
+      var preview = lista.slice(0, 6).map(function (it) {
+        var limpo = String(it.enunciado || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (limpo.length > 96) limpo = limpo.slice(0, 96) + '…';
+        return '<li style="padding:0.45rem 0; border-bottom:1px solid #e2e8f0; font-size:0.84rem;">' +
+          '<strong style="color:#0f172a;">' + (it.titulo || 'Desafio') + '</strong>' +
+          '<span style="color:#64748b; font-size:0.75rem;"> • ' + (it.erros || 1) + '×</span>' +
+          '<div style="color:#334155; margin-top:0.15rem;">' + limpo + '</div>' +
+        '</li>';
+      }).join('');
+      var extra = lista.length > 6 ? '<div style="font-size:0.78rem; color:#64748b; margin-top:0.45rem;">+ ' + (lista.length - 6) + ' questão(ões) aguardando revisão.</div>' : '';
+
+      corpo.innerHTML =
+        '<p class="text-sec" style="margin:0 0 0.7rem; font-size:0.86rem;">Você tem <strong>' + lista.length + '</strong> questão(ões) salva(s) de desafios anteriores. Cada questão acertada aqui é marcada como dominada e sai do caderno.</p>' +
+        '<ul style="list-style:none; margin:0 0 0.9rem; padding:0;">' + preview + '</ul>' + extra +
+        '<div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between; margin-top:0.9rem;">' +
+          '<button type="button" id="cmat-erros-limpar" class="btn btn-outline btn-sm">Limpar caderno</button>' +
+          '<button type="button" id="cmat-erros-praticar" class="btn btn-blue btn-sm">Revisar agora (' + Math.min(lista.length, 8) + ')</button>' +
+        '</div>';
+
+      document.getElementById('cmat-erros-limpar').addEventListener('click', function () {
+        limparCadernoErros();
+        renderLista();
+      });
+      document.getElementById('cmat-erros-praticar').addEventListener('click', function () {
+        sessao.lista = embaralhar(lista).slice(0, 8).map(function (entry) {
+          var ordem = embaralhar([0, 1, 2, 3]);
+          return {
+            titulo: entry.titulo,
+            enunciado: entry.enunciado,
+            opcoes: ordem.map(function (i) { return entry.opcoes[i]; }),
+            correta: ordem.indexOf(entry.correta),
+            explicacao: entry.explicacao
+          };
+        });
+        sessao.idx = 0;
+        sessao.acertos = 0;
+        renderQuestaoCaderno();
+      });
+    }
+
+    function renderQuestaoCaderno() {
+      if (sessao.idx >= sessao.lista.length) {
+        corpo.innerHTML =
+          '<div class="exemplo-box" style="margin:0 0 0.9rem; text-align:center;">' +
+            '<strong style="font-size:1.05rem;">Sessão concluída: ' + sessao.acertos + ' / ' + sessao.lista.length + ' dominadas!</strong>' +
+            '<p class="text-sec" style="margin:0.35rem 0 0; font-size:0.84rem;">As questões que você acertou saíram do seu Caderno de Erros. Restam <strong>' + lerCadernoErros().length + '</strong> pendente(s).</p>' +
+          '</div>' +
+          '<div style="display:flex; justify-content:flex-end; gap:0.5rem;">' +
+            '<button type="button" id="cmat-erros-voltar" class="btn btn-blue btn-sm">Voltar ao caderno</button>' +
+          '</div>';
+        document.getElementById('cmat-erros-voltar').addEventListener('click', renderLista);
+        return;
+      }
+      var q = sessao.lista[sessao.idx];
+      var letras = ['A', 'B', 'C', 'D'];
+      var pct = (sessao.idx / sessao.lista.length) * 100;
+      var opHtml = q.opcoes.map(function (op, i) {
+        return '<button type="button" class="desafio-op-btn" data-idx="' + i + '">' +
+          '<span class="desafio-op-letra">' + letras[i] + '</span>' +
+          '<span>' + op + '</span>' +
+        '</button>';
+      }).join('');
+      corpo.innerHTML =
+        '<div class="desafio-wrap" style="padding:0; border:0; background:transparent;">' +
+          '<div class="desafio-topo">' +
+            '<span class="kicker" style="margin:0;">' + (q.titulo || 'Revisão') + ' • ' + (sessao.idx + 1) + ' de ' + sessao.lista.length + '</span>' +
+          '</div>' +
+          '<div class="desafio-progresso-bar"><div class="desafio-progresso-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="desafio-enunciado">' + q.enunciado + '</div>' +
+          '<div class="desafio-opcoes">' + opHtml + '</div>' +
+          '<div id="cmat-erros-fb" class="desafio-feedback"></div>' +
+          '<div style="display:flex; justify-content:space-between; gap:0.5rem; margin-top:0.5rem;">' +
+            '<button type="button" id="cmat-erros-sair" class="btn btn-outline btn-sm">Voltar</button>' +
+            '<button type="button" id="cmat-erros-prox" class="btn btn-blue btn-sm" style="display:none;">' +
+              (sessao.idx + 1 < sessao.lista.length ? 'Próxima →' : 'Concluir revisão') +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      sessao.respondida = false;
+      var botoes = corpo.querySelectorAll('.desafio-op-btn');
+      var fb = document.getElementById('cmat-erros-fb');
+      var btnProx = document.getElementById('cmat-erros-prox');
+      document.getElementById('cmat-erros-sair').addEventListener('click', renderLista);
+      botoes.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (sessao.respondida) return;
+          sessao.respondida = true;
+          var esc = parseInt(btn.getAttribute('data-idx'), 10);
+          var ok = esc === q.correta;
+          botoes.forEach(function (b, bi) {
+            b.disabled = true;
+            if (bi === q.correta) b.classList.add('correta');
+            else if (bi === esc && !ok) b.classList.add('errada');
+          });
+          if (ok) {
+            sessao.acertos += 1;
+            removerErroPersistente(q.enunciado);
+            fb.className = 'desafio-feedback ok';
+            fb.innerHTML = '<strong>Dominada! Removida do caderno.</strong> ' + (q.explicacao || '');
+          } else {
+            fb.className = 'desafio-feedback erro';
+            fb.innerHTML = '<strong>Continua no caderno para você revisar depois.</strong> ' + (q.explicacao || '');
+          }
+          if (btnProx) btnProx.style.display = 'inline-flex';
+        });
+      });
+      if (btnProx) {
+        btnProx.addEventListener('click', function () {
+          sessao.idx += 1;
+          renderQuestaoCaderno();
+        });
+      }
+    }
+
+    renderLista();
+  }
 
   function embaralhar(arr) {
     var copia = arr.slice();
@@ -190,6 +426,9 @@
             state.combo += 1;
             var ganho = infoNiv.pts + 25 * (state.combo - 1);
             state.pontos += ganho;
+            if (state.modoRevisaoErros) {
+              removerErroPersistente(q.enunciado);
+            }
             fb.className = 'desafio-feedback ok';
             fb.innerHTML = '<strong>Correto! (+' + ganho + ' pts)</strong> ' + q.explicacao;
             if ((state.combo === 4 || state.combo === 6) && window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
@@ -210,6 +449,7 @@
                 explicacao: q.explicacao,
                 visual: q.visual || null
               });
+              registrarErroPersistente(idAtiv, cfg.tituloTop5 || cfg.titulo || idAtiv, q);
             }
             fb.className = 'desafio-feedback erro';
             fb.innerHTML = '<strong>Quase!</strong> ' + q.explicacao;
@@ -289,6 +529,11 @@
         ? '<button id="cmat-des-refazer-erros" type="button" class="btn btn-outline btn-sm">Refazer só as que errei (' + qtdErros + ')</button>'
         : '';
 
+      var totalCaderno = lerCadernoErros().length;
+      var btnCadernoHtml = totalCaderno > 0
+        ? '<button id="cmat-des-caderno" type="button" class="btn btn-outline btn-sm">📓 Caderno de Erros (' + totalCaderno + ')</button>'
+        : '';
+
       container.innerHTML =
         '<div class="desafio-wrap">' +
           '<div class="desafio-resumo">' +
@@ -305,6 +550,7 @@
             '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem; margin-top:0.25rem;">' +
               '<button id="cmat-des-nova" type="button" class="btn btn-blue btn-sm">Nova Rodada!</button>' +
               btnErrosHtml +
+              btnCadernoHtml +
               '<button id="cmat-des-perfil" type="button" class="btn btn-outline btn-sm">Personalizar Perfil</button>' +
             '</div>' +
           '</div>' +
@@ -335,7 +581,11 @@
 
       var btnNova = document.getElementById('cmat-des-nova');
       var btnErros = document.getElementById('cmat-des-refazer-erros');
+      var btnCaderno = document.getElementById('cmat-des-caderno');
       var btnPerf = document.getElementById('cmat-des-perfil');
+      if (btnCaderno) {
+        btnCaderno.addEventListener('click', abrirModalCadernoErros);
+      }
       var btnLCopiar = document.getElementById('cmat-lemb-copiar');
       var btnLOk = document.getElementById('cmat-lemb-ok');
       var boxLemb = document.getElementById('cmat-lemb-chave-box');
@@ -425,6 +675,10 @@
 
   window.CMAT_DESAFIO = {
     montarRodada: montarRodada,
-    montar: montar
+    montar: montar,
+    obterCadernoErros: lerCadernoErros,
+    removerErro: removerErroPersistente,
+    limparCadernoErros: limparCadernoErros,
+    abrirModalCadernoErros: abrirModalCadernoErros
   };
 })();

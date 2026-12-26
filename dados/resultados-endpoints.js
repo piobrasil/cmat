@@ -19,6 +19,12 @@ window.CMAT_RESULTADOS_ENDPOINT_8ANO = window.CMAT_RESULTADOS_ENDPOINT_8ANO || '
 // 7º Ano (117 módulos) — já ativo:
 window.CMAT_RESULTADOS_ENDPOINT_7ANO = window.CMAT_RESULTADOS_ENDPOINT_7ANO || 'https://script.google.com/macros/s/AKfycbzIWzgyM2F-2XMtnOgReKiDs8OnsC5RzSSCD2xlTtI2VrJhrleI6MAWN_7pT6VOnDVLUA/exec';
 
+// Ranking / Passaportes / Painel de Engajamento do Professor — já ativo:
+window.CMAT_RANKING_ENDPOINT = window.CMAT_RANKING_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
+
+// Ordem e trava remota de livros (multi-série) — já ativo:
+window.CMAT_ORDEM_LIVROS_ENDPOINT = window.CMAT_ORDEM_LIVROS_ENDPOINT || 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
+
 // Opcional: sobrescreva a URL de um módulo específico se algum dia precisar:
 window.CMAT_RESULTADOS_ENDPOINTS = window.CMAT_RESULTADOS_ENDPOINTS || {
   // Exemplo de override individual:
