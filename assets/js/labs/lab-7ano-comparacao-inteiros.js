@@ -14,17 +14,21 @@
       { enunciado: 'Qual das comparações entre números inteiros é <strong>verdadeira</strong>?', opcoes: ['−3 > −11', '−15 > −2', '−4 > 0', '−7 < −12'], correta: 0, explicacao: 'Na reta numérica, −3 está à direita de −11, logo −3 > −11.' },
       { enunciado: 'Qual é o <strong>antecessor</strong> de <strong>−19</strong>?', opcoes: ['−20', '−18', '+18', '+20'], correta: 0, explicacao: 'O antecessor fica 1 unidade à esquerda na reta: −19 − 1 = −20.' },
       { enunciado: 'Qual é o <strong>sucessor</strong> de <strong>−10</strong>?', opcoes: ['−9', '−11', '+9', '+11'], correta: 0, explicacao: 'O sucessor fica 1 unidade à direita na reta: −10 + 1 = −9.' },
-      { enunciado: 'Entre os saldos de gols <strong>−8, −2, 0, +3 e −12</strong>, qual é o <strong>menor</strong>?', opcoes: ['−12', '−2', '0', '−8'], correta: 0, explicacao: 'Entre negativos, o menor é o de maior módulo (mais à esquerda na reta): −12.' }
+      { enunciado: 'Entre os saldos de gols <strong>−8, −2, 0, +3 e −12</strong>, qual é o <strong>menor</strong>?', opcoes: ['−12', '−2', '0', '−8'], correta: 0, explicacao: 'Entre negativos, o menor é o de maior módulo (mais à esquerda na reta): −12.' },
+      { enunciado: 'Qual é o valor de <strong>|−14|</strong>?', opcoes: ['14', '−14', '0', '41'], correta: 0, explicacao: 'O módulo (valor absoluto) indica a distância até o zero na reta: |−14| = 14.' }
     ],
     nivel2: [
       { enunciado: 'Ordene em <strong>ordem crescente</strong>: +4, −7, 0, −2, −15.', opcoes: ['−15 < −7 < −2 < 0 < +4', '−2 < −7 < −15 < 0 < +4', '0 < −2 < +4 < −7 < −15', '−15 < −2 < −7 < 0 < +4'], correta: 0, explicacao: 'Da esquerda para a direita na reta: −15, −7, −2, 0, +4.' },
       { enunciado: 'Qual sentença sobre módulos é <strong>verdadeira</strong>?', opcoes: ['|−9| > |−7|', '|−6| < |+3|', '|−5| < |−4|', '|−2| > |+8|'], correta: 0, explicacao: '|−9| = 9 e |−7| = 7; como 9 > 7, a sentença é verdadeira.' },
       { enunciado: 'Se <strong>x</strong> é o antecessor de −5 e <strong>y</strong> é o sucessor de −8, então:', opcoes: ['x > y (pois −6 > −7)', 'x < y', 'x = y', 'x = −4 e y = −9'], correta: 0, explicacao: 'x = −6 e y = −7; na reta numérica, −6 > −7.' },
-      { enunciado: 'Qual é o <strong>maior número inteiro negativo</strong>?', opcoes: ['−1', '0', '−100', 'Não existe'], correta: 0, explicacao: '−1 é o inteiro negativo mais próximo de zero (mais à direita).' }
+      { enunciado: 'Qual é o <strong>maior número inteiro negativo</strong>?', opcoes: ['−1', '0', '−100', 'Não existe'], correta: 0, explicacao: '−1 é o inteiro negativo mais próximo de zero (mais à direita).' },
+      { enunciado: 'Ordene em <strong>ordem decrescente</strong>: −3, +6, −11, +1, 0.', opcoes: ['+6 > +1 > 0 > −3 > −11', '+6 > +1 > 0 > −11 > −3', '−11 > −3 > 0 > +1 > +6', '+1 > +6 > 0 > −3 > −11'], correta: 0, explicacao: 'Da direita para a esquerda na reta numérica: +6, +1, 0, −3, −11.' }
     ],
     nivel3: [
       { enunciado: 'Entre −10 e −1, qual inteiro tem o <strong>menor valor absoluto</strong> e qual é o <strong>menor número</strong>?', opcoes: ['Menor módulo: −1 • Menor número: −10', 'Menor módulo: −10 • Menor número: −1', 'Ambos são −1', 'Ambos são −10'], correta: 0, explicacao: '|−1| = 1 < |−10| = 10, mas na reta numérica −10 < −1.' },
-      { enunciado: 'Escolhendo 3 números distintos de {−5, −3, −1, 2, 4, 6}, qual é o menor produto possível?', opcoes: ['−120', '−90', '−72', '−15'], correta: 0, explicacao: '(−5) · 4 · 6 = −120.' }
+      { enunciado: 'Escolhendo 3 números distintos de {−5, −3, −1, 2, 4, 6}, qual é o menor produto possível?', opcoes: ['−120', '−90', '−72', '−15'], correta: 0, explicacao: '(−5) · 4 · 6 = −120.' },
+      { enunciado: 'Se <strong>a < b < 0</strong> na reta numérica, qual afirmação é sempre <strong>verdadeira</strong>?', opcoes: ['|a| > |b|', '|a| < |b|', 'a + b > 0', '−a < −b'], correta: 0, explicacao: 'Como ambos são negativos e a está mais à esquerda que b, a distância de a ao zero é maior: |a| > |b|.' },
+      { enunciado: 'Quantos números inteiros negativos têm módulo <strong>menor que 5</strong>?', opcoes: ['4', '5', '9', '3'], correta: 0, explicacao: 'Os inteiros negativos com |x| < 5 são −4, −3, −2 e −1 (4 números; 0 não é negativo).' }
     ]
   };
 

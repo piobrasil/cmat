@@ -12,17 +12,21 @@
       { enunciado: 'Qual é a área de um triângulo de <strong>base 10 cm</strong> e <strong>altura 6 cm</strong>?', opcoes: ['30 cm²', '60 cm²', '16 cm²', '20 cm²'], correta: 0, explicacao: 'A = ' + f('b · h', 2) + ' = ' + f('10 · 6', 2) + ' = 30 cm².' },
       { enunciado: 'Qual é o volume de um paralelepípedo de dimensões <strong>5 cm × 4 cm × 3 cm</strong>?', opcoes: ['60 cm³', '12 cm³', '35 cm³', '120 cm³'], correta: 0, explicacao: 'V = 5 · 4 · 3 = 60 cm³.' },
       { enunciado: '<strong>1 dm³</strong> equivale exatamente a quantos litros?', opcoes: ['1 litro', '10 litros', '100 litros', '1 000 litros'], correta: 0, explicacao: 'Relação fundamental: 1 dm³ = 1 L e 1 m³ = 1 000 L.' },
-      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' }
+      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' },
+      { enunciado: 'Qual é o volume de um <strong>cubo</strong> de aresta <strong>4 cm</strong>?', opcoes: ['64 cm³', '16 cm³', '48 cm³', '96 cm³'], correta: 0, explicacao: 'V = a³ = 4³ = 4 · 4 · 4 = 64 cm³.' }
     ],
     nivel2: [
       { enunciado: 'Calcule a área de um trapézio de bases <strong>10 cm e 6 cm</strong> e altura <strong>5 cm</strong>:', opcoes: ['40 cm²', '80 cm²', '30 cm²', '50 cm²'], correta: 0, explicacao: 'A = ' + f('(10 + 6) · 5', 2) + ' = ' + f(80, 2) + ' = 40 cm².' },
       { enunciado: 'Uma caixa d\'água cúbica de aresta <strong>2 m</strong> comporta quantos litros de água?', opcoes: ['8 000 litros', '800 litros', '4 000 litros', '2 000 litros'], correta: 0, explicacao: 'V = 2³ = 8 m³ = 8 000 L.' },
       { enunciado: 'Um retângulo tem perímetro <strong>30 cm</strong> e base <strong>9 cm</strong>. Qual é sua área?', opcoes: ['54 cm²', '63 cm²', '45 cm²', '90 cm²'], correta: 0, explicacao: '2(9 + h) = 30 ⇒ h = 6 cm ⇒ A = 9 · 6 = 54 cm².' },
-      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' }
+      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' },
+      { enunciado: 'Um bloco retangular tem volume <strong>180 cm³</strong>, comprimento <strong>9 cm</strong> e largura <strong>5 cm</strong>. Qual é sua altura?', opcoes: ['4 cm', '5 cm', '6 cm', '3 cm'], correta: 0, explicacao: '9 · 5 · h = 180 ⇒ 45h = 180 ⇒ h = 4 cm.' }
     ],
     nivel3: [
       { enunciado: 'Se dobrarmos todas as arestas de um cubo, seu volume fica multiplicado por:', opcoes: ['8 (pois 2³ = 8)', '2', '4', '6'], correta: 0, explicacao: '(2a)³ = 8a³.' },
-      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' }
+      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' },
+      { enunciado: 'Quantos cubinhos de aresta <strong>2 cm</strong> cabem exatamente dentro de uma caixa de <strong>10 cm × 8 cm × 6 cm</strong>?', opcoes: ['60 cubinhos', '240 cubinhos', '30 cubinhos', '120 cubinhos'], correta: 0, explicacao: 'V_caixa = 480 cm³ e V_cubinho = 2³ = 8 cm³ ⇒ 480 ÷ 8 = 60 cubinhos.' },
+      { enunciado: 'A área da base de um paralelepípedo retângulo é <strong>36 cm²</strong> e sua altura mede <strong>7 cm</strong>. Qual é seu volume?', opcoes: ['252 cm³', '43 cm³', '126 cm³', '216 cm³'], correta: 0, explicacao: 'V = A_base · h = 36 · 7 = 252 cm³.' }
     ]
   };
 

@@ -60,6 +60,7 @@
   };
 
   var VEL_TEMPO = { calmo: 36, normal: 25, turbo: 16 };
+  var VEL_MULT = { calmo: 1.0, normal: 1.25, turbo: 1.5 };
   var estado = {
     rodando: false, bloqueado: false, velocidade: 'normal', som: true,
     fila: [], idx: 0, pontos: 0, acertos: 0, streak: 0, vidas: VIDAS_MAX,
@@ -306,7 +307,10 @@
     if (acertou) {
       estado.acertos++;
       estado.streak++;
-      estado.pontos += 100 + estado.streak * 20 + estado.tempoRest * 4;
+      var tempoMax = VEL_TEMPO[estado.velocidade] || 25;
+      var bonusTempo = Math.round((Math.max(0, estado.tempoRest) / tempoMax) * 100);
+      var multVel = VEL_MULT[estado.velocidade] || 1.25;
+      estado.pontos += Math.round((100 + estado.streak * 20 + bonusTempo) * multVel);
       tocarSom('ok');
       if (elFb) { elFb.className = 'jogo-feedback ok'; elFb.innerHTML = '<strong>Intervalo capturado!</strong> ' + item.exp; }
     } else {
@@ -335,23 +339,30 @@
     pararTimer();
     atualizarHUD();
 
-    if (window.CMAT_PERFIL) {
+    var statusLim = { bloqueado: false, minutosRestantes: 0 };
+    if (estado.modoTreino) {
+      if (window.CMAT_PERFIL) statusLim = window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO);
+    } else if (window.CMAT_PERFIL) {
       window.CMAT_PERFIL.registrarPontuacao(ID_JOGO, { pontos: estado.pontos, acertos: estado.acertos, total: TOTAL_MISSOES });
+      statusLim = window.CMAT_PERFIL.registrarPartidaConsecutiva(ID_JOGO);
     }
-    var statusLim = window.CMAT_PERFIL ? window.CMAT_PERFIL.registrarPartidaConsecutiva(ID_JOGO) : { bloqueado: false };
     renderizarTop5();
 
     var ov = document.getElementById('g8-overlay');
     var card = document.getElementById('g8-overlay-card');
     if (card) {
       var tituloFim = estado.vidas <= 0 ? 'Escudos Esgotados!' : 'Caçada na Reta Concluída!';
-      var htmlAcoes = statusLim.bloqueado
-        ? '<p style="color:#fde047; font-weight:700; margin-top:0.65rem;">Você concluiu sua sequência de partidas neste jogo. Volte à página de revisão para explorar outras atividades ou retorne em outro momento!</p>' +
-          '<div style="display:flex; justify-content:center; margin-top:1rem;"><a href="revisao-cap-16.html" class="btn-arena ciano" style="width:auto; padding:0.78rem 1.4rem;">Voltar para Jogo, Kahoot &amp; Revisão →</a></div>'
-        : '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:1rem;">' +
-            '<button type="button" id="btn-nova-rodada-g8" class="btn-arena ciano" style="width:auto; padding:0.78rem 1.45rem;">Nova Rodada!</button>' +
-            '<a href="revisao-cap-16.html" class="btn-arena escuro" style="width:auto; padding:0.78rem 1.15rem;">Voltar para Jogo, Kahoot &amp; Revisão</a>' +
-          '</div>';
+      var minRest = statusLim.minutosRestantes || 30;
+      var avisoTreino = estado.modoTreino
+        ? '<p style="color:#fde047; font-weight:700; margin-top:0.65rem;">Modo Treino Livre! Esta rodada não alterou estrelas nem ranking — volta a valer em ~' + minRest + ' min.</p>'
+        : (statusLim.bloqueado
+            ? '<p style="color:#fde047; font-weight:700; margin-top:0.65rem;">Você completou 3 rodadas valendo! As próximas entram em Modo Treino Livre (volta a valer em ~' + minRest + ' min).</p>'
+            : '');
+      var htmlAcoes = avisoTreino +
+        '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:1rem;">' +
+          '<button type="button" id="btn-nova-rodada-g8" class="btn-arena ciano" style="width:auto; padding:0.78rem 1.45rem;">' + (statusLim.bloqueado ? 'Treinar em Modo Livre!' : 'Nova Rodada!') + '</button>' +
+          '<a href="revisao-cap-16.html" class="btn-arena escuro" style="width:auto; padding:0.78rem 1.15rem;">Voltar para Jogo, Kahoot &amp; Revisão</a>' +
+        '</div>';
       card.innerHTML =
         '<span class="fase-tag esmeralda">Resultado da Rodada</span>' +
         '<h2>' + tituloFim + '</h2>' +
@@ -364,19 +375,7 @@
   }
 
   function iniciarPartida() {
-    if (window.CMAT_PERFIL) {
-      var st = window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO);
-      if (st && st.bloqueado) {
-        var card = document.getElementById('g8-overlay-card');
-        if (card) {
-          card.innerHTML =
-            '<span class="fase-tag ouro">Pausa de Navegação</span><h2>Hora de explorar o site!</h2>' +
-            '<p style="color:#fde047; font-weight:700;">Você concluiu sua sequência de partidas neste jogo. Volte à página de revisão para explorar outras atividades ou retorne em outro momento!</p>' +
-            '<div style="display:flex; justify-content:center; margin-top:1rem;"><a href="revisao-cap-16.html" class="btn-arena ciano" style="width:auto; padding:0.78rem 1.4rem;">Voltar para Jogo, Kahoot &amp; Revisão →</a></div>';
-        }
-        return;
-      }
-    }
+    estado.modoTreino = !!(window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado);
     pararTimer();
     tocarSom('ok');
     estado.rodando = true; estado.bloqueado = false;

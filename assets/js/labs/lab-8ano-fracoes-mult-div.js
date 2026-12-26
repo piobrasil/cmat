@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Calcule <strong>(3x/5) · (10/x)</strong> (x ≠ 0):', opcoes: ['6', '6x', '30/x²', '3/2'], correta: 0, explicacao: '30x / (5x) = 6.' },
-      { enunciado: 'Para calcular <strong>A/B ÷ C/D</strong>, fazemos:', opcoes: ['(A/B) · (D/C)', '(A/B) · (C/D)', '(B/A) · (C/D)', '(A·C)/(B·D)'], correta: 0, explicacao: 'Conserva a 1ª fração e multiplica pelo inverso da 2ª.' }
+      { enunciado: 'Para calcular <strong>A/B ÷ C/D</strong>, fazemos:', opcoes: ['(A/B) · (D/C)', '(A/B) · (C/D)', '(B/A) · (C/D)', '(A·C)/(B·D)'], correta: 0, explicacao: 'Conserva a 1ª fração e multiplica pelo inverso da 2ª.' },
+      { enunciado: 'Calcule <strong>(2a/3) · (9/a)</strong> (a ≠ 0):', opcoes: ['6a', '6', '18/a²', '2/3'], correta: 1, explicacao: '(2a · 9) ÷ (3a) = 18a ÷ (3a) = 6.' },
+      { enunciado: 'Calcule <strong>(x/4) ÷ (x/8)</strong> (x ≠ 0):', opcoes: ['1/2', 'x/2', '2', '2x'], correta: 2, explicacao: '(x/4) · (8/x) = 8x ÷ (4x) = 2.' },
+      { enunciado: 'Calcule <strong>(5/x) · (x²/10)</strong> (x ≠ 0):', opcoes: ['2x', 'x²/2', '1/(2x)', 'x/2'], correta: 3, explicacao: '(5x²) ÷ (10x) = x/2.' }
     ],
     nivel2: [
       { enunciado: 'Simplifique <strong>[(x + 3)/2] · [4/(x² − 9)]</strong> (x ≠ ±3):', opcoes: ['2/(x − 3)', '2(x − 3)', '2/(x + 3)', '1/(x − 3)'], correta: 0, explicacao: 'Cancela (x + 3) e simplifica 4/2 = 2 ⇒ 2/(x − 3).' },
-      { enunciado: 'Calcule <strong>(x² − 4)/x ÷ (x + 2)/x</strong> (x ≠ 0, −2):', opcoes: ['x − 2', 'x + 2', '1', '(x − 2)/x'], correta: 0, explicacao: '[(x+2)(x−2)/x] · [x/(x+2)] = x − 2.' }
+      { enunciado: 'Calcule <strong>(x² − 4)/x ÷ (x + 2)/x</strong> (x ≠ 0, −2):', opcoes: ['x − 2', 'x + 2', '1', '(x − 2)/x'], correta: 0, explicacao: '[(x+2)(x−2)/x] · [x/(x+2)] = x − 2.' },
+      { enunciado: 'Calcule <strong>[(x² − 1)/4] · [8/(x − 1)]</strong> (x ≠ 1):', opcoes: ['2(x − 1)', '2(x + 1)', '(x + 1)/2', '2/(x + 1)'], correta: 1, explicacao: '[(x + 1)(x − 1)/4] · [8/(x − 1)] = 2(x + 1).' },
+      { enunciado: 'Calcule <strong>(4x/y²) ÷ (2x²/y)</strong> (x, y ≠ 0):', opcoes: ['2xy', '2x/y', '2/(xy)', '2y/x'], correta: 2, explicacao: '(4x/y²) · (y/(2x²)) = 4xy ÷ (2x²y²) = 2/(xy).' },
+      { enunciado: 'Simplifique <strong>[(x² − 9)/5] ÷ [(x − 3)/15]</strong> (x ≠ 3):', opcoes: ['3(x − 3)', '(x + 3)/3', '3/(x + 3)', '3(x + 3)'], correta: 3, explicacao: '[(x + 3)(x − 3)/5] · [15/(x − 3)] = 3(x + 3).' }
     ],
     nivel3: [
-      { enunciado: 'Calcule <strong>(6a²/b) ÷ (3a/b²)</strong> (a, b ≠ 0):', opcoes: ['2ab', '2a/b', '18a³/b³', '2b/a'], correta: 0, explicacao: '(6a²/b)·(b²/3a) = 2ab.' }
+      { enunciado: 'Calcule <strong>(6a²/b) ÷ (3a/b²)</strong> (a, b ≠ 0):', opcoes: ['2ab', '2a/b', '18a³/b³', '2b/a'], correta: 0, explicacao: '(6a²/b)·(b²/3a) = 2ab.' },
+      { enunciado: 'Simplifique <strong>[(x² − 4)/(x + 3)] · [(x² − 9)/(x + 2)]</strong> (x ≠ −3, −2):', opcoes: ['(x + 2)(x + 3)', '(x − 2)(x − 3)', '(x − 2)/(x − 3)', '(x + 2)(x − 3)'], correta: 1, explicacao: 'Fatorando: [(x + 2)(x − 2)/(x + 3)] · [(x + 3)(x − 3)/(x + 2)] = (x − 2)(x − 3).' },
+      { enunciado: 'Simplifique <strong>[(x² − 16)/(x² + 6x + 9)] ÷ [(x − 4)/(x + 3)]</strong> (x ≠ −3, 4):', opcoes: ['(x − 4)/(x + 3)', '(x + 4)/(x − 3)', '(x + 4)/(x + 3)', '(x + 4)(x + 3)'], correta: 2, explicacao: '[(x + 4)(x − 4)/(x + 3)²] · [(x + 3)/(x − 4)] = (x + 4)/(x + 3).' },
+      { enunciado: 'Calcule <strong>[(2x²)/(3y)] · [(9y²)/(4x)] ÷ [3y/2]</strong> (x, y ≠ 0):', opcoes: ['x', 'y', 'xy', '3x/2'], correta: 0, explicacao: 'Primeiro produto: (18x²y²) ÷ (12xy) = (3xy)/2. Dividindo por 3y/2: [(3xy)/2] · [2/(3y)] = x.' }
     ]
   };
 

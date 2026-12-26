@@ -84,14 +84,27 @@
     var container = typeof cfg.containerId === 'string' ? document.getElementById(cfg.containerId) : cfg.containerId;
     if (!container || !cfg.banco) return null;
 
+    var idAtiv = cfg.idAtividade || cfg.jogoId;
+    var top5Id = cfg.top5ContainerId || cfg.top5Id;
+
+    function lerStatusTreino() {
+      if (window.CMAT_PERFIL && idAtiv && typeof window.CMAT_PERFIL.obterStatusConsecutivas === 'function') {
+        return window.CMAT_PERFIL.obterStatusConsecutivas(idAtiv);
+      }
+      return { jogadas: 0, limite: 3, restantes: 3, bloqueado: false, minutosRestantes: 0 };
+    }
+
+    var statusInit = lerStatusTreino();
     var state = {
-      rodada: montarRodada(cfg.idAtividade, cfg.banco),
+      rodada: montarRodada(idAtiv, cfg.banco),
       indice: 0,
       pontos: 0,
       acertos: 0,
       combo: 0,
       respondida: false,
-      animFim: null
+      animFim: null,
+      treino: !!statusInit.bloqueado,
+      minutosTreino: statusInit.minutosRestantes || 0
     };
 
     function pararAnimFim() {
@@ -102,8 +115,8 @@
     }
 
     function atualizarTop5() {
-      if (cfg.top5ContainerId && window.CMAT_PERFIL) {
-        window.CMAT_PERFIL.renderizarTop5(cfg.top5ContainerId, cfg.idAtividade, {
+      if (top5Id && idAtiv && window.CMAT_PERFIL) {
+        window.CMAT_PERFIL.renderizarTop5(top5Id, idAtiv, {
           titulo: cfg.tituloTop5 || cfg.titulo,
           tema: cfg.tema || 'claro'
         });
@@ -127,12 +140,17 @@
         '</button>';
       }).join('');
 
+      var avisoTreino = state.treino
+        ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre:</strong> você já fez 3 rodadas valendo neste desafio recentemente. Continue praticando à vontade — estrelas e ranking voltam a valer em cerca de ' + (state.minutosTreino || 30) + ' min!</div>'
+        : '';
+
       container.innerHTML =
         '<div class="desafio-wrap">' +
           '<div class="desafio-topo">' +
-            '<span class="kicker" style="margin:0;">Desafio • Questão ' + (state.indice + 1) + ' de ' + state.rodada.length + '</span>' +
+            '<span class="kicker" style="margin:0;">' + (state.treino ? 'Treino Livre' : 'Desafio') + ' • Questão ' + (state.indice + 1) + ' de ' + state.rodada.length + '</span>' +
             '<span style="font-size:0.78rem; font-weight:800; color:var(--text-sec);">' + state.pontos + ' pts' + (state.combo >= 2 ? ' • 🔥 ' + state.combo + 'x' : '') + '</span>' +
           '</div>' +
+          avisoTreino +
           '<div class="desafio-progresso-bar"><div class="desafio-progresso-fill" style="width:' + pct + '%;"></div></div>' +
           '<div class="desafio-enunciado">' + q.enunciado + '</div>' +
           '<div class="desafio-opcoes">' + opHtml + '</div>' +
@@ -196,14 +214,33 @@
 
     function renderFim() {
       pararAnimFim();
-      var resPerfil = window.CMAT_PERFIL
-        ? window.CMAT_PERFIL.registrarPontuacao(cfg.idAtividade, {
-            acertos: state.acertos,
-            total: state.rodada.length,
-            pontos: state.pontos,
-            silenciarOverlay: true
-          })
-        : { estrelas: 0, desbloqueios: [] };
+      var resPerfil = { estrelas: 0, desbloqueios: [] };
+      var notaRodada = '';
+      if (state.treino) {
+        if (state.rodada.length > 0) {
+          if (state.acertos >= state.rodada.length) resPerfil.estrelas = 3;
+          else if (state.acertos >= Math.ceil(state.rodada.length * 0.75)) resPerfil.estrelas = 2;
+          else if (state.acertos >= Math.ceil(state.rodada.length * 0.5)) resPerfil.estrelas = 1;
+        }
+        var stNow = lerStatusTreino();
+        var minRest = stNow.minutosRestantes || state.minutosTreino || 30;
+        notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre concluído!</strong> Esta rodada não alterou suas estrelas nem o ranking. O modo valendo volta em cerca de ' + minRest + ' min — experimente outro módulo enquanto isso!</div>';
+      } else if (window.CMAT_PERFIL && idAtiv) {
+        resPerfil = window.CMAT_PERFIL.registrarPontuacao(idAtiv, {
+          acertos: state.acertos,
+          total: state.rodada.length,
+          pontos: state.pontos,
+          silenciarOverlay: true
+        });
+        if (typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
+          var stApos = window.CMAT_PERFIL.registrarPartidaConsecutiva(idAtiv);
+          if (stApos.bloqueado) {
+            notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; font-size:0.78rem;">Você completou as ' + stApos.limite + ' rodadas valendo nesta janela. As próximas rodadas agora funcionam em <strong>Modo Treino Livre</strong> (volta a valer em ~' + stApos.minutosRestantes + ' min).</div>';
+          } else {
+            notaRodada = '<div style="font-size:0.76rem; color:var(--text-sec);">Restam <strong>' + stApos.restantes + ' de ' + stApos.limite + '</strong> rodadas valendo estrelas e ranking nesta janela.</div>';
+          }
+        }
+      }
 
       var estHtml = '';
       for (var i = 0; i < 3; i++) {
@@ -228,6 +265,7 @@
             (resPerfil.estrelas >= 1 ? '<div id="cmat-des-celebracao" style="width:100%; max-width:340px; height:156px; margin:0.2rem auto;"></div>' : '') +
             '<div style="font-size:1.18rem; font-weight:900; color:var(--blue);">' + state.acertos + ' / ' + state.rodada.length + ' acertos • ' + state.pontos + ' pontos</div>' +
             desbHtml +
+            notaRodada +
             '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem; margin-top:0.25rem;">' +
               '<button id="cmat-des-nova" type="button" class="btn btn-blue btn-sm">Nova Rodada!</button>' +
               '<button id="cmat-des-perfil" type="button" class="btn btn-outline btn-sm">Personalizar Perfil</button>' +
@@ -263,11 +301,14 @@
       if (btnNova) {
         btnNova.addEventListener('click', function () {
           pararAnimFim();
-          state.rodada = montarRodada(cfg.idAtividade, cfg.banco);
+          var stProx = lerStatusTreino();
+          state.rodada = montarRodada(idAtiv, cfg.banco);
           state.indice = 0;
           state.pontos = 0;
           state.acertos = 0;
           state.combo = 0;
+          state.treino = !!stProx.bloqueado;
+          state.minutosTreino = stProx.minutosRestantes || 0;
           renderQuestao();
         });
       }
@@ -282,11 +323,14 @@
     return {
       reiniciar: function () {
         pararAnimFim();
-        state.rodada = montarRodada(cfg.idAtividade, cfg.banco);
+        var stProx = lerStatusTreino();
+        state.rodada = montarRodada(idAtiv, cfg.banco);
         state.indice = 0;
         state.pontos = 0;
         state.acertos = 0;
         state.combo = 0;
+        state.treino = !!stProx.bloqueado;
+        state.minutosTreino = stProx.minutosRestantes || 0;
         renderQuestao();
       }
     };

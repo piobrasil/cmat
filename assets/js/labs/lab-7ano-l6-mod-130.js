@@ -12,17 +12,21 @@
       { enunciado: 'Qual é a área de um triângulo de <strong>base 10 cm</strong> e <strong>altura 6 cm</strong>?', opcoes: ['30 cm²', '60 cm²', '16 cm²', '20 cm²'], correta: 0, explicacao: 'A = ' + f('b · h', 2) + ' = ' + f('10 · 6', 2) + ' = 30 cm².' },
       { enunciado: 'Qual é o volume de um paralelepípedo de dimensões <strong>5 cm × 4 cm × 3 cm</strong>?', opcoes: ['60 cm³', '12 cm³', '35 cm³', '120 cm³'], correta: 0, explicacao: 'V = 5 · 4 · 3 = 60 cm³.' },
       { enunciado: '<strong>1 dm³</strong> equivale exatamente a quantos litros?', opcoes: ['1 litro', '10 litros', '100 litros', '1 000 litros'], correta: 0, explicacao: 'Relação fundamental: 1 dm³ = 1 L e 1 m³ = 1 000 L.' },
-      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' }
+      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' },
+      { enunciado: '<strong>1 m³</strong> equivale exatamente a quantos litros?', opcoes: ['1 000 litros', '100 litros', '10 litros', '10 000 litros'], correta: 0, explicacao: 'Relação fundamental: 1 m³ = 1 000 dm³ = 1 000 litros.' }
     ],
     nivel2: [
       { enunciado: 'Calcule a área de um trapézio de bases <strong>10 cm e 6 cm</strong> e altura <strong>5 cm</strong>:', opcoes: ['40 cm²', '80 cm²', '30 cm²', '50 cm²'], correta: 0, explicacao: 'A = ' + f('(10 + 6) · 5', 2) + ' = ' + f(80, 2) + ' = 40 cm².' },
       { enunciado: 'Uma caixa d\'água cúbica de aresta <strong>2 m</strong> comporta quantos litros de água?', opcoes: ['8 000 litros', '800 litros', '4 000 litros', '2 000 litros'], correta: 0, explicacao: 'V = 2³ = 8 m³ = 8 000 L.' },
       { enunciado: 'Um retângulo tem perímetro <strong>30 cm</strong> e base <strong>9 cm</strong>. Qual é sua área?', opcoes: ['54 cm²', '63 cm²', '45 cm²', '90 cm²'], correta: 0, explicacao: '2(9 + h) = 30 ⇒ h = 6 cm ⇒ A = 9 · 6 = 54 cm².' },
-      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' }
+      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' },
+      { enunciado: 'Um frasco contém <strong>750 mL</strong> de suco. Essa capacidade equivale a quantos litros?', opcoes: ['0,75 L', '7,5 L', '0,075 L', '75 L'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 750 ÷ 1 000 = 0,75 L.' }
     ],
     nivel3: [
       { enunciado: 'Se dobrarmos todas as arestas de um cubo, seu volume fica multiplicado por:', opcoes: ['8 (pois 2³ = 8)', '2', '4', '6'], correta: 0, explicacao: '(2a)³ = 8a³.' },
-      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' }
+      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' },
+      { enunciado: 'Quantas garrafas de <strong>500 mL</strong> são necessárias para encher completamente um galão de <strong>12 litros</strong>?', opcoes: ['24 garrafas', '12 garrafas', '20 garrafas', '30 garrafas'], correta: 0, explicacao: '12 L = 12 000 mL ⇒ 12 000 ÷ 500 = 24 garrafas.' },
+      { enunciado: 'Uma caixa cúbica de aresta <strong>30 cm</strong> tem qual capacidade em litros?', opcoes: ['27 litros', '9 litros', '270 litros', '2,7 litros'], correta: 0, explicacao: '30 cm = 3 dm ⇒ V = 3³ = 27 dm³ = 27 litros.' }
     ]
   };
 

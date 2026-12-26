@@ -413,10 +413,9 @@
     }
   }
 
+  var modoTreino = false;
   function iniciarPartida() {
-    if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.obterStatusConsecutivas === 'function') {
-      if (window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado) return;
-    }
+    modoTreino = !!(window.CMAT_PERFIL && typeof window.CMAT_PERFIL.obterStatusConsecutivas === 'function' && window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado);
     rodada = montarRodada();
     idxAtual = 0;
     vidas = 3;
@@ -508,22 +507,27 @@
     var pct = Math.round((acertos / total) * 100);
     var estrelas = pct >= 90 ? 3 : (pct >= 65 ? 2 : (pct >= 40 ? 1 : 0));
 
-    if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.registrarPontuacao === 'function') {
-      var res = window.CMAT_PERFIL.registrarPontuacao(ID_JOGO, {
-        pontos: pontos,
-        acertos: acertos,
-        total: total
-      });
-      if (res && typeof res.estrelas === 'number') estrelas = res.estrelas;
-      window.CMAT_PERFIL.renderizarTop5('jogo-top5-box', ID_JOGO, {
-        titulo: 'Sombras e Escalas (Grupo 3)',
-        tema: 'escuro'
-      });
-    }
-
-    var statusCons = { jogadas: 1, limite: 3, bloqueado: false };
-    if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
-      statusCons = window.CMAT_PERFIL.registrarPartidaConsecutiva(ID_JOGO);
+    var statusCons = { jogadas: 1, limite: 3, bloqueado: false, minutosRestantes: 0 };
+    if (modoTreino) {
+      if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.obterStatusConsecutivas === 'function') {
+        statusCons = window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO);
+      }
+    } else {
+      if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.registrarPontuacao === 'function') {
+        var res = window.CMAT_PERFIL.registrarPontuacao(ID_JOGO, {
+          pontos: pontos,
+          acertos: acertos,
+          total: total
+        });
+        if (res && typeof res.estrelas === 'number') estrelas = res.estrelas;
+        window.CMAT_PERFIL.renderizarTop5('jogo-top5-box', ID_JOGO, {
+          titulo: 'Sombras e Escalas (Grupo 3)',
+          tema: 'escuro'
+        });
+      }
+      if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
+        statusCons = window.CMAT_PERFIL.registrarPartidaConsecutiva(ID_JOGO);
+      }
     }
 
     var ov = byId('jogo-overlay');
@@ -531,12 +535,13 @@
     if (ov && card) {
       var st = '';
       for (var i = 0; i < 3; i++) st += (i < estrelas ? '★' : '☆');
-      var avisoCons = statusCons.bloqueado
-        ? '<p style="font-size:0.84rem; color:#fde047; font-weight:700; margin:0 0 0.85rem;">Você completou 3 partidas consecutivas! Navegue por outras atividades do site ou volte em outro acesso para jogar novamente.</p>'
-        : '';
-      var btnNovoHtml = statusCons.bloqueado
-        ? ''
-        : '<button id="btn-jogo-novo" type="button" class="btn-arena ciano" style="width:auto; padding:0.68rem 1.25rem;">Nova Rodada!</button>';
+      var minRest = statusCons.minutosRestantes || 30;
+      var avisoCons = modoTreino
+        ? '<p style="font-size:0.84rem; color:#fde047; font-weight:700; margin:0 0 0.85rem;">Modo Treino Livre! Esta rodada não alterou estrelas nem ranking — volta a valer em ~' + minRest + ' min.</p>'
+        : (statusCons.bloqueado
+            ? '<p style="font-size:0.84rem; color:#fde047; font-weight:700; margin:0 0 0.85rem;">Você completou 3 rodadas valendo! As próximas entram em Modo Treino Livre (volta a valer em ~' + minRest + ' min).</p>'
+            : '');
+      var btnNovoHtml = '<button id="btn-jogo-novo" type="button" class="btn-arena ciano" style="width:auto; padding:0.68rem 1.25rem;">' + (statusCons.bloqueado ? 'Treinar em Modo Livre!' : 'Nova Rodada!') + '</button>';
       card.innerHTML =
         '<span class="fase-tag esmeralda">Medição Concluída</span>' +
         '<h2 style="font-size:1.35rem; font-weight:800; color:#f8fafc; margin:0.35rem 0;">' + (vidas > 0 ? 'Escalas Dominadas!' : 'Os esquadros acabaram!') + '</h2>' +

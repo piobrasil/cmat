@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Desenvolva <strong>(x + 3)(x + 5)</strong>:', opcoes: ['x² + 8x + 15', 'x² + 15x + 8', 'x² + 8x + 8', 'x² + 15'], correta: 0, explicacao: 'Soma = 3 + 5 = 8; Produto = 3 · 5 = 15.' },
       { enunciado: 'Desenvolva <strong>(x + 6)(x − 2)</strong>:', opcoes: ['x² + 4x − 12', 'x² − 4x − 12', 'x² + 8x − 12', 'x² + 4x + 12'], correta: 0, explicacao: 'S = 6 − 2 = +4; P = 6 · (−2) = −12.' },
-      { enunciado: 'Desenvolva <strong>(x − 4)(x − 3)</strong>:', opcoes: ['x² − 7x + 12', 'x² − 7x − 12', 'x² + 7x + 12', 'x² − x + 12'], correta: 0, explicacao: 'S = −4 − 3 = −7; P = (−4)·(−3) = +12.' }
+      { enunciado: 'Desenvolva <strong>(x − 4)(x − 3)</strong>:', opcoes: ['x² − 7x + 12', 'x² − 7x − 12', 'x² + 7x + 12', 'x² − x + 12'], correta: 0, explicacao: 'S = −4 − 3 = −7; P = (−4)·(−3) = +12.' },
+      { enunciado: 'Desenvolva <strong>(x + 2)(x + 7)</strong>:', opcoes: ['x² + 9x + 14', 'x² + 14x + 9', 'x² + 9x + 9', 'x² + 7x + 14'], correta: 0, explicacao: 'S = 2 + 7 = 9; P = 2 · 7 = 14 ⇒ x² + 9x + 14.' },
+      { enunciado: 'Desenvolva <strong>(x + 5)(x − 1)</strong>:', opcoes: ['x² − 4x − 5', 'x² + 4x − 5', 'x² + 6x − 5', 'x² + 4x + 5'], correta: 1, explicacao: 'S = 5 − 1 = +4; P = 5 · (−1) = −5 ⇒ x² + 4x − 5.' }
     ],
     nivel2: [
       { enunciado: 'Desenvolva <strong>(x − 9)(x + 4)</strong>:', opcoes: ['x² − 5x − 36', 'x² + 5x − 36', 'x² − 13x − 36', 'x² − 5x + 36'], correta: 0, explicacao: 'S = −9 + 4 = −5; P = −36.' },
       { enunciado: 'Em <strong>(x + a)(x + b) = x² + 9x + 20</strong>, os números a e b são:', opcoes: ['4 e 5', '2 e 10', '3 e 6', '1 e 20'], correta: 0, explicacao: '4 + 5 = 9 e 4 · 5 = 20.' },
-      { enunciado: 'Em <strong>(x + a)(x + b) = x² − 2x − 15</strong>, os números a e b são:', opcoes: ['−5 e +3', '+5 e −3', '−5 e −3', '−15 e +1'], correta: 0, explicacao: '−5 + 3 = −2 e (−5)·3 = −15.' }
+      { enunciado: 'Em <strong>(x + a)(x + b) = x² − 2x − 15</strong>, os números a e b são:', opcoes: ['−5 e +3', '+5 e −3', '−5 e −3', '−15 e +1'], correta: 0, explicacao: '−5 + 3 = −2 e (−5)·3 = −15.' },
+      { enunciado: 'Desenvolva <strong>(x − 8)(x + 3)</strong>:', opcoes: ['x² + 5x − 24', 'x² − 11x − 24', 'x² − 5x − 24', 'x² − 5x + 24'], correta: 2, explicacao: 'S = −8 + 3 = −5; P = (−8) · 3 = −24 ⇒ x² − 5x − 24.' },
+      { enunciado: 'Qual deve ser o valor de <strong>k</strong> para que <strong>(x + 6)(x − 4) = x² + kx − 24</strong>?', opcoes: ['−2', '2', '10', '−10'], correta: 1, explicacao: 'O coeficiente de x é a soma S = 6 + (−4) = 2 ⇒ k = 2.' }
     ],
     nivel3: [
       { enunciado: 'Qual produto equivale a <strong>x² − 10x + 24</strong>?', opcoes: ['(x − 4)(x − 6)', '(x − 3)(x − 8)', '(x − 2)(x − 12)', '(x + 4)(x − 6)'], correta: 0, explicacao: '−4 + (−6) = −10 e (−4)·(−6) = +24.' },
-      { enunciado: 'Simplifique <strong>(x + 5)(x − 2) − (x + 1)(x + 2)</strong>:', opcoes: ['−12', '6x − 12', '−8', '2x − 12'], correta: 0, explicacao: '(x² + 3x − 10) − (x² + 3x + 2) = −12.' }
+      { enunciado: 'Simplifique <strong>(x + 5)(x − 2) − (x + 1)(x + 2)</strong>:', opcoes: ['−12', '6x − 12', '−8', '2x − 12'], correta: 0, explicacao: '(x² + 3x − 10) − (x² + 3x + 2) = −12.' },
+      { enunciado: 'Qual produto equivale a <strong>x² + x − 20</strong>?', opcoes: ['(x + 5)(x − 4)', '(x − 5)(x + 4)', '(x + 10)(x − 2)', '(x + 5)(x + 4)'], correta: 0, explicacao: '5 + (−4) = +1 e 5 · (−4) = −20 ⇒ (x + 5)(x − 4).' },
+      { enunciado: 'Sabendo que <strong>(x + 3)(x + 8) = x² + mx + n</strong>, qual é o valor de <strong>m + n</strong>?', opcoes: ['27', '31', '35', '38'], correta: 2, explicacao: 'm = 3 + 8 = 11 e n = 3 · 8 = 24 ⇒ m + n = 11 + 24 = 35.' }
     ]
   };
 

@@ -15,17 +15,21 @@
       { enunciado: 'Como escrevemos em linguagem algébrica: <strong>"o triplo de um número somado a 7"</strong>?', opcoes: ['3x + 7', 'x³ + 7', '3(x + 7)', f('x', 3) + ' + 7'], correta: 0, explicacao: 'Triplo de x é 3x; somado a 7 fica 3x + 7.' },
       { enunciado: 'Qual é o valor numérico de <strong>2x + 5</strong> quando <strong>x = 4</strong>?', opcoes: ['13', '11', '29', '18'], correta: 0, explicacao: '2·4 + 5 = 8 + 5 = 13.' },
       { enunciado: 'Na balança em equilíbrio <strong>x + 6 = 14</strong>, qual operação mantém o equilíbrio e isola x?', opcoes: ['Subtrair 6 dos dois lados (x = 8)', 'Somar 6 nos dois lados', 'Multiplicar por 6', 'Dividir apenas o 14 por 6'], correta: 0, explicacao: 'Subtraindo 6 dos dois pratos: x = 14 − 6 = 8.' },
-      { enunciado: 'Como representamos <strong>"a metade de um número menos 3"</strong>?', opcoes: [f('x', 2) + ' − 3', '2x − 3', f('x − 3', 2), 'x − ' + f(3, 2)], correta: 0, explicacao: 'Metade de x é ' + f('x', 2) + '; menos 3 resulta em ' + f('x', 2) + ' − 3.' }
+      { enunciado: 'Como representamos <strong>"a metade de um número menos 3"</strong>?', opcoes: [f('x', 2) + ' − 3', '2x − 3', f('x − 3', 2), 'x − ' + f(3, 2)], correta: 0, explicacao: 'Metade de x é ' + f('x', 2) + '; menos 3 resulta em ' + f('x', 2) + ' − 3.' },
+      { enunciado: 'Qual é o valor numérico de <strong>5x − 3</strong> quando <strong>x = 6</strong>?', opcoes: ['27', '33', '24', '8'], correta: 0, explicacao: '5·6 − 3 = 30 − 3 = 27.' }
     ],
     nivel2: [
       { enunciado: 'Na balança em equilíbrio <strong>2x + 4 = 12</strong>, qual é a massa do bloco <strong>x</strong>?', opcoes: ['4', '8', '6', '2'], correta: 0, explicacao: 'Retirando 4 de ambos os pratos: 2x = 8 ⇒ dividindo por 2: x = 4.' },
       { enunciado: 'Qual é o valor numérico de <strong>3a − 2b</strong> para <strong>a = 5</strong> e <strong>b = −2</strong>?', opcoes: ['19', '11', '1', '−19'], correta: 0, explicacao: '3·5 − 2·(−2) = 15 + 4 = 19.' },
       { enunciado: 'Se <strong>a = b</strong>, então <strong>a + 9 = b + 9</strong> exemplifica qual princípio?', opcoes: ['Princípio aditivo da igualdade', 'Propriedade distributiva', 'Regra de sinais', 'Fatoração'], correta: 0, explicacao: 'Somar ou subtrair o mesmo número em ambos os membros preserva a igualdade.' },
-      { enunciado: 'O perímetro de um quadrado de lado <strong>L</strong> é expresso por:', opcoes: ['4L', 'L²', '2L', 'L + 4'], correta: 0, explicacao: 'Soma dos 4 lados iguais: L + L + L + L = 4L.' }
+      { enunciado: 'O perímetro de um quadrado de lado <strong>L</strong> é expresso por:', opcoes: ['4L', 'L²', '2L', 'L + 4'], correta: 0, explicacao: 'Soma dos 4 lados iguais: L + L + L + L = 4L.' },
+      { enunciado: 'Na balança em equilíbrio <strong>' + f('x', 3) + ' + 2 = 7</strong>, qual é o valor de <strong>x</strong>?', opcoes: ['15', '21', '5', '27'], correta: 0, explicacao: 'Subtraindo 2 dos dois pratos: ' + f('x', 3) + ' = 5 ⇒ multiplicando por 3: x = 15.' }
     ],
     nivel3: [
       { enunciado: 'Em uma balança equilibrada há <strong>3x + 2</strong> no prato esquerdo e <strong>x + 10</strong> no prato direito. Quanto vale <strong>x</strong>?', opcoes: ['4', '6', '8', '3'], correta: 0, explicacao: 'Retira x e 2 de ambos os pratos: 2x = 8 ⇒ x = 4.' },
-      { enunciado: 'A expressão <strong>"o quadrado da soma de x e 3"</strong> é escrita como:', opcoes: ['(x + 3)²', 'x² + 3', 'x² + 3²', '2(x + 3)'], correta: 0, explicacao: 'Primeiro somamos (x + 3) e depois elevamos ao quadrado: (x + 3)².' }
+      { enunciado: 'A expressão <strong>"o quadrado da soma de x e 3"</strong> é escrita como:', opcoes: ['(x + 3)²', 'x² + 3', 'x² + 3²', '2(x + 3)'], correta: 0, explicacao: 'Primeiro somamos (x + 3) e depois elevamos ao quadrado: (x + 3)².' },
+      { enunciado: 'Em uma balança equilibrada há <strong>4x − 3</strong> no prato esquerdo e <strong>2x + 9</strong> no prato direito. Qual é a massa de cada prato?', opcoes: ['21', '6', '15', '18'], correta: 0, explicacao: '4x − 3 = 2x + 9 ⇒ 2x = 12 ⇒ x = 6. Substituindo em qualquer prato: 2·6 + 9 = 21.' },
+      { enunciado: 'O perímetro de um retângulo é <strong>34 cm</strong>. Se a base mede <strong>x + 3</strong> e a altura mede <strong>x − 2</strong>, quanto vale <strong>x</strong>?', opcoes: ['8', '7', '9', '16'], correta: 0, explicacao: '2[(x + 3) + (x − 2)] = 34 ⇒ 2(2x + 1) = 34 ⇒ 2x + 1 = 17 ⇒ 2x = 16 ⇒ x = 8.' }
     ]
   };
 

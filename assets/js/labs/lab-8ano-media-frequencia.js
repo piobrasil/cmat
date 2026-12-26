@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: '2 alunos tiraram 6, 3 tiraram 8 e 5 tiraram 10. Qual é o total de alunos (Σ fᵢ)?', opcoes: ['10 alunos', '3 alunos', '24 alunos', '8 alunos'], correta: 0, explicacao: '2 + 3 + 5 = 10 alunos.' },
-      { enunciado: 'Na tabela acima, qual é a média da turma?', opcoes: ['8,6', '8,0', '9,0', '7,8'], correta: 0, explicacao: '(12 + 24 + 50) ÷ 10 = 86 ÷ 10 = 8,6.' }
+      { enunciado: 'Na tabela acima, qual é a média da turma?', opcoes: ['8,6', '8,0', '9,0', '7,8'], correta: 0, explicacao: '(12 + 24 + 50) ÷ 10 = 86 ÷ 10 = 8,6.' },
+      { enunciado: 'A fórmula da média em uma tabela de frequência é:', opcoes: ['Σ xᵢ ÷ Σ fᵢ', 'Σ(xᵢ · fᵢ) ÷ Σ fᵢ', 'Σ fᵢ ÷ Σ xᵢ', 'Σ(xᵢ + fᵢ) ÷ 2'], correta: 1, explicacao: 'Multiplica-se cada valor xᵢ pela sua frequência fᵢ, soma-se tudo e divide-se pela soma das frequências.' },
+      { enunciado: 'Se <strong>4 alunos</strong> têm 13 anos e <strong>6 alunos</strong> têm 14 anos, qual é o total de produtos Σ(xᵢ · fᵢ)?', opcoes: ['27', '135', '136', '10'], correta: 2, explicacao: '4 · 13 + 6 · 14 = 52 + 84 = 136.' },
+      { enunciado: 'Se Σ(xᵢ · fᵢ) = <strong>150</strong> e Σ fᵢ = <strong>20</strong>, qual é a média?', opcoes: ['7,0', '8,5', '6,5', '7,5'], correta: 3, explicacao: '150 ÷ 20 = 7,5.' }
     ],
     nivel2: [
-      { enunciado: 'Em 10 jogos: 0 gols (2×), 1 gol (5×), 2 gols (3×). A média de gols/jogo é:', opcoes: ['1,1', '1,0', '1,5', '2,0'], correta: 0, explicacao: '(0 + 5 + 6) ÷ 10 = 1,1.' }
+      { enunciado: 'Em 10 jogos: 0 gols (2×), 1 gol (5×), 2 gols (3×). A média de gols/jogo é:', opcoes: ['1,1', '1,0', '1,5', '2,0'], correta: 0, explicacao: '(0 + 5 + 6) ÷ 10 = 1,1.' },
+      { enunciado: 'Número de filhos em 10 famílias: 0 filhos (3×), 1 filho (4×), 2 filhos (3×). Qual é a média?', opcoes: ['0,7', '1,0', '1,2', '1,5'], correta: 1, explicacao: '(0 · 3 + 1 · 4 + 2 · 3) ÷ (3 + 4 + 3) = 10 ÷ 10 = 1,0.' },
+      { enunciado: 'Em 5 provas: nota 6 (2×), nota 8 (2×) e nota 10 (1×). Qual é a média?', opcoes: ['8,0', '7,2', '7,6', '8,4'], correta: 2, explicacao: '(12 + 16 + 10) ÷ 5 = 38 ÷ 5 = 7,6.' },
+      { enunciado: '4 alunos tiraram nota <strong>5</strong> e 1 aluno tirou nota <strong>10</strong>. Qual é a média desse grupo?', opcoes: ['7,5', '7,0', '5,5', '6,0'], correta: 3, explicacao: '(4 · 5 + 1 · 10) ÷ 5 = 30 ÷ 5 = 6,0.' },
+      { enunciado: 'Num campeonato: 1 ponto (2 jogos), 3 pontos (5 jogos) e 0 pontos (3 jogos). Qual é a média de pontos por jogo?', opcoes: ['1,3', '1,7', '2,0', '1,5'], correta: 1, explicacao: '(2 · 1 + 5 · 3 + 3 · 0) ÷ 10 = 17 ÷ 10 = 1,7.' }
     ],
     nivel3: [
-      { enunciado: 'Por que NÃO dividimos pelo número de linhas da tabela ao calcular a média?', opcoes: ['Porque cada linha tem peso igual à sua frequência fᵢ', 'Porque não existe divisão', 'Porque a soma dá zero', 'Apenas por convenção'], correta: 0, explicacao: 'O total de dados é Σ fᵢ.' }
+      { enunciado: 'Por que NÃO dividimos pelo número de linhas da tabela ao calcular a média?', opcoes: ['Porque cada linha tem peso igual à sua frequência fᵢ', 'Porque não existe divisão', 'Porque a soma dá zero', 'Apenas por convenção'], correta: 0, explicacao: 'O total de dados é Σ fᵢ.' },
+      { enunciado: 'Em uma tabela, 3 alunos tiraram nota 6, 5 tiraram nota 8 e <strong>k</strong> alunos tiraram nota 10. Se a média foi <strong>7,8</strong>, quanto vale k?', opcoes: ['1', '2', '3', '4'], correta: 1, explicacao: '(18 + 40 + 10k) ÷ (8 + k) = 7,8 ⇒ 58 + 10k = 62,4 + 7,8k ⇒ 2,2k = 4,4 ⇒ k = 2.' },
+      { enunciado: 'Numa pesquisa com 20 alunos, as idades foram: 12 anos (5 alunos), 13 anos (10 alunos) e 14 anos (5 alunos). Qual é a idade média?', opcoes: ['12,5 anos', '13,5 anos', '13,0 anos', '12,8 anos'], correta: 2, explicacao: '(5 · 12 + 10 · 13 + 5 · 14) ÷ 20 = (60 + 130 + 70) ÷ 20 = 260 ÷ 20 = 13,0 anos.' },
+      { enunciado: 'As notas de uma prova tiveram a seguinte distribuição: nota 5 (2 alunos), nota 7 (4 alunos) e nota <strong>x</strong> (4 alunos). Se a média da turma foi <strong>7,4</strong>, quanto vale x?', opcoes: ['8', '8,5', '9,5', '9'], correta: 3, explicacao: 'Total de alunos = 10. Logo (2 · 5 + 4 · 7 + 4x) ÷ 10 = 7,4 ⇒ 38 + 4x = 74 ⇒ 4x = 36 ⇒ x = 9.' }
     ]
   };
   function iniciar() {

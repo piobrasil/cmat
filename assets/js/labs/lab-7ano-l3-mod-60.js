@@ -13,17 +13,21 @@
       { enunciado: 'Calcule <strong>3,45 + 1,8</strong>:', opcoes: ['5,25', '3,63', '4,25', '5,15'], correta: 0, explicacao: 'Alinhando as vírgulas: 3,45 + 1,80 = 5,25.' },
       { enunciado: 'Calcule <strong>7,2 − 2,65</strong>:', opcoes: ['4,55', '4,65', '5,45', '5,55'], correta: 0, explicacao: '7,20 − 2,65 = 4,55.' },
       { enunciado: 'Quanto vale <strong>1,2 · 0,4</strong>?', opcoes: ['0,48', '4,8', '0,048', '1,6'], correta: 0, explicacao: '12 · 4 = 48 com 1 + 1 = 2 casas decimais ⇒ 0,48.' },
-      { enunciado: 'Calcule <strong>3,6 ÷ 0,9</strong>:', opcoes: ['4', '0,4', '40', '0,04'], correta: 0, explicacao: 'Igualando casas: 36 ÷ 9 = 4.' }
+      { enunciado: 'Calcule <strong>3,6 ÷ 0,9</strong>:', opcoes: ['4', '0,4', '40', '0,04'], correta: 0, explicacao: 'Igualando casas: 36 ÷ 9 = 4.' },
+      { enunciado: 'Qual número decimal é equivalente a <strong>12,5 ÷ 10</strong>?', opcoes: ['1,25', '125', '0,125', '12,05'], correta: 0, explicacao: 'Dividir por 10 desloca a vírgula 1 casa para a esquerda: 12,5 ÷ 10 = 1,25.' }
     ],
     nivel2: [
       { enunciado: 'Quanto vale <strong>0,25 · 100</strong>?', opcoes: ['25', '2,5', '250', '0,0025'], correta: 0, explicacao: 'Multiplicar por 100 desloca a vírgula 2 casas para a direita: 25.' },
       { enunciado: 'Um produto custa <strong>R$ 18,75</strong>. Pagando com uma nota de <strong>R$ 50,00</strong>, qual é o troco?', opcoes: ['R$ 31,25', 'R$ 32,25', 'R$ 31,75', 'R$ 32,75'], correta: 0, explicacao: '50,00 − 18,75 = 31,25.' },
       { enunciado: 'Calcule <strong>4,8 ÷ 0,12</strong>:', opcoes: ['40', '4', '0,4', '400'], correta: 0, explicacao: '4,80 ÷ 0,12 = 480 ÷ 12 = 40.' },
-      { enunciado: 'Qual é o valor de <strong>(−1,5) · (−0,6)</strong>?', opcoes: ['+0,9', '−0,9', '+9,0', '−0,09'], correta: 0, explicacao: '15 · 6 = 90 com 2 casas decimais ⇒ +0,90 = +0,9.' }
+      { enunciado: 'Qual é o valor de <strong>(−1,5) · (−0,6)</strong>?', opcoes: ['+0,9', '−0,9', '+9,0', '−0,09'], correta: 0, explicacao: '15 · 6 = 90 com 2 casas decimais ⇒ +0,90 = +0,9.' },
+      { enunciado: 'Calcule o valor de <strong>(0,6)<sup>2</sup> + 0,14</strong>:', opcoes: ['0,5', '1,34', '0,74', '0,26'], correta: 0, explicacao: 'Potência primeiro: 0,6 · 0,6 = 0,36. Depois: 0,36 + 0,14 = 0,50 = 0,5.' }
     ],
     nivel3: [
       { enunciado: 'Calcule a expressão <strong>5,2 − 1,5 · 2,4</strong>:', opcoes: ['1,6', '8,88', '2,6', '3,6'], correta: 0, explicacao: 'Primeiro a multiplicação: 1,5 · 2,4 = 3,6. Depois 5,2 − 3,6 = 1,6.' },
-      { enunciado: 'Um carro percorre <strong>12,5 km</strong> com 1 litro de combustível. Quantos litros consome em <strong>150 km</strong>?', opcoes: ['12 litros', '10 litros', '15 litros', '12,5 litros'], correta: 0, explicacao: '150 ÷ 12,5 = 1500 ÷ 125 = 12 litros.' }
+      { enunciado: 'Um carro percorre <strong>12,5 km</strong> com 1 litro de combustível. Quantos litros consome em <strong>150 km</strong>?', opcoes: ['12 litros', '10 litros', '15 litros', '12,5 litros'], correta: 0, explicacao: '150 ÷ 12,5 = 1500 ÷ 125 = 12 litros.' },
+      { enunciado: 'Qual é o resultado de <strong>(3,6 ÷ 0,9 − 1,2) · 2,5</strong>?', opcoes: ['7', '1', '6,5', '8,5'], correta: 0, explicacao: 'Nos parênteses: 3,6 ÷ 0,9 = 4 e 4 − 1,2 = 2,8. Multiplicando: 2,8 · 2,5 = 7.' },
+      { enunciado: 'Uma fita de <strong>4,8 m</strong> custou <strong>R$ 19,20</strong>. Qual é o preço de <strong>2,5 m</strong> dessa mesma fita?', opcoes: ['R$ 10,00', 'R$ 9,60', 'R$ 11,20', 'R$ 8,50'], correta: 0, explicacao: 'Preço por metro: 19,20 ÷ 4,8 = 192 ÷ 48 = R$ 4,00. Para 2,5 m: 2,5 · 4,00 = R$ 10,00.' }
     ]
   };
 

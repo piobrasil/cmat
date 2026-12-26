@@ -12,17 +12,21 @@
       { enunciado: 'O par ordenado <strong>(3, 2)</strong> é solução do sistema <strong>x + y = 5</strong> e <strong>x − y = 1</strong>?', opcoes: ['Sim, pois 3+2=5 e 3−2=1', 'Não, falha na 1ª equação', 'Não, falha na 2ª equação', 'Apenas se x = 2'], correta: 0, explicacao: 'Substituindo x=3 e y=2, ambas as equações ficam verdadeiras.' },
       { enunciado: 'Resolva a inequação <strong>2x − 4 > 6</strong>:', opcoes: ['x > 5', 'x < 5', 'x > 1', 'x ≥ 5'], correta: 0, explicacao: '2x > 10 ⇒ x > 5.' },
       { enunciado: 'O que acontece com o sinal da desigualdade ao multiplicar ambos os membros por <strong>−1</strong>?', opcoes: ['O sinal inverte (< vira >)', 'O sinal permanece igual', 'Vira igualdade (=)', 'Some o x'], correta: 0, explicacao: 'Multiplicar ou dividir uma inequação por número negativo INVERTE o sentido da desigualdade!' },
-      { enunciado: 'Qual par ordenado satisfaz <strong>x + y = 8</strong>?', opcoes: ['(5, 3)', '(5, 4)', '(2, 7)', '(−1, 8)'], correta: 0, explicacao: '5 + 3 = 8.' }
+      { enunciado: 'Qual par ordenado satisfaz <strong>x + y = 8</strong>?', opcoes: ['(5, 3)', '(5, 4)', '(2, 7)', '(−1, 8)'], correta: 0, explicacao: '5 + 3 = 8.' },
+      { enunciado: 'Resolva a inequação <strong>3x + 2 ≤ 14</strong>:', opcoes: ['x ≤ 4', 'x ≥ 4', 'x < 4', 'x ≤ 5'], correta: 0, explicacao: '3x ≤ 12 ⇒ x ≤ 4.' }
     ],
     nivel2: [
       { enunciado: 'Resolva o sistema: <strong>x + y = 10</strong> e <strong>x − y = 4</strong>:', opcoes: ['(7, 3)', '(6, 4)', '(8, 2)', '(3, 7)'], correta: 0, explicacao: 'Somando as equações: 2x = 14 ⇒ x = 7 e y = 3.' },
       { enunciado: 'Resolva a inequação <strong>−3x ≤ 12</strong>:', opcoes: ['x ≥ −4', 'x ≤ −4', 'x ≥ 4', 'x ≤ 4'], correta: 0, explicacao: 'Dividindo por −3, inverte o sinal: x ≥ −4.' },
       { enunciado: 'Em um estacionamento há <strong>12 veículos</strong> (carros e motos) totalizando <strong>34 rodas</strong>. Quantos carros há?', opcoes: ['5 carros', '7 carros', '6 carros', '4 carros'], correta: 0, explicacao: 'c+m=12 e 4c+2m=34 ⇒ 2c = 10 ⇒ c = 5 carros e 7 motos.' },
-      { enunciado: 'Qual é o menor número inteiro que satisfaz <strong>2x + 1 > 9</strong>?', opcoes: ['5', '4', '3', '6'], correta: 0, explicacao: '2x > 8 ⇒ x > 4 ⇒ menor inteiro é 5.' }
+      { enunciado: 'Qual é o menor número inteiro que satisfaz <strong>2x + 1 > 9</strong>?', opcoes: ['5', '4', '3', '6'], correta: 0, explicacao: '2x > 8 ⇒ x > 4 ⇒ menor inteiro é 5.' },
+      { enunciado: 'Resolva o sistema <strong>2x + y = 11</strong> e <strong>x − y = 4</strong>:', opcoes: ['(5, 1)', '(4, 3)', '(6, −1)', '(3, 5)'], correta: 0, explicacao: 'Somando as equações: 3x = 15 ⇒ x = 5. Substituindo na 2ª: 5 − y = 4 ⇒ y = 1.' }
     ],
     nivel3: [
       { enunciado: 'Resolva <strong>5x − 3 < 2x + 9</strong>:', opcoes: ['x < 4', 'x > 4', 'x < 2', 'x ≤ 4'], correta: 0, explicacao: '3x < 12 ⇒ x < 4.' },
-      { enunciado: 'Graficamente, a solução única de um sistema de duas equações do 1º grau corresponde ao:', opcoes: ['Ponto de interseção das duas retas', 'Ponto onde cruzam o eixo y', 'Comprimento do segmento', 'Ângulo entre os eixos'], correta: 0, explicacao: 'O ponto (x, y) onde as duas retas se cruzam satisfaz simultaneamente ambas as equações.' }
+      { enunciado: 'Graficamente, a solução única de um sistema de duas equações do 1º grau corresponde ao:', opcoes: ['Ponto de interseção das duas retas', 'Ponto onde cruzam o eixo y', 'Comprimento do segmento', 'Ângulo entre os eixos'], correta: 0, explicacao: 'O ponto (x, y) onde as duas retas se cruzam satisfaz simultaneamente ambas as equações.' },
+      { enunciado: 'Quantos números inteiros <strong>positivos</strong> satisfazem simultaneamente <strong>x − 1 &gt; 0</strong> e <strong>2x + 1 ≤ 11</strong>?', opcoes: ['4 números', '5 números', '3 números', '6 números'], correta: 0, explicacao: 'Da 1ª: x &gt; 1. Da 2ª: 2x ≤ 10 ⇒ x ≤ 5. Os inteiros são {2, 3, 4, 5}: 4 números.' },
+      { enunciado: 'Em uma papelaria, <strong>2 cadernos e 3 canetas</strong> custam <strong>R$ 26,00</strong>, e <strong>1 caderno e 2 canetas</strong> custam <strong>R$ 14,00</strong>. Quanto custa cada <strong>caderno</strong>?', opcoes: ['R$ 10,00', 'R$ 8,00', 'R$ 12,00', 'R$ 6,00'], correta: 0, explicacao: 'Da 2ª: C = 14 − 2k. Na 1ª: 2(14 − 2k) + 3k = 26 ⇒ 28 − k = 26 ⇒ k = 2. Logo C = 14 − 4 = R$ 10,00.' }
     ]
   };
 

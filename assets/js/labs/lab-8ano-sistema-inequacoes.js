@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'A interseção de <strong>x ≥ 1</strong> com <strong>x ≤ 4</strong> é:', opcoes: ['1 ≤ x ≤ 4', 'x ≥ 1', 'x ≤ 4', 'S = ∅'], correta: 0, explicacao: 'Valores simultaneamente ≥ 1 e ≤ 4 formam [1, 4].' },
-      { enunciado: 'A interseção de <strong>x ≥ 5</strong> com <strong>x ≤ 2</strong> é:', opcoes: ['S = ∅ (vazio)', '2 ≤ x ≤ 5', 'x ≥ 5', 'x ≤ 2'], correta: 0, explicacao: 'Nenhum número é ao mesmo tempo ≥ 5 e ≤ 2!' }
+      { enunciado: 'A interseção de <strong>x ≥ 5</strong> com <strong>x ≤ 2</strong> é:', opcoes: ['S = ∅ (vazio)', '2 ≤ x ≤ 5', 'x ≥ 5', 'x ≤ 2'], correta: 0, explicacao: 'Nenhum número é ao mesmo tempo ≥ 5 e ≤ 2!' },
+      { enunciado: 'A interseção de <strong>x > −2</strong> com <strong>x ≤ 3</strong> é:', opcoes: ['−2 < x ≤ 3', '−2 ≤ x < 3', 'x > −2', 'S = ∅'], correta: 0, explicacao: 'O número −2 não entra (bola aberta) e o 3 entra (bola fechada): −2 < x ≤ 3.' },
+      { enunciado: 'Qual número <strong>pertence</strong> ao conjunto solução de <strong>{ x ≥ 0 ; x < 4 }</strong>?', opcoes: ['3', '4', '−1', '5'], correta: 0, explicacao: '3 satisfaz 3 ≥ 0 e 3 < 4. Já 4 não entra porque a desigualdade é estrita (<).' },
+      { enunciado: 'Ao multiplicar ou dividir os dois lados de uma inequação por um número <strong>negativo</strong>, devemos:', opcoes: ['Inverter o sinal da desigualdade', 'Manter o sinal igual', 'Apagar a variável', 'Somar 1 ao resultado'], correta: 0, explicacao: 'Ex.: −x < 3 ⇒ multiplicando por −1, x > −3.' }
     ],
     nivel2: [
-      { enunciado: 'Quantos inteiros pertencem ao intervalo <strong>2 < x ≤ 6</strong>?', opcoes: ['4 inteiros (3, 4, 5, 6)', '5 inteiros', '3 inteiros', '6 inteiros'], correta: 0, explicacao: '2 não entra (aberto); 6 entra (fechado).' }
+      { enunciado: 'Quantos inteiros pertencem ao intervalo <strong>2 < x ≤ 6</strong>?', opcoes: ['4 inteiros (3, 4, 5, 6)', '5 inteiros', '3 inteiros', '6 inteiros'], correta: 0, explicacao: '2 não entra (aberto); 6 entra (fechado).' },
+      { enunciado: 'Resolva o sistema <strong>{ 2x − 1 ≥ 3 ; x + 2 ≤ 7 }</strong>:', opcoes: ['2 ≤ x ≤ 5', '1 ≤ x ≤ 5', '2 ≤ x ≤ 9', 'S = ∅'], correta: 0, explicacao: 'Da 1ª: 2x ≥ 4 ⇒ x ≥ 2. Da 2ª: x ≤ 5. Interseção: 2 ≤ x ≤ 5.' },
+      { enunciado: 'Quantos números <strong>inteiros</strong> satisfazem <strong>{ x + 3 > 1 ; 2x < 10 }</strong>?', opcoes: ['6 inteiros (−1, 0, 1, 2, 3, 4)', '5 inteiros', '7 inteiros', '4 inteiros'], correta: 0, explicacao: 'Da 1ª: x > −2. Da 2ª: x < 5. Inteiros entre −2 e 5: −1, 0, 1, 2, 3 e 4 (6 valores).' },
+      { enunciado: 'Qual é a solução de <strong>{ −x + 4 ≥ 1 ; x − 1 > 0 }</strong>?', opcoes: ['1 < x ≤ 3', '1 ≤ x < 3', 'x > 3', 'S = ∅'], correta: 0, explicacao: 'Da 1ª: −x ≥ −3 ⇒ x ≤ 3. Da 2ª: x > 1. Interseção: 1 < x ≤ 3.' },
+      { enunciado: 'Qual é a solução do sistema <strong>{ 3x < 6 ; x + 1 ≥ 5 }</strong>?', opcoes: ['S = ∅ (vazio)', '2 < x ≤ 4', 'x ≥ 4', 'x < 2'], correta: 0, explicacao: 'Da 1ª: x < 2. Da 2ª: x ≥ 4. Não existe número simultaneamente menor que 2 e maior ou igual a 4.' }
     ],
     nivel3: [
-      { enunciado: 'Resolva <strong>3 < 2x − 1 ≤ 9</strong>:', opcoes: ['2 < x ≤ 5', '1 < x ≤ 4', '2 ≤ x < 5', '4 < x ≤ 10'], correta: 0, explicacao: 'Somando 1: 4 < 2x ≤ 10 ⇒ dividindo por 2: 2 < x ≤ 5.' }
+      { enunciado: 'Resolva <strong>3 < 2x − 1 ≤ 9</strong>:', opcoes: ['2 < x ≤ 5', '1 < x ≤ 4', '2 ≤ x < 5', '4 < x ≤ 10'], correta: 0, explicacao: 'Somando 1: 4 < 2x ≤ 10 ⇒ dividindo por 2: 2 < x ≤ 5.' },
+      { enunciado: 'Qual é a soma de todos os números <strong>inteiros</strong> que satisfazem <strong>−5 ≤ 3x + 1 < 13</strong>?', opcoes: ['3', '6', '5', '1'], correta: 0, explicacao: 'Subtraindo 1: −6 ≤ 3x < 12. Dividindo por 3: −2 ≤ x < 4. Inteiros: −2, −1, 0, 1, 2, 3. Soma = (−2) + (−1) + 0 + 1 + 2 + 3 = 3.' },
+      { enunciado: 'Qual é o <strong>maior número inteiro</strong> que pertence ao conjunto solução de <strong>{ (x + 1)/2 ≤ 3 ; 2x − 1 > 5 }</strong>?', opcoes: ['3', '4', '5', '6'], correta: 2, explicacao: 'Da 1ª: x + 1 ≤ 6 ⇒ x ≤ 5. Da 2ª: 2x > 6 ⇒ x > 3. Interseção: 3 < x ≤ 5. Inteiros: 4 e 5. O maior é 5.' },
+      { enunciado: 'Resolva o sistema de inequações <strong>{ 5 − 2x ≥ −1 ; 3x + 4 > 1 }</strong>:', opcoes: ['−1 < x ≤ 3', '−1 ≤ x < 3', '1 < x ≤ 3', '−3 < x ≤ 1'], correta: 0, explicacao: 'Da 1ª: −2x ≥ −6 ⇒ (dividindo por −2, inverte o sinal) x ≤ 3. Da 2ª: 3x > −3 ⇒ x > −1. Interseção: −1 < x ≤ 3.' }
     ]
   };
   function iniciar() {

@@ -14,17 +14,21 @@
       { enunciado: 'O ponto <strong>A(2, 1)</strong> sofre uma <strong>translação</strong> de vetor <strong>(+3, −2)</strong>. Quais são as novas coordenadas?', opcoes: ['(5, −1)', '(−1, 3)', '(6, −2)', '(5, 3)'], correta: 0, explicacao: '(2 + 3, 1 − 2) = (5, −1).' },
       { enunciado: 'Qual isometria apenas <strong>desliza</strong> a figura sem girar nem espelhar?', opcoes: ['Translação', 'Rotação', 'Reflexão', 'Ampliação'], correta: 0, explicacao: 'A translação desloca todos os pontos pelo mesmo vetor, preservando orientação e tamanho.' },
       { enunciado: 'Ao girar o ponto <strong>(3, 1)</strong> em <strong>180°</strong> em torno da origem, onde ele chega?', opcoes: ['(−3, −1)', '(−1, 3)', '(3, −1)', '(1, −3)'], correta: 0, explicacao: 'Rotação de 180° na origem leva (x, y) em (−x, −y).' },
-      { enunciado: 'Translação, rotação e reflexão preservam distâncias e ângulos. Por isso são chamadas de:', opcoes: ['Isometrias', 'Homotetias', 'Distorções', 'Projeções'], correta: 0, explicacao: 'Isometrias preservam exatamente forma e tamanho (figuras congruentes).' }
+      { enunciado: 'Translação, rotação e reflexão preservam distâncias e ângulos. Por isso são chamadas de:', opcoes: ['Isometrias', 'Homotetias', 'Distorções', 'Projeções'], correta: 0, explicacao: 'Isometrias preservam exatamente forma e tamanho (figuras congruentes).' },
+      { enunciado: 'O ponto <strong>B(−1, 4)</strong> sofre uma <strong>translação</strong> de vetor <strong>(+5, −3)</strong>. Qual é sua nova posição?', opcoes: ['(4, 1)', '(−6, 7)', '(4, 7)', '(−5, −12)'], correta: 0, explicacao: '(−1 + 5, 4 − 3) = (4, 1).' }
     ],
     nivel2: [
       { enunciado: 'O ponto <strong>(2, 4)</strong> gira <strong>90° no sentido anti-horário</strong> em torno da origem. Qual é a imagem?', opcoes: ['(−4, 2)', '(4, −2)', '(−2, −4)', '(2, −4)'], correta: 0, explicacao: 'Rotação de +90° (anti-horário): (x, y) → (−y, x) ⇒ (−4, 2).' },
       { enunciado: 'O ponto <strong>(2, 4)</strong> gira <strong>90° no sentido horário</strong> em torno da origem. Qual é a imagem?', opcoes: ['(4, −2)', '(−4, 2)', '(−2, 4)', '(−2, −4)'], correta: 0, explicacao: 'Rotação de −90° (horário): (x, y) → (y, −x) ⇒ (4, −2).' },
       { enunciado: 'Qual é a imagem de <strong>P(1, 3)</strong> após reflexão no eixo y seguida de translação (+2, 0)?', opcoes: ['(1, 3)', '(3, 3)', '(−3, 3)', '(1, −3)'], correta: 0, explicacao: '(1,3) → reflexão Oy: (−1,3) → translação (+2,0): (−1+2, 3) = (1, 3)!' },
-      { enunciado: 'Um relógio analógico vai das 12h às 3h. O ponteiro das horas realizou uma rotação de:', opcoes: ['90° no sentido horário', '90° no sentido anti-horário', '180°', '60°'], correta: 0, explicacao: 'Um quarto de volta completa (360° ÷ 4) = 90° no sentido horário.' }
+      { enunciado: 'Um relógio analógico vai das 12h às 3h. O ponteiro das horas realizou uma rotação de:', opcoes: ['90° no sentido horário', '90° no sentido anti-horário', '180°', '60°'], correta: 0, explicacao: 'Um quarto de volta completa (360° ÷ 4) = 90° no sentido horário.' },
+      { enunciado: 'Qual é a imagem de <strong>Q(3, −2)</strong> após uma rotação de <strong>90° no sentido anti-horário</strong> em torno da origem?', opcoes: ['(2, 3)', '(−2, −3)', '(−3, 2)', '(3, 2)'], correta: 0, explicacao: 'Rotação de +90° (anti-horário): (x, y) → (−y, x) ⇒ (−(−2), 3) = (2, 3).' }
     ],
     nivel3: [
       { enunciado: 'Duas translações sucessivas por <strong>(+4, −1)</strong> e <strong>(−2, +5)</strong> equivalem a uma única translação por:', opcoes: ['(+2, +4)', '(+6, +4)', '(+2, −6)', '(−8, −5)'], correta: 0, explicacao: 'Somamos os vetores: (4−2, −1+5) = (+2, +4).' },
-      { enunciado: 'Qual transformação leva o ponto <strong>(x, y)</strong> no ponto <strong>(y, x)</strong>?', opcoes: ['Reflexão na bissetriz y = x', 'Rotação de 90°', 'Reflexão no eixo x', 'Translação'], correta: 0, explicacao: 'Espelhar na reta diagonal y = x troca as coordenadas x e y.' }
+      { enunciado: 'Qual transformação leva o ponto <strong>(x, y)</strong> no ponto <strong>(y, x)</strong>?', opcoes: ['Reflexão na bissetriz y = x', 'Rotação de 90°', 'Reflexão no eixo x', 'Translação'], correta: 0, explicacao: 'Espelhar na reta diagonal y = x troca as coordenadas x e y.' },
+      { enunciado: 'O ponto <strong>A(4, 1)</strong> sofre reflexão no <strong>eixo x</strong>, seguida de rotação de <strong>180°</strong> na origem. Quais são as coordenadas finais?', opcoes: ['(−4, 1)', '(−4, −1)', '(4, 1)', '(1, −4)'], correta: 0, explicacao: '(4, 1) → reflexão no eixo x: (4, −1) → rotação de 180°: (−4, 1).' },
+      { enunciado: 'Uma translação levou o vértice <strong>P(−2, 5)</strong> ao ponto <strong>P\'(3, 1)</strong>. Para onde ela levará o vértice <strong>Q(1, 2)</strong>?', opcoes: ['(6, −2)', '(−4, 6)', '(4, −2)', '(6, 6)'], correta: 0, explicacao: 'Vetor: (3 − (−2), 1 − 5) = (+5, −4). Aplicando em Q: (1 + 5, 2 − 4) = (6, −2).' }
     ]
   };
 

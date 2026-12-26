@@ -34,6 +34,12 @@
         opcoes: ['Possui representação decimal infinita e não periódica', 'É uma dízima periódica simples', 'Pode ser escrito exatamente como 314/100', 'É um número negativo'],
         correta: 0,
         explicacao: 'Números irracionais têm infinitas casas decimais sem padrão periódico e não podem ser escritos como a/b (a, b ∈ ℤ).'
+      },
+      {
+        enunciado: 'O raio de uma circunferência mede <strong>7 cm</strong>. Qual é o seu comprimento exato em função de π?',
+        opcoes: ['7π cm', '14π cm', '49π cm', '28π cm'],
+        correta: 1,
+        explicacao: 'C = 2 · π · r = 2 · π · 7 = 14π cm.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['8π cm', '16π cm', '4π cm', '64π cm'],
         correta: 0,
         explicacao: 'Metade da circunferência: (2π · 8) / 2 = 8π cm.'
+      },
+      {
+        enunciado: 'Qual é o perímetro total (arco + diâmetro) de um semicírculo de raio <strong>5 cm</strong> usando π ≈ 3,14?',
+        opcoes: ['15,7 cm', '20,7 cm', '25,7 cm', '31,4 cm'],
+        correta: 2,
+        explicacao: 'Arco = π · r = 3,14 · 5 = 15,7 cm; diâmetro = 2 · 5 = 10 cm. Perímetro total = 15,7 + 10 = 25,7 cm.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['40 cm', '20 cm', '10 cm', '80 cm'],
         correta: 0,
         explicacao: 'd = C / π = 125,6 / 3,14 = 40 cm.'
+      },
+      {
+        enunciado: 'Uma bicicleta tem rodas de diâmetro <strong>0,5 m</strong>. Quantas voltas completas cada roda dá para percorrer <strong>314 m</strong> (use π ≈ 3,14)?',
+        opcoes: ['100 voltas', '157 voltas', '250 voltas', '200 voltas'],
+        correta: 3,
+        explicacao: '1 volta = π · d = 3,14 · 0,5 = 1,57 m. Número de voltas = 314 ÷ 1,57 = 200 voltas.'
+      },
+      {
+        enunciado: 'Uma pista de atletismo tem duas retas de <strong>80 m</strong> e duas semicircunferências de raio <strong>20 m</strong> nas pontas. Qual é o comprimento total da pista (use π ≈ 3,14)?',
+        opcoes: ['222,8 m', '285,6 m', '320,0 m', '205,6 m'],
+        correta: 1,
+        explicacao: 'As duas semicircunferências formam 1 circunferência: 2 · 3,14 · 20 = 125,6 m. Retas = 2 · 80 = 160 m. Total = 160 + 125,6 = 285,6 m.'
       }
     ]
   };

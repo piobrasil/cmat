@@ -18,17 +18,21 @@
       { enunciado: 'Resolva a equação <strong>3x − 7 = 14</strong>:', opcoes: ['x = 7', 'x = 3', 'x = 21', 'x = −7'], correta: 0, explicacao: '3x = 21 ⇒ x = 7.' },
       { enunciado: 'Qual é a raiz da equação <strong>5x + 10 = 0</strong>?', opcoes: ['x = −2', 'x = +2', 'x = −10', 'x = 5'], correta: 0, explicacao: '5x = −10 ⇒ x = −2.' },
       { enunciado: 'A área de um retângulo de lados <strong>x</strong> e <strong>6</strong> é 42. Quanto vale x?', opcoes: ['7', '36', '6', '8'], correta: 0, explicacao: '6x = 42 ⇒ x = 7.' },
-      { enunciado: 'Na equação <strong>' + f('x', 4) + ' = 9</strong>, qual é o valor de x?', opcoes: ['36', '13', '5', '2,25'], correta: 0, explicacao: 'Multiplicando ambos os lados por 4: x = 36.' }
+      { enunciado: 'Na equação <strong>' + f('x', 4) + ' = 9</strong>, qual é o valor de x?', opcoes: ['36', '13', '5', '2,25'], correta: 0, explicacao: 'Multiplicando ambos os lados por 4: x = 36.' },
+      { enunciado: 'Em uma balança equilibrada há <strong>x + 5</strong> de um lado e <strong>13</strong> do outro. Qual é o valor de <strong>x</strong>?', opcoes: ['8', '18', '7', '9'], correta: 0, explicacao: 'Subtraindo 5 dos dois lados: x + 5 − 5 = 13 − 5 ⇒ x = 8.' }
     ],
     nivel2: [
       { enunciado: 'Resolva <strong>4x − 5 = 2x + 11</strong>:', opcoes: ['x = 8', 'x = 3', 'x = 6', 'x = 16'], correta: 0, explicacao: '2x = 16 ⇒ x = 8.' },
       { enunciado: 'Resolva a equação fracionária <strong>' + f('x', 2) + ' + ' + f('x', 3) + ' = 10</strong>:', opcoes: ['x = 12', 'x = 6', 'x = 20', 'x = 15'], correta: 0, explicacao: 'MMC(2, 3) = 6 ⇒ 3x + 2x = 60 ⇒ 5x = 60 ⇒ x = 12.' },
       { enunciado: 'O dobro de um número somado com 9 resulta em 35. Que número é esse?', opcoes: ['13', '22', '17', '26'], correta: 0, explicacao: '2x + 9 = 35 ⇒ 2x = 26 ⇒ x = 13.' },
-      { enunciado: 'Resolva <strong>3(x − 2) = 2x + 5</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 1', 'x = 13'], correta: 0, explicacao: '3x − 6 = 2x + 5 ⇒ x = 11.' }
+      { enunciado: 'Resolva <strong>3(x − 2) = 2x + 5</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 1', 'x = 13'], correta: 0, explicacao: '3x − 6 = 2x + 5 ⇒ x = 11.' },
+      { enunciado: 'Qual princípio de equivalência transforma <strong>x − 9 = 15</strong> em <strong>x = 24</strong>?', opcoes: ['Aditivo (somar 9 aos dois membros)', 'Multiplicativo (dividir por 9)', 'Aditivo (subtrair 9 dos dois membros)', 'Multiplicativo (multiplicar por 9)'], correta: 0, explicacao: 'Somar o mesmo número (9) aos dois membros preserva a igualdade: x − 9 + 9 = 15 + 9 ⇒ x = 24.' }
     ],
     nivel3: [
       { enunciado: 'A soma de três inteiros consecutivos é <strong>54</strong>. Qual é o maior deles?', opcoes: ['19', '18', '17', '20'], correta: 0, explicacao: '(x−1)+x+(x+1) = 54 ⇒ 3x = 54 ⇒ x = 18; o maior é 19.' },
-      { enunciado: 'Resolva <strong>' + f('x + 1', 2) + ' − ' + f('x − 2', 3) + ' = 3</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 5', 'x = 13'], correta: 0, explicacao: '3(x + 1) − 2(x − 2) = 18 ⇒ 3x + 3 − 2x + 4 = 18 ⇒ x = 11.' }
+      { enunciado: 'Resolva <strong>' + f('x + 1', 2) + ' − ' + f('x − 2', 3) + ' = 3</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 5', 'x = 13'], correta: 0, explicacao: '3(x + 1) − 2(x − 2) = 18 ⇒ 3x + 3 − 2x + 4 = 18 ⇒ x = 11.' },
+      { enunciado: 'Para que valor de <strong>k</strong> a igualdade <strong>2x + k = 15</strong> tem como raiz <strong>x = 4</strong>?', opcoes: ['k = 7', 'k = 11', 'k = 5', 'k = 8'], correta: 0, explicacao: 'Substituindo x = 4: 2 · 4 + k = 15 ⇒ 8 + k = 15 ⇒ k = 7.' },
+      { enunciado: 'Em uma igualdade, <strong>3x + 4</strong> equivale a <strong>5x − 8</strong>. Qual é o valor da expressão <strong>2x + 1</strong>?', opcoes: ['13', '6', '12', '15'], correta: 0, explicacao: '3x + 4 = 5x − 8 ⇒ 12 = 2x ⇒ x = 6. Logo, 2x + 1 = 2 · 6 + 1 = 13.' }
     ]
   };
 

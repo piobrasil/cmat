@@ -34,6 +34,12 @@
         opcoes: ['115°', '65°', '25°', '125°'],
         correta: 0,
         explicacao: 'Colaterais internos somam 180°: 180° − 65° = 115°.'
+      },
+      {
+        enunciado: 'Duas retas paralelas r // s são cortadas por uma transversal t. Se um ângulo mede <strong>48°</strong>, quanto medem seus ângulos <strong>alternos externos</strong>?',
+        opcoes: ['132°', '48°', '42°', '96°'],
+        correta: 1,
+        explicacao: 'Ângulos alternos externos entre retas paralelas são congruentes (iguais): 48°.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['56°', '66°', '34°', '124°'],
         correta: 0,
         explicacao: 'Os 8 ângulos se dividem em quatro de 124° e quatro de 180° − 124° = 56°.'
+      },
+      {
+        enunciado: 'Dois ângulos <strong>correspondentes</strong> entre paralelas r // s medem <strong>4x − 10°</strong> e <strong>2x + 30°</strong>. Quanto mede cada um desses ângulos?',
+        opcoes: ['20°', '110°', '70°', '80°'],
+        correta: 2,
+        explicacao: '4x − 10 = 2x + 30 ⇒ 2x = 40 ⇒ x = 20°. Substituindo: 4 · 20° − 10° = 70°.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['80°', '100°', '16°', '90°'],
         correta: 0,
         explicacao: 'Traçando uma paralela pelo vértice, o ângulo do bico é a soma dos alternos internos: 32° + 48° = 80°.'
+      },
+      {
+        enunciado: 'Em r // s cortadas por t, dois ângulos <strong>colaterais internos</strong> medem <strong>3x + 12°</strong> e <strong>2x + 18°</strong>. Qual é a diferença entre as medidas do maior e do menor ângulo?',
+        opcoes: ['30°', '12°', '24°', '36°'],
+        correta: 2,
+        explicacao: '(3x + 12) + (2x + 18) = 180 ⇒ 5x + 30 = 180 ⇒ x = 30°. Os ângulos medem 102° e 78°; a diferença é 102° − 78° = 24°.'
+      },
+      {
+        enunciado: 'Entre duas retas paralelas r // s, uma poligonal em zigue-zague (regra do bico) tem ângulos de <strong>25°</strong> e <strong>50°</strong> abertos para a direita, e um ângulo <strong>x</strong> aberto para a esquerda. Além disso, há outro ângulo de <strong>35°</strong> aberto para a esquerda. Qual é o valor de <strong>x</strong>?',
+        opcoes: ['35°', '75°', '50°', '40°'],
+        correta: 3,
+        explicacao: 'Pela regra do bico, a soma dos ângulos para a esquerda iguala a soma para a direita: x + 35° = 25° + 50° ⇒ x = 75° − 35° = 40°.'
       }
     ]
   };

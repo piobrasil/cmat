@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Para traçar a mediatriz de AB com compasso, a abertura deve ser:', opcoes: ['Maior que a metade de AB', 'Menor que a metade de AB', 'Qualquer valor', 'Igual a zero'], correta: 0, explicacao: 'Sem abertura > AB/2, os dois arcos não se cruzam!' },
-      { enunciado: 'A mediatriz de um segmento AB passa pelo ponto médio formando:', opcoes: ['90°', '45°', '60°', '180°'], correta: 0, explicacao: 'Mediatriz é sempre perpendicular ao segmento no ponto médio.' }
+      { enunciado: 'A mediatriz de um segmento AB passa pelo ponto médio formando:', opcoes: ['90°', '45°', '60°', '180°'], correta: 0, explicacao: 'Mediatriz é sempre perpendicular ao segmento no ponto médio.' },
+      { enunciado: 'Na construção geométrica com régua não graduada e compasso, o instrumento usado para traçar arcos e transportar medidas é o:', opcoes: ['Esquadro', 'Compasso', 'Transferidor', 'Escalímetro'], correta: 1, explicacao: 'O compasso permite traçar circunferências/arcos e copiar comprimentos.' },
+      { enunciado: 'A construção da <strong>bissetriz</strong> de um ângulo AÔB divide esse ângulo em:', opcoes: ['Três partes iguais', 'Dois ângulos retos', 'Dois ângulos congruentes', 'Dois ângulos suplementares'], correta: 2, explicacao: 'A bissetriz é a semirreta que separa o ângulo em duas partes de mesma medida.' },
+      { enunciado: 'Na construção da mediatriz de um segmento AB de <strong>10 cm</strong>, qual abertura abaixo serve para o compasso?', opcoes: ['2 cm', '4 cm', '5 cm', '7 cm'], correta: 3, explicacao: 'A abertura deve ser estritamente maior que metade de 10 cm (isto é, maior que 5 cm).' }
     ],
     nivel2: [
-      { enunciado: 'Quantas mediatrizes precisamos traçar no mínimo para achar o circuncentro?', opcoes: ['2 mediatrizes', '1 mediatriz', '4 mediatrizes', '5 mediatrizes'], correta: 0, explicacao: 'A interseção de 2 já determina o circuncentro O.' }
+      { enunciado: 'Quantas mediatrizes precisamos traçar no mínimo para achar o circuncentro?', opcoes: ['2 mediatrizes', '1 mediatriz', '4 mediatrizes', '5 mediatrizes'], correta: 0, explicacao: 'A interseção de 2 já determina o circuncentro O.' },
+      { enunciado: 'Todo ponto pertencente à <strong>bissetriz</strong> de um ângulo está à mesma distância:', opcoes: ['Dos dois lados do ângulo', 'Apenas do vértice', 'De um único lado', 'Da origem do plano'], correta: 0, explicacao: 'A bissetriz é o lugar geométrico dos pontos equidistantes dos lados do ângulo.' },
+      { enunciado: 'Para construir um ângulo de <strong>60°</strong> com régua e compasso a partir de um segmento AB, qual triângulo podemos traçar?', opcoes: ['Retângulo isósceles', 'Equilátero', 'Obtusângulo', 'Escaleno qualquer'], correta: 1, explicacao: 'Arcos de raio AB centrados em A e B formam um triângulo equilátero, cujos ângulos medem 60°.' },
+      { enunciado: 'Construindo a bissetriz de um ângulo de <strong>60°</strong> obtido com compasso, obtemos um ângulo de:', opcoes: ['15°', '45°', '30°', '20°'], correta: 2, explicacao: 'A bissetriz divide 60° ao meio: 60° ÷ 2 = 30°.' },
+      { enunciado: 'Para encontrar o centro da circunferência <strong>inscrita</strong> em um triângulo usando régua e compasso, construímos ao menos duas:', opcoes: ['Mediatrizes', 'Alturas', 'Medianas', 'Bissetrizes internas'], correta: 3, explicacao: 'A interseção de duas bissetrizes internas determina o incentro.' }
     ],
     nivel3: [
-      { enunciado: 'Todo ponto pertencente à mediatriz de AB tem a mesma distância de:', opcoes: ['A e B', 'Apenas A', 'Apenas B', 'Da origem'], correta: 0, explicacao: 'PA = PB para qualquer ponto P na mediatriz.' }
+      { enunciado: 'Todo ponto pertencente à mediatriz de AB tem a mesma distância de:', opcoes: ['A e B', 'Apenas A', 'Apenas B', 'Da origem'], correta: 0, explicacao: 'PA = PB para qualquer ponto P na mediatriz.' },
+      { enunciado: 'Na mediatriz de um segmento AB, marca-se um ponto P tal que <strong>PA = 3x + 5</strong> e <strong>PB = 5x − 7</strong>. Qual é o comprimento de <strong>PA</strong>?', opcoes: ['23', '6', '18', '17'], correta: 0, explicacao: 'PA = PB ⇒ 3x + 5 = 5x − 7 ⇒ 2x = 12 ⇒ x = 6 ⇒ PA = 3 · 6 + 5 = 23.' },
+      { enunciado: 'Construindo um ângulo de <strong>60°</strong> com régua e compasso e traçando <strong>duas bissetrizes sucessivas</strong> sobre uma de suas partes, qual ângulo é obtido?', opcoes: ['20°', '15°', '30°', '7,5°'], correta: 1, explicacao: '60° ÷ 2 = 30° e, na segunda bissetriz, 30° ÷ 2 = 15°.' },
+      { enunciado: 'Um ponto P pertence à bissetriz de um ângulo AÔB. Suas distâncias aos lados OA e OB medem <strong>2x + 7</strong> e <strong>5x − 8</strong>, respectivamente. Qual é a distância de P a cada lado?', opcoes: ['5', '12', '17', '22'], correta: 2, explicacao: 'Pontos da bissetriz equidistam dos lados: 2x + 7 = 5x − 8 ⇒ 3x = 15 ⇒ x = 5 ⇒ distância = 2 · 5 + 7 = 17.' }
     ]
   };
   function iniciar() {

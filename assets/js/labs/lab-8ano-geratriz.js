@@ -40,6 +40,12 @@
         opcoes: ['2/3', '6/10', '3/5', '6/99'],
         correta: 0,
         explicacao: '6/9 simplificado por 3 resulta em 2/3.'
+      },
+      {
+        enunciado: 'Qual é a fração geratriz de <strong>0,444...</strong>?',
+        opcoes: ['4/10', '4/9', '4/90', '2/5'],
+        correta: 1,
+        explicacao: 'Dízima simples com 1 algarismo no período (4): numerador 4 e denominador 9 → 4/9.'
       }
     ],
     nivel2: [
@@ -66,6 +72,12 @@
         opcoes: ['13/90', '14/90', '13/99', '14/99'],
         correta: 0,
         explicacao: '(14 − 1) / 90 = 13/90.'
+      },
+      {
+        enunciado: 'Qual é a fração geratriz irredutível de <strong>1,363636...</strong>?',
+        opcoes: ['136/99', '13/9', '15/11', '34/25'],
+        correta: 2,
+        explicacao: '(136 − 1) / 99 = 135/99. Simplificando por 9, obtemos 15/11.'
       }
     ],
     nivel3: [
@@ -80,6 +92,18 @@
         opcoes: ['97/45', '215/90', '194/99', '43/20'],
         correta: 0,
         explicacao: '(215 − 21) / 90 = 194/90 = 97/45.'
+      },
+      {
+        enunciado: 'Quanto vale o produto <strong>0,666... · 0,454545...</strong> na forma de fração irredutível?',
+        opcoes: ['3/11', '10/33', '5/33', '7/33'],
+        correta: 1,
+        explicacao: '0,666... = 6/9 = 2/3 e 0,454545... = 45/99 = 5/11. Multiplicando: (2/3) · (5/11) = 10/33.'
+      },
+      {
+        enunciado: 'Qual é a fração geratriz irredutível de <strong>0,08333...</strong>?',
+        opcoes: ['8/90', '1/11', '7/90', '1/12'],
+        correta: 3,
+        explicacao: '(83 − 8) / 900 = 75/900. Simplificando por 75, obtemos 1/12.'
       }
     ]
   };

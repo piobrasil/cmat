@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Um serviço cobra R$ 10 fixos mais R$ 3 por hora (h). Qual é a fórmula do custo C?', opcoes: ['C = 10 + 3h', 'C = 10h + 3', 'C = 13h', 'C = 3h − 10'], correta: 0, explicacao: 'Parte fixa (10) + parte variável (3h).' },
       { enunciado: 'Na fórmula <strong>C = 10 + 3h</strong>, quanto se paga por <strong>h = 4 horas</strong>?', opcoes: ['R$ 22', 'R$ 17', 'R$ 43', 'R$ 12'], correta: 0, explicacao: 'C = 10 + 3 · 4 = 10 + 12 = 22.' },
-      { enunciado: 'Qual é a fórmula do perímetro P de um retângulo de base b e altura h?', opcoes: ['P = 2b + 2h', 'P = b · h', 'P = b + h', 'P = b² + h²'], correta: 0, explicacao: 'Somamos os 4 lados: b + b + h + h = 2b + 2h.' }
+      { enunciado: 'Qual é a fórmula do perímetro P de um retângulo de base b e altura h?', opcoes: ['P = 2b + 2h', 'P = b · h', 'P = b + h', 'P = b² + h²'], correta: 0, explicacao: 'Somamos os 4 lados: b + b + h + h = 2b + 2h.' },
+      { enunciado: 'Um estacionamento cobra R$ 6 fixos mais R$ 4 por hora (t). Qual fórmula expressa o valor total V?', opcoes: ['V = 6t + 4', 'V = 6 + 4t', 'V = 10t', 'V = 4t − 6'], correta: 1, explicacao: 'Valor fixo (6) somado ao custo variável por hora (4t).' },
+      { enunciado: 'Na fórmula do perímetro do quadrado <strong>P = 4L</strong>, quanto vale P quando <strong>L = 7,5 cm</strong>?', opcoes: ['15 cm', '28 cm', '30 cm', '56,25 cm'], correta: 2, explicacao: 'P = 4 · 7,5 = 30 cm.' }
     ],
     nivel2: [
       { enunciado: 'Uma gráfica cobra R$ 15 de arte + R$ 0,80 por folheto (x). Para <strong>50 folhetos</strong>, o total é:', opcoes: ['R$ 55,00', 'R$ 40,00', 'R$ 65,00', 'R$ 50,80'], correta: 0, explicacao: '15 + 0,80 · 50 = 15 + 40 = 55.' },
       { enunciado: 'Na fórmula <strong>V = 80 − 5t</strong>, após quantas horas t o volume V chega a <strong>30</strong>?', opcoes: ['t = 10', 't = 6', 't = 16', 't = 12'], correta: 0, explicacao: '80 − 5t = 30 ⇒ 5t = 50 ⇒ t = 10.' },
-      { enunciado: 'Se a taxa fixa é F = 8 e o custo total para x = 6 unidades é 32, qual é o valor unitário c?', opcoes: ['c = 4', 'c = 5', 'c = 3', 'c = 6'], correta: 0, explicacao: '8 + 6c = 32 ⇒ 6c = 24 ⇒ c = 4.' }
+      { enunciado: 'Se a taxa fixa é F = 8 e o custo total para x = 6 unidades é 32, qual é o valor unitário c?', opcoes: ['c = 4', 'c = 5', 'c = 3', 'c = 6'], correta: 0, explicacao: '8 + 6c = 32 ⇒ 6c = 24 ⇒ c = 4.' },
+      { enunciado: 'Na fórmula <strong>y = 3x − 5</strong>, qual valor de <strong>x</strong> produz <strong>y = 16</strong>?', opcoes: ['x = 5', 'x = 7', 'x = 11', 'x = 8'], correta: 1, explicacao: '3x − 5 = 16 ⇒ 3x = 21 ⇒ x = 7.' },
+      { enunciado: 'Uma corrida cobra R$ 5,00 de taxa fixa mais R$ 2,50 por quilômetro (d). Quanto custa uma corrida de <strong>12 km</strong>?', opcoes: ['R$ 30,00', 'R$ 32,50', 'R$ 42,50', 'R$ 35,00'], correta: 3, explicacao: 'C = 5 + 2,50 · 12 = 5 + 30 = R$ 35,00.' }
     ],
     nivel3: [
       { enunciado: 'Na conversão de temperatura <strong>F = 1,8C + 32</strong>, quanto vale F quando <strong>C = 25°C</strong>?', opcoes: ['77°F', '68°F', '82°F', '57°F'], correta: 0, explicacao: '1,8 · 25 + 32 = 45 + 32 = 77°F.' },
-      { enunciado: 'Um tanque tem 120 L e recebe 15 L/min. A fórmula V(t) para o volume após t minutos é:', opcoes: ['V = 120 + 15t', 'V = 120 − 15t', 'V = 15 + 120t', 'V = 135t'], correta: 0, explicacao: 'Volume inicial (120) somado ao acréscimo de 15 por minuto (15t).' }
+      { enunciado: 'Um tanque tem 120 L e recebe 15 L/min. A fórmula V(t) para o volume após t minutos é:', opcoes: ['V = 120 + 15t', 'V = 120 − 15t', 'V = 15 + 120t', 'V = 135t'], correta: 0, explicacao: 'Volume inicial (120) somado ao acréscimo de 15 por minuto (15t).' },
+      { enunciado: 'Uma piscina contém <strong>200 L</strong> e esvazia à taxa de <strong>12 L/min</strong>. Após quantos minutos t restarão exatamente <strong>80 L</strong>?', opcoes: ['t = 8 min', 't = 10 min', 't = 12 min', 't = 15 min'], correta: 1, explicacao: '200 − 12t = 80 ⇒ 12t = 120 ⇒ t = 10 min.' },
+      { enunciado: 'Para <strong>x = 1, 2, 3 e 4</strong>, os valores correspondentes de <strong>y</strong> são <strong>7, 11, 15 e 19</strong>. Qual fórmula relaciona y e x?', opcoes: ['y = 7x', 'y = 3x + 4', 'y = 4x + 3', 'y = 4x + 7'], correta: 2, explicacao: 'y aumenta 4 unidades a cada +1 em x (termo 4x). Para x = 1: 4 · 1 + 3 = 7. Logo, y = 4x + 3.' }
     ]
   };
 

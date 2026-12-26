@@ -34,6 +34,12 @@
         opcoes: ['15bh', '8bh', '7,5bh', '30bh'],
         correta: 0,
         explicacao: 'Área do paralelogramo = base · altura = 5b · 3h = 15bh.'
+      },
+      {
+        enunciado: 'Um quadrado tem lado medindo <strong>5x</strong>. Quais expressões representam seu <strong>perímetro</strong> e sua <strong>área</strong>, respectivamente?',
+        opcoes: ['25x e 20x²', '20x e 25x²', '10x e 25x²', '20x e 10x²'],
+        correta: 1,
+        explicacao: 'P = 4 · 5x = 20x e A = (5x)² = 25x².'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['51 m²', '21 m²', '45 m²', '36 m²'],
         correta: 0,
         explicacao: '5(3²) + 2(3) = 5(9) + 6 = 45 + 6 = 51 m².'
+      },
+      {
+        enunciado: 'Um retângulo tem base <strong>2x + 3</strong> e altura <strong>3x</strong>. Qual expressão representa a sua área?',
+        opcoes: ['6x² + 3', '5x² + 9x', '6x² + 9x', '6x + 9'],
+        correta: 2,
+        explicacao: 'A = 3x · (2x + 3) = 6x² + 9x.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['11xy', '7xy', '14xy', '12x²y²'],
         correta: 0,
         explicacao: '4x·2y + 3x·y = 8xy + 3xy = 11xy.'
+      },
+      {
+        enunciado: 'De um retângulo de dimensões <strong>6x</strong> por <strong>4y</strong> recorta-se um triângulo de base <strong>4x</strong> e altura <strong>3y</strong>. Qual é a área restante?',
+        opcoes: ['12xy', '18xy', '20xy', '18x²y²'],
+        correta: 1,
+        explicacao: 'Retângulo: 6x · 4y = 24xy. Triângulo: (4x · 3y) ÷ 2 = 6xy. Área restante: 24xy − 6xy = 18xy.'
+      },
+      {
+        enunciado: 'Um trapézio tem base maior <strong>4x + 2</strong>, base menor <strong>2x − 2</strong> e altura <strong>3x</strong>. Para <strong>x = 2</strong>, qual é o valor numérico da área?',
+        opcoes: ['24', '48', '36', '18'],
+        correta: 2,
+        explicacao: 'A = ((4x + 2 + 2x − 2) · 3x) ÷ 2 = (6x · 3x) ÷ 2 = 9x². Para x = 2: 9 · 2² = 36.'
       }
     ]
   };

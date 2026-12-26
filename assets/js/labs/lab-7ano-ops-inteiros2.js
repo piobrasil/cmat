@@ -14,17 +14,21 @@
       { enunciado: 'Calcule o quociente <strong>(−42) ÷ (+6)</strong>:', opcoes: ['−7', '+7', '−6', '+6'], correta: 0, explicacao: 'Sinais diferentes na divisão geram quociente negativo: −42 ÷ 6 = −7.' },
       { enunciado: 'Quanto vale <strong>(−3)²</strong>?', opcoes: ['+9', '−9', '+6', '−6'], correta: 0, explicacao: '(−3)² = (−3)·(−3) = +9 (expoente par torna o resultado positivo).' },
       { enunciado: 'Quanto vale <strong>(−2)³</strong>?', opcoes: ['−8', '+8', '−6', '+6'], correta: 0, explicacao: '(−2)³ = (−2)·(−2)·(−2) = −8 (expoente ímpar conserva o sinal da base).' },
-      { enunciado: 'Qual é o valor de <strong>√81</strong>?', opcoes: ['9', '−9', '8', '40,5'], correta: 0, explicacao: '9² = 81 e 9 ≥ 0, portanto √81 = 9.' }
+      { enunciado: 'Qual é o valor de <strong>√81</strong>?', opcoes: ['9', '−9', '8', '40,5'], correta: 0, explicacao: '9² = 81 e 9 ≥ 0, portanto √81 = 9.' },
+      { enunciado: 'Quanto vale <strong>(−5)<sup>0</sup></strong>?', opcoes: ['+1', '−1', '0', '−5'], correta: 0, explicacao: 'Todo número inteiro não nulo elevado a zero resulta em +1.' }
     ],
     nivel2: [
       { enunciado: 'Compare <strong>(−5)²</strong> e <strong>−5²</strong>. Os resultados são, respectivamente:', opcoes: ['+25 e −25', '+25 e +25', '−25 e −25', '−10 e +10'], correta: 0, explicacao: '(−5)² = (−5)·(−5) = +25, mas −5² = −(5·5) = −25.' },
       { enunciado: 'Calcule <strong>(−72) ÷ (−9)</strong>:', opcoes: ['+8', '−8', '+9', '−9'], correta: 0, explicacao: 'Sinais iguais na divisão geram quociente positivo: +8.' },
       { enunciado: 'Qual das raízes abaixo <strong>NÃO existe</strong> no conjunto dos números inteiros ℤ?', opcoes: ['√(−16)', '−√16', '√0', '√144'], correta: 0, explicacao: 'Nenhum número inteiro elevado ao quadrado resulta em −16.' },
-      { enunciado: 'Quanto vale <strong>(−1)¹⁰⁰ + (−1)⁹⁹</strong>?', opcoes: ['0', '+2', '−2', '+1'], correta: 0, explicacao: '(−1)¹⁰⁰ = +1 e (−1)⁹⁹ = −1; logo +1 + (−1) = 0.' }
+      { enunciado: 'Quanto vale <strong>(−1)¹⁰⁰ + (−1)⁹⁹</strong>?', opcoes: ['0', '+2', '−2', '+1'], correta: 0, explicacao: '(−1)¹⁰⁰ = +1 e (−1)⁹⁹ = −1; logo +1 + (−1) = 0.' },
+      { enunciado: 'Qual é o valor de <strong>(−36) ÷ (+4) + √100</strong>?', opcoes: ['+1', '−19', '+19', '−1'], correta: 0, explicacao: '−36 ÷ 4 = −9 e √100 = 10; logo −9 + 10 = +1.' }
     ],
     nivel3: [
       { enunciado: 'Calcule <strong>(−4)² − √49 + (−3)³</strong>:', opcoes: ['−18', '+36', '−36', '+18'], correta: 0, explicacao: '16 − 7 + (−27) = 9 − 27 = −18.' },
-      { enunciado: 'Qual é o resultado de <strong>[(−2)⁴ ÷ (−4)] + √121</strong>?', opcoes: ['+7', '+15', '−7', '+11'], correta: 0, explicacao: '[16 ÷ (−4)] + 11 = −4 + 11 = +7.' }
+      { enunciado: 'Qual é o resultado de <strong>[(−2)⁴ ÷ (−4)] + √121</strong>?', opcoes: ['+7', '+15', '−7', '+11'], correta: 0, explicacao: '[16 ÷ (−4)] + 11 = −4 + 11 = +7.' },
+      { enunciado: 'Calcule <strong>(−3)³ ÷ (+9) − (−2)² + √64</strong>:', opcoes: ['+1', '+9', '−1', '+15'], correta: 0, explicacao: '(−27 ÷ 9) − 4 + 8 = −3 − 4 + 8 = +1.' },
+      { enunciado: 'Qual é o resultado de <strong>[(−5)² − 5²] + (−1)<sup>15</sup> · √169</strong>?', opcoes: ['−13', '+37', '+13', '−63'], correta: 0, explicacao: '(−5)² = +25 e 5² = 25, logo 25 − 25 = 0. Como (−1)<sup>15</sup> = −1 e √169 = 13: 0 + (−1)·13 = −13.' }
     ]
   };
 

@@ -53,6 +53,12 @@
         opcoes: ['6x + 6', '5x + 6', '6x³ + 6', '6x + 5'],
         correta: 0,
         explicacao: '2x + (3x + 1) + (x + 5) = 6x + 6.'
+      },
+      {
+        enunciado: 'Calcule a soma <strong>(4a + 2b) + (a − 5b)</strong>:',
+        opcoes: ['5a + 7b', '5a − 3b', '4a − 3b', '3a − 3b'],
+        correta: 1,
+        explicacao: '(4 + 1)a + (2 − 5)b = 5a − 3b.'
       }
     ],
     nivel2: [
@@ -79,6 +85,12 @@
         opcoes: ['2x', '10x² + 2x', '2x + 8', '0'],
         correta: 0,
         explicacao: '5x²−5x² = 0 e −4+4 = 0, restando apenas 2x.'
+      },
+      {
+        enunciado: 'Qual é o resultado de <strong>(2x² − x + 6) + (x² + 4x − 2) + (−3x² − 3x + 1)</strong>?',
+        opcoes: ['x² + 5', '3x + 5', '5', '−5'],
+        correta: 2,
+        explicacao: 'Em x²: 2 + 1 − 3 = 0. Em x: −1 + 4 − 3 = 0. Independente: 6 − 2 + 1 = 5.'
       }
     ],
     nivel3: [
@@ -93,6 +105,18 @@
         opcoes: ['3x² + 4x − 5', '7x² − 2x − 3', '3x² − 2x − 5', '3x² + 4x + 5'],
         correta: 0,
         explicacao: 'A = (5−2)x² + (1−(−3))x + (−4−1) = 3x² + 4x − 5.'
+      },
+      {
+        enunciado: 'Se <strong>P(x) = 3x² − 2x + 4</strong>, <strong>Q(x) = −x² + 5x − 6</strong> e <strong>R(x) = 2x² − 3x + 2</strong>, quanto vale <strong>P(x) + Q(x) + R(x)</strong>?',
+        opcoes: ['4x² + 2x', '4x²', '4x² − 4', '6x²'],
+        correta: 1,
+        explicacao: 'Em x²: 3 − 1 + 2 = 4. Em x: −2 + 5 − 3 = 0. Termo independente: 4 − 6 + 2 = 0. Total: 4x².'
+      },
+      {
+        enunciado: 'Sabe-se que <strong>A + B = 7x² − 4x + 9</strong> e <strong>A = 2x² + x − 3</strong>. Qual é o polinômio <strong>B</strong>?',
+        opcoes: ['5x² − 3x + 6', '9x² − 3x + 6', '5x² − 5x + 12', '5x² − 5x + 6'],
+        correta: 2,
+        explicacao: 'B = (7 − 2)x² + (−4 − 1)x + (9 − (−3)) = 5x² − 5x + 12.'
       }
     ]
   };

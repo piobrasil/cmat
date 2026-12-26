@@ -34,6 +34,12 @@
         opcoes: ['5 cm, 7 cm e 9 cm', '2 cm, 3 cm e 6 cm', '1 cm, 4 cm e 5 cm', '3 cm, 3 cm e 7 cm'],
         correta: 0,
         explicacao: '5 + 7 = 12 > 9 (a soma dos dois menores supera o maior lado!).'
+      },
+      {
+        enunciado: 'Um triângulo tem lados medindo <strong>8 cm</strong> e <strong>11 cm</strong>. Qual das medidas abaixo <strong>PODE</strong> ser o terceiro lado?',
+        opcoes: ['2 cm', '3 cm', '10 cm', '19 cm'],
+        correta: 2,
+        explicacao: 'Pela desigualdade triangular, 11 − 8 < x < 11 + 8 ⇒ 3 < x < 19. Apenas 10 cm está nesse intervalo.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['9 cm', '4 cm', '5 cm', '13 cm'],
         correta: 0,
         explicacao: 'Não pode ser 4 cm (pois 4 + 4 = 8 < 9); portanto o terceiro lado é obrigatoriamente 9 cm.'
+      },
+      {
+        enunciado: 'Três segmentos medem <strong>x</strong>, <strong>x + 2</strong> e <strong>10 cm</strong>. Se o maior lado é <strong>10 cm</strong>, qual deve ser a condição mínima para x?',
+        opcoes: ['x > 2 cm', 'x > 4 cm', 'x > 5 cm', 'x > 8 cm'],
+        correta: 1,
+        explicacao: 'A soma dos dois menores deve superar o maior: x + (x + 2) > 10 ⇒ 2x > 8 ⇒ x > 4 cm.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['25 cm', '26 cm', '24 cm', '21 cm'],
         correta: 0,
         explicacao: 'x < 5 + 8 = 13 ⇒ maior x inteiro é 12 cm. Perímetro = 5 + 8 + 12 = 25 cm.'
+      },
+      {
+        enunciado: 'Um triângulo tem dois lados medindo <strong>10 cm</strong> e <strong>14 cm</strong>. Qual é o <strong>menor perímetro inteiro</strong> possível para esse triângulo?',
+        opcoes: ['28 cm', '30 cm', '29 cm', '34 cm'],
+        correta: 2,
+        explicacao: 'x > 14 − 10 = 4 ⇒ menor inteiro é x = 5 cm. Perímetro mínimo = 10 + 14 + 5 = 29 cm.'
+      },
+      {
+        enunciado: 'Quantos triângulos diferentes de <strong>lados inteiros</strong> têm dois lados medindo <strong>6 cm</strong> e <strong>6 cm</strong>?',
+        opcoes: ['10 triângulos', '12 triângulos', '6 triângulos', '11 triângulos'],
+        correta: 3,
+        explicacao: '|6 − 6| < x < 6 + 6 ⇒ 0 < x < 12. Os valores inteiros são 1, 2, 3, ..., 11 (total de 11 triângulos).'
       }
     ]
   };

@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Para instalar uma antena à mesma distância de <strong>3 cidades (vértices)</strong>, usamos o:', opcoes: ['Circuncentro', 'Incentro', 'Baricentro', 'Ortocentro'], correta: 0, explicacao: 'Circuncentro é equidistante dos 3 vértices.' },
-      { enunciado: 'Para instalar um chafariz à mesma distância de <strong>3 ruas (lados)</strong>, usamos o:', opcoes: ['Incentro', 'Circuncentro', 'Baricentro', 'Ortocentro'], correta: 0, explicacao: 'Incentro é equidistante dos 3 lados.' }
+      { enunciado: 'Para instalar um chafariz à mesma distância de <strong>3 ruas (lados)</strong>, usamos o:', opcoes: ['Incentro', 'Circuncentro', 'Baricentro', 'Ortocentro'], correta: 0, explicacao: 'Incentro é equidistante dos 3 lados.' },
+      { enunciado: 'O <strong>baricentro (G)</strong> de um triângulo é o ponto de encontro das três:', opcoes: ['Alturas', 'Medianas', 'Bissetrizes', 'Mediatrizes'], correta: 1, explicacao: 'O baricentro (centro de gravidade) é o encontro das 3 medianas.' },
+      { enunciado: 'O <strong>ortocentro (H)</strong> de um triângulo é o ponto de encontro das três:', opcoes: ['Medianas', 'Mediatrizes', 'Alturas', 'Bissetrizes'], correta: 2, explicacao: 'O ortocentro é o encontro das 3 alturas (ou seus prolongamentos).' },
+      { enunciado: 'Qual ponto notável é o centro da <strong>circunferência inscrita</strong> em um triângulo?', opcoes: ['Incentro', 'Circuncentro', 'Baricentro', 'Ortocentro'], correta: 0, explicacao: 'O incentro é equidistante dos 3 lados, sendo o centro da circunferência inscrita.' }
     ],
     nivel2: [
-      { enunciado: 'No ΔABC, Â = 60° e I é o incentro. Quanto mede o ângulo BÎC?', opcoes: ['120°', '60°', '90°', '150°'], correta: 0, explicacao: 'BÎC = 90° + Â/2 = 90° + 30° = 120°.' }
+      { enunciado: 'No ΔABC, Â = 60° e I é o incentro. Quanto mede o ângulo BÎC?', opcoes: ['120°', '60°', '90°', '150°'], correta: 0, explicacao: 'BÎC = 90° + Â/2 = 90° + 30° = 120°.' },
+      { enunciado: 'O baricentro G divide a mediana AM na razão <strong>AG : GM = 2 : 1</strong>. Se <strong>AM = 15 cm</strong>, quanto mede AG?', opcoes: ['5 cm', '7,5 cm', '12 cm', '10 cm'], correta: 3, explicacao: 'AG = (2/3) · 15 = 10 cm (e GM = 5 cm).' },
+      { enunciado: 'Em qual tipo de triângulo o <strong>ortocentro</strong> coincide exatamente com o vértice do ângulo reto?', opcoes: ['Retângulo', 'Acutângulo', 'Obtusângulo', 'Equilátero'], correta: 0, explicacao: 'No triângulo retângulo, os catetos já são alturas e se cruzam no vértice de 90°.' },
+      { enunciado: 'No ΔABC, Â = <strong>80°</strong> e I é o incentro. Quanto mede o ângulo <strong>BÎC</strong>?', opcoes: ['110°', '130°', '120°', '140°'], correta: 1, explicacao: 'BÎC = 90° + Â/2 = 90° + 40° = 130°.' },
+      { enunciado: 'Se O é o circuncentro do ΔABC e <strong>OA = 7 cm</strong>, quanto mede <strong>OB</strong>?', opcoes: ['3,5 cm', '14 cm', '7 cm', '10,5 cm'], correta: 2, explicacao: 'O circuncentro é equidistante dos 3 vértices: OA = OB = OC = 7 cm.' }
     ],
     nivel3: [
-      { enunciado: 'Em qual triângulo todos os 4 pontos notáveis (B, I, C, O) coincidem num único ponto?', opcoes: ['Equilátero', 'Retângulo', 'Isósceles qualquer', 'Escaleno'], correta: 0, explicacao: 'Apenas no triângulo equilátero G = I = O = H!' }
+      { enunciado: 'Em qual triângulo todos os 4 pontos notáveis (B, I, C, O) coincidem num único ponto?', opcoes: ['Equilátero', 'Retângulo', 'Isósceles qualquer', 'Escaleno'], correta: 0, explicacao: 'Apenas no triângulo equilátero G = I = O = H!' },
+      { enunciado: 'Em um triângulo <strong>retângulo</strong> de hipotenusa <strong>10 cm</strong>, onde está o circuncentro e qual é o raio da circunferência circunscrita?', opcoes: ['No vértice reto; raio 10 cm', 'No ponto médio da hipotenusa; raio 5 cm', 'Fora do triângulo; raio 5 cm', 'No baricentro; raio 5 cm'], correta: 1, explicacao: 'No triângulo retângulo, o circuncentro fica no ponto médio da hipotenusa e o raio vale metade dela: 10 ÷ 2 = 5 cm.' },
+      { enunciado: 'Em um triângulo ABC, o ponto G é o <strong>baricentro</strong> e AM é uma mediana. Se <strong>AG = 14 cm</strong>, qual é o comprimento total da mediana <strong>AM</strong>?', opcoes: ['21 cm', '28 cm', '18 cm', '7 cm'], correta: 0, explicacao: 'Como AG : GM = 2 : 1, temos GM = 14 ÷ 2 = 7 cm ⇒ AM = 14 + 7 = 21 cm.' },
+      { enunciado: 'No ΔABC, o ponto I é o <strong>incentro</strong> e sabe-se que <strong>BÎC = 125°</strong>. Qual é a medida do ângulo <strong>Â</strong>?', opcoes: ['35°', '60°', '70°', '80°'], correta: 2, explicacao: 'BÎC = 90° + Â/2 ⇒ 125° = 90° + Â/2 ⇒ Â/2 = 35° ⇒ Â = 70°.' }
     ]
   };
   function iniciar() {

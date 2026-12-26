@@ -12,17 +12,21 @@
       { enunciado: 'Na proporção <strong>' + f(3, 4) + ' = ' + f('x', 20) + '</strong>, qual é o valor de <strong>x</strong>?', opcoes: ['15', '12', '16', '24'], correta: 0, explicacao: '4x = 60 ⇒ x = 15.' },
       { enunciado: 'Se <strong>4 cadernos</strong> custam <strong>R$ 36,00</strong>, quanto custam <strong>7 cadernos</strong>?', opcoes: ['R$ 63,00', 'R$ 56,00', 'R$ 72,00', 'R$ 49,00'], correta: 0, explicacao: 'Cada caderno custa R$ 9,00 ⇒ 7 · 9 = R$ 63,00 (diretamente proporcionais).' },
       { enunciado: 'Velocidade e tempo gasto em uma mesma viagem são grandezas:', opcoes: ['Inversamente proporcionais', 'Diretamente proporcionais', 'Não proporcionais', 'Iguais'], correta: 0, explicacao: 'Dobrando a velocidade, o tempo cai pela metade.' },
-      { enunciado: 'Se <strong>3 operários</strong> fazem um muro em <strong>12 dias</strong>, em quantos dias <strong>6 operários</strong> fariam o mesmo muro?', opcoes: ['6 dias', '24 dias', '9 dias', '4 dias'], correta: 0, explicacao: 'Inversamente proporcionais: 3·12 = 6·x ⇒ x = 6 dias.' }
+      { enunciado: 'Se <strong>3 operários</strong> fazem um muro em <strong>12 dias</strong>, em quantos dias <strong>6 operários</strong> fariam o mesmo muro?', opcoes: ['6 dias', '24 dias', '9 dias', '4 dias'], correta: 0, explicacao: 'Inversamente proporcionais: 3·12 = 6·x ⇒ x = 6 dias.' },
+      { enunciado: 'Para fazer um suco mistura-se <strong>1 parte de concentrado</strong> para <strong>4 partes de água</strong>. Com <strong>3 copos</strong> de concentrado, quantos copos de água são necessários?', opcoes: ['12 copos', '7 copos', '9 copos', '15 copos'], correta: 0, explicacao: f(1, 4) + ' = ' + f(3, 'x') + ' ⇒ x = 3 · 4 = 12 copos de água.' }
     ],
     nivel2: [
       { enunciado: 'Dividindo <strong>120</strong> em partes diretamente proporcionais a <strong>2 e 3</strong>, obtemos:', opcoes: ['48 e 72', '40 e 80', '50 e 70', '30 e 90'], correta: 0, explicacao: '2k + 3k = 120 ⇒ k = 24 ⇒ 48 e 72.' },
       { enunciado: 'Na propriedade fundamental das proporções, em <strong>' + f('a', 'b') + ' = ' + f('c', 'd') + '</strong> sempre vale:', opcoes: ['a · d = b · c', 'a + d = b + c', 'a · b = c · d', 'a − c = b − d'], correta: 0, explicacao: 'O produto dos extremos é igual ao produto dos meios.' },
       { enunciado: 'Em <strong>8 horas</strong>, uma torneira enche <strong>240 litros</strong>. Quantos litros enche em <strong>5 horas</strong>?', opcoes: ['150 L', '160 L', '120 L', '180 L'], correta: 0, explicacao: '30 L/h · 5 h = 150 L.' },
-      { enunciado: 'Um carro a <strong>60 km/h</strong> faz um trajeto em <strong>4 h</strong>. A <strong>80 km/h</strong>, fará em:', opcoes: ['3 h', '5,3 h', '2 h', '3,5 h'], correta: 0, explicacao: '60·4 = 80·t ⇒ t = 240 ÷ 80 = 3 h.' }
+      { enunciado: 'Um carro a <strong>60 km/h</strong> faz um trajeto em <strong>4 h</strong>. A <strong>80 km/h</strong>, fará em:', opcoes: ['3 h', '5,3 h', '2 h', '3,5 h'], correta: 0, explicacao: '60·4 = 80·t ⇒ t = 240 ÷ 80 = 3 h.' },
+      { enunciado: 'Um prêmio de <strong>R$ 1 800,00</strong> foi dividido entre Ana e Bia na razão <strong>4 : 5</strong>. Quanto recebeu Bia?', opcoes: ['R$ 1 000,00', 'R$ 800,00', 'R$ 900,00', 'R$ 1 200,00'], correta: 0, explicacao: '4k + 5k = 1 800 ⇒ 9k = 1 800 ⇒ k = 200 ⇒ Bia recebeu 5 · 200 = R$ 1 000,00.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>4 máquinas</strong> produzem <strong>200 peças em 5 dias</strong>, quantas peças <strong>6 máquinas</strong> produzem em <strong>10 dias</strong>?', opcoes: ['600 peças', '400 peças', '300 peças', '500 peças'], correta: 0, explicacao: '200 · ' + f(6, 4) + ' · ' + f(10, 5) + ' = 200 · 1,5 · 2 = 600 peças.' },
-      { enunciado: 'Dividindo <strong>100</strong> em partes inversamente proporcionais a <strong>2 e 3</strong>, a maior parte vale:', opcoes: ['60', '40', '75', '50'], correta: 0, explicacao: f('k', 2) + ' + ' + f('k', 3) + ' = 100 ⇒ ' + f('5k', 6) + ' = 100 ⇒ k = 120 ⇒ partes 60 e 40.' }
+      { enunciado: 'Dividindo <strong>100</strong> em partes inversamente proporcionais a <strong>2 e 3</strong>, a maior parte vale:', opcoes: ['60', '40', '75', '50'], correta: 0, explicacao: f('k', 2) + ' + ' + f('k', 3) + ' = 100 ⇒ ' + f('5k', 6) + ' = 100 ⇒ k = 120 ⇒ partes 60 e 40.' },
+      { enunciado: 'Três amigos dividem <strong>R$ 420,00</strong> em partes diretamente proporcionais às idades <strong>6, 7 e 8 anos</strong>. Quanto recebe o mais novo?', opcoes: ['R$ 120,00', 'R$ 140,00', 'R$ 160,00', 'R$ 100,00'], correta: 0, explicacao: '6k + 7k + 8k = 21k = 420 ⇒ k = 20 ⇒ o mais novo recebe 6 · 20 = R$ 120,00.' },
+      { enunciado: 'Em um mapa de escala <strong>1 : 250 000</strong>, duas cidades estão separadas por <strong>15 km</strong> em linha reta. Qual é a distância entre elas nesse mapa?', opcoes: ['6 cm', '15 cm', '0,6 cm', '3 cm'], correta: 0, explicacao: '15 km = 1 500 000 cm ⇒ d = 1 500 000 ÷ 250 000 = 6 cm.' }
     ]
   };
 

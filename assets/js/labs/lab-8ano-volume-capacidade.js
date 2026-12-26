@@ -34,6 +34,12 @@
         opcoes: ['250 mL', '25 mL', '2 500 mL', '2,5 mL'],
         correta: 0,
         explicacao: '1 cm³ equivale exatamente a 1 mL.'
+      },
+      {
+        enunciado: 'Quantos litros correspondem a <strong>3,5 m³</strong>?',
+        opcoes: ['350 L', '3 500 L', '35 L', '35 000 L'],
+        correta: 1,
+        explicacao: 'Como 1 m³ = 1 000 L, temos 3,5 · 1 000 = 3 500 L.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['8', '2', '4', '6'],
         correta: 0,
         explicacao: '(2a)(2b)(2c) = 8abc.'
+      },
+      {
+        enunciado: 'Uma jarra cheia com <strong>2 litros</strong> de suco permite encher completamente quantos copos de <strong>250 cm³</strong>?',
+        opcoes: ['4 copos', '6 copos', '8 copos', '10 copos'],
+        correta: 2,
+        explicacao: '2 L = 2 000 mL = 2 000 cm³. Dividindo pela capacidade de cada copo: 2 000 ÷ 250 = 8 copos.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['2 m', '4 m', '8 m', '20 m'],
         correta: 0,
         explicacao: '8 000 L = 8 m³ ⇒ a³ = 8 ⇒ a = 2 m.'
+      },
+      {
+        enunciado: 'Um tanque retangular mede <strong>2 m × 1,5 m × 1,2 m</strong> e está com <strong>2/3</strong> de sua capacidade ocupada. Quantos litros faltam para enchê-lo?',
+        opcoes: ['2 400 L', '1 200 L', '1 800 L', '900 L'],
+        correta: 1,
+        explicacao: 'V = 2 · 1,5 · 1,2 = 3,6 m³ = 3 600 L. Falta 1/3 da capacidade: 3 600 ÷ 3 = 1 200 L.'
+      },
+      {
+        enunciado: 'Uma torneira despeja <strong>25 litros por minuto</strong> em uma piscina vazia de <strong>4 m × 3 m × 1 m</strong>. Em quantas <strong>horas</strong> a piscina ficará totalmente cheia?',
+        opcoes: ['4 horas', '6 horas', '8 horas', '10 horas'],
+        correta: 2,
+        explicacao: 'V = 4 · 3 · 1 = 12 m³ = 12 000 L. Tempo = 12 000 ÷ 25 = 480 min = 480 ÷ 60 = 8 horas.'
       }
     ]
   };

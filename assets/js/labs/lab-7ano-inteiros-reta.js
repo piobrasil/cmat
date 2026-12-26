@@ -14,17 +14,21 @@
       { enunciado: 'Um termômetro marca <strong>−4 °C</strong> pela manhã e sobe <strong>7 °C</strong> à tarde. Qual é a nova temperatura?', opcoes: ['+3 °C', '−11 °C', '+11 °C', '−3 °C'], correta: 0, explicacao: '−4 + 7 = +3 °C.' },
       { enunciado: 'Qual é o número <strong>oposto (simétrico)</strong> de <strong>−18</strong>?', opcoes: ['+18', '−18', '0', '<span class="frac"><span class="num">1</span><span class="den">18</span></span>'], correta: 0, explicacao: 'O oposto de −18 está à mesma distância do zero, do lado positivo: +18.' },
       { enunciado: 'Quanto vale o <strong>valor absoluto (módulo)</strong> |−27|?', opcoes: ['27', '−27', '0', '72'], correta: 0, explicacao: 'O módulo mede a distância até a origem (0), sempre não negativo: |−27| = 27.' },
-      { enunciado: 'Qual das comparações abaixo é <strong>verdadeira</strong>?', opcoes: ['−2 > −9', '−12 > −5', '−3 > 0', '−8 < −15'], correta: 0, explicacao: 'Na reta numérica, −2 está à direita de −9, logo −2 > −9.' }
+      { enunciado: 'Qual das comparações abaixo é <strong>verdadeira</strong>?', opcoes: ['−2 > −9', '−12 > −5', '−3 > 0', '−8 < −15'], correta: 0, explicacao: 'Na reta numérica, −2 está à direita de −9, logo −2 > −9.' },
+      { enunciado: 'Qual é o <strong>sucessor</strong> de <strong>−15</strong> na reta numérica?', opcoes: ['−14', '−16', '+14', '+16'], correta: 0, explicacao: 'O sucessor fica 1 unidade à direita na reta: −15 + 1 = −14.' }
     ],
     nivel2: [
       { enunciado: 'Um submarino está a <strong>−85 m</strong> de profundidade e desce mais <strong>35 m</strong>. Qual é sua nova cota?', opcoes: ['−120 m', '−50 m', '+120 m', '−115 m'], correta: 0, explicacao: 'Descer torna a cota ainda mais negativa: −85 − 35 = −120 m.' },
       { enunciado: 'Qual é o <strong>antecessor</strong> do número inteiro <strong>−10</strong>?', opcoes: ['−11', '−9', '+9', '+11'], correta: 0, explicacao: 'O antecessor fica 1 unidade à esquerda na reta: −10 − 1 = −11.' },
       { enunciado: 'Calcule o valor da expressão <strong>|−14| − |+6| + |−2|</strong>:', opcoes: ['10', '6', '22', '−10'], correta: 0, explicacao: '14 − 6 + 2 = 10.' },
-      { enunciado: 'Quantos números inteiros existem <strong>estritamente entre −4 e +3</strong>?', opcoes: ['6', '7', '5', '8'], correta: 0, explicacao: 'São eles: −3, −2, −1, 0, +1 e +2 (total de 6 inteiros).' }
+      { enunciado: 'Quantos números inteiros existem <strong>estritamente entre −4 e +3</strong>?', opcoes: ['6', '7', '5', '8'], correta: 0, explicacao: 'São eles: −3, −2, −1, 0, +1 e +2 (total de 6 inteiros).' },
+      { enunciado: 'Qual é a <strong>distância</strong> entre os pontos <strong>A(−6)</strong> e <strong>B(+5)</strong> na reta numérica?', opcoes: ['11', '1', '−11', '10'], correta: 0, explicacao: 'Distância = |+5 − (−6)| = |5 + 6| = 11 unidades.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>|x| = 9</strong> e <strong>x < 0</strong>, qual é o valor de <strong>x + 4</strong>?', opcoes: ['−5', '+13', '−13', '+5'], correta: 0, explicacao: 'Como x < 0 e |x| = 9, temos x = −9. Assim, −9 + 4 = −5.' },
-      { enunciado: 'Ordene em ordem crescente: <strong>−7, +2, −15, 0, −1</strong>.', opcoes: ['−15 < −7 < −1 < 0 < +2', '−1 < −7 < −15 < 0 < +2', '0 < −1 < +2 < −7 < −15', '−15 < −1 < −7 < 0 < +2'], correta: 0, explicacao: 'Na reta numérica da esquerda para a direita: −15, −7, −1, 0, +2.' }
+      { enunciado: 'Ordene em ordem crescente: <strong>−7, +2, −15, 0, −1</strong>.', opcoes: ['−15 < −7 < −1 < 0 < +2', '−1 < −7 < −15 < 0 < +2', '0 < −1 < +2 < −7 < −15', '−15 < −1 < −7 < 0 < +2'], correta: 0, explicacao: 'Na reta numérica da esquerda para a direita: −15, −7, −1, 0, +2.' },
+      { enunciado: 'Na reta numérica, o ponto <strong>M</strong> está exatamente na metade do caminho entre <strong>−8</strong> e <strong>+4</strong>. Qual número corresponde a <strong>M</strong>?', opcoes: ['−2', '−4', '0', '+2'], correta: 0, explicacao: 'Ponto médio: (−8 + 4) ÷ 2 = −4 ÷ 2 = −2 (a distância de −2 até −8 e até +4 é 6).' },
+      { enunciado: 'Quantos números inteiros satisfazem simultaneamente <strong>|x| ≤ 4</strong>?', opcoes: ['9', '8', '4', '5'], correta: 0, explicacao: 'São eles: −4, −3, −2, −1, 0, +1, +2, +3 e +4 (total de 9 números).' }
     ]
   };
 

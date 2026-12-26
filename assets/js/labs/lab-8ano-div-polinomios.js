@@ -64,6 +64,12 @@
         opcoes: ['Exata (D é divisível por d)', 'Impossível', 'Incompleta', 'Negativa'],
         correta: 0,
         explicacao: 'Resto zero significa que D(x) = d(x) · Q(x).'
+      },
+      {
+        enunciado: 'Qual é o quociente da divisão exata <strong>(x² + 7x + 12) ÷ (x + 3)</strong>?',
+        opcoes: ['x + 3', 'x + 4', 'x − 4', 'x + 9'],
+        correta: 1,
+        explicacao: '(x + 3)(x + 4) = x² + 4x + 3x + 12 = x² + 7x + 12 ⇒ quociente x + 4.'
       }
     ],
     nivel2: [
@@ -90,6 +96,12 @@
         opcoes: ['Quando R = 0 ou grau(R) < grau(d)', 'Quando grau(R) = grau(D)', 'Após sempre 2 passos', 'Quando o coeficiente é negativo'],
         correta: 0,
         explicacao: 'O resto final é zero ou tem grau estritamente menor que o grau do divisor.'
+      },
+      {
+        enunciado: 'Na divisão <strong>(x² + 2x − 15) ÷ (x − 3)</strong>, qual é o quociente?',
+        opcoes: ['x − 5', 'x + 3', 'x + 5', 'x − 12'],
+        correta: 2,
+        explicacao: '1º termo: x² ÷ x = x; sobra 5x − 15. 2º termo: 5x ÷ x = +5; resto 0 ⇒ Q = x + 5.'
       }
     ],
     nivel3: [
@@ -104,6 +116,18 @@
         opcoes: ['x + 3', 'x − 3', 'x + 4', 'x − 8'],
         correta: 0,
         explicacao: '(x − 4)(x + 3) = x² − x − 12.'
+      },
+      {
+        enunciado: 'Determine o resto <strong>R</strong> da divisão <strong>(x³ − 2x² + 4x − 1) ÷ (x − 1)</strong>:',
+        opcoes: ['R = 0', 'R = 1', 'R = 3', 'R = 2'],
+        correta: 3,
+        explicacao: 'Pela chave: Q(x) = x² − x + 3 e sobra R = 2. Conferindo: (x − 1)(x² − x + 3) + 2 = x³ − 2x² + 4x − 1.'
+      },
+      {
+        enunciado: 'O volume de um paralelepípedo é <strong>x³ + 4x² + 3x</strong> e a área de sua base é <strong>x² + x</strong>. Qual é a altura do sólido?',
+        opcoes: ['x + 1', 'x + 3', 'x + 4', 'x − 3'],
+        correta: 1,
+        explicacao: 'Fatorando: (x³ + 4x² + 3x) ÷ (x² + x) = [x(x + 1)(x + 3)] ÷ [x(x + 1)] = x + 3.'
       }
     ]
   };

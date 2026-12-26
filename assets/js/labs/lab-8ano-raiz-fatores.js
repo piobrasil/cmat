@@ -47,6 +47,12 @@
         opcoes: ['18 m', '16 m', '19 m', '24 m'],
         correta: 0,
         explicacao: '324 = 2² · 3⁴ ⇒ √324 = 2 · 3² = 18 m.'
+      },
+      {
+        enunciado: 'Fatorando <strong>400 = 2⁴ · 5²</strong>, qual é o valor de <strong>√400</strong>?',
+        opcoes: ['25', '20', '16', '40'],
+        correta: 1,
+        explicacao: 'Dividindo os expoentes por 2: 2² · 5¹ = 4 · 5 = 20.'
       }
     ],
     nivel2: [
@@ -73,6 +79,12 @@
         opcoes: ['3/5', '9/5', '3/25', '5/3'],
         correta: 0,
         explicacao: '√9 / √25 = 3/5.'
+      },
+      {
+        enunciado: 'Qual é o menor número natural pelo qual devemos multiplicar <strong>108 = 2² · 3³</strong> para obter um quadrado perfeito?',
+        opcoes: ['2', '6', '3', '9'],
+        correta: 2,
+        explicacao: 'Em 2² · 3³, o expoente do fator 3 é ímpar. Multiplicando por 3: 108 · 3 = 324 = 2² · 3⁴ = 18².'
       }
     ],
     nivel3: [
@@ -87,6 +99,18 @@
         opcoes: ['0,12', '1,2', '0,012', '0,144'],
         correta: 0,
         explicacao: '0,0144 = 144 / 10 000 ⇒ √(144 / 10 000) = 12 / 100 = 0,12.'
+      },
+      {
+        enunciado: 'Fatorando <strong>72</strong>, qual é a forma simplificada de <strong>√72</strong>?',
+        opcoes: ['3√8', '2√6', '6√2', '8√3'],
+        correta: 2,
+        explicacao: '72 = 2³ · 3² = (2² · 3²) · 2 ⇒ √72 = (2 · 3)√2 = 6√2.'
+      },
+      {
+        enunciado: 'Se <strong>√(2<sup>a</sup> · 3⁴) = 72</strong>, qual é o valor de <strong>a</strong>?',
+        opcoes: ['3', '4', '5', '6'],
+        correta: 3,
+        explicacao: '72 = 2³ · 3². Elevando ao quadrado: 2⁶ · 3⁴ = 2ᵃ · 3⁴ ⇒ a = 6.'
       }
     ]
   };

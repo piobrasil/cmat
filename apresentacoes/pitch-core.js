@@ -100,19 +100,33 @@
   if (btnRoteiro) btnRoteiro.addEventListener('click', alternarRoteiro);
 
   /* ==================== TELA CHEIA (F) ==================== */
+  function atualizarEstadoTelaCheia() {
+    var fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    document.body.classList.toggle('em-tela-cheia', fs);
+  }
+
   function alternarTelaCheia() {
-    if (!document.fullscreenElement) {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
       if (document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen().catch(function () {});
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
       }
     } else if (document.exitFullscreen) {
       document.exitFullscreen().catch(function () {});
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
     }
   }
   if (btnTelaCheia) btnTelaCheia.addEventListener('click', alternarTelaCheia);
+  document.addEventListener('fullscreenchange', atualizarEstadoTelaCheia);
+  document.addEventListener('webkitfullscreenchange', atualizarEstadoTelaCheia);
+  atualizarEstadoTelaCheia();
 
-  /* ==================== CRONÔMETRO 10 MIN (T) ==================== */
-  var segundosRestantes = 600;
+  /* ==================== CRONÔMETRO CONFIGURÁVEL (T) ==================== */
+  var duracaoPadrao = parseInt(document.body.getAttribute('data-timer-segundos'), 10);
+  if (!duracaoPadrao || isNaN(duracaoPadrao) || duracaoPadrao < 30) duracaoPadrao = 600;
+  var segundosRestantes = duracaoPadrao;
   var timerRodando = false;
   var timerIntervalo = null;
 
@@ -130,7 +144,7 @@
       timerRodando = false;
       btnTimer.classList.remove('ativo');
     } else {
-      if (segundosRestantes <= 0) segundosRestantes = 600;
+      if (segundosRestantes <= 0) segundosRestantes = duracaoPadrao;
       timerRodando = true;
       btnTimer.classList.add('ativo');
       timerIntervalo = setInterval(function () {
@@ -149,8 +163,8 @@
     btnTimer.addEventListener('dblclick', function () {
       clearInterval(timerIntervalo);
       timerRodando = false;
-      segundosRestantes = 600;
-      if (timerTexto) timerTexto.textContent = '10:00';
+      segundosRestantes = duracaoPadrao;
+      if (timerTexto) timerTexto.textContent = formatarTempo(duracaoPadrao);
       btnTimer.classList.remove('ativo');
     });
   }

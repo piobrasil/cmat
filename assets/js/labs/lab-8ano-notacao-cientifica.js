@@ -43,6 +43,12 @@
         opcoes: ['1,5 · 10⁸ km', '15 · 10⁷ km', '1,5 · 10⁷ km', '1,5 · 10⁹ km'],
         correta: 0,
         explicacao: '150 000 000 = 1,5 · 10⁸ km.'
+      },
+      {
+        enunciado: 'Como se escreve o número <strong>7 200 000</strong> em notação científica?',
+        opcoes: ['72 · 10⁵', '7,2 · 10⁶', '7,2 · 10⁷', '0,72 · 10⁷'],
+        correta: 1,
+        explicacao: 'A vírgula desloca-se 6 casas para a esquerda até ficar entre 7 e 2: 7,2 · 10⁶.'
       }
     ],
     nivel2: [
@@ -69,6 +75,12 @@
         opcoes: ['4 · 10⁴', '4 · 10¹⁰', '6 · 10⁴', '4 · 10⁻⁴'],
         correta: 0,
         explicacao: '(8 ÷ 2) · 10^(7 − 3) = 4 · 10⁴.'
+      },
+      {
+        enunciado: 'Escreva <strong>0,058 · 10⁻³</strong> na forma correta de notação científica:',
+        opcoes: ['5,8 · 10⁻¹', '5,8 · 10⁻⁴', '5,8 · 10⁻⁵', '58 · 10⁻⁶'],
+        correta: 2,
+        explicacao: '0,058 = 5,8 · 10⁻²; logo 5,8 · 10⁻² · 10⁻³ = 5,8 · 10⁻⁵.'
       }
     ],
     nivel3: [
@@ -83,6 +95,18 @@
         opcoes: ['8 · 10⁻⁸ m', '8 · 10⁻⁷ m', '8 · 10⁻⁹ m', '0,8 · 10⁻⁷ m'],
         correta: 0,
         explicacao: 'Deslocando 8 casas para a direita até o 8: 8 · 10⁻⁸ m.'
+      },
+      {
+        enunciado: 'Calcule a soma <strong>3 · 10⁵ + 4 · 10⁴</strong> em notação científica:',
+        opcoes: ['7 · 10⁹', '7 · 10⁵', '3,4 · 10⁵', '3,4 · 10⁴'],
+        correta: 2,
+        explicacao: 'Igualando os expoentes: 3 · 10⁵ + 0,4 · 10⁵ = 3,4 · 10⁵.'
+      },
+      {
+        enunciado: 'Quantas vezes o número <strong>6 · 10⁸</strong> é maior do que <strong>1,5 · 10⁵</strong>?',
+        opcoes: ['40 vezes', '400 vezes', '40 000 vezes', '4 000 vezes'],
+        correta: 3,
+        explicacao: '(6 · 10⁸) ÷ (1,5 · 10⁵) = (6 ÷ 1,5) · 10^(8 − 5) = 4 · 10³ = 4 000 vezes.'
       }
     ]
   };

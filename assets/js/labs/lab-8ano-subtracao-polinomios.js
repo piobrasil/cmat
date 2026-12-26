@@ -53,6 +53,12 @@
         opcoes: ['Trocar o sinal de todos os termos internos', 'Trocar apenas o sinal do primeiro termo', 'Manter todos os sinais iguais', 'Multiplicar os expoentes por −1'],
         correta: 0,
         explicacao: 'O sinal negativo antes dos parênteses multiplica cada termo interno por −1.'
+      },
+      {
+        enunciado: 'Calcule <strong>(7y − 3) − (4y − 5)</strong>:',
+        opcoes: ['3y − 8', '3y + 2', '11y − 8', '3y − 2'],
+        correta: 1,
+        explicacao: '7y − 3 − 4y + 5 = (7 − 4)y + (−3 + 5) = 3y + 2.'
       }
     ],
     nivel2: [
@@ -79,6 +85,12 @@
         opcoes: ['7x − 7', '3x + 1', '7x + 1', '−7x + 7'],
         correta: 0,
         explicacao: '(5x − 3) − (−2x + 4) = 5x − 3 + 2x − 4 = 7x − 7.'
+      },
+      {
+        enunciado: 'Se <strong>A = 3x² − 2x + 4</strong> e <strong>B = x² + 5x − 2</strong>, quanto vale <strong>B − A</strong>?',
+        opcoes: ['2x² − 7x + 6', '−2x² + 3x + 2', '−2x² + 7x − 6', '−2x² − 7x − 6'],
+        correta: 2,
+        explicacao: '(x² + 5x − 2) − (3x² − 2x + 4) = x² + 5x − 2 − 3x² + 2x − 4 = −2x² + 7x − 6.'
       }
     ],
     nivel3: [
@@ -93,6 +105,18 @@
         opcoes: ['−4', '4', '4x − 4', '0'],
         correta: 0,
         explicacao: '3x − x + 4 = 2x + 4; logo 2x − (2x + 4) = −4.'
+      },
+      {
+        enunciado: 'Qual polinômio <strong>P(x)</strong> deve ser subtraído de <strong>5x² − 3x + 2</strong> para se obter <strong>2x² + x − 4</strong>?',
+        opcoes: ['3x² − 2x − 2', '3x² − 4x + 6', '7x² − 2x − 2', '−3x² + 4x − 6'],
+        correta: 1,
+        explicacao: 'Se A − P = B, então P = A − B = (5x² − 3x + 2) − (2x² + x − 4) = 3x² − 4x + 6.'
+      },
+      {
+        enunciado: 'Simplifique <strong>5a − { 2a − [4a − (a − 3)] }</strong>:',
+        opcoes: ['6a + 3', '6a − 3', '4a − 3', '4a + 3'],
+        correta: 0,
+        explicacao: 'Parênteses: 4a − a + 3 = 3a + 3. Colchetes: 2a − (3a + 3) = −a − 3. Chaves: 5a − (−a − 3) = 6a + 3.'
       }
     ]
   };

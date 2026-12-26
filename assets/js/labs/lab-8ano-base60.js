@@ -34,6 +34,12 @@
         opcoes: ['36° 15\'', '35° 75\'', '35° 15\'', '36° 25\''],
         correta: 0,
         explicacao: '35° 75\' = 35° + 1° 15\' = 36° 15\'.'
+      },
+      {
+        enunciado: 'Converta <strong>90"</strong> (90 segundos de arco) para minutos e segundos:',
+        opcoes: ['1\' 50"', '1\' 30"', '0\' 90"', '2\' 30"'],
+        correta: 1,
+        explicacao: 'Como 1\' = 60", temos 90" = 60" + 30" = 1\' 30".'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['2 h 15 min', '1 h 35 min', '2 h 35 min', '2 h 25 min'],
         correta: 0,
         explicacao: '135 = 2 · 60 + 15 ⇒ 2 h 15 min.'
+      },
+      {
+        enunciado: 'Calcule a diferença <strong>50° 15\' − 28° 40\'</strong>:',
+        opcoes: ['22° 25\'', '22° 35\'', '21° 35\'', '21° 25\''],
+        correta: 2,
+        explicacao: 'Emprestamos 1° (= 60\'): 49° 75\' − 28° 40\' = 21° 35\'.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['55° 15\'', '54° 75\'', '55° 25\'', '56° 15\''],
         correta: 0,
         explicacao: '54° 75\' = 54° + 1° 15\' = 55° 15\'.'
+      },
+      {
+        enunciado: 'Calcule a metade (bissetriz) de <strong>75° 30\'</strong> em graus e minutos:',
+        opcoes: ['37° 15\'', '37° 45\'', '38° 15\'', '37° 30\''],
+        correta: 1,
+        explicacao: '75° 30\' = 74° 90\'. Dividindo por 2: 37° 45\'.'
+      },
+      {
+        enunciado: 'Um atleta completou 3 voltas com tempos de <strong>1 min 48 s</strong>, <strong>1 min 52 s</strong> e <strong>1 min 40 s</strong>. Qual foi o tempo total?',
+        opcoes: ['4 min 40 s', '5 min 40 s', '5 min 20 s', '6 min 20 s'],
+        correta: 2,
+        explicacao: 'Minutos: 1 + 1 + 1 = 3 min. Segundos: 48 + 52 + 40 = 140 s = 2 min 20 s. Total: 5 min 20 s.'
       }
     ]
   };

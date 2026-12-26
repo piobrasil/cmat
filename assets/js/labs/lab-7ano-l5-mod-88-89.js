@@ -18,17 +18,21 @@
       { enunciado: 'Em uma turma há <strong>12 meninos e 18 meninas</strong>. Qual é a razão irredutível entre meninos e meninas?', opcoes: [f(2, 3), f(3, 2), f(12, 30), f(1, 2)], correta: 0, explicacao: f(12, 18) + ' = ' + f(2, 3) + '.' },
       { enunciado: 'Um carro percorre <strong>240 km em 3 horas</strong>. Qual é sua velocidade média?', opcoes: ['80 km/h', '60 km/h', '720 km/h', '90 km/h'], correta: 0, explicacao: 'v = 240 ÷ 3 = 80 km/h.' },
       { enunciado: 'A fração <strong>' + f(3, 4) + '</strong> escrita na forma percentual equivale a:', opcoes: ['75%', '34%', '60%', '80%'], correta: 0, explicacao: f(3, 4) + ' = 0,75 = 75%.' },
-      { enunciado: 'Quanto é <strong>20% de 150</strong>?', opcoes: ['30', '20', '15', '45'], correta: 0, explicacao: '0,20 · 150 = 30.' }
+      { enunciado: 'Quanto é <strong>20% de 150</strong>?', opcoes: ['30', '20', '15', '45'], correta: 0, explicacao: '0,20 · 150 = 30.' },
+      { enunciado: 'Em uma receita usa-se <strong>150 g de açúcar</strong> e <strong>300 g de farinha</strong>. Qual é a razão irredutível entre açúcar e farinha?', opcoes: [f(1, 2), f(2, 1), f(1, 3), f(3, 5)], correta: 0, explicacao: f(150, 300) + ' = ' + f(1, 2) + ' (simplificando por 150).' }
     ],
     nivel2: [
       { enunciado: 'Em um mapa de escala <strong>1 : 100 000</strong>, uma distância de <strong>4 cm</strong> no desenho representa quantos km reais?', opcoes: ['4 km', '40 km', '0,4 km', '400 km'], correta: 0, explicacao: '4 · 100 000 cm = 400 000 cm = 4 000 m = 4 km.' },
       { enunciado: 'Um produto de <strong>R$ 200,00</strong> teve <strong>15% de desconto</strong>. Qual é o novo preço?', opcoes: ['R$ 170,00', 'R$ 185,00', 'R$ 160,00', 'R$ 30,00'], correta: 0, explicacao: '15% de 200 = 30 ⇒ 200 − 30 = R$ 170,00.' },
       { enunciado: 'A densidade demográfica de uma cidade de <strong>50 000 habitantes</strong> em <strong>250 km²</strong> é:', opcoes: ['200 hab/km²', '500 hab/km²', '20 hab/km²', '2 000 hab/km²'], correta: 0, explicacao: '50 000 ÷ 250 = 200 hab/km².' },
-      { enunciado: 'A razão <strong>' + f(7, 20) + '</strong> em porcentagem vale:', opcoes: ['35%', '70%', '27%', '14%'], correta: 0, explicacao: f('7 · 5', '20 · 5') + ' = ' + f(35, 100) + ' = 35%.' }
+      { enunciado: 'A razão <strong>' + f(7, 20) + '</strong> em porcentagem vale:', opcoes: ['35%', '70%', '27%', '14%'], correta: 0, explicacao: f('7 · 5', '20 · 5') + ' = ' + f(35, 100) + ' = 35%.' },
+      { enunciado: 'Qual é a razão irredutível entre <strong>40 cm</strong> e <strong>2 m</strong>?', opcoes: [f(1, 5), f(20, 1), f(1, 4), f(2, 5)], correta: 0, explicacao: 'Convertendo 2 m para 200 cm: ' + f(40, 200) + ' = ' + f(1, 5) + ' (simplificando por 40).' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>18 alunos</strong> representam <strong>45%</strong> da turma, quantos alunos há na turma toda?', opcoes: ['40 alunos', '36 alunos', '45 alunos', '50 alunos'], correta: 0, explicacao: '0,45 · T = 18 ⇒ T = 18 ÷ 0,45 = 40.' },
-      { enunciado: 'Uma razão de <strong>3 : 5</strong> tem soma dos termos igual a <strong>64</strong>. Quais são os dois números?', opcoes: ['24 e 40', '20 e 44', '30 e 34', '18 e 46'], correta: 0, explicacao: '3k + 5k = 64 ⇒ k = 8 ⇒ 24 e 40.' }
+      { enunciado: 'Uma razão de <strong>3 : 5</strong> tem soma dos termos igual a <strong>64</strong>. Quais são os dois números?', opcoes: ['24 e 40', '20 e 44', '30 e 34', '18 e 46'], correta: 0, explicacao: '3k + 5k = 64 ⇒ k = 8 ⇒ 24 e 40.' },
+      { enunciado: 'A escala de uma maquete é <strong>1 : 50</strong>. Se a largura real de uma porta é <strong>1,2 m</strong>, qual é sua largura na maquete?', opcoes: ['2,4 cm', '24 cm', '6 cm', '0,24 cm'], correta: 0, explicacao: '1,2 m = 120 cm ⇒ 120 ÷ 50 = 2,4 cm.' },
+      { enunciado: 'Dois segmentos têm razão <strong>2 : 7</strong> e o maior mede <strong>28 cm</strong>. Qual é a medida do menor segmento?', opcoes: ['8 cm', '14 cm', '12 cm', '4 cm'], correta: 0, explicacao: f(2, 7) + ' = ' + f('x', 28) + ' ⇒ 7x = 56 ⇒ x = 8 cm.' }
     ]
   };
 

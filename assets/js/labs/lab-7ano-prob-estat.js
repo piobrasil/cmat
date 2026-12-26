@@ -19,17 +19,21 @@
       { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: [f(1, 2) + ' (50%)', f(1, 3), f(1, 6), f(2, 3)], correta: 0, explicacao: '3 faces pares {2, 4, 6} em 6 possíveis = ' + f(3, 6) + ' = ' + f(1, 2) + ' = 50%.' },
       { enunciado: 'Qual é a <strong>média aritmética</strong> das notas <strong>6, 8 e 10</strong>?', opcoes: ['8', '7', '9', '24'], correta: 0, explicacao: '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.' },
       { enunciado: 'No conjunto <strong>{4, 7, 7, 9, 12}</strong>, qual é a <strong>moda</strong>?', opcoes: ['7', '9', '12', '4'], correta: 0, explicacao: 'Moda é o valor que mais se repete: 7.' },
-      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' }
+      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' },
+      { enunciado: 'Qual é a probabilidade de obter <strong>cara</strong> no lançamento de uma moeda honesta?', opcoes: [f(1, 2) + ' (50%)', f(1, 4) + ' (25%)', f(1, 3), '100%'], correta: 0, explicacao: '1 resultado favorável (cara) em 2 possíveis (cara ou coroa) = ' + f(1, 2) + ' = 50%.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto ordenado <strong>{2, 5, 8, 14, 20}</strong>?', opcoes: ['8', '9,8', '14', '5'], correta: 0, explicacao: 'O termo central da lista ordenada de 5 elementos é o 3º: 8.' },
       { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (' + f(3, 10) + ')', '70%', f(3, 7), f(1, 3)], correta: 0, explicacao: '3 favoráveis em 10 totais = ' + f(3, 10) + ' = 30%.' },
       { enunciado: 'Em um gráfico de setores, um setor de <strong>25%</strong> corresponde a qual ângulo central?', opcoes: ['90°', '45°', '180°', '60°'], correta: 0, explicacao: '25% de 360° = 360° ÷ 4 = 90°.' },
-      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' }
+      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' },
+      { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>maior que 4</strong>?', opcoes: [f(1, 3), f(1, 2), f(2, 3), f(1, 6)], correta: 0, explicacao: 'Os resultados maiores que 4 são {5, 6}: 2 em 6 possíveis = ' + f(2, 6) + ' = ' + f(1, 3) + '.' }
     ],
     nivel3: [
       { enunciado: 'A média de 4 números é <strong>7</strong>. Adicionando o número <strong>12</strong> ao conjunto, a nova média será:', opcoes: ['8', '9,5', '7,5', '8,5'], correta: 0, explicacao: 'Soma inicial = 4·7 = 28; nova soma = 40; 40 ÷ 5 = 8.' },
-      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' }
+      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' },
+      { enunciado: 'Em uma caixa há <strong>4 fichas verdes, 6 azuis e 10 amarelas</strong>. Sorteando uma ficha ao acaso, qual é a probabilidade de ela <strong>NÃO ser amarela</strong>?', opcoes: ['50% (' + f(1, 2) + ')', '40%', '30%', '60%'], correta: 0, explicacao: 'Total = 20 fichas; não amarelas = 4 + 6 = 10. P = ' + f(10, 20) + ' = ' + f(1, 2) + ' = 50%.' },
+      { enunciado: 'Uma tabela mostra as notas de uma prova: nota <strong>5</strong> (2 alunos), nota <strong>7</strong> (3 alunos) e nota <strong>9</strong> (5 alunos). Qual é a <strong>média aritmética</strong> da turma?', opcoes: ['7,6', '7,0', '7,4', '8,0'], correta: 0, explicacao: 'Soma das notas = 5·2 + 7·3 + 9·5 = 10 + 21 + 45 = 76. Total de alunos = 2 + 3 + 5 = 10. Média = 76 ÷ 10 = 7,6.' }
     ]
   };
 

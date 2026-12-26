@@ -51,7 +51,7 @@ def build_sheet_xml(title, rows):
         out.append(f'<c r="B{rnum}" t="inlineStr"><is><t>{esc(enun)}</t></is></c>')
         for ci, col in enumerate(["C", "D", "E", "F"]):
             out.append(f'<c r="{col}{rnum}" t="inlineStr"><is><t>{esc(opcoes[ci])}</t></is></c>')
-        out.append(f'<c r="G{rnum}"><v>{tempo}</v></c>')
+        out.append(f'<c r="G{rnum}"><v>240</v></c>')  # tempo máximo Kahoot! (240 s)
         out.append(f'<c r="H{rnum}"><v>{correta_1_4}</v></c>')
         out.append('</row>')
     out.append('</sheetData></worksheet>')
@@ -66,7 +66,7 @@ def write_kahoot_xlsx(filename, title, questions):
             else:
                 zout.writestr(item, zin.read(item.filename))
 
-def make_q(rng, enun, correct, distractors, tempo=60):
+def make_q(rng, enun, correct, distractors, tempo=240):
     opts = [str(correct)] + [str(d) for d in distractors[:3]]
     # Ensure 4 unique options
     seen = []

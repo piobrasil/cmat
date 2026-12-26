@@ -36,6 +36,12 @@
         opcoes: ['90°', '45°', '72°', '120°'],
         correta: 0,
         explicacao: '25% de 360° = 360° ÷ 4 = 90°.'
+      },
+      {
+        enunciado: 'Qual é a medida do ângulo central de um <strong>quadrado</strong> inscrito em uma circunferência?',
+        opcoes: ['45°', '60°', '90°', '120°'],
+        correta: 2,
+        explicacao: '360° ÷ 4 = 90°.'
       }
     ],
     nivel2: [
@@ -62,6 +68,12 @@
         opcoes: ['120°', '60°', '90°', '180°'],
         correta: 0,
         explicacao: '360° ÷ 3 = 120°.'
+      },
+      {
+        enunciado: 'Em um gráfico de setores, um setor representa <strong>35%</strong> do total. Qual é o seu ângulo central?',
+        opcoes: ['108°', '126°', '144°', '135°'],
+        correta: 1,
+        explicacao: '0,35 · 360° = 126°.'
       }
     ],
     nivel3: [
@@ -76,6 +88,18 @@
         opcoes: ['15%', '12%', '18%', '20%'],
         correta: 0,
         explicacao: '(54 / 360) · 100% = 0,15 · 100% = 15%.'
+      },
+      {
+        enunciado: 'Qual é a medida de cada <strong>ângulo interno</strong> de um <strong>hexágono regular</strong>?',
+        opcoes: ['60°', '108°', '120°', '135°'],
+        correta: 2,
+        explicacao: 'O ângulo central (igual ao externo) é 360° ÷ 6 = 60° ⇒ ângulo interno = 180° − 60° = 120°.'
+      },
+      {
+        enunciado: 'Em uma pesquisa com <strong>120 pessoas</strong>, o setor correspondente a Cinema tem ângulo central de <strong>108°</strong>. Quantas pessoas escolheram Cinema?',
+        opcoes: ['24 pessoas', '30 pessoas', '36 pessoas', '42 pessoas'],
+        correta: 2,
+        explicacao: '(108 ÷ 360) · 120 = 108 ÷ 3 = 36 pessoas.'
       }
     ]
   };

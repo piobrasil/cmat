@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Todo ângulo inscrito em uma <strong>semicircunferência</strong> mede sempre:', opcoes: ['90°', '180°', '45°', '60°'], correta: 0, explicacao: '180° ÷ 2 = 90°.' },
-      { enunciado: 'Arcos de 100° e 40°: qual é o ângulo excêntrico <strong>interior</strong>?', opcoes: ['70°', '30°', '140°', '60°'], correta: 0, explicacao: '(100° + 40°) ÷ 2 = 70°.' }
+      { enunciado: 'Arcos de 100° e 40°: qual é o ângulo excêntrico <strong>interior</strong>?', opcoes: ['70°', '30°', '140°', '60°'], correta: 0, explicacao: '(100° + 40°) ÷ 2 = 70°.' },
+      { enunciado: 'Duas cordas se cruzam no interior da circunferência formando arcos opostos de <strong>80°</strong> e <strong>60°</strong>. Qual é o ângulo excêntrico interior?', opcoes: ['10°', '70°', '140°', '20°'], correta: 1, explicacao: 'Semissoma dos arcos opostos: (80° + 60°) ÷ 2 = 70°.' },
+      { enunciado: 'Duas secantes partem de um ponto externo e determinam arcos de <strong>120°</strong> e <strong>50°</strong>. O ângulo excêntrico exterior mede:', opcoes: ['85°', '70°', '35°', '170°'], correta: 2, explicacao: 'Semidiferença dos arcos: (120° − 50°) ÷ 2 = 35°.' },
+      { enunciado: 'Se os arcos interceptados por duas cordas que se cruzam internamente medem <strong>90°</strong> e <strong>90°</strong>, o ângulo entre elas mede:', opcoes: ['45°', '180°', '0°', '90°'], correta: 3, explicacao: '(90° + 90°) ÷ 2 = 90° (cordas perpendiculares).' }
     ],
     nivel2: [
-      { enunciado: 'Arcos de 100° e 40°: qual é o ângulo excêntrico <strong>exterior</strong>?', opcoes: ['30°', '70°', '60°', '140°'], correta: 0, explicacao: '(100° − 40°) ÷ 2 = 30°.' }
+      { enunciado: 'Arcos de 100° e 40°: qual é o ângulo excêntrico <strong>exterior</strong>?', opcoes: ['30°', '70°', '60°', '140°'], correta: 0, explicacao: '(100° − 40°) ÷ 2 = 30°.' },
+      { enunciado: 'Um ângulo excêntrico interior mede <strong>65°</strong> e um dos arcos opostos mede <strong>80°</strong>. Quanto mede o outro arco?', opcoes: ['50°', '45°', '65°', '100°'], correta: 0, explicacao: '(80° + x) ÷ 2 = 65° ⇒ 80° + x = 130° ⇒ x = 50°.' },
+      { enunciado: 'Um ângulo excêntrico exterior mede <strong>25°</strong> e o arco maior mede <strong>110°</strong>. Quanto mede o arco menor?', opcoes: ['85°', '60°', '50°', '70°'], correta: 1, explicacao: '(110° − x) ÷ 2 = 25° ⇒ 110° − x = 50° ⇒ x = 60°.' },
+      { enunciado: 'Um ângulo excêntrico exterior mede <strong>40°</strong> e o arco menor mede <strong>30°</strong>. Quanto mede o arco maior?', opcoes: ['70°', '100°', '110°', '50°'], correta: 2, explicacao: '(x − 30°) ÷ 2 = 40° ⇒ x − 30° = 80° ⇒ x = 110°.' },
+      { enunciado: 'Duas tangentes a uma circunferência determinam um arco menor de <strong>130°</strong>. O ângulo formado entre as tangentes mede:', opcoes: ['65°', '130°', '25°', '50°'], correta: 3, explicacao: 'Arco maior = 360° − 130° = 230° ⇒ (230° − 130°) ÷ 2 = 50°.' }
     ],
     nivel3: [
-      { enunciado: 'Num triângulo inscrito em uma semicircunferência, se um ângulo agudo mede 32°, o outro agudo mede:', opcoes: ['58°', '32°', '90°', '68°'], correta: 0, explicacao: '90° − 32° = 58°.' }
+      { enunciado: 'Num triângulo inscrito em uma semicircunferência, se um ângulo agudo mede 32°, o outro agudo mede:', opcoes: ['58°', '32°', '90°', '68°'], correta: 0, explicacao: '90° − 32° = 58°.' },
+      { enunciado: 'Duas cordas se cruzam internamente determinando arcos opostos de <strong>3x + 20°</strong> e <strong>x + 40°</strong>. Se o ângulo excêntrico interior mede <strong>70°</strong>, quanto vale <strong>x</strong>?', opcoes: ['20°', '15°', '25°', '30°'], correta: 0, explicacao: '(3x + 20° + x + 40°) ÷ 2 = 70° ⇒ 4x + 60° = 140° ⇒ 4x = 80° ⇒ x = 20°.' },
+      { enunciado: 'Duas secantes partem de um ponto externo e determinam arcos de <strong>5x + 20°</strong> e <strong>2x + 10°</strong>. Se o ângulo excêntrico exterior mede <strong>35°</strong>, quanto vale <strong>x</strong>?', opcoes: ['15°', '20°', '25°', '30°'], correta: 1, explicacao: '((5x + 20°) − (2x + 10°)) ÷ 2 = 35° ⇒ 3x + 10° = 70° ⇒ 3x = 60° ⇒ x = 20°.' },
+      { enunciado: 'Um triângulo ABC está inscrito em uma circunferência, sendo AB um diâmetro. Se o arco menor AC mede <strong>68°</strong>, quanto medem os ângulos internos <strong>B̂</strong> e <strong>Â</strong>, respectivamente?', opcoes: ['68° e 22°', '56° e 34°', '34° e 56°', '34° e 90°'], correta: 2, explicacao: 'Ĉ = 90° (inscrito na semicircunferência). B̂ = 68° ÷ 2 = 34° e Â = 90° − 34° = 56°.' }
     ]
   };
   function iniciar() {

@@ -55,6 +55,12 @@
         opcoes: ['Cada termo do polinômio pelo monômio', 'Apenas o primeiro termo', 'Apenas os coeficientes sem mexer nas letras', 'Somando os expoentes'],
         correta: 0,
         explicacao: 'Aplicamos a distributiva da divisão sobre cada parcela do numerador.'
+      },
+      {
+        enunciado: 'Calcule a divisão de monômios <strong>(−24x⁶) ÷ (−6x²)</strong> (x ≠ 0):',
+        opcoes: ['−4x⁴', '4x⁴', '4x³', '4x⁸'],
+        correta: 1,
+        explicacao: '(−24) ÷ (−6) = +4 e x⁶ ÷ x² = x⁶⁻² = x⁴ ⇒ 4x⁴.'
       }
     ],
     nivel2: [
@@ -81,6 +87,12 @@
         opcoes: ['2x − y', '2xy − 1', '7x − y', '2x − 7y'],
         correta: 0,
         explicacao: '14x³y²÷7x²y² = 2x e −7x²y³÷7x²y² = −y.'
+      },
+      {
+        enunciado: 'Qual é o quociente de <strong>(16a³b² − 8a²b³ + 4a²b²) ÷ (4a²b²)</strong> (a, b ≠ 0)?',
+        opcoes: ['4a − 2b', '4a + 2b + 1', '4a − 2b + 1', '4a² − 2b² + 1'],
+        correta: 2,
+        explicacao: '16a³b² ÷ 4a²b² = 4a, −8a²b³ ÷ 4a²b² = −2b e 4a²b² ÷ 4a²b² = +1 ⇒ 4a − 2b + 1.'
       }
     ],
     nivel3: [
@@ -95,6 +107,18 @@
         opcoes: ['6x³ − 2x² + 10x', '6x³ − x + 5', '3x³ − 2x² + 10x', '6x² − 2x + 10'],
         correta: 0,
         explicacao: 'P(x) = 2x · (3x² − x + 5) = 6x³ − 2x² + 10x.'
+      },
+      {
+        enunciado: 'Determine o valor numérico de <strong>(15x⁴ − 10x³ + 5x²) ÷ (5x²)</strong> para <strong>x = 3</strong>:',
+        opcoes: ['21', '28', '16', '22'],
+        correta: 3,
+        explicacao: 'Dividindo termo a termo: 3x² − 2x + 1. Para x = 3: 3 · 3² − 2 · 3 + 1 = 27 − 6 + 1 = 22.'
+      },
+      {
+        enunciado: 'Se a divisão <strong>(18x⁵y³ − 12x⁴y²) ÷ M</strong> resulta em <strong>3x³y − 2x²</strong>, qual é o monômio <strong>M</strong>?',
+        opcoes: ['6x²y', '6x²y²', '3x²y²', '6xy²'],
+        correta: 1,
+        explicacao: 'M = (18x⁵y³) ÷ (3x³y) = 6x²y². Conferindo: (−12x⁴y²) ÷ (6x²y²) = −2x².'
       }
     ]
   };

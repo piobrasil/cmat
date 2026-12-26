@@ -110,6 +110,12 @@
         opcoes: ['41', '5', '15', '0'],
         correta: 0,
         explicacao: 'Entre a vírgula e o período 5 aparecem os algarismos 41.'
+      },
+      {
+        enunciado: 'A fração <strong>5/8</strong> corresponde a qual número decimal exato?',
+        opcoes: ['0,58', '0,625', '0,65', '0,75'],
+        correta: 1,
+        explicacao: '5 ÷ 8 = 0,625 (o denominador 8 = 2³ contém apenas o fator primo 2).'
       }
     ],
     nivel2: [
@@ -136,6 +142,12 @@
         opcoes: ['Dos números racionais (ℚ)', 'Apenas dos inteiros (ℤ)', 'Dos números irracionais', 'Apenas dos naturais (ℕ)'],
         correta: 0,
         explicacao: 'Todo decimal exato ou dízima periódica pode ser escrito como fração a/b (b ≠ 0), pertencendo a ℚ.'
+      },
+      {
+        enunciado: 'Qual é a fração geratriz irredutível da dízima periódica simples <strong>0,666...</strong>?',
+        opcoes: ['2/3', '6/10', '3/5', '1/6'],
+        correta: 0,
+        explicacao: 'A geratriz é 6/9; simplificando por 3, obtemos 2/3.'
       }
     ],
     nivel3: [
@@ -150,6 +162,18 @@
         opcoes: ['Dízima periódica composta', 'Decimal exato', 'Dízima periódica simples', 'Número inteiro'],
         correta: 0,
         explicacao: 'Por conter fatores 2 e 5 junto com outro fator primo (3), produz dízima periódica composta.'
+      },
+      {
+        enunciado: 'Sem fazer a divisão, a fração <strong>14/35</strong> (atenção: simplifique antes!) gera:',
+        opcoes: ['Dízima periódica simples', 'Dízima periódica composta', 'Decimal exato (0,4)', 'Número irracional'],
+        correta: 2,
+        explicacao: 'Simplificando por 7, temos 14/35 = 2/5. Como o denominador é 5, trata-se de um decimal exato (0,4).'
+      },
+      {
+        enunciado: 'Qual é a fração geratriz irredutível da dízima periódica composta <strong>0,1666...</strong>?',
+        opcoes: ['1/6', '1/9', '16/99', '15/99'],
+        correta: 0,
+        explicacao: 'Pela regra da geratriz: (16 − 1)/90 = 15/90; simplificando por 15, obtemos 1/6.'
       }
     ]
   };

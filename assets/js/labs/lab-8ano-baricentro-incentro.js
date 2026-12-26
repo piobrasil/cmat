@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'O ponto de encontro das 3 medianas chama-se:', opcoes: ['Baricentro (G)', 'Incentro (I)', 'Circuncentro (O)', 'Ortocentro (H)'], correta: 0, explicacao: 'Medianas se cruzam no Baricentro.' },
-      { enunciado: 'Se a mediana AM mede 18 cm e G é o baricentro, quanto mede AG?', opcoes: ['12 cm', '6 cm', '9 cm', '15 cm'], correta: 0, explicacao: 'AG = 2/3 de 18 = 12 cm.' }
+      { enunciado: 'Se a mediana AM mede 18 cm e G é o baricentro, quanto mede AG?', opcoes: ['12 cm', '6 cm', '9 cm', '15 cm'], correta: 0, explicacao: 'AG = 2/3 de 18 = 12 cm.' },
+      { enunciado: 'O <strong>incentro (I)</strong> é o ponto de encontro das 3:', opcoes: ['Alturas', 'Bissetrizes internas', 'Mediatrizes', 'Medianas'], correta: 1, explicacao: 'As três bissetrizes internas concorrem no incentro.' },
+      { enunciado: 'O baricentro divide cada mediana na razão (do vértice ao ponto médio):', opcoes: ['1 : 1', '3 : 1', '2 : 1', '3 : 2'], correta: 2, explicacao: 'A distância do vértice ao baricentro é o dobro da distância do baricentro ao ponto médio.' },
+      { enunciado: 'Em qualquer triângulo, onde se localizam o baricentro (G) e o incentro (I)?', opcoes: ['Sempre no exterior', 'Um dentro e um fora', 'Sempre sobre um lado', 'Sempre no interior do triângulo'], correta: 3, explicacao: 'Em todo triângulo (acutângulo, retângulo ou obtusângulo), G e I são internos.' }
     ],
     nivel2: [
-      { enunciado: 'O <strong>incentro</strong> está à mesma distância dos 3:', opcoes: ['Lados do triângulo', 'Vértices', 'Pontos médios', 'Ângulos externos'], correta: 0, explicacao: 'É o centro da circunferência inscrita (tangente aos 3 lados).' }
+      { enunciado: 'O <strong>incentro</strong> está à mesma distância dos 3:', opcoes: ['Lados do triângulo', 'Vértices', 'Pontos médios', 'Ângulos externos'], correta: 0, explicacao: 'É o centro da circunferência inscrita (tangente aos 3 lados).' },
+      { enunciado: 'Em um triângulo ABC, a mediana BN mede <strong>24 cm</strong> e G é o baricentro. Quanto mede GN (do baricentro ao lado)?', opcoes: ['8 cm', '16 cm', '12 cm', '6 cm'], correta: 0, explicacao: 'GN = 1/3 da mediana: 24 ÷ 3 = 8 cm.' },
+      { enunciado: 'Se a distância do incentro (I) ao lado AB é <strong>4,5 cm</strong>, qual é a distância de I ao lado BC?', opcoes: ['9 cm', '4,5 cm', '2,25 cm', 'Depende dos lados'], correta: 1, explicacao: 'O incentro é equidistante dos 3 lados (é o centro do círculo inscrito).' },
+      { enunciado: 'Se o baricentro G está a <strong>14 cm</strong> do vértice C (CG = 14 cm), quanto mede a parte GP da mediana até o lado oposto?', opcoes: ['28 cm', '14 cm', '7 cm', '21 cm'], correta: 2, explicacao: 'Como CG : GP = 2 : 1, temos GP = 14 ÷ 2 = 7 cm.' },
+      { enunciado: 'A circunferência que tem centro no <strong>incentro</strong> e é tangente aos 3 lados do triângulo chama-se:', opcoes: ['Circunscrita', 'Ex-inscrita', 'Ortogonal', 'Inscrita'], correta: 3, explicacao: 'A circunferência tangente internamente aos 3 lados é a circunferência inscrita.' }
     ],
     nivel3: [
-      { enunciado: 'Se GM = 5 cm (do baricentro ao ponto médio), quanto mede a mediana inteira AM?', opcoes: ['15 cm', '10 cm', '20 cm', '7,5 cm'], correta: 0, explicacao: 'AG = 10 cm ⇒ AM = 10 + 5 = 15 cm.' }
+      { enunciado: 'Se GM = 5 cm (do baricentro ao ponto médio), quanto mede a mediana inteira AM?', opcoes: ['15 cm', '10 cm', '20 cm', '7,5 cm'], correta: 0, explicacao: 'AG = 10 cm ⇒ AM = 10 + 5 = 15 cm.' },
+      { enunciado: 'Em um triângulo ABC, as partes de uma mediana divididas pelo baricentro G medem <strong>AG = 3x + 2</strong> e <strong>GM = x + 3</strong>. Quanto mede a mediana inteira <strong>AM</strong>?', opcoes: ['21', '14', '7', '18'], correta: 0, explicacao: 'AG = 2 · GM ⇒ 3x + 2 = 2(x + 3) ⇒ x = 4. Assim, AG = 14, GM = 7 e AM = 14 + 7 = 21.' },
+      { enunciado: 'Em um triângulo retângulo de catetos <strong>6 cm</strong> e <strong>8 cm</strong> (hipotenusa 10 cm), qual é o raio da circunferência inscrita (distância do incentro a cada lado)?', opcoes: ['3 cm', '2 cm', '4 cm', '5 cm'], correta: 1, explicacao: 'Área = (6 · 8) ÷ 2 = 24 cm² e semiperímetro p = (6 + 8 + 10) ÷ 2 = 12 cm. Logo, r = Área ÷ p = 24 ÷ 12 = 2 cm.' },
+      { enunciado: 'Num triângulo ABC, as medianas AM e BN cruzam-se no baricentro G. Se <strong>AG = 12 cm</strong> e <strong>GN = 5 cm</strong>, qual é a soma <strong>AM + BN</strong>?', opcoes: ['17 cm', '27 cm', '33 cm', '34 cm'], correta: 2, explicacao: 'GM = 12 ÷ 2 = 6 cm ⇒ AM = 18 cm. BG = 2 · 5 = 10 cm ⇒ BN = 15 cm. Portanto, AM + BN = 18 + 15 = 33 cm.' }
     ]
   };
   function iniciar() {

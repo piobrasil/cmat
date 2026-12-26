@@ -13,16 +13,21 @@
       { enunciado: 'Na expressão <strong>a<sub>n</sub> = 3n + 1</strong>, qual é o valor do 5º termo (n = 5)?', opcoes: ['16', '15', '18', '13'], correta: 0, explicacao: '3 · 5 + 1 = 15 + 1 = 16.' },
       { enunciado: 'Qual expressão representa o <strong>dobro de um número n</strong>?', opcoes: ['2n', 'n + 2', 'n²', 'n/2'], correta: 0, explicacao: 'Dobro significa multiplicar por 2: 2n.' },
       { enunciado: 'Qual é o próximo termo da sequência <strong>4, 7, 10, 13, ...</strong>?', opcoes: ['16', '15', '17', '18'], correta: 0, explicacao: 'A sequência cresce de 3 em 3: 13 + 3 = 16.' },
-      { enunciado: 'Qual expressão gera sempre números <strong>ímpares</strong> (n ≥ 1)?', opcoes: ['2n − 1', '2n', '2n + 2', '4n'], correta: 0, explicacao: 'Para n = 1, 2, 3...: 1, 3, 5, 7...' }
+      { enunciado: 'Qual expressão gera sempre números <strong>ímpares</strong> (n ≥ 1)?', opcoes: ['2n − 1', '2n', '2n + 2', '4n'], correta: 0, explicacao: 'Para n = 1, 2, 3...: 1, 3, 5, 7...' },
+      { enunciado: 'Qual expressão representa o <strong>triplo de um número n, diminuído de 4</strong>?', opcoes: ['3(n − 4)', '3n − 4', '4 − 3n', 'n³ − 4'], correta: 1, explicacao: 'O triplo de n é 3n; diminuído de 4 resulta em 3n − 4.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a lei de formação da sequência <strong>5, 9, 13, 17, ...</strong>?', opcoes: ['4n + 1', '4n + 5', '5n + 4', '3n + 2'], correta: 0, explicacao: 'Cresce de 4 em 4 e para n = 1 temos 4·1 + 1 = 5.' },
       { enunciado: 'Em uma fileira de quadrados de palitos (P = 3n + 1), quantos palitos são necessários para <strong>12 quadrados</strong>?', opcoes: ['37', '36', '48', '34'], correta: 0, explicacao: 'P(12) = 3 · 12 + 1 = 37 palitos.' },
-      { enunciado: 'Se a<sub>n</sub> = 5n − 2, qual é a posição <strong>n</strong> do termo igual a <strong>38</strong>?', opcoes: ['n = 8', 'n = 7', 'n = 9', 'n = 10'], correta: 0, explicacao: '5n − 2 = 38 ⇒ 5n = 40 ⇒ n = 8.' }
+      { enunciado: 'Se a<sub>n</sub> = 5n − 2, qual é a posição <strong>n</strong> do termo igual a <strong>38</strong>?', opcoes: ['n = 8', 'n = 7', 'n = 9', 'n = 10'], correta: 0, explicacao: '5n − 2 = 38 ⇒ 5n = 40 ⇒ n = 8.' },
+      { enunciado: 'Na sequência <strong>2, 6, 10, 14, ...</strong>, qual é o valor do <strong>15º termo</strong>?', opcoes: ['54', '56', '58', '62'], correta: 2, explicacao: 'A razão é +4 e para n = 1 temos 4 · 1 − 2 = 2 ⇒ a<sub>n</sub> = 4n − 2. Para n = 15: 4 · 15 − 2 = 58.' },
+      { enunciado: 'Um táxi cobra taxa fixa de <strong>R$ 6,00</strong> mais <strong>R$ 3,00</strong> por quilômetro rodado (d). Qual fórmula expressa o valor total <strong>C</strong>?', opcoes: ['C = 6 + 3d', 'C = 3 + 6d', 'C = 9d', 'C = 6d − 3'], correta: 0, explicacao: 'O valor fixo é 6 e a parte variável é 3 · d, totalizando C = 6 + 3d.' }
     ],
     nivel3: [
       { enunciado: 'Na sequência <strong>20, 17, 14, 11, ...</strong>, qual é o termo geral a<sub>n</sub>?', opcoes: ['23 − 3n', '20 − 3n', '3n − 20', '17 − 3n'], correta: 0, explicacao: 'Para n = 1: 23 − 3(1) = 20; decresce 3 a cada passo.' },
-      { enunciado: 'Uma sequência de triângulos ligados usa 3, 5, 7, 9, ... palitos. Quantos palitos formam <strong>30 triângulos</strong>?', opcoes: ['61', '60', '63', '90'], correta: 0, explicacao: 'P(n) = 2n + 1 ⇒ P(30) = 61 palitos.' }
+      { enunciado: 'Uma sequência de triângulos ligados usa 3, 5, 7, 9, ... palitos. Quantos palitos formam <strong>30 triângulos</strong>?', opcoes: ['61', '60', '63', '90'], correta: 0, explicacao: 'P(n) = 2n + 1 ⇒ P(30) = 61 palitos.' },
+      { enunciado: 'Na sequência <strong>a<sub>n</sub> = 4n + 3</strong>, qual é a <strong>diferença</strong> entre o 20º termo e o 12º termo?', opcoes: ['28', '32', '35', '36'], correta: 1, explicacao: 'a<sub>20</sub> − a<sub>12</sub> = (4 · 20 + 3) − (4 · 12 + 3) = 83 − 51 = 32 (ou 8 · 4 = 32).' },
+      { enunciado: 'Observe a sequência <strong>2, 5, 10, 17, 26, ...</strong>. Qual é o termo geral <strong>a<sub>n</sub></strong> (para n = 1, 2, 3, ...)?', opcoes: ['2n + 1', '3n − 1', 'n² + 1', 'n² + n'], correta: 2, explicacao: 'Comparando com os quadrados perfeitos (1, 4, 9, 16, 25), cada termo tem 1 unidade a mais: a<sub>n</sub> = n² + 1.' }
     ]
   };
 

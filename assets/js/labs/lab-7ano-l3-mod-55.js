@@ -13,17 +13,21 @@
       { enunciado: 'Calcule <strong>3,45 + 1,8</strong>:', opcoes: ['5,25', '3,63', '4,25', '5,15'], correta: 0, explicacao: 'Alinhando as vírgulas: 3,45 + 1,80 = 5,25.' },
       { enunciado: 'Calcule <strong>7,2 − 2,65</strong>:', opcoes: ['4,55', '4,65', '5,45', '5,55'], correta: 0, explicacao: '7,20 − 2,65 = 4,55.' },
       { enunciado: 'Quanto vale <strong>1,2 · 0,4</strong>?', opcoes: ['0,48', '4,8', '0,048', '1,6'], correta: 0, explicacao: '12 · 4 = 48 com 1 + 1 = 2 casas decimais ⇒ 0,48.' },
-      { enunciado: 'Calcule <strong>3,6 ÷ 0,9</strong>:', opcoes: ['4', '0,4', '40', '0,04'], correta: 0, explicacao: 'Igualando casas: 36 ÷ 9 = 4.' }
+      { enunciado: 'Calcule <strong>3,6 ÷ 0,9</strong>:', opcoes: ['4', '0,4', '40', '0,04'], correta: 0, explicacao: 'Igualando casas: 36 ÷ 9 = 4.' },
+      { enunciado: 'Cada metro de fita custa <strong>R$ 3,40</strong>. Quanto custam <strong>2,5 metros</strong>?', opcoes: ['R$ 8,50', 'R$ 7,50', 'R$ 8,00', 'R$ 6,80'], correta: 0, explicacao: '3,40 · 2,5 = R$ 8,50.' }
     ],
     nivel2: [
       { enunciado: 'Quanto vale <strong>0,25 · 100</strong>?', opcoes: ['25', '2,5', '250', '0,0025'], correta: 0, explicacao: 'Multiplicar por 100 desloca a vírgula 2 casas para a direita: 25.' },
       { enunciado: 'Um produto custa <strong>R$ 18,75</strong>. Pagando com uma nota de <strong>R$ 50,00</strong>, qual é o troco?', opcoes: ['R$ 31,25', 'R$ 32,25', 'R$ 31,75', 'R$ 32,75'], correta: 0, explicacao: '50,00 − 18,75 = 31,25.' },
       { enunciado: 'Calcule <strong>4,8 ÷ 0,12</strong>:', opcoes: ['40', '4', '0,4', '400'], correta: 0, explicacao: '4,80 ÷ 0,12 = 480 ÷ 12 = 40.' },
-      { enunciado: 'Qual é o valor de <strong>(−1,5) · (−0,6)</strong>?', opcoes: ['+0,9', '−0,9', '+9,0', '−0,09'], correta: 0, explicacao: '15 · 6 = 90 com 2 casas decimais ⇒ +0,90 = +0,9.' }
+      { enunciado: 'Qual é o valor de <strong>(−1,5) · (−0,6)</strong>?', opcoes: ['+0,9', '−0,9', '+9,0', '−0,09'], correta: 0, explicacao: '15 · 6 = 90 com 2 casas decimais ⇒ +0,90 = +0,9.' },
+      { enunciado: 'Um garrafão de <strong>5,4 L</strong> de suco será dividido igualmente em copos de <strong>0,3 L</strong>. Quantos copos cheios serão obtidos?', opcoes: ['18 copos', '16 copos', '15 copos', '20 copos'], correta: 0, explicacao: '5,4 ÷ 0,3 = 54 ÷ 3 = 18 copos.' }
     ],
     nivel3: [
       { enunciado: 'Calcule a expressão <strong>5,2 − 1,5 · 2,4</strong>:', opcoes: ['1,6', '8,88', '2,6', '3,6'], correta: 0, explicacao: 'Primeiro a multiplicação: 1,5 · 2,4 = 3,6. Depois 5,2 − 3,6 = 1,6.' },
-      { enunciado: 'Um carro percorre <strong>12,5 km</strong> com 1 litro de combustível. Quantos litros consome em <strong>150 km</strong>?', opcoes: ['12 litros', '10 litros', '15 litros', '12,5 litros'], correta: 0, explicacao: '150 ÷ 12,5 = 1500 ÷ 125 = 12 litros.' }
+      { enunciado: 'Um carro percorre <strong>12,5 km</strong> com 1 litro de combustível. Quantos litros consome em <strong>150 km</strong>?', opcoes: ['12 litros', '10 litros', '15 litros', '12,5 litros'], correta: 0, explicacao: '150 ÷ 12,5 = 1500 ÷ 125 = 12 litros.' },
+      { enunciado: 'Um pacote com <strong>1,2 kg</strong> de café custa <strong>R$ 28,80</strong>. Qual é o preço de <strong>0,75 kg</strong> desse mesmo café?', opcoes: ['R$ 18,00', 'R$ 21,60', 'R$ 24,00', 'R$ 16,50'], correta: 0, explicacao: 'Preço por kg: 28,80 ÷ 1,2 = R$ 24,00. Para 0,75 kg: 24,00 · 0,75 = R$ 18,00.' },
+      { enunciado: 'Quatro amigos dividiram igualmente uma conta de <strong>R$ 114,60</strong> após adicionar <strong>R$ 15,00</strong> de entrega ao pedido de <strong>R$ 99,60</strong>. Quanto pagou cada um?', opcoes: ['R$ 28,65', 'R$ 24,90', 'R$ 28,15', 'R$ 29,65'], correta: 0, explicacao: '99,60 + 15,00 = 114,60; dividindo por 4: 114,60 ÷ 4 = R$ 28,65.' }
     ]
   };
 

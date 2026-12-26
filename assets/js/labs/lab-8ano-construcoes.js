@@ -66,6 +66,12 @@
         opcoes: ['Ser equidistante de A e de B (PA = PB)', 'Estar sempre mais próximo de A', 'Formar ângulo de 45° com AB', 'Pertencer ao próprio segmento AB'],
         correta: 0,
         explicacao: 'A mediatriz é o lugar geométrico dos pontos equidistantes das extremidades do segmento.'
+      },
+      {
+        enunciado: 'Duas retas concorrentes formam um ângulo agudo de <strong>65°</strong>. Quanto mede cada um dos ângulos obtusos formados?',
+        opcoes: ['25°', '65°', '115°', '125°'],
+        correta: 2,
+        explicacao: 'O ângulo obtuso é suplementar ao agudo: 180° − 65° = 115°.'
       }
     ],
     nivel3: [
@@ -86,6 +92,12 @@
         opcoes: ['22,5°', '30°', '45°', '15°'],
         correta: 0,
         explicacao: '90° ÷ 2 = 45° e 45° ÷ 2 = 22,5°.'
+      },
+      {
+        enunciado: 'Um ponto P pertence à mediatriz de um segmento AB. Se <strong>PA = 4x − 3</strong> e <strong>PB = 2x + 9</strong>, qual é a medida de <strong>PB</strong>?',
+        opcoes: ['6', '18', '21', '24'],
+        correta: 2,
+        explicacao: 'Como PA = PB: 4x − 3 = 2x + 9 ⇒ 2x = 12 ⇒ x = 6. Logo, PB = 2 · 6 + 9 = 21.'
       }
     ]
   };

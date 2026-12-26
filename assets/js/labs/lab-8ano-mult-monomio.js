@@ -34,6 +34,12 @@
         opcoes: ['Distributiva', 'Elemento neutro', 'Cancelamento', 'Associativa da adição'],
         correta: 0,
         explicacao: 'Multiplicamos o monômio por cada termo do polinômio (propriedade distributiva).'
+      },
+      {
+        enunciado: 'Calcule o produto <strong>5x · (x − 3)</strong>:',
+        opcoes: ['5x² − 3', '5x² − 15x', '5x − 15', '5x² + 15x'],
+        correta: 1,
+        explicacao: '5x · x = 5x² e 5x · (−3) = −15x ⇒ 5x² − 15x.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['−6x²y + 3xy²', '−6xy + 3xy', '−6x²y − 3xy²', '6x²y − 3xy²'],
         correta: 0,
         explicacao: '(−3xy)(2x) = −6x²y e (−3xy)(−y) = +3xy².'
+      },
+      {
+        enunciado: 'Calcule <strong>−2a²b · (3a − 4b + 1)</strong>:',
+        opcoes: ['−6a³b − 8a²b² − 2a²b', '−6a³b + 8a²b² + 2a²b', '−6a³b + 8a²b² − 2a²b', '6a³b − 8a²b² − 2a²b'],
+        correta: 2,
+        explicacao: '(−2a²b)(3a) = −6a³b, (−2a²b)(−4b) = +8a²b² e (−2a²b)(1) = −2a²b.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['5x²', '5x', '5x³', '10x²'],
         correta: 0,
         explicacao: '5x² · x = 5x³ e 5x² · 2 = 10x².'
+      },
+      {
+        enunciado: 'Reduza e calcule o valor numérico de <strong>2x(x + 4) − x(2x − 3)</strong> para <strong>x = −2</strong>:',
+        opcoes: ['−10', '22', '−22', '10'],
+        correta: 2,
+        explicacao: '(2x² + 8x) − (2x² − 3x) = 11x. Substituindo x = −2: 11 · (−2) = −22.'
+      },
+      {
+        enunciado: 'O volume de um bloco retangular com largura <strong>2x</strong>, comprimento <strong>3x</strong> e altura <strong>(x + 5)</strong> é:',
+        opcoes: ['6x³ + 5', '5x³ + 30x²', '6x² + 30x', '6x³ + 30x²'],
+        correta: 3,
+        explicacao: 'V = 2x · 3x · (x + 5) = 6x²(x + 5) = 6x³ + 30x².'
       }
     ]
   };

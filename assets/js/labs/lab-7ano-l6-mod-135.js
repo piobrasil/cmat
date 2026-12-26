@@ -18,17 +18,21 @@
       { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: [f(1, 2) + ' (50%)', f(1, 3), f(1, 6), f(2, 3)], correta: 0, explicacao: '3 faces pares {2, 4, 6} em 6 possíveis = ' + f(3, 6) + ' = ' + f(1, 2) + ' = 50%.' },
       { enunciado: 'Qual é a <strong>média aritmética</strong> das notas <strong>6, 8 e 10</strong>?', opcoes: ['8', '7', '9', '24'], correta: 0, explicacao: '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.' },
       { enunciado: 'No conjunto <strong>{4, 7, 7, 9, 12}</strong>, qual é a <strong>moda</strong>?', opcoes: ['7', '9', '12', '4'], correta: 0, explicacao: 'Moda é o valor que mais se repete: 7.' },
-      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' }
+      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' },
+      { enunciado: 'Um evento que <strong>com certeza vai ocorrer</strong> em um experimento aleatório tem probabilidade igual a:', opcoes: ['1 (ou 100%)', '0 (ou 0%)', '0,5 (ou 50%)', '10'], correta: 0, explicacao: 'Todo evento certo possui probabilidade igual a 1, isto é, 100%.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto ordenado <strong>{2, 5, 8, 14, 20}</strong>?', opcoes: ['8', '9,8', '14', '5'], correta: 0, explicacao: 'O termo central da lista ordenada de 5 elementos é o 3º: 8.' },
       { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (' + f(3, 10) + ')', '70%', f(3, 7), f(1, 3)], correta: 0, explicacao: '3 favoráveis em 10 totais = ' + f(3, 10) + ' = 30%.' },
       { enunciado: 'Em um gráfico de setores, um setor de <strong>25%</strong> corresponde a qual ângulo central?', opcoes: ['90°', '45°', '180°', '60°'], correta: 0, explicacao: '25% de 360° = 360° ÷ 4 = 90°.' },
-      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' }
+      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' },
+      { enunciado: 'Uma roleta tem <strong>8 setores iguais</strong> numerados de 1 a 8. Qual é a probabilidade de parar em um <strong>múltiplo de 3</strong>?', opcoes: [f(1, 4) + ' (25%)', f(3, 8), f(1, 2) + ' (50%)', f(1, 8)], correta: 0, explicacao: 'Múltiplos de 3 entre 1 e 8: {3, 6} (2 setores) ⇒ ' + f(2, 8) + ' = ' + f(1, 4) + ' = 25%.' }
     ],
     nivel3: [
       { enunciado: 'A média de 4 números é <strong>7</strong>. Adicionando o número <strong>12</strong> ao conjunto, a nova média será:', opcoes: ['8', '9,5', '7,5', '8,5'], correta: 0, explicacao: 'Soma inicial = 4·7 = 28; nova soma = 40; 40 ÷ 5 = 8.' },
-      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' }
+      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' },
+      { enunciado: 'A probabilidade de chover amanhã é de <strong>35%</strong>. Qual é a probabilidade de <strong>não chover</strong> amanhã?', opcoes: ['65%', '35%', '55%', '75%'], correta: 0, explicacao: 'Evento complementar: 100% − 35% = 65%.' },
+      { enunciado: 'Em uma caixa há <strong>4 bolas verdes, 6 amarelas e 10 brancas</strong>. Sorteando uma ao acaso, qual a probabilidade de ela <strong>não ser branca</strong>?', opcoes: ['50%', '40%', '30%', '60%'], correta: 0, explicacao: 'Total = 20 bolas; não brancas = 4 + 6 = 10 ⇒ ' + f(10, 20) + ' = ' + f(1, 2) + ' = 50%.' }
     ]
   };
 

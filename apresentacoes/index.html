@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAT — Central de Apresentações (Alunos e Pais)</title>
+  <title>CMAT — Central de Apresentações</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <style>
@@ -176,6 +176,40 @@
     .deck-card.alunos .btn-abrir {
       background: linear-gradient(135deg, #06b6d4, #2563eb);
     }
+    .section-titulo {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sec);
+      margin-bottom: -14px;
+    }
+    .deck-card.gestao {
+      background: linear-gradient(155deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .deck-card.gestao p { color: #cbd5e1; }
+    .deck-card.gestao .tag {
+      background: rgba(147, 197, 253, 0.16);
+      color: #93c5fd;
+    }
+    .deck-card.gestao .btn-abrir {
+      background: #1e3a8a;
+    }
+    .deck-card.gestao .btn-abrir:hover {
+      background: #1d4ed8;
+    }
+    .deck-card.colegas .tag {
+      background: #f0fdf4;
+      color: #16a34a;
+    }
+    .deck-card.colegas .btn-abrir {
+      background: #15803d;
+    }
+    .deck-card.colegas .btn-abrir:hover {
+      background: #166534;
+    }
     .atalhos {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -225,7 +259,7 @@
     <section class="hero">
       <div>
         <h1>Apresentações de Introdução à CMAT</h1>
-        <p>Dois roteiros interativos 100% offline, de aproximadamente <strong>10 minutos cada</strong>, em tom geral para os <strong>Anos Finais (6º ao 9º Ano)</strong> — com o Prof. Pedro Ivo, o Lobo e os 8 Avatares em cena.</p>
+        <p>Roteiros interativos 100% offline para os <strong>Anos Finais (6º ao 9º Ano)</strong> — cobrindo alunos, primeiro acesso, famílias, colegas professores e coordenação/direção.</p>
       </div>
       <div class="hero-chars">
         <img src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo" />
@@ -233,6 +267,7 @@
       </div>
     </section>
 
+    <h2 class="section-titulo">Para Alunos &amp; Famílias</h2>
     <section class="cards">
       <article class="deck-card alunos">
         <div>
@@ -259,6 +294,27 @@
           <p>Tom claro, acolhedor e pedagógico: livro físico no centro, demonstração ao vivo de Laboratório + Estudo Guiado, ciclo de tarefas com Top 3 e Diário de Tarefas, Arena Kahoot! progressiva, privacidade total com Codinomes Seguros e parceria família–escola.</p>
         </div>
         <a class="btn-abrir" href="pitch-pais.html">Abrir Apresentação dos Pais →</a>
+      </article>
+    </section>
+
+    <h2 class="section-titulo">Para Equipe &amp; Gestão</h2>
+    <section class="cards">
+      <article class="deck-card colegas">
+        <div>
+          <span class="tag">~12 min • 10 slides • Tela cheia limpa</span>
+          <h2>Colegas Professores &amp; Colaboradores</h2>
+          <p>Conversa aberta e leve sobre dores reais de sala, exemplo ao vivo antes × depois, 3 modos de uso, arquitetura desacoplável para outras áreas, transparência sobre IA + curadoria docente e 3 níveis de porta aberta sem pressão.</p>
+        </div>
+        <a class="btn-abrir" href="pitch-colegas.html">Abrir Pitch para Colegas →</a>
+      </article>
+
+      <article class="deck-card gestao">
+        <div>
+          <span class="tag">~10 min • 12 slides + PDF • Registro</span>
+          <h2>Coordenação &amp; Direção</h2>
+          <p>Visão executiva e imprimível em PDF: aderência ao <strong>MOG COC 2027</strong> e à <strong>Coleção Infinito 2027</strong>, tabela auditada de entregas, custo zero, operação offline, LGPD, governança e 2 apêndices opcionais.</p>
+        </div>
+        <a class="btn-abrir" href="pitch-coordenacao.html">Abrir Registro Executivo →</a>
       </article>
     </section>
 

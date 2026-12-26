@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Desenvolva <strong>(x + 8)(x − 8)</strong>:', opcoes: ['x² − 64', 'x² + 64', 'x² − 16x − 64', 'x² − 16'], correta: 0, explicacao: 'x² − 8² = x² − 64.' },
       { enunciado: 'Desenvolva <strong>(3a + 5)(3a − 5)</strong>:', opcoes: ['9a² − 25', '3a² − 25', '9a² + 25', '9a² − 30a − 25'], correta: 0, explicacao: '(3a)² − 5² = 9a² − 25.' },
-      { enunciado: 'Calcule <strong>42 · 38</strong> usando (40 + 2)(40 − 2):', opcoes: ['1596', '1604', '1584', '1598'], correta: 0, explicacao: '1600 − 4 = 1596.' }
+      { enunciado: 'Calcule <strong>42 · 38</strong> usando (40 + 2)(40 − 2):', opcoes: ['1596', '1604', '1584', '1598'], correta: 0, explicacao: '1600 − 4 = 1596.' },
+      { enunciado: 'Desenvolva <strong>(x + 9)(x − 9)</strong>:', opcoes: ['x² − 81', 'x² + 81', 'x² − 18x − 81', 'x² − 18'], correta: 0, explicacao: 'x² − 9² = x² − 81.' },
+      { enunciado: 'Desenvolva <strong>(2y + 3)(2y − 3)</strong>:', opcoes: ['2y² − 9', '4y² − 9', '4y² + 9', '4y² − 6y − 9'], correta: 1, explicacao: '(2y)² − 3² = 4y² − 9.' }
     ],
     nivel2: [
       { enunciado: 'Desenvolva <strong>(4x + 7y)(4x − 7y)</strong>:', opcoes: ['16x² − 49y²', '16x² + 49y²', '4x² − 7y²', '8x² − 14y²'], correta: 0, explicacao: '(4x)² − (7y)² = 16x² − 49y².' },
       { enunciado: 'Calcule <strong>51² − 49²</strong> sem elevar ao quadrado:', opcoes: ['200', '100', '4', '400'], correta: 0, explicacao: '(51 + 49)(51 − 49) = 100 · 2 = 200.' },
-      { enunciado: 'Simplifique <strong>(x + 6)(x − 6) + 36</strong>:', opcoes: ['x²', 'x² + 72', '2x²', '36'], correta: 0, explicacao: 'x² − 36 + 36 = x².' }
+      { enunciado: 'Simplifique <strong>(x + 6)(x − 6) + 36</strong>:', opcoes: ['x²', 'x² + 72', '2x²', '36'], correta: 0, explicacao: 'x² − 36 + 36 = x².' },
+      { enunciado: 'Desenvolva <strong>(5a + 2b)(5a − 2b)</strong>:', opcoes: ['5a² − 2b²', '25a² + 4b²', '25a² − 4b²', '10a² − 4b²'], correta: 2, explicacao: '(5a)² − (2b)² = 25a² − 4b².' },
+      { enunciado: 'Calcule mentalmente <strong>31 · 29</strong> usando o produto da soma pela diferença:', opcoes: ['899', '901', '891', '889'], correta: 0, explicacao: '(30 + 1)(30 − 1) = 30² − 1² = 900 − 1 = 899.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>x² − y² = 45</strong> e <strong>x − y = 5</strong>, qual é o valor de <strong>x + y</strong>?', opcoes: ['9', '40', '50', '15'], correta: 0, explicacao: '(x+y)(x−y) = 45 ⇒ (x+y)·5 = 45 ⇒ x + y = 9.' },
-      { enunciado: 'Desenvolva <strong>(x² + 1)(x² − 1)</strong>:', opcoes: ['x⁴ − 1', 'x⁴ + 1', 'x² − 1', 'x⁴ − 2x² − 1'], correta: 0, explicacao: '(x²)² − 1² = x⁴ − 1.' }
+      { enunciado: 'Desenvolva <strong>(x² + 1)(x² − 1)</strong>:', opcoes: ['x⁴ − 1', 'x⁴ + 1', 'x² − 1', 'x⁴ − 2x² − 1'], correta: 0, explicacao: '(x²)² − 1² = x⁴ − 1.' },
+      { enunciado: 'Se <strong>a² − b² = 72</strong> e <strong>a + b = 12</strong>, qual é o valor de <strong>a − b</strong>?', opcoes: ['5', '6', '8', '9'], correta: 1, explicacao: '(a + b)(a − b) = 72 ⇒ 12 · (a − b) = 72 ⇒ a − b = 6.' },
+      { enunciado: 'Simplifique a expressão <strong>(x + 4)(x − 4) − (x + 2)(x − 2)</strong>:', opcoes: ['−20', '12', '−12', '2x² − 20'], correta: 2, explicacao: '(x² − 16) − (x² − 4) = x² − 16 − x² + 4 = −12.' }
     ]
   };
 

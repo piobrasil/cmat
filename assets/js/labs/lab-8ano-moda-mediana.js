@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Qual é a <strong>moda</strong> de {4, 5, 5, 6, 20}?', opcoes: ['5', '6', '4', '20'], correta: 0, explicacao: '5 é o valor mais frequente.' },
-      { enunciado: 'Qual é a <strong>mediana</strong> de {4, 5, 5, 6, 20}?', opcoes: ['5', '8', '6', '20'], correta: 0, explicacao: 'É o 3º valor do rol ordenado: 5!' }
+      { enunciado: 'Qual é a <strong>mediana</strong> de {4, 5, 5, 6, 20}?', opcoes: ['5', '8', '6', '20'], correta: 0, explicacao: 'É o 3º valor do rol ordenado: 5!' },
+      { enunciado: 'Qual é a <strong>moda</strong> do conjunto {7, 8, 8, 9, 10, 8, 7}?', opcoes: ['7', '8', '9', '10'], correta: 1, explicacao: 'O número 8 aparece 3 vezes, mais do que qualquer outro valor.' },
+      { enunciado: 'Um conjunto de dados que <strong>não possui</strong> valor mais frequente (ex.: {1, 3, 5, 7}) é chamado de:', opcoes: ['Bimodal', 'Multimodal', 'Amodal', 'Simétrico'], correta: 2, explicacao: 'Quando todos os valores têm a mesma frequência, o conjunto é amodal.' },
+      { enunciado: 'Qual é o primeiro passo obrigatório para encontrar a <strong>mediana</strong> de uma lista de números?', opcoes: ['Somar todos os valores', 'Descartar o maior valor', 'Contar quantos números são pares', 'Ordenar os valores em rol crescente ou decrescente'], correta: 3, explicacao: 'A mediana é o termo central dos dados ordenados; sem ordenar, o valor do meio não representa a posição central.' }
     ],
     nivel2: [
-      { enunciado: 'Qual é a mediana de {2, 4, 8, 10} (lista par)?', opcoes: ['6', '4', '8', '5'], correta: 0, explicacao: 'Média dos 2 centrais: (4 + 8) ÷ 2 = 6.' }
+      { enunciado: 'Qual é a mediana de {2, 4, 8, 10} (lista par)?', opcoes: ['6', '4', '8', '5'], correta: 0, explicacao: 'Média dos 2 centrais: (4 + 8) ÷ 2 = 6.' },
+      { enunciado: 'Qual é a <strong>mediana</strong> de {12, 5, 9, 3, 7}?', opcoes: ['9', '7', '5', '7,2'], correta: 1, explicacao: 'Ordenando o rol: {3, 5, 7, 9, 12}. O valor central (3º termo) é 7.' },
+      { enunciado: 'Qual é a <strong>mediana</strong> de {10, 2, 6, 8, 4, 12}?', opcoes: ['6', '8', '7', '6,5'], correta: 2, explicacao: 'Ordenando o rol: {2, 4, 6, 8, 10, 12}. Os dois centrais são 6 e 8 ⇒ (6 + 8) ÷ 2 = 7.' },
+      { enunciado: 'Qual é a <strong>moda</strong> de {3, 4, 4, 5, 6, 6, 7}?', opcoes: ['5', '4 apenas', '6 apenas', '4 e 6 (bimodal)'], correta: 3, explicacao: 'Tanto o 4 quanto o 6 aparecem 2 vezes (maior frequência), logo o conjunto é bimodal.' },
+      { enunciado: 'As notas de um aluno foram {6, 8, 8, 10}. Qual é a diferença entre a média e a mediana?', opcoes: ['1', '0', '2', '0,5'], correta: 1, explicacao: 'Rol: {6, 8, 8, 10}. Mediana = (8 + 8) ÷ 2 = 8; Média = 32 ÷ 4 = 8; diferença = 8 − 8 = 0.' }
     ],
     nivel3: [
-      { enunciado: 'Na lista {4, 5, 5, 6, 50}, por que a mediana (5) representa melhor o grupo que a média (14)?', opcoes: ['Porque 50 é um valor extremo que puxa a média para cima', 'Porque 5 é maior que 14', 'Porque a média está errada', 'Não representa melhor'], correta: 0, explicacao: 'Outliers distorcem a média, mas não deslocam a mediana.' }
+      { enunciado: 'Na lista {4, 5, 5, 6, 50}, por que a mediana (5) representa melhor o grupo que a média (14)?', opcoes: ['Porque 50 é um valor extremo que puxa a média para cima', 'Porque 5 é maior que 14', 'Porque a média está errada', 'Não representa melhor'], correta: 0, explicacao: 'Outliers distorcem a média, mas não deslocam a mediana.' },
+      { enunciado: 'Os salários de 5 funcionários (em R$) são 2 000, 2 000, 2 200, 2 400 e 11 400. A diferença entre a <strong>média</strong> e a <strong>mediana</strong> é:', opcoes: ['R$ 2 000', 'R$ 1 800', 'R$ 1 600', 'R$ 2 200'], correta: 1, explicacao: 'Soma = 20 000 ⇒ Média = 20 000 ÷ 5 = 4 000. Mediana (3º termo) = 2 200. Diferença = 4 000 − 2 200 = R$ 1 800.' },
+      { enunciado: 'Os 6 valores ordenados <strong>{3, 5, 7, x, 13, 15}</strong> têm média igual a <strong>9</strong>. Qual é a <strong>mediana</strong> desse conjunto?', opcoes: ['8', '9', '10', '11'], correta: 1, explicacao: 'Soma = 6 · 9 = 54 ⇒ 43 + x = 54 ⇒ x = 11. Como há 6 termos, a mediana é a média dos dois centrais (7 e 11): (7 + 11) ÷ 2 = 9.' },
+      { enunciado: 'Em um conjunto de <strong>7 notas</strong>, a média foi <strong>7,0</strong>. Retirando-se a menor nota (<strong>4,0</strong>), qual é a nova média das 6 notas restantes?', opcoes: ['7,2', '7,8', '7,5', '8,0'], correta: 2, explicacao: 'Soma inicial = 7 · 7,0 = 49. Retirando 4,0, sobram 45 pontos para 6 notas: 45 ÷ 6 = 7,5.' }
     ]
   };
   function iniciar() {

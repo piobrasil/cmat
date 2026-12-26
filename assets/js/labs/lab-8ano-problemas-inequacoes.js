@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'A expressão <strong>"no máximo R$ 100"</strong> traduz-se por:', opcoes: ['≤ 100', '≥ 100', '< 100', '> 100'], correta: 0, explicacao: 'No máximo significa menor ou igual (≤).' },
-      { enunciado: 'Com R$ 100 e taxa fixa R$ 20, quantos itens de R$ 12 cabem no máximo?', opcoes: ['6 itens', '7 itens', '8 itens', '5 itens'], correta: 0, explicacao: '20 + 12x ≤ 100 ⇒ 12x ≤ 80 ⇒ x ≤ 6,66 ⇒ máx. 6 itens.' }
+      { enunciado: 'Com R$ 100 e taxa fixa R$ 20, quantos itens de R$ 12 cabem no máximo?', opcoes: ['6 itens', '7 itens', '8 itens', '5 itens'], correta: 0, explicacao: '20 + 12x ≤ 100 ⇒ 12x ≤ 80 ⇒ x ≤ 6,66 ⇒ máx. 6 itens.' },
+      { enunciado: 'A expressão <strong>"pelo menos 18 anos"</strong> traduz-se matematicamente por:', opcoes: ['x ≤ 18', 'x < 18', 'x ≥ 18', 'x > 18'], correta: 2, explicacao: '"Pelo menos" significa maior ou igual (≥).' },
+      { enunciado: 'Qual é o <strong>menor número inteiro</strong> que satisfaz a inequação <strong>x > 4</strong>?', opcoes: ['4', '5', '3', '6'], correta: 1, explicacao: 'Como a desigualdade é estrita (>), 4 não serve; o menor inteiro é 5.' },
+      { enunciado: 'Qual é o <strong>maior número inteiro</strong> que satisfaz <strong>2x ≤ 14</strong>?', opcoes: ['6', '8', '5', '7'], correta: 3, explicacao: '2x ≤ 14 ⇒ x ≤ 7 ⇒ o maior inteiro possível é 7.' }
     ],
     nivel2: [
-      { enunciado: 'Para ter lucro, um artesão precisa vender <strong>x > 7,2 peças</strong>. O mínimo inteiro de peças é:', opcoes: ['8 peças', '7 peças', '6 peças', '9 peças'], correta: 0, explicacao: '7 não basta; o primeiro inteiro maior que 7,2 é 8!' }
+      { enunciado: 'Para ter lucro, um artesão precisa vender <strong>x > 7,2 peças</strong>. O mínimo inteiro de peças é:', opcoes: ['8 peças', '7 peças', '6 peças', '9 peças'], correta: 0, explicacao: '7 não basta; o primeiro inteiro maior que 7,2 é 8!' },
+      { enunciado: 'Com <strong>R$ 80</strong>, Clara paga R$ 20 de frete e compra camisetas de <strong>R$ 15</strong> cada. Quantas camisetas ela pode comprar no máximo?', opcoes: ['4 camisetas', '5 camisetas', '3 camisetas', '6 camisetas'], correta: 0, explicacao: '20 + 15x ≤ 80 ⇒ 15x ≤ 60 ⇒ x ≤ 4 camisetas.' },
+      { enunciado: 'Um estacionamento cobra R$ 10 fixos mais R$ 4 por hora. Por quantas horas inteiras, no máximo, um carro fica pagando <strong>até R$ 30</strong>?', opcoes: ['4 horas', '6 horas', '5 horas', '7 horas'], correta: 2, explicacao: '10 + 4x ≤ 30 ⇒ 4x ≤ 20 ⇒ x ≤ 5 horas.' },
+      { enunciado: 'Para superar a meta, a soma de duas notas (8 e x) precisa ser <strong>maior que 15</strong>. Qual é o valor mínimo inteiro de x?', opcoes: ['7', '8', '6', '9'], correta: 1, explicacao: '8 + x > 15 ⇒ x > 7 ⇒ o menor inteiro é 8.' },
+      { enunciado: 'Um triângulo tem lados de <strong>6 cm</strong>, <strong>9 cm</strong> e <strong>x cm</strong>. Para o perímetro ser <strong>menor que 24 cm</strong>, deve-se ter:', opcoes: ['x < 9', 'x ≤ 9', 'x > 9', 'x < 15'], correta: 0, explicacao: '6 + 9 + x < 24 ⇒ 15 + x < 24 ⇒ x < 9.' }
     ],
     nivel3: [
-      { enunciado: 'Plano A: 40 + 2x • Plano B: 20 + 4x. A partir de quantas entregas A fica mais barato que B?', opcoes: ['11 entregas', '10 entregas', '9 entregas', '12 entregas'], correta: 0, explicacao: '40 + 2x < 20 + 4x ⇒ x > 10 ⇒ a partir de 11!' }
+      { enunciado: 'Plano A: 40 + 2x • Plano B: 20 + 4x. A partir de quantas entregas A fica mais barato que B?', opcoes: ['11 entregas', '10 entregas', '9 entregas', '12 entregas'], correta: 0, explicacao: '40 + 2x < 20 + 4x ⇒ x > 10 ⇒ a partir de 11!' },
+      { enunciado: 'Resolva a inequação <strong>15 − 3x < 3</strong>. O menor valor inteiro de x que satisfaz essa condição é:', opcoes: ['4', '5', '3', '6'], correta: 1, explicacao: '−3x < −12 ⇒ multiplicando por −1 e invertendo o sinal: x > 4 ⇒ menor inteiro é 5.' },
+      { enunciado: 'A operadora X cobra <strong>R$ 50</strong> fixos mais <strong>R$ 2</strong> por gigabyte extra. A operadora Y cobra <strong>R$ 26</strong> fixos mais <strong>R$ 5</strong> por gigabyte extra. A partir de quantos gigabytes extras a operadora X é <strong>mais barata</strong> que a Y?', opcoes: ['8 GB extras', '9 GB extras', '7 GB extras', '10 GB extras'], correta: 1, explicacao: '50 + 2x < 26 + 5x ⇒ 24 < 3x ⇒ x > 8 ⇒ a partir de 9 GB extras.' },
+      { enunciado: 'Um número inteiro <strong>n</strong> é tal que seu triplo menos 7 é <strong>maior que 14</strong> e seu dobro mais 3 é <strong>menor ou igual a 21</strong>. Quantos valores inteiros n pode assumir?', opcoes: ['1 valor', '2 valores', '3 valores', '4 valores'], correta: 1, explicacao: '3n − 7 > 14 ⇒ 3n > 21 ⇒ n > 7. E 2n + 3 ≤ 21 ⇒ 2n ≤ 18 ⇒ n ≤ 9. Logo n ∈ {8, 9}: 2 valores inteiros.' }
     ]
   };
   function iniciar() {

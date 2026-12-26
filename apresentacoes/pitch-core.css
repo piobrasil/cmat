@@ -1126,6 +1126,111 @@ body.slide-dark .pitch-dot.ativa {
   z-index: 90;
 }
 
+/* ==================== MODO TELA CHEIA ==================== */
+/* Em TODOS os decks: remove ← Anterior, dots, contador (1 / N) e Próximo → da barra inferior */
+body.em-tela-cheia .pitch-nav-controles,
+:fullscreen .pitch-nav-controles {
+  display: none !important;
+}
+
+body.em-tela-cheia .pitch-footer,
+:fullscreen .pitch-footer {
+  justify-content: center;
+  height: 36px;
+}
+
+body.em-tela-cheia .pitch-deck,
+:fullscreen .pitch-deck {
+  bottom: 36px;
+}
+
+/* Nos decks com .modo-palco-limpo: esconde também barra superior, progresso e rodapé em tela cheia */
+body.modo-palco-limpo.em-tela-cheia .pitch-topbar,
+body.modo-palco-limpo.em-tela-cheia .pitch-progress-bar,
+body.modo-palco-limpo.em-tela-cheia .pitch-footer,
+:fullscreen body.modo-palco-limpo .pitch-topbar,
+:fullscreen body.modo-palco-limpo .pitch-progress-bar,
+:fullscreen body.modo-palco-limpo .pitch-footer {
+  display: none !important;
+}
+
+body.modo-palco-limpo.em-tela-cheia .pitch-deck,
+:fullscreen body.modo-palco-limpo .pitch-deck {
+  top: 0;
+  bottom: 0;
+}
+
+body.modo-palco-limpo.em-tela-cheia .slide,
+:fullscreen body.modo-palco-limpo .slide {
+  padding: 36px 56px;
+}
+
+.palco-assinatura-fs {
+  display: none;
+  position: fixed;
+  right: 22px;
+  bottom: 14px;
+  z-index: 40;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(15, 23, 42, 0.36);
+  pointer-events: none;
+  user-select: none;
+}
+
+body.slide-dark .palco-assinatura-fs {
+  color: rgba(248, 250, 252, 0.34);
+}
+
+body.modo-palco-limpo.em-tela-cheia .palco-assinatura-fs {
+  display: block;
+}
+
+/* ==================== IMPRESSÃO / REGISTRO EM PDF ==================== */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.modo-imprimivel .pitch-topbar,
+  body.modo-imprimivel .pitch-progress-bar,
+  body.modo-imprimivel .pitch-footer,
+  body.modo-imprimivel .roteiro-drawer,
+  body.modo-imprimivel .lab-overlay,
+  body.modo-imprimivel #pitch-confetti-canvas,
+  body.modo-imprimivel .palco-assinatura-fs {
+    display: none !important;
+  }
+  body.modo-imprimivel .pitch-deck {
+    position: static !important;
+    overflow: visible !important;
+  }
+  body.modo-imprimivel .slide {
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    overflow: visible !important;
+    page-break-after: always;
+    break-after: page;
+    min-height: 185mm;
+    padding: 18px 24px !important;
+    border-bottom: none;
+  }
+  body.modo-imprimivel .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
 /* ==================== RESPONSIVO ==================== */
 @media (max-width: 960px) {
   .slide { padding: 18px 20px; }

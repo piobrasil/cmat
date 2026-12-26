@@ -34,6 +34,12 @@
         opcoes: ['5 cm', '2,5 cm', '10 cm', '15 cm'],
         correta: 0,
         explicacao: 'Como os três lados são congruentes (5 cm), os dois arcos centrados em A e B têm raio igual a 5 cm.'
+      },
+      {
+        enunciado: 'Qual conjunto de medidas abaixo <strong>permite</strong> construir um triângulo?',
+        opcoes: ['2 cm, 3 cm e 5 cm', '3 cm, 4 cm e 6 cm', '2 cm, 4 cm e 7 cm', '1 cm, 5 cm e 8 cm'],
+        correta: 1,
+        explicacao: 'Pela condição de existência, a soma dos dois lados menores deve superar o maior: 3 + 4 = 7 > 6.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['Pela sua rigidez geométrica (lados fixos impedem deformação)', 'Por ser o polígono com mais lados', 'Por ter sempre ângulos de 90°', 'Por ter área sempre inteira'],
         correta: 0,
         explicacao: 'A unicidade do caso LLL garante que um triângulo com lados fixos não pode ser deformado sem quebrar.'
+      },
+      {
+        enunciado: 'Na construção de um triângulo pelo caso <strong>LAL</strong> com AB = 6 cm, AC = 5 cm e Â = 60°, após traçar AB = 6 cm devemos:',
+        opcoes: ['Traçar a mediatriz de AB e marcar 5 cm', 'Construir 60° em B e marcar 6 cm', 'Construir 60° em A e marcar C a 5 cm sobre essa semirreta', 'Cruzar dois arcos de 6 cm'],
+        correta: 2,
+        explicacao: 'Marcando o ângulo Â = 60° na extremidade A e medindo AC = 5 cm sobre seu lado, obtemos o vértice C.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['Não se cruzam (2 + 3 < 6)', 'Cruzam-se em dois pontos', 'Formam um triângulo retângulo', 'São tangentes no ponto médio'],
         correta: 0,
         explicacao: 'Como 2 + 3 = 5 < 6, os arcos não alcançam um ao outro.'
+      },
+      {
+        enunciado: 'Para construir um triângulo isósceles de base <strong>BC = 8 cm</strong> e altura <strong>3 cm</strong>, traçamos a mediatriz de BC (ponto médio M) e marcamos A a 3 cm de M. Quanto medem <strong>AB</strong> e <strong>AC</strong>?',
+        opcoes: ['4 cm', '5 cm', '6 cm', '7 cm'],
+        correta: 1,
+        explicacao: 'Como BM = 4 cm e AM = 3 cm formam um ângulo reto em M, temos AB = AC = √(4² + 3²) = √25 = 5 cm.'
+      },
+      {
+        enunciado: 'Dois lados de um triângulo medem <strong>7 cm</strong> e <strong>11 cm</strong>. Sendo o terceiro lado um número <strong>inteiro</strong>, quais são o menor e o maior valor possíveis para ele?',
+        opcoes: ['4 cm e 18 cm', '5 cm e 18 cm', '5 cm e 17 cm', '6 cm e 16 cm'],
+        correta: 2,
+        explicacao: 'Pela desigualdade triangular: 11 − 7 < x < 11 + 7 ⇒ 4 < x < 18. Para x inteiro: mínimo 5 cm e máximo 17 cm.'
       }
     ]
   };

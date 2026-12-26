@@ -34,6 +34,12 @@
         opcoes: ['x² − 6x + 5', 'x² − 6x − 5', 'x² + 6x + 5', 'x² − 4x + 5'],
         correta: 0,
         explicacao: 'x² − x − 5x + 5 = x² − 6x + 5.'
+      },
+      {
+        enunciado: 'Desenvolva o produto <strong>(x − 3)(x + 6)</strong>:',
+        opcoes: ['x² − 3x − 18', 'x² + 3x − 18', 'x² + 9x − 18', 'x² − 18'],
+        correta: 1,
+        explicacao: 'x² + 6x − 3x − 18 = x² + 3x − 18.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['5º grau', '6º grau', '3º grau', '1º grau'],
         correta: 0,
         explicacao: 'x² · x³ = x⁵ ⇒ o grau do produto é a soma dos graus (2 + 3 = 5).'
+      },
+      {
+        enunciado: 'Calcule o produto <strong>(3x − 2)(2x − 5)</strong>:',
+        opcoes: ['6x² − 11x + 10', '6x² − 19x − 10', '6x² − 19x + 10', '5x² − 19x + 10'],
+        correta: 2,
+        explicacao: '6x² − 15x − 4x + 10 = 6x² − 19x + 10.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['−1', '+1', '+17', '−17'],
         correta: 0,
         explicacao: 'Termos em x: (2x)(4) + (−3)(3x) = 8x − 9x = −1x.'
+      },
+      {
+        enunciado: 'Simplifique a expressão <strong>(x + 3)(x − 2) − (x + 1)(x − 4)</strong>:',
+        opcoes: ['−2x − 10', '4x − 10', '2x − 2', '4x − 2'],
+        correta: 3,
+        explicacao: '(x² + x − 6) − (x² − 3x − 4) = x² + x − 6 − x² + 3x + 4 = 4x − 2.'
+      },
+      {
+        enunciado: 'No desenvolvimento de <strong>(x − 3)(x² + 3x + 9)</strong>, o resultado reduzido é:',
+        opcoes: ['x³ + 27', 'x³ − 27', 'x³ − 6x² − 27', 'x³ − 18x − 27'],
+        correta: 1,
+        explicacao: 'x³ + 3x² + 9x − 3x² − 9x − 27 = x³ − 27 (os termos intermediários se cancelam!).'
       }
     ]
   };

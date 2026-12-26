@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Com R = 6, r = 3 e distância d = 9 (d = R + r), as circunferências são:', opcoes: ['Tangentes externas', 'Secantes', 'Externas', 'Tangentes internas'], correta: 0, explicacao: 'd = R + r ⇒ tangentes externas (1 ponto).' },
-      { enunciado: 'Quando <strong>d = 0</strong> (mesmo centro), elas são:', opcoes: ['Concêntricas', 'Secantes', 'Externas', 'Tangentes'], correta: 0, explicacao: 'Mesmo centro = concêntricas!' }
+      { enunciado: 'Quando <strong>d = 0</strong> (mesmo centro), elas são:', opcoes: ['Concêntricas', 'Secantes', 'Externas', 'Tangentes'], correta: 0, explicacao: 'Mesmo centro = concêntricas!' },
+      { enunciado: 'Com R = 7, r = 4 e distância d = 15 (d > R + r), as circunferências são:', opcoes: ['Secantes', 'Externas', 'Tangentes externas', 'Concêntricas'], correta: 1, explicacao: 'R + r = 7 + 4 = 11. Como d = 15 > 11, não têm pontos em comum (externas).' },
+      { enunciado: 'Com R = 9, r = 4 e distância d = 3 (0 < d < R − r), as circunferências são:', opcoes: ['Tangentes internas', 'Secantes', 'Internas', 'Externas'], correta: 2, explicacao: 'R − r = 9 − 4 = 5. Como 0 < 3 < 5, uma está totalmente dentro da outra (internas).' },
+      { enunciado: 'Duas circunferências <strong>secantes</strong> possuem quantos pontos em comum?', opcoes: ['0 pontos', '1 ponto', 'Infinitos pontos', '2 pontos'], correta: 3, explicacao: 'Circunferências secantes se cruzam em exatamente 2 pontos distintos.' }
     ],
     nivel2: [
-      { enunciado: 'Com R = 8, r = 5 e d = 10, a posição relativa é:', opcoes: ['Secantes (2 pontos)', 'Externas', 'Internas', 'Tangentes'], correta: 0, explicacao: 'R − r = 3 < 10 < 13 = R + r ⇒ secantes.' }
+      { enunciado: 'Com R = 8, r = 5 e d = 10, a posição relativa é:', opcoes: ['Secantes (2 pontos)', 'Externas', 'Internas', 'Tangentes'], correta: 0, explicacao: 'R − r = 3 < 10 < 13 = R + r ⇒ secantes.' },
+      { enunciado: 'Com R = 10 cm, r = 6 cm e d = 16 cm, as circunferências são:', opcoes: ['Secantes', 'Tangentes externas', 'Externas', 'Tangentes internas'], correta: 1, explicacao: 'R + r = 10 + 6 = 16 = d ⇒ tangentes externas (1 ponto em comum).' },
+      { enunciado: 'Duas circunferências de raios <strong>5 cm</strong> e <strong>2 cm</strong> têm distância entre os centros igual a <strong>3 cm</strong>. Elas são:', opcoes: ['Externas', 'Secantes', 'Tangentes internas', 'Concêntricas'], correta: 2, explicacao: 'R − r = 5 − 2 = 3 = d ⇒ tangentes internas (1 ponto em comum).' },
+      { enunciado: 'Para que duas circunferências de raios <strong>7 cm</strong> e <strong>4 cm</strong> sejam secantes, a distância d entre os centros deve satisfazer:', opcoes: ['d = 11 cm', 'd > 11 cm', 'd < 3 cm', '3 cm < d < 11 cm'], correta: 3, explicacao: 'Secantes exigem R − r < d < R + r ⇒ 7 − 4 < d < 7 + 4 ⇒ 3 cm < d < 11 cm.' },
+      { enunciado: 'Duas circunferências são tangentes externas e têm raios <strong>8 cm</strong> e <strong>5 cm</strong>. Qual é a distância entre seus centros?', opcoes: ['3 cm', '13 cm', '6,5 cm', '40 cm'], correta: 1, explicacao: 'Em circunferências tangentes externas, d = R + r = 8 + 5 = 13 cm.' }
     ],
     nivel3: [
-      { enunciado: 'Com R = 6, r = 3 e d = 3 (d = R − r), as circunferências são:', opcoes: ['Tangentes internas', 'Tangentes externas', 'Secantes', 'Concêntricas'], correta: 0, explicacao: 'd = R − r ⇒ tangentes internas.' }
+      { enunciado: 'Com R = 6, r = 3 e d = 3 (d = R − r), as circunferências são:', opcoes: ['Tangentes internas', 'Tangentes externas', 'Secantes', 'Concêntricas'], correta: 0, explicacao: 'd = R − r ⇒ tangentes internas.' },
+      { enunciado: 'Duas circunferências de raios <strong>12 cm</strong> e <strong>r</strong> (com r < 12 cm) são tangentes internas e a distância entre seus centros é <strong>7 cm</strong>. Qual é o valor de r?', opcoes: ['19 cm', '6 cm', '5 cm', '8 cm'], correta: 2, explicacao: 'Para tangentes internas, d = R − r ⇒ 7 = 12 − r ⇒ r = 12 − 7 = 5 cm.' },
+      { enunciado: 'Duas circunferências são <strong>concêntricas</strong> e possuem raios <strong>10 cm</strong> e <strong>6 cm</strong>. Qual é a largura da coroa circular formada entre elas?', opcoes: ['16 cm', '8 cm', '4 cm', '5 cm'], correta: 2, explicacao: 'Em circunferências concêntricas (d = 0), a largura da coroa circular é R − r = 10 − 6 = 4 cm.' },
+      { enunciado: 'Duas circunferências tangentes externas têm centros separados por <strong>18 cm</strong>. Se o raio da maior é o <strong>dobro</strong> do raio da menor, quanto mede o raio da maior?', opcoes: ['6 cm', '9 cm', '15 cm', '12 cm'], correta: 3, explicacao: 'd = R + r = 18 com R = 2r ⇒ 2r + r = 18 ⇒ 3r = 18 ⇒ r = 6 cm e R = 2 · 6 = 12 cm.' }
     ]
   };
   function iniciar() {

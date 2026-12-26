@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT 2027 — Registro Executivo para Coordenação &amp; Direção</title>
+  <link rel="stylesheet" href="pitch-core.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <style>
+    /* Estética executiva, sóbria e editorial — adequada a registro institucional e impressão */
+    .slide.tema-executivo {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .slide.tema-exec-capa {
+      background: linear-gradient(145deg, #0f172a 0%, #172554 62%, #1e293b 100%);
+      color: #f8fafc;
+    }
+
+    .slide.tema-exec-capa .kicker {
+      color: #93c5fd;
+      background: rgba(147, 197, 253, 0.12);
+      border-color: rgba(147, 197, 253, 0.34);
+    }
+
+    .slide.tema-exec-capa .slide-titulo { color: #ffffff; }
+    .slide.tema-exec-capa .slide-titulo .destaque { color: #60a5fa; }
+    .slide.tema-exec-capa .slide-sub { color: #cbd5e1; }
+
+    /* Visual discreto e diferenciado para slides de Apêndice */
+    .slide.tema-apendice {
+      background: #f1f5f9;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-left: 8px solid #64748b;
+    }
+
+    .kicker.apendice {
+      color: #475569;
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .kicker.exec {
+      color: #1e3a8a;
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.verde { border-top-color: #15803d; }
+    .kpi-card.ciano { border-top-color: #0e7490; }
+    .kpi-card.slate { border-top-color: #475569; }
+
+    .kpi-num {
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.08;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .kpi-det {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.38;
+    }
+
+    .exec-table-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .exec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .exec-table th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 700;
+      padding: 11px 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .exec-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+
+    .exec-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .exec-table tr.total-row td {
+      background: #eff6ff;
+      font-weight: 800;
+      color: #0f172a;
+      border-top: 2px solid #bfdbfe;
+      border-bottom: none;
+    }
+
+    .badge-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-status.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-status.parcial {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-status.mapa {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .exec-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      height: 100%;
+    }
+
+    .exec-card.apendice {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: #cbd5e1;
+      border-style: dashed;
+    }
+
+    .exec-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .exec-lista li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .exec-lista li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e3a8a;
+      position: absolute;
+      left: 0;
+      top: 8px;
+    }
+
+    .exec-lista.verde li::before { background: #15803d; }
+    .exec-lista.slate li::before { background: #64748b; }
+
+    .nota-rodape-slide {
+      border-left: 3px solid #1e3a8a;
+      padding: 10px 16px;
+      background: #eff6ff;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+
+    .nota-rodape-slide.apendice {
+      border-left-color: #64748b;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    /* Destaque principal do Apêndice A — Investimento em pessoas & tempo protegido */
+    .invest-hero {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #172554 58%, #1e293b 100%);
+      color: #f8fafc;
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 22px 26px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24), 0 0 0 4px rgba(245, 158, 11, 0.16);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .invest-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.20), transparent 46%);
+      pointer-events: none;
+    }
+
+    .nota-rodape-decisao {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 2.5px solid #0f172a;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: #1e293b;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .nota-rodape-decisao strong {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f172a;
+      margin-right: 6px;
+    }
+
+    .nota-rodape-decisao em {
+      font-style: italic;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .reforco-transicao {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+
+    .reforco-transicao-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fcd34d;
+      white-space: nowrap;
+      padding-right: 16px;
+      border-right: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .reforco-transicao p {
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #e2e8f0;
+    }
+
+    .reforco-transicao strong {
+      color: #ffffff;
+    }
+
+    .logo-csb-canto {
+      display: block;
+      width: clamp(82px, 9.5vw, 114px);
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.38));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 960px) {
+      .logo-csb-canto {
+        width: 74px;
+        margin-bottom: 8px;
+      }
+      .reforco-transicao { grid-template-columns: 1fr; }
+      .reforco-transicao-tag { border-right: none; border-bottom: 1px solid rgba(148, 163, 184, 0.3); padding-right: 0; padding-bottom: 8px; }
+    }
+
+    .invest-titulo {
+      font-size: clamp(1.28rem, 2vw, 1.62rem);
+      font-weight: 900;
+      line-height: 1.18;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .invest-titulo span {
+      color: #fcd34d;
+    }
+
+    .invest-texto {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .invest-texto strong {
+      color: #fef3c7;
+    }
+
+    .invest-contraste {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .invest-box {
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      line-height: 1.44;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .invest-box.risco {
+      background: rgba(127, 29, 29, 0.34);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .invest-box.retorno {
+      background: rgba(20, 83, 45, 0.42);
+      border-color: rgba(74, 222, 128, 0.5);
+      color: #dcfce7;
+    }
+
+    .invest-box strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .invest-hero { grid-template-columns: 1fr; }
+    }
+
+    .capa-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .capa-meta-item {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .capa-meta-item strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 0.94rem;
+      margin-top: 2px;
+    }
+
+    .deck-links-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .deck-mini-link {
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .deck-mini-link:hover {
+      border-color: #1e3a8a;
+      transform: translateY(-2px);
+    }
+
+    .deck-mini-link span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1e3a8a;
+    }
+
+    .deck-mini-link strong { font-size: 0.94rem; }
+    .deck-mini-link small { font-size: 0.78rem; color: #64748b; }
+
+    @media (max-width: 960px) {
+      .capa-meta { grid-template-columns: 1fr; }
+      .deck-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="modo-palco-limpo modo-imprimivel" data-timer-segundos="600">
+  <div class="pitch-progress-bar"><div class="pitch-progress-fill" id="pitch-progress-fill"></div></div>
+
+  <header class="pitch-topbar">
+    <div class="pitch-brand">
+      <span class="pitch-brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19L12 5l8 14H4z"></path>
+          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span>CMAT 2027</span>
+      <span class="pitch-pill-publico">Coordenação &amp; Direção</span>
+    </div>
+    <div class="pitch-top-actions">
+      <a class="pitch-btn-top" href="index.html">← Hub</a>
+      <button type="button" class="pitch-btn-top" id="btn-imprimir" title="Gerar PDF / Imprimir">PDF / Imprimir</button>
+      <button type="button" class="pitch-btn-top" id="btn-timer" title="Cronômetro (T)">
+        <span aria-hidden="true">⏱</span> <span id="timer-texto">10:00</span>
+      </button>
+      <button type="button" class="pitch-btn-top" id="btn-roteiro" title="Roteiro executivo (N)">Roteiro (N)</button>
+      <button type="button" class="pitch-btn-top" id="btn-tela-cheia" title="Tela cheia (F)">Tela Cheia (F)</button>
+    </div>
+  </header>
+
+  <main class="pitch-deck">
+
+    <!-- SLIDE 1: CAPA EXECUTIVA -->
+    <section class="slide tema-exec-capa tema-escuro ativa" data-tempo="0:35">
+      <div class="slide-inner" style="max-width:1080px;">
+        <span class="kicker">Registro Institucional • Ano Letivo 2027</span>
+        <h1 class="slide-titulo">
+          CMAT — Central de Matemática<br />
+          <span class="destaque">Arquitetura Pedagógica, Escopo &amp; Governança</span>
+        </h1>
+        <p class="slide-sub">
+          Ecossistema digital próprio de apoio às aulas presenciais dos Anos Finais, totalmente aderente ao <strong>MOG COC 2027</strong> e à <strong>Coleção Infinito 2027</strong>, com custo zero de licença e privacidade por design.
+        </p>
+
+        <div class="capa-meta">
+          <div class="capa-meta-item">
+            Autoria e coordenação técnica
+            <strong>Prof. Pedro Ivo Brasil</strong>
+          </div>
+          <div class="capa-meta-item">
+            Segmento atendido
+            <strong>Anos Finais (6º ao 9º Ano)</strong>
+          </div>
+          <div class="capa-meta-item">
+            Data de referência da auditoria
+            <strong>Dezembro de 2026 • Ciclo 2027</strong>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Posicionamento (0:35):</strong> Registro objetivo e institucional. O foco não é "mostrar um hobby", mas documentar um ativo pedagógico pronto para 2027, de baixo risco e alto impacto.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: RESUMO EXECUTIVO -->
+    <section class="slide tema-executivo" data-tempo="0:50">
+      <div class="slide-inner">
+        <span class="kicker exec">01 • Resumo Executivo</span>
+        <h2 class="slide-titulo">Indicadores centrais em uma única visão</h2>
+        <p class="slide-sub">Uma solução proprietária, leve e auditável — sem gerar despesa recorrente nem dependência de fornecedor.</p>
+
+        <div class="grid-4">
+          <article class="kpi-card verde">
+            <span class="kpi-num">R$ 0</span>
+            <span class="kpi-label">Licenças e assinaturas</span>
+            <span class="kpi-det">HTML, CSS e JS nativos. Sem SaaS pago ou CDN externa.</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-num">394</span>
+            <span class="kpi-label">Páginas estruturadas</span>
+            <span class="kpi-det">7º, 8º e 9º Anos prontos; mapa do 6º Ano preparado.</span>
+          </article>
+          <article class="kpi-card ciano">
+            <span class="kpi-num">232</span>
+            <span class="kpi-label">Laboratórios interativos</span>
+            <span class="kpi-det">Visualizações offline com rigor gráfico e foco em projetor.</span>
+          </article>
+          <article class="kpi-card slate">
+            <span class="kpi-num">100%</span>
+            <span class="kpi-label">Offline &amp; LGPD-consciente</span>
+            <span class="kpi-det">Codinomes públicos; nomes reais restritos aos Forms da escola.</span>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="exec-card">
+            <h3 class="card-titulo">Material físico no centro</h3>
+            <p class="card-texto">Livro e caderno seguem obrigatórios. A CMAT organiza a rotina digital <strong>ao redor</strong> da apostila oficial, sem substituí-la.</p>
+          </article>
+          <article class="exec-card">
+            <h3 class="card-titulo">Diagnóstico antes da correção</h3>
+            <p class="card-texto">223 Google Forms ativos alimentam o Diário de Tarefas com nota e gabarito ocultos até a correção coletiva em sala.</p>
+          </article>
+          <article class="exec-card">
+            <h3 class="card-titulo">Diferencial para famílias</h3>
+            <p class="card-texto">Ecossistema já conta com apresentações prontas para alunos, primeiro acesso e reuniões de pais/matrículas.</p>
+          </article>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:50):</strong> Se a direção tiver apenas 2 minutos, este slide entrega toda a proposta de valor: custo zero, confiabilidade, alinhamento oficial, LGPD e escala pronta.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ALINHAMENTO OFICIAL COC 2027 -->
+    <section class="slide tema-executivo" data-tempo="0:50">
+      <div class="slide-inner">
+        <span class="kicker exec">02 • Aderência Curricular Oficial</span>
+        <h2 class="slide-titulo">Estrutura fiel ao material <span class="destaque">COC 2027</span></h2>
+        <p class="slide-sub">Construída a partir dos documentos oficiais <strong>MOG COC 2027</strong> e <strong>Conteúdo Programático Anos Finais 2027</strong>, sem citação a números de páginas físicas.</p>
+
+        <div class="grid-2">
+          <article class="exec-card" style="border-top:3px solid #1e3a8a;">
+            <span class="badge-status ok" style="width:fit-content;">8º e 9º Anos • Matemática Unificada</span>
+            <h3 class="card-titulo">9 Livros • 12 Grupos • 180 módulos/ano</h3>
+            <ul class="exec-lista">
+              <li>Padrão oficial de referência: <strong>Livro [X] • Grupo [Y] • Módulo(s) [Z]</strong>.</li>
+              <li>Distribuição idêntica: L1–L4 (G1–G4), L5 (G5–G6), L6 (G7), L7 (G8–G9), L8 (G10–G11), L9 (G12).</li>
+              <li>Integração direta com <strong>Jornada COC</strong> nas páginas de revisão.</li>
+              <li><strong>8º Ano:</strong> 22 capítulos • <strong>9º Ano:</strong> 23 capítulos.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card" style="border-top:3px solid #0e7490;">
+            <span class="badge-status ok" style="width:fit-content;">6º e 7º Anos • Coleção Infinito 2027</span>
+            <h3 class="card-titulo">6 Livros • Eixos Temáticos • 2 Componentes</h3>
+            <ul class="exec-lista verde">
+              <li>Abandono completo do legado antigo (9 livros / 12 grupos), adotando integralmente a nomenclatura por Eixos Temáticos.</li>
+              <li><strong>Matemática:</strong> 5 módulos/semana (150 módulos/ano).</li>
+              <li><strong>Geometria:</strong> 1 módulo/semana (30 módulos/ano, 7 capítulos).</li>
+              <li>Mapas curriculares oficiais 2027 já extraídos em JSON para 6º e 7º Anos.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="nota-rodape-slide">
+          <strong>Segurança editorial:</strong> a referência por <em>Livro • Grupo/Eixo • Módulo</em> evita que reimpressões ou variações de paginação física quebrem a navegação das turmas ao longo do ano.
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:50):</strong> Demonstrar rigor institucional. A coordenação precisa ter certeza de que o sistema acompanha exatamente a atualização de 2027 (especialmente a transição do 6º e 7º para a Coleção Infinito).</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ESCOPO REAL ENTREGUE (AUDITORIA) -->
+    <section class="slide tema-executivo" data-tempo="0:55">
+      <div class="slide-inner">
+        <span class="kicker exec">03 • Auditoria de Entregas</span>
+        <h2 class="slide-titulo">Escopo real produzido para 2027</h2>
+        <p class="slide-sub">Inventário auditado em dezembro de 2026 diretamente nos arquivos e planilhas-mestre da aplicação.</p>
+
+        <div class="exec-table-wrap">
+          <table class="exec-table">
+            <thead>
+              <tr>
+                <th>Série</th>
+                <th>Páginas HTML</th>
+                <th>Laboratórios</th>
+                <th>Kahoots (.xlsx)</th>
+                <th>Estudo Guiado</th>
+                <th>Google Forms</th>
+                <th>Segredos / Jogo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>6º Ano</strong> <small style="color:#64748b;">(Infinito)</small></td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td><span class="badge-status mapa">Mapa pronto</span></td>
+              </tr>
+              <tr>
+                <td><strong>7º Ano</strong> <small style="color:#64748b;">(Infinito)</small></td>
+                <td>147</td>
+                <td>78 únicos</td>
+                <td>56 <small style="color:#64748b;">(2 fases • 35q)</small></td>
+                <td>6 / 6 ativos</td>
+                <td>36 ativos <small style="color:#64748b;">(L1–L2)</small></td>
+                <td>50 • <em>Sinal Fantasma</em></td>
+                <td><span class="badge-status parcial">Forms L3–L6*</span></td>
+              </tr>
+              <tr>
+                <td><strong>8º Ano</strong> <small style="color:#64748b;">(9 Livros)</small></td>
+                <td>118</td>
+                <td>94 únicos</td>
+                <td>44 <small style="color:#64748b;">(2 fases • 35q)</small></td>
+                <td>9 / 9 ativos</td>
+                <td>94 / 94 ativos</td>
+                <td>50 • <em>Vila Brisa</em></td>
+                <td><span class="badge-status ok">100% pronto</span></td>
+              </tr>
+              <tr>
+                <td><strong>9º Ano</strong> <small style="color:#64748b;">(9 Livros)</small></td>
+                <td>129</td>
+                <td>60 <small style="color:#64748b;">(+11 desafios)</small></td>
+                <td>69 <small style="color:#64748b;">(3 fases • 45q)</small></td>
+                <td>9 / 9 ativos</td>
+                <td>93 / 93 ativos</td>
+                <td>100 • 12 jogos + <em>Arq. 9</em></td>
+                <td><span class="badge-status ok">100% pronto</span></td>
+              </tr>
+              <tr class="total-row">
+                <td>Total atual (7º–9º)</td>
+                <td>394</td>
+                <td>232</td>
+                <td>169</td>
+                <td>24 ativos</td>
+                <td>223 ativos</td>
+                <td>200 segredos • 3 arcos</td>
+                <td>Pronto p/ uso</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size:0.82rem; color:#64748b;">
+          *Aguardando disponibilização dos PDFs didáticos oficiais de 2027 (6º Ano completo e Livros 3 a 6 do 7º Ano) para gerar os formulários e páginas restantes. Os Diários de Tarefas (Apps Script) de 7º, 8º e 9º Anos já estão implantados.
+        </p>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:55):</strong> Registro factual e verificável. Observe a transparência sobre o que está 100% concluído e o que depende apenas da entrega dos PDFs oficiais de 2027.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FLUXO PEDAGÓGICO & AVALIAÇÃO -->
+    <section class="slide tema-executivo" data-tempo="0:50">
+      <div class="slide-inner">
+        <span class="kicker exec">04 • Metodologia em Sala</span>
+        <h2 class="slide-titulo">Ciclo pedagógico integrado de ponta a ponta</h2>
+        <p class="slide-sub">Cada etapa reforça o hábito de estudo, a autorregulação do aluno e a tomada de decisão rápida do professor.</p>
+
+        <div class="fluxo-passos quatro">
+          <article class="exec-card">
+            <span class="passo-num">1</span>
+            <h3 class="card-titulo">Aula Presencial</h3>
+            <p class="card-texto">Layout <em>Tela Limpa</em> + Modo Projetor + Laboratório interativo para transformar conceitos abstratos em exploração coletiva.</p>
+          </article>
+          <article class="exec-card">
+            <span class="passo-num verde">2</span>
+            <h3 class="card-titulo">Livro + Formulário</h3>
+            <p class="card-texto">O aluno resolve os <strong>Exercícios Propostos</strong> no livro físico e registra no Google Form vinculado ao Google Sala de Aula.</p>
+          </article>
+          <article class="exec-card">
+            <span class="passo-num ambar">3</span>
+            <h3 class="card-titulo">Diário de Tarefas</h3>
+            <p class="card-texto">Nota e gabarito ficam <strong>ocultos</strong> até a correção coletiva; o professor consulta acertos por item e corrige o que travou a turma.</p>
+          </article>
+          <article class="exec-card">
+            <span class="passo-num roxo">4</span>
+            <h3 class="card-titulo">Revisão &amp; Provas</h3>
+            <p class="card-texto">Caderno de Estudo Guiado + Arena <em>Kahoot!</em> (Fase 1 restrita ao professor em sala; revisão assíncrona em casa) + <strong>Jornada COC</strong>.</p>
+          </article>
+        </div>
+
+        <div class="nota-rodape-slide">
+          <strong>Controle docente:</strong> liberação sequencial de livros, senha local do professor para a Fase 1 do <em>Kahoot!</em> e painel de resultados da turma mantêm o ritmo pedagógico sob gestão direta em sala.
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:50):</strong> Evidenciar que não se trata de "gamificação vazia": existe um ciclo rigoroso de aula → livro → diagnóstico → correção → revisão para avaliações.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TRANSPARÊNCIA METODOLÓGICA (IA + CURADORIA DOCENTE) -->
+    <section class="slide tema-executivo" data-tempo="0:50">
+      <div class="slide-inner">
+        <span class="kicker exec">05 • Processo de Produção</span>
+        <h2 class="slide-titulo">Produtividade com IA, <span class="destaque">rigor com curadoria docente</span></h2>
+        <p class="slide-sub">Uso transparente e responsável de inteligência artificial como ferramenta de engenharia — nunca como substituta do julgamento pedagógico.</p>
+
+        <div class="grid-2">
+          <article class="exec-card">
+            <h3 class="card-titulo">Papel da ferramenta (IA)</h3>
+            <ul class="exec-lista slate">
+              <li>Aceleração de código HTML/CSS/JS e scripts de geração em lote.</li>
+              <li>Rascunhos estruturados para revisão e conferência humana.</li>
+              <li>Economia expressiva de tempo operacional na manutenção de 394 páginas.</li>
+            </ul>
+          </article>
+          <article class="exec-card" style="border-top:3px solid #15803d;">
+            <h3 class="card-titulo" style="color:#166534;">Papel inegociável do professor</h3>
+            <ul class="exec-lista verde">
+              <li>Auditoria matemática de escalas, cálculos, alternativas e gabaritos.</li>
+              <li>Decisão didática de escopo, sequência, linguagem PT-BR e aderência ao COC 2027.</li>
+              <li>Controle de privacidade, usabilidade no projetor e validação com turmas reais.</li>
+              <li>Comunicação com alunos: <strong>zero menção a IA</strong> na interface visível ao estudante.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="nota-rodape-slide">
+          <strong>Síntese para gestão:</strong> a tecnologia reduz o custo de produção; a confiabilidade pedagógica vem da revisão humana sistemática e da experiência em sala de aula.
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:50):</strong> Tratar o tema IA com maturidade executiva — antecipando eventuais questionamentos e demonstrando governança de qualidade.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CONFIABILIDADE, CUSTO ZERO & LGPD -->
+    <section class="slide tema-executivo" data-tempo="0:50">
+      <div class="slide-inner">
+        <span class="kicker exec">06 • Risco, Orçamento &amp; Privacidade</span>
+        <h2 class="slide-titulo">Baixo risco operacional e <span class="destaque">proteção de dados desde a base</span></h2>
+
+        <div class="grid-3">
+          <article class="exec-card" style="border-top:3px solid #0e7490;">
+            <h3 class="card-titulo">Operação 100% offline</h3>
+            <ul class="exec-lista">
+              <li>Zero dependências externas, zero CDNs, zero Google Fonts.</li>
+              <li>Funciona via <code>file://</code> em qualquer computador ou publicado via GitHub Pages.</li>
+              <li>Sem risco de queda de servidor derrubar uma aula presencial.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card" style="border-top:3px solid #15803d;">
+            <h3 class="card-titulo">Privacidade &amp; LGPD</h3>
+            <ul class="exec-lista verde">
+              <li>Rankings e passaporte usam <strong>codinomes seguros</strong> — nunca expõem nome completo publicamente.</li>
+              <li>Progresso e conquistas ficam em armazenamento local do navegador (<code>localStorage</code>).</li>
+              <li>Identificação real restrita aos Google Forms / Diário de Tarefas da conta institucional.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card" style="border-top:3px solid #1e3a8a;">
+            <h3 class="card-titulo">Sustentabilidade financeira</h3>
+            <ul class="exec-lista">
+              <li><strong>R$ 0,00</strong> em licenças de software de terceiros.</li>
+              <li>Sem contratos recorrentes ou aprisionamento tecnológico.</li>
+              <li>Código aberto interno em padrões web universais (HTML5, CSS3, JS).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:50):</strong> Responder diretamente aos critérios de risco técnico, jurídico/LGPD e orçamentário que a direção precisa avaliar.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: GOVERNANÇA & CONTINUIDADE -->
+    <section class="slide tema-executivo" data-tempo="0:45">
+      <div class="slide-inner">
+        <span class="kicker exec">07 • Governança &amp; Continuidade</span>
+        <h2 class="slide-titulo">Projetado para ser <span class="destaque">mantido e auditado sem fragilidade</span></h2>
+        <p class="slide-sub">A arquitetura documentada reduz dependência de improvisos e evita perda de material já validado.</p>
+
+        <div class="grid-2">
+          <article class="exec-card">
+            <h3 class="card-titulo">Padrões e proteções ativas</h3>
+            <ul class="exec-lista">
+              <li><strong>Regras permanentes documentadas</strong> (<code>REGRAS_CMAT.md</code>) com diretrizes de idioma, rigor matemático e identidade.</li>
+              <li><strong>Auditoria viva</strong> (<code>STATUS.md</code>) e pendências datadas (<code>LEMBRETES_CMAT_2027.md</code>).</li>
+              <li><strong>Trava contra sobrescrever aulas prontas:</strong> scripts geradores respeitam a marcação <code>&lt;!-- STATUS: PRONTO --&gt;</code>.</li>
+              <li><strong>Controle de versão</strong> em repositório Git, permitindo histórico e reversão imediata.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card">
+            <h3 class="card-titulo">Separação entre conteúdo e código</h3>
+            <ul class="exec-lista slate">
+              <li>Catálogos espelhados em <code>.json</code> e <code>.js</code> em <code>CMAT_2027/dados/</code>.</li>
+              <li>Planilhas-mestre centralizam links de Forms, <em>Kahoot!</em> e Cadernos de Estudo Guiado.</li>
+              <li>Endpoints de Apps Script isolados em arquivo único (<code>resultados-endpoints.js</code>).</li>
+              <li><strong>Manutenção limpa:</strong> atualizar um link não exige reescrever dezenas de páginas.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Responder à pergunta silenciosa de toda direção: "e se precisar dar manutenção, atualizar em 2028 ou repassar?"</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: IMPACTO INSTITUCIONAL & FAMÍLIAS -->
+    <section class="slide tema-executivo" data-tempo="0:45">
+      <div class="slide-inner">
+        <span class="kicker exec">08 • Valor para Famílias &amp; Marca Escolar</span>
+        <h2 class="slide-titulo">Comunicação pronta para <span class="destaque">alunos, pais e visitas</span></h2>
+        <p class="slide-sub">Além do uso diário em sala, o ecossistema já inclui roteiros interativos de apresentação — reforçando transparência pedagógica e identidade própria da escola.</p>
+
+        <div class="deck-links-grid">
+          <a class="deck-mini-link" href="pitch-primeiros-passos.html">
+            <span>Primeiro Acesso • 17 slides</span>
+            <strong>Primeiros Passos</strong>
+            <small>Versão adaptável 7º, 8º e 9º Ano</small>
+          </a>
+          <a class="deck-mini-link" href="pitch-alunos.html">
+            <span>Turmas • 10 slides</span>
+            <strong>Apresentação Alunos</strong>
+            <small>Rotina, laboratórios e Arena Kahoot!</small>
+          </a>
+          <a class="deck-mini-link" href="pitch-pais.html">
+            <span>Famílias • 9 slides</span>
+            <strong>Apresentação Pais</strong>
+            <small>Método, privacidade e apoio em casa</small>
+          </a>
+          <a class="deck-mini-link" href="pitch-colegas.html">
+            <span>Equipe • 10 slides</span>
+            <strong>Colegas &amp; Parceiros</strong>
+            <small>Uso leve e potencial interdisciplinar</small>
+          </a>
+        </div>
+
+        <div class="grid-3">
+          <article class="exec-card">
+            <h3 class="card-titulo">Reuniões de pais</h3>
+            <p class="card-texto">Apresentação visual em 10 minutos mostrando como acompanhar o estudo em casa em 2 minutos por semana.</p>
+          </article>
+          <article class="exec-card">
+            <h3 class="card-titulo">Captação &amp; visitas</h3>
+            <p class="card-texto">Demonstração concreta de tecnologia com propósito — sem excesso de telas e com rigor no material físico.</p>
+          </article>
+          <article class="exec-card">
+            <h3 class="card-titulo">Cultura de equipe</h3>
+            <p class="card-texto">Base modular pronta caso outras áreas queiram explorar recursos visuais no mesmo padrão limpo.</p>
+          </article>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Objetivo (0:45):</strong> Mostrar que o trabalho gera retorno institucional além da aula de Matemática — fortalece confiança das famílias e diferenciação da escola.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: APÊNDICE A — INVESTIMENTO & APOIO INSTITUCIONAL -->
+    <section class="slide tema-apendice" data-tempo="1:00">
+      <div class="slide-inner">
+        <span class="kicker apendice">Apêndice A • Decisão de Sustentabilidade</span>
+        <h2 class="slide-titulo" style="color:#0f172a;">Inovação real não se sustenta só no <span style="color:#b45309;">esforço pessoal</span></h2>
+
+        <article class="invest-hero">
+          <div style="position:relative; z-index:1;">
+            <h3 class="invest-titulo">Tempo protegido, estrutura e <span>investimento nas pessoas</span></h3>
+            <p class="invest-texto">
+              Apenas para 8º e 9º anos, manter <strong>223+ formulários, 232 laboratórios, validação de gabaritos</strong> e produzir o <strong>6º e 7º Anos</strong> exige espaço real na carga horária — não apenas boa vontade fora do expediente.
+            </p>
+            <p class="invest-texto" style="margin-top:8px;">
+              <strong>A escola paga R$ 0 em licenças.</strong> Investir no professor responsável <strong>e nos docentes que realmente querem construir essa mudança juntos</strong> é o caminho de menor custo e maior retorno pedagógico e institucional.
+            </p>
+          </div>
+          <div class="invest-contraste">
+            <div class="invest-box risco">
+              <strong>Sem investimento institucional</strong>
+              Sobrecarga individual, estagnação da expansão e risco de perder o diferencial construído para a escola.
+            </div>
+            <div class="invest-box retorno">
+              <strong>Com investimento na equipe</strong>
+              Curadoria contínua, 6º ao 9º Ano concluídos, multiplicação para outras áreas e professores protagonistas.
+            </div>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="exec-card apendice">
+            <span class="badge-status parcial" style="width:fit-content;">Prazo crítico: 24/01/2027</span>
+            <h3 class="card-titulo">Listas oficiais de chamada</h3>
+            <p class="card-texto">Turmas <strong>7º 1, 7º 2, 8º 1, 8º 2 e 9º 1</strong> (sem 9º 2 em 2027) para converter o campo aberto em <em>lista suspensa</em> nos Forms — zerando erros no Diário de Tarefas.</p>
+          </article>
+
+          <article class="exec-card apendice">
+            <span class="badge-status mapa" style="width:fit-content;">Alinhamento institucional</span>
+            <h3 class="card-titulo">Chancela &amp; integração</h3>
+            <p class="card-texto">Integração oficial com Google Sala de Aula e autorização para uso opcional da versão <em>E-mail Verificado</em> nos formulários (API Google Forms).</p>
+          </article>
+        </div>
+
+        <div class="nota-rodape-decisao">
+          <strong>Ponto-chave para decisão</strong>
+          O primeiro ciclo provou o que é possível construir com iniciativa individual. <em>Tornar isso permanente, escalável e presente em mais disciplinas depende de decisão institucional de investimento.</em>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Uso estratégico (1:00):</strong> Este é o slide mais importante caso a gestão abra conversa sobre continuidade e expansão. Fale com firmeza e serenidade, nunca em tom de reclamação.</p>
+        <p><strong>Fala sugerida:</strong> "Tudo o que vocês viram até aqui foi entregue com custo zero de licença para a escola. Para isso continuar vivo, confiável e chegar a outras turmas e matérias, o gargalo não é tecnologia — é tempo e investimento em quem está disposto a fazer a mudança acontecer."</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: APÊNDICE B — PRÓXIMOS PASSOS & EXPANSÃO 2027 -->
+    <section class="slide tema-apendice" data-tempo="0:40">
+      <div class="slide-inner">
+        <span class="kicker apendice">Apêndice B • Opcional (planejamento 2027)</span>
+        <h2 class="slide-titulo" style="color:#1e293b;">Próximos passos previstos para o ciclo 2027</h2>
+
+        <div class="grid-2">
+          <article class="exec-card apendice">
+            <h3 class="card-titulo">Conclusão operacional 2027</h3>
+            <ul class="exec-lista slate">
+              <li>Receber PDFs dos <strong>Livros 3 a 6 do 7º Ano</strong> e concluir os 81 formulários pendentes.</li>
+              <li>Receber PDFs oficiais do <strong>6º Ano (Infinito 2027)</strong> e implantar a pasta <code>6ano/</code> sobre o mapa curricular já pronto.</li>
+              <li>Aplicar script automático de listas suspensas assim que as chamadas oficiais forem liberadas.</li>
+            </ul>
+          </article>
+
+          <article class="exec-card apendice">
+            <h3 class="card-titulo">Possíveis evoluções (sob demanda)</h3>
+            <ul class="exec-lista slate">
+              <li><strong>Piloto interdisciplinar voluntário:</strong> testar o molde desacoplável em 1 módulo de outra disciplina com colega interessado.</li>
+              <li><strong>Registro de evidências:</strong> acompanhar engajamento em tarefas e revisões ao longo dos trimestres.</li>
+              <li><strong>Divulgação às famílias:</strong> incluir apresentação de 10 min na primeira reunião de responsáveis.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="reforco-transicao">
+          <div class="reforco-transicao-tag">Condição para<br />esta transição</div>
+          <p>
+            2027 marca uma <strong>dupla mudança</strong>: novo material (<em>Coleção Infinito</em>) e novo formato de acompanhamento em sala. Cada etapa acima depende de <strong>tempo protegido e investimento nos docentes engajados</strong> — para desenvolver com rigor, manter o que já funciona e consolidar a transição sem improviso.
+          </p>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Uso estratégico:</strong> Mantém o horizonte organizado e reforça com serenidade que transição de material + mudança de método exige tempo de trabalho real e valorização dos professores que assumem a frente.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: FECHO / REGISTRO FORMAL -->
+    <section class="slide tema-exec-capa tema-escuro" data-tempo="0:25">
+      <div class="slide-inner" style="max-width:980px;">
+        <img class="logo-csb-canto" src="../assets/img/logo-colegio-sao-benedito.png" alt="Colégio São Benedito" />
+        <h2 class="slide-titulo">Tecnologia discreta, <span class="destaque">método rigoroso</span> e escola à frente.</h2>
+        <p class="slide-sub">
+          Este documento fica disponível como registro institucional e referência técnica para o planejamento de 2027. A plataforma pode ser aberta ao vivo a qualquer momento — inclusive sem conexão com a internet.
+        </p>
+        <div class="capa-meta">
+          <div class="capa-meta-item">
+            Responsável
+            <strong>Prof. Pedro Ivo Brasil</strong>
+          </div>
+          <div class="capa-meta-item">
+            Acesso principal
+            <strong>CMAT — Central de Matemática</strong>
+          </div>
+          <div class="capa-meta-item">
+            Versão em PDF
+            <strong>Botão "PDF / Imprimir" na barra superior</strong>
+          </div>
+        </div>
+      </div>
+      <div class="slide-notas" hidden>
+        <p><strong>Fechamento (0:25):</strong> Agradeça pelo tempo e coloque-se à disposição para abrir qualquer página real da CMAT ao vivo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="palco-assinatura-fs">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</div>
+
+  <aside class="roteiro-drawer" id="roteiro-drawer" aria-label="Roteiro executivo">
+    <div class="roteiro-topo">
+      <strong>Notas Executivas (N)</strong>
+      <span class="roteiro-tempo" id="roteiro-tempo">Tempo sugerido: ~1 min</span>
+    </div>
+    <div class="roteiro-texto" id="roteiro-conteudo"></div>
+  </aside>
+
+  <footer class="pitch-footer">
+    <div class="pitch-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></div>
+    <div class="pitch-nav-controles">
+      <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
+      <div class="pitch-dots" id="pitch-dots"></div>
+      <span class="pitch-contador" id="pitch-contador">1 / 12</span>
+      <button type="button" class="btn-nav" id="btn-slide-prox">Próximo →</button>
+    </div>
+  </footer>
+
+  <canvas id="pitch-confetti-canvas"></canvas>
+
+  <script src="pitch-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var btnImprimir = document.getElementById('btn-imprimir');
+      if (btnImprimir) {
+        btnImprimir.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

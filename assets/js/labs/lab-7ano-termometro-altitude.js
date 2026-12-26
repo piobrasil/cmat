@@ -14,17 +14,21 @@
       { enunciado: 'Um termômetro marca <strong>−6 °C</strong> de madrugada e sobe <strong>10 °C</strong> até o meio-dia. Qual é a nova temperatura?', opcoes: ['+4 °C', '−16 °C', '+16 °C', '−4 °C'], correta: 0, explicacao: '−6 + 10 = +4 °C.' },
       { enunciado: 'Um mergulhador desce até <strong>25 metros abaixo do nível do mar</strong>. Qual número inteiro representa sua posição?', opcoes: ['−25', '+25', '0', '−52'], correta: 0, explicacao: 'Abaixo do nível do mar (0 m) usamos números negativos: −25.' },
       { enunciado: 'O número inteiro <strong>0 (zero)</strong> representa o nível do mar. Ele é classificado como:', opcoes: ['Neutro (nem positivo nem negativo)', 'Positivo', 'Negativo', 'Irracional'], correta: 0, explicacao: 'O zero é a origem da reta numérica — não é positivo nem negativo.' },
-      { enunciado: 'Qual conjunto representa os <strong>inteiros não negativos</strong> (ℤ<sub>+</sub>)?', opcoes: ['{0, +1, +2, +3, …}', '{+1, +2, +3, …}', '{…, −2, −1, 0}', '{…, −2, −1}'], correta: 0, explicacao: 'Não negativos incluem o 0 e todos os positivos.' }
+      { enunciado: 'Qual conjunto representa os <strong>inteiros não negativos</strong> (ℤ<sub>+</sub>)?', opcoes: ['{0, +1, +2, +3, …}', '{+1, +2, +3, …}', '{…, −2, −1, 0}', '{…, −2, −1}'], correta: 0, explicacao: 'Não negativos incluem o 0 e todos os positivos.' },
+      { enunciado: 'Qual é o número <strong>oposto (simétrico)</strong> de <strong>−14</strong>?', opcoes: ['+14', '−14', '0', '−41'], correta: 0, explicacao: 'Números opostos estão à mesma distância do zero, com sinais contrários: o oposto de −14 é +14.' }
     ],
     nivel2: [
       { enunciado: 'Um submarino está a <strong>−120 m</strong> e sobe <strong>45 m</strong>. Qual é sua nova cota?', opcoes: ['−75 m', '−165 m', '+75 m', '−85 m'], correta: 0, explicacao: 'Subir 45 m aproxima da superfície: −120 + 45 = −75 m.' },
       { enunciado: 'Em um prédio, o térreo é 0. Quem sai do <strong>3º subsolo (−3)</strong> e sobe <strong>8 andares</strong> chega ao:', opcoes: ['5º andar (+5)', '11º andar (+11)', '4º andar (+4)', '5º subsolo (−5)'], correta: 0, explicacao: '−3 + 8 = +5.' },
       { enunciado: 'Quantos números inteiros existem <strong>entre −5 e +4</strong> (sem contar os extremos)?', opcoes: ['8 números', '9 números', '7 números', '10 números'], correta: 0, explicacao: '−4, −3, −2, −1, 0, +1, +2, +3 (total: 8 números).' },
-      { enunciado: 'Uma conta bancária com saldo <strong>−R$ 150,00</strong> recebe um depósito de <strong>R$ 220,00</strong>. Novo saldo:', opcoes: ['+R$ 70,00', '−R$ 70,00', '+R$ 370,00', '−R$ 370,00'], correta: 0, explicacao: '−150 + 220 = +70.' }
+      { enunciado: 'Uma conta bancária com saldo <strong>−R$ 150,00</strong> recebe um depósito de <strong>R$ 220,00</strong>. Novo saldo:', opcoes: ['+R$ 70,00', '−R$ 70,00', '+R$ 370,00', '−R$ 370,00'], correta: 0, explicacao: '−150 + 220 = +70.' },
+      { enunciado: 'Em uma cidade de montanha, a temperatura era <strong>+5 °C</strong> à tarde e caiu <strong>12 °C</strong> durante a noite. Qual temperatura marcou o termômetro?', opcoes: ['−7 °C', '+7 °C', '−17 °C', '+17 °C'], correta: 0, explicacao: '+5 − 12 = −7 °C.' }
     ],
     nivel3: [
       { enunciado: 'Um avião voa a <strong>+1 800 m</strong> exatamente acima de um submarino a <strong>−250 m</strong>. Qual é a distância vertical entre eles?', opcoes: ['2 050 m', '1 550 m', '1 800 m', '2 150 m'], correta: 0, explicacao: '1 800 − (−250) = 1 800 + 250 = 2 050 m.' },
-      { enunciado: 'Quantos números inteiros <strong>não negativos</strong> existem entre −11 e +9?', opcoes: ['9 números (0 a +8)', '8 números', '10 números', '19 números'], correta: 0, explicacao: 'São {0, 1, 2, 3, 4, 5, 6, 7, 8}: 9 números inteiros não negativos.' }
+      { enunciado: 'Quantos números inteiros <strong>não negativos</strong> existem entre −11 e +9?', opcoes: ['9 números (0 a +8)', '8 números', '10 números', '19 números'], correta: 0, explicacao: 'São {0, 1, 2, 3, 4, 5, 6, 7, 8}: 9 números inteiros não negativos.' },
+      { enunciado: 'Um mergulhador saiu de um barco (<strong>0 m</strong>), desceu <strong>32 m</strong>, subiu <strong>14 m</strong> e depois desceu mais <strong>19 m</strong>. A que profundidade ele está?', opcoes: ['−37 m', '−27 m', '−65 m', '−33 m'], correta: 0, explicacao: '0 − 32 + 14 − 19 = −18 − 19 = −37 m (37 m abaixo do nível do mar).' },
+      { enunciado: 'Um termômetro variou de <strong>−9 °C</strong> ao amanhecer para <strong>+13 °C</strong> à tarde. Se a temperatura subiu a um ritmo constante durante <strong>4 horas</strong>, quanto subiu em média por hora?', opcoes: ['5,5 °C/h', '4 °C/h', '6 °C/h', '1 °C/h'], correta: 0, explicacao: 'Variação total = 13 − (−9) = 22 °C. Em 4 horas: 22 ÷ 4 = 5,5 °C por hora.' }
     ]
   };
 

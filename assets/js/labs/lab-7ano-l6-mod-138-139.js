@@ -18,17 +18,21 @@
       { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: [f(1, 2) + ' (50%)', f(1, 3), f(1, 6), f(2, 3)], correta: 0, explicacao: '3 faces pares {2, 4, 6} em 6 possíveis = ' + f(3, 6) + ' = ' + f(1, 2) + ' = 50%.' },
       { enunciado: 'Qual é a <strong>média aritmética</strong> das notas <strong>6, 8 e 10</strong>?', opcoes: ['8', '7', '9', '24'], correta: 0, explicacao: '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.' },
       { enunciado: 'No conjunto <strong>{4, 7, 7, 9, 12}</strong>, qual é a <strong>moda</strong>?', opcoes: ['7', '9', '12', '4'], correta: 0, explicacao: 'Moda é o valor que mais se repete: 7.' },
-      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' }
+      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' },
+      { enunciado: 'Em um gráfico de setores, o círculo completo corresponde a:', opcoes: ['360° e 100%', '180° e 100%', '360° e 50%', '100° e 360%'], correta: 0, explicacao: 'A volta completa de um círculo mede 360° e representa o total de 100% dos dados.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto ordenado <strong>{2, 5, 8, 14, 20}</strong>?', opcoes: ['8', '9,8', '14', '5'], correta: 0, explicacao: 'O termo central da lista ordenada de 5 elementos é o 3º: 8.' },
       { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (' + f(3, 10) + ')', '70%', f(3, 7), f(1, 3)], correta: 0, explicacao: '3 favoráveis em 10 totais = ' + f(3, 10) + ' = 30%.' },
       { enunciado: 'Em um gráfico de setores, um setor de <strong>25%</strong> corresponde a qual ângulo central?', opcoes: ['90°', '45°', '180°', '60°'], correta: 0, explicacao: '25% de 360° = 360° ÷ 4 = 90°.' },
-      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' }
+      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' },
+      { enunciado: 'Um setor com ângulo central de <strong>72°</strong> representa qual porcentagem do total?', opcoes: ['20%', '25%', '15%', '30%'], correta: 0, explicacao: '72° ÷ 360° = ' + f(1, 5) + ' = 0,20 = 20%.' }
     ],
     nivel3: [
       { enunciado: 'A média de 4 números é <strong>7</strong>. Adicionando o número <strong>12</strong> ao conjunto, a nova média será:', opcoes: ['8', '9,5', '7,5', '8,5'], correta: 0, explicacao: 'Soma inicial = 4·7 = 28; nova soma = 40; 40 ÷ 5 = 8.' },
-      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' }
+      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' },
+      { enunciado: 'Em uma pesquisa com <strong>200 estudantes</strong>, <strong>35%</strong> preferem futsal. Qual deve ser o ângulo central e a quantidade de estudantes desse setor?', opcoes: ['126° e 70 estudantes', '108° e 70 estudantes', '126° e 60 estudantes', '140° e 80 estudantes'], correta: 0, explicacao: '35% de 360° = 0,35 · 360° = 126°; 35% de 200 = 0,35 · 200 = 70 estudantes.' },
+      { enunciado: 'Um gráfico de setores divide <strong>180 livros</strong> em três categorias: Ficção (<strong>150°</strong>), História (<strong>90°</strong>) e Ciências (restante). Quantos livros são de <strong>Ciências</strong>?', opcoes: ['60 livros', '45 livros', '75 livros', '50 livros'], correta: 0, explicacao: 'Ângulo de Ciências = 360° − (150° + 90°) = 120°, que equivale a ' + f(120, 360) + ' = ' + f(1, 3) + '. Logo, 180 ÷ 3 = 60 livros.' }
     ]
   };
 

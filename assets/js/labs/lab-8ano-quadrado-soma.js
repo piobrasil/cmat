@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Desenvolva <strong>(x + 4)²</strong>:', opcoes: ['x² + 8x + 16', 'x² + 16', 'x² + 4x + 16', '2x + 8'], correta: 0, explicacao: 'x² + 2·x·4 + 4² = x² + 8x + 16.' },
       { enunciado: 'Qual é o termo central (2ab) no desenvolvimento de <strong>(a + 7)²</strong>?', opcoes: ['14a', '7a', '49a', '14'], correta: 0, explicacao: '2 · a · 7 = 14a.' },
-      { enunciado: 'Usando (20 + 1)², qual é o valor de <strong>21²</strong>?', opcoes: ['441', '401', '421', '440'], correta: 0, explicacao: '400 + 40 + 1 = 441.' }
+      { enunciado: 'Usando (20 + 1)², qual é o valor de <strong>21²</strong>?', opcoes: ['441', '401', '421', '440'], correta: 0, explicacao: '400 + 40 + 1 = 441.' },
+      { enunciado: 'Desenvolva <strong>(x + 6)²</strong>:', opcoes: ['x² + 12x + 36', 'x² + 36', 'x² + 6x + 36', '2x + 12'], correta: 0, explicacao: 'x² + 2 · x · 6 + 6² = x² + 12x + 36.' },
+      { enunciado: 'Usando (30 + 2)², calcule o valor de <strong>32²</strong>:', opcoes: ['904', '1024', '964', '1044'], correta: 1, explicacao: '30² + 2 · 30 · 2 + 2² = 900 + 120 + 4 = 1024.' }
     ],
     nivel2: [
       { enunciado: 'Desenvolva <strong>(2x + 5)²</strong>:', opcoes: ['4x² + 20x + 25', '4x² + 10x + 25', '2x² + 20x + 25', '4x² + 25'], correta: 0, explicacao: '(2x)² + 2(2x)(5) + 5² = 4x² + 20x + 25.' },
       { enunciado: 'Desenvolva <strong>(3a + 2b)²</strong>:', opcoes: ['9a² + 12ab + 4b²', '9a² + 6ab + 4b²', '9a² + 4b²', '6a² + 12ab + 4b²'], correta: 0, explicacao: '9a² + 2·3a·2b + 4b² = 9a² + 12ab + 4b².' },
-      { enunciado: 'Simplifique <strong>(x + 3)² − x²</strong>:', opcoes: ['6x + 9', '9', '3x + 9', '2x² + 6x + 9'], correta: 0, explicacao: '(x² + 6x + 9) − x² = 6x + 9.' }
+      { enunciado: 'Simplifique <strong>(x + 3)² − x²</strong>:', opcoes: ['6x + 9', '9', '3x + 9', '2x² + 6x + 9'], correta: 0, explicacao: '(x² + 6x + 9) − x² = 6x + 9.' },
+      { enunciado: 'Desenvolva <strong>(4x + 3)²</strong>:', opcoes: ['16x² + 12x + 9', '16x² + 9', '16x² + 24x + 9', '8x² + 24x + 9'], correta: 2, explicacao: '(4x)² + 2 · 4x · 3 + 3² = 16x² + 24x + 9.' },
+      { enunciado: 'Simplifique a expressão <strong>(x + 5)² − 10x</strong>:', opcoes: ['x² + 25', 'x² + 20x + 25', 'x² + 5', '25'], correta: 0, explicacao: '(x² + 10x + 25) − 10x = x² + 25.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>a + b = 9</strong> e <strong>ab = 14</strong>, qual é o valor de <strong>a² + b²</strong>?', opcoes: ['53', '81', '67', '109'], correta: 0, explicacao: 'a² + b² = (a+b)² − 2ab = 81 − 28 = 53.' },
-      { enunciado: 'Desenvolva <strong>(x² + 4)²</strong>:', opcoes: ['x⁴ + 8x² + 16', 'x⁴ + 16', 'x² + 8x + 16', 'x⁴ + 4x² + 16'], correta: 0, explicacao: '(x²)² + 2·x²·4 + 16 = x⁴ + 8x² + 16.' }
+      { enunciado: 'Desenvolva <strong>(x² + 4)²</strong>:', opcoes: ['x⁴ + 8x² + 16', 'x⁴ + 16', 'x² + 8x + 16', 'x⁴ + 4x² + 16'], correta: 0, explicacao: '(x²)² + 2·x²·4 + 16 = x⁴ + 8x² + 16.' },
+      { enunciado: 'Se <strong>x + y = 11</strong> e <strong>x² + y² = 65</strong>, qual é o valor de <strong>xy</strong>?', opcoes: ['24', '28', '32', '56'], correta: 1, explicacao: '(x + y)² = x² + y² + 2xy ⇒ 121 = 65 + 2xy ⇒ 2xy = 56 ⇒ xy = 28.' },
+      { enunciado: 'Se <strong>x + 1/x = 5</strong>, qual é o valor de <strong>x² + 1/x²</strong>?', opcoes: ['25', '27', '23', '21'], correta: 2, explicacao: '(x + 1/x)² = x² + 2 + 1/x² ⇒ 25 = x² + 1/x² + 2 ⇒ x² + 1/x² = 23.' }
     ]
   };
 

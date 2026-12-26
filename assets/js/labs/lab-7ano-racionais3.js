@@ -46,17 +46,21 @@
       { enunciado: 'Quanto vale <strong>' + f(3, 5) + ' de 40</strong>?', opcoes: ['24', '15', '30', '8'], correta: 0, explicacao: '(40 ÷ 5) · 3 = 8 · 3 = 24.' },
       { enunciado: 'Calcule <strong>(' + f('−2', 3) + ')<sup>2</sup></strong>:', opcoes: [f('+4', 9), f('−4', 9), f('+4', 6), f('−2', 9)], correta: 0, explicacao: '(' + f('−2', 3) + ') · (' + f('−2', 3) + ') = ' + f('+4', 9) + '.' },
       { enunciado: 'Quanto vale <strong>2<sup>−3</sup></strong>?', opcoes: [f(1, 8), '−8', '−6', f(1, 6)], correta: 0, explicacao: 'Expoente negativo inverte a base: 2<sup>−3</sup> = (' + f(1, 2) + ')<sup>3</sup> = ' + f(1, 8) + '.' },
-      { enunciado: 'Qual é o valor de <strong>(' + f(3, 4) + ')<sup>−1</sup></strong>?', opcoes: [f(4, 3), f('−3', 4), f('−4', 3), f(3, 4)], correta: 0, explicacao: 'Elevar a −1 inverte a fração mantendo o sinal: ' + f(4, 3) + '.' }
+      { enunciado: 'Qual é o valor de <strong>(' + f(3, 4) + ')<sup>−1</sup></strong>?', opcoes: [f(4, 3), f('−3', 4), f('−4', 3), f(3, 4)], correta: 0, explicacao: 'Elevar a −1 inverte a fração mantendo o sinal: ' + f(4, 3) + '.' },
+      { enunciado: 'Quanto vale <strong>' + f(5, 6) + ' de 42</strong>?', opcoes: ['35', '30', '28', '7'], correta: 0, explicacao: '(42 ÷ 6) · 5 = 7 · 5 = 35.' }
     ],
     nivel2: [
       { enunciado: 'Calcule <strong>(' + f('−1', 2) + ')<sup>3</sup></strong>:', opcoes: [f('−1', 8), f('+1', 8), f('−1', 6), f('−3', 2)], correta: 0, explicacao: 'Expoente ímpar conserva o sinal negativo: ' + f('−1', 8) + '.' },
       { enunciado: 'Calcule <strong>(' + f(2, 5) + ')<sup>−2</sup></strong>:', opcoes: [f(25, 4), f(4, 25), f('−25', 4), f(10, 4)], correta: 0, explicacao: '(' + f(2, 5) + ')<sup>−2</sup> = (' + f(5, 2) + ')<sup>2</sup> = ' + f(25, 4) + '.' },
       { enunciado: 'Se <strong>' + f(2, 7) + '</strong> de uma estrada medem <strong>14 km</strong>, qual é o comprimento total da estrada?', opcoes: ['49 km', '28 km', '4 km', '42 km'], correta: 0, explicacao: f(1, 7) + ' mede 7 km ⇒ ' + f(7, 7) + ' medem 7 · 7 = 49 km.' },
-      { enunciado: 'Quanto vale <strong>10<sup>−3</sup></strong> escrito em forma decimal?', opcoes: ['0,001', '0,01', '−1 000', '0,0001'], correta: 0, explicacao: '10<sup>−3</sup> = ' + f(1, 1000) + ' = 0,001.' }
+      { enunciado: 'Quanto vale <strong>10<sup>−3</sup></strong> escrito em forma decimal?', opcoes: ['0,001', '0,01', '−1 000', '0,0001'], correta: 0, explicacao: '10<sup>−3</sup> = ' + f(1, 1000) + ' = 0,001.' },
+      { enunciado: 'Calcule <strong>(' + f('−3', 4) + ')<sup>0</sup> + (' + f(2, 3) + ')<sup>2</sup></strong>:', opcoes: [f(13, 9), f(4, 9), f(1, 9), f('−5', 9)], correta: 0, explicacao: 'Qualquer base não nula elevada a 0 vale 1. Logo: 1 + ' + f(4, 9) + ' = ' + f(9, 9) + ' + ' + f(4, 9) + ' = ' + f(13, 9) + '.' }
     ],
     nivel3: [
       { enunciado: 'Calcule <strong>3<sup>−2</sup> + 3<sup>−1</sup></strong>:', opcoes: [f(4, 9), f(1, 27), '−12', f(2, 9)], correta: 0, explicacao: f(1, 9) + ' + ' + f(1, 3) + ' = ' + f(1, 9) + ' + ' + f(3, 9) + ' = ' + f(4, 9) + '.' },
-      { enunciado: 'Calcule <strong>(' + f('−3', 2) + ')<sup>−2</sup> · (' + f(3, 2) + ')<sup>2</sup></strong>:', opcoes: ['1', f(81, 16), '−1', f(9, 4)], correta: 0, explicacao: f(4, 9) + ' · ' + f(9, 4) + ' = 1.' }
+      { enunciado: 'Calcule <strong>(' + f('−3', 2) + ')<sup>−2</sup> · (' + f(3, 2) + ')<sup>2</sup></strong>:', opcoes: ['1', f(81, 16), '−1', f(9, 4)], correta: 0, explicacao: f(4, 9) + ' · ' + f(9, 4) + ' = 1.' },
+      { enunciado: 'Um reservatório tem <strong>600 L</strong> de capacidade. Estando com <strong>' + f(2, 3) + '</strong> de água, consumiram-se <strong>' + f(1, 4) + ' do que havia no reservatório</strong>. Quantos litros restaram?', opcoes: ['300 L', '250 L', '400 L', '150 L'], correta: 0, explicacao: 'Água inicial = ' + f(2, 3) + ' de 600 = 400 L. Consumo = ' + f(1, 4) + ' de 400 = 100 L. Restam 400 − 100 = 300 L.' },
+      { enunciado: 'Simplifique a expressão <strong>5<sup>−1</sup> · (' + f(5, 2) + ')<sup>2</sup></strong>:', opcoes: [f(5, 4), f(25, 4), f(1, 4), f(5, 2)], correta: 0, explicacao: f(1, 5) + ' · ' + f(25, 4) + ' = ' + f(25, 20) + ' = ' + f(5, 4) + '.' }
     ]
   };
 

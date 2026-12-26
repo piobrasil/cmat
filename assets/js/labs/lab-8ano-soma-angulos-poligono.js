@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Em quantos triângulos um <strong>hexágono</strong> (n = 6) é dividido por diagonais de um vértice?', opcoes: ['4 triângulos', '6 triângulos', '3 triângulos', '5 triângulos'], correta: 0, explicacao: 'n − 2 = 6 − 2 = 4 triângulos.' },
       { enunciado: 'Qual é a soma dos ângulos internos de um <strong>pentágono</strong> convexo?', opcoes: ['540°', '360°', '720°', '180°'], correta: 0, explicacao: '(5 − 2) · 180° = 3 · 180° = 540°.' },
-      { enunciado: 'Qual é a soma dos ângulos <strong>externos</strong> de um polígono convexo de 20 lados?', opcoes: ['360°', '3240°', '180°', '720°'], correta: 0, explicacao: 'Para qualquer polígono convexo, Sₑ = 360° sempre!' }
+      { enunciado: 'Qual é a soma dos ângulos <strong>externos</strong> de um polígono convexo de 20 lados?', opcoes: ['360°', '3240°', '180°', '720°'], correta: 0, explicacao: 'Para qualquer polígono convexo, Sₑ = 360° sempre!' },
+      { enunciado: 'Qual é a soma dos ângulos internos de um <strong>quadrilátero</strong> convexo qualquer?', opcoes: ['180°', '360°', '540°', '720°'], correta: 1, explicacao: '(4 − 2) · 180° = 2 · 180° = 360°.' },
+      { enunciado: 'Um <strong>hexágono</strong> convexo (n = 6) tem soma dos ângulos internos igual a:', opcoes: ['540°', '600°', '720°', '900°'], correta: 2, explicacao: '(6 − 2) · 180° = 4 · 180° = 720°.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a soma dos ângulos internos de um <strong>octógono</strong> (n = 8)?', opcoes: ['1080°', '900°', '1260°', '720°'], correta: 0, explicacao: '(8 − 2) · 180° = 6 · 180° = 1080°.' },
       { enunciado: 'Qual polígono convexo tem soma dos ângulos internos igual a <strong>900°</strong>?', opcoes: ['Heptágono (7 lados)', 'Hexágono (6 lados)', 'Octógono (8 lados)', 'Eneágono (9 lados)'], correta: 0, explicacao: '900° ÷ 180° = 5 ⇒ n − 2 = 5 ⇒ n = 7.' },
-      { enunciado: 'Qual polígono convexo tem soma dos ângulos internos igual a <strong>1440°</strong>?', opcoes: ['Decágono (10 lados)', 'Octógono (8 lados)', 'Dodecágono (12 lados)', 'Eneágono (9 lados)'], correta: 0, explicacao: '1440° ÷ 180° = 8 ⇒ n = 8 + 2 = 10.' }
+      { enunciado: 'Qual polígono convexo tem soma dos ângulos internos igual a <strong>1440°</strong>?', opcoes: ['Decágono (10 lados)', 'Octógono (8 lados)', 'Dodecágono (12 lados)', 'Eneágono (9 lados)'], correta: 0, explicacao: '1440° ÷ 180° = 8 ⇒ n = 8 + 2 = 10.' },
+      { enunciado: 'Qual é a medida de cada ângulo interno de um <strong>hexágono regular</strong>?', opcoes: ['108°', '120°', '135°', '144°'], correta: 1, explicacao: 'Sᵢ = (6 − 2) · 180° = 720°. Dividindo pelos 6 ângulos iguais: 720° ÷ 6 = 120°.' },
+      { enunciado: 'Cada ângulo externo de um polígono regular mede <strong>45°</strong>. Quantos lados tem esse polígono?', opcoes: ['6 lados', '7 lados', '8 lados', '9 lados'], correta: 2, explicacao: 'Como Sₑ = 360°, temos n = 360° ÷ 45° = 8 lados (octógono regular).' }
     ],
     nivel3: [
       { enunciado: 'Em qual polígono a soma dos internos é igual ao <strong>dobro</strong> da soma dos externos?', opcoes: ['Hexágono (n = 6)', 'Quadrilátero (n = 4)', 'Octógono (n = 8)', 'Pentágono (n = 5)'], correta: 0, explicacao: 'Sᵢ = 2 · 360° = 720° ⇒ n − 2 = 4 ⇒ n = 6.' },
-      { enunciado: 'Um pentágono tem 4 ângulos medindo 100°, 110°, 95° e 115°. Quanto mede o 5º ângulo?', opcoes: ['120°', '110°', '130°', '100°'], correta: 0, explicacao: '540° − (100+110+95+115) = 540° − 420° = 120°.' }
+      { enunciado: 'Um pentágono tem 4 ângulos medindo 100°, 110°, 95° e 115°. Quanto mede o 5º ângulo?', opcoes: ['120°', '110°', '130°', '100°'], correta: 0, explicacao: '540° − (100+110+95+115) = 540° − 420° = 120°.' },
+      { enunciado: 'Em um polígono regular, cada ângulo interno mede <strong>144°</strong>. Quantos lados ele possui?', opcoes: ['8 lados', '9 lados', '10 lados', '12 lados'], correta: 2, explicacao: 'O ângulo externo mede 180° − 144° = 36°. Logo n = 360° ÷ 36° = 10 lados (decágono regular).' },
+      { enunciado: 'Em qual polígono convexo a soma dos ângulos internos excede a soma dos ângulos externos em <strong>1080°</strong>?', opcoes: ['Octógono (n = 8)', 'Eneágono (n = 9)', 'Decágono (n = 10)', 'Dodecágono (n = 12)'], correta: 2, explicacao: 'Sᵢ − Sₑ = 1080° ⇒ (n − 2) · 180° − 360° = 1080° ⇒ (n − 2) · 180° = 1440° ⇒ n − 2 = 8 ⇒ n = 10.' }
     ]
   };
 

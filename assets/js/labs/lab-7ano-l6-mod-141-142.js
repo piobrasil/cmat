@@ -18,17 +18,21 @@
       { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: [f(1, 2) + ' (50%)', f(1, 3), f(1, 6), f(2, 3)], correta: 0, explicacao: '3 faces pares {2, 4, 6} em 6 possíveis = ' + f(3, 6) + ' = ' + f(1, 2) + ' = 50%.' },
       { enunciado: 'Qual é a <strong>média aritmética</strong> das notas <strong>6, 8 e 10</strong>?', opcoes: ['8', '7', '9', '24'], correta: 0, explicacao: '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.' },
       { enunciado: 'No conjunto <strong>{4, 7, 7, 9, 12}</strong>, qual é a <strong>moda</strong>?', opcoes: ['7', '9', '12', '4'], correta: 0, explicacao: 'Moda é o valor que mais se repete: 7.' },
-      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' }
+      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' },
+      { enunciado: 'Em um gráfico de colunas verticais, o que indica o maior valor entre as categorias comparadas?', opcoes: ['A coluna mais alta', 'A coluna mais à direita', 'A coluna mais larga', 'A coluna mais próxima do eixo'], correta: 0, explicacao: 'Em colunas verticais, a altura é proporcional à frequência ou ao valor da categoria.' }
     ],
     nivel2: [
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto ordenado <strong>{2, 5, 8, 14, 20}</strong>?', opcoes: ['8', '9,8', '14', '5'], correta: 0, explicacao: 'O termo central da lista ordenada de 5 elementos é o 3º: 8.' },
       { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (' + f(3, 10) + ')', '70%', f(3, 7), f(1, 3)], correta: 0, explicacao: '3 favoráveis em 10 totais = ' + f(3, 10) + ' = 30%.' },
       { enunciado: 'Em um gráfico de setores, um setor de <strong>25%</strong> corresponde a qual ângulo central?', opcoes: ['90°', '45°', '180°', '60°'], correta: 0, explicacao: '25% de 360° = 360° ÷ 4 = 90°.' },
-      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' }
+      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' },
+      { enunciado: 'Em um gráfico de barras, as categorias tiveram os valores <strong>12, 18, 15 e 25</strong>. Qual é a diferença entre a maior e a menor barra?', opcoes: ['13', '10', '7', '15'], correta: 0, explicacao: 'Maior barra = 25; menor barra = 12; diferença = 25 − 12 = 13.' }
     ],
     nivel3: [
       { enunciado: 'A média de 4 números é <strong>7</strong>. Adicionando o número <strong>12</strong> ao conjunto, a nova média será:', opcoes: ['8', '9,5', '7,5', '8,5'], correta: 0, explicacao: 'Soma inicial = 4·7 = 28; nova soma = 40; 40 ÷ 5 = 8.' },
-      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' }
+      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' },
+      { enunciado: 'Um gráfico de colunas mostra o número de livros lidos por turma: 7º A (<strong>24</strong>), 7º B (<strong>30</strong>), 7º C (<strong>18</strong>) e 7º D (<strong>28</strong>). Qual porcentagem do total foi lida pelo <strong>7º B</strong>?', opcoes: ['30%', '25%', '28%', '32%'], correta: 0, explicacao: 'Total = 24 + 30 + 18 + 28 = 100 livros. O 7º B leu ' + f(30, 100) + ' = 30%.' },
+      { enunciado: 'Por que o eixo vertical de um gráfico de colunas deve sempre começar no <strong>zero</strong>?', opcoes: ['Para manter a proporção visual fiel entre as alturas das colunas', 'Porque não existem valores maiores que 100 em gráficos', 'Para impedir o uso de números decimais no eixo', 'Porque as barras só podem ser desenhadas na horizontal'], correta: 0, explicacao: 'Cortar a base do eixo vertical distorce visualmente a razão entre as alturas das colunas, induzindo a erro de leitura.' }
     ]
   };
 

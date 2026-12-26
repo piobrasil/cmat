@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Desenvolva <strong>3x(x + 2)</strong>:', opcoes: ['3x² + 6x', '3x² + 2', '3x + 6', '5x²'], correta: 0, explicacao: '3x · x + 3x · 2 = 3x² + 6x.' },
       { enunciado: 'Reduza os termos semelhantes de <strong>4x² + 5x − x² − 2x</strong>:', opcoes: ['3x² + 3x', '5x² + 7x', '3x² + 7x', '6x³'], correta: 0, explicacao: '(4 − 1)x² + (5 − 2)x = 3x² + 3x.' },
-      { enunciado: 'Desenvolva <strong>(x + 2)(x + 3)</strong>:', opcoes: ['x² + 5x + 6', 'x² + 6x + 5', 'x² + 5', '2x + 5'], correta: 0, explicacao: 'x² + 3x + 2x + 6 = x² + 5x + 6.' }
+      { enunciado: 'Desenvolva <strong>(x + 2)(x + 3)</strong>:', opcoes: ['x² + 5x + 6', 'x² + 6x + 5', 'x² + 5', '2x + 5'], correta: 0, explicacao: 'x² + 3x + 2x + 6 = x² + 5x + 6.' },
+      { enunciado: 'Desenvolva <strong>−2x(x − 4)</strong>:', opcoes: ['−2x² − 8x', '−2x² + 8x', '2x² − 8x', '−2x − 8'], correta: 1, explicacao: '(−2x) · x + (−2x) · (−4) = −2x² + 8x.' },
+      { enunciado: 'Reduza os termos semelhantes de <strong>7a − 3b + 2a + 5b</strong>:', opcoes: ['5a + 2b', '9a − 8b', '9a + 2b', '11ab'], correta: 2, explicacao: '(7 + 2)a + (−3 + 5)b = 9a + 2b.' }
     ],
     nivel2: [
       { enunciado: 'Simplifique <strong>2x(x + 3) + (x − 1)(x + 4)</strong>:', opcoes: ['3x² + 9x − 4', '3x² + 3x − 4', '2x² + 9x − 4', '3x² + 10x − 4'], correta: 0, explicacao: '(2x² + 6x) + (x² + 3x − 4) = 3x² + 9x − 4.' },
       { enunciado: 'Desenvolva <strong>(2x − 1)(x + 5)</strong>:', opcoes: ['2x² + 9x − 5', '2x² + 11x − 5', '2x² − 9x − 5', '2x² + 4x − 5'], correta: 0, explicacao: '2x² + 10x − x − 5 = 2x² + 9x − 5.' },
-      { enunciado: 'Simplifique <strong>5(x − 2) − 3(x − 4)</strong>:', opcoes: ['2x + 2', '2x − 22', '2x − 2', '8x + 2'], correta: 0, explicacao: '5x − 10 − 3x + 12 = 2x + 2.' }
+      { enunciado: 'Simplifique <strong>5(x − 2) − 3(x − 4)</strong>:', opcoes: ['2x + 2', '2x − 22', '2x − 2', '8x + 2'], correta: 0, explicacao: '5x − 10 − 3x + 12 = 2x + 2.' },
+      { enunciado: 'Desenvolva <strong>(x − 4)(x − 6)</strong>:', opcoes: ['x² − 10x − 24', 'x² − 10x + 24', 'x² + 10x + 24', 'x² − 2x + 24'], correta: 1, explicacao: 'x² − 6x − 4x + 24 = x² − 10x + 24.' },
+      { enunciado: 'Simplifique <strong>3(2x + 1) − 2(x − 5)</strong>:', opcoes: ['4x − 7', '4x − 13', '8x + 13', '4x + 13'], correta: 3, explicacao: '6x + 3 − 2x + 10 = 4x + 13.' }
     ],
     nivel3: [
       { enunciado: 'Simplifique <strong>(x + 3)(x − 2) − x(x + 1)</strong>:', opcoes: ['−6', '2x − 6', '−2x − 6', '6'], correta: 0, explicacao: '(x² + x − 6) − (x² + x) = −6.' },
-      { enunciado: 'Desenvolva <strong>(3a − 2)(2a − 5)</strong>:', opcoes: ['6a² − 19a + 10', '6a² − 11a + 10', '6a² − 19a − 10', '5a² − 19a + 10'], correta: 0, explicacao: '6a² − 15a − 4a + 10 = 6a² − 19a + 10.' }
+      { enunciado: 'Desenvolva <strong>(3a − 2)(2a − 5)</strong>:', opcoes: ['6a² − 19a + 10', '6a² − 11a + 10', '6a² − 19a − 10', '5a² − 19a + 10'], correta: 0, explicacao: '6a² − 15a − 4a + 10 = 6a² − 19a + 10.' },
+      { enunciado: 'De um retângulo de lados <strong>2x + 3</strong> e <strong>x + 4</strong> retira-se um quadrado de lado <strong>x</strong>. Qual expressão representa a área restante?', opcoes: ['x² + 7x + 12', 'x² + 11x + 12', '2x² + 11x + 12', '3x² + 11x + 12'], correta: 1, explicacao: '(2x + 3)(x + 4) − x² = (2x² + 11x + 12) − x² = x² + 11x + 12.' },
+      { enunciado: 'Simplifique <strong>(x + 2)(x − 5) − (x − 1)(x + 4)</strong>:', opcoes: ['−6x − 14', '6x − 6', '−6x − 6', '−6'], correta: 2, explicacao: '(x² − 3x − 10) − (x² + 3x − 4) = x² − 3x − 10 − x² − 3x + 4 = −6x − 6.' }
     ]
   };
 

@@ -42,23 +42,78 @@
     return out;
   }
 
-  var BANCO = {
-    nivel1: [
-      { enunciado: 'Qual fração corresponde ao número decimal <strong>−0,75</strong> na forma irredutível?', opcoes: [f('−3', 4), f('−7', 5), f('−3', 5), f('−75', 10)], correta: 0, explicacao: '−0,75 = ' + f('−75', 100) + ' = ' + f('−3', 4) + '.' },
-      { enunciado: 'Calcule <strong>' + f(2, 5) + ' + ' + f(1, 5) + '</strong>:', opcoes: [f(3, 5), f(3, 10), f(2, 25), f(1, 5)], correta: 0, explicacao: 'Denominadores iguais: soma os numeradores e conserva o denominador (' + f(3, 5) + ').' },
-      { enunciado: 'Calcule <strong>' + f(1, 2) + ' + ' + f(1, 3) + '</strong>:', opcoes: [f(5, 6), f(2, 5), f(1, 6), f(2, 6)], correta: 0, explicacao: 'MMC(2, 3) = 6 ⇒ ' + f(3, 6) + ' + ' + f(2, 6) + ' = ' + f(5, 6) + '.' },
-      { enunciado: 'Qual número racional está localizado exatamente entre <strong>−1</strong> e <strong>0</strong>?', opcoes: ['−0,5', '+0,5', '−1,5', '−2'], correta: 0, explicacao: '−0,5 = ' + f('−1', 2) + ' fica exatamente no ponto médio entre −1 e 0.' }
-    ],
-    nivel2: [
-      { enunciado: 'Calcule <strong>' + f('−3', 4) + ' + ' + f(1, 2) + '</strong>:', opcoes: [f('−1', 4), f('+1', 4), f('−2', 6), f('−5', 4)], correta: 0, explicacao: f('−3', 4) + ' + ' + f(2, 4) + ' = ' + f('−1', 4) + '.' },
-      { enunciado: 'Calcule <strong>' + f(5, 6) + ' − ' + f(1, 4) + '</strong>:', opcoes: [f(7, 12), f(4, 2), f(1, 3), f(13, 12)], correta: 0, explicacao: 'MMC(6, 4) = 12 ⇒ ' + f(10, 12) + ' − ' + f(3, 12) + ' = ' + f(7, 12) + '.' },
-      { enunciado: 'Qual comparação é verdadeira?', opcoes: [f('−1', 4) + ' &gt; ' + f('−3', 4), f('−1', 2) + ' &lt; ' + f('−5', 4), f(2, 3) + ' &lt; ' + f(1, 2), '−0,2 &lt; −0,8'], correta: 0, explicacao: 'Na reta numérica, −0,25 está à direita de −0,75.' },
-      { enunciado: 'Um tanque tinha <strong>' + f(5, 6) + '</strong> de água e foram gastos <strong>' + f(1, 3) + '</strong>. Qual fração restou?', opcoes: [f(1, 2), f(4, 3), f(2, 3), f(1, 6)], correta: 0, explicacao: f(5, 6) + ' − ' + f(2, 6) + ' = ' + f(3, 6) + ' = ' + f(1, 2) + '.' }
-    ],
-    nivel3: [
-      { enunciado: 'Calcule <strong>(' + f('−2', 3) + ') − (' + f('−5', 6) + ')</strong>:', opcoes: [f('+1', 6), f('−3', 2), f('−1', 6), f('+7', 6)], correta: 0, explicacao: f('−4', 6) + ' + ' + f(5, 6) + ' = ' + f('+1', 6) + '.' },
-      { enunciado: 'Ana gastou <strong>' + f(1, 4) + '</strong> da mesada em livros e <strong>' + f(2, 5) + '</strong> em um jogo. Que fração da mesada sobrou?', opcoes: [f(7, 20), f(13, 20), f(3, 9), f(9, 20)], correta: 0, explicacao: 'Gasto: ' + f(5, 20) + ' + ' + f(8, 20) + ' = ' + f(13, 20) + '. Sobrou: 1 − ' + f(13, 20) + ' = ' + f(7, 20) + '.' }
-    ]
+  var BANCOS_POR_MODO = {
+    reta: {
+      nivel1: [
+        { enunciado: 'Qual fração corresponde ao número decimal <strong>−0,75</strong> na forma irredutível?', opcoes: [f('−3', 4), f('−7', 5), f('−3', 5), f('−75', 10)], correta: 0, explicacao: '−0,75 = ' + f('−75', 100) + ' = ' + f('−3', 4) + '.' },
+        { enunciado: 'Qual número racional está localizado exatamente entre <strong>−1</strong> e <strong>0</strong>?', opcoes: ['+0,5', '−0,5', '−1,5', '−2'], correta: 1, explicacao: '−0,5 = ' + f('−1', 2) + ' fica exatamente no ponto médio entre −1 e 0.' },
+        { enunciado: 'Qual é o <strong>módulo</strong> (valor absoluto) de <strong>' + f('−3', 5) + '</strong>?', opcoes: [f('−3', 5), f(5, 3), f(3, 5), f('−5', 3)], correta: 2, explicacao: 'O módulo é a distância até o zero na reta numérica, portanto é sempre não negativo: |' + f('−3', 5) + '| = ' + f(3, 5) + '.' },
+        { enunciado: 'Qual é o <strong>oposto</strong> (simétrico) de <strong>' + f('+7', 4) + '</strong> na reta numérica?', opcoes: [f(4, 7), f('−4', 7), f(7, 4), f('−7', 4)], correta: 3, explicacao: 'Números opostos têm o mesmo módulo e sinais contrários: o oposto de ' + f('+7', 4) + ' é ' + f('−7', 4) + '.' },
+        { enunciado: 'Entre dois números racionais negativos na reta numérica, qual deles é o <strong>maior</strong>?', opcoes: ['O que está mais próximo de zero (à direita)', 'O que está mais distante de zero (à esquerda)', 'O que tem maior módulo', 'O de maior denominador'], correta: 0, explicacao: 'Quanto mais à direita na reta numérica, maior é o número.' }
+      ],
+      nivel2: [
+        { enunciado: 'Qual comparação é verdadeira?', opcoes: [f('−1', 2) + ' &lt; ' + f('−5', 4), f('−1', 4) + ' &gt; ' + f('−3', 4), f(2, 3) + ' &lt; ' + f(1, 2), '−0,2 &lt; −0,8'], correta: 1, explicacao: 'Na reta numérica, −0,25 está à direita de −0,75; logo ' + f('−1', 4) + ' &gt; ' + f('−3', 4) + '.' },
+        { enunciado: 'Qual é a forma decimal da fração <strong>' + f('−5', 8) + '</strong>?', opcoes: ['−0,58', '−0,65', '−0,625', '−1,6'], correta: 2, explicacao: 'Dividindo 5 por 8 obtemos 0,625; mantendo o sinal negativo: −0,625.' },
+        { enunciado: 'Entre quais dois números inteiros consecutivos está localizada a fração <strong>' + f('−7', 3) + '</strong>?', opcoes: ['Entre −2 e −1', 'Entre −4 e −3', 'Entre 2 e 3', 'Entre −3 e −2'], correta: 3, explicacao: f('−7', 3) + ' ≈ −2,33, que fica entre −3 e −2 na reta numérica.' },
+        { enunciado: 'Qual é o valor de <strong>|−1,4| + |+0,6|</strong>?', opcoes: ['2', '−0,8', '0,8', '−2'], correta: 0, explicacao: '|−1,4| = 1,4 e |+0,6| = 0,6 ⇒ 1,4 + 0,6 = 2.' },
+        { enunciado: 'Ordene do <strong>menor para o maior</strong> os números: <strong>−0,8</strong>, <strong>−0,2</strong> e <strong>−1,1</strong>.', opcoes: ['−0,2 &lt; −0,8 &lt; −1,1', '−1,1 &lt; −0,8 &lt; −0,2', '−0,8 &lt; −1,1 &lt; −0,2', '−1,1 &lt; −0,2 &lt; −0,8'], correta: 1, explicacao: 'Da esquerda para a direita na reta numérica: −1,1 &lt; −0,8 &lt; −0,2.' }
+      ],
+      nivel3: [
+        { enunciado: 'Qual número racional está exatamente no <strong>ponto médio</strong> entre <strong>' + f('−1', 2) + '</strong> e <strong>' + f(3, 4) + '</strong>?', opcoes: [f(1, 4), f(5, 8), f(1, 8), f('−1', 8)], correta: 2, explicacao: 'Ponto médio = (' + f('−1', 2) + ' + ' + f(3, 4) + ') ÷ 2 = ' + f(1, 4) + ' ÷ 2 = ' + f(1, 8) + '.' },
+        { enunciado: 'Qual é a <strong>distância</strong> na reta numérica entre <strong>' + f('−3', 4) + '</strong> e <strong>' + f(1, 2) + '</strong>?', opcoes: [f(1, 4), f('−1', 4), f(3, 4), f(5, 4)], correta: 3, explicacao: '|' + f(1, 2) + ' − (' + f('−3', 4) + ')| = |' + f(2, 4) + ' + ' + f(3, 4) + '| = ' + f(5, 4) + '.' },
+        { enunciado: 'Qual fração está compreendida entre <strong>' + f(1, 3) + '</strong> e <strong>' + f(1, 2) + '</strong>?', opcoes: [f(5, 12), f(1, 4), f(2, 3), f(1, 6)], correta: 0, explicacao: f(1, 3) + ' = ' + f(4, 12) + ' e ' + f(1, 2) + ' = ' + f(6, 12) + '. Entre elas está ' + f(5, 12) + '.' },
+        { enunciado: 'Se <strong>x = ' + f('−5', 6) + '</strong> e <strong>y = ' + f('−3', 4) + '</strong>, qual afirmação é verdadeira?', opcoes: ['x &gt; y e |x| &gt; |y|', 'x &lt; y e |x| &gt; |y|', 'x &lt; y e |x| &lt; |y|', 'x = y'], correta: 1, explicacao: 'x = ' + f('−10', 12) + ' e y = ' + f('−9', 12) + '. Logo x está à esquerda de y (x &lt; y), mas |x| &gt; |y|.' }
+      ]
+    },
+    mmc: {
+      nivel1: [
+        { enunciado: 'Calcule <strong>' + f(2, 5) + ' + ' + f(1, 5) + '</strong>:', opcoes: [f(3, 5), f(3, 10), f(2, 25), f(1, 5)], correta: 0, explicacao: 'Denominadores iguais: soma os numeradores e conserva o denominador (' + f(3, 5) + ').' },
+        { enunciado: 'Calcule <strong>' + f(1, 2) + ' + ' + f(1, 3) + '</strong>:', opcoes: [f(2, 5), f(5, 6), f(1, 6), f(2, 6)], correta: 1, explicacao: 'MMC(2, 3) = 6 ⇒ ' + f(3, 6) + ' + ' + f(2, 6) + ' = ' + f(5, 6) + '.' },
+        { enunciado: 'Calcule <strong>' + f(7, 8) + ' − ' + f(3, 8) + '</strong> na forma irredutível:', opcoes: [f(4, 16), f(10, 8), f(1, 2), f(3, 4)], correta: 2, explicacao: 'Denominadores iguais: ' + f(7, 8) + ' − ' + f(3, 8) + ' = ' + f(4, 8) + ' = ' + f(1, 2) + '.' },
+        { enunciado: 'Para somar <strong>' + f(1, 4) + ' + ' + f(1, 6) + '</strong>, qual é o menor denominador comum (MMC)?', opcoes: ['10', '24', '6', '12'], correta: 3, explicacao: 'Múltiplos de 4: 4, 8, 12… Múltiplos de 6: 6, 12… Logo MMC(4, 6) = 12.' },
+        { enunciado: 'Calcule <strong>1 − ' + f(3, 7) + '</strong>:', opcoes: [f(4, 7), f(2, 7), f(10, 7), f(3, 7)], correta: 0, explicacao: 'Escrevemos 1 = ' + f(7, 7) + ' ⇒ ' + f(7, 7) + ' − ' + f(3, 7) + ' = ' + f(4, 7) + '.' }
+      ],
+      nivel2: [
+        { enunciado: 'Calcule <strong>' + f('−3', 4) + ' + ' + f(1, 2) + '</strong>:', opcoes: [f('+1', 4), f('−1', 4), f('−2', 6), f('−5', 4)], correta: 1, explicacao: f('−3', 4) + ' + ' + f(2, 4) + ' = ' + f('−1', 4) + '.' },
+        { enunciado: 'Calcule <strong>' + f(5, 6) + ' − ' + f(1, 4) + '</strong>:', opcoes: [f(4, 2), f(1, 3), f(7, 12), f(13, 12)], correta: 2, explicacao: 'MMC(6, 4) = 12 ⇒ ' + f(10, 12) + ' − ' + f(3, 12) + ' = ' + f(7, 12) + '.' },
+        { enunciado: 'Um tanque tinha <strong>' + f(5, 6) + '</strong> de água e foram gastos <strong>' + f(1, 3) + '</strong>. Qual fração restou?', opcoes: [f(4, 3), f(2, 3), f(1, 6), f(1, 2)], correta: 3, explicacao: f(5, 6) + ' − ' + f(2, 6) + ' = ' + f(3, 6) + ' = ' + f(1, 2) + '.' },
+        { enunciado: 'Calcule <strong>' + f(3, 5) + ' + ' + f(1, 2) + '</strong> na forma irredutível:', opcoes: [f(11, 10), f(4, 7), f(4, 10), f(7, 10)], correta: 0, explicacao: 'MMC(5, 2) = 10 ⇒ ' + f(6, 10) + ' + ' + f(5, 10) + ' = ' + f(11, 10) + '.' },
+        { enunciado: 'Calcule <strong>' + f(2, 3) + ' − ' + f(5, 9) + '</strong>:', opcoes: [f(3, 6), f(1, 9), f(7, 9), f(1, 3)], correta: 1, explicacao: 'MMC(3, 9) = 9 ⇒ ' + f(6, 9) + ' − ' + f(5, 9) + ' = ' + f(1, 9) + '.' }
+      ],
+      nivel3: [
+        { enunciado: 'Calcule <strong>(' + f('−2', 3) + ') − (' + f('−5', 6) + ')</strong>:', opcoes: [f('−3', 2), f('−1', 6), f('+1', 6), f('+7', 6)], correta: 2, explicacao: f('−4', 6) + ' + ' + f(5, 6) + ' = ' + f('+1', 6) + '.' },
+        { enunciado: 'Ana gastou <strong>' + f(1, 4) + '</strong> da mesada em livros e <strong>' + f(2, 5) + '</strong> em um jogo. Que fração da mesada sobrou?', opcoes: [f(13, 20), f(3, 9), f(9, 20), f(7, 20)], correta: 3, explicacao: 'Gasto: ' + f(5, 20) + ' + ' + f(8, 20) + ' = ' + f(13, 20) + '. Sobrou: 1 − ' + f(13, 20) + ' = ' + f(7, 20) + '.' },
+        { enunciado: 'Calcule <strong>' + f(3, 4) + ' − ' + f(5, 6) + ' + ' + f(1, 3) + '</strong>:', opcoes: [f(1, 4), f(1, 2), f('−1', 4), f(5, 12)], correta: 0, explicacao: 'MMC(4, 6, 3) = 12 ⇒ ' + f(9, 12) + ' − ' + f(10, 12) + ' + ' + f(4, 12) + ' = ' + f(3, 12) + ' = ' + f(1, 4) + '.' },
+        { enunciado: 'Calcule <strong>(' + f(5, 6) + ' − ' + f(1, 2) + ') − (' + f(3, 4) + ' − ' + f(1, 3) + ')</strong>:', opcoes: [f(1, 12), f('−1', 12), f('−1', 6), f(3, 4)], correta: 1, explicacao: '(' + f(5, 6) + ' − ' + f(3, 6) + ') − (' + f(9, 12) + ' − ' + f(4, 12) + ') = ' + f(2, 6) + ' − ' + f(5, 12) + ' = ' + f(4, 12) + ' − ' + f(5, 12) + ' = ' + f('−1', 12) + '.' }
+      ]
+    },
+    setores: {
+      nivel1: [
+        { enunciado: 'Qual porcentagem corresponde à fração <strong>' + f(1, 4) + '</strong> em um gráfico de setores?', opcoes: ['25%', '20%', '40%', '14%'], correta: 0, explicacao: '1 ÷ 4 = 0,25 = 25%.' },
+        { enunciado: 'Qual fração irredutível representa <strong>50%</strong> de um inteiro?', opcoes: [f(1, 5), f(1, 2), f(5, 100), f(2, 5)], correta: 1, explicacao: '50% = ' + f(50, 100) + ' = ' + f(1, 2) + '.' },
+        { enunciado: 'Em um gráfico de setores, um setor corresponde a <strong>0,2</strong> do total. Qual é esse percentual?', opcoes: ['2%', '25%', '20%', '12%'], correta: 2, explicacao: '0,2 = 0,20 = 20%.' },
+        { enunciado: 'Um setor ocupa <strong>' + f(3, 10) + '</strong> de um círculo e outro ocupa <strong>' + f(2, 10) + '</strong>. Quanto falta para completar 100%?', opcoes: ['40%', '60%', '30%', '50%'], correta: 3, explicacao: '30% + 20% = 50%. Restante: 100% − 50% = 50%.' },
+        { enunciado: 'Um ângulo central de <strong>90°</strong> em um gráfico de setores corresponde a qual fração do círculo completo (360°)?', opcoes: [f(1, 4), f(1, 3), f(1, 2), f(1, 6)], correta: 0, explicacao: f(90, 360) + ' = ' + f(1, 4) + '.' }
+      ],
+      nivel2: [
+        { enunciado: 'Qual fração irredutível corresponde a <strong>35%</strong>?', opcoes: [f(3, 5), f(7, 20), f(7, 10), f(35, 20)], correta: 1, explicacao: '35% = ' + f(35, 100) + ' = ' + f(7, 20) + ' (dividindo por 5).' },
+        { enunciado: 'Em um gráfico de setores, a Parte 1 equivale a <strong>' + f(2, 5) + '</strong> e a Parte 2 equivale a <strong>25%</strong>. Qual porcentagem representa o setor restante?', opcoes: ['45%', '25%', '35%', '30%'], correta: 2, explicacao: f(2, 5) + ' = 40%. Soma: 40% + 25% = 65%. Restante: 100% − 65% = 35%.' },
+        { enunciado: 'Qual é a forma decimal de <strong>' + f(3, 8) + '</strong> e sua porcentagem correspondente?', opcoes: ['0,38 e 38%', '0,325 e 32,5%', '0,75 e 75%', '0,375 e 37,5%'], correta: 3, explicacao: '3 ÷ 8 = 0,375 = 37,5%.' },
+        { enunciado: 'Um ângulo central de <strong>72°</strong> em um gráfico de setores representa qual porcentagem do total?', opcoes: ['20%', '15%', '25%', '36%'], correta: 0, explicacao: f(72, 360) + ' = ' + f(1, 5) + ' = 0,20 = 20%.' },
+        { enunciado: 'Em uma pesquisa com <strong>200 alunos</strong>, <strong>' + f(3, 4) + '</strong> preferem futebol. Quantos alunos são esses?', opcoes: ['120 alunos', '150 alunos', '160 alunos', '50 alunos'], correta: 1, explicacao: f(3, 4) + ' de 200 = 0,75 · 200 = 150 alunos.' }
+      ],
+      nivel3: [
+        { enunciado: 'Um setor circular representa <strong>15%</strong> de uma pesquisa. Qual é a medida do seu <strong>ângulo central</strong>?', opcoes: ['36°', '45°', '54°', '60°'], correta: 2, explicacao: '0,15 · 360° = 54°.' },
+        { enunciado: 'Em um gráfico de setores, duas categorias ocupam <strong>' + f(1, 3) + '</strong> e <strong>' + f(1, 6) + '</strong> do total. Qual porcentagem e ângulo central correspondem ao restante?', opcoes: ['40% e 144°', '25% e 90°', '60% e 216°', '50% e 180°'], correta: 3, explicacao: f(1, 3) + ' + ' + f(1, 6) + ' = ' + f(2, 6) + ' + ' + f(1, 6) + ' = ' + f(3, 6) + ' = ' + f(1, 2) + '. Restante: ' + f(1, 2) + ' = 50% e 180°.' },
+        { enunciado: 'Dois setores ocupam <strong>' + f(3, 8) + '</strong> e <strong>' + f(1, 4) + '</strong> do círculo. Qual fração irredutível corresponde ao complemento para 1 inteiro?', opcoes: [f(3, 8), f(5, 8), f(1, 4), f(1, 8)], correta: 0, explicacao: f(3, 8) + ' + ' + f(2, 8) + ' = ' + f(5, 8) + '. Restante: 1 − ' + f(5, 8) + ' = ' + f(3, 8) + '.' },
+        { enunciado: 'Um orçamento de <strong>R$ 2 000,00</strong> destina <strong>0,35</strong> para alimentação, <strong>' + f(2, 5) + '</strong> para moradia e o restante para lazer. Quanto vai para lazer?', opcoes: ['R$ 400,00', 'R$ 500,00', 'R$ 600,00', 'R$ 700,00'], correta: 1, explicacao: f(2, 5) + ' = 0,40. Soma: 0,35 + 0,40 = 0,75. Lazer: 0,25 · 2 000 = R$ 500,00.' }
+      ]
+    }
+  };
+  var TITULOS_POR_MODO = {
+    reta: 'Desafio: Racionais na Reta Numérica',
+    mmc: 'Desafio: Adição e Subtração de Frações',
+    setores: 'Desafio: Frações, Decimais e Porcentagens'
   };
 
   function mdc(a, b) { a = Math.abs(a); b = Math.abs(b); return b === 0 ? a : mdc(b, a % b); }
@@ -70,6 +125,8 @@
     iniciado = true;
 
     var modoCena = svg.getAttribute('data-op-inicial') || 'mmc';
+    var bancoAtivo = BANCOS_POR_MODO[modoCena] || BANCOS_POR_MODO['mmc'];
+    var tituloAtivo = TITULOS_POR_MODO[modoCena] || TITULOS_POR_MODO['mmc'];
     var rngN1 = document.getElementById('rng-r1-n1');
     var rngD1 = document.getElementById('rng-r1-d1');
     var rngN2 = document.getElementById('rng-r1-n2');
@@ -224,7 +281,7 @@
         if (pDes) pDes.style.display = (modo === 'desafio') ? '' : 'none';
         if (modo === 'desafio' && !desafioMontado && window.CMAT_DESAFIO) {
           desafioMontado = true;
-          window.CMAT_DESAFIO.montar({ containerId: 'lab-desafio-box', top5Id: 'lab-top5-box', jogoId: 'lab-7ano-racionais1-' + modoCena, titulo: 'Desafio: Números Racionais (I)', banco: BANCO });
+          window.CMAT_DESAFIO.montar({ containerId: 'lab-desafio-box', top5Id: 'lab-top5-box', jogoId: 'lab-7ano-racionais1-' + modoCena, titulo: tituloAtivo, banco: bancoAtivo });
         }
       });
     });

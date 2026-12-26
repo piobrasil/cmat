@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Qual paralelogramo tem diagonais <strong>sempre perpendiculares</strong> e bissetrizes dos ângulos?', opcoes: ['Losango', 'Retângulo qualquer', 'Trapézio isósceles', 'Paralelogramo qualquer'], correta: 0, explicacao: 'No losango (e no quadrado), as diagonais formam 90° e dividem os ângulos ao meio.' },
-      { enunciado: 'Qual paralelogramo tem 4 ângulos retos e diagonais <strong>congruentes</strong>?', opcoes: ['Retângulo', 'Losango qualquer', 'Trapézio retângulo', 'Trapézio escaleno'], correta: 0, explicacao: 'O retângulo possui 4 ângulos de 90° e diagonais de mesmo comprimento.' }
+      { enunciado: 'Qual paralelogramo tem 4 ângulos retos e diagonais <strong>congruentes</strong>?', opcoes: ['Retângulo', 'Losango qualquer', 'Trapézio retângulo', 'Trapézio escaleno'], correta: 0, explicacao: 'O retângulo possui 4 ângulos de 90° e diagonais de mesmo comprimento.' },
+      { enunciado: 'Qual quadrilátero reúne as propriedades de <strong>retângulo e losango</strong> ao mesmo tempo?', opcoes: ['Quadrado', 'Trapézio isósceles', 'Paralelogramo qualquer', 'Deltoide'], correta: 0, explicacao: 'O quadrado tem 4 lados congruentes (losango) e 4 ângulos de 90° (retângulo).' },
+      { enunciado: 'Em um retângulo, se uma diagonal mede <strong>14 cm</strong>, quanto mede a outra diagonal?', opcoes: ['14 cm', '7 cm', '28 cm', '10 cm'], correta: 0, explicacao: 'As diagonais de todo retângulo são congruentes: AC = BD = 14 cm.' },
+      { enunciado: 'Qual é a medida do ângulo formado por cada diagonal com o lado de um <strong>quadrado</strong>?', opcoes: ['45°', '90°', '60°', '30°'], correta: 0, explicacao: 'No quadrado, as diagonais são bissetrizes dos ângulos de 90° ⇒ 90° ÷ 2 = 45°.' }
     ],
     nivel2: [
       { enunciado: 'Em um losango, o ângulo interno mede <strong>110°</strong>. A diagonal que sai desse vértice forma com o lado:', opcoes: ['55°', '110°', '90°', '35°'], correta: 0, explicacao: 'Diagonal é bissetriz no losango: 110° ÷ 2 = 55°.' },
-      { enunciado: 'Qual afirmação é <strong>SEMPRE verdadeira</strong>?', opcoes: ['Todo quadrado é retângulo e losango', 'Todo losango é quadrado', 'Todo retângulo é quadrado', 'Todo paralelogramo tem diagonais iguais'], correta: 0, explicacao: 'O quadrado reúne todas as propriedades de retângulo e losango.' }
+      { enunciado: 'Qual afirmação é <strong>SEMPRE verdadeira</strong>?', opcoes: ['Todo quadrado é retângulo e losango', 'Todo losango é quadrado', 'Todo retângulo é quadrado', 'Todo paralelogramo tem diagonais iguais'], correta: 0, explicacao: 'O quadrado reúne todas as propriedades de retângulo e losango.' },
+      { enunciado: 'Em um retângulo ABCD, as diagonais AC e BD cruzam-se em M. Se AM = <strong>7 cm</strong>, quanto mede a diagonal BD?', opcoes: ['14 cm', '7 cm', '21 cm', '3,5 cm'], correta: 0, explicacao: 'As diagonais se bissetam (AC = 2 · AM = 14 cm) e são congruentes (BD = AC = 14 cm).' },
+      { enunciado: 'Em um losango, um ângulo interno agudo mede <strong>64°</strong>. Quanto mede um ângulo obtuso desse losango?', opcoes: ['116°', '64°', '128°', '26°'], correta: 0, explicacao: 'Ângulos consecutivos de um losango são suplementares: 180° − 64° = 116°.' },
+      { enunciado: 'O perímetro de um quadrado é <strong>36 cm</strong>. Qual é a medida de cada lado e a soma dos seus 4 ângulos internos?', opcoes: ['9 cm e 360°', '6 cm e 360°', '9 cm e 180°', '12 cm e 360°'], correta: 0, explicacao: 'Lado = 36 ÷ 4 = 9 cm; em todo quadrilátero, os ângulos internos somam 360° (4 · 90° = 360°).' }
     ],
     nivel3: [
-      { enunciado: 'Um losango tem diagonais medindo <strong>6 cm e 8 cm</strong>. Quanto mede cada lado?', opcoes: ['5 cm', '7 cm', '10 cm', '14 cm'], correta: 0, explicacao: 'Metades das diagonais: 3 cm e 4 cm (triângulo retângulo) ⇒ lado = √(3²+4²) = 5 cm.' }
+      { enunciado: 'Um losango tem diagonais medindo <strong>6 cm e 8 cm</strong>. Quanto mede cada lado?', opcoes: ['5 cm', '7 cm', '10 cm', '14 cm'], correta: 0, explicacao: 'Metades das diagonais: 3 cm e 4 cm (triângulo retângulo) ⇒ lado = √(3²+4²) = 5 cm.' },
+      { enunciado: 'Um losango tem lado medindo <strong>13 cm</strong> e diagonal menor medindo <strong>10 cm</strong>. Quanto mede a diagonal maior?', opcoes: ['24 cm', '12 cm', '18 cm', '26 cm'], correta: 0, explicacao: 'Metade da diagonal menor = 5 cm. No triângulo retângulo: (D/2)² + 5² = 13² ⇒ (D/2)² = 169 − 25 = 144 ⇒ D/2 = 12 cm ⇒ D = 24 cm.' },
+      { enunciado: 'Um retângulo tem perímetro de <strong>34 cm</strong> e uma diagonal de <strong>13 cm</strong>. Quais são as medidas dos seus lados?', opcoes: ['5 cm e 12 cm', '6 cm e 11 cm', '7 cm e 10 cm', '8 cm e 9 cm'], correta: 0, explicacao: 'Semiperímetro: a + b = 17 e pelo triângulo retângulo: a² + b² = 13² = 169. Testando 5 e 12: 5 + 12 = 17 e 25 + 144 = 169 ✓.' },
+      { enunciado: 'Em um losango ABCD, a diagonal AC forma um ângulo de <strong>(2x + 10)°</strong> com o lado AB, e o ângulo interno Â mede <strong>(5x + 5)°</strong>. Quanto mede o ângulo obtuso B̂?', opcoes: ['80°', '100°', '120°', '95°'], correta: 1, explicacao: 'Como a diagonal é bissetriz no losango: 2(2x + 10) = 5x + 5 ⇒ 4x + 20 = 5x + 5 ⇒ x = 15. Logo Â = 5(15) + 5 = 80° e B̂ = 180° − 80° = 100°.' }
     ]
   };
 

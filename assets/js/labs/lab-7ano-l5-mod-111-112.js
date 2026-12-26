@@ -12,17 +12,21 @@
       { enunciado: 'Na proporção <strong>' + f(3, 4) + ' = ' + f('x', 20) + '</strong>, qual é o valor de <strong>x</strong>?', opcoes: ['15', '12', '16', '24'], correta: 0, explicacao: '4x = 60 ⇒ x = 15.' },
       { enunciado: 'Se <strong>4 cadernos</strong> custam <strong>R$ 36,00</strong>, quanto custam <strong>7 cadernos</strong>?', opcoes: ['R$ 63,00', 'R$ 56,00', 'R$ 72,00', 'R$ 49,00'], correta: 0, explicacao: 'Cada caderno custa R$ 9,00 ⇒ 7 · 9 = R$ 63,00 (diretamente proporcionais).' },
       { enunciado: 'Velocidade e tempo gasto em uma mesma viagem são grandezas:', opcoes: ['Inversamente proporcionais', 'Diretamente proporcionais', 'Não proporcionais', 'Iguais'], correta: 0, explicacao: 'Dobrando a velocidade, o tempo cai pela metade.' },
-      { enunciado: 'Se <strong>3 operários</strong> fazem um muro em <strong>12 dias</strong>, em quantos dias <strong>6 operários</strong> fariam o mesmo muro?', opcoes: ['6 dias', '24 dias', '9 dias', '4 dias'], correta: 0, explicacao: 'Inversamente proporcionais: 3·12 = 6·x ⇒ x = 6 dias.' }
+      { enunciado: 'Se <strong>3 operários</strong> fazem um muro em <strong>12 dias</strong>, em quantos dias <strong>6 operários</strong> fariam o mesmo muro?', opcoes: ['6 dias', '24 dias', '9 dias', '4 dias'], correta: 0, explicacao: 'Inversamente proporcionais: 3·12 = 6·x ⇒ x = 6 dias.' },
+      { enunciado: 'Uma impressora imprime <strong>45 páginas em 3 minutos</strong>. Quantas páginas ela imprime em <strong>7 minutos</strong>?', opcoes: ['105 páginas', '90 páginas', '115 páginas', '120 páginas'], correta: 0, explicacao: 'Diretamente proporcionais: 3x = 45 · 7 = 315 ⇒ x = 105 páginas.' }
     ],
     nivel2: [
       { enunciado: 'Dividindo <strong>120</strong> em partes diretamente proporcionais a <strong>2 e 3</strong>, obtemos:', opcoes: ['48 e 72', '40 e 80', '50 e 70', '30 e 90'], correta: 0, explicacao: '2k + 3k = 120 ⇒ k = 24 ⇒ 48 e 72.' },
       { enunciado: 'Na propriedade fundamental das proporções, em <strong>' + f('a', 'b') + ' = ' + f('c', 'd') + '</strong> sempre vale:', opcoes: ['a · d = b · c', 'a + d = b + c', 'a · b = c · d', 'a − c = b − d'], correta: 0, explicacao: 'O produto dos extremos é igual ao produto dos meios.' },
       { enunciado: 'Em <strong>8 horas</strong>, uma torneira enche <strong>240 litros</strong>. Quantos litros enche em <strong>5 horas</strong>?', opcoes: ['150 L', '160 L', '120 L', '180 L'], correta: 0, explicacao: '30 L/h · 5 h = 150 L.' },
-      { enunciado: 'Um carro a <strong>60 km/h</strong> faz um trajeto em <strong>4 h</strong>. A <strong>80 km/h</strong>, fará em:', opcoes: ['3 h', '5,3 h', '2 h', '3,5 h'], correta: 0, explicacao: '60·4 = 80·t ⇒ t = 240 ÷ 80 = 3 h.' }
+      { enunciado: 'Um carro a <strong>60 km/h</strong> faz um trajeto em <strong>4 h</strong>. A <strong>80 km/h</strong>, fará em:', opcoes: ['3 h', '5,3 h', '2 h', '3,5 h'], correta: 0, explicacao: '60·4 = 80·t ⇒ t = 240 ÷ 80 = 3 h.' },
+      { enunciado: 'Uma equipe de <strong>5 pintores</strong> pinta uma casa em <strong>12 dias</strong>. Em quantos dias <strong>4 pintores</strong> com o mesmo ritmo pintariam a mesma casa?', opcoes: ['15 dias', '9,6 dias', '16 dias', '14 dias'], correta: 0, explicacao: 'Inversamente proporcionais: 5 · 12 = 4 · d ⇒ 60 = 4d ⇒ d = 15 dias.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>4 máquinas</strong> produzem <strong>200 peças em 5 dias</strong>, quantas peças <strong>6 máquinas</strong> produzem em <strong>10 dias</strong>?', opcoes: ['600 peças', '400 peças', '300 peças', '500 peças'], correta: 0, explicacao: '200 · ' + f(6, 4) + ' · ' + f(10, 5) + ' = 200 · 1,5 · 2 = 600 peças.' },
-      { enunciado: 'Dividindo <strong>100</strong> em partes inversamente proporcionais a <strong>2 e 3</strong>, a maior parte vale:', opcoes: ['60', '40', '75', '50'], correta: 0, explicacao: f('k', 2) + ' + ' + f('k', 3) + ' = 100 ⇒ ' + f('5k', 6) + ' = 100 ⇒ k = 120 ⇒ partes 60 e 40.' }
+      { enunciado: 'Dividindo <strong>100</strong> em partes inversamente proporcionais a <strong>2 e 3</strong>, a maior parte vale:', opcoes: ['60', '40', '75', '50'], correta: 0, explicacao: f('k', 2) + ' + ' + f('k', 3) + ' = 100 ⇒ ' + f('5k', 6) + ' = 100 ⇒ k = 120 ⇒ partes 60 e 40.' },
+      { enunciado: 'Um ônibus a <strong>75 km/h</strong> percorre um trajeto em <strong>2 h 24 min</strong>. A que velocidade média ele deveria ir para fazer o mesmo trajeto em <strong>2 horas</strong>?', opcoes: ['90 km/h', '85 km/h', '95 km/h', '80 km/h'], correta: 0, explicacao: '2 h 24 min = 2,4 h. Inversamente proporcionais: 75 · 2,4 = v · 2 ⇒ 180 = 2v ⇒ v = 90 km/h.' },
+      { enunciado: 'Uma barra de ferro de <strong>2,5 m</strong> pesa <strong>14 kg</strong>. Qual será a massa de uma barra idêntica de <strong>4 m</strong>?', opcoes: ['22,4 kg', '21,6 kg', '24,2 kg', '19,8 kg'], correta: 0, explicacao: 'Diretamente proporcionais: 2,5x = 14 · 4 = 56 ⇒ x = 56 ÷ 2,5 = 22,4 kg.' }
     ]
   };
 

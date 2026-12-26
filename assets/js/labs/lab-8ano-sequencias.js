@@ -65,6 +65,12 @@
         opcoes: ['128', '64', '96', '256'],
         correta: 0,
         explicacao: 'a₆ = 64 e a₇ = 64 · 2 = 128.'
+      },
+      {
+        enunciado: 'Na sequência dos números ímpares (<strong>1, 3, 5, 7, ...</strong>), qual é o <strong>10º termo</strong>?',
+        opcoes: ['17', '19', '21', '20'],
+        correta: 1,
+        explicacao: 'O termo geral é aₙ = 2n − 1; para n = 10, temos 2 · 10 − 1 = 19.'
       }
     ],
     nivel2: [
@@ -91,6 +97,12 @@
         opcoes: ['4n + 1', '4n + 5', '5n − 1', '3n + 2'],
         correta: 0,
         explicacao: 'A razão é +4 e para n = 1 temos 4(1) + 1 = 5.'
+      },
+      {
+        enunciado: 'Na sequência dos números quadrados (<strong>aₙ = n²</strong>), qual é a diferença entre o <strong>8º termo</strong> e o <strong>7º termo</strong>?',
+        opcoes: ['13', '14', '15', '17'],
+        correta: 2,
+        explicacao: 'a₈ = 64 e a₇ = 49 ⇒ 64 − 49 = 15 (que também é 2 · 8 − 1).'
       }
     ],
     nivel3: [
@@ -105,6 +117,18 @@
         opcoes: ['n = 21', 'n = 20', 'n = 22', 'n = 19'],
         correta: 0,
         explicacao: '3n + 1 = 64 ⇒ 3n = 63 ⇒ n = 21.'
+      },
+      {
+        enunciado: 'Qual é a <strong>soma dos 6 primeiros números ímpares</strong> (1 + 3 + 5 + 7 + 9 + 11)?',
+        opcoes: ['30', '35', '36', '42'],
+        correta: 2,
+        explicacao: 'A soma dos n primeiros números ímpares é sempre n²: 6² = 36.'
+      },
+      {
+        enunciado: 'Em uma sequência de números triangulares, <strong>aₙ = n(n + 1) ÷ 2</strong>. Qual figura possui exatamente <strong>55 bolinhas</strong>?',
+        opcoes: ['9ª figura', '10ª figura', '11ª figura', '12ª figura'],
+        correta: 1,
+        explicacao: 'Testando n = 10: 10 · 11 ÷ 2 = 110 ÷ 2 = 55 bolinhas.'
       }
     ]
   };

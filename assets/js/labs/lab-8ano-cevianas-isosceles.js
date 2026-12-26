@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Qual ceviana liga um vértice ao ponto médio do lado oposto?', opcoes: ['Mediana', 'Altura', 'Bissetriz', 'Diagonal'], correta: 0, explicacao: 'Mediana liga o vértice ao ponto médio.' },
-      { enunciado: 'Em relação à base de um triângulo isósceles, mediana, bissetriz e altura:', opcoes: ['Coincidem num único segmento', 'São paralelas', 'Nunca se tocam', 'Formam 60°'], correta: 0, explicacao: 'Pela simetria do isósceles, as três cevianas relativas à base coincidem!' }
+      { enunciado: 'Em relação à base de um triângulo isósceles, mediana, bissetriz e altura:', opcoes: ['Coincidem num único segmento', 'São paralelas', 'Nunca se tocam', 'Formam 60°'], correta: 0, explicacao: 'Pela simetria do isósceles, as três cevianas relativas à base coincidem!' },
+      { enunciado: 'Qual ceviana parte de um vértice e forma ângulo de <strong>90°</strong> com o lado oposto (ou seu prolongamento)?', opcoes: ['Mediana', 'Altura', 'Bissetriz', 'Mediatriz'], correta: 1, explicacao: 'A altura é sempre perpendicular à reta suporte do lado oposto.' },
+      { enunciado: 'Qual ceviana divide um ângulo interno do triângulo em dois ângulos congruentes?', opcoes: ['Altura', 'Mediana', 'Bissetriz', 'Base'], correta: 2, explicacao: 'A bissetriz interna divide o ângulo em duas metades iguais.' },
+      { enunciado: 'Em um triângulo <strong>equilátero</strong>, em quantos vértices a altura, a mediana e a bissetriz coincidem?', opcoes: ['Em nenhum', 'Em apenas 1', 'Em apenas 2', 'Nos 3 vértices'], correta: 3, explicacao: 'Como os 3 lados são iguais, as três cevianas coincidem em todos os 3 vértices.' }
     ],
     nivel2: [
-      { enunciado: 'Num triângulo isósceles de base 16 cm e ângulo do vértice 40°, a altura divide a base em:', opcoes: ['8 cm e 8 cm', '10 cm e 6 cm', '12 cm e 4 cm', '16 cm e 0 cm'], correta: 0, explicacao: 'A altura também é mediana: divide 16 cm ao meio (8 e 8).' }
+      { enunciado: 'Num triângulo isósceles de base 16 cm e ângulo do vértice 40°, a altura divide a base em:', opcoes: ['8 cm e 8 cm', '10 cm e 6 cm', '12 cm e 4 cm', '16 cm e 0 cm'], correta: 0, explicacao: 'A altura também é mediana: divide 16 cm ao meio (8 e 8).' },
+      { enunciado: 'Num triângulo isósceles, cada ângulo da base mede <strong>65°</strong>. Quanto mede o ângulo do vértice?', opcoes: ['50°', '65°', '115°', '25°'], correta: 0, explicacao: '180° − (65° + 65°) = 180° − 130° = 50°.' },
+      { enunciado: 'Num triângulo isósceles com ângulo do vértice igual a <strong>70°</strong>, quanto mede cada ângulo da base?', opcoes: ['70°', '55°', '110°', '35°'], correta: 1, explicacao: '(180° − 70°) ÷ 2 = 110° ÷ 2 = 55°.' },
+      { enunciado: 'Num triângulo isósceles de lados iguais <strong>10 cm</strong> e base <strong>12 cm</strong>, quanto mede a altura relativa à base?', opcoes: ['10 cm', '6 cm', '8 cm', '4 cm'], correta: 2, explicacao: 'A altura divide a base em 6 cm e 6 cm ⇒ h = √(10² − 6²) = √64 = 8 cm.' },
+      { enunciado: 'Em um triângulo isósceles ABC (AB = AC), a altura AH divide a base BC em BM e MC. Se <strong>BM = 2x + 3</strong> e <strong>MC = x + 7</strong>, quanto mede a base inteira <strong>BC</strong>?', opcoes: ['4 cm', '11 cm', '14 cm', '22 cm'], correta: 3, explicacao: 'BM = MC ⇒ 2x + 3 = x + 7 ⇒ x = 4. Assim, BM = MC = 11 cm e BC = 22 cm.' }
     ],
     nivel3: [
-      { enunciado: 'No mesmo triângulo (vértice 40°), cada metade do ângulo do vértice dividida pela altura mede:', opcoes: ['20°', '40°', '70°', '35°'], correta: 0, explicacao: 'A altura também é bissetriz: 40° ÷ 2 = 20°.' }
+      { enunciado: 'No mesmo triângulo (vértice 40°), cada metade do ângulo do vértice dividida pela altura mede:', opcoes: ['20°', '40°', '70°', '35°'], correta: 0, explicacao: 'A altura também é bissetriz: 40° ÷ 2 = 20°.' },
+      { enunciado: 'Num triângulo isósceles ABC (AB = AC), a bissetriz do ângulo do vértice forma 90° com a base. Se cada metade do ângulo do vértice mede <strong>2x</strong> e cada ângulo da base mede <strong>3x</strong>, quanto mede o ângulo do vértice inteiro <strong>Â</strong>?', opcoes: ['72°', '36°', '54°', '60°'], correta: 0, explicacao: 'No triângulo retângulo formado: 2x + 3x = 90° ⇒ 5x = 90° ⇒ x = 18° ⇒ Â = 4x = 72°.' },
+      { enunciado: 'Um triângulo isósceles tem perímetro <strong>36 cm</strong> e base <strong>16 cm</strong>. Quanto mede a altura relativa à base?', opcoes: ['8 cm', '6 cm', '10 cm', '12 cm'], correta: 1, explicacao: 'Cada lado igual mede (36 − 16) ÷ 2 = 10 cm. A altura divide a base em 8 cm e 8 cm ⇒ h = √(10² − 8²) = √36 = 6 cm.' },
+      { enunciado: 'Em um triângulo isósceles ABC (AB = AC), os ângulos da base medem <strong>2x + 15°</strong> e <strong>3x − 5°</strong>. Quanto mede o ângulo do vértice <strong>Â</strong>?', opcoes: ['55°', '60°', '70°', '80°'], correta: 2, explicacao: '2x + 15° = 3x − 5° ⇒ x = 20°. Cada ângulo da base mede 55°. Logo, Â = 180° − 55° − 55° = 70°.' }
     ]
   };
   function iniciar() {

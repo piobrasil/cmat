@@ -18,17 +18,21 @@
       { enunciado: 'Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número <strong>par</strong>?', opcoes: [f(1, 2) + ' (50%)', f(1, 3), f(1, 6), f(2, 3)], correta: 0, explicacao: '3 faces pares {2, 4, 6} em 6 possíveis = ' + f(3, 6) + ' = ' + f(1, 2) + ' = 50%.' },
       { enunciado: 'Qual é a <strong>média aritmética</strong> das notas <strong>6, 8 e 10</strong>?', opcoes: ['8', '7', '9', '24'], correta: 0, explicacao: '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.' },
       { enunciado: 'No conjunto <strong>{4, 7, 7, 9, 12}</strong>, qual é a <strong>moda</strong>?', opcoes: ['7', '9', '12', '4'], correta: 0, explicacao: 'Moda é o valor que mais se repete: 7.' },
-      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' }
+      { enunciado: 'Qual é a <strong>amplitude</strong> do conjunto <strong>{3, 8, 12, 19}</strong>?', opcoes: ['16', '19', '10,5', '9'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 19 − 3 = 16.' },
+      { enunciado: 'Se todos os valores de um conjunto são iguais, como em <strong>{7, 7, 7, 7}</strong>, qual é a sua <strong>amplitude</strong>?', opcoes: ['0', '7', '1', '28'], correta: 0, explicacao: 'Amplitude = Máximo − Mínimo = 7 − 7 = 0 (não há dispersão).' }
     ],
     nivel2: [
       { enunciado: 'Qual é a <strong>mediana</strong> do conjunto ordenado <strong>{2, 5, 8, 14, 20}</strong>?', opcoes: ['8', '9,8', '14', '5'], correta: 0, explicacao: 'O termo central da lista ordenada de 5 elementos é o 3º: 8.' },
       { enunciado: 'Em uma urna há <strong>3 bolas azuis e 7 vermelhas</strong>. Qual a probabilidade de sortear uma bola azul?', opcoes: ['30% (' + f(3, 10) + ')', '70%', f(3, 7), f(1, 3)], correta: 0, explicacao: '3 favoráveis em 10 totais = ' + f(3, 10) + ' = 30%.' },
       { enunciado: 'Em um gráfico de setores, um setor de <strong>25%</strong> corresponde a qual ângulo central?', opcoes: ['90°', '45°', '180°', '60°'], correta: 0, explicacao: '25% de 360° = 360° ÷ 4 = 90°.' },
-      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' }
+      { enunciado: 'Qual é a <strong>mediana</strong> do conjunto par <strong>{4, 6, 10, 14}</strong>?', opcoes: ['8', '6', '10', '8,5'], correta: 0, explicacao: 'Média dos dois termos centrais: (6 + 10) ÷ 2 = 8.' },
+      { enunciado: 'Em uma semana, a menor temperatura registrada foi <strong>−3 °C</strong> e a maior foi <strong>14 °C</strong>. Qual foi a amplitude térmica?', opcoes: ['17 °C', '11 °C', '14 °C', '13 °C'], correta: 0, explicacao: 'Amplitude = 14 − (−3) = 14 + 3 = 17 °C.' }
     ],
     nivel3: [
       { enunciado: 'A média de 4 números é <strong>7</strong>. Adicionando o número <strong>12</strong> ao conjunto, a nova média será:', opcoes: ['8', '9,5', '7,5', '8,5'], correta: 0, explicacao: 'Soma inicial = 4·7 = 28; nova soma = 40; 40 ÷ 5 = 8.' },
-      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' }
+      { enunciado: 'Qual gráfico é mais indicado para mostrar a <strong>evolução de uma temperatura ao longo do tempo</strong>?', opcoes: ['Gráfico de linhas', 'Gráfico de setores', 'Pictograma simples', 'Histograma de cores'], correta: 0, explicacao: 'Gráficos de linhas evidenciam tendências e variações contínuas no tempo.' },
+      { enunciado: 'Um conjunto tem amplitude igual a <strong>18</strong> e menor valor igual a <strong>−5</strong>. Qual é o maior valor desse conjunto?', opcoes: ['13', '23', '−23', '12'], correta: 0, explicacao: 'Máximo − Mínimo = 18 ⇒ Máximo − (−5) = 18 ⇒ Máximo = 18 − 5 = 13.' },
+      { enunciado: 'Duas turmas têm a mesma média (<strong>7,0</strong>). A Turma A tem notas entre <strong>6,0 e 8,0</strong> e a Turma B tem notas entre <strong>2,0 e 10,0</strong>. Qual afirmação está correta?', opcoes: ['A Turma A é mais homogênea, pois tem menor amplitude (2,0 contra 8,0)', 'A Turma B é mais homogênea, pois tem maior amplitude', 'Ambas têm a mesma dispersão porque têm a mesma média', 'A amplitude não depende do menor nem do maior valor'], correta: 0, explicacao: 'Amplitude(A) = 8,0 − 6,0 = 2,0 e Amplitude(B) = 10,0 − 2,0 = 8,0. Menor amplitude indica notas mais próximas da média.' }
     ]
   };
 

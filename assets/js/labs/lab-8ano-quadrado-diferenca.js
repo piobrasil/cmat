@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Desenvolva <strong>(x − 6)²</strong>:', opcoes: ['x² − 12x + 36', 'x² − 36', 'x² − 12x − 36', 'x² − 6x + 36'], correta: 0, explicacao: 'x² − 2·x·6 + 6² = x² − 12x + 36.' },
       { enunciado: 'Em <strong>(a − b)² = a² − 2ab + b²</strong>, o sinal do termo b² é:', opcoes: ['Sempre positivo (+b²)', 'Sempre negativo (−b²)', 'Depende de a', 'Zero'], correta: 0, explicacao: '(−b)·(−b) = +b².' },
-      { enunciado: 'Calcule <strong>29²</strong> como (30 − 1)²:', opcoes: ['841', '899', '871', '901'], correta: 0, explicacao: '900 − 60 + 1 = 841.' }
+      { enunciado: 'Calcule <strong>29²</strong> como (30 − 1)²:', opcoes: ['841', '899', '871', '901'], correta: 0, explicacao: '900 − 60 + 1 = 841.' },
+      { enunciado: 'Desenvolva <strong>(x − 5)²</strong>:', opcoes: ['x² − 10x + 25', 'x² − 25', 'x² − 10x − 25', 'x² − 5x + 25'], correta: 0, explicacao: 'x² − 2 · x · 5 + 5² = x² − 10x + 25.' },
+      { enunciado: 'Qual é o termo central (−2ab) no desenvolvimento de <strong>(a − 8)²</strong>?', opcoes: ['−8a', '−16a', '+16a', '−64a'], correta: 1, explicacao: '−2 · a · 8 = −16a.' }
     ],
     nivel2: [
       { enunciado: 'Desenvolva <strong>(3x − 4)²</strong>:', opcoes: ['9x² − 24x + 16', '9x² − 12x + 16', '9x² − 16', '6x² − 24x + 16'], correta: 0, explicacao: '9x² − 2·3x·4 + 16 = 9x² − 24x + 16.' },
       { enunciado: 'Desenvolva <strong>(5y − 2z)²</strong>:', opcoes: ['25y² − 20yz + 4z²', '25y² − 10yz + 4z²', '25y² − 4z²', '25y² − 20yz − 4z²'], correta: 0, explicacao: '(5y)² − 2(5y)(2z) + (2z)² = 25y² − 20yz + 4z².' },
-      { enunciado: 'Simplifique <strong>(x + 2)² − (x − 2)²</strong>:', opcoes: ['8x', '8', '4x', '2x² + 8'], correta: 0, explicacao: '(x² + 4x + 4) − (x² − 4x + 4) = 8x.' }
+      { enunciado: 'Simplifique <strong>(x + 2)² − (x − 2)²</strong>:', opcoes: ['8x', '8', '4x', '2x² + 8'], correta: 0, explicacao: '(x² + 4x + 4) − (x² − 4x + 4) = 8x.' },
+      { enunciado: 'Desenvolva <strong>(4x − 3)²</strong>:', opcoes: ['16x² − 12x + 9', '16x² − 9', '16x² − 24x + 9', '8x² − 24x + 9'], correta: 2, explicacao: '(4x)² − 2 · 4x · 3 + 3² = 16x² − 24x + 9.' },
+      { enunciado: 'Desenvolva <strong>(2a − 7b)²</strong>:', opcoes: ['4a² − 28ab + 49b²', '4a² − 14ab + 49b²', '4a² − 49b²', '4a² − 28ab − 49b²'], correta: 0, explicacao: '(2a)² − 2 · 2a · 7b + (7b)² = 4a² − 28ab + 49b².' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>a − b = 5</strong> e <strong>ab = 6</strong>, quanto vale <strong>a² + b²</strong>?', opcoes: ['37', '25', '13', '31'], correta: 0, explicacao: '(a−b)² = a² − 2ab + b² ⇒ 25 = a² + b² − 12 ⇒ a² + b² = 37.' },
-      { enunciado: 'Calcule <strong>98²</strong> usando (100 − 2)²:', opcoes: ['9604', '9804', '9600', '9996'], correta: 0, explicacao: '10000 − 400 + 4 = 9604.' }
+      { enunciado: 'Calcule <strong>98²</strong> usando (100 − 2)²:', opcoes: ['9604', '9804', '9600', '9996'], correta: 0, explicacao: '10000 − 400 + 4 = 9604.' },
+      { enunciado: 'Se <strong>a² + b² = 58</strong> e <strong>ab = 21</strong>, qual é o valor de <strong>(a − b)²</strong>?', opcoes: ['12', '16', '37', '100'], correta: 1, explicacao: '(a − b)² = a² + b² − 2ab = 58 − 2 · 21 = 58 − 42 = 16.' },
+      { enunciado: 'Simplifique a expressão <strong>(x − 5)² − (x − 3)²</strong>:', opcoes: ['−16x + 34', '−4x + 34', '−4x + 16', '4x − 16'], correta: 2, explicacao: '(x² − 10x + 25) − (x² − 6x + 9) = −10x + 6x + 25 − 9 = −4x + 16.' }
     ]
   };
 

@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Qual é a distância entre <strong>A(0, 0)</strong> e <strong>B(3, 4)</strong>?', opcoes: ['5', '7', '12', '25'], correta: 0, explicacao: '√(3² + 4²) = √25 = 5.' },
-      { enunciado: 'Se d(P, O) < r, o ponto P está:', opcoes: ['No interior da circunferência', 'Sobre a circunferência', 'No exterior', 'No centro apenas'], correta: 0, explicacao: 'Menor que o raio ⇒ ponto interno!' }
+      { enunciado: 'Se d(P, O) < r, o ponto P está:', opcoes: ['No interior da circunferência', 'Sobre a circunferência', 'No exterior', 'No centro apenas'], correta: 0, explicacao: 'Menor que o raio ⇒ ponto interno!' },
+      { enunciado: 'Qual é a distância entre <strong>A(0, 0)</strong> e <strong>B(6, 8)</strong>?', opcoes: ['14', '10', '48', '100'], correta: 1, explicacao: '√(6² + 8²) = √(36 + 64) = √100 = 10.' },
+      { enunciado: 'Se <strong>d(P, O) = r</strong>, o ponto P está localizado:', opcoes: ['No interior da circunferência', 'No exterior da circunferência', 'Sobre a circunferência', 'No centro O'], correta: 2, explicacao: 'Distância igual ao raio significa que o ponto pertence à circunferência.' },
+      { enunciado: 'Se <strong>d(P, O) > r</strong>, o ponto P está localizado:', opcoes: ['No interior da circunferência', 'Sobre a circunferência', 'No ponto médio do raio', 'No exterior da circunferência'], correta: 3, explicacao: 'Distância maior que o raio indica ponto externo à circunferência.' }
     ],
     nivel2: [
-      { enunciado: 'Calcule a distância entre <strong>A(1, 2)</strong> e <strong>B(7, 10)</strong>:', opcoes: ['10', '14', '8', '6'], correta: 0, explicacao: 'Δx = 6, Δy = 8 ⇒ √(36 + 64) = 10.' }
+      { enunciado: 'Calcule a distância entre <strong>A(1, 2)</strong> e <strong>B(7, 10)</strong>:', opcoes: ['10', '14', '8', '6'], correta: 0, explicacao: 'Δx = 6, Δy = 8 ⇒ √(36 + 64) = 10.' },
+      { enunciado: 'Qual é a distância entre <strong>A(2, 3)</strong> e <strong>B(5, 7)</strong>?', opcoes: ['5', '7', '12', '4'], correta: 0, explicacao: 'Δx = 5 − 2 = 3, Δy = 7 − 3 = 4 ⇒ √(3² + 4²) = √25 = 5.' },
+      { enunciado: 'Uma circunferência tem centro <strong>O(0, 0)</strong> e raio <strong>r = 5</strong>. O ponto <strong>P(4, 3)</strong> está:', opcoes: ['No interior da circunferência', 'Sobre a circunferência', 'No exterior da circunferência', 'No centro'], correta: 1, explicacao: 'd(P, O) = √(4² + 3²) = √25 = 5 = r ⇒ P pertence à circunferência.' },
+      { enunciado: 'Qual é a distância entre <strong>A(−1, 2)</strong> e <strong>B(−1, 9)</strong>?', opcoes: ['11', '8', '7', '6'], correta: 2, explicacao: 'Δx = 0, Δy = 9 − 2 = 7 ⇒ d = √(0² + 7²) = 7.' },
+      { enunciado: 'Uma circunferência tem centro <strong>O(1, 1)</strong> e raio <strong>r = 5</strong>. O ponto <strong>Q(5, 5)</strong> está:', opcoes: ['Sobre a circunferência', 'No interior da circunferência', 'No centro O', 'No exterior da circunferência'], correta: 3, explicacao: 'Δx = 4, Δy = 4 ⇒ d = √(16 + 16) = √32 > 5 (pois √25 = 5) ⇒ exterior.' }
     ],
     nivel3: [
-      { enunciado: 'A distância entre <strong>(−2, 1)</strong> e <strong>(1, 5)</strong> é:', opcoes: ['5', '4', '7', '6'], correta: 0, explicacao: 'Δx = 3, Δy = 4 ⇒ d = 5.' }
+      { enunciado: 'A distância entre <strong>(−2, 1)</strong> e <strong>(1, 5)</strong> é:', opcoes: ['5', '4', '7', '6'], correta: 0, explicacao: 'Δx = 3, Δy = 4 ⇒ d = 5.' },
+      { enunciado: 'O ponto <strong>A(x, 0)</strong> no eixo horizontal está à distância <strong>5</strong> do ponto <strong>B(2, 3)</strong>. Qual dos valores abaixo é uma possível coordenada <strong>x</strong> para A?', opcoes: ['6', '5', '4', '3'], correta: 0, explicacao: '(x − 2)² + (0 − 3)² = 5² ⇒ (x − 2)² + 9 = 25 ⇒ (x − 2)² = 16 ⇒ x − 2 = ±4 ⇒ x = 6 ou x = −2.' },
+      { enunciado: 'Qual é a medida da diagonal de um retângulo cujos vértices opostos são <strong>A(−3, −2)</strong> e <strong>C(5, 4)</strong>?', opcoes: ['14', '8', '10', '12'], correta: 2, explicacao: 'Δx = 5 − (−3) = 8 e Δy = 4 − (−2) = 6 ⇒ d = √(8² + 6²) = √(64 + 36) = √100 = 10.' },
+      { enunciado: 'Qual é o valor positivo de <strong>k</strong> para que o ponto <strong>P(k, 8)</strong> pertença à circunferência de centro <strong>O(0, 0)</strong> e raio <strong>r = 10</strong>?', opcoes: ['2', '4', '8', '6'], correta: 3, explicacao: 'd(P, O) = 10 ⇒ k² + 8² = 10² ⇒ k² + 64 = 100 ⇒ k² = 36 ⇒ k = 6 (valor positivo).' }
     ]
   };
   function iniciar() {

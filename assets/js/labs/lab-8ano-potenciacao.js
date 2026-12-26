@@ -34,6 +34,12 @@
         opcoes: ['5/3', '−3/5', '−5/3', '3/5'],
         correta: 0,
         explicacao: 'Elevar a −1 inverte a fração mantendo o sinal: (3/5)⁻¹ = 5/3.'
+      },
+      {
+        enunciado: 'Quanto vale a potência <strong>5<sup>−2</sup></strong>?',
+        opcoes: ['1/25', '−25', '1/10', '−10'],
+        correta: 0,
+        explicacao: '5⁻² = 1 / 5² = 1/25.'
       }
     ],
     nivel2: [
@@ -53,13 +59,19 @@
         enunciado: 'Escreva o radical <strong>⁵√(a³)</strong> como potência de expoente fracionário:',
         opcoes: ['a^(3/5)', 'a^(5/3)', 'a^(−3/5)', 'a^(15)'],
         correta: 0,
-        explicacao: 'Regra prática: "quem está no sol (3) vai para a sombra (numerador? Não: quem está na sombra dentro da raiz vai para o sol no numerador)": a^(3/5).'
+        explicacao: 'Regra prática: o expoente dentro da raiz (3) vai para o numerador e o índice da raiz (5) vai para o denominador: ⁵√(a³) = a^(3/5).'
       },
       {
         enunciado: 'Simplificando <strong>5³ · 5<sup>−5</sup></strong>, obtemos:',
         opcoes: ['1/25', '25', '−25', '1/10'],
         correta: 0,
         explicacao: 'Soma dos expoentes: 5^(3 − 5) = 5⁻² = 1/25.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>27<sup>2/3</sup></strong>?',
+        opcoes: ['6', '9', '18', '3'],
+        correta: 1,
+        explicacao: '27^(2/3) = (∛27)² = 3² = 9.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['2', '1/2', '4', '−2'],
         correta: 0,
         explicacao: '(1/4)^(−1/2) = 4^(1/2) = √4 = 2.'
+      },
+      {
+        enunciado: 'Qual é o valor de <strong>32<sup>−2/5</sup></strong>?',
+        opcoes: ['1/2', '−4', '1/4', '4'],
+        correta: 2,
+        explicacao: '32^(−2/5) = 1 / (⁵√32)² = 1 / 2² = 1/4.'
+      },
+      {
+        enunciado: 'Simplificando a expressão <strong>(2<sup>−1</sup> + 2<sup>−2</sup>)<sup>−1</sup></strong>, obtemos:',
+        opcoes: ['3/4', '4/3', '6', '1/6'],
+        correta: 1,
+        explicacao: '2⁻¹ + 2⁻² = 1/2 + 1/4 = 3/4. Invertendo: (3/4)⁻¹ = 4/3.'
       }
     ]
   };

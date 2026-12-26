@@ -194,21 +194,56 @@ function buscarPassaporte(chaveBruta) {
   return responderJson({ ok: false, erro: 'Chave não encontrada. Confira se digitou corretamente.' });
 }
 
+function limitePontosAtividade(atividadeId) {
+  const id = String(atividadeId || '').trim();
+  if (id === 'jogo-grupo-02') return 9000;
+  if (/^jogo-grupo-0[13456]$/.test(id)) return 5100;
+  if (/^jogo-grupo-(0[789]|1[012])$/.test(id)) return 3600;
+  return 1850;
+}
+
+function calcularMaxEstrelas(acertos, total) {
+  if (total <= 0) return 0;
+  if (acertos >= total) return 3;
+  if (acertos >= Math.ceil(total * 0.75)) return 2;
+  if (acertos >= Math.ceil(total * 0.5)) return 1;
+  return 0;
+}
+
+function sanitizarItemProgresso(atividadeId, item) {
+  if (!item || typeof item !== 'object') return null;
+  const total = Math.max(1, Math.min(20, Math.round(Number(item.total || 8))));
+  const melhorAcertos = Math.max(0, Math.min(total, Math.round(Number(item.melhorAcertos || 0))));
+  const maxEst = calcularMaxEstrelas(melhorAcertos, total);
+  const estrelas = Math.max(0, Math.min(maxEst, Math.round(Number(item.estrelas || 0))));
+  const melhorPts = Math.max(0, Math.min(limitePontosAtividade(atividadeId), Math.round(Number(item.melhorPts || 0))));
+  return {
+    estrelas: estrelas,
+    melhorPts: melhorPts,
+    melhorAcertos: melhorAcertos,
+    total: total
+  };
+}
+
 function mesclarProgresso(antigo, novo) {
   const out = {};
   const a = (antigo && typeof antigo === 'object') ? antigo : {};
   const n = (novo && typeof novo === 'object') ? novo : {};
   Object.keys(a).concat(Object.keys(n)).forEach(id => {
-    if (out[id]) return;
-    const ra = a[id];
-    const rn = n[id];
+    if (!id || id === 'undefined' || id === 'null' || out[id]) return;
+    const ra = sanitizarItemProgresso(id, a[id]);
+    const rn = sanitizarItemProgresso(id, n[id]);
     if (ra && !rn) { out[id] = ra; return; }
     if (!ra && rn) { out[id] = rn; return; }
+    if (!ra && !rn) return;
+    const total = Math.max(ra.total, rn.total);
+    const melhorAcertos = Math.min(total, Math.max(ra.melhorAcertos, rn.melhorAcertos));
+    const maxEst = calcularMaxEstrelas(melhorAcertos, total);
     out[id] = {
-      estrelas: Math.max(Number(ra.estrelas || 0), Number(rn.estrelas || 0)),
-      melhorPts: Math.max(Number(ra.melhorPts || 0), Number(rn.melhorPts || 0)),
-      melhorAcertos: Math.max(Number(ra.melhorAcertos || 0), Number(rn.melhorAcertos || 0)),
-      total: Math.max(Number(ra.total || 0), Number(rn.total || 0))
+      estrelas: Math.min(maxEst, Math.max(ra.estrelas, rn.estrelas)),
+      melhorPts: Math.min(limitePontosAtividade(id), Math.max(ra.melhorPts, rn.melhorPts)),
+      melhorAcertos: melhorAcertos,
+      total: total
     };
   });
   return out;
@@ -451,9 +486,9 @@ function doPost(e) {
       return responderJson({ ok: false, erro: 'Codinome fora das listas oficiais.' });
     }
     const turma = TURMAS_VALIDAS.indexOf(reg.turma) !== -1 ? reg.turma : '9º 1';
-    const pontos = Math.max(0, Math.min(10000, Math.round(Number(reg.pontos || 0))));
-    const acertos = Math.max(0, Math.min(20, Math.round(Number(reg.acertos || 0))));
     const total = Math.max(1, Math.min(20, Math.round(Number(reg.total || 8))));
+    const acertos = Math.max(0, Math.min(total, Math.round(Number(reg.acertos || 0))));
+    const pontos = Math.max(0, Math.min(limitePontosAtividade(atividade), Math.round(Number(reg.pontos || 0))));
     const cid = chaveEhValida(reg.chave) ? gerarHashChave(reg.chave) : '';
 
     const props = PropertiesService.getScriptProperties();

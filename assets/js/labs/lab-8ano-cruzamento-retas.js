@@ -34,6 +34,12 @@
         opcoes: ['360°', '180°', '90°', '270°'],
         correta: 0,
         explicacao: 'Os 4 ângulos ao redor do vértice completam uma volta inteira: 360°.'
+      },
+      {
+        enunciado: 'Qual é o suplemento de um ângulo de <strong>115°</strong>?',
+        opcoes: ['55°', '65°', '75°', '115°'],
+        correta: 1,
+        explicacao: 'Ângulos suplementares somam 180°: 180° − 115° = 65°.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['90°', '45°', '60°', '180°'],
         correta: 0,
         explicacao: 'São iguais (x = x) e somam 180° (2x = 180° ⇒ x = 90°).'
+      },
+      {
+        enunciado: 'Dois ângulos complementares medem <strong>2x</strong> e <strong>x + 15°</strong>. Quanto mede o <strong>maior</strong> deles?',
+        opcoes: ['25°', '40°', '50°', '65°'],
+        correta: 2,
+        explicacao: '2x + (x + 15°) = 90° ⇒ 3x = 75° ⇒ x = 25°. Os ângulos são 50° e 40°; o maior mede 50°.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['100°', '80°', '25°', '110°'],
         correta: 0,
         explicacao: '4x − 20 = 2x + 30 ⇒ x = 25°. O ângulo OPV mede 80°, logo o adjacente suplementar mede 180° − 80° = 100°.'
+      },
+      {
+        enunciado: 'A soma do complemento com o suplemento de um ângulo é igual a <strong>170°</strong>. Qual é a medida desse ângulo?',
+        opcoes: ['40°', '50°', '60°', '45°'],
+        correta: 1,
+        explicacao: '(90° − x) + (180° − x) = 170° ⇒ 270° − 2x = 170° ⇒ 2x = 100° ⇒ x = 50°.'
+      },
+      {
+        enunciado: 'Três retas se cruzam num único ponto formando seis ângulos. Três ângulos consecutivos acima de uma reta medem <strong>x</strong>, <strong>2x + 10°</strong> e <strong>x − 10°</strong>. Quanto mede o maior deles?',
+        opcoes: ['45°', '90°', '100°', '110°'],
+        correta: 2,
+        explicacao: 'x + (2x + 10°) + (x − 10°) = 180° ⇒ 4x = 180° ⇒ x = 45°. Os ângulos medem 45°, 100° e 35°; o maior é 100°.'
       }
     ]
   };

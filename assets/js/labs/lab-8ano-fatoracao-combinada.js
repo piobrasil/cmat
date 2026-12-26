@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Fatore completamente <strong>2x² − 18</strong>:', opcoes: ['2(x + 3)(x − 3)', '2(x² − 9)', '(2x + 6)(x − 3)', '2(x − 3)²'], correta: 0, explicacao: '2(x² − 9) = 2(x + 3)(x − 3).' },
-      { enunciado: 'Fatore completamente <strong>3x² + 12x + 12</strong>:', opcoes: ['3(x + 2)²', '3(x² + 4x + 4)', '(3x + 6)²', '3(x + 2)(x − 2)'], correta: 0, explicacao: '3(x² + 4x + 4) = 3(x + 2)².' }
+      { enunciado: 'Fatore completamente <strong>3x² + 12x + 12</strong>:', opcoes: ['3(x + 2)²', '3(x² + 4x + 4)', '(3x + 6)²', '3(x + 2)(x − 2)'], correta: 0, explicacao: '3(x² + 4x + 4) = 3(x + 2)².' },
+      { enunciado: 'Fatore completamente <strong>5x² − 20</strong>:', opcoes: ['5(x² − 4)', '5(x + 2)(x − 2)', '5(x − 2)²', '(5x + 10)(x − 2)'], correta: 1, explicacao: 'Fator comum: 5(x² − 4); diferença de quadrados: 5(x + 2)(x − 2).' },
+      { enunciado: 'Fatore completamente <strong>2x² − 8x + 8</strong>:', opcoes: ['2(x² − 4x + 4)', '2(x + 2)²', '2(x − 2)²', '2(x + 2)(x − 2)'], correta: 2, explicacao: 'Fator comum: 2(x² − 4x + 4); trinômio quadrado perfeito: 2(x − 2)².' },
+      { enunciado: 'Fatore completamente <strong>4a² − 4b²</strong>:', opcoes: ['4(a² − b²)', '4(a − b)²', '(2a + 2b)(2a − 2b)', '4(a + b)(a − b)'], correta: 3, explicacao: 'Fator comum: 4(a² − b²); diferença de quadrados: 4(a + b)(a − b).' }
     ],
     nivel2: [
       { enunciado: 'Fatore completamente <strong>x³ − x</strong>:', opcoes: ['x(x + 1)(x − 1)', 'x(x² − 1)', 'x(x − 1)²', '(x² + 1)(x − 1)'], correta: 0, explicacao: 'x(x² − 1) = x(x + 1)(x − 1).' },
-      { enunciado: 'Fatore completamente <strong>x⁴ − 16</strong>:', opcoes: ['(x² + 4)(x + 2)(x − 2)', '(x² − 4)²', '(x + 2)²(x − 2)²', '(x² + 4)(x² − 4)'], correta: 0, explicacao: '(x²+4)(x²−4) = (x²+4)(x+2)(x−2).' }
+      { enunciado: 'Fatore completamente <strong>x⁴ − 16</strong>:', opcoes: ['(x² + 4)(x + 2)(x − 2)', '(x² − 4)²', '(x + 2)²(x − 2)²', '(x² + 4)(x² − 4)'], correta: 0, explicacao: '(x²+4)(x²−4) = (x²+4)(x+2)(x−2).' },
+      { enunciado: 'Fatore completamente <strong>x³ − 9x</strong>:', opcoes: ['x(x² − 9)', 'x(x + 3)(x − 3)', 'x(x − 3)²', '(x² + 3)(x − 3)'], correta: 1, explicacao: 'Fator comum: x(x² − 9); diferença de quadrados: x(x + 3)(x − 3).' },
+      { enunciado: 'Fatore completamente <strong>2x² + 10x + 12</strong>:', opcoes: ['2(x² + 5x + 6)', '2(x + 1)(x + 6)', '2(x + 2)(x + 3)', '(2x + 4)(x + 3)'], correta: 2, explicacao: 'Fator comum: 2(x² + 5x + 6); trinômio do 2º grau: 2(x + 2)(x + 3).' },
+      { enunciado: 'Fatore completamente <strong>3y³ + 6y² + 3y</strong>:', opcoes: ['3y(y² + 2y + 1)', '3(y³ + 2y² + y)', '3y(y − 1)²', '3y(y + 1)²'], correta: 3, explicacao: 'Fator comum: 3y(y² + 2y + 1); trinômio quadrado perfeito: 3y(y + 1)².' }
     ],
     nivel3: [
-      { enunciado: 'Fatore completamente <strong>5a³ − 20a</strong>:', opcoes: ['5a(a + 2)(a − 2)', '5a(a² − 4)', '5(a³ − 4a)', '5a(a − 2)²'], correta: 0, explicacao: '5a(a² − 4) = 5a(a + 2)(a − 2).' }
+      { enunciado: 'Fatore completamente <strong>5a³ − 20a</strong>:', opcoes: ['5a(a + 2)(a − 2)', '5a(a² − 4)', '5(a³ − 4a)', '5a(a − 2)²'], correta: 0, explicacao: '5a(a² − 4) = 5a(a + 2)(a − 2).' },
+      { enunciado: 'Fatore completamente <strong>x³ − 2x² − 4x + 8</strong>:', opcoes: ['(x − 2)(x² − 4)', '(x − 2)²(x + 2)', '(x + 2)²(x − 2)', '(x² + 4)(x − 2)'], correta: 1, explicacao: 'Agrupando: x²(x − 2) − 4(x − 2) = (x − 2)(x² − 4) = (x − 2)(x − 2)(x + 2) = (x − 2)²(x + 2).' },
+      { enunciado: 'Fatore completamente <strong>3x⁴ − 3</strong> no conjunto dos números reais:', opcoes: ['3(x² + 1)(x² − 1)', '3(x − 1)⁴', '3(x² + 1)(x + 1)(x − 1)', '3(x + 1)²(x − 1)²'], correta: 2, explicacao: 'Fator comum: 3(x⁴ − 1) = 3(x² + 1)(x² − 1); fatorando x² − 1: 3(x² + 1)(x + 1)(x − 1).' },
+      { enunciado: 'Fatore completamente <strong>2x³ − 12x² + 18x</strong>:', opcoes: ['2x(x² − 6x + 9)', '2x(x + 3)²', '2x(x + 3)(x − 3)', '2x(x − 3)²'], correta: 3, explicacao: 'Fator comum 2x: 2x(x² − 6x + 9). Como x² − 6x + 9 é trinômio quadrado perfeito, obtemos 2x(x − 3)².' }
     ]
   };
 

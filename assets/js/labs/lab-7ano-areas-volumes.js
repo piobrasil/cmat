@@ -13,17 +13,21 @@
       { enunciado: 'Qual é a área de um triângulo de <strong>base 10 cm</strong> e <strong>altura 6 cm</strong>?', opcoes: ['30 cm²', '60 cm²', '16 cm²', '20 cm²'], correta: 0, explicacao: 'A = ' + f('b · h', 2) + ' = ' + f('10 · 6', 2) + ' = 30 cm².' },
       { enunciado: 'Qual é o volume de um paralelepípedo de dimensões <strong>5 cm × 4 cm × 3 cm</strong>?', opcoes: ['60 cm³', '12 cm³', '35 cm³', '120 cm³'], correta: 0, explicacao: 'V = 5 · 4 · 3 = 60 cm³.' },
       { enunciado: '<strong>1 dm³</strong> equivale exatamente a quantos litros?', opcoes: ['1 litro', '10 litros', '100 litros', '1 000 litros'], correta: 0, explicacao: 'Relação fundamental: 1 dm³ = 1 L e 1 m³ = 1 000 L.' },
-      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' }
+      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' },
+      { enunciado: 'Qual é o volume de um cubo de aresta <strong>4 cm</strong>?', opcoes: ['64 cm³', '16 cm³', '48 cm³', '96 cm³'], correta: 0, explicacao: 'V = a³ = 4³ = 4 · 4 · 4 = 64 cm³.' }
     ],
     nivel2: [
       { enunciado: 'Calcule a área de um trapézio de bases <strong>10 cm e 6 cm</strong> e altura <strong>5 cm</strong>:', opcoes: ['40 cm²', '80 cm²', '30 cm²', '50 cm²'], correta: 0, explicacao: 'A = ' + f('(10 + 6) · 5', 2) + ' = ' + f(80, 2) + ' = 40 cm².' },
       { enunciado: 'Uma caixa d\'água cúbica de aresta <strong>2 m</strong> comporta quantos litros de água?', opcoes: ['8 000 litros', '800 litros', '4 000 litros', '2 000 litros'], correta: 0, explicacao: 'V = 2³ = 8 m³ = 8 000 L.' },
       { enunciado: 'Um retângulo tem perímetro <strong>30 cm</strong> e base <strong>9 cm</strong>. Qual é sua área?', opcoes: ['54 cm²', '63 cm²', '45 cm²', '90 cm²'], correta: 0, explicacao: '2(9 + h) = 30 ⇒ h = 6 cm ⇒ A = 9 · 6 = 54 cm².' },
-      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' }
+      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' },
+      { enunciado: 'Qual é a área de um paralelogramo de <strong>base 14 cm</strong> e <strong>altura 7 cm</strong>?', opcoes: ['98 cm²', '49 cm²', '42 cm²', '196 cm²'], correta: 0, explicacao: 'A = b · h = 14 · 7 = 98 cm².' }
     ],
     nivel3: [
       { enunciado: 'Se dobrarmos todas as arestas de um cubo, seu volume fica multiplicado por:', opcoes: ['8 (pois 2³ = 8)', '2', '4', '6'], correta: 0, explicacao: '(2a)³ = 8a³.' },
-      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' }
+      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' },
+      { enunciado: 'Um reservatório retangular mede <strong>3 m × 2 m × 1,5 m</strong>. Quantos litros cabem em <strong>80%</strong> da sua capacidade?', opcoes: ['7 200 litros', '9 000 litros', '720 litros', '6 000 litros'], correta: 0, explicacao: 'V = 3 · 2 · 1,5 = 9 m³ = 9 000 L. Em 80%: 0,8 · 9 000 = 7 200 litros.' },
+      { enunciado: 'Um trapézio tem área <strong>60 cm²</strong>, altura <strong>6 cm</strong> e base maior <strong>13 cm</strong>. Quanto mede sua base menor?', opcoes: ['7 cm', '10 cm', '6 cm', '8 cm'], correta: 0, explicacao: '60 = ' + f('(13 + b) · 6', 2) + ' ⇒ 60 = 3(13 + b) ⇒ 13 + b = 20 ⇒ b = 7 cm.' }
     ]
   };
 

@@ -43,6 +43,12 @@
         opcoes: ['ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ', 'ℝ ⊂ ℚ ⊂ ℤ ⊂ ℕ', '𝕀 ⊂ ℚ', 'ℤ ⊂ ℕ'],
         correta: 0,
         explicacao: 'Todo natural é inteiro, todo inteiro é racional e todo racional é real.'
+      },
+      {
+        enunciado: 'Qual é o <strong>oposto (simétrico aditivo)</strong> de <strong>√5</strong>?',
+        opcoes: ['1/√5', '−√5', '√(−5)', '0'],
+        correta: 1,
+        explicacao: 'O oposto de um número real a é −a, pois a + (−a) = 0; logo o oposto de √5 é −√5.'
       }
     ],
     nivel2: [
@@ -69,6 +75,12 @@
         opcoes: ['0', '1', '−1', '√2'],
         correta: 0,
         explicacao: 'Não existe divisão por zero (1/0 é indefinido).'
+      },
+      {
+        enunciado: 'Qual dos números abaixo pertence ao conjunto dos <strong>irracionais (𝕀)</strong>?',
+        opcoes: ['0,25', '−3/7', '0,666...', '√10'],
+        correta: 3,
+        explicacao: '0,25, −3/7 e 0,666... = 2/3 são racionais; já √10 não é exata e tem representação decimal infinita não periódica, logo √10 ∈ 𝕀.'
       }
     ],
     nivel3: [
@@ -83,6 +95,18 @@
         opcoes: ['Não (ex.: √2 · √2 = 2, que é racional)', 'Sim, sempre resulta em irracional', 'Sim, pois 𝕀 é fechado para multiplicação', 'Apenas quando são positivos'],
         correta: 0,
         explicacao: '√2 · √2 = 2 ∈ ℚ, mostrando que o produto de dois irracionais pode ser racional.'
+      },
+      {
+        enunciado: 'A soma de um número <strong>racional</strong> com um número <strong>irracional</strong> resulta sempre em um número:',
+        opcoes: ['Natural', 'Inteiro', 'Racional', 'Irracional'],
+        correta: 3,
+        explicacao: 'Se q + i fosse racional (digamos r), então i = r − q seria diferença de dois racionais, portanto racional — contradição. Logo q + i ∈ 𝕀.'
+      },
+      {
+        enunciado: 'Se <strong>a</strong> e <strong>b</strong> são reais com <strong>a · b = 0</strong>, o que podemos concluir pela propriedade do anulamento do produto?',
+        opcoes: ['a = 0 e b = 0 obrigatoriamente', 'a = 0 ou b = 0', 'a = −b', 'a · b nunca pode ser zero se a ≠ b'],
+        correta: 1,
+        explicacao: 'Em ℝ não existem divisores de zero: se o produto de dois números reais é 0, pelo menos um dos fatores é 0 (a = 0 ou b = 0).'
       }
     ]
   };

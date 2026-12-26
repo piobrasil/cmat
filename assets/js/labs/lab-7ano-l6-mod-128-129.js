@@ -12,17 +12,21 @@
       { enunciado: 'Qual é a área de um triângulo de <strong>base 10 cm</strong> e <strong>altura 6 cm</strong>?', opcoes: ['30 cm²', '60 cm²', '16 cm²', '20 cm²'], correta: 0, explicacao: 'A = ' + f('b · h', 2) + ' = ' + f('10 · 6', 2) + ' = 30 cm².' },
       { enunciado: 'Qual é o volume de um paralelepípedo de dimensões <strong>5 cm × 4 cm × 3 cm</strong>?', opcoes: ['60 cm³', '12 cm³', '35 cm³', '120 cm³'], correta: 0, explicacao: 'V = 5 · 4 · 3 = 60 cm³.' },
       { enunciado: '<strong>1 dm³</strong> equivale exatamente a quantos litros?', opcoes: ['1 litro', '10 litros', '100 litros', '1 000 litros'], correta: 0, explicacao: 'Relação fundamental: 1 dm³ = 1 L e 1 m³ = 1 000 L.' },
-      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' }
+      { enunciado: 'Qual é a área de um losango com diagonais de <strong>12 cm</strong> e <strong>8 cm</strong>?', opcoes: ['48 cm²', '96 cm²', '20 cm²', '40 cm²'], correta: 0, explicacao: 'A = ' + f('D · d', 2) + ' = ' + f('12 · 8', 2) + ' = 48 cm².' },
+      { enunciado: 'Uma piscina retangular mede <strong>6 m × 4 m</strong> e tem profundidade uniforme de <strong>1,5 m</strong>. Qual é o seu volume?', opcoes: ['36 m³', '24 m³', '18 m³', '42 m³'], correta: 0, explicacao: 'V = 6 · 4 · 1,5 = 36 m³.' }
     ],
     nivel2: [
       { enunciado: 'Calcule a área de um trapézio de bases <strong>10 cm e 6 cm</strong> e altura <strong>5 cm</strong>:', opcoes: ['40 cm²', '80 cm²', '30 cm²', '50 cm²'], correta: 0, explicacao: 'A = ' + f('(10 + 6) · 5', 2) + ' = ' + f(80, 2) + ' = 40 cm².' },
       { enunciado: 'Uma caixa d\'água cúbica de aresta <strong>2 m</strong> comporta quantos litros de água?', opcoes: ['8 000 litros', '800 litros', '4 000 litros', '2 000 litros'], correta: 0, explicacao: 'V = 2³ = 8 m³ = 8 000 L.' },
       { enunciado: 'Um retângulo tem perímetro <strong>30 cm</strong> e base <strong>9 cm</strong>. Qual é sua área?', opcoes: ['54 cm²', '63 cm²', '45 cm²', '90 cm²'], correta: 0, explicacao: '2(9 + h) = 30 ⇒ h = 6 cm ⇒ A = 9 · 6 = 54 cm².' },
-      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' }
+      { enunciado: 'Quantos mililitros (mL) cabem em <strong>2,5 litros</strong>?', opcoes: ['2 500 mL', '250 mL', '25 000 mL', '25 mL'], correta: 0, explicacao: '1 L = 1 000 mL ⇒ 2,5 L = 2 500 mL.' },
+      { enunciado: 'Uma embalagem de leite tem base <strong>7 cm × 7 cm</strong> e altura <strong>20 cm</strong>. Qual é seu volume em cm³?', opcoes: ['980 cm³', '490 cm³', '1 000 cm³', '700 cm³'], correta: 0, explicacao: 'V = 7 · 7 · 20 = 49 · 20 = 980 cm³.' }
     ],
     nivel3: [
       { enunciado: 'Se dobrarmos todas as arestas de um cubo, seu volume fica multiplicado por:', opcoes: ['8 (pois 2³ = 8)', '2', '4', '6'], correta: 0, explicacao: '(2a)³ = 8a³.' },
-      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' }
+      { enunciado: 'Um aquário de <strong>50 cm × 40 cm × 30 cm</strong> tem capacidade máxima de:', opcoes: ['60 litros', '6 litros', '600 litros', '120 litros'], correta: 0, explicacao: '60 000 cm³ = 60 dm³ = 60 litros.' },
+      { enunciado: 'Um reservatório de <strong>2 m × 1,5 m × 1 m</strong> está com água até <strong>' + f(2, 3) + '</strong> de sua altura. Quantos litros de água há nele?', opcoes: ['2 000 litros', '3 000 litros', '1 500 litros', '1 000 litros'], correta: 0, explicacao: 'V_total = 2 · 1,5 · 1 = 3 m³ = 3 000 L ⇒ ' + f(2, 3) + ' de 3 000 L = 2 000 litros.' },
+      { enunciado: 'Uma piscina de <strong>5 m × 4 m</strong> recebeu <strong>10 000 litros</strong> de água. Quanto subiu o nível da água?', opcoes: ['50 cm', '25 cm', '1 m', '20 cm'], correta: 0, explicacao: '10 000 L = 10 m³ e A_base = 5 · 4 = 20 m² ⇒ h = ' + f(10, 20) + ' = 0,5 m = 50 cm.' }
     ]
   };
 

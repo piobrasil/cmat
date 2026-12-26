@@ -18,17 +18,21 @@
       { enunciado: 'Resolva a equação <strong>3x − 7 = 14</strong>:', opcoes: ['x = 7', 'x = 3', 'x = 21', 'x = −7'], correta: 0, explicacao: '3x = 21 ⇒ x = 7.' },
       { enunciado: 'Qual é a raiz da equação <strong>5x + 10 = 0</strong>?', opcoes: ['x = −2', 'x = +2', 'x = −10', 'x = 5'], correta: 0, explicacao: '5x = −10 ⇒ x = −2.' },
       { enunciado: 'A área de um retângulo de lados <strong>x</strong> e <strong>6</strong> é 42. Quanto vale x?', opcoes: ['7', '36', '6', '8'], correta: 0, explicacao: '6x = 42 ⇒ x = 7.' },
-      { enunciado: 'Na equação <strong>' + f('x', 4) + ' = 9</strong>, qual é o valor de x?', opcoes: ['36', '13', '5', '2,25'], correta: 0, explicacao: 'Multiplicando ambos os lados por 4: x = 36.' }
+      { enunciado: 'Na equação <strong>' + f('x', 4) + ' = 9</strong>, qual é o valor de x?', opcoes: ['36', '13', '5', '2,25'], correta: 0, explicacao: 'Multiplicando ambos os lados por 4: x = 36.' },
+      { enunciado: 'Qual expressão algébrica representa o perímetro de um quadrado de lado <strong>x</strong>?', opcoes: ['4x', 'x²', '2x', 'x + 4'], correta: 0, explicacao: 'O quadrado tem 4 lados iguais de medida x: x + x + x + x = 4x.' }
     ],
     nivel2: [
       { enunciado: 'Resolva <strong>4x − 5 = 2x + 11</strong>:', opcoes: ['x = 8', 'x = 3', 'x = 6', 'x = 16'], correta: 0, explicacao: '2x = 16 ⇒ x = 8.' },
       { enunciado: 'Resolva a equação fracionária <strong>' + f('x', 2) + ' + ' + f('x', 3) + ' = 10</strong>:', opcoes: ['x = 12', 'x = 6', 'x = 20', 'x = 15'], correta: 0, explicacao: 'MMC(2, 3) = 6 ⇒ 3x + 2x = 60 ⇒ 5x = 60 ⇒ x = 12.' },
       { enunciado: 'O dobro de um número somado com 9 resulta em 35. Que número é esse?', opcoes: ['13', '22', '17', '26'], correta: 0, explicacao: '2x + 9 = 35 ⇒ 2x = 26 ⇒ x = 13.' },
-      { enunciado: 'Resolva <strong>3(x − 2) = 2x + 5</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 1', 'x = 13'], correta: 0, explicacao: '3x − 6 = 2x + 5 ⇒ x = 11.' }
+      { enunciado: 'Resolva <strong>3(x − 2) = 2x + 5</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 1', 'x = 13'], correta: 0, explicacao: '3x − 6 = 2x + 5 ⇒ x = 11.' },
+      { enunciado: 'Um retângulo tem base <strong>x + 3</strong> e altura <strong>4</strong>. Se sua área é <strong>36</strong>, qual é o valor de <strong>x</strong>?', opcoes: ['6', '9', '5', '8'], correta: 0, explicacao: '4(x + 3) = 36 ⇒ x + 3 = 9 ⇒ x = 6.' }
     ],
     nivel3: [
       { enunciado: 'A soma de três inteiros consecutivos é <strong>54</strong>. Qual é o maior deles?', opcoes: ['19', '18', '17', '20'], correta: 0, explicacao: '(x−1)+x+(x+1) = 54 ⇒ 3x = 54 ⇒ x = 18; o maior é 19.' },
-      { enunciado: 'Resolva <strong>' + f('x + 1', 2) + ' − ' + f('x − 2', 3) + ' = 3</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 5', 'x = 13'], correta: 0, explicacao: '3(x + 1) − 2(x − 2) = 18 ⇒ 3x + 3 − 2x + 4 = 18 ⇒ x = 11.' }
+      { enunciado: 'Resolva <strong>' + f('x + 1', 2) + ' − ' + f('x − 2', 3) + ' = 3</strong>:', opcoes: ['x = 11', 'x = 7', 'x = 5', 'x = 13'], correta: 0, explicacao: '3(x + 1) − 2(x − 2) = 18 ⇒ 3x + 3 − 2x + 4 = 18 ⇒ x = 11.' },
+      { enunciado: 'Um paralelepípedo retângulo tem dimensões <strong>x</strong>, <strong>5</strong> e <strong>3</strong>. Se o volume é <strong>90 cm³</strong>, quanto vale <strong>x</strong>?', opcoes: ['6 cm', '9 cm', '5 cm', '12 cm'], correta: 0, explicacao: 'V = x · 5 · 3 = 15x. Então 15x = 90 ⇒ x = 90 ÷ 15 = 6 cm.' },
+      { enunciado: 'Um retângulo tem perímetro <strong>40 m</strong>, base <strong>2x + 2</strong> e altura <strong>x</strong>. Qual é a área desse retângulo?', opcoes: ['84 m²', '60 m²', '96 m²', '72 m²'], correta: 0, explicacao: 'Perímetro: 2(2x + 2 + x) = 40 ⇒ 3x + 2 = 20 ⇒ x = 6 m. Base = 14 m, altura = 6 m ⇒ Área = 14 · 6 = 84 m².' }
     ]
   };
 

@@ -34,6 +34,12 @@
         opcoes: ['Acutângulo', 'Retângulo', 'Obtusângulo', 'Equilátero apenas'],
         correta: 0,
         explicacao: 'Três ângulos agudos (< 90°) caracterizam um triângulo acutângulo.'
+      },
+      {
+        enunciado: 'Um triângulo que possui um ângulo interno maior que 90° é classificado como:',
+        opcoes: ['Acutângulo', 'Retângulo', 'Obtusângulo', 'Isósceles'],
+        correta: 2,
+        explicacao: 'Um triângulo com um ângulo obtuso (> 90°) é chamado de obtusângulo.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['100°', '80°', '110°', '90°'],
         correta: 0,
         explicacao: 'Pelo teorema do ângulo externo: 52° + 48° = 100°.'
+      },
+      {
+        enunciado: 'Em um triângulo retângulo, um dos ângulos agudos mede <strong>37°</strong>. Quanto mede o outro ângulo agudo?',
+        opcoes: ['43°', '53°', '63°', '143°'],
+        correta: 1,
+        explicacao: 'Os dois ângulos agudos são complementares (somam 90°): 90° − 37° = 53°.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['75°', '50°', '85°', '65°'],
         correta: 0,
         explicacao: '55° + x = 130° ⇒ x = 75°.'
+      },
+      {
+        enunciado: 'Os ângulos internos de um triângulo medem <strong>(2x + 10)°</strong>, <strong>(3x − 20)°</strong> e <strong>(x + 40)°</strong>. Quanto mede o <strong>maior</strong> ângulo interno?',
+        opcoes: ['55°', '60°', '65°', '70°'],
+        correta: 2,
+        explicacao: 'Somando: 6x + 30° = 180° ⇒ 6x = 150° ⇒ x = 25°. Os ângulos são 60°, 55° e 65°; o maior mede 65°.'
+      },
+      {
+        enunciado: 'Em um triângulo isósceles ABC com <strong>AB = AC</strong>, o ângulo externo em C mede <strong>125°</strong>. Quais são as medidas dos três ângulos internos de ABC?',
+        opcoes: ['55°, 55° e 55°', '70°, 55° e 55°', '50°, 50° e 80°', '65°, 60° e 55°'],
+        correta: 1,
+        explicacao: 'Ĉ = 180° − 125° = 55°. Como AB = AC, B̂ = Ĉ = 55°. Logo Â = 180° − (55° + 55°) = 70°.'
       }
     ]
   };

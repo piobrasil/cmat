@@ -153,8 +153,9 @@
       particulas.push({ x: x, y: y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel - 30, r: 2.4 + Math.random() * 3.6, cor: cor, vida: 0.75 + Math.random() * 0.35 });
     }
   }
+  var modoTreino = false;
   function iniciarPartida() {
-    if (window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas && window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado) return;
+    modoTreino = !!(window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas && window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO).bloqueado);
     rodada = montarRodada(); idxAtual = 0; vidas = 3; pontos = 0; acertos = 0; combo = 0;
     rotaSel = 1; torreX = centroRotaX(1);
     tempoMax = VEL_CONFIG[nivelVel].duracao; tempoRestante = tempoMax; multEtapa = VEL_CONFIG[nivelVel].mult;
@@ -198,18 +199,26 @@
     estado = 'fim';
     var total = rodada.length || 8, pct = Math.round((acertos / total) * 100);
     var estrelas = pct >= 90 ? 3 : (pct >= 65 ? 2 : (pct >= 40 ? 1 : 0));
-    if (window.CMAT_PERFIL && window.CMAT_PERFIL.registrarPontuacao) {
-      var res = window.CMAT_PERFIL.registrarPontuacao(ID_JOGO, { pontos: pontos, acertos: acertos, total: total });
-      if (res && typeof res.estrelas === 'number') estrelas = res.estrelas;
-      window.CMAT_PERFIL.renderizarTop5('jogo-top5-box', ID_JOGO, { titulo: 'Defesa da Torre (Grupo 5)', tema: 'escuro' });
+    var statusCons = { bloqueado: false, minutosRestantes: 0 };
+    if (modoTreino) {
+      if (window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas) statusCons = window.CMAT_PERFIL.obterStatusConsecutivas(ID_JOGO);
+    } else {
+      if (window.CMAT_PERFIL && window.CMAT_PERFIL.registrarPontuacao) {
+        var res = window.CMAT_PERFIL.registrarPontuacao(ID_JOGO, { pontos: pontos, acertos: acertos, total: total });
+        if (res && typeof res.estrelas === 'number') estrelas = res.estrelas;
+        window.CMAT_PERFIL.renderizarTop5('jogo-top5-box', ID_JOGO, { titulo: 'Defesa da Torre (Grupo 5)', tema: 'escuro' });
+      }
+      statusCons = (window.CMAT_PERFIL && window.CMAT_PERFIL.registrarPartidaConsecutiva)
+        ? window.CMAT_PERFIL.registrarPartidaConsecutiva(ID_JOGO) : { bloqueado: false, minutosRestantes: 0 };
     }
-    var statusCons = (window.CMAT_PERFIL && window.CMAT_PERFIL.registrarPartidaConsecutiva)
-      ? window.CMAT_PERFIL.registrarPartidaConsecutiva(ID_JOGO) : { bloqueado: false };
     var ov = byId('jogo-overlay'), card = byId('jogo-overlay-card');
     if (ov && card) {
       var st = ''; for (var i = 0; i < 3; i++) st += (i < estrelas ? '★' : '☆');
-      var avisoCons = statusCons.bloqueado ? '<p style="font-size:0.84rem; color:#fde047; font-weight:700; margin:0 0 0.85rem;">Você completou 3 partidas consecutivas! Navegue por outras atividades do site ou volte em outro acesso para jogar novamente.</p>' : '';
-      var btnNovo = statusCons.bloqueado ? '' : '<button id="btn-jogo-novo" type="button" class="btn-arena ciano" style="width:auto; padding:0.68rem 1.25rem;">Nova Rodada!</button>';
+      var minRest = statusCons.minutosRestantes || 30;
+      var avisoCons = modoTreino
+        ? '<p style="font-size:0.84rem; color:#fde047; font-weight:700; margin:0 0 0.85rem;">Modo Treino Livre! Esta rodada não alterou estrelas nem ranking — volta a valer em ~' + minRest + ' min.</p>'
+        : (statusCons.bloqueado ? '<p style="font-size:0.84rem; color:#fde047; font-weight:700; margin:0 0 0.85rem;">Você completou 3 rodadas valendo! As próximas entram em Modo Treino Livre (volta a valer em ~' + minRest + ' min).</p>' : '');
+      var btnNovo = '<button id="btn-jogo-novo" type="button" class="btn-arena ciano" style="width:auto; padding:0.68rem 1.25rem;">' + (statusCons.bloqueado ? 'Treinar em Modo Livre!' : 'Nova Rodada!') + '</button>';
       card.innerHTML =
         '<span class="fase-tag esmeralda">Batalha Encerrada</span>' +
         '<h2 style="font-size:1.35rem; font-weight:800; color:#f8fafc; margin:0.35rem 0;">' + (vidas > 0 ? 'Torre Protegida!' : 'Os escudos caíram!') + '</h2>' +

@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Quando duas retas são <strong>concorrentes</strong> (cruzam-se em 1 ponto), o sistema é:', opcoes: ['SPD (solução única)', 'SI (sem solução)', 'SPI (infinitas soluções)', 'Nulo'], correta: 0, explicacao: 'O ponto de cruzamento é a única solução do sistema (SPD).' },
-      { enunciado: 'Qual é o ponto de interseção das retas <strong>y = x + 1</strong> e <strong>y = −x + 5</strong>?', opcoes: ['(2, 3)', '(3, 2)', '(1, 4)', '(4, 1)'], correta: 0, explicacao: 'x + 1 = −x + 5 ⇒ x = 2 e y = 3.' }
+      { enunciado: 'Qual é o ponto de interseção das retas <strong>y = x + 1</strong> e <strong>y = −x + 5</strong>?', opcoes: ['(2, 3)', '(3, 2)', '(1, 4)', '(4, 1)'], correta: 0, explicacao: 'x + 1 = −x + 5 ⇒ x = 2 e y = 3.' },
+      { enunciado: 'Quando duas retas são <strong>paralelas distintas</strong> no plano cartesiano, como se classifica o sistema?', opcoes: ['SI (sem solução)', 'SPD (solução única)', 'SPI (infinitas soluções)', 'Nulo'], correta: 0, explicacao: 'Retas paralelas distintas não têm ponto em comum, portanto o sistema é impossível (S = ∅).' },
+      { enunciado: 'Onde a reta <strong>y = 2x − 4</strong> corta o <strong>eixo y</strong>?', opcoes: ['(0, −4)', '(−4, 0)', '(0, 2)', '(2, 0)'], correta: 0, explicacao: 'No eixo y, temos x = 0 ⇒ y = 2 · 0 − 4 = −4.' },
+      { enunciado: 'Qual par ordenado pertence à reta <strong>y = x + 3</strong>?', opcoes: ['(2, 5)', '(5, 2)', '(2, 1)', '(0, 2)'], correta: 0, explicacao: 'Para x = 2, temos y = 2 + 3 = 5; logo (2, 5) está na reta.' }
     ],
     nivel2: [
       { enunciado: 'As retas <strong>y = x + 1</strong> e <strong>y = x + 4</strong> são paralelas distintas. O sistema é:', opcoes: ['SI (Impossível, S = ∅)', 'SPD', 'SPI', 'S = {(1, 4)}'], correta: 0, explicacao: 'Retas paralelas distintas nunca se cruzam ⇒ S = ∅.' },
-      { enunciado: 'Se duas equações representam a <strong>mesma reta</strong> (coincidentes), o sistema é:', opcoes: ['SPI (infinitas soluções)', 'SI (impossível)', 'SPD (solução única)', 'Inexistente'], correta: 0, explicacao: 'Todos os pontos da reta satisfazem ambas as equações (SPI).' }
+      { enunciado: 'Se duas equações representam a <strong>mesma reta</strong> (coincidentes), o sistema é:', opcoes: ['SPI (infinitas soluções)', 'SI (impossível)', 'SPD (solução única)', 'Inexistente'], correta: 0, explicacao: 'Todos os pontos da reta satisfazem ambas as equações (SPI).' },
+      { enunciado: 'O sistema <strong>{ y = 2x + 1 ; 2y − 4x = 2 }</strong> corresponde graficamente a retas:', opcoes: ['Coincidentes (SPI)', 'Paralelas distintas (SI)', 'Concorrentes (SPD)', 'Perpendiculares'], correta: 0, explicacao: 'Dividindo a 2ª equação por 2, obtemos y − 2x = 1 ⇒ y = 2x + 1, a mesma reta da 1ª equação.' },
+      { enunciado: 'As retas <strong>y = 3x − 2</strong> e <strong>y = 3x + 5</strong> têm a mesma inclinação (3) e termos independentes diferentes. Logo, elas são:', opcoes: ['Paralelas distintas (SI)', 'Coincidentes (SPI)', 'Concorrentes em (3, 5)', 'Concorrentes na origem'], correta: 0, explicacao: 'Mesma inclinação e pontos diferentes no eixo y significam retas paralelas distintas ⇒ S = ∅.' },
+      { enunciado: 'Qual é o ponto de interseção das retas <strong>y = 3x − 4</strong> e <strong>y = −x + 4</strong>?', opcoes: ['(2, 2)', '(2, 4)', '(4, 2)', '(1, 3)'], correta: 0, explicacao: '3x − 4 = −x + 4 ⇒ 4x = 8 ⇒ x = 2; logo y = −2 + 4 = 2.' }
     ],
     nivel3: [
-      { enunciado: 'Qual é a interseção das retas <strong>y = 2x − 1</strong> e <strong>y = x + 2</strong>?', opcoes: ['(3, 5)', '(2, 3)', '(5, 3)', '(1, 3)'], correta: 0, explicacao: '2x − 1 = x + 2 ⇒ x = 3 e y = 5.' }
+      { enunciado: 'Qual é a interseção das retas <strong>y = 2x − 1</strong> e <strong>y = x + 2</strong>?', opcoes: ['(3, 5)', '(2, 3)', '(5, 3)', '(1, 3)'], correta: 0, explicacao: '2x − 1 = x + 2 ⇒ x = 3 e y = 5.' },
+      { enunciado: 'As retas <strong>y = x + 2</strong> e <strong>y = −x + 6</strong> cruzam-se em P e cortam o eixo x em A e B. Qual é a área do triângulo <strong>PAB</strong>?', opcoes: ['16', '8', '12', '24'], correta: 0, explicacao: 'Interseção P: x + 2 = −x + 6 ⇒ x = 2, y = 4 ⇒ P(2, 4). Raízes no eixo x: A(−2, 0) e B(6, 0), base = 6 − (−2) = 8 e altura = 4. Área = (8 · 4) ÷ 2 = 16.' },
+      { enunciado: 'Para que valor de <strong>k</strong> o sistema <strong>{ 2x − y = 4 ; 4x − 2y = k }</strong> representa duas retas <strong>coincidentes (SPI)</strong>?', opcoes: ['k = 4', 'k = 2', 'k = 8', 'k = −8'], correta: 2, explicacao: 'A 2ª equação tem os coeficientes de x e y iguais ao dobro da 1ª (4 = 2·2 e −2 = 2·(−1)). Para ser a mesma reta, o termo independente também deve dobrar: k = 2 · 4 = 8.' },
+      { enunciado: 'As retas <strong>y = 2x</strong> e <strong>y = −x + 6</strong> cruzam-se no ponto P e cortam o <strong>eixo y</strong> em A e B. Qual é a área do triângulo <strong>PAB</strong>?', opcoes: ['6', '9', '12', '4'], correta: 0, explicacao: 'Interseção P: 2x = −x + 6 ⇒ x = 2, y = 4 ⇒ P(2, 4). No eixo y (x = 0): A(0, 0) e B(0, 6), base = 6 e altura = xₚ = 2. Área = (6 · 2) ÷ 2 = 6.' }
     ]
   };
 

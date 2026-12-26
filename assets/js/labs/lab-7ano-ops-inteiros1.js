@@ -14,17 +14,21 @@
       { enunciado: 'Calcule <strong>(−8) + (+5)</strong>:', opcoes: ['−3', '+3', '−13', '+13'], correta: 0, explicacao: 'Sinais diferentes: subtraímos os módulos (8 − 5 = 3) e mantemos o sinal do maior módulo (−3).' },
       { enunciado: 'Calcule <strong>(−6) + (−9)</strong>:', opcoes: ['−15', '+15', '−3', '+3'], correta: 0, explicacao: 'Sinais iguais: somamos os módulos (6 + 9 = 15) e conservamos o sinal negativo: −15.' },
       { enunciado: 'Quanto vale <strong>(+7) − (−4)</strong>?', opcoes: ['+11', '+3', '−11', '−3'], correta: 0, explicacao: 'Subtrair −4 equivale a somar o oposto (+4): 7 + 4 = +11.' },
-      { enunciado: 'Qual é o resultado de <strong>(−5) · (−6)</strong>?', opcoes: ['+30', '−30', '−11', '+11'], correta: 0, explicacao: 'Na multiplicação, sinais iguais resultam em produto positivo: (−5)·(−6) = +30.' }
+      { enunciado: 'Qual é o resultado de <strong>(−5) · (−6)</strong>?', opcoes: ['+30', '−30', '−11', '+11'], correta: 0, explicacao: 'Na multiplicação, sinais iguais resultam em produto positivo: (−5)·(−6) = +30.' },
+      { enunciado: 'Calcule <strong>(+14) + (−20)</strong>:', opcoes: ['−6', '+6', '−34', '+34'], correta: 0, explicacao: 'Sinais diferentes: 20 − 14 = 6 e conserva o sinal do maior módulo (−): −6.' }
     ],
     nivel2: [
       { enunciado: 'Calcule <strong>(−12) − (+15)</strong>:', opcoes: ['−27', '+3', '−3', '+27'], correta: 0, explicacao: '−12 − 15 = −27.' },
       { enunciado: 'Qual é o produto <strong>(−2) · (+3) · (−4)</strong>?', opcoes: ['+24', '−24', '+9', '−9'], correta: 0, explicacao: '(−2)·(+3) = −6; (−6)·(−4) = +24.' },
       { enunciado: 'Um elevador parte do <strong>2º subsolo (−2)</strong>, sobe <strong>7 andares</strong> e desce <strong>3</strong>. Onde ele para?', opcoes: ['2º andar (+2)', '4º andar (+4)', 'Térreo (0)', '2º subsolo (−2)'], correta: 0, explicacao: '−2 + 7 − 3 = +2.' },
-      { enunciado: 'Quanto vale <strong>(−1) · (−1) · (−1) · (+5)</strong>?', opcoes: ['−5', '+5', '−1', '+1'], correta: 0, explicacao: 'Três fatores negativos resultam em sinal negativo: −5.' }
+      { enunciado: 'Quanto vale <strong>(−1) · (−1) · (−1) · (+5)</strong>?', opcoes: ['−5', '+5', '−1', '+1'], correta: 0, explicacao: 'Três fatores negativos resultam em sinal negativo: −5.' },
+      { enunciado: 'Calcule <strong>(−9) − (−13) + (−7)</strong>:', opcoes: ['−3', '+11', '−29', '+3'], correta: 0, explicacao: '−9 + 13 − 7 = 4 − 7 = −3.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>a = −4</strong> e <strong>b = −7</strong>, qual é o valor de <strong>a · b − (a + b)</strong>?', opcoes: ['+39', '+17', '−39', '+28'], correta: 0, explicacao: 'a·b = +28; a + b = −11; 28 − (−11) = 28 + 11 = +39.' },
-      { enunciado: 'O produto de dois inteiros é <strong>−24</strong> e sua soma é <strong>+5</strong>. Quais são esses números?', opcoes: ['+8 e −3', '−8 e +3', '+6 e −4', '+12 e −2'], correta: 0, explicacao: '(+8)·(−3) = −24 e (+8) + (−3) = +5.' }
+      { enunciado: 'O produto de dois inteiros é <strong>−24</strong> e sua soma é <strong>+5</strong>. Quais são esses números?', opcoes: ['+8 e −3', '−8 e +3', '+6 e −4', '+12 e −2'], correta: 0, explicacao: '(+8)·(−3) = −24 e (+8) + (−3) = +5.' },
+      { enunciado: 'Se <strong>x = −5</strong> e <strong>y = +3</strong>, quanto vale <strong>2x − 3y + x · y</strong>?', opcoes: ['−34', '−16', '−4', '+34'], correta: 0, explicacao: '2·(−5) − 3·3 + (−5)·3 = −10 − 9 − 15 = −34.' },
+      { enunciado: 'Um número inteiro <strong>n</strong> satisfaz <strong>(−4) · (n − 6) = +28</strong>. Qual é o valor de <strong>n</strong>?', opcoes: ['−1', '+13', '+1', '−13'], correta: 0, explicacao: 'n − 6 = 28 ÷ (−4) = −7 ⇒ n = −7 + 6 = −1.' }
     ]
   };
 

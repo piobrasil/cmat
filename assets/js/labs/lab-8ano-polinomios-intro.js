@@ -66,6 +66,12 @@
         opcoes: ['Trinômio', 'Binômio', 'Monômio', 'Polígono'],
         correta: 0,
         explicacao: '1 termo = monômio, 2 termos = binômio, 3 termos = trinômio.'
+      },
+      {
+        enunciado: 'Qual é o coeficiente numérico do monômio <strong>−x³y</strong>?',
+        opcoes: ['0', '1', '−1', '3'],
+        correta: 2,
+        explicacao: 'O sinal negativo sem algarismo explícito indica coeficiente numérico igual a −1.'
       }
     ],
     nivel2: [
@@ -92,6 +98,12 @@
         opcoes: ['14', '2', '−6', '6'],
         correta: 0,
         explicacao: '(−2)² − 3(−2) + 4 = 4 + 6 + 4 = 14.'
+      },
+      {
+        enunciado: 'Reduzindo os termos semelhantes de <strong>6x² − 4x + 3 − 2x² + 7x − 8</strong>, obtemos:',
+        opcoes: ['4x² + 3x − 5', '4x² − 11x − 5', '8x² + 3x − 5', '4x² + 3x + 5'],
+        correta: 0,
+        explicacao: '(6 − 2)x² + (−4 + 7)x + (3 − 8) = 4x² + 3x − 5.'
       }
     ],
     nivel3: [
@@ -106,6 +118,18 @@
         opcoes: ['Grau 0', 'Grau 1', 'Grau −8', 'Grau 8'],
         correta: 0,
         explicacao: 'Constantes não nulas podem ser escritas como −8·x⁰, portanto têm grau 0.'
+      },
+      {
+        enunciado: 'Um retângulo tem comprimento <strong>3x + 5</strong> e largura <strong>2x − 1</strong>. Qual polinômio representa o seu <strong>perímetro</strong>?',
+        opcoes: ['5x + 4', '10x + 8', '10x + 4', '6x² + 7x − 5'],
+        correta: 1,
+        explicacao: 'P = 2 · [(3x + 5) + (2x − 1)] = 2 · (5x + 4) = 10x + 8.'
+      },
+      {
+        enunciado: 'Dado o polinômio <strong>P(x) = 2x² − x + k</strong>, sabe-se que <strong>P(3) = 20</strong>. Qual é o valor de <strong>k</strong>?',
+        opcoes: ['3', '4', '5', '7'],
+        correta: 2,
+        explicacao: '2 · 3² − 3 + k = 20 ⇒ 18 − 3 + k = 20 ⇒ 15 + k = 20 ⇒ k = 5.'
       }
     ]
   };

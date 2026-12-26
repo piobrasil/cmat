@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Quanto mede cada ângulo externo de um <strong>hexágono regular</strong> (n = 6)?', opcoes: ['60°', '120°', '45°', '72°'], correta: 0, explicacao: 'aₑ = 360° ÷ 6 = 60°.' },
       { enunciado: 'Quanto mede cada ângulo interno de um <strong>hexágono regular</strong>?', opcoes: ['120°', '108°', '135°', '90°'], correta: 0, explicacao: 'aᵢ = 180° − 60° = 120°.' },
-      { enunciado: 'Quais são os 3 únicos polígonos regulares que <strong>ladrilham o plano sozinhos</strong>?', opcoes: ['Triângulo, quadrado e hexágono', 'Triângulo, pentágono e hexágono', 'Quadrado, pentágono e octógono', 'Todos os polígonos regulares'], correta: 0, explicacao: '60°, 90° e 120° são os únicos que dividem 360° exatamente.' }
+      { enunciado: 'Quais são os 3 únicos polígonos regulares que <strong>ladrilham o plano sozinhos</strong>?', opcoes: ['Triângulo, quadrado e hexágono', 'Triângulo, pentágono e hexágono', 'Quadrado, pentágono e octógono', 'Todos os polígonos regulares'], correta: 0, explicacao: '60°, 90° e 120° são os únicos que dividem 360° exatamente.' },
+      { enunciado: 'Quanto mede cada ângulo externo de um <strong>quadrado</strong> (n = 4)?', opcoes: ['45°', '90°', '120°', '60°'], correta: 1, explicacao: 'aₑ = 360° ÷ 4 = 90°.' },
+      { enunciado: 'Em qualquer polígono regular, um ângulo interno (aᵢ) e o ângulo externo adjacente (aₑ) somam sempre:', opcoes: ['90°', '360°', '180°', '270°'], correta: 2, explicacao: 'Um ângulo interno e seu externo adjacente são sempre suplementares: aᵢ + aₑ = 180°.' }
     ],
     nivel2: [
       { enunciado: 'Quanto mede cada ângulo interno de um <strong>pentágono regular</strong> (n = 5)?', opcoes: ['108°', '72°', '120°', '100°'], correta: 0, explicacao: 'aₑ = 360°/5 = 72° ⇒ aᵢ = 180° − 72° = 108°.' },
       { enunciado: 'Quanto mede cada ângulo interno de um <strong>octógono regular</strong> (n = 8)?', opcoes: ['135°', '120°', '144°', '150°'], correta: 0, explicacao: 'aₑ = 360°/8 = 45° ⇒ aᵢ = 180° − 45° = 135°.' },
-      { enunciado: 'Um polígono regular tem ângulo externo igual a <strong>36°</strong>. Quantos lados ele possui?', opcoes: ['10 lados (Decágono)', '8 lados', '12 lados', '9 lados'], correta: 0, explicacao: 'n = 360° ÷ 36° = 10 lados.' }
+      { enunciado: 'Um polígono regular tem ângulo externo igual a <strong>36°</strong>. Quantos lados ele possui?', opcoes: ['10 lados (Decágono)', '8 lados', '12 lados', '9 lados'], correta: 0, explicacao: 'n = 360° ÷ 36° = 10 lados.' },
+      { enunciado: 'Quanto mede cada ângulo interno de um <strong>dodecágono regular</strong> (n = 12)?', opcoes: ['144°', '150°', '135°', '160°'], correta: 1, explicacao: 'aₑ = 360° ÷ 12 = 30° ⇒ aᵢ = 180° − 30° = 150°.' },
+      { enunciado: 'Um polígono regular tem ângulo externo igual a <strong>40°</strong>. Qual polígono é esse?', opcoes: ['Octógono (8 lados)', 'Decágono (10 lados)', 'Dodecágono (12 lados)', 'Eneágono (9 lados)'], correta: 3, explicacao: 'n = 360° ÷ 40° = 9 lados (eneágono).' }
     ],
     nivel3: [
       { enunciado: 'Se o ângulo interno de um polígono regular mede <strong>150°</strong>, quantos lados ele tem?', opcoes: ['12 lados (Dodecágono)', '10 lados', '15 lados', '9 lados'], correta: 0, explicacao: 'aₑ = 180° − 150° = 30° ⇒ n = 360° ÷ 30° = 12.' },
-      { enunciado: 'Um polígono regular tem aᵢ igual ao <strong>triplo</strong> de aₑ. Quantos lados ele possui?', opcoes: ['8 lados (Octógono)', '6 lados', '10 lados', '12 lados'], correta: 0, explicacao: '3aₑ + aₑ = 180° ⇒ aₑ = 45° ⇒ n = 360°/45° = 8.' }
+      { enunciado: 'Um polígono regular tem aᵢ igual ao <strong>triplo</strong> de aₑ. Quantos lados ele possui?', opcoes: ['8 lados (Octógono)', '6 lados', '10 lados', '12 lados'], correta: 0, explicacao: '3aₑ + aₑ = 180° ⇒ aₑ = 45° ⇒ n = 360°/45° = 8.' },
+      { enunciado: 'Quantos lados tem o polígono regular cujo ângulo interno mede <strong>144°</strong>?', opcoes: ['8 lados (Octógono)', '10 lados (Decágono)', '12 lados (Dodecágono)', '9 lados (Eneágono)'], correta: 1, explicacao: 'aₑ = 180° − 144° = 36° ⇒ n = 360° ÷ 36° = 10 lados (decágono).' },
+      { enunciado: 'Em um ladrilhamento ao redor de um vértice, encaixam-se exatamente <strong>2 hexágonos regulares</strong> e alguns <strong>triângulos equiláteros</strong>. Quantos triângulos completam os 360°?', opcoes: ['1 triângulo', '3 triângulos', '2 triângulos', '4 triângulos'], correta: 2, explicacao: '2 · 120° = 240°. Faltam 360° − 240° = 120°. Como cada triângulo equilátero tem 60°, precisamos de 120° ÷ 60° = 2 triângulos.' }
     ]
   };
 

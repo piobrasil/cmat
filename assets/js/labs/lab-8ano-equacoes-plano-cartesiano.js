@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Onde a reta <strong>y = 2x + 4</strong> corta o eixo y (x = 0)?', opcoes: ['(0, 4)', '(4, 0)', '(0, 2)', '(−2, 0)'], correta: 0, explicacao: 'Fazendo x = 0: y = 4 ⇒ ponto (0, 4).' },
-      { enunciado: 'Onde a reta <strong>x + y = 5</strong> corta o eixo x (y = 0)?', opcoes: ['(5, 0)', '(0, 5)', '(−5, 0)', '(1, 4)'], correta: 0, explicacao: 'Fazendo y = 0: x = 5 ⇒ ponto (5, 0).' }
+      { enunciado: 'Onde a reta <strong>x + y = 5</strong> corta o eixo x (y = 0)?', opcoes: ['(5, 0)', '(0, 5)', '(−5, 0)', '(1, 4)'], correta: 0, explicacao: 'Fazendo y = 0: x = 5 ⇒ ponto (5, 0).' },
+      { enunciado: 'Onde a reta <strong>y = −3x + 6</strong> corta o eixo y (x = 0)?', opcoes: ['(6, 0)', '(0, 6)', '(0, −3)', '(2, 0)'], correta: 1, explicacao: 'Fazendo x = 0: y = −3 · 0 + 6 = 6 ⇒ ponto (0, 6).' },
+      { enunciado: 'Qual ponto corresponde à <strong>origem</strong> do plano cartesiano?', opcoes: ['(1, 1)', '(0, 1)', '(0, 0)', '(1, 0)'], correta: 2, explicacao: 'A origem é o encontro dos eixos x e y, onde x = 0 e y = 0.' },
+      { enunciado: 'Onde a reta <strong>y = x − 4</strong> corta o eixo x (y = 0)?', opcoes: ['(0, −4)', '(−4, 0)', '(0, 4)', '(4, 0)'], correta: 3, explicacao: 'Fazendo y = 0: 0 = x − 4 ⇒ x = 4 ⇒ ponto (4, 0).' }
     ],
     nivel2: [
       { enunciado: 'Qual ponto pertence à reta <strong>y = 3x − 1</strong>?', opcoes: ['(2, 5)', '(5, 2)', '(2, 7)', '(1, 3)'], correta: 0, explicacao: '3(2) − 1 = 5 ✓ ⇒ (2, 5).' },
-      { enunciado: 'Em <strong>y = 2x − 6</strong>, o ponto onde a reta corta o eixo x é:', opcoes: ['(3, 0)', '(0, −6)', '(−3, 0)', '(6, 0)'], correta: 0, explicacao: '2x − 6 = 0 ⇒ x = 3 ⇒ (3, 0).' }
+      { enunciado: 'Em <strong>y = 2x − 6</strong>, o ponto onde a reta corta o eixo x é:', opcoes: ['(3, 0)', '(0, −6)', '(−3, 0)', '(6, 0)'], correta: 0, explicacao: '2x − 6 = 0 ⇒ x = 3 ⇒ (3, 0).' },
+      { enunciado: 'Qual ponto pertence à reta <strong>y = −2x + 5</strong>?', opcoes: ['(3, 1)', '(3, −1)', '(−1, 3)', '(2, 5)'], correta: 1, explicacao: 'Para x = 3: y = −2 · 3 + 5 = −6 + 5 = −1 ⇒ ponto (3, −1).' },
+      { enunciado: 'Em qual ponto a reta <strong>2x + y = 8</strong> intercepta o eixo x?', opcoes: ['(0, 8)', '(8, 0)', '(4, 0)', '(0, 4)'], correta: 2, explicacao: 'Fazendo y = 0: 2x = 8 ⇒ x = 4 ⇒ ponto (4, 0).' },
+      { enunciado: 'A reta <strong>y = 3x</strong> passa sempre por qual ponto especial além de (1, 3)?', opcoes: ['(0, 3)', '(3, 0)', '(1, 0)', '(0, 0)'], correta: 3, explicacao: 'Quando q = 0, para x = 0 temos y = 3 · 0 = 0; logo a reta passa pela origem (0, 0).' }
     ],
     nivel3: [
-      { enunciado: 'Quando <strong>m = 0</strong> na equação y = mx + q, o gráfico é uma reta:', opcoes: ['Horizontal paralela ao eixo x', 'Vertical paralela ao eixo y', 'Inclinada a 45°', 'Passando pela origem sempre'], correta: 0, explicacao: 'y = q constante gera uma reta horizontal!' }
+      { enunciado: 'Quando <strong>m = 0</strong> na equação y = mx + q, o gráfico é uma reta:', opcoes: ['Horizontal paralela ao eixo x', 'Vertical paralela ao eixo y', 'Inclinada a 45°', 'Passando pela origem sempre'], correta: 0, explicacao: 'y = q constante gera uma reta horizontal!' },
+      { enunciado: 'Em que ponto as retas <strong>y = x + 1</strong> e <strong>y = 5 − x</strong> se cruzam no plano cartesiano?', opcoes: ['(3, 2)', '(2, 3)', '(2, 2)', '(1, 4)'], correta: 1, explicacao: 'Igualando y: x + 1 = 5 − x ⇒ 2x = 4 ⇒ x = 2. Substituindo: y = 2 + 1 = 3 ⇒ (2, 3).' },
+      { enunciado: 'Determine o valor de <strong>k</strong> para que o ponto <strong>P(k, 7)</strong> pertença à reta <strong>y = 3x − 2</strong>:', opcoes: ['k = 2', 'k = 5', 'k = 3', 'k = 4'], correta: 2, explicacao: 'Substituindo (k, 7): 7 = 3k − 2 ⇒ 3k = 9 ⇒ k = 3.' },
+      { enunciado: 'Qual é a equação da reta que passa pelos pontos <strong>(0, 2)</strong> e <strong>(2, 6)</strong>?', opcoes: ['y = 2x + 2', 'y = x + 2', 'y = 3x + 2', 'y = 2x − 2'], correta: 0, explicacao: 'De (0, 2), temos q = 2. Inclinação: m = (6 − 2) ÷ (2 − 0) = 2 ⇒ y = 2x + 2.' }
     ]
   };
 

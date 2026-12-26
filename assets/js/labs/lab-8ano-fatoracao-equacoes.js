@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Quais são as soluções de <strong>(x − 4)(x + 2) = 0</strong>?', opcoes: ['x = 4 ou x = −2', 'x = −4 ou x = 2', 'x = 4 ou x = 2', 'x = 0 ou x = 4'], correta: 0, explicacao: 'x − 4 = 0 ⇒ x = 4; x + 2 = 0 ⇒ x = −2.' },
-      { enunciado: 'Quais são as soluções de <strong>x(x − 9) = 0</strong>?', opcoes: ['0 e 9', '9 apenas', '0 e −9', '3 e −3'], correta: 0, explicacao: 'Produto nulo: x = 0 ou x − 9 = 0 ⇒ x = 9.' }
+      { enunciado: 'Quais são as soluções de <strong>x(x − 9) = 0</strong>?', opcoes: ['0 e 9', '9 apenas', '0 e −9', '3 e −3'], correta: 0, explicacao: 'Produto nulo: x = 0 ou x − 9 = 0 ⇒ x = 9.' },
+      { enunciado: 'Quais são as soluções de <strong>(x + 5)(x − 1) = 0</strong>?', opcoes: ['x = 5 ou x = −1', 'x = −5 ou x = 1', 'x = 5 ou x = 1', 'x = −5 ou x = −1'], correta: 1, explicacao: 'Pelo produto nulo: x + 5 = 0 ⇒ x = −5 ou x − 1 = 0 ⇒ x = 1.' },
+      { enunciado: 'Quais são as raízes de <strong>x² − 16 = 0</strong>?', opcoes: ['4 apenas', '−16 e 16', '−4 e 4', '0 e 4'], correta: 2, explicacao: 'Fatorando: (x + 4)(x − 4) = 0 ⇒ x = −4 ou x = 4.' },
+      { enunciado: 'Quais são as soluções de <strong>x(x + 7) = 0</strong>?', opcoes: ['−7 apenas', '0 e 7', '7 e −7', '0 e −7'], correta: 3, explicacao: 'Produto nulo: x = 0 ou x + 7 = 0 ⇒ x = −7.' }
     ],
     nivel2: [
       { enunciado: 'Resolva por fatoração: <strong>x² − 49 = 0</strong>:', opcoes: ['S = {−7, 7}', 'S = {7}', 'S = {0, 7}', 'S = {−49, 49}'], correta: 0, explicacao: '(x + 7)(x − 7) = 0 ⇒ x = −7 ou x = 7.' },
-      { enunciado: 'Resolva por fatoração: <strong>x² − 5x + 6 = 0</strong>:', opcoes: ['S = {2, 3}', 'S = {−2, −3}', 'S = {1, 6}', 'S = {−1, 6}'], correta: 0, explicacao: '(x − 2)(x − 3) = 0 ⇒ x = 2 ou x = 3.' }
+      { enunciado: 'Resolva por fatoração: <strong>x² − 5x + 6 = 0</strong>:', opcoes: ['S = {2, 3}', 'S = {−2, −3}', 'S = {1, 6}', 'S = {−1, 6}'], correta: 0, explicacao: '(x − 2)(x − 3) = 0 ⇒ x = 2 ou x = 3.' },
+      { enunciado: 'Resolva por fatoração: <strong>x² + 6x + 9 = 0</strong>:', opcoes: ['S = {3}', 'S = {−3}', 'S = {−3, 3}', 'S = {0, −3}'], correta: 1, explicacao: 'Trinômio quadrado perfeito: (x + 3)² = 0 ⇒ raiz dupla x = −3.' },
+      { enunciado: 'Resolva por fatoração: <strong>x² − 7x + 12 = 0</strong>:', opcoes: ['S = {−3, −4}', 'S = {2, 6}', 'S = {3, 4}', 'S = {1, 12}'], correta: 2, explicacao: '(x − 3)(x − 4) = 0 ⇒ x = 3 ou x = 4.' },
+      { enunciado: 'Resolva por fatoração: <strong>3x² − 12 = 0</strong>:', opcoes: ['S = {2}', 'S = {−4, 4}', 'S = {0, 2}', 'S = {−2, 2}'], correta: 3, explicacao: '3(x² − 4) = 0 ⇒ 3(x + 2)(x − 2) = 0 ⇒ x = −2 ou x = 2.' }
     ],
     nivel3: [
-      { enunciado: 'Quais são as raízes de <strong>2x² − 10x = 0</strong>?', opcoes: ['0 e 5', '5 apenas', '2 e 5', '0 e −5'], correta: 0, explicacao: '2x(x − 5) = 0 ⇒ x = 0 ou x = 5.' }
+      { enunciado: 'Quais são as raízes de <strong>2x² − 10x = 0</strong>?', opcoes: ['0 e 5', '5 apenas', '2 e 5', '0 e −5'], correta: 0, explicacao: '2x(x − 5) = 0 ⇒ x = 0 ou x = 5.' },
+      { enunciado: 'Qual é a soma das raízes positivas da equação <strong>x³ − 5x² + 6x = 0</strong>?', opcoes: ['6', '5', '3', '2'], correta: 1, explicacao: 'Fatorando: x(x² − 5x + 6) = 0 ⇒ x(x − 2)(x − 3) = 0. As raízes são 0, 2 e 3; a soma das positivas é 2 + 3 = 5.' },
+      { enunciado: 'Qual é o produto das raízes não nulas da equação <strong>x³ − 9x = 0</strong>?', opcoes: ['9', '0', '−9', '−3'], correta: 2, explicacao: 'x(x² − 9) = 0 ⇒ x(x + 3)(x − 3) = 0. As raízes são 0, −3 e 3; o produto das não nulas é (−3) · 3 = −9.' },
+      { enunciado: 'Um número positivo somado ao seu quadrado resulta em <strong>42</strong> (x² + x = 42). Qual é esse número?', opcoes: ['7', '5', '8', '6'], correta: 3, explicacao: 'x² + x − 42 = 0 ⇒ (x + 7)(x − 6) = 0 ⇒ x = −7 ou x = 6. Como o número é positivo, x = 6.' }
     ]
   };
 

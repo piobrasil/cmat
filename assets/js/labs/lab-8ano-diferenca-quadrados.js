@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Fatore <strong>x² − 64</strong>:', opcoes: ['(x + 8)(x − 8)', '(x − 8)²', '(x + 64)(x − 1)', 'x(x − 64)'], correta: 0, explicacao: '√(x²)=x e √64=8 ⇒ (x+8)(x−8).' },
-      { enunciado: 'Fatore <strong>9a² − 16</strong>:', opcoes: ['(3a + 4)(3a − 4)', '(3a − 4)²', '(9a + 4)(a − 4)', '(3a + 16)(3a − 1)'], correta: 0, explicacao: '√(9a²)=3a e √16=4 ⇒ (3a+4)(3a−4).' }
+      { enunciado: 'Fatore <strong>9a² − 16</strong>:', opcoes: ['(3a + 4)(3a − 4)', '(3a − 4)²', '(9a + 4)(a − 4)', '(3a + 16)(3a − 1)'], correta: 0, explicacao: '√(9a²)=3a e √16=4 ⇒ (3a+4)(3a−4).' },
+      { enunciado: 'Fatore <strong>y² − 121</strong>:', opcoes: ['(y − 11)²', '(y + 11)(y − 11)', '(y + 121)(y − 1)', 'y(y − 121)'], correta: 1, explicacao: '√(y²) = y e √121 = 11 ⇒ (y + 11)(y − 11).' },
+      { enunciado: 'Fatore <strong>16 − x²</strong>:', opcoes: ['(x + 4)(x − 4)', '(4 − x)²', '(4 + x)(4 − x)', '(16 + x)(1 − x)'], correta: 2, explicacao: '√16 = 4 e √(x²) = x ⇒ (4 + x)(4 − x).' },
+      { enunciado: 'Fatore <strong>4p² − 1</strong>:', opcoes: ['(4p + 1)(p − 1)', '(2p − 1)²', '(2p + 1)²', '(2p + 1)(2p − 1)'], correta: 3, explicacao: '√(4p²) = 2p e √1 = 1 ⇒ (2p + 1)(2p − 1).' }
     ],
     nivel2: [
       { enunciado: 'Fatore <strong>25m² − 49n²</strong>:', opcoes: ['(5m + 7n)(5m − 7n)', '(5m − 7n)²', '(25m + 7n)(m − 7n)', '(5m + 49n)(5m − n)'], correta: 0, explicacao: '(5m)² − (7n)² = (5m + 7n)(5m − 7n).' },
-      { enunciado: 'Calcule <strong>65² − 35²</strong> usando fatoração:', opcoes: ['3000', '900', '100', '3500'], correta: 0, explicacao: '(65 + 35)(65 − 35) = 100 · 30 = 3000.' }
+      { enunciado: 'Calcule <strong>65² − 35²</strong> usando fatoração:', opcoes: ['3000', '900', '100', '3500'], correta: 0, explicacao: '(65 + 35)(65 − 35) = 100 · 30 = 3000.' },
+      { enunciado: 'Fatore <strong>36a² − 81b²</strong> usando diferença de quadrados:', opcoes: ['(6a + 9b)(6a − 9b)', '(6a − 9b)²', '(9a + 6b)(9a − 6b)', '(6a + 81b)(6a − b)'], correta: 0, explicacao: '(6a)² − (9b)² = (6a + 9b)(6a − 9b).' },
+      { enunciado: 'Calcule <strong>101² − 99²</strong> por fatoração:', opcoes: ['200', '400', '4', '198'], correta: 1, explicacao: '(101 + 99)(101 − 99) = 200 · 2 = 400.' },
+      { enunciado: 'Fatore completamente <strong>2x² − 18</strong> (evidência e diferença de quadrados):', opcoes: ['2(x − 3)²', '(2x + 6)(x − 3)', '2(x + 3)(x − 3)', '2(x + 9)(x − 1)'], correta: 2, explicacao: '2(x² − 9) = 2(x + 3)(x − 3).' }
     ],
     nivel3: [
-      { enunciado: 'Qual expressão <strong>NÃO</strong> pode ser fatorada como diferença de quadrados nos reais?', opcoes: ['x² + 25', 'x² − 1', '100 − y²', '4x² − 9'], correta: 0, explicacao: 'x² + 25 é SOMA de quadrados, não diferença!' }
+      { enunciado: 'Qual expressão <strong>NÃO</strong> pode ser fatorada como diferença de quadrados nos reais?', opcoes: ['x² + 25', 'x² − 1', '100 − y²', '4x² − 9'], correta: 0, explicacao: 'x² + 25 é SOMA de quadrados, não diferença!' },
+      { enunciado: 'Simplificando a fração algébrica <strong>(x² − 25) ÷ (x + 5)</strong> (para x ≠ −5), obtemos:', opcoes: ['x + 5', 'x² − 5', '5 − x', 'x − 5'], correta: 3, explicacao: '[(x + 5)(x − 5)] ÷ (x + 5) = x − 5.' },
+      { enunciado: 'Calcule o valor de <strong>1 002² − 998²</strong> usando diferença de quadrados:', opcoes: ['4 000', '2 004', '8 000', '16 000'], correta: 2, explicacao: '(1 002 + 998)(1 002 − 998) = 2 000 · 4 = 8 000.' },
+      { enunciado: 'Fatore completamente a expressão <strong>x⁴ − 81</strong> no conjunto dos números reais:', opcoes: ['(x² + 9)(x² − 9)', '(x² + 9)(x + 3)(x − 3)', '(x + 3)²(x − 3)²', '(x − 3)⁴'], correta: 1, explicacao: 'x⁴ − 81 = (x² + 9)(x² − 9); aplicando novamente a diferença de quadrados em x² − 9, obtemos (x² + 9)(x + 3)(x − 3).' }
     ]
   };
 

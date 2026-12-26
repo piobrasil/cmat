@@ -607,7 +607,7 @@
     var palco = document.createElement('div');
     palco.className = 'cmat-cel-palco tema-' + (tema === 'escuro' ? 'escuro' : 'claro');
     palco.innerHTML =
-      (anim === 'aura' ? '<div class="cmat-cel-aura-badge">⚡ AURA +9999</div>' : '') +
+      (anim === 'aura' ? '<div class="cmat-cel-aura-badge">⚡ AURA MÁXIMA</div>' : '') +
       '<canvas class="cmat-cel-canvas-tras"></canvas>' +
       '<div class="cmat-cel-atores">' +
         '<div class="cmat-cel-ator cmat-cel-ator-1"></div>' +

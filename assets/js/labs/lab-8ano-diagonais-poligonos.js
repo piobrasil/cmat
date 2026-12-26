@@ -12,16 +12,22 @@
     nivel1: [
       { enunciado: 'Quantas diagonais saem de <strong>um único vértice</strong> de um heptágono (n = 7)?', opcoes: ['4', '7', '14', '5'], correta: 0, explicacao: 'd₁ = n − 3 = 7 − 3 = 4 diagonais.' },
       { enunciado: 'Qual polígono convexo possui <strong>zero diagonais</strong>?', opcoes: ['Triângulo', 'Quadrilátero', 'Pentágono', 'Hexágono'], correta: 0, explicacao: 'Para n = 3, d = 3(3−3)/2 = 0.' },
-      { enunciado: 'Quantas diagonais possui, ao todo, um <strong>pentágono convexo</strong>?', opcoes: ['5', '10', '2', '6'], correta: 0, explicacao: 'd = 5 · 2 / 2 = 5 diagonais.' }
+      { enunciado: 'Quantas diagonais possui, ao todo, um <strong>pentágono convexo</strong>?', opcoes: ['5', '10', '2', '6'], correta: 0, explicacao: 'd = 5 · 2 / 2 = 5 diagonais.' },
+      { enunciado: 'Quantas diagonais possui um <strong>quadrilátero convexo</strong> (n = 4)?', opcoes: ['1', '2', '4', '6'], correta: 1, explicacao: 'd = 4 · (4 − 3) ÷ 2 = 2 diagonais.' },
+      { enunciado: 'Quantas diagonais saem de <strong>um único vértice</strong> de um decágono convexo (n = 10)?', opcoes: ['10', '8', '7', '35'], correta: 2, explicacao: 'd₁ = n − 3 = 10 − 3 = 7 diagonais.' }
     ],
     nivel2: [
       { enunciado: 'Qual é o número total de diagonais de um <strong>hexágono</strong> (n = 6)?', opcoes: ['9', '18', '6', '12'], correta: 0, explicacao: 'd = 6 · 3 / 2 = 9.' },
       { enunciado: 'Quantas diagonais possui um <strong>octógono convexo</strong> (n = 8)?', opcoes: ['20', '40', '16', '24'], correta: 0, explicacao: 'd = 8 · 5 / 2 = 20.' },
-      { enunciado: 'Quantas diagonais possui um <strong>decágono convexo</strong> (n = 10)?', opcoes: ['35', '70', '45', '30'], correta: 0, explicacao: 'd = 10 · 7 / 2 = 35.' }
+      { enunciado: 'Quantas diagonais possui um <strong>decágono convexo</strong> (n = 10)?', opcoes: ['35', '70', '45', '30'], correta: 0, explicacao: 'd = 10 · 7 / 2 = 35.' },
+      { enunciado: 'Quantas diagonais possui um <strong>eneágono convexo</strong> (n = 9)?', opcoes: ['18', '27', '36', '54'], correta: 1, explicacao: 'd = 9 · (9 − 3) ÷ 2 = 9 · 6 ÷ 2 = 27 diagonais.' },
+      { enunciado: 'Quantas diagonais possui um <strong>dodecágono convexo</strong> (n = 12)?', opcoes: ['36', '45', '108', '54'], correta: 3, explicacao: 'd = 12 · (12 − 3) ÷ 2 = 12 · 9 ÷ 2 = 54 diagonais.' }
     ],
     nivel3: [
       { enunciado: 'Se de cada vértice de um polígono partem <strong>8 diagonais</strong>, quantos lados ele tem?', opcoes: ['11 lados (Undecágono)', '10 lados', '8 lados', '12 lados'], correta: 0, explicacao: 'n − 3 = 8 ⇒ n = 11 lados.' },
-      { enunciado: 'Qual polígono tem o número de diagonais <strong>igual ao dobro</strong> do número de lados?', opcoes: ['Heptágono (n = 7)', 'Hexágono (n = 6)', 'Octógono (n = 8)', 'Pentágono (n = 5)'], correta: 0, explicacao: 'n(n−3)/2 = 2n ⇒ n − 3 = 4 ⇒ n = 7 (14 diagonais).' }
+      { enunciado: 'Qual polígono tem o número de diagonais <strong>igual ao dobro</strong> do número de lados?', opcoes: ['Heptágono (n = 7)', 'Hexágono (n = 6)', 'Octógono (n = 8)', 'Pentágono (n = 5)'], correta: 0, explicacao: 'n(n−3)/2 = 2n ⇒ n − 3 = 4 ⇒ n = 7 (14 diagonais).' },
+      { enunciado: 'Um polígono convexo possui exatamente <strong>14 diagonais</strong> no total. Quantos lados ele tem?', opcoes: ['6 lados (Hexágono)', '7 lados (Heptágono)', '8 lados (Octógono)', '9 lados (Eneágono)'], correta: 1, explicacao: 'n(n − 3) ÷ 2 = 14 ⇒ n(n − 3) = 28 = 7 · 4 ⇒ n = 7 lados (heptágono).' },
+      { enunciado: 'Qual polígono convexo tem o número total de diagonais igual ao <strong>triplo</strong> do número de lados?', opcoes: ['6 lados (Hexágono)', '8 lados (Octógono)', '9 lados (Eneágono)', '12 lados (Dodecágono)'], correta: 2, explicacao: 'n(n − 3) ÷ 2 = 3n ⇒ n − 3 = 6 ⇒ n = 9 lados (eneágono, com 27 diagonais).' }
     ]
   };
 

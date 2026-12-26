@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Fatore <strong>ax + ay + bx + by</strong>:', opcoes: ['(x + y)(a + b)', '(a + x)(b + y)', 'ab(x + y)', '(x + a)(y + b)'], correta: 0, explicacao: 'a(x + y) + b(x + y) = (x + y)(a + b).' },
-      { enunciado: 'Fatore <strong>2x + 2y + mx + my</strong>:', opcoes: ['(x + y)(2 + m)', '2m(x + y)', '(2 + x)(m + y)', '(x + 2)(y + m)'], correta: 0, explicacao: '2(x + y) + m(x + y) = (x + y)(2 + m).' }
+      { enunciado: 'Fatore <strong>2x + 2y + mx + my</strong>:', opcoes: ['(x + y)(2 + m)', '2m(x + y)', '(2 + x)(m + y)', '(x + 2)(y + m)'], correta: 0, explicacao: '2(x + y) + m(x + y) = (x + y)(2 + m).' },
+      { enunciado: 'Fatore <strong>3a + 3b + ca + cb</strong>:', opcoes: ['(3 + c)(a − b)', '(a + b)(3 + c)', '3c(a + b)', '(a + 3)(b + c)'], correta: 1, explicacao: '3(a + b) + c(a + b) = (a + b)(3 + c).' },
+      { enunciado: 'Fatore <strong>mp + mq + np + nq</strong>:', opcoes: ['(m + p)(n + q)', 'mn(p + q)', '(p + q)(m + n)', '(p + q)(m − n)'], correta: 2, explicacao: 'm(p + q) + n(p + q) = (p + q)(m + n).' },
+      { enunciado: 'Fatore <strong>x³ + x² + x + 1</strong>:', opcoes: ['(x² + 1)(x − 1)', '(x + 1)(x² − 1)', 'x³(x + 1)', '(x + 1)(x² + 1)'], correta: 3, explicacao: 'x²(x + 1) + 1(x + 1) = (x + 1)(x² + 1).' }
     ],
     nivel2: [
       { enunciado: 'Fatore <strong>x² + 4x + 3x + 12</strong>:', opcoes: ['(x + 4)(x + 3)', '(x + 12)(x + 1)', '(x + 6)(x + 2)', '(x − 4)(x − 3)'], correta: 0, explicacao: 'x(x + 4) + 3(x + 4) = (x + 4)(x + 3).' },
-      { enunciado: 'Fatore <strong>ax − ay − bx + by</strong>:', opcoes: ['(x − y)(a − b)', '(x + y)(a − b)', '(x − y)(a + b)', '(a − x)(b − y)'], correta: 0, explicacao: 'a(x − y) − b(x − y) = (x − y)(a − b).' }
+      { enunciado: 'Fatore <strong>ax − ay − bx + by</strong>:', opcoes: ['(x − y)(a − b)', '(x + y)(a − b)', '(x − y)(a + b)', '(a − x)(b − y)'], correta: 0, explicacao: 'a(x − y) − b(x − y) = (x − y)(a − b).' },
+      { enunciado: 'Fatore <strong>x² + 5x − 2x − 10</strong>:', opcoes: ['(x + 5)(x − 2)', '(x − 5)(x + 2)', '(x + 5)(x + 2)', '(x − 5)(x − 2)'], correta: 0, explicacao: 'x(x + 5) − 2(x + 5) = (x + 5)(x − 2).' },
+      { enunciado: 'Fatore <strong>6ax + 3ay + 2bx + by</strong>:', opcoes: ['(2x − y)(3a + b)', '(2x + y)(3a + b)', '(3x + y)(2a + b)', '(2x + y)(3a − b)'], correta: 1, explicacao: '3a(2x + y) + b(2x + y) = (2x + y)(3a + b).' },
+      { enunciado: 'Fatore <strong>2y² − 6y + 5y − 15</strong>:', opcoes: ['(y + 3)(2y − 5)', '(y − 3)(2y − 5)', '(y − 3)(2y + 5)', '(2y + 3)(y − 5)'], correta: 2, explicacao: '2y(y − 3) + 5(y − 3) = (y − 3)(2y + 5).' }
     ],
     nivel3: [
-      { enunciado: 'Se <strong>a + b = 6</strong> e <strong>x + y = 5</strong>, quanto vale <strong>ax + ay + bx + by</strong>?', opcoes: ['30', '11', '25', '36'], correta: 0, explicacao: '(x + y)(a + b) = 5 · 6 = 30.' }
+      { enunciado: 'Se <strong>a + b = 6</strong> e <strong>x + y = 5</strong>, quanto vale <strong>ax + ay + bx + by</strong>?', opcoes: ['30', '11', '25', '36'], correta: 0, explicacao: '(x + y)(a + b) = 5 · 6 = 30.' },
+      { enunciado: 'Se <strong>x − y = 4</strong> e <strong>2a − 3b = 7</strong>, quanto vale <strong>2ax − 2ay − 3bx + 3by</strong>?', opcoes: ['11', '21', '14', '28'], correta: 3, explicacao: 'Agrupando: 2a(x − y) − 3b(x − y) = (x − y)(2a − 3b) = 4 · 7 = 28.' },
+      { enunciado: 'Fatore a expressão <strong>3a(x − y) − 2b(y − x)</strong>:', opcoes: ['(x − y)(3a − 2b)', '(x − y)(3a + 2b)', '(x + y)(3a + 2b)', '(y − x)(3a + 2b)'], correta: 1, explicacao: 'Como y − x = −(x − y), temos 3a(x − y) + 2b(x − y) = (x − y)(3a + 2b).' },
+      { enunciado: 'Fatorando <strong>x³ − 2x² + 3x − 6</strong> por agrupamento, qual é o valor numérico dessa expressão para <strong>x = 4</strong>?', opcoes: ['26', '32', '38', '42'], correta: 2, explicacao: 'x²(x − 2) + 3(x − 2) = (x − 2)(x² + 3). Para x = 4: (4 − 2) · (16 + 3) = 2 · 19 = 38.' }
     ]
   };
 

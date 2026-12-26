@@ -34,6 +34,12 @@
         opcoes: ['√10', '√9', '√16', '√0,25'],
         correta: 0,
         explicacao: '10 não é quadrado perfeito, logo √10 ≈ 3,1622... é irracional.'
+      },
+      {
+        enunciado: 'Entre quais dois inteiros consecutivos está localizado <strong>√32</strong>?',
+        opcoes: ['Entre 4 e 5', 'Entre 5 e 6', 'Entre 6 e 7', 'Entre 7 e 8'],
+        correta: 1,
+        explicacao: '5² = 25 e 6² = 36; como 25 < 32 < 36, temos 5 < √32 < 6.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['6,3 cm', '6,8 cm', '5,9 cm', '7,1 cm'],
         correta: 0,
         explicacao: '6,3² = 39,69 e 6,4² = 40,96 ⇒ √40 ≈ 6,3 cm.'
+      },
+      {
+        enunciado: 'Qual é a melhor aproximação de <strong>√18</strong> com uma casa decimal?',
+        opcoes: ['4,5', '4,3', '4,2', '4,1'],
+        correta: 2,
+        explicacao: '4,2² = 17,64 (diferença 0,36) e 4,3² = 18,49 (diferença 0,49); logo √18 ≈ 4,2.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['8,7', '8,3', '8,9', '7,9'],
         correta: 0,
         explicacao: '8,6² = 73,96 e 8,7² = 75,69 ⇒ √75 ≈ 8,66 ≈ 8,7.'
+      },
+      {
+        enunciado: 'Quantos números inteiros existem entre <strong>√10</strong> e <strong>√80</strong>?',
+        opcoes: ['4 inteiros (4, 5, 6 e 7)', '5 inteiros (4, 5, 6, 7 e 8)', '6 inteiros (3, 4, 5, 6, 7 e 8)', '7 inteiros'],
+        correta: 1,
+        explicacao: 'Como 3 < √10 < 4 e 8 < √80 < 9, os inteiros nesse intervalo são 4, 5, 6, 7 e 8 (5 inteiros).'
+      },
+      {
+        enunciado: 'Sabendo que <strong>√2 ≈ 1,414</strong>, qual é a melhor aproximação de <strong>√8</strong> com duas casas decimais?',
+        opcoes: ['2,41', '2,72', '2,83', '2,94'],
+        correta: 2,
+        explicacao: 'Como √8 = √(4 · 2) = 2√2, temos 2 · 1,414 = 2,828 ≈ 2,83.'
       }
     ]
   };

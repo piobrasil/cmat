@@ -34,6 +34,12 @@
         opcoes: ['0', '1', '−1', 'Ao dobro do número'],
         correta: 0,
         explicacao: 'Para todo x ∈ ℚ, x + (−x) = 0.'
+      },
+      {
+        enunciado: 'Entre os números <strong>−4,2</strong>, <strong>0,5</strong>, <strong>−1,8</strong> e <strong>−0,7</strong>, qual possui o <strong>maior módulo</strong>?',
+        opcoes: ['0,5', '−1,8', '−4,2', '−0,7'],
+        correta: 2,
+        explicacao: '|−4,2| = 4,2, que é a maior distância até a origem entre os quatro números.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['−3/4 > −5/4', '−1/2 < −3/2', '|−4| < |−2|', '−0,8 > −0,3'],
         correta: 0,
         explicacao: '−3/4 = −0,75 está à direita de −5/4 = −1,25; logo −3/4 > −5/4.'
+      },
+      {
+        enunciado: 'Qual é o valor da expressão <strong>|−6| − |−2,5| + |+1,5|</strong>?',
+        opcoes: ['2', '5', '10', '−2'],
+        correta: 1,
+        explicacao: '|−6| = 6, |−2,5| = 2,5 e |+1,5| = 1,5. Logo 6 − 2,5 + 1,5 = 5.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['Negativa', 'Positiva', 'Igual a zero', 'Sempre inteira'],
         correta: 0,
         explicacao: 'Como o número negativo tem módulo maior, prevalece o sinal negativo na soma.'
+      },
+      {
+        enunciado: 'Dois pontos <strong>A</strong> e <strong>B</strong> são simétricos em relação à origem e a distância entre eles é <strong>9 unidades</strong>. Quais são suas coordenadas?',
+        opcoes: ['−9 e +9', '−3 e +3', '−4,5 e +4,5', '0 e +9'],
+        correta: 2,
+        explicacao: 'A distância entre −x e +x é 2|x|. Logo 2|x| = 9 ⇒ |x| = 4,5 ⇒ os pontos são −4,5 e +4,5.'
+      },
+      {
+        enunciado: 'Qual é o ponto que fica exatamente a meio caminho entre <strong>−5/4</strong> e <strong>+3/4</strong> na reta numérica?',
+        opcoes: ['−1/2', '−1/4', '+1/4', '−1'],
+        correta: 1,
+        explicacao: 'Ponto médio = (−5/4 + 3/4) ÷ 2 = (−2/4) ÷ 2 = (−1/2) ÷ 2 = −1/4.'
       }
     ]
   };

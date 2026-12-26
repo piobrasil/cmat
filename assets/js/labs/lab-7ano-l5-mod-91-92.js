@@ -18,17 +18,21 @@
       { enunciado: 'Em uma turma há <strong>12 meninos e 18 meninas</strong>. Qual é a razão irredutível entre meninos e meninas?', opcoes: [f(2, 3), f(3, 2), f(12, 30), f(1, 2)], correta: 0, explicacao: f(12, 18) + ' = ' + f(2, 3) + '.' },
       { enunciado: 'Um carro percorre <strong>240 km em 3 horas</strong>. Qual é sua velocidade média?', opcoes: ['80 km/h', '60 km/h', '720 km/h', '90 km/h'], correta: 0, explicacao: 'v = 240 ÷ 3 = 80 km/h.' },
       { enunciado: 'A fração <strong>' + f(3, 4) + '</strong> escrita na forma percentual equivale a:', opcoes: ['75%', '34%', '60%', '80%'], correta: 0, explicacao: f(3, 4) + ' = 0,75 = 75%.' },
-      { enunciado: 'Quanto é <strong>20% de 150</strong>?', opcoes: ['30', '20', '15', '45'], correta: 0, explicacao: '0,20 · 150 = 30.' }
+      { enunciado: 'Quanto é <strong>20% de 150</strong>?', opcoes: ['30', '20', '15', '45'], correta: 0, explicacao: '0,20 · 150 = 30.' },
+      { enunciado: 'A fração <strong>' + f(2, 5) + '</strong> escrita na forma de porcentagem corresponde a:', opcoes: ['40%', '25%', '20%', '50%'], correta: 0, explicacao: f('2 · 20', '5 · 20') + ' = ' + f(40, 100) + ' = 40%.' }
     ],
     nivel2: [
       { enunciado: 'Em um mapa de escala <strong>1 : 100 000</strong>, uma distância de <strong>4 cm</strong> no desenho representa quantos km reais?', opcoes: ['4 km', '40 km', '0,4 km', '400 km'], correta: 0, explicacao: '4 · 100 000 cm = 400 000 cm = 4 000 m = 4 km.' },
       { enunciado: 'Um produto de <strong>R$ 200,00</strong> teve <strong>15% de desconto</strong>. Qual é o novo preço?', opcoes: ['R$ 170,00', 'R$ 185,00', 'R$ 160,00', 'R$ 30,00'], correta: 0, explicacao: '15% de 200 = 30 ⇒ 200 − 30 = R$ 170,00.' },
       { enunciado: 'A densidade demográfica de uma cidade de <strong>50 000 habitantes</strong> em <strong>250 km²</strong> é:', opcoes: ['200 hab/km²', '500 hab/km²', '20 hab/km²', '2 000 hab/km²'], correta: 0, explicacao: '50 000 ÷ 250 = 200 hab/km².' },
-      { enunciado: 'A razão <strong>' + f(7, 20) + '</strong> em porcentagem vale:', opcoes: ['35%', '70%', '27%', '14%'], correta: 0, explicacao: f('7 · 5', '20 · 5') + ' = ' + f(35, 100) + ' = 35%.' }
+      { enunciado: 'A razão <strong>' + f(7, 20) + '</strong> em porcentagem vale:', opcoes: ['35%', '70%', '27%', '14%'], correta: 0, explicacao: f('7 · 5', '20 · 5') + ' = ' + f(35, 100) + ' = 35%.' },
+      { enunciado: 'Em uma prova de <strong>25 questões</strong>, Lia acertou <strong>19</strong>. Qual foi seu percentual de acertos?', opcoes: ['76%', '74%', '80%', '68%'], correta: 0, explicacao: f(19, 25) + ' = ' + f('19 · 4', '25 · 4') + ' = ' + f(76, 100) + ' = 76%.' }
     ],
     nivel3: [
       { enunciado: 'Se <strong>18 alunos</strong> representam <strong>45%</strong> da turma, quantos alunos há na turma toda?', opcoes: ['40 alunos', '36 alunos', '45 alunos', '50 alunos'], correta: 0, explicacao: '0,45 · T = 18 ⇒ T = 18 ÷ 0,45 = 40.' },
-      { enunciado: 'Uma razão de <strong>3 : 5</strong> tem soma dos termos igual a <strong>64</strong>. Quais são os dois números?', opcoes: ['24 e 40', '20 e 44', '30 e 34', '18 e 46'], correta: 0, explicacao: '3k + 5k = 64 ⇒ k = 8 ⇒ 24 e 40.' }
+      { enunciado: 'Uma razão de <strong>3 : 5</strong> tem soma dos termos igual a <strong>64</strong>. Quais são os dois números?', opcoes: ['24 e 40', '20 e 44', '30 e 34', '18 e 46'], correta: 0, explicacao: '3k + 5k = 64 ⇒ k = 8 ⇒ 24 e 40.' },
+      { enunciado: 'O número decimal <strong>0,085</strong> equivale a qual porcentagem?', opcoes: ['8,5%', '85%', '0,85%', '8,05%'], correta: 0, explicacao: '0,085 · 100% = 8,5%.' },
+      { enunciado: 'Em uma pesquisa com <strong>400 estudantes</strong>, <strong>128</strong> praticam natação. Qual porcentagem <strong>não</strong> pratica natação?', opcoes: ['68%', '32%', '64%', '72%'], correta: 0, explicacao: 'Não praticam: 400 − 128 = 272 ⇒ ' + f(272, 400) + ' = ' + f(68, 100) + ' = 68%.' }
     ]
   };
 

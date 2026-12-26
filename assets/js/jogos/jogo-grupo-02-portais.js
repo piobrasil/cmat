@@ -667,13 +667,14 @@
           (function () {
             var stC = (window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas)
               ? window.CMAT_PERFIL.obterStatusConsecutivas('jogo-grupo-02')
-              : { jogadas: 1, limite: 3, bloqueado: false };
-            var msgC = stC.bloqueado
-              ? '<div style="font-size:0.84rem; color:#fde047; font-weight:700;">Você completou 3 partidas consecutivas! Navegue por outras atividades do site ou volte em outro acesso para jogar novamente.</div>'
-              : '';
-            var btnN = stC.bloqueado
-              ? ''
-              : '<button id="btn-jogo-novamente" type="button" class="btn-arena ciano" style="width:auto; padding:0.68rem 1.25rem;">Nova Rodada!</button>';
+              : { jogadas: 1, limite: 3, bloqueado: false, minutosRestantes: 0 };
+            var minRest = stC.minutosRestantes || 30;
+            var msgC = state.modoTreino
+              ? '<div style="font-size:0.84rem; color:#fde047; font-weight:700;">Modo Treino Livre! Esta rodada não alterou estrelas nem ranking — volta a valer em ~' + minRest + ' min.</div>'
+              : (stC.bloqueado
+                  ? '<div style="font-size:0.84rem; color:#fde047; font-weight:700;">Você completou 3 rodadas valendo! As próximas entram em Modo Treino Livre (volta a valer em ~' + minRest + ' min).</div>'
+                  : '');
+            var btnN = '<button id="btn-jogo-novamente" type="button" class="btn-arena ciano" style="width:auto; padding:0.68rem 1.25rem;">' + (stC.bloqueado ? 'Treinar em Modo Livre!' : 'Nova Rodada!') + '</button>';
             return msgC +
               '<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem; margin-top:0.25rem;">' +
                 btnN +
@@ -686,9 +687,7 @@
     }
 
     function comecarPartida() {
-      if (window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas && window.CMAT_PERFIL.obterStatusConsecutivas('jogo-grupo-02').bloqueado) {
-        return;
-      }
+      state.modoTreino = !!(window.CMAT_PERFIL && window.CMAT_PERFIL.obterStatusConsecutivas && window.CMAT_PERFIL.obterStatusConsecutivas('jogo-grupo-02').bloqueado);
       state.partida = montarPartida();
       state.portalIdx = 0;
       state.faixaAlvo = 1;
@@ -740,17 +739,27 @@
 
     function finalizarPartida() {
       state.fase = 'fim';
-      var res = window.CMAT_PERFIL
-        ? window.CMAT_PERFIL.registrarPontuacao('jogo-grupo-02', {
-            acertos: state.acertos,
-            total: state.partida.length,
-            pontos: state.pontos
-          })
-        : { estrelas: 0, desbloqueios: [] };
-      state.feedbackInfo = res;
-      if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
-        window.CMAT_PERFIL.registrarPartidaConsecutiva('jogo-grupo-02');
+      var res = { estrelas: 0, desbloqueios: [] };
+      if (state.modoTreino) {
+        var totT = state.partida.length;
+        if (totT > 0) {
+          if (state.acertos >= totT) res.estrelas = 3;
+          else if (state.acertos >= Math.ceil(totT * 0.75)) res.estrelas = 2;
+          else if (state.acertos >= Math.ceil(totT * 0.5)) res.estrelas = 1;
+        }
+      } else {
+        res = window.CMAT_PERFIL
+          ? window.CMAT_PERFIL.registrarPontuacao('jogo-grupo-02', {
+              acertos: state.acertos,
+              total: state.partida.length,
+              pontos: state.pontos
+            })
+          : { estrelas: 0, desbloqueios: [] };
+        if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
+          window.CMAT_PERFIL.registrarPartidaConsecutiva('jogo-grupo-02');
+        }
       }
+      state.feedbackInfo = res;
       if (window.CMAT_PERFIL) {
         window.CMAT_PERFIL.renderizarTop5('jogo-top5-box', 'jogo-grupo-02', {
           titulo: 'Corrida de Portais (Grupo 2)',

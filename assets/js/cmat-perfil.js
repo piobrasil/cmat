@@ -46,8 +46,8 @@
     { id: 'raposa', nome: 'Raposa Áurea', requisito: null },
     { id: 'nave', nome: 'Nave Vetor', requisito: null },
     { id: 'gato', nome: 'Gato Cartesiano', requisito: null },
-    { id: 'dragao', nome: 'Dragão Fractal', requisito: '3 estrelas acumuladas' },
-    { id: 'fenix', nome: 'Fênix Quântica', requisito: '8/8 ou 2 atividades' }
+    { id: 'dragao', nome: 'Dragão Fractal', requisito: '30 ★ e 6× 8/8', minEstrelas: 30, minPerfeitos: 6 },
+    { id: 'fenix', nome: 'Fênix Quântica', requisito: '90 ★ e 20× 8/8', minEstrelas: 90, minPerfeitos: 20 }
   ];
 
   var REGEX_CHAVE_UNICA = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
@@ -113,6 +113,9 @@
     base.turma = TURMAS.indexOf(p.turma) !== -1 ? p.turma : TURMA_PADRAO;
     base.cor = CORES.some(function (c) { return c.hex === p.cor; }) ? p.cor : '#22d3ee';
     base.progresso = (p.progresso && typeof p.progresso === 'object') ? p.progresso : {};
+    delete base.progresso['undefined'];
+    delete base.progresso['null'];
+    delete base.progresso[''];
     var skinValida = SKINS.some(function (sk) { return sk.id === p.skin; });
     base.skin = skinValida ? p.skin : 'astro';
     if (!skinDesbloqueada(base.skin, base)) {
@@ -148,27 +151,56 @@
     return TITULOS[perfil.t] + ' ' + SOBRENOMES[perfil.s];
   }
 
+  function chaveProgressoValida(k) {
+    return !!k && k !== 'undefined' && k !== 'null';
+  }
+
   function totalEstrelas(p) {
     var perfil = p || carregarPerfil();
     var soma = 0;
     Object.keys(perfil.progresso || {}).forEach(function (k) {
+      if (!chaveProgressoValida(k)) return;
       soma += Number((perfil.progresso[k] && perfil.progresso[k].estrelas) || 0);
     });
     return soma;
   }
 
+  function totalDesafiosPerfeitos(p) {
+    var perfil = p || carregarPerfil();
+    var count = 0;
+    Object.keys(perfil.progresso || {}).forEach(function (k) {
+      if (!chaveProgressoValida(k)) return;
+      var pr = perfil.progresso[k];
+      if (pr && Number(pr.total) >= 8 && Number(pr.melhorAcertos) >= Number(pr.total)) {
+        count += 1;
+      }
+    });
+    return count;
+  }
+
+  function limitePontosAtividade(atividadeId) {
+    var id = String(atividadeId || '').trim();
+    if (id === 'jogo-grupo-02') return 9000;
+    if (/^jogo-grupo-0[13456]$/.test(id)) return 5100;
+    if (/^jogo-grupo-(0[789]|1[012])$/.test(id)) return 3600;
+    return 1850;
+  }
+
+  function calcularEstrelas(acertos, total) {
+    if (total <= 0) return 0;
+    if (acertos >= total) return 3;
+    if (acertos >= Math.ceil(total * 0.75)) return 2;
+    if (acertos >= Math.ceil(total * 0.5)) return 1;
+    return 0;
+  }
+
   function skinDesbloqueada(skinId, p) {
     var perfil = p || carregarPerfil();
     if (skinId === 'dragao') {
-      return totalEstrelas(perfil) >= 3;
+      return totalEstrelas(perfil) >= 30 && totalDesafiosPerfeitos(perfil) >= 6;
     }
     if (skinId === 'fenix') {
-      var chaves = Object.keys(perfil.progresso || {});
-      if (chaves.length >= 2) return true;
-      return chaves.some(function (k) {
-        var pr = perfil.progresso[k];
-        return pr && pr.total && pr.melhorAcertos >= pr.total;
-      });
+      return totalEstrelas(perfil) >= 90 && totalDesafiosPerfeitos(perfil) >= 20;
     }
     return true;
   }
@@ -507,15 +539,15 @@
   }
 
   function registrarPontuacao(atividadeId, dados) {
+    if (!chaveProgressoValida(atividadeId)) {
+      return { estrelas: 0, desbloqueios: [], top5: [], perfil: carregarPerfil() };
+    }
     var perfil = carregarPerfil();
-    var acertos = Number(dados.acertos || 0);
-    var total = Number(dados.total || 8);
-    var pontos = Math.max(0, Math.round(Number(dados.pontos || 0)));
+    var total = Math.max(1, Math.min(20, Math.round(Number(dados.total || 8))));
+    var acertos = Math.max(0, Math.min(total, Math.round(Number(dados.acertos || 0))));
+    var pontos = Math.max(0, Math.min(limitePontosAtividade(atividadeId), Math.round(Number(dados.pontos || 0))));
 
-    var estrelas = 0;
-    if (acertos >= total && total > 0) estrelas = 3;
-    else if (acertos >= Math.ceil(total * 0.75)) estrelas = 2;
-    else if (acertos >= Math.ceil(total * 0.5)) estrelas = 1;
+    var estrelas = calcularEstrelas(acertos, total);
 
     var antesDragao = skinDesbloqueada('dragao', perfil);
     var antesFenix = skinDesbloqueada('fenix', perfil);
@@ -537,7 +569,9 @@
     var rankings = lerRankings();
     var lista = Array.isArray(rankings[atividadeId]) ? rankings[atividadeId] : [];
     var meuNome = getCodinome(perfil);
+    var minhaChave = perfil.chave;
     var registro = {
+      chaveLocal: minhaChave,
       nome: meuNome,
       turma: perfil.turma,
       skin: perfil.skin,
@@ -549,10 +583,11 @@
       ts: Date.now()
     };
 
-    // Deduplicação: mantém apenas o melhor registro de cada aluno (nome + turma)
+    // Deduplicação local por chave única (com fallback por nome + turma para registros antigos)
     var idxExistente = -1;
     for (var i = 0; i < lista.length; i++) {
-      if (lista[i].nome === meuNome && lista[i].turma === perfil.turma) {
+      if ((lista[i].chaveLocal && lista[i].chaveLocal === minhaChave) ||
+          (!lista[i].chaveLocal && lista[i].nome === meuNome && lista[i].turma === perfil.turma)) {
         idxExistente = i;
         break;
       }
@@ -560,6 +595,7 @@
     if (idxExistente !== -1) {
       var prev = lista[idxExistente];
       var melhor = {
+        chaveLocal: minhaChave,
         nome: meuNome,
         turma: perfil.turma,
         skin: perfil.skin,
@@ -580,11 +616,14 @@
     rankings[atividadeId] = ordenarRegistros(lista).slice(0, 100);
     salvarJSON(CHAVE_RANKINGS, rankings);
 
-    // Salva também nas 5 melhores marcas pessoais deste jogador nesta atividade
+    // Salva também nas 5 melhores marcas pessoais deste jogador (por chave única) nesta atividade
     var CHAVE_PESSOAL = 'cmat_meus_top5_v1';
     var pessoais = lerJSON(CHAVE_PESSOAL, {});
-    var chaveP = meuNome + '|' + perfil.turma + '|' + atividadeId;
-    var listaP = Array.isArray(pessoais[chaveP]) ? pessoais[chaveP] : [];
+    var chaveP = minhaChave + '|' + atividadeId;
+    var chavePAntiga = meuNome + '|' + perfil.turma + '|' + atividadeId;
+    var listaP = Array.isArray(pessoais[chaveP])
+      ? pessoais[chaveP]
+      : (Array.isArray(pessoais[chavePAntiga]) ? pessoais[chavePAntiga].slice() : []);
     listaP.push({
       nome: meuNome,
       turma: perfil.turma,
@@ -597,6 +636,7 @@
       ts: Date.now()
     });
     pessoais[chaveP] = ordenarRegistros(listaP).slice(0, 5);
+    if (chavePAntiga !== chaveP && pessoais[chavePAntiga]) delete pessoais[chavePAntiga];
     salvarJSON(CHAVE_PESSOAL, pessoais);
 
     if (URL_RANKING_REMOTO && typeof fetch === 'function') {
@@ -707,17 +747,26 @@
     return obterRankingGeral(atividadeId).slice(0, 5);
   }
 
+  function ehRegistroMeu(item, perfil, meuNome) {
+    if (!item) return false;
+    if (item.chaveLocal && perfil && perfil.chave) return item.chaveLocal === perfil.chave;
+    return item.nome === meuNome && item.turma === perfil.turma;
+  }
+
   function obterMinhasMarcas(atividadeId) {
     var perfil = carregarPerfil();
     var meuNome = getCodinome(perfil);
     var pessoais = lerJSON('cmat_meus_top5_v1', {});
-    var chaveP = meuNome + '|' + perfil.turma + '|' + atividadeId;
-    var lista = Array.isArray(pessoais[chaveP]) ? pessoais[chaveP] : [];
+    var chaveP = perfil.chave + '|' + atividadeId;
+    var chavePAntiga = meuNome + '|' + perfil.turma + '|' + atividadeId;
+    var lista = Array.isArray(pessoais[chaveP])
+      ? pessoais[chaveP]
+      : (Array.isArray(pessoais[chavePAntiga]) ? pessoais[chavePAntiga] : []);
     // Compatibilidade: se houver registro no ranking geral anterior à atualização, aproveita como 1ª marca pessoal
     if (!lista.length) {
       var geral = obterRankingGeral(atividadeId);
       for (var i = 0; i < geral.length; i++) {
-        if (geral[i].nome === meuNome && geral[i].turma === perfil.turma) {
+        if (ehRegistroMeu(geral[i], perfil, meuNome)) {
           lista = [geral[i]];
           break;
         }
@@ -786,7 +835,7 @@
       } else {
         var estouNoTop5 = false;
         top5.forEach(function (item, idx) {
-          var ehEu = item.nome === meuNome && item.turma === perfil.turma;
+          var ehEu = ehRegistroMeu(item, perfil, meuNome);
           if (ehEu) estouNoTop5 = true;
           itensHtml += montarLinha(item, medalhas[idx], ehEu, false);
         });
@@ -794,7 +843,7 @@
         // Se o aluno não está no TOP 5, exibe uma 6ª linha com a posição real dele em dourado
         if (!estouNoTop5) {
           for (var j = 5; j < listaGeral.length; j++) {
-            if (listaGeral[j].nome === meuNome && listaGeral[j].turma === perfil.turma) {
+            if (ehRegistroMeu(listaGeral[j], perfil, meuNome)) {
               itensHtml += '<div class="top5-sep">• • •</div>';
               itensHtml += montarLinha(listaGeral[j], (j + 1) + 'º', true, false);
               break;
@@ -1106,7 +1155,20 @@
     var elAtiv = document.getElementById('cmat-perfil-atividades');
     if (elAtiv) {
       var chaves = Object.keys(p.progresso || {});
+      var somaRecordes = 0;
+      chaves.forEach(function (k) {
+        somaRecordes += Number((p.progresso[k] && p.progresso[k].melhorPts) || 0);
+      });
+      var perfeitosResumo = totalDesafiosPerfeitos(p);
       var htmlAtiv =
+        '<div class="perfil-ativ-item" style="background:#f8fafc; border-color:#cbd5e1;">' +
+          '<div><strong>📊 Resumo da Jornada</strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
+            chaves.length + (chaves.length === 1 ? ' atividade concluída' : ' atividades concluídas') +
+            ' • ' + perfeitosResumo + '× 8/8' +
+            ' • Soma dos recordes: ' + somaRecordes.toLocaleString('pt-BR') + ' pts' +
+          '</div></div>' +
+          '<span class="btn-perfil-estrelas">' + estrelas + ' ★</span>' +
+        '</div>' +
         '<div class="perfil-ativ-item" style="background:#eff6ff; border-color:#bfdbfe;">' +
           '<div><strong>🔎 Pontos de Explorador (Easter Eggs)</strong><div style="font-size:0.74rem; color:var(--text-sec);">' + ee.encontrados + ' de ' + ee.total + ' relíquias descobertas</div></div>' +
           '<strong style="color:var(--blue);">+' + ee.pontos + ' pts</strong>' +
@@ -1129,6 +1191,7 @@
     }
 
     // Aba 3: Skins & Cores
+    var perfeitos = totalDesafiosPerfeitos(p);
     document.querySelectorAll('.perfil-skin-btn').forEach(function (btn) {
       var sid = btn.getAttribute('data-skin');
       var lib = skinDesbloqueada(sid, p);
@@ -1137,6 +1200,16 @@
       btn.classList.toggle('ativo', p.skin === sid);
       var iconeWrap = btn.querySelector('.skin-svg-wrap');
       if (iconeWrap) iconeWrap.innerHTML = svgAvatar(sid, p.cor, 30);
+      var reqEl = btn.querySelector('.skin-req-label');
+      if (reqEl) {
+        var skObj = SKINS.find(function (s) { return s.id === sid; });
+        if (lib) {
+          reqEl.style.display = 'none';
+        } else if (skObj && skObj.minEstrelas && skObj.minPerfeitos) {
+          reqEl.style.display = '';
+          reqEl.textContent = '🔒 ' + skObj.requisito + ' (' + estrelas + '/' + skObj.minEstrelas + ' ★ • ' + perfeitos + '/' + skObj.minPerfeitos + ')';
+        }
+      }
     });
 
     document.querySelectorAll('.perfil-cor-btn').forEach(function (btn) {
@@ -1157,7 +1230,7 @@
       return '<button type="button" class="perfil-skin-btn" data-skin="' + sk.id + '">' +
         '<span class="skin-svg-wrap"></span>' +
         '<span>' + sk.nome + '</span>' +
-        (sk.requisito ? '<span style="font-size:0.64rem; color:#b45309;">🔒 ' + sk.requisito + '</span>' : '') +
+        (sk.requisito ? '<span class="skin-req-label" style="font-size:0.64rem; color:#b45309;">🔒 ' + sk.requisito + '</span>' : '') +
       '</button>';
     }).join('');
     var coresHtml = CORES.map(function (c) {
@@ -1485,27 +1558,55 @@
   });
 
   var LIMITE_CONSECUTIVAS = 3;
-  var partidasConsecutivas = {};
+  var JANELA_CONSECUTIVAS_MS = 30 * 60 * 1000;
+  var CHAVE_CONSECUTIVAS = 'cmat_consecutivas_v1';
 
   function chaveConsecutiva(idJogo) {
     var p = carregarPerfil();
-    return getCodinome(p) + '|' + (p.turma || '') + '|' + String(idJogo || 'jogo');
+    return String(p.chave || getCodinome(p)) + '|' + String(idJogo || 'jogo');
+  }
+
+  function lerConsecutivas() {
+    var mapa = lerJSON(CHAVE_CONSECUTIVAS, {});
+    return (mapa && typeof mapa === 'object') ? mapa : {};
   }
 
   function obterStatusConsecutivas(idJogo) {
     var chave = chaveConsecutiva(idJogo);
-    var jogadas = partidasConsecutivas[chave] || 0;
+    var mapa = lerConsecutivas();
+    var entry = mapa[chave];
+    var agora = Date.now();
+    var jogadas = 0;
+    var minutosRestantes = 0;
+    if (entry && typeof entry === 'object') {
+      var ts = Number(entry.ts || 0);
+      var decorrido = agora - ts;
+      if (ts > 0 && decorrido >= 0 && decorrido < JANELA_CONSECUTIVAS_MS) {
+        jogadas = Math.max(0, parseInt(entry.n, 10) || 0);
+        if (jogadas >= LIMITE_CONSECUTIVAS) {
+          minutosRestantes = Math.max(1, Math.ceil((JANELA_CONSECUTIVAS_MS - decorrido) / 60000));
+        }
+      }
+    }
     return {
       jogadas: jogadas,
       limite: LIMITE_CONSECUTIVAS,
       restantes: Math.max(0, LIMITE_CONSECUTIVAS - jogadas),
-      bloqueado: jogadas >= LIMITE_CONSECUTIVAS
+      bloqueado: jogadas >= LIMITE_CONSECUTIVAS,
+      minutosRestantes: minutosRestantes
     };
   }
 
   function registrarPartidaConsecutiva(idJogo) {
     var chave = chaveConsecutiva(idJogo);
-    partidasConsecutivas[chave] = (partidasConsecutivas[chave] || 0) + 1;
+    var mapa = lerConsecutivas();
+    var statusAtual = obterStatusConsecutivas(idJogo);
+    var agora = Date.now();
+    mapa[chave] = {
+      n: statusAtual.jogadas + 1,
+      ts: agora
+    };
+    salvarJSON(CHAVE_CONSECUTIVAS, mapa);
     return obterStatusConsecutivas(idJogo);
   }
 
@@ -1516,10 +1617,12 @@
     CORES: CORES,
     SKINS: SKINS,
     LIMITE_CONSECUTIVAS: LIMITE_CONSECUTIVAS,
+    limitePontosAtividade: limitePontosAtividade,
     carregarPerfil: carregarPerfil,
     salvarPerfil: salvarPerfil,
     getCodinome: getCodinome,
     totalEstrelas: totalEstrelas,
+    totalDesafiosPerfeitos: totalDesafiosPerfeitos,
     skinDesbloqueada: skinDesbloqueada,
     svgAvatar: svgAvatar,
     desenharAvatarCanvas: desenharAvatarCanvas,

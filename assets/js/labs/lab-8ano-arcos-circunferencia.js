@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Se o ângulo central AÔB mede <strong>80°</strong>, quanto mede o arco menor AB?', opcoes: ['80°', '40°', '160°', '280°'], correta: 0, explicacao: 'A medida do arco é igual à do ângulo central!' },
-      { enunciado: 'No mesmo exemplo (arco menor 80°), quanto mede o <strong>arco maior</strong> AB?', opcoes: ['280°', '100°', '180°', '160°'], correta: 0, explicacao: '360° − 80° = 280°.' }
+      { enunciado: 'No mesmo exemplo (arco menor 80°), quanto mede o <strong>arco maior</strong> AB?', opcoes: ['280°', '100°', '180°', '160°'], correta: 0, explicacao: '360° − 80° = 280°.' },
+      { enunciado: 'A soma das medidas em graus de um arco menor AB e do arco maior AB na mesma circunferência é sempre:', opcoes: ['180°', '360°', '90°', '270°'], correta: 1, explicacao: 'Juntos, os dois arcos completam uma volta inteira: 360°.' },
+      { enunciado: 'Uma circunferência é dividida em <strong>6 arcos congruentes</strong>. Quanto mede cada arco?', opcoes: ['30°', '90°', '60°', '120°'], correta: 2, explicacao: '360° ÷ 6 = 60°.' },
+      { enunciado: 'Qual fração da circunferência inteira corresponde a um arco de <strong>90°</strong>?', opcoes: ['1/2', '1/3', '1/6', '1/4'], correta: 3, explicacao: '90° ÷ 360° = 1/4 da circunferência.' }
     ],
     nivel2: [
-      { enunciado: 'Em uma circunferência de raio 10 cm, qual é o comprimento de um arco de 72°?', opcoes: ['4π cm', '2π cm', '10π cm', '5π cm'], correta: 0, explicacao: '(72/360) · 20π = (1/5)·20π = 4π cm.' }
+      { enunciado: 'Em uma circunferência de raio 10 cm, qual é o comprimento de um arco de 72°?', opcoes: ['4π cm', '2π cm', '10π cm', '5π cm'], correta: 0, explicacao: '(72/360) · 20π = (1/5)·20π = 4π cm.' },
+      { enunciado: 'Em uma circunferência de raio <strong>12 cm</strong>, qual é o comprimento de um arco de <strong>60°</strong>?', opcoes: ['4π cm', '2π cm', '6π cm', '8π cm'], correta: 0, explicacao: '(60 ÷ 360) · 2π · 12 = (1/6) · 24π = 4π cm.' },
+      { enunciado: 'Em uma circunferência de raio <strong>9 cm</strong>, qual é o comprimento de um arco de <strong>120°</strong>?', opcoes: ['3π cm', '6π cm', '9π cm', '12π cm'], correta: 1, explicacao: '(120 ÷ 360) · 2π · 9 = (1/3) · 18π = 6π cm.' },
+      { enunciado: 'Um arco corresponde a <strong>1/8</strong> de uma circunferência. Quanto mede seu ângulo central?', opcoes: ['30°', '60°', '45°', '72°'], correta: 2, explicacao: '360° ÷ 8 = 45°.' },
+      { enunciado: 'Um relógio de ponteiros mostra <strong>4 h 00</strong>. Qual é a medida do menor arco entre os ponteiros das horas e dos minutos?', opcoes: ['90°', '150°', '100°', '120°'], correta: 3, explicacao: 'Cada hora equivale a 360° ÷ 12 = 30° ⇒ 4 · 30° = 120°.' }
     ],
     nivel3: [
-      { enunciado: 'Uma semicircunferência corresponde sempre a um arco de:', opcoes: ['180°', '90°', '360°', '270°'], correta: 0, explicacao: 'Metade de 360° = 180°.' }
+      { enunciado: 'Uma semicircunferência corresponde sempre a um arco de:', opcoes: ['180°', '90°', '360°', '270°'], correta: 0, explicacao: 'Metade de 360° = 180°.' },
+      { enunciado: 'Um arco de <strong>90°</strong> tem comprimento igual a <strong>5π cm</strong>. Qual é o raio dessa circunferência?', opcoes: ['10 cm', '5 cm', '20 cm', '15 cm'], correta: 0, explicacao: '(90 ÷ 360) · 2πr = 5π ⇒ (πr) ÷ 2 = 5π ⇒ r = 10 cm.' },
+      { enunciado: 'Em uma circunferência de raio <strong>15 cm</strong>, qual é a medida em graus de um arco cujo comprimento é <strong>5π cm</strong>?', opcoes: ['45°', '60°', '90°', '120°'], correta: 1, explicacao: 'C = 2π · 15 = 30π cm. Como 5π ÷ 30π = 1/6, o arco mede 360° ÷ 6 = 60°.' },
+      { enunciado: 'Um relógio de ponteiros marca exatamente <strong>3 h 30</strong>. Qual é a medida do menor arco entre os ponteiros das horas e dos minutos?', opcoes: ['90°', '60°', '75°', '85°'], correta: 2, explicacao: 'O ponteiro dos minutos está no 6 (180°). O das horas está na metade entre 3 e 4: 3,5 · 30° = 105°. Diferença: 180° − 105° = 75°.' }
     ]
   };
   function iniciar() {

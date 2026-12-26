@@ -34,6 +34,12 @@
         opcoes: ['50 m', '70 m', '35 m', '60 m'],
         correta: 0,
         explicacao: 'd² = 30² + 40² = 900 + 1600 = 2500 ⇒ d = 50 m.'
+      },
+      {
+        enunciado: 'Os catetos de um triângulo retângulo medem <strong>9 cm</strong> e <strong>12 cm</strong>. Quanto mede sua hipotenusa?',
+        opcoes: ['15 cm', '21 cm', '13 cm', '18 cm'],
+        correta: 0,
+        explicacao: 'a² = 9² + 12² = 81 + 144 = 225 ⇒ a = 15 cm.'
       }
     ],
     nivel2: [
@@ -60,6 +66,12 @@
         opcoes: ['8, 15 e 17', '4, 5 e 6', '5, 6 e 9', '7, 8 e 12'],
         correta: 0,
         explicacao: '8² + 15² = 64 + 225 = 289 = 17².'
+      },
+      {
+        enunciado: 'A hipotenusa de um triângulo retângulo mede <strong>25 cm</strong> e um cateto mede <strong>7 cm</strong>. Qual é a medida do outro cateto?',
+        opcoes: ['18 cm', '20 cm', '24 cm', '22 cm'],
+        correta: 2,
+        explicacao: '25² = 7² + c² ⇒ 625 − 49 = 576 ⇒ c = √576 = 24 cm.'
       }
     ],
     nivel3: [
@@ -74,6 +86,18 @@
         opcoes: ['√5 u', '√3 u', '3 u', '2,5 u'],
         correta: 0,
         explicacao: 'a² = 1² + 2² = 5 ⇒ a = √5 u (forma geométrica de construir √5 na reta!).'
+      },
+      {
+        enunciado: 'Qual é a medida da altura de um triângulo equilátero de lado <strong>10 cm</strong>?',
+        opcoes: ['5 cm', '5√2 cm', '10√3 cm', '5√3 cm'],
+        correta: 3,
+        explicacao: 'A altura divide o triângulo em dois retângulos de hipotenusa 10 e cateto 5: h² + 5² = 10² ⇒ h² = 75 ⇒ h = 5√3 cm.'
+      },
+      {
+        enunciado: 'Um losango tem diagonais medindo <strong>12 cm</strong> e <strong>16 cm</strong>. Qual é o seu perímetro?',
+        opcoes: ['28 cm', '40 cm', '48 cm', '56 cm'],
+        correta: 1,
+        explicacao: 'As diagonais cruzam-se perpendicularmente ao meio (6 cm e 8 cm). Lado: ℓ² = 6² + 8² = 100 ⇒ ℓ = 10 cm. Perímetro = 4 · 10 = 40 cm.'
       }
     ]
   };

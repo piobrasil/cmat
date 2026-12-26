@@ -11,14 +11,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Fatore <strong>x² + 7x + 10</strong>:', opcoes: ['(x + 2)(x + 5)', '(x + 1)(x + 10)', '(x + 3)(x + 4)', '(x − 2)(x − 5)'], correta: 0, explicacao: '2 + 5 = 7 e 2 · 5 = 10.' },
-      { enunciado: 'Fatore <strong>x² − 6x + 8</strong>:', opcoes: ['(x − 2)(x − 4)', '(x + 2)(x + 4)', '(x − 1)(x − 8)', '(x − 2)(x + 4)'], correta: 0, explicacao: '−2 + (−4) = −6 e (−2)·(−4) = +8.' }
+      { enunciado: 'Fatore <strong>x² − 6x + 8</strong>:', opcoes: ['(x − 2)(x − 4)', '(x + 2)(x + 4)', '(x − 1)(x − 8)', '(x − 2)(x + 4)'], correta: 0, explicacao: '−2 + (−4) = −6 e (−2)·(−4) = +8.' },
+      { enunciado: 'Fatore <strong>x² + 5x + 6</strong>:', opcoes: ['(x + 2)(x + 3)', '(x + 1)(x + 6)', '(x − 2)(x − 3)', '(x + 2)(x − 3)'], correta: 0, explicacao: '2 + 3 = 5 e 2 · 3 = 6.' },
+      { enunciado: 'Fatore <strong>x² + 9x + 14</strong>:', opcoes: ['(x + 2)(x + 7)', '(x + 1)(x + 14)', '(x + 3)(x + 6)', '(x − 2)(x − 7)'], correta: 0, explicacao: '2 + 7 = 9 e 2 · 7 = 14.' },
+      { enunciado: 'Fatore <strong>x² − 7x + 12</strong>:', opcoes: ['(x − 3)(x − 4)', '(x + 3)(x + 4)', '(x − 2)(x − 6)', '(x − 1)(x − 12)'], correta: 0, explicacao: '−3 + (−4) = −7 e (−3) · (−4) = +12.' }
     ],
     nivel2: [
       { enunciado: 'Fatore <strong>x² + 2x − 15</strong>:', opcoes: ['(x + 5)(x − 3)', '(x − 5)(x + 3)', '(x + 15)(x − 1)', '(x + 5)(x + 3)'], correta: 0, explicacao: '5 − 3 = +2 e 5 · (−3) = −15.' },
-      { enunciado: 'Fatore <strong>x² − 4x − 12</strong>:', opcoes: ['(x − 6)(x + 2)', '(x + 6)(x − 2)', '(x − 4)(x − 3)', '(x − 12)(x + 1)'], correta: 0, explicacao: '−6 + 2 = −4 e (−6) · 2 = −12.' }
+      { enunciado: 'Fatore <strong>x² − 4x − 12</strong>:', opcoes: ['(x − 6)(x + 2)', '(x + 6)(x − 2)', '(x − 4)(x − 3)', '(x − 12)(x + 1)'], correta: 0, explicacao: '−6 + 2 = −4 e (−6) · 2 = −12.' },
+      { enunciado: 'Fatore <strong>x² − x − 20</strong>:', opcoes: ['(x − 5)(x + 4)', '(x + 5)(x − 4)', '(x − 10)(x + 2)', '(x − 5)(x − 4)'], correta: 0, explicacao: '−5 + 4 = −1 e (−5) · 4 = −20.' },
+      { enunciado: 'Fatore <strong>x² + 3x − 18</strong>:', opcoes: ['(x + 6)(x − 3)', '(x − 6)(x + 3)', '(x + 9)(x − 2)', '(x + 6)(x + 3)'], correta: 0, explicacao: '6 − 3 = +3 e 6 · (−3) = −18.' },
+      { enunciado: 'Na fatoração <strong>x² + Sx + P = (x + a)(x + b)</strong>, se <strong>P < 0</strong>, os números <strong>a</strong> e <strong>b</strong> têm:', opcoes: ['Sinais contrários', 'Ambos positivos', 'Ambos negativos', 'Pelo menos um igual a zero'], correta: 0, explicacao: 'O produto de dois números é negativo somente quando um é positivo e o outro é negativo.' }
     ],
     nivel3: [
-      { enunciado: 'Para fatorar <strong>x² − 11x + 24</strong>, os dois números procurados são:', opcoes: ['−3 e −8', '−4 e −6', '−2 e −12', '+3 e +8'], correta: 0, explicacao: '−3 + (−8) = −11 e (−3)·(−8) = +24.' }
+      { enunciado: 'Para fatorar <strong>x² − 11x + 24</strong>, os dois números procurados são:', opcoes: ['−3 e −8', '−4 e −6', '−2 e −12', '+3 e +8'], correta: 0, explicacao: '−3 + (−8) = −11 e (−3)·(−8) = +24.' },
+      { enunciado: 'Um retângulo tem área expressa por <strong>x² + 2x − 24</strong>. Se um lado mede <strong>(x + 6)</strong>, qual é o <strong>perímetro</strong> desse retângulo?', opcoes: ['4x + 4', '2x + 2', '4x − 4', '4x + 10'], correta: 0, explicacao: 'Fatorando: x² + 2x − 24 = (x + 6)(x − 4), pois 6 − 4 = 2 e 6 · (−4) = −24. O outro lado é (x − 4). Perímetro = 2 · [(x + 6) + (x − 4)] = 2 · (2x + 2) = 4x + 4.' },
+      { enunciado: 'Fatore completamente <strong>2x² + 10x + 12</strong> colocando antes o fator comum em evidência:', opcoes: ['(2x + 2)(x + 3)', '2(x + 2)(x + 3)', '2(x + 1)(x + 6)', '2(x − 2)(x − 3)'], correta: 1, explicacao: 'Colocando 2 em evidência: 2(x² + 5x + 6). Como 2 + 3 = 5 e 2 · 3 = 6, obtemos 2(x + 2)(x + 3).' },
+      { enunciado: 'Sabendo que <strong>x² − 9x + 18 = (x − a)(x − b)</strong> com a e b positivos, qual é o valor de <strong>a² + b²</strong>?', opcoes: ['27', '36', '45', '81'], correta: 2, explicacao: 'Precisamos de a + b = 9 e a · b = 18 ⇒ a = 3 e b = 6. Logo a² + b² = 3² + 6² = 9 + 36 = 45.' }
     ]
   };
 

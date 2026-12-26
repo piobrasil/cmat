@@ -13,17 +13,21 @@
       { enunciado: 'Calcule <strong>3,45 + 1,8</strong>:', opcoes: ['5,25', '3,63', '4,25', '5,15'], correta: 0, explicacao: 'Alinhando as vírgulas: 3,45 + 1,80 = 5,25.' },
       { enunciado: 'Calcule <strong>7,2 − 2,65</strong>:', opcoes: ['4,55', '4,65', '5,45', '5,55'], correta: 0, explicacao: '7,20 − 2,65 = 4,55.' },
       { enunciado: 'Quanto vale <strong>1,2 · 0,4</strong>?', opcoes: ['0,48', '4,8', '0,048', '1,6'], correta: 0, explicacao: '12 · 4 = 48 com 1 + 1 = 2 casas decimais ⇒ 0,48.' },
-      { enunciado: 'Calcule <strong>3,6 ÷ 0,9</strong>:', opcoes: ['4', '0,4', '40', '0,04'], correta: 0, explicacao: 'Igualando casas: 36 ÷ 9 = 4.' }
+      { enunciado: 'Calcule <strong>3,6 ÷ 0,9</strong>:', opcoes: ['4', '0,4', '40', '0,04'], correta: 0, explicacao: 'Igualando casas: 36 ÷ 9 = 4.' },
+      { enunciado: 'Ana comprou um caderno por <strong>R$ 14,50</strong> e uma caneta por <strong>R$ 6,75</strong>. Quanto gastou ao todo?', opcoes: ['R$ 21,25', 'R$ 20,25', 'R$ 21,75', 'R$ 20,75'], correta: 0, explicacao: '14,50 + 6,75 = R$ 21,25.' }
     ],
     nivel2: [
       { enunciado: 'Quanto vale <strong>0,25 · 100</strong>?', opcoes: ['25', '2,5', '250', '0,0025'], correta: 0, explicacao: 'Multiplicar por 100 desloca a vírgula 2 casas para a direita: 25.' },
       { enunciado: 'Um produto custa <strong>R$ 18,75</strong>. Pagando com uma nota de <strong>R$ 50,00</strong>, qual é o troco?', opcoes: ['R$ 31,25', 'R$ 32,25', 'R$ 31,75', 'R$ 32,75'], correta: 0, explicacao: '50,00 − 18,75 = 31,25.' },
       { enunciado: 'Calcule <strong>4,8 ÷ 0,12</strong>:', opcoes: ['40', '4', '0,4', '400'], correta: 0, explicacao: '4,80 ÷ 0,12 = 480 ÷ 12 = 40.' },
-      { enunciado: 'Qual é o valor de <strong>(−1,5) · (−0,6)</strong>?', opcoes: ['+0,9', '−0,9', '+9,0', '−0,09'], correta: 0, explicacao: '15 · 6 = 90 com 2 casas decimais ⇒ +0,90 = +0,9.' }
+      { enunciado: 'Qual é o valor de <strong>(−1,5) · (−0,6)</strong>?', opcoes: ['+0,9', '−0,9', '+9,0', '−0,09'], correta: 0, explicacao: '15 · 6 = 90 com 2 casas decimais ⇒ +0,90 = +0,9.' },
+      { enunciado: 'Uma jarra tem <strong>2,4 L</strong> de suco. Foram servidos <strong>0,75 L</strong> e depois <strong>0,6 L</strong>. Quanto suco restou na jarra?', opcoes: ['1,05 L', '1,15 L', '1,65 L', '0,95 L'], correta: 0, explicacao: 'Total servido: 0,75 + 0,60 = 1,35 L. Restante: 2,40 − 1,35 = 1,05 L.' }
     ],
     nivel3: [
       { enunciado: 'Calcule a expressão <strong>5,2 − 1,5 · 2,4</strong>:', opcoes: ['1,6', '8,88', '2,6', '3,6'], correta: 0, explicacao: 'Primeiro a multiplicação: 1,5 · 2,4 = 3,6. Depois 5,2 − 3,6 = 1,6.' },
-      { enunciado: 'Um carro percorre <strong>12,5 km</strong> com 1 litro de combustível. Quantos litros consome em <strong>150 km</strong>?', opcoes: ['12 litros', '10 litros', '15 litros', '12,5 litros'], correta: 0, explicacao: '150 ÷ 12,5 = 1500 ÷ 125 = 12 litros.' }
+      { enunciado: 'Um carro percorre <strong>12,5 km</strong> com 1 litro de combustível. Quantos litros consome em <strong>150 km</strong>?', opcoes: ['12 litros', '10 litros', '15 litros', '12,5 litros'], correta: 0, explicacao: '150 ÷ 12,5 = 1500 ÷ 125 = 12 litros.' },
+      { enunciado: 'Um atleta correu <strong>3,45 km</strong> no sábado, <strong>2,8 km</strong> no domingo e precisa completar <strong>10 km</strong> na segunda-feira. Quantos quilômetros ainda faltam?', opcoes: ['3,75 km', '4,25 km', '3,85 km', '6,25 km'], correta: 0, explicacao: 'Já percorrido: 3,45 + 2,80 = 6,25 km. Falta: 10,00 − 6,25 = 3,75 km.' },
+      { enunciado: 'Lucas tinha <strong>R$ 100,00</strong>. Gastou <strong>R$ 38,40</strong> em um livro, <strong>R$ 24,95</strong> no lanche e recebeu <strong>R$ 12,50</strong> de volta por uma devolução. Com quanto ele ficou?', opcoes: ['R$ 49,15', 'R$ 36,65', 'R$ 48,15', 'R$ 50,15'], correta: 0, explicacao: '100,00 − 38,40 = 61,60; 61,60 − 24,95 = 36,65; 36,65 + 12,50 = R$ 49,15.' }
     ]
   };
 

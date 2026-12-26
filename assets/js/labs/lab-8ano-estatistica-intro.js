@@ -8,13 +8,23 @@
   var BANCO = {
     nivel1: [
       { enunciado: 'Quando entrevistamos <strong>todos</strong> os elementos da população, fazemos um:', opcoes: ['Censo', 'Sorteio', 'Rol', 'Histograma'], correta: 0, explicacao: 'Censo abrange 100% da população.' },
-      { enunciado: 'A variável <strong>"esporte favorito"</strong> é:', opcoes: ['Qualitativa', 'Quantitativa discreta', 'Quantitativa contínua', 'Numérica'], correta: 0, explicacao: 'Respostas são categorias/palavras.' }
+      { enunciado: 'A variável <strong>"esporte favorito"</strong> é:', opcoes: ['Qualitativa', 'Quantitativa discreta', 'Quantitativa contínua', 'Numérica'], correta: 0, explicacao: 'Respostas são categorias/palavras.' },
+      { enunciado: 'Quando pesquisamos apenas <strong>uma parte representativa</strong> da população, estudamos uma:', opcoes: ['Frequência', 'Amostra', 'Variável', 'Mediana'], correta: 1, explicacao: 'Amostra é um subconjunto da população selecionado para representar o todo.' },
+      { enunciado: 'A variável <strong>"cor dos olhos"</strong> é classificada como:', opcoes: ['Quantitativa discreta', 'Qualitativa ordinal', 'Qualitativa nominal', 'Quantitativa contínua'], correta: 2, explicacao: 'Não é numérica e não possui ordem natural entre as categorias (castanho, azul, verde...).' },
+      { enunciado: 'Organizar os dados numéricos coletados em ordem crescente ou decrescente forma um:', opcoes: ['Censo', 'Setor', 'Índice', 'Rol'], correta: 3, explicacao: 'O rol é a lista dos dados organizados em ordem crescente ou decrescente.' }
     ],
     nivel2: [
-      { enunciado: 'A variável <strong>"número de livros lidos no mês"</strong> é:', opcoes: ['Quantitativa discreta', 'Quantitativa contínua', 'Qualitativa nominal', 'Qualitativa ordinal'], correta: 0, explicacao: 'É uma contagem inteira (0, 1, 2, 3...).' }
+      { enunciado: 'A variável <strong>"número de livros lidos no mês"</strong> é:', opcoes: ['Quantitativa discreta', 'Quantitativa contínua', 'Qualitativa nominal', 'Qualitativa ordinal'], correta: 0, explicacao: 'É uma contagem inteira (0, 1, 2, 3...).' },
+      { enunciado: 'A variável <strong>"altura de um estudante (em metros)"</strong> é classificada como:', opcoes: ['Quantitativa discreta', 'Quantitativa contínua', 'Qualitativa nominal', 'Qualitativa ordinal'], correta: 1, explicacao: 'Altura resulta de uma medição e pode assumir valores decimais em um intervalo.' },
+      { enunciado: 'A variável <strong>"grau de escolaridade (fundamental, médio, superior)"</strong> é:', opcoes: ['Qualitativa nominal', 'Quantitativa discreta', 'Qualitativa ordinal', 'Quantitativa contínua'], correta: 2, explicacao: 'São categorias não numéricas, mas com uma ordem hierárquica definida.' },
+      { enunciado: 'Para avaliar o peso dos pacotes de café de uma fábrica, são analisados 50 pacotes de um lote de 2 000. Qual é a <strong>população</strong>?', opcoes: ['Os 50 pacotes', 'Apenas o pacote mais leve', 'O peso médio obtido', 'Os 2 000 pacotes do lote'], correta: 3, explicacao: 'A população é o conjunto total de elementos alvo da pesquisa (os 2 000 pacotes).' },
+      { enunciado: 'Numa turma de 40 alunos, 12 praticam natação. Qual é a frequência relativa (percentual) dos que praticam natação?', opcoes: ['12%', '30%', '25%', '40%'], correta: 1, explicacao: '12 ÷ 40 = 0,30 = 30%.' }
     ],
     nivel3: [
-      { enunciado: 'Numa escola de 600 alunos, uma amostra de 60 alunos representa:', opcoes: ['10% da população', '6% da população', '60% da população', '1% da população'], correta: 0, explicacao: '60 / 600 = 0,10 = 10%.' }
+      { enunciado: 'Numa escola de 600 alunos, uma amostra de 60 alunos representa:', opcoes: ['10% da população', '6% da população', '60% da população', '1% da população'], correta: 0, explicacao: '60 / 600 = 0,10 = 10%.' },
+      { enunciado: 'Em uma pesquisa com amostra de <strong>200 pessoas</strong>, <strong>45%</strong> disseram preferir o candidato A. Quantas pessoas da amostra escolheram o candidato A?', opcoes: ['45 pessoas', '80 pessoas', '90 pessoas', '110 pessoas'], correta: 2, explicacao: '45% de 200 = 0,45 · 200 = 90 pessoas.' },
+      { enunciado: 'Em uma pesquisa sobre transporte escolar com <strong>300 estudantes</strong>, a frequência relativa de alunos que usam ônibus foi <strong>0,35</strong>. Quantos alunos usam ônibus?', opcoes: ['35 alunos', '105 alunos', '95 alunos', '135 alunos'], correta: 1, explicacao: 'Frequência absoluta = frequência relativa × total = 0,35 · 300 = 105 alunos.' },
+      { enunciado: 'Num gráfico de setores que representa uma amostra de <strong>120 pessoas</strong>, um setor corresponde a <strong>25%</strong> do total. Qual é o ângulo central desse setor e quantas pessoas ele representa?', opcoes: ['60° e 20 pessoas', '90° e 25 pessoas', '45° e 30 pessoas', '90° e 30 pessoas'], correta: 3, explicacao: '25% de 360° = 90° e 25% de 120 = 30 pessoas.' }
     ]
   };
   function iniciar() {
