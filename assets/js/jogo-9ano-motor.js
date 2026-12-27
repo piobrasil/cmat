@@ -64,6 +64,9 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
     } catch (e) {}
+    if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.sincronizarPassaporteAgora === 'function') {
+      try { window.CMAT_PERFIL.sincronizarPassaporteAgora(); } catch (e) {}
+    }
   }
 
   function aviso(msg) {
@@ -368,7 +371,7 @@
             '<h2>Mapa da Rede VÉRTICE-9</h2>' +
             '<span class="a9-sub">Clique em qualquer nó liberado para iniciar o setor</span>' +
           '</div>' +
-          '<div class="a9-mapa-wrap">' + svgMapaRede() + pinosHtml + '</div>' +
+          '<div class="a9-mapa-wrap">' + svgMapaRede() + pinosHtml + '<div class="a9-watermark">Prof. Pedro Ivo Brasil</div></div>' +
         '</section>' +
 
         '<div class="a9-grid-2">' +
@@ -712,6 +715,9 @@
     });
     var inp = document.getElementById('a9-input-nome');
     if (inp) {
+      inp.addEventListener('input', function () {
+        save.nome = inp.value.trim() || 'Operador(a)';
+      });
       inp.addEventListener('change', function () {
         save.nome = inp.value.trim() || 'Operador(a)';
         gravarSave();

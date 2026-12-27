@@ -36,6 +36,7 @@
           '<text x="262" y="45" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="700">B</text>' +
           '<circle cx="310" cy="40" r="10" fill="#22d3ee" opacity="0.35"/>' +
           '<text x="310" y="45" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="700">C</text>' +
+          '<text x="412" y="114" fill="#64748b" font-size="9" text-anchor="end">Prof. Pedro Ivo Brasil</text>' +
         '</svg>',
       opcoes: ['Ponto A (~3,5)', 'Ponto B (~4,24)', 'Ponto C (~4,78)'],
       correta: 1,
@@ -62,6 +63,7 @@
           '<text x="90" y="155" fill="#fde68a" font-size="14" font-weight="700" text-anchor="middle">3x</text>' +
           '<rect x="140" y="120" width="60" height="60" fill="rgba(244,63,94,0.25)" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,4"/>' +
           '<text x="170" y="156" fill="#fecdd3" font-size="18" font-weight="800" text-anchor="middle">?</text>' +
+          '<text x="234" y="195" fill="#64748b" font-size="9" text-anchor="end">Prof. Pedro Ivo Brasil</text>' +
         '</svg>',
       opcoes: ['3', '6', '9', '3x'],
       correta: 2,
@@ -85,6 +87,7 @@
           '<text x="140" y="150" fill="#cbd5e1" font-size="13" text-anchor="middle">12 m</text>' +
           '<text x="262" y="90" fill="#cbd5e1" font-size="13" text-anchor="middle">5 m</text>' +
           '<text x="128" y="74" fill="#fde047" font-size="15" font-weight="800" text-anchor="middle">cabo = ?</text>' +
+          '<text x="292" y="154" fill="#64748b" font-size="9" text-anchor="end">Prof. Pedro Ivo Brasil</text>' +
         '</svg>',
       opcoes: ['13 m', '17 m', '11 m', '15 m'],
       correta: 0,
@@ -108,6 +111,7 @@
           '<circle cx="170" cy="50" r="8" fill="#10b981" stroke="#0f172a" stroke-width="2"/>' +
           '<text x="170" y="78" fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle">2</text>' +
           '<text x="330" y="34" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="end">→ +∞</text>' +
+          '<text x="372" y="85" fill="#64748b" font-size="9" text-anchor="end">Prof. Pedro Ivo Brasil</text>' +
         '</svg>',
       opcoes: ['Bola fechada em 2 para a direita', 'Bola aberta em 2 para a esquerda', 'Bola fechada em 2 para a esquerda'],
       correta: 0,

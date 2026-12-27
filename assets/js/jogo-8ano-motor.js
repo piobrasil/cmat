@@ -573,7 +573,7 @@
                 }).join('') +
               '</div>' +
               '<div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem; align-items:center; justify-content:space-between;">' +
-                '<button id="vb-btn-golpe" type="button" class="btn-arena ouro" ' + (golpePronto ? '' : 'disabled style="opacity:0.45;"') + ' style="width:auto; padding:0.48rem 0.9rem;">⚡ Usar Golpe em Grupo (' + am[0].nomeFinal + ': elimina 1 errada + recupera Energia)</button>' +
+                '<button id="vb-btn-golpe" type="button" class="btn-arena ouro" ' + (golpePronto ? 'style="width:auto; padding:0.48rem 0.9rem;"' : 'disabled style="width:auto; padding:0.48rem 0.9rem; opacity:0.45;"') + '>⚡ Usar Golpe em Grupo (' + am[0].nomeFinal + ': elimina 1 errada + recupera Energia)</button>' +
                 '<div id="vb-duelo-fb" style="font-size:0.88rem; font-weight:700;"></div>' +
               '</div>' +
             '</div>' +
@@ -705,5 +705,14 @@
     renderHubMapa(root);
   });
 
-  document.addEventListener('DOMContentLoaded', renderApp);
+  document.addEventListener('DOMContentLoaded', function () {
+    renderApp();
+    var params = null;
+    try { params = new URLSearchParams(window.location.search); } catch (e) {}
+    var f = params ? parseInt(params.get('fase'), 10) : NaN;
+    var regParam = f ? D.REGIOES.find(function (r) { return r.fase === f; }) : null;
+    if (f && regParam && regiaoLiberada(regParam) && state.criado) {
+      iniciarFase(document.getElementById('vb-app'), f);
+    }
+  });
 })();

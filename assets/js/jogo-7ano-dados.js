@@ -64,8 +64,8 @@
   var REGIOES = [
     { fase: 1, nome: 'Parque do Zero Absoluto', livro: 1, eixo: 'O ser humano e o mundo', ref: 'Livro 1 • Matemática (Caps. 1–5) & Geometria (Cap. 1)', x: 18, y: 66, raio: 20, jogavel: true, habilidade: 'Espelho Cartesiano' },
     { fase: 2, nome: 'Galeria dos Espelhos Giratórios', livro: 2, eixo: 'Diversidade em foco', ref: 'Livro 2 • Matemática (Caps. 6–9) & Geometria (Cap. 2)', x: 40, y: 48, raio: 19, jogavel: true, habilidade: 'Prisma Rotacional' },
-    { fase: 3, nome: 'Torre dos Feixes Tortos', livro: 3, eixo: 'Mundos conectados', ref: 'Livro 3 • Matemática (Caps. 10–11) & Geometria (Cap. 3)', x: 52, y: 22, raio: 19, jogavel: true, habilidade: 'Alinhador Bissetor' },
-    { fase: 4, nome: 'Oficina da Balança', livro: 4, eixo: 'Construções e expansões', ref: 'Livro 4 • Matemática (Caps. 12–13) & Geometria (Cap. 4)', x: 64, y: 50, raio: 18, jogavel: true, habilidade: 'Balança Quântica' },
+    { fase: 3, nome: 'Torre dos Feixes Tortos', livro: 3, eixo: 'Mundos conectados', ref: 'Livro 3 • Matemática (Caps. 10–11) & Geometria (Cap. 3)', x: 49, y: 21, raio: 19, jogavel: true, habilidade: 'Alinhador Bissetor' },
+    { fase: 4, nome: 'Oficina da Balança', livro: 4, eixo: 'Construções e expansões', ref: 'Livro 4 • Matemática (Caps. 12–13) & Geometria (Cap. 4)', x: 57, y: 44, raio: 18, jogavel: true, habilidade: 'Balança Quântica' },
     { fase: 5, nome: 'Feira das Proporções', livro: 5, eixo: 'Entre redes e relações', ref: 'Livro 5 • Matemática (Caps. 14–18) & Geometria (Caps. 5–6)', x: 76, y: 74, raio: 19, jogavel: true, habilidade: 'Escala Exata' },
     { fase: 6, nome: 'Observatório Central', livro: 6, eixo: 'Cenários de transformação', ref: 'Livro 6 • Matemática (Caps. 18–20) & Geometria (Cap. 7)', x: 84, y: 24, raio: 21, jogavel: true, habilidade: 'Guardião do Sinal' }
   ];

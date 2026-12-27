@@ -714,7 +714,7 @@
     mrPib: { nome: 'Mr. PIB', titulo: 'Corporação Cinza-Chumbo', img: '../assets/img/jogo-8ano/mr-pib-confiante.png' },
     cenasIntro: [
       { falante: 'vilao', lado: 'dir', texto: 'Chegaram ao topo da Torre Cinza-Chumbo! Confesso que estou impressionado — restauraram 11 bairros de Vila Brisa usando Matemática de verdade!' },
-      { falante: 'breno', lado: 'esq', texto: 'Acabou o plano de cancelar o verão, Mr. PIB! A gente trouxe Tainá, Malu, {HERO} e todas as 11 habilidades conquistadas!' },
+      { falante: 'breno', lado: 'esq', texto: 'Acabou o plano de cancelar o verão, Mr. PIB! A gente trouxe {TAINA}, {MALU}, {HERO} e todas as 11 habilidades conquistadas!' },
       { falante: 'vilao', lado: 'dir', texto: 'Se quiserem desligar o Gerador Cinza-Chumbo de vez, vençam meu teste final de Contagem e Probabilidade! Mostrem tudo o que aprenderam no 8º Ano!' }
     ],
     duelo: [

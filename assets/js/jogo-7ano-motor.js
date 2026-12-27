@@ -453,7 +453,33 @@
       }
       idxCena = 0;
       renderDialogo(fase.cenasVitoria, fase.cenarioRestaurado, function () {
-        renderApp();
+        var MAPA_REV_7 = {
+          1: ['livro-1/revisao-geo-cap-01.html', 'Voltar à Revisão do Capítulo 1'],
+          2: ['livro-2/revisao-geo-cap-02.html', 'Voltar à Revisão do Capítulo 2'],
+          3: ['livro-3/revisao-geo-cap-03.html', 'Voltar à Revisão do Capítulo 3'],
+          4: ['livro-4/revisao-geo-cap-04.html', 'Voltar à Revisão do Capítulo 4'],
+          5: ['livro-5/revisao-geo-cap-06.html', 'Voltar à Revisão do Capítulo 6'],
+          6: ['livro-6/revisao-geo-cap-07.html', 'Voltar à Revisão do Capítulo 7']
+        };
+        var revInfo = MAPA_REV_7[fase.numero] || MAPA_REV_7[1];
+        root.innerHTML =
+          '<div class="vb-card-escuro" style="text-align:center;">' +
+            '<div style="position:relative; border-radius:14px; overflow:hidden; border:2px solid #10b981; margin-bottom:1.1rem; max-height:260px;">' +
+              '<img src="' + fase.cenarioRestaurado + '" alt="' + fase.titulo + ' Restaurado" style="width:100%; height:240px; object-fit:cover; display:block;" />' +
+              '<span class="vb-watermark">Prof. Pedro Ivo Brasil</span>' +
+            '</div>' +
+            '<span class="fase-tag esmeralda">Fenda ' + fase.numero + '/6 Fechada!</span>' +
+            '<h2 style="font-size:1.5rem; color:#f8fafc; margin:0.4rem 0;">' + fase.titulo + ' Restaurada!</h2>' +
+            '<p style="color:#cbd5e1; max-width:620px; margin:0 auto 1rem;">Parabéns, <strong>' + state.nome + '</strong>! A turma venceu <strong>' + fase.vilao.nome + '</strong> e fechou mais uma fenda do Sinal Fantasma!</p>' +
+            '<div style="display:inline-flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; margin-bottom:1.15rem;">' +
+              '<span class="fase-tag esmeralda">Habilidade: ' + fase.recompensa.habilidade + '</span>' +
+            '</div>' +
+            '<div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">' +
+              '<button id="sf-btn-ver-mapa" type="button" class="btn-arena esmeralda" style="width:auto; padding:0.65rem 1.25rem;">Ver Mapa Restaurado →</button>' +
+              '<a href="' + revInfo[0] + '" class="btn-arena ciano" style="width:auto; padding:0.65rem 1.15rem;">' + revInfo[1] + '</a>' +
+            '</div>' +
+          '</div>';
+        document.getElementById('sf-btn-ver-mapa').addEventListener('click', function () { renderApp(); });
       });
     }
 
