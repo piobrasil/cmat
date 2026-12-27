@@ -5175,13 +5175,31 @@ body.modo-projetor .cmat-faixa-inicio {
 }
 
 .ranking-serie-cab {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 2.5rem;
+}
+
+.ranking-serie-cab-txt {
+  width: 100%;
+  text-align: center;
+}
+
+.ranking-serie-titulo {
+  font-size: clamp(1.38rem, 4vw, 1.7rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0.2rem 0 0;
+  text-align: center;
 }
 
 .btn-ranking-refresh {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5208,16 +5226,18 @@ body.modo-projetor .cmat-faixa-inicio {
 }
 
 .ranking-serie-criterio {
-  margin: 0.45rem 0 0.75rem;
+  margin: 0.5rem 0 0.75rem;
   font-size: 0.78rem;
   color: var(--text-sec);
   line-height: 1.4;
+  text-align: center;
 }
 
 .ranking-serie-meta {
   font-size: 0.73rem;
   color: var(--text-sec);
   margin: -0.25rem 0 0.55rem;
+  text-align: center;
 }
 
 .ranking-serie-lista {
