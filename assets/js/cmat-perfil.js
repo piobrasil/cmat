@@ -1755,8 +1755,8 @@
       '<div id="modal-ranking-serie-caixa" class="modal-caixa ranking-serie-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ranking-serie">' +
         '<div class="ranking-serie-cab">' +
           '<div>' +
-            '<span class="kicker">Classificação Geral • ' + escHtmlPerfil(rotSerie) + '</span>' +
-            '<h3 id="titulo-modal-ranking-serie" class="card-title" style="font-size:1.18rem; margin:0.15rem 0 0;">🏆 Top 10 da Série</h3>' +
+            '<span class="kicker">Classificação Geral • CMAT</span>' +
+            '<h3 id="titulo-modal-ranking-serie" class="card-title" style="font-size:1.18rem; margin:0.15rem 0 0;">🏆 Top 10 do ' + escHtmlPerfil(rotSerie) + '</h3>' +
           '</div>' +
           '<button type="button" id="btn-atualizar-ranking-serie" class="btn-ranking-refresh" title="Atualizar classificação" aria-label="Atualizar classificação">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>' +
