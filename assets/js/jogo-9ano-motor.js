@@ -702,6 +702,13 @@
     app.querySelectorAll('[data-avatar]').forEach(function (el) {
       el.addEventListener('click', function () {
         save.avatarId = el.getAttribute('data-avatar');
+        var av = obterAvatar(save.avatarId);
+        var listaAlvo = av.genero === 'f' ? (D.nomesSorteioF || []) : (D.nomesSorteioM || []);
+        var listaOposta = av.genero === 'f' ? (D.nomesSorteioM || []) : (D.nomesSorteioF || []);
+        var atual = (save.nome || '').trim();
+        if (listaAlvo.length && (!atual || atual === 'Operador(a)' || listaOposta.indexOf(atual) !== -1)) {
+          save.nome = listaAlvo[Math.floor(Math.random() * listaAlvo.length)];
+        }
         gravarSave();
         render();
       });

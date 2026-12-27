@@ -174,7 +174,17 @@
       inp.value = state.nome;
     });
     root.querySelectorAll('[data-heroi]').forEach(function (b) {
-      b.addEventListener('click', function () { state.heroiId = b.getAttribute('data-heroi'); renderCriador(root); });
+      b.addEventListener('click', function () {
+        state.heroiId = b.getAttribute('data-heroi');
+        var h = getHeroiAtual();
+        var listaAlvo = h.genero === 'f' ? (D.NOMES_SORTEIO_F || []) : (D.NOMES_SORTEIO_M || []);
+        var listaOposta = h.genero === 'f' ? (D.NOMES_SORTEIO_M || []) : (D.NOMES_SORTEIO_F || []);
+        var atual = (state.nome || '').trim();
+        if (listaAlvo.length && (!atual || listaOposta.indexOf(atual) !== -1)) {
+          state.nome = listaAlvo[Math.floor(Math.random() * listaAlvo.length)];
+        }
+        renderCriador(root);
+      });
     });
     root.querySelectorAll('[data-papel]').forEach(function (b) {
       b.addEventListener('click', function () { state.papel = b.getAttribute('data-papel'); renderCriador(root); });

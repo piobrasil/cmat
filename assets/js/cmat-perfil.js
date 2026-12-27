@@ -1091,7 +1091,7 @@
       fundo = document.getElementById('modal-perfil-fundo');
     }
     preencherModalPerfil();
-    selecionarAbaPerfil(typeof abaInicial === 'string' ? abaInicial : 'conquistas');
+    selecionarAbaPerfil(typeof abaInicial === 'string' ? abaInicial : 'perfil');
     fundo.classList.add('aberto');
   }
 
@@ -1300,12 +1300,13 @@
         '</div>' +
 
         '<div class="perfil-tabs" role="tablist">' +
-          '<button type="button" class="perfil-tab-btn ativo" data-ptab="conquistas">🏅 Conquistas &amp; Relíquias</button>' +
+          '<button type="button" class="perfil-tab-btn ativo" data-ptab="perfil">🎨 Perfil &amp; Skins</button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="conquistas">🏅 Conquistas &amp; Relíquias</button>' +
           '<button type="button" class="perfil-tab-btn" data-ptab="atividades">🏆 Desafios &amp; Pontos</button>' +
-          '<button type="button" class="perfil-tab-btn" data-ptab="perfil">🎨 Perfil &amp; Skins</button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="chave">🔑 Chave</button>' +
         '</div>' +
 
-        '<div class="perfil-tab-painel ativo" data-ppanel="conquistas">' +
+        '<div class="perfil-tab-painel" data-ppanel="conquistas">' +
           '<div class="perfil-sec-titulo">' +
             '<span class="perfil-sec-esq">Insígnias da Jornada <button type="button" class="perfil-saiba-btn" data-saiba-alvo="saiba-conquistas" aria-expanded="false">Saiba mais</button></span>' +
             '<span id="cmat-perfil-medalhas-cont"></span>' +
@@ -1334,7 +1335,7 @@
           '<div id="cmat-perfil-atividades" class="perfil-ativ-lista"></div>' +
         '</div>' +
 
-        '<div class="perfil-tab-painel" data-ppanel="perfil">' +
+        '<div class="perfil-tab-painel ativo" data-ppanel="perfil">' +
           '<div class="perfil-saiba-box aberto" style="margin-bottom:0.8rem;">' +
             'Personalize sua identidade na CMAT escolhendo um codinome seguro, turma, cor de destaque e personagem. Skins especiais (como Dragão Fractal e Fênix Quântica) são desbloqueadas automaticamente conforme você acumula estrelas e conclui atividades.' +
           '</div>' +
@@ -1354,7 +1355,10 @@
             '<div style="font-size:0.78rem; font-weight:700;">Cor de Destaque</div>' +
             '<div class="perfil-cores-row">' + coresHtml + '</div>' +
           '</div>' +
-          '<div class="passaporte-nota">' +
+        '</div>' +
+
+        '<div class="perfil-tab-painel" data-ppanel="chave">' +
+          '<div class="passaporte-nota" style="margin-top:0;">' +
             '<strong>Salvamento automático:</strong> seu codinome, suas estrelas, conquistas, Easter Eggs e campanhas ficam gravados neste navegador e são recuperados automaticamente nos próximos acessos.' +
           '</div>' +
           '<div class="passaporte-backup-box">' +
@@ -1573,7 +1577,7 @@
     btn.id = 'btn-perfil-cmat';
     btn.type = 'button';
     btn.className = 'btn-perfil-topo';
-    btn.addEventListener('click', function () { abrirModalPerfil('conquistas'); });
+    btn.addEventListener('click', function () { abrirModalPerfil('perfil'); });
     if (btnProj && btnProj.parentNode === topbar) {
       topbar.insertBefore(btn, btnProj);
     } else {
