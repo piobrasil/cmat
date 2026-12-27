@@ -20,7 +20,7 @@ Todo asset de *Sinal Fantasma* segue o **mesmo Style Lock cinematográfico** apr
 Assets em `CMAT_2027/assets/img/jogo-7ano/`:
 
 1. **Fase 1 (Livro 1 — O ser humano e o mundo):** Parque do Zero Absoluto — `(18%, 66%)` • *Barão do Zero Absoluto* (Concluída — restaurado definitivo `1600×900`)
-2. **Fase 2 (Livro 2 — Diversidade em foco):** Galeria dos Espelhos Giratórios — `(40%, 48%)` • *Ilusionista dos Espelhos* (Concluída — par de cenários customizados da galeria pendente pós-cota)
+2. **Fase 2 (Livro 2 — Diversidade em foco):** Galeria dos Espelhos Giratórios — `(40%, 48%)` • *Ilusionista dos Espelhos* (Concluída — par interditado e restaurado definitivos `1600×900`)
 3. **Fase 3 (Livro 3 — Mundos conectados):** Torre dos Feixes Tortos — `(52%, 22%)` • *Mestre dos Feixes Tortos* (Concluída — restaurado definitivo `1600×900`)
 4. **Fase 4 (Livro 4 — Construções e expansões):** Oficina da Balança — `(64%, 50%)` • *Mestre das Balanças* (Concluída — arte definitiva `1600×900`)
 5. **Fase 5 (Livro 5 — Entre redes e relações):** Feira das Proporções — `(76%, 74%)` • *Vendedora de Milagres* (Concluída — arte e sprite definitivos)
