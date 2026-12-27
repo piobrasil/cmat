@@ -4731,6 +4731,99 @@ a.cmat-faixa-card:hover .cmat-faixa-seta {
   text-align: center;
 }
 
+/* Respostas rápidas discretas integradas à Busca (100% offline) */
+.cmat-ajuda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmat-ajuda-lista.sem-borda {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.gaveta-ajuda-box {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cmat-ajuda-card {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.cmat-ajuda-kicker {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.cmat-ajuda-tit {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.cmat-ajuda-txt {
+  font-size: 0.75rem;
+  color: var(--text-sec);
+  line-height: 1.42;
+}
+
+.cmat-ajuda-txt strong {
+  color: var(--text-main);
+}
+
+.cmat-ajuda-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.cmat-ajuda-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.cmat-ajuda-btn.sec {
+  background: #ffffff;
+  color: var(--blue);
+  border-color: var(--blue-border);
+}
+
+.cmat-ajuda-btn:hover {
+  opacity: 0.9;
+}
+
 .cmat-campanha-mini.tema-7ano {
   border-left: 3.5px solid #6366f1;
 }

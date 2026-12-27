@@ -301,6 +301,123 @@
     }
   });
 
+  /* ==================== SLIDE DE INSTALAÇÃO PWA & CARROSSEL ==================== */
+  var pwaSpot = null;
+  var pwaSpotCard = null;
+  var pwaSpotInd = null;
+  var pwaCards = [];
+  var pwaIdx = -1;
+
+  function pwaSpotlightAberto() {
+    return !!(pwaSpot && pwaSpot.classList.contains('aberto'));
+  }
+
+  function fecharPwaSpotlight() {
+    if (!pwaSpot) return;
+    pwaSpot.classList.remove('aberto');
+    pwaIdx = -1;
+  }
+
+  function abrirPwaSpotlight(cards, idx) {
+    if (!cards || !cards.length) return;
+    if (!pwaSpot) {
+      pwaSpot = document.createElement('div');
+      pwaSpot.className = 'pitch-pwa-spotlight';
+      pwaSpot.setAttribute('role', 'dialog');
+      pwaSpot.setAttribute('aria-modal', 'true');
+      pwaSpot.setAttribute('aria-label', 'Passo a passo de instalação da CMAT');
+      pwaSpot.innerHTML =
+        '<div class="pitch-pwa-dialog">' +
+          '<div class="pitch-pwa-dialog-card" id="pitch-pwa-dialog-card"></div>' +
+          '<div class="pitch-pwa-dialog-nav">' +
+            '<button type="button" class="btn-nav" id="pitch-pwa-prev">‹ Anterior</button>' +
+            '<span class="pitch-pwa-dialog-ind" id="pitch-pwa-ind">1 / 4</span>' +
+            '<button type="button" class="btn-nav" id="pitch-pwa-next">Próximo ›</button>' +
+            '<button type="button" class="btn-nav" id="pitch-pwa-close">✕ Fechar</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(pwaSpot);
+      pwaSpotCard = document.getElementById('pitch-pwa-dialog-card');
+      pwaSpotInd = document.getElementById('pitch-pwa-ind');
+
+      pwaSpot.addEventListener('click', function (ev) {
+        if (ev.target === pwaSpot) fecharPwaSpotlight();
+      });
+      document.getElementById('pitch-pwa-close').addEventListener('click', fecharPwaSpotlight);
+      document.getElementById('pitch-pwa-prev').addEventListener('click', function () {
+        if (pwaIdx > 0) abrirPwaSpotlight(pwaCards, pwaIdx - 1);
+        else fecharPwaSpotlight();
+      });
+      document.getElementById('pitch-pwa-next').addEventListener('click', function () {
+        if (pwaIdx < pwaCards.length - 1) abrirPwaSpotlight(pwaCards, pwaIdx + 1);
+        else fecharPwaSpotlight();
+      });
+    }
+    pwaCards = cards;
+    pwaIdx = Math.max(0, Math.min(cards.length - 1, idx));
+    pwaSpotCard.innerHTML = cards[pwaIdx].innerHTML;
+    pwaSpotInd.textContent = (pwaIdx + 1) + ' / ' + cards.length;
+    pwaSpot.classList.add('aberto');
+  }
+
+  function iniciarPWA() {
+    var st = document.getElementById('pitch-pwa-status');
+    if (st) {
+      function atualizarNet() {
+        var on = navigator.onLine !== false;
+        st.textContent = on ? '● Online (pronto para salvar offline)' : '● Offline (rodando 100% do cache local!)';
+        st.className = 'pitch-net-pill ' + (on ? 'online' : 'offline');
+      }
+      atualizarNet();
+      window.addEventListener('online', atualizarNet);
+      window.addEventListener('offline', atualizarNet);
+    }
+
+    var deferredPrompt = null;
+    var btnInst = document.getElementById('pitch-btn-instalar-pwa');
+    if (btnInst) {
+      window.addEventListener('beforeinstallprompt', function (ev) {
+        ev.preventDefault();
+        deferredPrompt = ev;
+        btnInst.style.display = 'inline-flex';
+      });
+      btnInst.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(function () {
+          deferredPrompt = null;
+          btnInst.style.display = 'none';
+        });
+      });
+    }
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.pitch-pwa-step'));
+    cards.forEach(function (card, idx) {
+      card.addEventListener('click', function () {
+        abrirPwaSpotlight(cards, idx);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!pwaSpotlightAberto()) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        fecharPwaSpotlight();
+      } else if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (pwaIdx < pwaCards.length - 1) abrirPwaSpotlight(pwaCards, pwaIdx + 1);
+        else fecharPwaSpotlight();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (pwaIdx > 0) abrirPwaSpotlight(pwaCards, pwaIdx - 1);
+        else fecharPwaSpotlight();
+      }
+    }, true);
+  }
+
   /* ==================== API GLOBAL PARA INTERAÇÕES NOS SLIDES ==================== */
   window.CMAT_PITCH = {
     irPara: irPara,
@@ -311,8 +428,20 @@
     fecharLab: fecharLabCompleto
   };
 
+  iniciarPWA();
+
   if (slides.length > 0) {
-    slides[0].classList.add('ativa');
+    var inicioIdx = 0;
+    try {
+      var hashId = (window.location.hash || '').replace(/^#/, '');
+      if (hashId) {
+        var alvoHash = document.getElementById(hashId);
+        var foundIdx = alvoHash ? slides.indexOf(alvoHash) : -1;
+        if (foundIdx >= 0) inicioIdx = foundIdx;
+      }
+    } catch (e) {}
+    indiceAtual = inicioIdx;
+    slides[inicioIdx].classList.add('ativa');
     atualizarUI();
   }
 })();
