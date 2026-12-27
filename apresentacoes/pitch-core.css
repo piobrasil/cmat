@@ -966,6 +966,18 @@ body.slide-dark .btn-voltar-cmat:hover {
   border-color: var(--cyan-neon);
 }
 
+.pitch-footer.so-voltar {
+  justify-content: center;
+  background: transparent;
+  backdrop-filter: none;
+  border-top-color: transparent;
+}
+
+body.slide-dark .pitch-footer.so-voltar {
+  background: transparent;
+  border-top-color: transparent;
+}
+
 @media (max-width: 680px) {
   .pitch-footer { padding: 0 12px; gap: 6px; }
   .pitch-dots { display: none; }
