@@ -1569,19 +1569,289 @@
     return carregarPerfil();
   }
 
+  /* ---------- Ranking Geral Top 10 da Série (Modal do Pódio) ---------- */
+  var cacheRankingSerie = {}; // { serie: { ts, dados } }
+  var filtroTurmaRankingSerie = 'GERAL';
+  var CACHE_RANKING_CLIENTE_MS = 60000;
+
+  function escHtmlPerfil(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function rotuloSerieRanking(s) {
+    if (s === '7ano') return '7º Ano';
+    if (s === '8ano') return '8º Ano';
+    return '9º Ano';
+  }
+
+  function svgIconePodio(tamanho) {
+    var sz = tamanho || 20;
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="9" y="5" width="6" height="15" rx="1" fill="currentColor" fill-opacity="0.22"></rect>' +
+      '<rect x="3" y="10" width="6" height="10" rx="1" fill="currentColor" fill-opacity="0.12"></rect>' +
+      '<rect x="15" y="12" width="6" height="8" rx="1" fill="currentColor" fill-opacity="0.12"></rect>' +
+      '<path d="M12 2.5l.6 1.2 1.3.2-.95.9.22 1.3-1.17-.6-1.17.6.22-1.3-.95-.9 1.3-.2z" fill="currentColor" stroke="none"></path>' +
+    '</svg>';
+  }
+
+  function buscarRankingSerie(forcar, cb) {
+    var serie = serieAtualPerfil();
+    if (serie !== '7ano' && serie !== '8ano' && serie !== '9ano') serie = '9ano';
+    var agora = Date.now();
+    var cached = cacheRankingSerie[serie];
+    if (!forcar && cached && (agora - cached.ts) < CACHE_RANKING_CLIENTE_MS && cached.dados) {
+      if (cb) cb({ ok: true, dados: cached.dados, doCache: true });
+      return;
+    }
+    if (!URL_RANKING_REMOTO || typeof fetch !== 'function') {
+      if (cb) cb({ ok: false, erro: 'Sem conexão para consultar o ranking da série agora.' });
+      return;
+    }
+    var perfil = carregarPerfil();
+    var url = URL_RANKING_REMOTO +
+      '?tipo=ranking_serie&serie=' + encodeURIComponent(serie) +
+      (perfil && perfil.chave ? ('&chave=' + encodeURIComponent(perfil.chave)) : '');
+
+    fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) {
+          if (cb) cb({ ok: false, erro: (res && res.erro) || 'Não foi possível carregar o ranking agora.' });
+          return;
+        }
+        cacheRankingSerie[serie] = { ts: Date.now(), dados: res };
+        if (cb) cb({ ok: true, dados: res, doCache: false });
+      })
+      .catch(function () {
+        if (cb) cb({ ok: false, erro: 'Sem conexão no momento. Tente novamente quando estiver online.' });
+      });
+  }
+
+  function montarLinhaRankingSerie(item, posNum, ehEu) {
+    var medalhas = ['🥇', '🥈', '🥉'];
+    var posTxt = posNum >= 1 && posNum <= 3 ? medalhas[posNum - 1] : (posNum + 'º');
+    var partesSub = [escHtmlPerfil(item.turma)];
+    if (item.perfeitos > 0) partesSub.push(item.perfeitos + '× 8/8');
+    if (item.reliquias > 0) partesSub.push(item.reliquias + (item.reliquias === 1 ? ' relíquia' : ' relíquias'));
+    var ptsFmt = Number(item.pontos || 0).toLocaleString('pt-BR');
+    var clsPos = posNum >= 1 && posNum <= 3 ? (' podio-' + posNum) : '';
+    var tagEu = ehEu ? '<span class="ranking-serie-tag-eu">Você</span>' : '';
+
+    return '<div class="ranking-serie-item' + clsPos + (ehEu ? ' eu' : '') + '">' +
+      '<div class="ranking-serie-esq">' +
+        '<span class="ranking-serie-pos">' + posTxt + '</span>' +
+        '<span class="btn-perfil-avatar" style="width:28px; height:28px;">' + svgAvatar(item.skin, item.cor, 26) + '</span>' +
+        '<div class="ranking-serie-info">' +
+          '<div class="ranking-serie-nome">' + escHtmlPerfil(item.nome) + tagEu + '</div>' +
+          '<div class="ranking-serie-sub">' + partesSub.join(' • ') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ranking-serie-dir">' +
+        '<div class="ranking-serie-est">' + Number(item.estrelas || 0) + ' ★</div>' +
+        '<div class="ranking-serie-pts">' + ptsFmt + ' pts</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderizarConteudoRankingSerie(dados) {
+    var tabsEl = document.getElementById('ranking-serie-tabs');
+    var listaEl = document.getElementById('ranking-serie-lista');
+    var metaEl = document.getElementById('ranking-serie-meta');
+    if (!listaEl) return;
+
+    var turmas = (dados && Array.isArray(dados.turmas) && dados.turmas.length) ? dados.turmas : TURMAS;
+    if (filtroTurmaRankingSerie !== 'GERAL' && turmas.indexOf(filtroTurmaRankingSerie) === -1) {
+      filtroTurmaRankingSerie = 'GERAL';
+    }
+
+    if (tabsEl) {
+      if (turmas.length > 1) {
+        tabsEl.style.display = 'flex';
+        var htmlTabs = '<button type="button" class="perfil-tab-btn ranking-serie-tab' + (filtroTurmaRankingSerie === 'GERAL' ? ' ativo' : '') + '" data-rk-turma="GERAL">Geral (' + turmas.join(' + ') + ')</button>';
+        turmas.forEach(function (t) {
+          htmlTabs += '<button type="button" class="perfil-tab-btn ranking-serie-tab' + (filtroTurmaRankingSerie === t ? ' ativo' : '') + '" data-rk-turma="' + escHtmlPerfil(t) + '">' + escHtmlPerfil(t) + '</button>';
+        });
+        tabsEl.innerHTML = htmlTabs;
+        tabsEl.querySelectorAll('.ranking-serie-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            filtroTurmaRankingSerie = btn.getAttribute('data-rk-turma') || 'GERAL';
+            renderizarConteudoRankingSerie(dados);
+          });
+        });
+      } else {
+        tabsEl.style.display = 'none';
+        tabsEl.innerHTML = '';
+      }
+    }
+
+    var lista = [];
+    var minhaPos = null;
+    if (filtroTurmaRankingSerie === 'GERAL') {
+      lista = (dados && Array.isArray(dados.top10)) ? dados.top10 : [];
+      minhaPos = (dados && dados.minhaPosicao && dados.minhaPosicao.geral) || null;
+    } else {
+      lista = (dados && dados.porTurma && Array.isArray(dados.porTurma[filtroTurmaRankingSerie]))
+        ? dados.porTurma[filtroTurmaRankingSerie]
+        : [];
+      minhaPos = (dados && dados.minhaPosicao && dados.minhaPosicao.turmas && dados.minhaPosicao.turmas[filtroTurmaRankingSerie]) || null;
+    }
+
+    if (metaEl) {
+      var total = Number((dados && dados.totalAlunos) || 0);
+      var horaTxt = '';
+      if (dados && dados.geradoEm) {
+        try {
+          horaTxt = ' • atualizado às ' + new Date(dados.geradoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {}
+      }
+      metaEl.textContent = total + (total === 1 ? ' aluno pontuado na série' : ' alunos pontuados na série') + horaTxt + ' (cache ~2 min)';
+    }
+
+    if (!lista.length) {
+      listaEl.innerHTML = '<div class="ranking-serie-vazio">Nenhum placar registrado ' +
+        (filtroTurmaRankingSerie === 'GERAL' ? 'nesta série' : ('na turma ' + escHtmlPerfil(filtroTurmaRankingSerie))) +
+        ' ainda. Complete uma atividade para inaugurar o pódio!</div>';
+      return;
+    }
+
+    var html = '';
+    var estouNoTop10 = false;
+    var meuNomePos = (minhaPos && minhaPos.item) ? minhaPos.item.nome : null;
+    var minhaTurmaPos = (minhaPos && minhaPos.item) ? minhaPos.item.turma : null;
+
+    lista.forEach(function (item, idx) {
+      var posNum = idx + 1;
+      var ehEu = !!(minhaPos && minhaPos.pos === posNum && item.nome === meuNomePos && item.turma === minhaTurmaPos);
+      if (ehEu) estouNoTop10 = true;
+      html += montarLinhaRankingSerie(item, posNum, ehEu);
+    });
+
+    if (minhaPos && !estouNoTop10 && minhaPos.pos > lista.length && minhaPos.item) {
+      html += '<div class="ranking-serie-sep">• • •</div>';
+      html += montarLinhaRankingSerie(minhaPos.item, minhaPos.pos, true);
+    }
+
+    if (!minhaPos) {
+      html += '<div class="ranking-serie-dica">Ainda não apareceu aqui? Conclua um desafio ou jogo conectado à internet para sincronizar seu Passaporte.</div>';
+    }
+
+    listaEl.innerHTML = html;
+  }
+
+  function criarModalRankingSerie() {
+    if (document.getElementById('modal-ranking-serie-fundo')) return;
+    var serie = serieAtualPerfil();
+    var rotSerie = rotuloSerieRanking(serie);
+    var fundo = document.createElement('div');
+    fundo.id = 'modal-ranking-serie-fundo';
+    fundo.className = 'modal-fundo';
+
+    fundo.innerHTML =
+      '<div id="modal-ranking-serie-caixa" class="modal-caixa ranking-serie-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ranking-serie">' +
+        '<div class="ranking-serie-cab">' +
+          '<div>' +
+            '<span class="kicker">Classificação Geral • ' + escHtmlPerfil(rotSerie) + '</span>' +
+            '<h3 id="titulo-modal-ranking-serie" class="card-title" style="font-size:1.18rem; margin:0.15rem 0 0;">🏆 Top 10 da Série</h3>' +
+          '</div>' +
+          '<button type="button" id="btn-atualizar-ranking-serie" class="btn-ranking-refresh" title="Atualizar classificação" aria-label="Atualizar classificação">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>' +
+          '</button>' +
+        '</div>' +
+        '<p class="ranking-serie-criterio">Critério: <strong>Estrelas (★)</strong> → desempate por <strong>soma de recordes (pts)</strong> → <strong>gabaritos 8/8</strong>.</p>' +
+        '<div id="ranking-serie-tabs" class="perfil-tabs" role="tablist" aria-label="Filtrar ranking por turma" style="display:none;"></div>' +
+        '<div id="ranking-serie-meta" class="ranking-serie-meta" aria-live="polite"></div>' +
+        '<div id="ranking-serie-lista" class="ranking-serie-lista"></div>' +
+        '<div class="perfil-modal-rodape">' +
+          '<span class="cmat-assinatura-modal">Apenas codinomes • <strong>Prof. Pedro Ivo Brasil</strong></span>' +
+          '<button id="btn-fechar-ranking-serie" type="button" class="btn btn-blue">Fechar</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(fundo);
+
+    fundo.addEventListener('click', fecharModalRankingSerie);
+    document.getElementById('modal-ranking-serie-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.getElementById('btn-fechar-ranking-serie').addEventListener('click', fecharModalRankingSerie);
+    document.getElementById('btn-atualizar-ranking-serie').addEventListener('click', function () {
+      carregarExibirRankingSerie(true);
+    });
+  }
+
+  function carregarExibirRankingSerie(forcar) {
+    var listaEl = document.getElementById('ranking-serie-lista');
+    var metaEl = document.getElementById('ranking-serie-meta');
+    var btnRef = document.getElementById('btn-atualizar-ranking-serie');
+    if (btnRef) btnRef.disabled = true;
+    if (listaEl && (forcar || !listaEl.innerHTML)) {
+      listaEl.innerHTML = '<div class="ranking-serie-vazio">Carregando classificação da série…</div>';
+    }
+    if (metaEl && forcar) metaEl.textContent = 'Consultando a nuvem…';
+
+    buscarRankingSerie(forcar, function (res) {
+      if (btnRef) btnRef.disabled = false;
+      if (!res || !res.ok) {
+        if (listaEl) {
+          listaEl.innerHTML = '<div class="ranking-serie-vazio erro">' + escHtmlPerfil((res && res.erro) || 'Não foi possível carregar o ranking agora.') + '</div>';
+        }
+        if (metaEl) metaEl.textContent = '';
+        return;
+      }
+      renderizarConteudoRankingSerie(res.dados);
+    });
+  }
+
+  function abrirModalRankingSerie() {
+    var fundo = document.getElementById('modal-ranking-serie-fundo');
+    if (!fundo) {
+      criarModalRankingSerie();
+      fundo = document.getElementById('modal-ranking-serie-fundo');
+    }
+    filtroTurmaRankingSerie = 'GERAL';
+    fundo.classList.add('aberto');
+    carregarExibirRankingSerie(false);
+  }
+
+  function fecharModalRankingSerie() {
+    var fundo = document.getElementById('modal-ranking-serie-fundo');
+    if (fundo) fundo.classList.remove('aberto');
+  }
+
   function injetarBotaoTopo() {
     var topbar = document.querySelector('.topbar');
     var btnProj = document.getElementById('btn-projetor');
+    var pagina = (document.body && document.body.getAttribute('data-pagina')) || '';
     if (!topbar || document.getElementById('btn-perfil-cmat')) return;
+
     var btn = document.createElement('button');
     btn.id = 'btn-perfil-cmat';
     btn.type = 'button';
     btn.className = 'btn-perfil-topo';
     btn.addEventListener('click', function () { abrirModalPerfil('perfil'); });
+
+    var btnRank = null;
+    if (pagina !== 'painel-professor.html') {
+      btnRank = document.createElement('button');
+      btnRank.id = 'btn-ranking-serie';
+      btnRank.type = 'button';
+      btnRank.className = 'btn-ranking-topo';
+      var rotSerie = rotuloSerieRanking(serieAtualPerfil());
+      btnRank.title = 'Ranking Top 10 — ' + rotSerie;
+      btnRank.setAttribute('aria-label', 'Abrir ranking Top 10 do ' + rotSerie);
+      btnRank.innerHTML = svgIconePodio(19);
+      btnRank.addEventListener('click', abrirModalRankingSerie);
+    }
+
     if (btnProj && btnProj.parentNode === topbar) {
       topbar.insertBefore(btn, btnProj);
+      if (btnRank) topbar.insertBefore(btnRank, btnProj);
     } else {
       topbar.appendChild(btn);
+      if (btnRank) topbar.appendChild(btnRank);
     }
     atualizarBotaoTopo();
   }
@@ -1606,7 +1876,10 @@
     }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') fecharModalPerfil();
+    if (e.key === 'Escape') {
+      fecharModalPerfil();
+      fecharModalRankingSerie();
+    }
   });
 
   var LIMITE_CONSECUTIVAS = 3;
@@ -1709,6 +1982,8 @@
     renderizarTop5: renderizarTop5,
     abrirModalPerfil: abrirModalPerfil,
     fecharModalPerfil: fecharModalPerfil,
+    abrirModalRankingSerie: abrirModalRankingSerie,
+    fecharModalRankingSerie: fecharModalRankingSerie,
     zerarProgresso: zerarProgresso
   };
 })();

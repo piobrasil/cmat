@@ -478,7 +478,10 @@ function zerarTudoCmat() {
       }
     });
 
-    // 3. Remove o gatilho de uso único após rodar (se existir)
+    // 3. Limpa caches de ranking por série
+    invalidarCacheRankingSeries();
+
+    // 4. Remove o gatilho de uso único após rodar (se existir)
     if (typeof ScriptApp !== 'undefined' && ScriptApp.getProjectTriggers) {
       ScriptApp.getProjectTriggers().forEach(tr => {
         if (tr.getHandlerFunction && tr.getHandlerFunction() === 'zerarTudoCmat') {
@@ -605,9 +608,208 @@ function obterEngajamentoPainel(token) {
   });
 }
 
+const SERIES_VALIDAS = ['7ano', '8ano', '9ano'];
+const CACHE_RANKING_SERIE_SEG = 120; // 2 minutos de cache por série para proteger cota da planilha
+
+function serieDaTurma(turma) {
+  const t = String(turma || '').trim();
+  if (t.indexOf('7º') === 0) return '7ano';
+  if (t.indexOf('8º') === 0) return '8ano';
+  if (t.indexOf('9º') === 0) return '9ano';
+  return '';
+}
+
+function chaveEggsDaSerie(serie) {
+  if (serie === '7ano') return 'cmat_easter_eggs_7ano_v1';
+  if (serie === '8ano') return 'cmat_easter_eggs_8ano_v1';
+  return 'cmat_easter_eggs_v1';
+}
+
+function sanitizarItemSeriePublico(item) {
+  if (!item) return null;
+  return {
+    nome: String(item.nome || 'Aluno'),
+    turma: String(item.turma || ''),
+    skin: String(item.skin || 'astro'),
+    cor: String(item.cor || '#22d3ee'),
+    estrelas: Number(item.estrelas || 0),
+    pontos: Number(item.pontos || 0),
+    perfeitos: Number(item.perfeitos || 0),
+    atividades: Number(item.atividades || 0),
+    reliquias: Number(item.reliquias || 0)
+  };
+}
+
+function invalidarCacheRankingSeries() {
+  try {
+    const cache = CacheService.getScriptCache();
+    if (!cache) return;
+    cache.removeAll(SERIES_VALIDAS.map(s => 'RANKING_SERIE_' + s));
+  } catch (e) {}
+}
+
+function carregarRankingSerieCacheado(serie) {
+  const cacheKey = 'RANKING_SERIE_' + serie;
+  let cache = null;
+  try {
+    cache = CacheService.getScriptCache();
+    const hit = cache ? cache.get(cacheKey) : null;
+    if (hit) {
+      const parsed = JSON.parse(hit);
+      if (parsed && Array.isArray(parsed.lista)) return parsed;
+    }
+  } catch (e) {}
+
+  const ss = obterPlanilha();
+  const aba = obterAbaPassaportes(ss);
+  const lista = [];
+  const mapaTurmas = {};
+  TURMAS_VALIDAS.forEach(t => {
+    if (serieDaTurma(t) === serie) mapaTurmas[t] = true;
+  });
+
+  const eggKey = chaveEggsDaSerie(serie);
+  if (aba && aba.getLastRow() >= 2) {
+    const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues();
+    linhas.forEach(row => {
+      const turma = String(row[2] || '').trim();
+      if (serieDaTurma(turma) !== serie) return;
+      const codinome = String(row[1] || '').trim();
+      if (!codinomeEhValido(codinome)) return;
+
+      const chaveRaw = String(row[0] || '').trim().toUpperCase();
+      const cid = chaveEhValida(chaveRaw) ? gerarHashChave(chaveRaw) : '';
+      const skin = String(row[3] || 'astro').slice(0, 30);
+      const cor = /^#[0-9a-f]{6}$/i.test(String(row[4] || '')) ? String(row[4]) : '#22d3ee';
+
+      let dados = {};
+      try { dados = JSON.parse(String(row[7] || '{}')); } catch (e) {}
+      const prog = (dados && dados.p && typeof dados.p === 'object') ? dados.p : {};
+      let estrelas = 0;
+      let pontos = 0;
+      let perfeitos = 0;
+      let atividades = 0;
+
+      Object.keys(prog).forEach(ativ => {
+        if (!ativ || ativ === 'undefined' || ativ === 'null') return;
+        const it = sanitizarItemProgresso(ativ, prog[ativ]);
+        if (!it) return;
+        estrelas += it.estrelas;
+        pontos += it.melhorPts;
+        if (it.total >= 8 && it.melhorAcertos >= it.total) perfeitos += 1;
+        atividades += 1;
+      });
+
+      let reliquias = 0;
+      const extras = (dados && dados.e && typeof dados.e === 'object') ? dados.e : {};
+      if (extras[eggKey] && extras[eggKey].descobertos && typeof extras[eggKey].descobertos === 'object') {
+        reliquias = Object.keys(extras[eggKey].descobertos).length;
+      }
+
+      if (estrelas === 0 && pontos === 0 && atividades === 0 && reliquias === 0) return;
+
+      mapaTurmas[turma] = true;
+      lista.push({
+        cid: cid,
+        nome: codinome,
+        turma: turma,
+        skin: skin,
+        cor: cor,
+        estrelas: estrelas,
+        pontos: pontos,
+        perfeitos: perfeitos,
+        atividades: atividades,
+        reliquias: reliquias
+      });
+    });
+  }
+
+  lista.sort((a, b) =>
+    (b.estrelas - a.estrelas) ||
+    (b.pontos - a.pontos) ||
+    (b.perfeitos - a.perfeitos) ||
+    (b.reliquias - a.reliquias) ||
+    a.nome.localeCompare(b.nome, 'pt-BR')
+  );
+
+  const turmas = Object.keys(mapaTurmas).sort();
+  const payload = {
+    geradoEm: new Date().toISOString(),
+    turmas: turmas,
+    lista: lista
+  };
+
+  try {
+    if (cache) {
+      const json = JSON.stringify(payload);
+      if (json.length < 95000) {
+        cache.put(cacheKey, json, CACHE_RANKING_SERIE_SEG);
+      }
+    }
+  } catch (e) {}
+
+  return payload;
+}
+
+function obterRankingSerie(serieBruta, chaveBruta) {
+  const serie = String(serieBruta || '').trim().toLowerCase();
+  if (SERIES_VALIDAS.indexOf(serie) === -1) {
+    return responderJson({ ok: false, erro: 'Parâmetro serie inválido. Use 7ano, 8ano ou 9ano.' });
+  }
+
+  const dados = carregarRankingSerieCacheado(serie);
+  const lista = dados.lista || [];
+  const turmas = dados.turmas || [];
+  const meuCid = chaveEhValida(chaveBruta) ? gerarHashChave(chaveBruta) : '';
+
+  const top10 = lista.slice(0, 10).map(sanitizarItemSeriePublico);
+  const porTurma = {};
+  const minhaTurmaPos = {};
+  let minhaGeralPos = null;
+
+  if (meuCid) {
+    for (let i = 0; i < lista.length; i++) {
+      if (lista[i].cid && lista[i].cid === meuCid) {
+        minhaGeralPos = { pos: i + 1, item: sanitizarItemSeriePublico(lista[i]) };
+        break;
+      }
+    }
+  }
+
+  turmas.forEach(t => {
+    const filtrada = lista.filter(it => it.turma === t);
+    porTurma[t] = filtrada.slice(0, 10).map(sanitizarItemSeriePublico);
+    if (meuCid) {
+      for (let i = 0; i < filtrada.length; i++) {
+        if (filtrada[i].cid && filtrada[i].cid === meuCid) {
+          minhaTurmaPos[t] = { pos: i + 1, item: sanitizarItemSeriePublico(filtrada[i]) };
+          break;
+        }
+      }
+    }
+  });
+
+  return responderJson({
+    ok: true,
+    tipo: 'ranking_serie',
+    serie: serie,
+    turmas: turmas,
+    totalAlunos: lista.length,
+    cacheSegundos: CACHE_RANKING_SERIE_SEG,
+    geradoEm: dados.geradoEm,
+    top10: top10,
+    porTurma: porTurma,
+    minhaPosicao: meuCid ? { geral: minhaGeralPos, turmas: minhaTurmaPos } : null
+  });
+}
+
 function doGet(e) {
   const tipo = String((e && e.parameter && e.parameter.tipo) || '').trim();
   const props = PropertiesService.getScriptProperties();
+
+  if (tipo === 'ranking_serie') {
+    return obterRankingSerie(e && e.parameter && e.parameter.serie, e && e.parameter && e.parameter.chave);
+  }
 
   if (tipo === 'easter_eggs') {
     const bruto = props.getProperty('EE_CONTADORES');
