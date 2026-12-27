@@ -2146,7 +2146,105 @@
     }
   }
 
+  /* =======================================================================
+     TRAVA DE PÁGINA INTEIRA PARA LIVROS BLOQUEADOS (LIVROS 2 A 9)
+     ======================================================================= */
+  function detectarNumeroLivroPagina() {
+    var pag = (document.body && document.body.getAttribute('data-pagina')) || '';
+    var path = (window.location && window.location.pathname) || '';
+    var m = String(pag).match(/(?:^|\/)livro-([2-9])(?:\/|$)/i)
+         || String(path).match(/(?:^|\/)livro-([2-9])(?:\/|$)/i);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  function urlInicioSerie() {
+    var base = normalizarBase((document.body && document.body.getAttribute('data-base')) || './');
+    var serie = getSerieAtual();
+    if (serie === '7ano') return base + '7ano/index.html';
+    if (serie === '8ano') return base + '8ano/index.html';
+    return base + 'index.html';
+  }
+
+  function aplicarTravaPaginaLivro() {
+    if (!document.body) return;
+    var numLivro = detectarNumeroLivroPagina();
+    var overlay = byId('cmat-bloqueio-livro');
+    var mainEl = document.querySelector('main');
+
+    if (!numLivro || livroEstaLiberado(numLivro)) {
+      if (overlay) overlay.remove();
+      document.documentElement.style.overflow = '';
+      if (mainEl && mainEl.getAttribute('data-cmat-oculto') === '1') {
+        mainEl.style.visibility = '';
+        mainEl.removeAttribute('aria-hidden');
+        mainEl.removeAttribute('data-cmat-oculto');
+        if ('inert' in mainEl) mainEl.inert = false;
+      }
+      document.body.removeAttribute('data-cmat-bloqueado');
+      return;
+    }
+
+    document.body.setAttribute('data-cmat-bloqueado', '1');
+    document.documentElement.style.overflow = 'hidden';
+    if (mainEl) {
+      mainEl.style.visibility = 'hidden';
+      mainEl.setAttribute('aria-hidden', 'true');
+      mainEl.setAttribute('data-cmat-oculto', '1');
+      if ('inert' in mainEl) mainEl.inert = true;
+    }
+
+    if (overlay) return;
+
+    var urlInicio = urlInicioSerie();
+    overlay = document.createElement('div');
+    overlay.id = 'cmat-bloqueio-livro';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'cmat-bloqueio-titulo');
+    overlay.style.cssText =
+      'position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;' +
+      'padding:1.25rem;background:rgba(15,23,42,0.97);backdrop-filter:blur(8px);';
+    overlay.innerHTML =
+      '<div style="width:100%;max-width:460px;background:var(--bg-card,#ffffff);color:var(--text-main,#0f172a);' +
+        'border:1px solid var(--border,#cbd5e1);border-radius:18px;padding:1.75rem 1.5rem;text-align:center;' +
+        'box-shadow:0 24px 60px rgba(2,6,23,0.45);">' +
+        '<div style="width:52px;height:52px;margin:0 auto 0.9rem;border-radius:14px;' +
+          'display:flex;align-items:center;justify-content:center;background:#fee2e2;color:#b91c1c;">' +
+          '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>' +
+            '<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>' +
+          '</svg>' +
+        '</div>' +
+        '<span class="kicker" style="display:block;margin-bottom:0.35rem;">Conteúdo bloqueado</span>' +
+        '<h2 id="cmat-bloqueio-titulo" class="card-title" style="font-size:1.3rem;margin:0 0 0.5rem;">' +
+          'Livro ' + numLivro + ' ainda não liberado' +
+        '</h2>' +
+        '<p class="text-sec" style="font-size:0.94rem;line-height:1.5;margin:0 0 1.35rem;">' +
+          'Este módulo, revisão ou jogo será liberado quando o professor abrir o cadeado do <strong>Livro ' + numLivro + '</strong>.' +
+        '</p>' +
+        '<div style="display:flex;flex-direction:column;gap:0.6rem;align-items:stretch;">' +
+          '<a href="' + urlInicio + '" class="btn btn-blue" style="justify-content:center;text-decoration:none;">' +
+            '← Voltar ao Início' +
+          '</a>' +
+          '<button type="button" id="cmat-bloqueio-btn-prof" class="btn btn-outline btn-sm" style="justify-content:center;">' +
+            'Sou professor — Liberar Livro ' + numLivro +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+    var btnProf = byId('cmat-bloqueio-btn-prof');
+    if (btnProf) {
+      btnProf.addEventListener('click', function () {
+        abrirModalCadeado(numLivro);
+      });
+    }
+  }
+
+  document.addEventListener('cmat:livros-acesso', aplicarTravaPaginaLivro);
+
   document.addEventListener('DOMContentLoaded', function () {
+    aplicarTravaPaginaLivro();
     ativarLinkTopoGaveta();
     carregarEstruturaMenu();
     iniciarControleOrdemLivros();

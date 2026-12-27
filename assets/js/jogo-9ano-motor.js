@@ -95,7 +95,26 @@
     return D.aliados.find(function (x) { return x.id === id; }) || D.aliados[0];
   }
 
+  function livroDaFase(fase) {
+    if (!fase) return 1;
+    var mRef = String(fase.ref || '').match(/Livro\s+(\d+)/i);
+    if (mRef) return parseInt(mRef[1], 10);
+    var mUrl = String(fase.jogoUrl || '').match(/livro-(\d+)/i);
+    return mUrl ? parseInt(mUrl[1], 10) : 1;
+  }
+
+  function livroLiberado(numLivro) {
+    var n = parseInt(numLivro, 10);
+    if (isNaN(n) || n <= 1) return true;
+    if (window.CMAT && typeof window.CMAT.livroEstaLiberado === 'function') {
+      return window.CMAT.livroEstaLiberado(n);
+    }
+    return false;
+  }
+
   function faseDesbloqueada(num) {
+    var fase = obterFase(num);
+    if (!livroLiberado(livroDaFase(fase))) return false;
     if (save.modoLivre) return true;
     if (num === 1) return true;
     return save.concluidas.indexOf(num - 1) !== -1 || save.concluidas.indexOf(num) !== -1;
@@ -186,11 +205,16 @@
   }
 
   function abrirFase(num) {
-    if (!faseDesbloqueada(num)) {
-      aviso('Conclua o Setor ' + String(num - 1).padStart(2, '0') + ' ou ative o Acesso Livre (Modo Sala).');
+    var fase = obterFase(num);
+    var livroNum = livroDaFase(fase);
+    if (!livroLiberado(livroNum)) {
+      aviso('O Setor ' + String(num).padStart(2, '0') + ' (' + fase.local + ') será liberado junto ao Livro ' + livroNum + '.');
       return;
     }
-    var fase = obterFase(num);
+    if (!faseDesbloqueada(num)) {
+      aviso('Conclua o Setor ' + String(num - 1).padStart(2, '0') + ' ou ative o Modo Sala (nos livros liberados).');
+      return;
+    }
     var enigma = E.obter(num);
     ui.faseNum = num;
     ui.tela = 'intro';
@@ -250,13 +274,17 @@
 
     var pinosHtml = D.fases.map(function (f) {
       var done = save.concluidas.indexOf(f.numero) !== -1;
+      var livroNum = livroDaFase(f);
+      var livroOk = livroLiberado(livroNum);
       var unlocked = faseDesbloqueada(f.numero);
-      var cls = done ? 'concluida' : (unlocked ? 'disponivel' : 'futura');
+      var cls = !livroOk ? 'futura' : (done ? 'concluida' : (unlocked ? 'disponivel' : 'futura'));
+      var title = f.titulo + (livroOk ? '' : ' (aguarda Livro ' + livroNum + ')');
+      var label = f.local + (livroOk ? '' : ' • Livro ' + livroNum);
       return (
         '<button type="button" class="a9-pino ' + cls + '" data-abrir-fase="' + f.numero + '" ' +
-          'style="left:' + f.x + '%;top:' + f.y + '%;" title="' + f.titulo + '">' +
-          (done ? '✓' : String(f.numero).padStart(2, '0')) +
-          '<span class="a9-pino-label">' + f.local + '</span>' +
+          'style="left:' + f.x + '%;top:' + f.y + '%;" title="' + title + '">' +
+          (!livroOk ? '🔒' : (done ? '✓' : String(f.numero).padStart(2, '0'))) +
+          '<span class="a9-pino-label">' + label + '</span>' +
         '</button>'
       );
     }).join('');
@@ -283,20 +311,26 @@
 
     var listaSetores = D.fases.map(function (f) {
       var done = save.concluidas.indexOf(f.numero) !== -1;
+      var livroNum = livroDaFase(f);
+      var livroOk = livroLiberado(livroNum);
       var unlocked = faseDesbloqueada(f.numero);
+      var linkJogo = livroOk
+        ? '<a href="' + f.jogoUrl + '" class="a9-btn a9-btn-ghost" title="Abrir minigame completo do grupo">🎮 ' + f.jogoNome + '</a>'
+        : '<span class="a9-btn a9-btn-lock" aria-disabled="true" title="Será liberado junto ao Livro ' + livroNum + '">🔒 ' + f.jogoNome + '</span>';
+      var rotuloAcao = !livroOk ? ('🔒 Livro ' + livroNum) : (done ? 'Revisar' : (unlocked ? 'Invadir' : 'Bloqueado'));
       return (
         '<div class="a9-setor-row ' + (done ? 'done' : '') + '">' +
           '<div class="a9-setor-info">' +
             '<span class="a9-badge-cod">' + f.codigo + '</span>' +
             '<div>' +
               '<strong>' + f.local + '</strong>' +
-              '<div class="a9-sub">' + f.ref + ' • Vilão: ' + f.vilao.nome + '</div>' +
+              '<div class="a9-sub">' + f.ref + ' • Vilão: ' + (livroOk ? f.vilao.nome : 'Arquivo bloqueado') + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="a9-setor-acoes">' +
-            '<a href="' + f.jogoUrl + '" class="a9-btn a9-btn-ghost" title="Abrir minigame completo do grupo">🎮 ' + f.jogoNome + '</a>' +
-            '<button type="button" class="a9-btn ' + (done ? 'a9-btn-ok' : (unlocked ? 'a9-btn-cyan' : 'a9-btn-lock')) + '" data-abrir-fase="' + f.numero + '">' +
-              (done ? 'Revisar' : (unlocked ? 'Invadir' : 'Bloqueado')) +
+            linkJogo +
+            '<button type="button" class="a9-btn ' + (done && livroOk ? 'a9-btn-ok' : (unlocked ? 'a9-btn-cyan' : 'a9-btn-lock')) + '" data-abrir-fase="' + f.numero + '">' +
+              rotuloAcao +
             '</button>' +
           '</div>' +
         '</div>'
@@ -323,7 +357,7 @@
         '<div class="a9-toolbar">' +
           '<button type="button" class="a9-btn a9-btn-cyan" data-acao="dossie">🗂️ Dossiê de Itens (' + save.itens.length + '/12)</button>' +
           '<button type="button" class="a9-btn ' + (save.modoLivre ? 'a9-btn-amber' : 'a9-btn-ghost') + '" data-acao="modo-livre">' +
-            (save.modoLivre ? '🔓 Acesso Livre ATIVO (Modo Sala)' : '🔒 Acesso Sequencial (clique p/ Modo Sala)') +
+            (save.modoLivre ? '🔓 Modo Sala ATIVO (livros liberados)' : '🔒 Acesso Sequencial (clique p/ Modo Sala)') +
           '</button>' +
           (concl === 12 ? '<button type="button" class="a9-btn a9-btn-ok" data-acao="final">🏁 Relatório Descriptografado</button>' : '') +
           '<button type="button" class="a9-btn a9-btn-ghost" data-acao="reset" style="margin-left:auto;">Resetar progresso</button>' +
@@ -577,8 +611,14 @@
           '<div class="a9-vitoria-acoes">' +
             '<a href="' + fase.jogoUrl + '" class="a9-btn a9-btn-amber">🎮 Abrir Simulador: ' + fase.jogoNome + '</a>' +
             '<button type="button" class="a9-btn a9-btn-ghost" data-acao="hub">Voltar ao Mapa</button>' +
-            (prox ? '<button type="button" class="a9-btn a9-btn-cyan" data-abrir-fase="' + prox + '">Próximo Setor (0' + (prox < 10 ? prox : '') + (prox >= 10 ? '' : '') + ') →</button>'
-                  : '<button type="button" class="a9-btn a9-btn-ok" data-acao="final">Ver Relatório Final →</button>') +
+            (prox ? (function () {
+              var faseProx = obterFase(prox);
+              var livroProx = livroDaFase(faseProx);
+              var codProx = String(prox).padStart(2, '0');
+              return livroLiberado(livroProx)
+                ? '<button type="button" class="a9-btn a9-btn-cyan" data-abrir-fase="' + prox + '">Próximo Setor (' + codProx + ') →</button>'
+                : '<button type="button" class="a9-btn a9-btn-lock" data-abrir-fase="' + prox + '">🔒 Setor ' + codProx + ' (aguarda Livro ' + livroProx + ')</button>';
+            })() : '<button type="button" class="a9-btn a9-btn-ok" data-acao="final">Ver Relatório Final →</button>') +
           '</div>' +
         '</section>' +
       '</div>';
@@ -586,14 +626,19 @@
 
   function renderDossie() {
     var cards = D.fases.map(function (f) {
-      var tem = save.itens.indexOf(f.numero) !== -1 || save.modoLivre;
+      var livroNum = livroDaFase(f);
+      var livroOk = livroLiberado(livroNum);
+      var tem = livroOk && (save.itens.indexOf(f.numero) !== -1 || save.modoLivre);
+      var msgBloq = livroOk
+        ? 'Conclua o setor correspondente para descriptografar este resumo de conceito.'
+        : 'Este arquivo será liberado junto ao Livro ' + livroNum + '.';
       return (
         '<div class="a9-dossie-card ' + (tem ? '' : 'locked') + '">' +
           '<div class="a9-dossie-head">' +
             '<span>' + (tem ? f.item.icone : '🔒') + '</span>' +
             '<div><strong>' + (tem ? f.item.nome : 'Arquivo Bloqueado') + '</strong><div class="a9-sub">' + f.codigo + ' • ' + f.ref + '</div></div>' +
           '</div>' +
-          '<p>' + (tem ? f.item.resumo : 'Conclua o setor correspondente para descriptografar este resumo de conceito.') + '</p>' +
+          '<p>' + (tem ? f.item.resumo : msgBloq) + '</p>' +
         '</div>'
       );
     }).join('');
@@ -763,7 +808,10 @@
             render();
           }
         } else if (acao === 'sortear-nome') {
-          save.nome = D.nomesSorteio[Math.floor(Math.random() * D.nomesSorteio.length)];
+          var av = obterAvatar(save.avatarId);
+          var lista = av.genero === 'f' ? (D.nomesSorteioF || D.nomesSorteio) : (D.nomesSorteioM || D.nomesSorteio);
+          var opcoes = lista.length > 1 ? lista.filter(function (n) { return n !== save.nome; }) : lista;
+          save.nome = opcoes[Math.floor(Math.random() * opcoes.length)];
           gravarSave();
           render();
         } else if (acao === 'prox-cena') {
@@ -801,6 +849,21 @@
       });
     });
   }
+
+  document.addEventListener('cmat:livros-acesso', function () {
+    var emFase = ui.tela === 'intro' || ui.tela === 'enigma' || ui.tela === 'duelo' || ui.tela === 'vitoria';
+    if (emFase) {
+      var fase = obterFase(ui.faseNum);
+      var livroNum = livroDaFase(fase);
+      if (!livroLiberado(livroNum)) {
+        aviso('O Livro ' + livroNum + ' foi fechado. Voltando ao Mapa da Rede.');
+        ui.tela = 'hub';
+      } else {
+        return;
+      }
+    }
+    render();
+  });
 
   var params = null;
   try { params = new URLSearchParams(window.location.search); } catch (e) {}

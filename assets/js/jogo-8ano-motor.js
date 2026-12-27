@@ -49,6 +49,27 @@
   }
 
   var state = carregar();
+  var faseAtiva = null;
+
+  function livroDaRegiao(reg) {
+    if (!reg) return 1;
+    if (typeof reg.livro === 'number') return reg.livro;
+    var m = String(reg.ref || '').match(/Livro\s+(\d+)/i);
+    return m ? parseInt(m[1], 10) : 1;
+  }
+
+  function livroLiberado(numLivro) {
+    var n = parseInt(numLivro, 10);
+    if (isNaN(n) || n <= 1) return true;
+    if (window.CMAT && typeof window.CMAT.livroEstaLiberado === 'function') {
+      return window.CMAT.livroEstaLiberado(n);
+    }
+    return false;
+  }
+
+  function regiaoLiberada(reg) {
+    return !!(reg && reg.jogavel && livroLiberado(livroDaRegiao(reg)));
+  }
 
   function amigosResolvidos() {
     var nomeHero = (state.nome || '').trim().toLowerCase();
@@ -162,7 +183,10 @@
     inp.addEventListener('input', function () { state.nome = inp.value.trim() || 'Cauã'; });
 
     document.getElementById('vb-btn-sortear').addEventListener('click', function () {
-      var pick = D.NOMES_SORTEIO[Math.floor(Math.random() * D.NOMES_SORTEIO.length)];
+      var h = getHeroiAtual();
+      var lista = h.genero === 'f' ? (D.NOMES_SORTEIO_F || D.NOMES_SORTEIO) : (D.NOMES_SORTEIO_M || D.NOMES_SORTEIO);
+      var opcoes = lista.length > 1 ? lista.filter(function (n) { return n !== state.nome; }) : lista;
+      var pick = opcoes[Math.floor(Math.random() * opcoes.length)];
       state.nome = pick;
       inp.value = pick;
     });
@@ -248,17 +272,23 @@
   }
 
   function renderHubMapa(root) {
+    faseAtiva = null;
     var f1Feita = state.fasesConcluidas.indexOf(1) !== -1;
     var am = amigosResolvidos();
     var heroiAtual = getHeroiAtual();
     var insigniaAtual = getInsigniaAtual();
+    var regioesLiberadas = D.REGIOES.filter(regiaoLiberada);
 
     var pinosHtml = D.REGIOES.map(function (reg) {
       var concluida = state.fasesConcluidas.indexOf(reg.fase) !== -1;
-      var cls = concluida ? 'concluida' : (reg.jogavel ? 'disponivel' : 'futura');
-      return '<button type="button" class="vb-pino ' + cls + '" data-fase="' + reg.fase + '" style="left:' + reg.x + '%; top:' + reg.y + '%;" title="Fase ' + reg.fase + ' — ' + reg.nome + '">' +
-        '<span>' + (concluida ? '★' : reg.fase) + '</span>' +
-        '<span class="vb-pino-label">' + reg.nome + '</span>' +
+      var liberada = regiaoLiberada(reg);
+      var livroNum = livroDaRegiao(reg);
+      var cls = !liberada ? 'futura' : (concluida ? 'concluida' : 'disponivel');
+      var titulo = 'Fase ' + reg.fase + ' — ' + reg.nome + (liberada ? '' : ' (aguarda Livro ' + livroNum + ')');
+      var label = reg.nome + (liberada ? '' : ' • Livro ' + livroNum);
+      return '<button type="button" class="vb-pino ' + cls + '" data-fase="' + reg.fase + '" style="left:' + reg.x + '%; top:' + reg.y + '%;" title="' + titulo + '">' +
+        '<span>' + (!liberada ? '🔒' : (concluida ? '★' : reg.fase)) + '</span>' +
+        '<span class="vb-pino-label">' + label + '</span>' +
       '</button>';
     }).join('');
 
@@ -271,7 +301,7 @@
               '<h2 style="font-size:1.32rem; color:#f8fafc; margin-top:0.2rem;">Escolha seu Destino na Cidade</h2>' +
             '</div>' +
             '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
-              D.REGIOES.filter(function (r) { return r.jogavel; }).map(function (r) {
+              regioesLiberadas.map(function (r) {
                 var feita = state.fasesConcluidas.indexOf(r.fase) !== -1;
                 var corCls = feita ? 'esmeralda' : (r.fase % 2 === 0 ? 'ouro' : 'ciano');
                 return '<button type="button" class="btn-arena ' + corCls + ' vb-btn-jogar-fase" data-fase-go="' + r.fase + '" style="width:auto; padding:0.45rem 0.78rem; font-size:0.82rem;">' + (feita ? '★ Fase ' + r.fase : 'Fase ' + r.fase + ' →') + '</button>';
@@ -286,7 +316,7 @@
             '<span class="vb-watermark">Prof. Pedro Ivo Brasil</span>' +
           '</div>' +
           '<div id="vb-mapa-info" style="margin-top:0.75rem; padding:0.78rem 1rem; border-radius:10px; background:#0f172a; border:1px solid #334155; font-size:0.86rem; color:#cbd5e1;">' +
-            'Cada região restaurada devolve as cores reais daquele bairro no mapa. <strong>Todas as 12 Fases</strong> da campanha do 8º Ano já estão liberadas!' +
+            'Cada região restaurada devolve as cores reais daquele bairro no mapa. As fases acompanham os livros liberados pelo professor (<strong>' + regioesLiberadas.length + '/12</strong> disponíveis).' +
           '</div>' +
         '</div>' +
 
@@ -342,14 +372,17 @@
         var reg = D.REGIOES.find(function (r) { return r.fase === fNum; });
         var box = document.getElementById('vb-mapa-info');
         if (!reg || !box) return;
-        if (reg.jogavel) {
+        var livroNum = livroDaRegiao(reg);
+        if (!reg.jogavel) {
+          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>Zona avançada em preparação para os próximos livros do 8º Ano!</em>';
+        } else if (!livroLiberado(livroNum)) {
+          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>🔒 Bloqueada: será liberada junto ao Livro ' + livroNum + '!</em>';
+        } else {
           var aviso3c = (fNum === 2 && state.fasesConcluidas.indexOf(1) === -1)
             ? '<div style="color:#fbbf24; margin-top:0.35rem;">Zona avançada: envolve conteúdos do Grupo 2. Você pode encarar agora ou concluir a Fase 1 antes!</div>'
             : '';
           box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <button id="vb-btn-ir-reg" type="button" class="btn-arena esmeralda" style="width:auto; padding:0.35rem 0.78rem; margin-left:0.5rem;">Entrar na Fase →</button>' + aviso3c;
           document.getElementById('vb-btn-ir-reg').addEventListener('click', function () { iniciarFase(root, fNum); });
-        } else {
-          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>Zona avançada em preparação para os próximos livros do 8º Ano!</em>';
         }
       });
     });
@@ -387,6 +420,16 @@
   }
 
   function iniciarFase(root, numFase) {
+    var regFase = D.REGIOES.find(function (r) { return r.fase === numFase; });
+    if (!regiaoLiberada(regFase)) {
+      var livroNum = livroDaRegiao(regFase);
+      if (window.CMAT && window.CMAT.mostrarAviso) {
+        window.CMAT.mostrarAviso('A Fase ' + numFase + ' será liberada junto ao Livro ' + livroNum + '!');
+      }
+      renderHubMapa(root);
+      return;
+    }
+    faseAtiva = numFase;
     var f1 = (D.FASES && D.FASES[numFase]) ? D.FASES[numFase] : D.FASE_1;
     var dueloAtual = prepararDueloEmbaralhado(f1.duelo);
     var am = amigosResolvidos();
@@ -645,6 +688,22 @@
 
     renderPalco();
   }
+
+  document.addEventListener('cmat:livros-acesso', function () {
+    var root = document.getElementById('vb-app');
+    if (!root || !state.criado) return;
+    if (faseAtiva !== null) {
+      var reg = D.REGIOES.find(function (r) { return r.fase === faseAtiva; });
+      if (!regiaoLiberada(reg)) {
+        if (window.CMAT && window.CMAT.mostrarAviso) {
+          window.CMAT.mostrarAviso('O Livro ' + livroDaRegiao(reg) + ' foi fechado. Voltando ao Mapa de Vila Brisa.');
+        }
+        renderHubMapa(root);
+      }
+      return;
+    }
+    renderHubMapa(root);
+  });
 
   document.addEventListener('DOMContentLoaded', renderApp);
 })();

@@ -20,10 +20,13 @@
     return '<span class="rad"><span class="rad-val">' + inner + '</span></span>';
   }
 
-  var NOMES_SORTEIO = [
-    'Lucas', 'Marina', 'Gabriel', 'Letícia', 'Matheus', 'Camila', 'Rafael', 'Sofia',
-    'Bruno', 'Beatriz', 'Thiago', 'Juliana', 'Enzo', 'Clara', 'Diego', 'Luana'
+  var NOMES_SORTEIO_M = [
+    'Lucas', 'Gabriel', 'Matheus', 'Rafael', 'Bruno', 'Thiago', 'Enzo', 'Diego'
   ];
+  var NOMES_SORTEIO_F = [
+    'Marina', 'Letícia', 'Camila', 'Sofia', 'Beatriz', 'Juliana', 'Clara', 'Luana'
+  ];
+  var NOMES_SORTEIO = NOMES_SORTEIO_M.concat(NOMES_SORTEIO_F);
 
   var PERFIS = [
     { id: 'analista', nome: 'Analista', desc: 'Detecta padrões, proporções e anomalias gráficas antes de todos.', bonus: { leitura: 4, logica: 3, precisao: 2, sintonia: 3 } },
@@ -33,12 +36,12 @@
   ];
 
   var PROTAGONISTAS = [
-    { id: 'op-01', rotulo: 'Operador(a) Ciano', cor: '#22d3ee', sigla: 'A9', acento: '#0284c7', acessorio: 'visor', img: '../assets/img/jogo-9ano/heroi-01.png' },
-    { id: 'op-02', rotulo: 'Analista Âmbar', cor: '#f59e0b', sigla: 'D4', acento: '#d97706', acessorio: 'oculos', img: '../assets/img/jogo-9ano/heroi-02.png' },
-    { id: 'op-03', rotulo: 'Cripto Esmeralda', cor: '#10b981', sigla: 'X7', acento: '#059669', acessorio: 'fone', img: '../assets/img/jogo-9ano/heroi-03.png' },
-    { id: 'op-04', rotulo: 'Sinal Violeta', cor: '#a78bfa', sigla: 'K2', acento: '#7c3aed', acessorio: 'capuz', img: '../assets/img/jogo-9ano/heroi-04.png' },
-    { id: 'op-05', rotulo: 'Pulso Carmesim', cor: '#f43f5e', sigla: 'R9', acento: '#e11d48', acessorio: 'oculos', img: '../assets/img/jogo-9ano/heroi-05.png' },
-    { id: 'op-06', rotulo: 'Vetor Prata', cor: '#e2e8f0', sigla: 'V1', acento: '#64748b', acessorio: 'fone', img: '../assets/img/jogo-9ano/heroi-06.png' }
+    { id: 'op-01', genero: 'm', rotulo: 'Operador(a) Ciano', cor: '#22d3ee', sigla: 'A9', acento: '#0284c7', acessorio: 'visor', img: '../assets/img/jogo-9ano/heroi-01.png' },
+    { id: 'op-02', genero: 'f', rotulo: 'Analista Âmbar', cor: '#f59e0b', sigla: 'D4', acento: '#d97706', acessorio: 'oculos', img: '../assets/img/jogo-9ano/heroi-02.png' },
+    { id: 'op-03', genero: 'm', rotulo: 'Cripto Esmeralda', cor: '#10b981', sigla: 'X7', acento: '#059669', acessorio: 'fone', img: '../assets/img/jogo-9ano/heroi-03.png' },
+    { id: 'op-04', genero: 'f', rotulo: 'Sinal Violeta', cor: '#a78bfa', sigla: 'K2', acento: '#7c3aed', acessorio: 'capuz', img: '../assets/img/jogo-9ano/heroi-04.png' },
+    { id: 'op-05', genero: 'f', rotulo: 'Pulso Carmesim', cor: '#f43f5e', sigla: 'R9', acento: '#e11d48', acessorio: 'oculos', img: '../assets/img/jogo-9ano/heroi-05.png' },
+    { id: 'op-06', genero: 'm', rotulo: 'Vetor Prata', cor: '#e2e8f0', sigla: 'V1', acento: '#64748b', acessorio: 'fone', img: '../assets/img/jogo-9ano/heroi-06.png' }
   ];
 
   var ALIADOS = [
@@ -58,7 +61,7 @@
       ref: 'Livro 1 • Grupo 1 • Cap. 1 (Módulos 1 a 18)',
       jogoUrl: '../9ano/livro-1/jogo-grupo-01.html',
       jogoNome: 'Laboratório de Misturas',
-      x: 11, y: 66,
+      x: 20, y: 52,
       cor: '#22d3ee',
       vilao: { nome: 'DILUTOR', titulo: 'Sub-rotina 01 • Distorção de Escalas', cor: '#06b6d4', sigla: 'D1', img: '../assets/img/jogo-9ano/vilao-dilutor.png' },
       item: { nome: 'Calibrador de Escala', icone: '⚖️', resumo: 'Razão compara duas grandezas (a/b). Em grandezas proporcionais, o produto dos meios iguala o dos extremos; porcentagem é fator multiplicativo (1 ± i).' },
@@ -117,7 +120,7 @@
       ref: 'Livro 2 • Grupo 2 • Caps. 2 e 3 (Módulos 19 a 36)',
       jogoUrl: '../9ano/livro-2/jogo-grupo-02.html',
       jogoNome: 'Corrida de Portais',
-      x: 24, y: 34,
+      x: 27, y: 76,
       cor: '#38bdf8',
       vilao: { nome: 'CRIPTO-R', titulo: 'Sub-rotina 02 • Criptografia de Radicais', cor: '#0ea5e9', sigla: 'CR', img: '../assets/img/jogo-9ano/vilao-cripto-r.png' },
       item: { nome: 'Chave de Radical', icone: '🔑', resumo: 'Expoente negativo inverte a base; expoente fracionário a^(m/n) = ⁿ√(aᵐ). Racionalizar elimina raízes do denominador multiplicando pelo fator adequado.' },
@@ -175,7 +178,7 @@
       ref: 'Livro 3 • Grupo 3 • Caps. 4 a 6 (Módulos 37 a 54)',
       jogoUrl: '../9ano/livro-3/jogo-grupo-03.html',
       jogoNome: 'Sombras e Escalas',
-      x: 34, y: 74,
+      x: 39, y: 61,
       cor: '#a78bfa',
       vilao: { nome: 'PARALAXE', titulo: 'Sub-rotina 03 • Ilusão de Perspectiva', cor: '#8b5cf6', sigla: 'PX', img: '../assets/img/jogo-9ano/vilao-paralaxe.png' },
       item: { nome: 'Triangulador de Tales', icone: '📐', resumo: 'Retas paralelas cortadas por transversais determinam segmentos proporcionais (Teorema de Tales). Triângulos semelhantes têm ângulos iguais e lados proporcionais.' },
@@ -233,7 +236,7 @@
       ref: 'Livro 4 • Grupo 4 • Caps. 7 e 8 (Módulos 55 a 72)',
       jogoUrl: '../9ano/livro-4/jogo-grupo-04.html',
       jogoNome: 'Memória Algébrica',
-      x: 42, y: 24,
+      x: 44, y: 43,
       cor: '#f43f5e',
       vilao: { nome: 'ESPINHO', titulo: 'Sub-rotina 04 • Labirinto Algébrico', cor: '#e11d48', sigla: 'ES', img: '../assets/img/jogo-9ano/vilao-espinho.png' },
       item: { nome: 'Desmontador Algébrico', icone: '🧩', resumo: '(a ± b)² = a² ± 2ab + b² e a² − b² = (a + b)(a − b). Fatorar transforma somas em produtos para simplificar frações e resolver equações.' },
@@ -291,7 +294,7 @@
       ref: 'Livro 5 • Grupo 5 • Caps. 9 e 10 (Módulos 73 a 90)',
       jogoUrl: '../9ano/livro-5/jogo-grupo-05.html',
       jogoNome: 'Defesa da Torre',
-      x: 52, y: 58,
+      x: 33, y: 28,
       cor: '#f59e0b',
       vilao: { nome: 'DISCRIMINANTE', titulo: 'Sub-rotina 05 • Trava Quadrática', cor: '#d97706', sigla: 'Δ5', img: '../assets/img/jogo-9ano/vilao-discriminante.png' },
       item: { nome: 'Chave de Bhaskara', icone: '⚡', resumo: 'Em ax² + bx + c = 0, Δ = b² − 4ac define quantas raízes reais existem (Δ > 0 duas, Δ = 0 uma dupla, Δ < 0 nenhuma). Soma = −b/a e Produto = c/a.' },
@@ -349,7 +352,7 @@
       ref: 'Livro 5 • Grupo 6 • Caps. 11 e 12 (Módulos 91 a 102)',
       jogoUrl: '../9ano/livro-5/jogo-grupo-06.html',
       jogoNome: 'Canhão com Ângulo',
-      x: 61, y: 22,
+      x: 53, y: 47,
       cor: '#fb923c',
       vilao: { nome: 'AZIMUTE', titulo: 'Sub-rotina 06 • Bloqueio de Ângulo', cor: '#ea580c', sigla: 'AZ', img: '../assets/img/jogo-9ano/vilao-azimute.png' },
       item: { nome: 'Mira Trigonométrica', icone: '🎯', resumo: 'No triângulo retângulo: Pitágoras (a² = b² + c²), sen = CO/HIP, cos = CA/HIP e tg = CO/CA. Ângulos notáveis: 30°, 45° e 60°.' },
@@ -407,7 +410,7 @@
       ref: 'Livro 6 • Grupo 7 • Caps. 13 e 14 (Módulos 103 a 120)',
       jogoUrl: '../9ano/livro-6/jogo-grupo-07.html',
       jogoNome: 'Lançamento Parabólico',
-      x: 68, y: 66,
+      x: 66, y: 63,
       cor: '#10b981',
       vilao: { nome: 'APEX', titulo: 'Sub-rotina 07 • Curva Desviada', cor: '#059669', sigla: 'AX', img: '../assets/img/jogo-9ano/vilao-apex.png' },
       item: { nome: 'Scanner Parabólico', icone: '📈', resumo: 'f(x) = ax + b é reta (a = inclinação, b = corte no eixo y). f(x) = ax² + bx + c é parábola; o vértice ocorre em xᵥ = −b/(2a) e yᵥ = −Δ/(4a).' },
@@ -465,7 +468,7 @@
       ref: 'Livro 7 • Grupo 8 • Caps. 15 e 16 (Módulos 121 a 132)',
       jogoUrl: '../9ano/livro-7/jogo-grupo-08.html',
       jogoNome: 'Caça-Intervalos',
-      x: 75, y: 39,
+      x: 80, y: 72,
       cor: '#f43f5e',
       vilao: { nome: 'CORTA-FOGO', titulo: 'Sub-rotina 08 • Faixa Proibida', cor: '#e11d48', sigla: 'CF', img: '../assets/img/jogo-9ano/vilao-corta-fogo.png' },
       item: { nome: 'Filtro de Intervalos', icone: '🛡️', resumo: 'Inequações definem intervalos de solução (ao multiplicar/dividir por negativo, inverta o sinal). Em triângulos quaisquer valem a Lei dos Senos e a Lei dos Cossenos.' },
@@ -523,7 +526,7 @@
       ref: 'Livro 7 • Grupo 9 • Cap. 17 (Módulos 133 a 144)',
       jogoUrl: '../9ano/livro-7/jogo-grupo-09.html',
       jogoNome: 'Roleta da Circunferência',
-      x: 82, y: 74,
+      x: 52, y: 74,
       cor: '#38bdf8',
       vilao: { nome: 'ÓRBITA', titulo: 'Sub-rotina 09 • Anel de Sincronia', cor: '#0284c7', sigla: 'OR', img: '../assets/img/jogo-9ano/vilao-orbita.png' },
       item: { nome: 'Compasso Angular', icone: '🧭', resumo: 'O ângulo inscrito vale metade do ângulo central que enxerga o mesmo arco. Comprimento da circunferência: C = 2πr; área do círculo: A = πr².' },
@@ -581,7 +584,7 @@
       ref: 'Livro 8 • Grupo 10 • Caps. 18 e 19 (Módulos 145 a 156)',
       jogoUrl: '../9ano/livro-8/jogo-grupo-10.html',
       jogoNome: 'Super Trunfo Financeiro',
-      x: 16, y: 20,
+      x: 66, y: 36,
       cor: '#f59e0b',
       vilao: { nome: 'BALANCETE', titulo: 'Sub-rotina 10 • Manipulação de Dados', cor: '#d97706', sigla: 'BL', img: '../assets/img/jogo-9ano/vilao-balancete.png' },
       item: { nome: 'Auditor de Taxas', icone: '📊', resumo: 'Juros simples: J = C·i·t. Juros compostos: M = C·(1 + i)ᵗ. Sempre confira escala e eixo vertical de gráficos para não cair em manipulação visual.' },
@@ -639,7 +642,7 @@
       ref: 'Livro 8 • Grupo 11 • Caps. 20 e 21 (Módulos 157 a 168)',
       jogoUrl: '../9ano/livro-8/jogo-grupo-11.html',
       jogoNome: 'Tabuleiro com Dados',
-      x: 88, y: 20,
+      x: 82, y: 49,
       cor: '#a78bfa',
       vilao: { nome: 'PROBABILIS', titulo: 'Sub-rotina 11 • Ilusão de Sorte', cor: '#7c3aed', sigla: 'PR', img: '../assets/img/jogo-9ano/vilao-probabilis.png' },
       item: { nome: 'Dados de Verificação', icone: '🎲', resumo: 'Média = soma/n; Mediana = valor central (dados ordenados!); Moda = mais frequente. Probabilidade = casos favoráveis / casos possíveis.' },
@@ -697,7 +700,7 @@
       ref: 'Livro 9 • Grupo 12 • Caps. 22 e 23 (Módulos 169 a 180)',
       jogoUrl: '../9ano/livro-9/jogo-grupo-12.html',
       jogoNome: 'Construtor 3D Isométrico',
-      x: 50, y: 12,
+      x: 50, y: 25,
       cor: '#22d3ee',
       vilao: { nome: 'VÉRTICE-9', titulo: 'Núcleo Central • Chefe Final', cor: '#f43f5e', sigla: 'V9', img: '../assets/img/jogo-9ano/vilao-vertice-9.png' },
       item: { nome: 'Matriz Isométrica', icone: '🧊', resumo: 'Área plana: triângulo (b·h/2), trapézio ((B+b)·h/2), círculo (πr²). Volume: prisma (Ab·h), cubo (a³), cilindro (πr²·h). Projeções ortogonais reconstroem o 3D.' },
@@ -752,6 +755,8 @@
   window.ARQUIVO9_DADOS = {
     mapaImg: '../assets/img/jogo-9ano/mapa-arquivo-9.jpg',
     nomesSorteio: NOMES_SORTEIO,
+    nomesSorteioM: NOMES_SORTEIO_M,
+    nomesSorteioF: NOMES_SORTEIO_F,
     perfis: PERFIS,
     protagonistas: PROTAGONISTAS,
     aliados: ALIADOS,

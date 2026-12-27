@@ -19,10 +19,13 @@
     return '<span class="rad"><span class="rad-val">' + inner + '</span></span>';
   }
 
-  var NOMES_SORTEIO = [
-    'Lucas', 'Sofia', 'Cauã', 'Duda', 'Heitor', 'Lívia', 'Bento', 'Yasmin',
-    'Gael', 'Clara', 'Vitor', 'Manu', 'Ravi', 'Nina', 'Pedro', 'Helena'
+  var NOMES_SORTEIO_M = [
+    'Lucas', 'Cauã', 'Heitor', 'Bento', 'Gael', 'Vitor', 'Ravi', 'Pedro'
   ];
+  var NOMES_SORTEIO_F = [
+    'Sofia', 'Duda', 'Lívia', 'Yasmin', 'Clara', 'Manu', 'Nina', 'Helena'
+  ];
+  var NOMES_SORTEIO = NOMES_SORTEIO_M.concat(NOMES_SORTEIO_F);
 
   var PAPEIS = [
     { id: 'estrategista', nome: 'Estrategista', desc: 'Identifica simetrias, eixos e ângulos ocultos nas fendas.', bonus: { olho: 4, mente: 3, cintura: 2, sintonia: 3 } },
@@ -39,12 +42,12 @@
   ];
 
   var PROTAGONISTAS = [
-    { id: 'heroi-01', rotulo: 'Explorador Urbano', img: '../assets/img/jogo-8ano/heroi-01.png', corFundo: '#0ea5e9', corDestaque: '#38bdf8' },
-    { id: 'heroi-02', rotulo: 'Mente Brilhante', img: '../assets/img/jogo-8ano/heroi-02.png', corFundo: '#8b5cf6', corDestaque: '#c084fc' },
-    { id: 'heroi-03', rotulo: 'Skatista da Cidade', img: '../assets/img/jogo-8ano/heroi-03.png', corFundo: '#f97316', corDestaque: '#fb923c' },
-    { id: 'heroi-04', rotulo: 'Capitã da Turma', img: '../assets/img/jogo-8ano/heroi-04.png', corFundo: '#10b981', corDestaque: '#34d399' },
-    { id: 'heroi-05', rotulo: 'Gênio dos Códigos', img: '../assets/img/jogo-8ano/heroi-05.png', corFundo: '#e11d48', corDestaque: '#fb7185' },
-    { id: 'heroi-06', rotulo: 'Artista de Sinais', img: '../assets/img/jogo-8ano/heroi-06.png', corFundo: '#eab308', corDestaque: '#fde047' }
+    { id: 'heroi-01', genero: 'm', rotulo: 'Explorador Urbano', img: '../assets/img/jogo-8ano/heroi-01.png', corFundo: '#0ea5e9', corDestaque: '#38bdf8' },
+    { id: 'heroi-02', genero: 'f', rotulo: 'Mente Brilhante', img: '../assets/img/jogo-8ano/heroi-02.png', corFundo: '#8b5cf6', corDestaque: '#c084fc' },
+    { id: 'heroi-03', genero: 'm', rotulo: 'Skatista da Cidade', img: '../assets/img/jogo-8ano/heroi-03.png', corFundo: '#f97316', corDestaque: '#fb923c' },
+    { id: 'heroi-04', genero: 'f', rotulo: 'Capitã da Turma', img: '../assets/img/jogo-8ano/heroi-04.png', corFundo: '#10b981', corDestaque: '#34d399' },
+    { id: 'heroi-05', genero: 'm', rotulo: 'Gênio dos Códigos', img: '../assets/img/jogo-8ano/heroi-05.png', corFundo: '#e11d48', corDestaque: '#fb7185' },
+    { id: 'heroi-06', genero: 'f', rotulo: 'Artista de Sinais', img: '../assets/img/jogo-8ano/heroi-06.png', corFundo: '#eab308', corDestaque: '#fde047' }
   ];
 
   var AMIGOS_BASE = [
@@ -475,6 +478,8 @@
 
   window.CMAT_SF_DADOS = {
     NOMES_SORTEIO: NOMES_SORTEIO,
+    NOMES_SORTEIO_M: NOMES_SORTEIO_M,
+    NOMES_SORTEIO_F: NOMES_SORTEIO_F,
     PAPEIS: PAPEIS,
     INSIGNIAS: INSIGNIAS,
     PROTAGONISTAS: PROTAGONISTAS,

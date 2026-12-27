@@ -44,6 +44,20 @@
   }
 
   var state = carregar();
+  var faseAtiva = null;
+
+  function livroLiberado(numLivro) {
+    var n = parseInt(numLivro, 10);
+    if (isNaN(n) || n <= 1) return true;
+    if (window.CMAT && typeof window.CMAT.livroEstaLiberado === 'function') {
+      return window.CMAT.livroEstaLiberado(n);
+    }
+    return false;
+  }
+
+  function regiaoLiberada(reg) {
+    return !!(reg && reg.jogavel && D.FASES[reg.fase] && livroLiberado(reg.livro));
+  }
 
   function amigosResolvidos() {
     var nomeHero = (state.nome || '').trim().toLowerCase();
@@ -80,6 +94,7 @@
   function renderApp() {
     var root = document.getElementById('vb-app');
     if (!root) return;
+    faseAtiva = null;
     if (!state.criado) renderCriador(root);
     else renderHubMapa(root);
   }
@@ -152,7 +167,10 @@
     var inp = document.getElementById('vb-inp-nome');
     inp.addEventListener('input', function () { state.nome = inp.value.trim() || 'Lucas'; });
     document.getElementById('vb-btn-sortear').addEventListener('click', function () {
-      state.nome = D.NOMES_SORTEIO[Math.floor(Math.random() * D.NOMES_SORTEIO.length)];
+      var h = getHeroiAtual();
+      var lista = h.genero === 'f' ? (D.NOMES_SORTEIO_F || D.NOMES_SORTEIO) : (D.NOMES_SORTEIO_M || D.NOMES_SORTEIO);
+      var opcoes = lista.length > 1 ? lista.filter(function (n) { return n !== state.nome; }) : lista;
+      state.nome = opcoes[Math.floor(Math.random() * opcoes.length)];
       inp.value = state.nome;
     });
     root.querySelectorAll('[data-heroi]').forEach(function (b) {
@@ -183,10 +201,13 @@
 
     var pinosHtml = D.REGIOES.map(function (r) {
       var feita = concl.indexOf(r.fase) !== -1;
-      var cls = feita ? 'concluida' : (r.jogavel ? 'disponivel' : 'futura');
-      return '<button type="button" class="vb-pino ' + cls + '" data-fase="' + r.fase + '" style="left:' + r.x + '%; top:' + r.y + '%;" title="Fase ' + r.fase + ' — ' + r.nome + '">' +
-        (feita ? '✓' : r.fase) +
-        '<span class="vb-pino-label">F' + r.fase + ': ' + r.nome + '</span>' +
+      var liberada = regiaoLiberada(r);
+      var cls = !liberada ? 'futura' : (feita ? 'concluida' : 'disponivel');
+      var titulo = 'Fase ' + r.fase + ' — ' + r.nome + (liberada ? '' : ' (aguarda Livro ' + r.livro + ')');
+      var label = 'F' + r.fase + ': ' + r.nome + (liberada ? '' : ' • Livro ' + r.livro);
+      return '<button type="button" class="vb-pino ' + cls + '" data-fase="' + r.fase + '" style="left:' + r.x + '%; top:' + r.y + '%;" title="' + titulo + '">' +
+        (!liberada ? '🔒' : (feita ? '✓' : r.fase)) +
+        '<span class="vb-pino-label">' + label + '</span>' +
       '</button>';
     }).join('');
 
@@ -216,7 +237,7 @@
             pinosHtml +
             '<div class="vb-watermark">Prof. Pedro Ivo Brasil</div>' +
           '</div>' +
-          '<div class="vb-aviso-tela">💻 Jogue no computador ou no tablet para obter a melhor experiência! Clique em uma fenda azul pulsante (Fases 1 a 6) para iniciar.</div>' +
+          '<div class="vb-aviso-tela">💻 Jogue no computador ou no tablet para obter a melhor experiência! Clique em uma fenda azul pulsante (liberada conforme os livros abertos) para iniciar.</div>' +
         '</div>' +
 
         '<div class="grid-2">' +
@@ -261,7 +282,7 @@
         var f = parseInt(btn.getAttribute('data-fase'), 10);
         var reg = D.REGIOES.find(function (r) { return r.fase === f; });
         if (!reg) return;
-        if (!reg.jogavel || !D.FASES[f]) {
+        if (!reg.jogavel || !D.FASES[f] || !livroLiberado(reg.livro)) {
           if (window.CMAT && window.CMAT.mostrarAviso) {
             window.CMAT.mostrarAviso('A Fase ' + f + ' (' + reg.nome + ') será liberada junto ao Livro ' + reg.livro + '!');
           }
@@ -273,6 +294,15 @@
   }
 
   function iniciarFase(root, fase) {
+    var regFase = D.REGIOES.find(function (r) { return r.fase === fase.numero; });
+    if (!regiaoLiberada(regFase)) {
+      if (window.CMAT && window.CMAT.mostrarAviso) {
+        window.CMAT.mostrarAviso('A Fase ' + fase.numero + ' será liberada quando o Livro ' + (regFase ? regFase.livro : '') + ' for aberto!');
+      }
+      renderApp();
+      return;
+    }
+    faseAtiva = fase.numero;
     var idxCena = 0;
     var am = amigosResolvidos();
     var heroi = getHeroiAtual();
@@ -430,11 +460,28 @@
     renderDialogo(fase.cenasIntro, fase.cenarioInterditado, iniciarEnigma);
   }
 
+  document.addEventListener('cmat:livros-acesso', function () {
+    if (faseAtiva !== null) {
+      var reg = D.REGIOES.find(function (r) { return r.fase === faseAtiva; });
+      if (!regiaoLiberada(reg)) {
+        if (window.CMAT && window.CMAT.mostrarAviso) {
+          window.CMAT.mostrarAviso('O Livro ' + (reg ? reg.livro : '') + ' foi fechado. Voltando ao Mapa das Fendas.');
+        }
+        renderApp();
+      }
+      return;
+    }
+    if (state.criado) {
+      renderApp();
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     renderApp();
     var params = new URLSearchParams(window.location.search);
     var f = parseInt(params.get('fase'), 10);
-    if (f && D.FASES[f] && state.criado) {
+    var regParam = D.REGIOES.find(function (r) { return r.fase === f; });
+    if (f && regiaoLiberada(regParam) && state.criado) {
       iniciarFase(document.getElementById('vb-app'), D.FASES[f]);
     }
   });

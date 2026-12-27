@@ -6,10 +6,13 @@
 (function () {
   'use strict';
 
-  var NOMES_SORTEIO = [
-    'Cauã', 'Tainá', 'Breno', 'Duda', 'Heitor', 'Malu', 'Vitor', 'Lívia',
-    'Gael', 'Yasmin', 'Pedro', 'Luana', 'Ravi', 'Clarice', 'Bento', 'Sofia'
+  var NOMES_SORTEIO_M = [
+    'Cauã', 'Breno', 'Heitor', 'Vitor', 'Gael', 'Pedro', 'Ravi', 'Bento'
   ];
+  var NOMES_SORTEIO_F = [
+    'Tainá', 'Duda', 'Malu', 'Lívia', 'Yasmin', 'Luana', 'Clarice', 'Sofia'
+  ];
+  var NOMES_SORTEIO = NOMES_SORTEIO_M.concat(NOMES_SORTEIO_F);
 
   var PAPEIS = [
     { id: 'estrategista', nome: 'Estrategista', desc: 'Enxerga rotas e padrões geométricos antes de todo mundo.', bonus: { olho: 4, mente: 3, cintura: 2, sintonia: 3 } },
@@ -29,6 +32,7 @@
   var PROTAGONISTAS = [
     {
       id: 'heroi-01',
+      genero: 'm',
       rotulo: 'Explorador Urbano',
       img: '../assets/img/jogo-8ano/heroi-01.png',
       corFundo: '#0ea5e9',
@@ -36,6 +40,7 @@
     },
     {
       id: 'heroi-02',
+      genero: 'f',
       rotulo: 'Mente Brilhante',
       img: '../assets/img/jogo-8ano/heroi-02.png',
       corFundo: '#8b5cf6',
@@ -43,6 +48,7 @@
     },
     {
       id: 'heroi-03',
+      genero: 'm',
       rotulo: 'Skatista da Orla',
       img: '../assets/img/jogo-8ano/heroi-03.png',
       corFundo: '#f97316',
@@ -50,6 +56,7 @@
     },
     {
       id: 'heroi-04',
+      genero: 'f',
       rotulo: 'Capitã da Turma',
       img: '../assets/img/jogo-8ano/heroi-04.png',
       corFundo: '#10b981',
@@ -57,6 +64,7 @@
     },
     {
       id: 'heroi-05',
+      genero: 'm',
       rotulo: 'Gênio dos Códigos',
       img: '../assets/img/jogo-8ano/heroi-05.png',
       corFundo: '#e11d48',
@@ -64,6 +72,7 @@
     },
     {
       id: 'heroi-06',
+      genero: 'f',
       rotulo: 'Artista de Brisa',
       img: '../assets/img/jogo-8ano/heroi-06.png',
       corFundo: '#eab308',
@@ -721,6 +730,8 @@
 
   window.CMAT_VB_DADOS = {
     NOMES_SORTEIO: NOMES_SORTEIO,
+    NOMES_SORTEIO_M: NOMES_SORTEIO_M,
+    NOMES_SORTEIO_F: NOMES_SORTEIO_F,
     PAPEIS: PAPEIS,
     INSIGNIAS: INSIGNIAS,
     PROTAGONISTAS: PROTAGONISTAS,
