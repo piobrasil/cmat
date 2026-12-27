@@ -1,7 +1,7 @@
 {
   "version": 1,
   "started_at": "2026-12-22T17:42:00-03:00",
-  "last_updated": "2026-12-26T13:32:00-03:00",
+  "last_updated": "2026-12-26T20:36:00-03:00",
   "quota_reset_hint": "2026-12-26T20:10:00-03:00",
   "optimized_existing": [
     "cenario-fase-01-interditado.jpg",
@@ -26,5 +26,12 @@
     "vilao-arquiteto-sinal.png",
     "vilao-vendedor-milagres.png"
   ],
-  "pending": []
+  "definitive_post_quota_completed": [
+    "cenario-fase-04-restaurado.jpg",
+    "cenario-fase-05-restaurado.jpg",
+    "cenario-fase-06-restaurado.jpg",
+    "vilao-vendedor-milagres.png"
+  ],
+  "pending": [],
+  "status": "all_done"
 }
