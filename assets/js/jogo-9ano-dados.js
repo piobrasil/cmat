@@ -23,12 +23,12 @@
   var NOMES_SORTEIO_M = [
     'Lucas', 'Gabriel', 'Matheus', 'Rafael', 'Bruno', 'Thiago', 'Enzo', 'Diego',
     'Vinícius', 'Felipe', 'Rodrigo', 'Henrique', 'Gustavo', 'Guilherme', 'Eduardo',
-    'Daniel', 'André', 'João', 'Marcelo', 'Alexandre'
+    'Daniel', 'André', 'João', 'Marcelo', 'Alexandre', 'Ivo'
   ];
   var NOMES_SORTEIO_F = [
     'Marina', 'Letícia', 'Camila', 'Sofia', 'Beatriz', 'Juliana', 'Clara', 'Luana',
     'Isabela', 'Larissa', 'Fernanda', 'Natália', 'Vitória', 'Amanda', 'Mariana',
-    'Rafaela', 'Carolina', 'Gabriela', 'Alice', 'Giovanna'
+    'Rafaela', 'Carolina', 'Gabriela', 'Alice', 'Giovanna', 'Hellen'
   ];
   var NOMES_SORTEIO = NOMES_SORTEIO_M.concat(NOMES_SORTEIO_F);
 
