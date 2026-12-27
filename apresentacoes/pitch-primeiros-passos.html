@@ -776,13 +776,15 @@
   <!-- ==================== BARRA SUPERIOR ==================== -->
   <header class="pitch-topbar">
     <div class="pitch-brand">
-      <span class="pitch-brand-mark" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19L12 5l8 14H4z"></path>
-          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
-        </svg>
-      </span>
-      <span>CMAT — Primeiros Passos</span>
+      <a id="pitch-brand-link" href="../index.html" class="pitch-brand-link" title="Voltar à página inicial da CMAT">
+        <span class="pitch-brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19L12 5l8 14H4z"></path>
+            <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span>CMAT — Primeiros Passos</span>
+      </a>
       <div class="serie-dropdown-wrap" id="serie-dropdown-wrap">
         <button type="button" class="pitch-pill-publico pitch-pill-select" id="btn-pill-serie" aria-haspopup="listbox" aria-expanded="false" title="Trocar série da apresentação">
           <span id="pill-serie-topo">7º Ano</span>
@@ -1671,7 +1673,7 @@
 
   <!-- ==================== RODAPÉ & NAVEGAÇÃO ==================== -->
   <footer class="pitch-footer">
-    <div class="pitch-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></div>
+    <a id="btn-voltar-cmat-rodape" href="../index.html" class="btn-voltar-cmat">← Voltar à CMAT</a>
     <div class="pitch-nav-controles">
       <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
       <div class="pitch-dots" id="pitch-dots"></div>
@@ -1880,6 +1882,10 @@
           btnFinal.setAttribute('href', s.urlFinal);
           btnFinal.textContent = '🚀 Abrir a CMAT — ' + s.rotulo + ' →';
         }
+        var linkLogo = document.getElementById('pitch-brand-link');
+        if (linkLogo) linkLogo.setAttribute('href', s.urlFinal);
+        var btnVoltarRod = document.getElementById('btn-voltar-cmat-rodape');
+        if (btnVoltarRod) btnVoltarRod.setAttribute('href', s.urlFinal);
 
         // Slides 7 e 8: Mapa, História, Antes/Depois e Elenco detalhado
         var mapaVisual = document.getElementById('mapa-visual-container');
@@ -1957,16 +1963,22 @@
       atualizarIconeTelaCheia();
 
       var serieInicial = '7ano';
+      var serieTravada = false;
       try {
         var paramsSerie = new URLSearchParams(window.location.search || '');
         var serieUrl = paramsSerie.get('serie');
         if (serieUrl && SERIES[serieUrl]) {
           serieInicial = serieUrl;
+          serieTravada = true;
         } else {
           var salva = localStorage.getItem(CHAVE_SERIE);
           if (salva && SERIES[salva]) serieInicial = salva;
         }
       } catch (e) {}
+      if (serieTravada) {
+        if (dropWrap) dropWrap.style.display = 'none';
+        document.querySelectorAll('.capa-serie-wrap').forEach(function (el) { el.style.display = 'none'; });
+      }
       aplicarSerie(serieInicial);
 
       /* ==================== FAVORITO SIMULADO (SLIDE 7) ==================== */

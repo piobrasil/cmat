@@ -1057,8 +1057,8 @@
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item gaveta-conheca-btn">' +
-        '<span class="nav-item-top">🧭 Conheça a CMAT</span>' +
-        '<span class="nav-item-sub">Guias para Alunos e Pais (' + rotuloAno + ')</span>' +
+        '<span class="nav-item-top">Conheça a CMAT</span>' +
+        '<span class="nav-item-sub">Guias para Alunos e Pais</span>' +
       '</button>' +
       linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
@@ -1169,7 +1169,7 @@
       var fundo = byId('modal-conheca-cmat-fundo');
       var paramSerie = (serie === '7ano' || serie === '8ano' || serie === '9ano') ? ('?serie=' + serie) : '';
       var urlAlunos = base + 'apresentacoes/pitch-primeiros-passos.html' + paramSerie;
-      var urlPais = base + 'apresentacoes/pitch-pais.html';
+      var urlPais = base + 'apresentacoes/pitch-pais.html' + paramSerie;
       var urlInstalar = base + 'apresentacoes/pitch-primeiros-passos.html' + paramSerie + '#instalar-app';
 
       if (!fundo) {
@@ -1181,20 +1181,20 @@
             '<div class="conheca-topo">' +
               '<div>' +
                 '<span class="kicker">CMAT • Apresentações Oficiais</span>' +
-                '<h3 id="titulo-modal-conheca" class="card-title" style="font-size:1.2rem; margin-top:0.15rem;">Conheça a CMAT</h3>' +
+                '<h3 id="titulo-modal-conheca" class="card-title" style="font-size:1.2rem; margin-top:0.15rem;">Conheça a Central de Matemática (CMAT)</h3>' +
               '</div>' +
               '<button type="button" id="btn-fechar-conheca-x" class="btn-fechar" aria-label="Fechar">✕</button>' +
             '</div>' +
             '<p class="text-sec" style="font-size:0.86rem; margin:0 0 0.9rem;">Escolha o guia ideal para conhecer como a plataforma funciona no dia a dia:</p>' +
             '<div class="conheca-cards-grid">' +
               '<a class="conheca-card alunos" href="' + urlAlunos + '">' +
-                '<span class="conheca-card-kicker">🎒 Alunos • 18 slides</span>' +
-                '<strong class="conheca-card-tit">Primeiros Passos (' + rotuloAno + ')</strong>' +
+                '<span class="conheca-card-kicker">🎒 Alunos</span>' +
+                '<strong class="conheca-card-tit">Primeiros Passos</strong>' +
                 '<span class="conheca-card-desc">Laboratórios, campanha, perfil, chave única, tarefas, Arena <em>Kahoot!</em>, instalação do app e checklist.</span>' +
                 '<span class="conheca-card-cta">Abrir guia dos Alunos →</span>' +
               '</a>' +
               '<a class="conheca-card pais" href="' + urlPais + '">' +
-                '<span class="conheca-card-kicker">🏠 Pais e Responsáveis • 10 slides</span>' +
+                '<span class="conheca-card-kicker">🏠 Pais e Responsáveis</span>' +
                 '<strong class="conheca-card-tit">Visão para Famílias</strong>' +
                 '<span class="conheca-card-desc">Papel + digital, método de tarefas, privacidade com codinomes, como apoiar em casa e instalação rápida.</span>' +
                 '<span class="conheca-card-cta">Abrir guia dos Pais →</span>' +

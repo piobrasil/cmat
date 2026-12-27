@@ -158,13 +158,15 @@
   <!-- ==================== BARRA SUPERIOR ==================== -->
   <header class="pitch-topbar">
     <div class="pitch-brand">
-      <span class="pitch-brand-mark" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19L12 5l8 14H4z"></path>
-          <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
-        </svg>
-      </span>
-      <span>CMAT — Central de Matemática</span>
+      <a id="pitch-brand-link" href="../index.html" class="pitch-brand-link" title="Voltar à página inicial da CMAT">
+        <span class="pitch-brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19L12 5l8 14H4z"></path>
+            <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span>CMAT — Central de Matemática</span>
+      </a>
       <span class="pitch-pill-publico">Pais e Responsáveis</span>
     </div>
 
@@ -659,7 +661,7 @@
 
   <!-- ==================== RODAPÉ & NAVEGAÇÃO ==================== -->
   <footer class="pitch-footer">
-    <div class="pitch-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></div>
+    <a id="btn-voltar-cmat-rodape" href="../index.html" class="btn-voltar-cmat">← Voltar à CMAT</a>
     <div class="pitch-nav-controles">
       <button type="button" class="btn-nav" id="btn-slide-ant">← Anterior</button>
       <div class="pitch-dots" id="pitch-dots"></div>
@@ -678,6 +680,14 @@
   <script>
     (function () {
       'use strict';
+      try {
+        var sp = new URLSearchParams(window.location.search || '').get('serie');
+        var destino = sp === '7ano' ? '../7ano/index.html' : (sp === '8ano' ? '../8ano/index.html' : '../index.html');
+        var lk = document.getElementById('pitch-brand-link');
+        var bt = document.getElementById('btn-voltar-cmat-rodape');
+        if (lk) lk.href = destino;
+        if (bt) bt.href = destino;
+      } catch (e) {}
 
       /* ==================== MINI-LABORATÓRIO INTERATIVO (SLIDE 4) ==================== */
       var svgLab = document.getElementById('lab-pais-svg');
