@@ -1036,8 +1036,7 @@
 
     var html = '';
 
-    // Link rápido para a Página Inicial
-    var ativoInicio = (paginaAtual === paginaInicio) ? ' ativo' : '';
+    // Atalho fixo "Conheça a CMAT" (substitui o link redundante de Início já presente na barra superior)
     var linkVilaBrisa = (serie === '8ano')
       ? ('<a class="nav-item' + (paginaAtual === '8ano/vila-brisa.html' ? ' ativo' : '') + '" href="' + base + '8ano/vila-brisa.html">' +
           '<span class="nav-item-top">🌴 Vila Brisa • Campanha (8º Ano)</span>' +
@@ -1057,10 +1056,10 @@
 
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
-      '<a class="nav-item' + ativoInicio + '" href="' + base + paginaInicio + '">' +
-        '<span class="nav-item-top">Início • Livros e Capítulos (' + rotuloAno + ')</span>' +
-        '<span class="nav-item-sub">Visão geral dos capítulos e módulos do ' + rotuloAno + '</span>' +
-      '</a>' +
+      '<button type="button" id="btn-gaveta-conheca" class="nav-item gaveta-conheca-btn">' +
+        '<span class="nav-item-top">🧭 Conheça a CMAT</span>' +
+        '<span class="nav-item-sub">Guias para Alunos e Pais (' + rotuloAno + ')</span>' +
+      '</button>' +
       linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
         '<span class="nav-item-top">🤝 Colaboradores</span>' +
@@ -1160,6 +1159,76 @@
     });
 
     container.innerHTML = html;
+
+    function fecharModalConheca() {
+      var m = byId('modal-conheca-cmat-fundo');
+      if (m) m.classList.remove('aberto');
+    }
+
+    function abrirModalConheca() {
+      var fundo = byId('modal-conheca-cmat-fundo');
+      var paramSerie = (serie === '7ano' || serie === '8ano' || serie === '9ano') ? ('?serie=' + serie) : '';
+      var urlAlunos = base + 'apresentacoes/pitch-primeiros-passos.html' + paramSerie;
+      var urlPais = base + 'apresentacoes/pitch-pais.html';
+      var urlInstalar = base + 'apresentacoes/pitch-primeiros-passos.html' + paramSerie + '#instalar-app';
+
+      if (!fundo) {
+        fundo = document.createElement('div');
+        fundo.id = 'modal-conheca-cmat-fundo';
+        fundo.className = 'modal-fundo';
+        fundo.innerHTML =
+          '<div id="modal-conheca-cmat-caixa" class="modal-caixa conheca-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-conheca">' +
+            '<div class="conheca-topo">' +
+              '<div>' +
+                '<span class="kicker">CMAT • Apresentações Oficiais</span>' +
+                '<h3 id="titulo-modal-conheca" class="card-title" style="font-size:1.2rem; margin-top:0.15rem;">Conheça a CMAT</h3>' +
+              '</div>' +
+              '<button type="button" id="btn-fechar-conheca-x" class="btn-fechar" aria-label="Fechar">✕</button>' +
+            '</div>' +
+            '<p class="text-sec" style="font-size:0.86rem; margin:0 0 0.9rem;">Escolha o guia ideal para conhecer como a plataforma funciona no dia a dia:</p>' +
+            '<div class="conheca-cards-grid">' +
+              '<a class="conheca-card alunos" href="' + urlAlunos + '">' +
+                '<span class="conheca-card-kicker">🎒 Alunos • 18 slides</span>' +
+                '<strong class="conheca-card-tit">Primeiros Passos (' + rotuloAno + ')</strong>' +
+                '<span class="conheca-card-desc">Laboratórios, campanha, perfil, chave única, tarefas, Arena <em>Kahoot!</em>, instalação do app e checklist.</span>' +
+                '<span class="conheca-card-cta">Abrir guia dos Alunos →</span>' +
+              '</a>' +
+              '<a class="conheca-card pais" href="' + urlPais + '">' +
+                '<span class="conheca-card-kicker">🏠 Pais e Responsáveis • 10 slides</span>' +
+                '<strong class="conheca-card-tit">Visão para Famílias</strong>' +
+                '<span class="conheca-card-desc">Papel + digital, método de tarefas, privacidade com codinomes, como apoiar em casa e instalação rápida.</span>' +
+                '<span class="conheca-card-cta">Abrir guia dos Pais →</span>' +
+              '</a>' +
+            '</div>' +
+            '<div class="conheca-rodape">' +
+              '<a class="conheca-instalar-link" href="' + urlInstalar + '">📲 Como instalar a CMAT como app</a>' +
+              '<button type="button" id="btn-fechar-conheca" class="btn btn-outline btn-sm">Fechar</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(fundo);
+
+        fundo.addEventListener('click', fecharModalConheca);
+        var caixaC = byId('modal-conheca-cmat-caixa');
+        if (caixaC) caixaC.addEventListener('click', function (ev) { ev.stopPropagation(); });
+        var bx = byId('btn-fechar-conheca-x');
+        if (bx) bx.addEventListener('click', fecharModalConheca);
+        var bf = byId('btn-fechar-conheca');
+        if (bf) bf.addEventListener('click', fecharModalConheca);
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') fecharModalConheca();
+        });
+      }
+      fundo.classList.add('aberto');
+    }
+
+    var btnConhecaGav = byId('btn-gaveta-conheca');
+    if (btnConhecaGav) {
+      btnConhecaGav.addEventListener('click', function () {
+        fecharGaveta();
+        abrirModalConheca();
+      });
+    }
+
     var btnColabGav = byId('btn-gaveta-colaboradores');
     if (btnColabGav) {
       btnColabGav.addEventListener('click', function () {

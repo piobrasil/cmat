@@ -4824,6 +4824,142 @@ a.cmat-faixa-card:hover .cmat-faixa-seta {
   opacity: 0.9;
 }
 
+/* Botão & modal "Conheça a CMAT" na gaveta lateral */
+.gaveta-conheca-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+}
+
+.gaveta-conheca-btn .nav-item-top {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.gaveta-conheca-btn .nav-item-sub {
+  color: var(--blue);
+  opacity: 0.88;
+}
+
+.gaveta-conheca-btn:hover {
+  background: #dbeafe;
+  border-color: var(--blue);
+}
+
+.conheca-modal-caixa {
+  width: min(560px, 94vw);
+  text-align: left;
+}
+
+.conheca-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.conheca-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.conheca-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.conheca-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12);
+}
+
+.conheca-card.alunos {
+  border-top: 3.5px solid #2563eb;
+}
+
+.conheca-card.pais {
+  border-top: 3.5px solid #0d9488;
+}
+
+.conheca-card-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-sec);
+}
+
+.conheca-card.alunos .conheca-card-kicker { color: #2563eb; }
+.conheca-card.pais .conheca-card-kicker { color: #0f766e; }
+
+.conheca-card-tit {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.conheca-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-sec);
+  line-height: 1.42;
+  flex: 1;
+}
+
+.conheca-card-cta {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.conheca-card.pais .conheca-card-cta {
+  color: #0f766e;
+}
+
+.conheca-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.conheca-instalar-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.conheca-instalar-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .conheca-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cmat-campanha-mini.tema-7ano {
   border-left: 3.5px solid #6366f1;
 }

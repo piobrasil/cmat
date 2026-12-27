@@ -1958,8 +1958,14 @@
 
       var serieInicial = '7ano';
       try {
-        var salva = localStorage.getItem(CHAVE_SERIE);
-        if (salva && SERIES[salva]) serieInicial = salva;
+        var paramsSerie = new URLSearchParams(window.location.search || '');
+        var serieUrl = paramsSerie.get('serie');
+        if (serieUrl && SERIES[serieUrl]) {
+          serieInicial = serieUrl;
+        } else {
+          var salva = localStorage.getItem(CHAVE_SERIE);
+          if (salva && SERIES[salva]) serieInicial = salva;
+        }
       } catch (e) {}
       aplicarSerie(serieInicial);
 
