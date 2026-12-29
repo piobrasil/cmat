@@ -617,51 +617,53 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: DEMO AO VIVO — BANCADA PITAGÓRICA -->
+    <!-- SLIDE 6: DEMO AO VIVO — VARIAÇÕES E GRÁFICOS -->
     <section class="slide tema-colegas" data-tempo="1:20">
       <div class="slide-inner">
-        <span class="kicker">05 • Exemplo prático 3 de 3 — Área &amp; teorema</span>
-        <h2 class="slide-titulo">Do "decore a fórmula" para a <span class="destaque">área visível de longe</span></h2>
+        <span class="kicker">05 • Exemplo prático 3 de 3 — Variações &amp; Gráficos (9º Ano)</span>
+        <h2 class="slide-titulo">Do "decore a fórmula" para a <span class="destaque">variação visível ao vivo</span></h2>
 
         <div class="lab-box">
           <div class="lab-canvas-wrap">
-            <svg id="svg-col-pitagoras" viewBox="0 0 440 320" role="img" aria-label="Demonstração visual do Teorema de Pitágoras">
+            <svg id="svg-col-variacoes" viewBox="0 0 440 320" role="img" aria-label="Plano cartesiano interativo de Variações e Gráficos">
               <rect x="0" y="0" width="440" height="320" rx="10" fill="#ffffff" />
-              <g id="camada-col-pit"></g>
+              <g id="camada-col-var"></g>
               <text x="430" y="311" text-anchor="end" font-size="9.5" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Prof. Pedro Ivo Brasil</text>
             </svg>
           </div>
 
           <div class="lab-controles">
-            <div class="pit-kpi" id="col-pit-eq">3² + 4² = 9 + 16 = 25</div>
+            <div class="pit-kpi" id="col-var-eq">y = 1,5 · x</div>
 
-            <div class="controle-linha">
-              <label for="rng-col-pit-b"><span>Cateto b (base)</span><span id="val-col-pit-b">3 u</span></label>
-              <input type="range" id="rng-col-pit-b" min="2" max="12" step="1" value="3" />
+            <div class="preset-mini" aria-label="Tipos de variação">
+              <button type="button" class="btn-mini btn-col-var ativo" data-modo="direta">Direta</button>
+              <button type="button" class="btn-mini btn-col-var" data-modo="inversa">Inversa</button>
+              <button type="button" class="btn-mini btn-col-var" data-modo="quadratica">Quadrática</button>
+              <button type="button" class="btn-mini btn-col-var" data-modo="linear">Afim</button>
             </div>
 
             <div class="controle-linha">
-              <label for="rng-col-pit-c"><span>Cateto c (altura)</span><span id="val-col-pit-c">4 u</span></label>
-              <input type="range" id="rng-col-pit-c" min="2" max="12" step="1" value="4" />
+              <label for="rng-col-var-k"><span>Parâmetro k</span><span id="val-col-var-k">1,5</span></label>
+              <input type="range" id="rng-col-var-k" min="0.5" max="3" step="0.5" value="1.5" />
             </div>
 
-            <div class="preset-mini" aria-label="Ternos pitagóricos famosos">
-              <button type="button" class="btn-mini btn-col-pit" data-b="3" data-c="4">3–4–5</button>
-              <button type="button" class="btn-mini btn-col-pit" data-b="6" data-c="8">6–8–10</button>
-              <button type="button" class="btn-mini btn-col-pit" data-b="5" data-c="12">5–12–13</button>
-              <button type="button" class="btn-mini btn-col-pit" data-b="8" data-c="15">8–15–17</button>
+            <div class="controle-linha">
+              <label for="rng-col-var-x"><span>Ponto x</span><span id="val-col-var-x">2,0</span></label>
+              <input type="range" id="rng-col-var-x" min="1" max="5" step="0.5" value="2" />
             </div>
 
             <div class="geo-status-box">
-              <div id="col-pit-hip"></div>
-              <div id="col-pit-terno" style="margin-top:4px; font-size:0.81rem;"></div>
+              <div id="col-var-ponto"></div>
+              <div id="col-var-desc" style="margin-top:4px; font-size:0.81rem;"></div>
             </div>
+
+            <button type="button" class="btn-acao" style="align-self:flex-start; font-size:0.82rem; padding:8px 14px;" onclick="window.CMAT_PITCH.abrirLab('../9ano/livro-1/mod-11-18.html#lab')">Abrir módulo real (9º Ano) →</button>
           </div>
         </div>
       </div>
       <div class="slide-notas" hidden>
-        <p><strong>Objetivo (1:20):</strong> Mesmo colegas que não são de Matemática entendem visualmente na hora que a área dos dois quadrados menores soma a área do quadrado maior.</p>
-        <p><strong>Dica:</strong> Teste 3–4–5, depois arraste um cateto em 1 unidade para mostrar a raiz irracional aparecendo em tempo real.</p>
+        <p><strong>Objetivo (1:20):</strong> Mostrar como colegas podem alternar tipos de variação em 1 clique e destacar instantaneamente o ponto <code>(x, y)</code>, tabela e comportamento da curva no plano cartesiano.</p>
+        <p><strong>Dica:</strong> Compare <em>Direta</em> × <em>Inversa</em> × <em>Quadrática</em> e depois clique em <strong>Abrir módulo real (9º Ano)</strong> para mostrar o laboratório completo da CMAT (<code>9ano/livro-1/mod-11-18.html#lab</code>).</p>
       </div>
     </section>
 
@@ -965,6 +967,10 @@
       <button type="button" class="btn-nav" id="btn-slide-prox">Próximo →</button>
     </div>
   </footer>
+
+  <div class="lab-overlay" id="lab-overlay" aria-label="Laboratório Interativo em Página Inteira">
+    <iframe id="lab-overlay-iframe" title="Variações e Gráficos — 9º Ano"></iframe>
+  </div>
 
   <canvas id="pitch-confetti-canvas"></canvas>
 
@@ -1400,95 +1406,138 @@
       }
       atualizarControlesGeo();
 
-      /* ==================== BANCADA PITAGÓRICA (SLIDE 6) ==================== */
-      var camadaPit = document.getElementById('camada-col-pit');
-      var rngPitB = document.getElementById('rng-col-pit-b');
-      var rngPitC = document.getElementById('rng-col-pit-c');
-      var valPitB = document.getElementById('val-col-pit-b');
-      var valPitC = document.getElementById('val-col-pit-c');
-      var pitEq = document.getElementById('col-pit-eq');
-      var pitHip = document.getElementById('col-pit-hip');
-      var pitTerno = document.getElementById('col-pit-terno');
+      /* ==================== VARIAÇÕES E GRÁFICOS (SLIDE 6) ==================== */
+      var camadaVar = document.getElementById('camada-col-var');
+      var rngVarK = document.getElementById('rng-col-var-k');
+      var rngVarX = document.getElementById('rng-col-var-x');
+      var valVarK = document.getElementById('val-col-var-k');
+      var valVarX = document.getElementById('val-col-var-x');
+      var varEq = document.getElementById('col-var-eq');
+      var varPonto = document.getElementById('col-var-ponto');
+      var varDesc = document.getElementById('col-var-desc');
+      var varModo = 'direta';
 
-      function desenharPit() {
-        if (!camadaPit || !rngPitB || !rngPitC) return;
-        var b = parseInt(rngPitB.value, 10);
-        var c = parseInt(rngPitC.value, 10);
-        var b2 = b * b, c2 = c * c;
-        var a2 = b2 + c2;
-        var a = Math.sqrt(a2);
-        var inteiro = Math.abs(a - Math.round(a)) < 1e-9;
-
-        if (valPitB) valPitB.textContent = b + ' u';
-        if (valPitC) valPitC.textContent = c + ' u';
-        if (pitEq) pitEq.innerHTML = b + '<sup>2</sup> + ' + c + '<sup>2</sup> = ' + b2 + ' + ' + c2 + ' = ' + a2;
-        if (pitHip) {
-          pitHip.innerHTML = '<strong>Hipotenusa (a):</strong> ' + (inteiro
-            ? ('√' + a2 + ' = <strong style="color:#15803d;">' + Math.round(a) + ' u</strong>')
-            : ('√' + a2 + ' ≈ <strong style="color:#6d28d9;">' + a.toFixed(2).replace('.', ',') + ' u</strong>'));
-        }
-        if (pitTerno) {
-          pitTerno.textContent = inteiro
-            ? ('Terno pitagórico exato: (' + b + ', ' + c + ', ' + Math.round(a) + ').')
-            : ('Hipotenusa irracional (√' + a2 + ') — útil para discutir aproximações e raízes.');
-        }
-
-        // Escala automática garantindo que os 3 quadrados caibam com folga em 440x320
-        var soma = b + c;
-        var esc = Math.min(20, 260 / (soma + 1.5), 250 / (soma + 1.5));
-        var bw = b * esc, ch = c * esc;
-        var minX = -ch, maxX = bw + ch;
-        var minY = -(ch + bw), maxY = bw;
-        var shapeW = maxX - minX, shapeH = maxY - minY;
-        var ox = (440 - shapeW) / 2 - minX;
-        var oy = (292 - shapeH) / 2 - minY + 6;
-        var bx = ox + bw, by = oy;
-        var cx = ox, cy = oy - ch;
-
-        var h = '';
-        for (var gx = 20; gx <= 420; gx += 20) {
-          h += '<line x1="' + gx + '" y1="16" x2="' + gx + '" y2="296" stroke="#e2e8f0" stroke-width="0.8"/>';
-        }
-        for (var gy = 16; gy <= 296; gy += 20) {
-          h += '<line x1="20" y1="' + gy + '" x2="420" y2="' + gy + '" stroke="#e2e8f0" stroke-width="0.8"/>';
-        }
-
-        // Quadrado b² (embaixo)
-        h += '<rect x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bw.toFixed(1) + '" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" opacity="0.88"/>';
-        h += '<text x="' + (ox + bw / 2).toFixed(1) + '" y="' + (oy + bw / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">b²=' + b2 + '</text>';
-
-        // Quadrado c² (à esquerda)
-        h += '<rect x="' + (ox - ch).toFixed(1) + '" y="' + cy.toFixed(1) + '" width="' + ch.toFixed(1) + '" height="' + ch.toFixed(1) + '" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" opacity="0.88"/>';
-        h += '<text x="' + (ox - ch / 2).toFixed(1) + '" y="' + (cy + ch / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">c²=' + c2 + '</text>';
-
-        // Quadrado a² sobre a hipotenusa
-        var vx = bx - cx, vy = oy - cy;
-        var nx = vy, ny = -vx;
-        var p1 = cx.toFixed(1) + ',' + cy.toFixed(1);
-        var p2 = bx.toFixed(1) + ',' + by.toFixed(1);
-        var p3 = (bx + nx).toFixed(1) + ',' + (by + ny).toFixed(1);
-        var p4 = (cx + nx).toFixed(1) + ',' + (cy + ny).toFixed(1);
-        var mxA = (cx + bx + nx) / 2, myA = (cy + by + ny) / 2;
-        h += '<polygon points="' + p1 + ' ' + p2 + ' ' + p3 + ' ' + p4 + '" fill="#dcfce7" stroke="#16a34a" stroke-width="2" opacity="0.88"/>';
-        h += '<text x="' + mxA.toFixed(1) + '" y="' + (myA + 4).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">a²=' + a2 + '</text>';
-
-        // Triângulo retângulo central
-        h += '<polygon points="' + ox.toFixed(1) + ',' + oy.toFixed(1) + ' ' + bx.toFixed(1) + ',' + by.toFixed(1) + ' ' + cx.toFixed(1) + ',' + cy.toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>';
-        h += '<rect x="' + ox.toFixed(1) + '" y="' + (oy - 10).toFixed(1) + '" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.8"/>';
-
-        camadaPit.innerHTML = h;
+      function fmtPt(n) {
+        return Number(n).toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
       }
 
-      if (rngPitB) rngPitB.addEventListener('input', desenharPit);
-      if (rngPitC) rngPitC.addEventListener('input', desenharPit);
-      document.querySelectorAll('.btn-col-pit').forEach(function (btn) {
+      function calcVar(modo, k, x) {
+        if (modo === 'inversa') return (k * 4) / x;
+        if (modo === 'quadratica') return (k * 0.4) * x * x;
+        if (modo === 'linear') return k * x + 2;
+        return k * x;
+      }
+
+      function desenharVar() {
+        if (!camadaVar || !rngVarK || !rngVarX) return;
+        var k = parseFloat(rngVarK.value);
+        var xSel = parseFloat(rngVarX.value);
+        var ySel = calcVar(varModo, k, xSel);
+
+        if (valVarK) valVarK.textContent = fmtPt(k);
+        if (valVarX) valVarX.textContent = fmtPt(xSel);
+
+        var eqTxt = '';
+        var descTxt = '';
+        var cor = '#2563eb';
+        if (varModo === 'direta') {
+          eqTxt = 'y = ' + fmtPt(k) + ' · x';
+          descTxt = 'Proporcionalidade direta: razão y/x constante (= ' + fmtPt(k) + ') e reta passando pela origem.';
+          cor = '#2563eb';
+        } else if (varModo === 'inversa') {
+          var prod = k * 4;
+          eqTxt = 'y = ' + fmtPt(prod) + ' / x';
+          descTxt = 'Proporcionalidade inversa: produto x · y constante (= ' + fmtPt(prod) + ') em ramo de hipérbole.';
+          cor = '#7c3aed';
+        } else if (varModo === 'quadratica') {
+          var coef = k * 0.4;
+          eqTxt = 'y = ' + fmtPt(coef) + ' · x<sup>2</sup>';
+          descTxt = 'Variação quadrática: dobrar x multiplica y por 4 (crescimento parabólico).';
+          cor = '#059669';
+        } else {
+          eqTxt = 'y = ' + fmtPt(k) + ' · x + 2';
+          descTxt = 'Função afim: parte do valor inicial 2 e cresce à taxa constante ' + fmtPt(k) + '.';
+          cor = '#d97706';
+        }
+        if (varEq) varEq.innerHTML = eqTxt;
+        if (varPonto) varPonto.innerHTML = '<strong>Ponto destacado:</strong> P(' + fmtPt(xSel) + '; ' + fmtPt(ySel) + ')';
+        if (varDesc) varDesc.textContent = descTxt;
+
+        var x0 = 56, y0 = 266, w = 352, h = 232;
+        var xMax = 6, yMax = 12;
+        function px(x) { return x0 + (x / xMax) * w; }
+        function py(y) { return y0 - (y / yMax) * h; }
+
+        var s = '';
+        // Malha quadriculada fina
+        for (var gx = 0; gx <= xMax; gx++) {
+          var cx = px(gx).toFixed(1);
+          s += '<line x1="' + cx + '" y1="' + (y0 - h) + '" x2="' + cx + '" y2="' + y0 + '" stroke="#e2e8f0" stroke-width="1"/>';
+          if (gx > 0) {
+            s += '<line x1="' + cx + '" y1="' + (y0 - 4) + '" x2="' + cx + '" y2="' + (y0 + 4) + '" stroke="#475569" stroke-width="1.4"/>';
+            s += '<text x="' + cx + '" y="' + (y0 + 17) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">' + gx + '</text>';
+          }
+        }
+        for (var gy = 0; gy <= yMax; gy += 2) {
+          var cy = py(gy).toFixed(1);
+          s += '<line x1="' + x0 + '" y1="' + cy + '" x2="' + (x0 + w) + '" y2="' + cy + '" stroke="#e2e8f0" stroke-width="1"/>';
+          if (gy > 0) {
+            s += '<line x1="' + (x0 - 4) + '" y1="' + cy + '" x2="' + (x0 + 4) + '" y2="' + cy + '" stroke="#475569" stroke-width="1.4"/>';
+            s += '<text x="' + (x0 - 9) + '" y="' + (py(gy) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#475569">' + gy + '</text>';
+          }
+        }
+        // Eixos com setas
+        s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w + 10) + '" y2="' + y0 + '" stroke="#0f172a" stroke-width="2.2"/>';
+        s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 - h - 10) + '" stroke="#0f172a" stroke-width="2.2"/>';
+        s += '<polygon points="' + (x0 + w + 14) + ',' + y0 + ' ' + (x0 + w + 5) + ',' + (y0 - 4.5) + ' ' + (x0 + w + 5) + ',' + (y0 + 4.5) + '" fill="#0f172a"/>';
+        s += '<polygon points="' + x0 + ',' + (y0 - h - 14) + ' ' + (x0 - 4.5) + ',' + (y0 - h - 5) + ' ' + (x0 + 4.5) + ',' + (y0 - h - 5) + '" fill="#0f172a"/>';
+        s += '<text x="' + (x0 + w + 14) + '" y="' + (y0 + 16) + '" text-anchor="end" font-size="11" font-weight="800" fill="#0f172a">x</text>';
+        s += '<text x="' + (x0 - 12) + '" y="' + (y0 - h - 8) + '" text-anchor="end" font-size="11" font-weight="800" fill="#0f172a">y</text>';
+
+        // Curva da variação
+        var d = '';
+        var xIni = varModo === 'inversa' ? 0.3 : 0;
+        var desenhando = false;
+        for (var i = 0; i <= 120; i++) {
+          var xv = xIni + (i / 120) * (xMax - xIni);
+          var yv = calcVar(varModo, k, xv);
+          if (yv >= 0 && yv <= yMax) {
+            d += (desenhando ? 'L' : 'M') + px(xv).toFixed(1) + ',' + py(yv).toFixed(1) + ' ';
+            desenhando = true;
+          } else {
+            desenhando = false;
+          }
+        }
+        if (d) {
+          s += '<path d="' + d.trim() + '" fill="none" stroke="' + cor + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+        }
+
+        // Ponto selecionado com linhas guia tracejadas
+        if (ySel >= 0 && ySel <= yMax) {
+          var spx = px(xSel).toFixed(1);
+          var spy = py(ySel).toFixed(1);
+          s += '<line x1="' + spx + '" y1="' + y0 + '" x2="' + spx + '" y2="' + spy + '" stroke="' + cor + '" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.8"/>';
+          s += '<line x1="' + x0 + '" y1="' + spy + '" x2="' + spx + '" y2="' + spy + '" stroke="' + cor + '" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.8"/>';
+          s += '<circle cx="' + spx + '" cy="' + spy + '" r="6" fill="' + cor + '" stroke="#ffffff" stroke-width="2"/>';
+          var lblY = parseFloat(spy) > (y0 - h + 24) ? (parseFloat(spy) - 12).toFixed(1) : (parseFloat(spy) + 18).toFixed(1);
+          s += '<text x="' + (Math.min(x0 + w - 34, parseFloat(spx) + 8)).toFixed(1) + '" y="' + lblY + '" font-size="11" font-weight="800" fill="' + cor + '">(' + fmtPt(xSel) + '; ' + fmtPt(ySel) + ')</text>';
+        }
+
+        camadaVar.innerHTML = s;
+      }
+
+      if (rngVarK) rngVarK.addEventListener('input', desenharVar);
+      if (rngVarX) rngVarX.addEventListener('input', desenharVar);
+      document.querySelectorAll('.btn-col-var').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          if (rngPitB) rngPitB.value = btn.getAttribute('data-b');
-          if (rngPitC) rngPitC.value = btn.getAttribute('data-c');
-          desenharPit();
+          varModo = btn.getAttribute('data-modo') || 'direta';
+          document.querySelectorAll('.btn-col-var').forEach(function (b) {
+            b.classList.toggle('ativo', b === btn);
+          });
+          desenharVar();
         });
       });
-      desenharPit();
+      desenharVar();
     })();
   </script>
 </body>
