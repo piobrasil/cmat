@@ -118,6 +118,31 @@ body.slide-dark .pitch-topbar {
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
 }
 
+.cmat-wordmark-pitch {
+  display: block;
+  height: 20px;
+  width: auto;
+  flex-shrink: 0;
+  --wm-ink: #0f172a;
+  --wm-acc: #2563eb;
+}
+
+body.slide-dark .cmat-wordmark-pitch {
+  --wm-ink: #f8fafc;
+  --wm-acc: #22d3ee;
+}
+
+.pitch-brand-sub {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text-sec);
+  letter-spacing: -0.01em;
+}
+
+body.slide-dark .pitch-brand-sub {
+  color: #cbd5e1;
+}
+
 .pitch-pill-publico {
   font-size: 0.74rem;
   font-weight: 700;
