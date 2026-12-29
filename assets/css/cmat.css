@@ -1636,7 +1636,8 @@ footer strong {
     margin-right: 0.25rem;
     flex-shrink: 0;
   }
-  .btn-ranking-topo {
+  .btn-ranking-topo,
+  .btn-lupa-topo {
     margin-right: 0.25rem;
     width: 34px;
     height: 34px;
@@ -3443,7 +3444,8 @@ body.modo-slides-sintese .barra-slides-sintese {
    PERFIL GLOBAL NA BARRA SUPERIOR & PASSAPORTE DE CONQUISTAS
    ========================================================================= */
 body.modo-projetor .btn-perfil-topo,
-body.modo-projetor .btn-ranking-topo {
+body.modo-projetor .btn-ranking-topo,
+body.modo-projetor .btn-lupa-topo {
   display: none !important;
 }
 
@@ -5201,6 +5203,57 @@ a.cmat-faixa-card:hover .cmat-faixa-seta {
   opacity: 0.9;
 }
 
+/* Destaque de "Meu Plano de Estudos" na gaveta (cor oficial de cada série) */
+.gaveta-plano-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+}
+.gaveta-plano-btn .nav-item-top {
+  color: var(--blue);
+  font-weight: 800;
+}
+.gaveta-plano-btn .nav-item-sub {
+  color: var(--blue);
+  opacity: 0.88;
+}
+.gaveta-plano-btn:hover {
+  background: #dbeafe;
+  border-color: var(--blue);
+}
+
+body[data-serie="8ano"] .gaveta-plano-btn {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #059669;
+}
+body[data-serie="8ano"] .gaveta-plano-btn .nav-item-top,
+body[data-serie="8ano"] .gaveta-plano-btn .nav-item-sub {
+  color: #059669;
+}
+body[data-serie="8ano"] .gaveta-plano-btn:hover {
+  background: #d1fae5;
+  border-color: #059669;
+}
+
+body[data-serie="7ano"] .gaveta-plano-btn {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #7c3aed;
+}
+body[data-serie="7ano"] .gaveta-plano-btn .nav-item-top,
+body[data-serie="7ano"] .gaveta-plano-btn .nav-item-sub {
+  color: #7c3aed;
+}
+body[data-serie="7ano"] .gaveta-plano-btn:hover {
+  background: #ede9fe;
+  border-color: #7c3aed;
+}
+
 /* Botão & modal "Conheça a CMAT" na gaveta lateral */
 .gaveta-conheca-btn {
   width: 100%;
@@ -5537,6 +5590,36 @@ body.modo-projetor .cmat-faixa-inicio {
   background-color: #fef3c7;
   box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
   transform: translateY(-1px);
+}
+
+.btn-lupa-topo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: #f8fafc;
+  color: var(--serie-cor, #2563eb);
+  cursor: pointer;
+  margin-right: 0.55rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-lupa-topo:hover {
+  border-color: var(--serie-cor, #2563eb);
+  background-color: #eff6ff;
+  transform: translateY(-1px);
+}
+
+body[data-serie="8ano"] .btn-lupa-topo:hover {
+  background-color: #ecfdf5;
+}
+
+body[data-serie="7ano"] .btn-lupa-topo:hover {
+  background-color: #f5f3ff;
 }
 
 .ranking-serie-modal-caixa {

@@ -1155,18 +1155,18 @@
       '</div>';
 
     var linkRotaRecomendada =
-      '<a class="nav-item' + (paginaAtual === 'rota-recomendada.html' ? ' ativo' : '') + '" href="' + base + 'rota-recomendada.html?serie=' + serie + '">' +
+      '<a class="nav-item gaveta-plano-btn' + (paginaAtual === 'rota-recomendada.html' ? ' ativo' : '') + '" href="' + base + 'rota-recomendada.html?serie=' + serie + '">' +
         '<span class="nav-item-top cmat-caderno-btn-gaveta"><span class="gaveta-linha-ico">' + ICO_PLANO + '<span>Meu Plano de Estudos</span></span><span id="cmat-caderno-badge" class="cmat-caderno-badge" style="display:none;" title="Questões pendentes no Caderno de Erros">0</span></span>' +
         '<span class="nav-item-sub">Revisões, Caderno de Erros e FAQ</span>' +
       '</a>';
 
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
-      '<button type="button" id="btn-gaveta-conheca" class="nav-item gaveta-conheca-btn">' +
+      linkRotaRecomendada +
+      '<button type="button" id="btn-gaveta-conheca" class="nav-item">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_CONHECA + '<span>Conheça a CMAT</span></span>' +
         '<span class="nav-item-sub">Guias para Alunos e Pais</span>' +
       '</button>' +
-      linkRotaRecomendada +
       blocoCentralProfHtml +
       linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
@@ -2829,6 +2829,34 @@
     var btnFecharInd = byId('btn-fechar-indice');
     var gavetaFundo = byId('gaveta-fundo');
     var btnProj = byId('btn-projetor');
+
+    // Botão fixo de lupa na barra superior (entre Ranking e Tela Cheia)
+    var topbar = document.querySelector('.topbar');
+    if (topbar && !byId('btn-lupa-topo')) {
+      var btnLupa = document.createElement('button');
+      btnLupa.id = 'btn-lupa-topo';
+      btnLupa.type = 'button';
+      btnLupa.className = 'btn-lupa-topo';
+      btnLupa.title = 'Buscar módulo, tema ou dúvida';
+      btnLupa.setAttribute('aria-label', 'Buscar módulo, tema ou dúvida');
+      btnLupa.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+      btnLupa.addEventListener('click', function () {
+        abrirGaveta();
+        var focar = function () {
+          var inp = byId('gaveta-busca');
+          if (inp) {
+            try { inp.focus(); inp.select(); } catch (e) {}
+          }
+        };
+        focar();
+        setTimeout(focar, 60);
+      });
+      if (btnProj && btnProj.parentNode === topbar) {
+        topbar.insertBefore(btnLupa, btnProj);
+      } else {
+        topbar.appendChild(btnLupa);
+      }
+    }
 
     if (btnAbrirInd) {
       btnAbrirInd.setAttribute('aria-expanded', 'false');

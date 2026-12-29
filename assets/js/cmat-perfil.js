@@ -2165,9 +2165,10 @@
       btnRank.addEventListener('click', abrirModalRankingSerie);
     }
 
-    if (btnProj && btnProj.parentNode === topbar) {
-      topbar.insertBefore(btn, btnProj);
-      if (btnRank) topbar.insertBefore(btnRank, btnProj);
+    var refAntes = document.getElementById('btn-lupa-topo') || btnProj;
+    if (refAntes && refAntes.parentNode === topbar) {
+      topbar.insertBefore(btn, refAntes);
+      if (btnRank) topbar.insertBefore(btnRank, refAntes);
     } else {
       topbar.appendChild(btn);
       if (btnRank) topbar.appendChild(btnRank);
