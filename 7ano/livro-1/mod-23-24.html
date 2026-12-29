@@ -7,6 +7,7 @@
   <title>CMAT — Máximo Divisor Comum (MDC) (Livro 1 • O ser humano e o mundo • Matemática • Módulos 23 e 24)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
   <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-arena.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
@@ -72,6 +73,25 @@
       <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
       <section class="tab-panel ativo" data-panel="sintese">
         <div style="display:flex; flex-direction:column; gap:1rem;">
+          <!-- SLIDE 1 EXCLUSIVO: REVISÃO DA AULA PASSADA -->
+          <div class="card card-revisao-inicial" id="slide-revisao-inicial">
+            <div class="revisao-topo-row">
+              <div style="min-width:220px; flex:1;">
+                <span class="kicker" style="color:#1D4ED8;">Revisão • Módulos 21 e 22</span>
+                <h2 class="card-title" style="margin-bottom:0;">Mínimo Múltiplo Comum (MMC)</h2>
+              </div>
+              <div class="cmat-arena-slot cmat-arena-slot-inline" data-arena-slot data-arena-compact="1" data-arena-modulo="7ef-l01-mod-23-24" data-arena-modo="abertura"></div>
+            </div>
+            <div class="revisao-mapa-wrap">
+              <svg viewBox="0 0 860 278" width="860" height="278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa mental de revisão sobre Mínimo Múltiplo Comum (MMC)"><rect x="0" y="0" width="860" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/><g fill="none" stroke-width="2.8" stroke-linecap="round"><path d="M 332 122 C 304 122, 304 72, 278 72" stroke="#2563eb" opacity="0.85"/><path d="M 528 122 C 556 122, 556 72, 582 72" stroke="#7c3aed" opacity="0.85"/><path d="M 332 156 C 304 156, 304 202, 278 202" stroke="#059669" opacity="0.85"/><path d="M 528 156 C 556 156, 556 202, 582 202" stroke="#ea580c" opacity="0.85"/></g><rect x="24" y="26" width="254" height="92" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><rect x="24" y="26" width="254" height="28" rx="10" fill="#eff6ff"/><rect x="24" y="44" width="254" height="10" fill="#eff6ff"/><text x="38" y="45" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#1e40af">1. Ideia central</text><text x="38" y="78" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.8" font-weight="600" fill="#1e293b">Menor múltiplo comum positivo.</text><text x="38" y="99" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="500" fill="#475569">Exclui o zero (múltiplo de todos).</text><rect x="582" y="26" width="254" height="92" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/><rect x="582" y="26" width="254" height="28" rx="10" fill="#f5f3ff"/><rect x="582" y="44" width="254" height="10" fill="#f5f3ff"/><text x="596" y="45" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#5b21b6">2. Como calcular</text><text x="596" y="78" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.8" font-weight="600" fill="#1e293b">Decomposição simultânea em primos.</text><text x="596" y="99" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="500" fill="#475569">Multiplica TODOS os fatores à direita.</text><rect x="24" y="156" width="254" height="92" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/><rect x="24" y="156" width="254" height="28" rx="10" fill="#ecfdf5"/><rect x="24" y="174" width="254" height="10" fill="#ecfdf5"/><text x="38" y="175" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#065f46">3. Atalhos úteis</text><text x="38" y="208" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.8" font-weight="600" fill="#1e293b">b múltiplo de a → MMC(a, b) = b.</text><text x="38" y="229" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="500" fill="#475569">Primos entre si → MMC(a, b) = a · b.</text><rect x="582" y="156" width="254" height="92" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/><rect x="582" y="156" width="254" height="28" rx="10" fill="#fff7ed"/><rect x="582" y="174" width="254" height="10" fill="#fff7ed"/><text x="596" y="175" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="800" fill="#9a3412">4. Onde aparece</text><text x="596" y="208" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.8" font-weight="600" fill="#1e293b">Ciclos periódicos e encontros.</text><text x="596" y="229" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="500" fill="#475569">“Quando voltarão a coincidir?”</text><rect x="330" y="96" width="200" height="86" rx="16" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/><rect x="338" y="104" width="184" height="70" rx="11" fill="none" stroke="#dbeafe" stroke-width="1.2" opacity="0.55"/><text x="430" y="131" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="900" fill="#ffffff">MMC</text><text x="430" y="153" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="#dbeafe">Mód. 21 e 22</text><text x="846" y="268" text-anchor="end" font-family="-apple-system,Segoe UI,sans-serif" font-size="9.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text></svg>
+            </div>
+            <div class="revisao-pontos-grid">
+              <div class="revisao-ponto"><strong>Regra prática:</strong> na fatoração em primos, o MMC junta <em>todos</em> os fatores com os <strong>maiores</strong> expoentes.</div>
+              <div class="revisao-ponto"><strong>Casos rápidos:</strong> <code>MMC(6, 24) = 24</code> (um é múltiplo do outro) e <code>MMC(7, 9) = 63</code> (primos entre si).</div>
+              <div class="revisao-ponto"><strong>Ponte para hoje:</strong> enquanto o MMC olha para múltiplos comuns, o <strong>MDC</strong> busca o maior <em>divisor</em> comum.</div>
+            </div>
+          </div>
+
           <div class="grid-2">
             <div class="card">
               <span class="kicker">Definição de MDC</span>
@@ -174,6 +194,7 @@
             <h2 class="card-title">Exercícios de Aplicação</h2>
             <p class="text-sec" style="margin-bottom:0.85rem;">Resolva diretamente no livro físico acompanhando a projeção na CMAT durante a prática guiada em sala:</p>
             <div class="formula-box" style="margin:0;"><strong style="font-size:0.94rem;">Livro 1 • O ser humano e o mundo • Matemática • Módulos 23 e 24 — Exercícios de Aplicação</strong></div>
+            <div class="cmat-arena-slot" style="margin-top:0.95rem;" data-arena-slot data-arena-modulo="7ef-l01-mod-23-24" data-arena-modo="fechamento"></div>
           </div>
 
           <div class="card" style="border-color:var(--green-border); display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
@@ -222,5 +243,8 @@
   <script src="../../assets/js/labs/lab-7ano-mmc-mdc.js"></script>
   <script src="../../dados/resultados-endpoints.js"></script>
   <script src="../../assets/js/cmat-resultados.js"></script>
+  <script src="../../assets/js/cmat-qrcode.js"></script>
+  <script src="../../dados/arena-l1-cap5-geo.js"></script>
+  <script src="../../assets/js/cmat-arena.js"></script>
 </body>
 </html>
