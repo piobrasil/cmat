@@ -1530,8 +1530,8 @@
       var compacto = slot.getAttribute('data-arena-compact') === '1';
       if (compacto) {
         slot.innerHTML =
-          '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '" style="padding:0.65rem 1.25rem;font-size:0.94rem;">' +
-            (ehAb ? '🔒 ⚡ Iniciar Revisão (5q)' : '🔒 🏆 Iniciar Revisão da Aula') +
+          '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '" style="padding:0.72rem 1.35rem;font-size:0.98rem;">' +
+            (ehAb ? '🔒 ⚡ Iniciar Revisão' : '🔒 🏆 Iniciar Revisão da Aula') +
           '</button>';
       } else {
         slot.innerHTML =
