@@ -7,12 +7,14 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v5';
+var CACHE_NOME = 'cmat-pwa-v6';
 var PRECACHE = [
   './',
   './index.html',
   './404.html',
   './painel-professor.html',
+  './guia-professor.html',
+  './rota-recomendada.html',
   './arena.html',
   './manifest.webmanifest',
   './favicon.svg',
@@ -20,6 +22,7 @@ var PRECACHE = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
+  './assets/img/cmat-wordmark-1b.svg',
   './assets/css/cmat.css',
   './assets/css/cmat-jogos.css',
   './assets/css/cmat-mapa.css',
@@ -37,6 +40,7 @@ var PRECACHE = [
   './assets/js/cmat-jogo-saiba-mais.js',
   './assets/js/cmat-resultados.js',
   './dados/resultados-endpoints.js',
+  './dados/habilidades-cmat.js',
   './dados/arena/k-indice.js'
 ];
 
