@@ -493,6 +493,28 @@
     });
     document.addEventListener('fullscreenchange', atualizarBotaoFs);
     document.addEventListener('webkitfullscreenchange', atualizarBotaoFs);
+    document.addEventListener('keydown', function (ev) {
+      if (!host.overlay || !host.overlay.classList.contains('aberto')) return;
+      var k = ev.key;
+      var avanca = (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'ArrowRight');
+      if (!avanca) return;
+      var parabens = document.getElementById('ar-parabens-ov');
+      if (parabens) {
+        ev.preventDefault();
+        removerParabens();
+        return;
+      }
+      var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
+
+      if (host.fase === 'revelado') {
+        var btnNextCel = host.stage.querySelector('#ar-btn-next-q');
+        if (btnNextCel) { ev.preventDefault(); btnNextCel.click(); }
+      } else if (host.fase === 'mao' && host.reveladoMao[host.qIdx]) {
+        var btnNextMao = host.stage.querySelector('#ar-mao-next');
+        if (btnNextMao) { ev.preventDefault(); btnNextMao.click(); }
+      }
+    });
   }
 
   function atualizarTopbar() {
@@ -599,7 +621,7 @@
         '<input id="ar-inp-senha" type="password" autocomplete="off" placeholder="Senha do professor" style="padding:0.75rem 0.9rem;border-radius:10px;border:1.5px solid #475569;background:#1E293B;color:#FFFFFF;font-size:1rem;" required />' +
         '<div id="ar-erro-senha" style="display:none;color:#FCA5A5;font-size:0.85rem;font-weight:700;"></div>' +
         '<div style="display:flex;justify-content:flex-end;gap:0.6rem;">' +
-          '<button type="button" class="arena-btn-ghost" id="ar-cancel-senha">Cancelar</button>' +
+          '<button type="button" class="cmat-arena-btn-ghost" id="ar-cancel-senha">Cancelar</button>' +
           '<button type="submit" class="cmat-arena-btn-blue">Desbloquear →</button>' +
         '</div>' +
       '</form>';
@@ -629,11 +651,25 @@
   function renderConfigModalidade() {
     host.fase = 'config';
     atualizarTopbar();
-    var qPadrao = host.modo === 'abertura' ? 5 : 8;
+    var poolPadrao = (host.modo === 'abertura' ? host.dadosMod.abertura : host.dadosMod.fechamento) || [];
+    var opcoesQtd = Array.isArray(host.dadosMod.opcoesQtd) && host.dadosMod.opcoesQtd.length
+      ? host.dadosMod.opcoesQtd
+      : null;
+    var qPadrao = opcoesQtd ? opcoesQtd[opcoesQtd.length - 1] : (host.modo === 'abertura' ? 5 : 8);
     var qExp = host.modo === 'abertura' ? 8 : 12;
-    var subInfo = host.modo === 'abertura'
-      ? 'Revisão rápida de ' + esc(host.dadosMod.moduloAnterior || 'aula passada') + ' + resgate conceitual • foco em % e quem gabaritar.'
-      : 'Questões baseadas nos Exercícios de Aplicação • celebração coletiva + pódio de corpo inteiro.';
+    if (opcoesQtd && opcoesQtd.indexOf(host.qtd) === -1) host.qtd = qPadrao;
+    var subInfo = host.dadosMod.subtituloConfig
+      ? esc(host.dadosMod.subtituloConfig)
+      : (host.modo === 'abertura'
+        ? 'Revisão rápida de ' + esc(host.dadosMod.moduloAnterior || 'aula passada') + ' + resgate conceitual • foco em % e quem gabaritar.'
+        : 'Questões baseadas nos Exercícios de Aplicação • celebração coletiva + pódio de corpo inteiro.');
+    var botoesQtdHtml = opcoesQtd
+      ? opcoesQtd.map(function (n, idx) {
+          var lbl = idx === opcoesQtd.length - 1 ? (n + ' questões (completa)') : (n + ' questões (rápida)');
+          return '<button type="button" class="arena-qty-pill' + (host.qtd === n ? ' ativo' : '') + '" data-qtd="' + n + '">' + lbl + '</button>';
+        }).join('')
+      : ('<button type="button" class="arena-qty-pill' + (host.qtd === qPadrao ? ' ativo' : '') + '" data-qtd="' + qPadrao + '">' + qPadrao + ' questões (padrão)</button>' +
+         '<button type="button" class="arena-qty-pill' + (host.qtd === qExp ? ' ativo' : '') + '" data-qtd="' + qExp + '">' + qExp + ' questões (expandido)</button>');
 
     host.stage.innerHTML =
       '<div class="arena-panel-card">' +
@@ -660,10 +696,7 @@
 
         '<details class="arena-details-expand">' +
           '<summary>Aula dupla / Revisão (ajustar quantidade — padrão: ' + qPadrao + ' questões)</summary>' +
-          '<div class="arena-qty-row">' +
-            '<button type="button" class="arena-qty-pill' + (host.qtd === qPadrao ? ' ativo' : '') + '" data-qtd="' + qPadrao + '">' + qPadrao + ' questões (padrão)</button>' +
-            '<button type="button" class="arena-qty-pill' + (host.qtd === qExp ? ' ativo' : '') + '" data-qtd="' + qExp + '">' + qExp + ' questões (expandido)</button>' +
-          '</div>' +
+          '<div class="arena-qty-row">' + botoesQtdHtml + '</div>' +
           '<div style="font-size:0.78rem;color:#64748B;margin-top:0.5rem;">Tempo após 5 s de leitura: 30 s / 60 s / 90 s (sempre com botão <strong>+30 s</strong> disponível).</div>' +
         '</details>' +
 
@@ -1095,7 +1128,7 @@
             '</div>'
           : '') +
         '<div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;margin-top:0.5rem;">' +
-          '<button type="button" class="arena-btn-ghost" id="ar-pod-skip">Pular animação →</button>' +
+          '<button type="button" class="cmat-arena-btn-ghost" id="ar-pod-skip">Pular animação →</button>' +
           '<button type="button" class="cmat-arena-btn-sec" id="ar-pod-erradas">Rever mais erradas</button>' +
           '<button type="button" class="cmat-arena-btn-sec" id="ar-pod-csv">Exportar CSV</button>' +
           '<button type="button" class="cmat-arena-btn-blue" id="ar-pod-fechar">Concluir</button>' +
@@ -1485,19 +1518,27 @@
       if (!dados) return;
       slot.setAttribute('data-arena-pronto', '1');
       var ehAb = modo === 'abertura';
-      slot.innerHTML =
-        '<div class="cmat-arena-launch-bar' + (ehAb ? ' abertura' : '') + '">' +
-          '<div class="cmat-arena-launch-info">' +
-            '<span class="cmat-arena-launch-kicker">' + (ehAb ? 'Slide Inicial Extra • Revisão Rápida' : 'Revisão da Aula • Pós Ex.’s de Aplicação') + '</span>' +
-            '<strong class="cmat-arena-launch-title">' + (ehAb ? 'Quiz da Aula Passada (' + esc(dados.moduloAnterior || 'Revisão') + ')' : 'Quiz de Revisão da Aula') + '</strong>' +
-            '<span class="cmat-arena-launch-sub">' +
-              (ehAb ? '5 questões rápidas (ou 8 no modo expandido) • Celular ou Mão levantada • Sem perder tempo de aula.' : '8 questões baseadas nos Exercícios de Aplicação (ou 12 no modo expandido) • Celular ou Mão levantada.') +
-            '</span>' +
-          '</div>' +
-          '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '">' +
-            (ehAb ? '🔒 ⚡ Iniciar Revisão' : '🔒 🏆 Iniciar Revisão da Aula') +
-          '</button>' +
-        '</div>';
+      var compacto = slot.getAttribute('data-arena-compact') === '1';
+      if (compacto) {
+        slot.innerHTML =
+          '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '" style="padding:0.65rem 1.25rem;font-size:0.94rem;">' +
+            (ehAb ? '🔒 ⚡ Iniciar Revisão (5q)' : '🔒 🏆 Iniciar Revisão da Aula') +
+          '</button>';
+      } else {
+        slot.innerHTML =
+          '<div class="cmat-arena-launch-bar' + (ehAb ? ' abertura' : '') + '">' +
+            '<div class="cmat-arena-launch-info">' +
+              '<span class="cmat-arena-launch-kicker">' + (ehAb ? 'Slide Inicial Extra • Revisão Rápida' : 'Revisão da Aula • Pós Ex.’s de Aplicação') + '</span>' +
+              '<strong class="cmat-arena-launch-title">' + (ehAb ? 'Quiz da Aula Passada (' + esc(dados.moduloAnterior || 'Revisão') + ')' : 'Quiz de Revisão da Aula') + '</strong>' +
+              '<span class="cmat-arena-launch-sub">' +
+                (ehAb ? '5 questões rápidas (ou 8 no modo expandido) • Celular ou Mão levantada • Sem perder tempo de aula.' : '8 questões baseadas nos Exercícios de Aplicação (ou 12 no modo expandido) • Celular ou Mão levantada.') +
+              '</span>' +
+            '</div>' +
+            '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '">' +
+              (ehAb ? '🔒 ⚡ Iniciar Revisão' : '🔒 🏆 Iniciar Revisão da Aula') +
+            '</button>' +
+          '</div>';
+      }
       slot.querySelector('[data-arena-abrir]').addEventListener('click', function () {
         abrirModalSenha(modId, modo);
       });
@@ -1507,8 +1548,38 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montarSlots);
   else montarSlots();
 
+  function abrirComBanco(moduloId, modo, bancoObj, senhaPreAut) {
+    if (!bancoObj) return;
+    window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
+    window.CMAT_ARENA_BANCO[moduloId] = bancoObj;
+    if (!senhaPreAut) {
+      abrirModalSenha(moduloId, modo || 'fechamento');
+      return;
+    }
+    host.moduloId = moduloId;
+    host.dadosMod = bancoObj;
+    host.modo = modo === 'abertura' ? 'abertura' : 'fechamento';
+    host.qtd = (Array.isArray(bancoObj.opcoesQtd) && bancoObj.opcoesQtd.length)
+      ? bancoObj.opcoesQtd[bancoObj.opcoesQtd.length - 1]
+      : ((bancoObj.fechamento || []).length || 10);
+    host.senhaProf = senhaPreAut;
+    host.votosMao = {};
+    host.reveladoMao = {};
+    host.podiumSkip = false;
+    limparTimers();
+    pararTrilha();
+    pararConfetes();
+    removerParabens();
+    garantirOverlay();
+    host.overlay.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+    atualizarTopbar();
+    renderConfigModalidade();
+  }
+
   window.CMAT_ARENA = {
     abrir: abrirModalSenha,
+    abrirComBanco: abrirComBanco,
     montarSlots: montarSlots
   };
 })();
