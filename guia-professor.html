@@ -115,7 +115,7 @@
       <div class="guia-atalhos no-print">
         <a id="guia-btn-painel" class="btn btn-blue btn-sm" href="painel-professor.html">Abrir Painel do Professor →</a>
         <a id="guia-btn-pass" class="btn btn-outline btn-sm" href="painel-professor.html?aba=passaportes">Passaportes &amp; Impressão</a>
-        <button type="button" id="btn-imprimir-guia" class="btn btn-outline btn-sm">🖨 Imprimir este Guia (PDF)</button>
+        <button type="button" id="btn-imprimir-guia" class="btn btn-outline btn-sm"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Imprimir este Guia (PDF)</span></span></button>
       </div>
 
       <nav class="guia-toc" aria-label="Sumário do guia">
@@ -136,11 +136,11 @@
 
       <div class="guia-grid-2">
         <div class="guia-box ok">
-          <strong>🌐 Planilha Pública (<code>Passaportes</code>)</strong>
+          <strong>Planilha Pública (<code>Passaportes</code>)</strong>
           <p>Guarda somente <code>Chave | Codinome | Turma | Avatar | Cor | Estrelas | AtualizadoEm | DadosJSON | Papel | Status</code>. <strong>Zero nome real, e-mail ou RA.</strong> Protegida por whitelist: chaves não emitidas são rejeitadas automaticamente.</p>
         </div>
         <div class="guia-box exemplo">
-          <strong>🔐 Planilha Privada De-Para</strong>
+          <strong>Planilha Privada De-Para</strong>
           <p>Arquivo separado no seu Google Drive com <code>Chave | Nome | Turma | Status | Observacoes</code>. O Apps Script dela roda com <strong>Quem tem acesso: Somente eu</strong> (login Google oficial). Nenhum aluno consegue acessar.</p>
         </div>
       </div>
@@ -168,28 +168,28 @@
       <ol>
         <li>Abra <strong>Central do Professor → Passaportes &amp; Impressão</strong>.</li>
         <li>Cole a lista oficial no formato <code>Nome completo;Turma</code> (aceita <code>7º 1</code>, <code>7º1</code>, <code>8°2</code>, <code>9º1</code>, com <code>;</code>, <code>,</code> ou Tab — pode até misturar).</li>
-        <li>Clique em <strong>⚙️ Gerar chaves únicas</strong>. Confira se não apareceu nenhum alerta <code>⚠</code> de turma inválida.</li>
+        <li>Clique em <strong>Gerar chaves únicas</strong>. Confira se não apareceu nenhum alerta de turma inválida.</li>
         <li>Clique em <strong>⬇ Baixar CSV De-Para (Privado)</strong> e importe na sua planilha <code>CMAT 2027 — De-Para PRIVADO</code> (no Google Drive, <em>Arquivo → Importar</em>).</li>
-        <li>Clique em <strong>☁ Enviar só chaves p/ nuvem</strong> — <em>apenas os pares Chave + Turma saem do seu navegador; zero nomes vão para a planilha pública!</em></li>
-        <li>Clique em <strong>🖨 Imprimir Cartões A4</strong>, recorte e entregue na 1ª aula para colarem na capa da apostila/caderno.</li>
+        <li>Clique em <strong>Enviar só chaves p/ nuvem</strong> — <em>apenas os pares Chave + Turma saem do seu navegador; zero nomes vão para a planilha pública!</em></li>
+        <li>Clique em <strong>Imprimir Cartões A4</strong>, recorte e entregue na 1ª aula para colarem na capa da apostila/caderno.</li>
       </ol>
 
       <h3>B. Rotina semanal de 5 minutos antes da aula</h3>
       <ol>
         <li>Entre em <strong>Turma &amp; Semáforo</strong> e selecione a turma específica (ex.: <code>8º 1</code>). A tabela de <em>Atividades com menor acerto</em> agora filtra <strong>só essa turma</strong>.</li>
-        <li>Se quiser ver os nomes reais, clique em <strong>📂 Carregar CSV De-Para</strong> (instantâneo e 100% local) ou <strong>☁ Online (Somente eu)</strong>.</li>
+        <li>Se quiser ver os nomes reais, clique em <strong>Carregar CSV De-Para</strong> (instantâneo e 100% local) ou <strong>Online (Somente eu)</strong>.</li>
         <li>Olhe primeiro o <strong>Semáforo Pedagógico</strong> e depois as <strong>3 piores atividades pela 1ª tentativa</strong>.</li>
       </ol>
 
       <div class="guia-box exemplo">
-        <strong>💡 Exemplo real de planejamento (5 min antes de entrar no 8º 1)</strong>
+        <strong>Exemplo real de planejamento (5 min antes de entrar no 8º 1)</strong>
         <p>Você abre <code>8º 1</code> e nota: <code>lab-8ano-potenciacao</code> está com <strong>41% na 1ª tentativa</strong> e <strong>82% na última</strong>, e 5 alunos aparecem no balde vermelho (<code>tentativas ≥ 4</code>). Diagnóstico: eles não dominaram de primeira — decoraram alternativas na repetição! Plano de aula: começar os primeiros 8 minutos resolvendo 2 itens de expoente negativo no quadro, sem citar nomes, usando sua chave <code>CMAT-PROF-1987</code> no projetor.</p>
       </div>
 
       <h3>C. Reorganizar ordem dos livros &amp; preparar apresentações</h3>
       <ul>
-        <li>No menu lateral (<strong>Central do Professor → 🔄 Reorganizar ordem dos livros</strong>), defina qual livro aparece primeiro na capa daquela série (sem alterar a numeração oficial).</li>
-        <li>Para 1ª aula ou reunião de pais, use <strong>🎬 Apresentações &amp; Pitches</strong> (atalho direto para <em>Primeiros Passos</em>, <em>Alunos</em>, <em>Pais</em>, <em>Coordenação</em> e <em>Colegas</em>).</li>
+        <li>No menu lateral (<strong>Central do Professor → Reorganizar ordem dos livros</strong>), defina qual livro aparece primeiro na capa daquela série (sem alterar a numeração oficial).</li>
+        <li>Para 1ª aula ou reunião de pais, use <strong>Apresentações &amp; Pitches</strong> (atalho direto para <em>Primeiros Passos</em>, <em>Alunos</em>, <em>Pais</em>, <em>Coordenação</em> e <em>Colegas</em>).</li>
       </ul>
     </section>
 
@@ -199,7 +199,7 @@
       <h2>DURANTE a aula (projetor, dúvidas e laboratório)</h2>
 
       <div class="guia-box perigo">
-        <strong>🚫 Regra de ouro com o projetor ligado</strong>
+        <strong>Regra de ouro com o projetor ligado</strong>
         <p><strong>Nunca</strong> abra a aba <em>Buscar Aluno / Passaporte</em> com o De-Para carregado enquanto a tela estiver espelhada para a turma. Ao ligar o <strong>Modo Projetor</strong> no topo, a CMAT já esconde automaticamente os itens expandidos da Central no menu lateral e os Easter Eggs.</p>
       </div>
 
@@ -213,7 +213,7 @@
             <tr><td><strong>Aula no laboratório / computador compartilhado</strong></td><td>Oriente a clicar em <strong>Sair desta chave</strong> (aba <code>🔑 Chave</code>) ao final da aula para o próximo colega não jogar no passaporte anterior.</td></tr>
             <tr><td><strong>Demonstrar um desafio ao vivo no projetor</strong></td><td>Vincule <code>CMAT-PROF-1987</code> no seu computador. O selo vira <strong>PROF</strong>: você pode errar/acertar à vontade sem sujar o Top 5 nem as médias da turma.</td></tr>
             <tr><td><strong>Fechamento rápido com a turma</strong></td><td>Use a <strong>Arena CMAT</strong> (K1 protegido no servidor com senha docente — rende selos + <strong>1–3 ★</strong> fixas sem fator velocidade) ou K2/K3 em modo <strong>Sala ao Vivo</strong>.</td></tr>
-            <tr><td><strong>Terminou de usar a Central no PC da sala</strong></td><td>Clique em <strong>🚪 Bloquear Central</strong> no menu lateral e feche a aba do <code>painel-professor.html</code>.</td></tr>
+            <tr><td><strong>Terminou de usar a Central no PC da sala</strong></td><td>Clique em <strong>Bloquear Central</strong> no menu lateral e feche a aba do <code>painel-professor.html</code>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
       <h2>APÓS a aula (ler os dados com olhar pedagógico)</h2>
 
       <div class="guia-box alerta">
-        <strong>🧠 Atenção à Lei de Goodhart (não mate a curiosidade!)</strong>
+        <strong>Atenção à Lei de Goodhart (não mate a curiosidade!)</strong>
         <p>A CMAT funciona porque <strong>errar é seguro</strong>. Trate o Passaporte como <strong>academia formativa</strong> (pista pedagógica para ajudar), nunca como nota punitiva. Se o aluno sentir que cada erro no Nível 3 vira bronca, ele evita desafios difíceis ou copia resposta de colega/internet.</p>
       </div>
 

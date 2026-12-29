@@ -67,92 +67,91 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 10</h1>
+          <span class="arena-clean-sub">Equações redutíveis ao 2º grau</span>
         </div>
 
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Jogo do Grupo 5 • Defesa da Torre (2D)</h2>
-            <span class="arena-selo">Capítulos 9 e 10</span>
+        <!-- PROTAGONISTA: ARQUIVO 9 -->
+        <section class="arena-hero-campanha" aria-label="Missão Arquivo 9">
+          <div class="arena-hero-campanha-txt">
+            <div><span class="arena-step-pill missao">Missão • Destaque do 9º Ano</span></div>
+            <h2>🗂️ Arquivo 9 — Setor 05: Sub-rotina DISCRIMINANTE</h2>
+            <p>Quebre o firewall visual, derrote &lt;strong&gt;DISCRIMINANTE&lt;/strong&gt; no duelo tático e desbloqueie o item &lt;strong&gt;Chave de Bhaskara&lt;/strong&gt; no Dossiê.</p>
           </div>
-
-          <div class="grid-2">
-            <div class="base-card">
-              <div>
-                <span class="fase-tag ciano">Jogo 2D Interativo • Grupo 5</span>
-                <h3 class="fase-titulo">Defesa da Torre: Equações do 2º Grau &amp; Redutíveis</h3>
-                <p class="fase-desc">Proteja a torre contra ondas de drones resolvendo rapidamente equações do 2º grau, soma e produto, biquadradas, irracionais e sistemas do 2º grau.</p>
-                <div id="rev-grp05-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-                <a href="jogo-grupo-05.html" class="btn-arena ciano" style="flex:1;">Abrir Defesa da Torre (2D) →</a>
-              </div>
-            </div>
-
-            <div id="rev-grp05-top5"></div>
-          </div>
+          <a href="../arquivo-9.html?fase=5" class="btn-arena ouro">Jogar Setor 05 →</a>
         </section>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 05</span>
-          </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 05</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Torre do Roteador — Sub-rotina DISCRIMINANTE</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>DISCRIMINANTE</strong> no duelo tático e desbloqueie o item <strong>Chave de Bhaskara</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=5" class="btn-arena ciano">Jogar Arquivo 9 — Setor 05 →</a>
-          </div>
-        </section>
-
-        <section data-arena-cap-slot="9ano-l05-cap-10"></section>
+        <section data-arena-cap-slot="9ano-l05-cap-10" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido &amp; Extra</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 10</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-10.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para não cair nas armadilhas de domínio e raízes estranhas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Monte um checklist comparando o filtro de verificação da equação fracionária (C.E. no denominador), da biquadrada (y ≥ 0) e da irracional (prova real obrigatória).”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um checklist comparando o filtro de verificação da equação fracionária (C.E. no denominador), da biquadrada (y ≥ 0) e da irracional (prova real obrigatória).">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Explique por que surgem raízes estranhas ao elevar ambos os membros ao quadrado em equações irracionais, com um exemplo resolvido.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique por que surgem raízes estranhas ao elevar ambos os membros ao quadrado em equações irracionais, com um exemplo resolvido.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Elabore 2 situações-problema envolvendo sistema do 2º grau (como perímetro e área de retângulo ou rateio de despesa) com resolução completa.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 2 situações-problema envolvendo sistema do 2º grau (como perímetro e área de retângulo ou rateio de despesa) com resolução completa.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Monte um checklist comparando o filtro de verificação da equação fracionária (C.E. no denominador), da biquadrada (y ≥ 0) e da irracional (prova real obrigatória).”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Monte um checklist comparando o filtro de verificação da equação fracionária (C.E. no denominador), da biquadrada (y ≥ 0) e da irracional (prova real obrigatória).">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Explique por que surgem raízes estranhas ao elevar ambos os membros ao quadrado em equações irracionais, com um exemplo resolvido.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique por que surgem raízes estranhas ao elevar ambos os membros ao quadrado em equações irracionais, com um exemplo resolvido.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Elabore 2 situações-problema envolvendo sistema do 2º grau (como perímetro e área de retângulo ou rateio de despesa) com resolução completa.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 2 situações-problema envolvendo sistema do 2º grau (como perímetro e área de retângulo ou rateio de despesa) com resolução completa.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir — Capítulo 10</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 5 • Grupo 5 • Módulos 82 a 90</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 10.</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 10.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="arena-mini-card">
+              <a href="jogo-grupo-05.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🕹️ Jogo do Grupo 5 <small>(extra)</small></h3>
+                  <p id="rev-grp-progresso">Defesa da Torre</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <button type="button" id="btn-abrir-top5-grp" class="arena-mini-textlink">🏆 Ver Top 5</button>
               </div>
             </div>
           </div>
@@ -160,6 +159,15 @@
       </div>
     </div>
   </main>
+
+  <!-- ==================== MODAL TOP 5 (JOGO DO GRUPO) ==================== -->
+  <div id="modal-top5-grp-fundo" class="modal-fundo">
+    <div class="modal-caixa escuro" role="dialog" aria-modal="true" style="max-width:520px;">
+      <div id="rev-grp-top5" data-gid="jogo-grupo-05"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
+        <button type="button" id="btn-fechar-top5-grp" class="btn btn-outline" style="background:#1e293b;color:#f8fafc;border-color:#334155;">Fechar</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
@@ -195,19 +203,25 @@
     (function () {
       function atualizarCardJogo() {
         if (!window.CMAT_PERFIL) return;
-        window.CMAT_PERFIL.renderizarTop5('rev-grp05-top5', 'jogo-grupo-05', {
+        window.CMAT_PERFIL.renderizarTop5('rev-grp-top5', 'jogo-grupo-05', {
           titulo: 'Defesa da Torre (Grupo 5)',
           tema: 'escuro'
         });
-        var elProg = document.getElementById('rev-grp05-progresso');
+        var elProg = document.getElementById('rev-grp-progresso');
         if (elProg) {
           var p = window.CMAT_PERFIL.carregarPerfil();
           var reg = p.progresso && p.progresso['jogo-grupo-05'];
-          elProg.textContent = reg
-            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' ondas • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
-            : 'Seu perfil ainda não registrou partida neste jogo.';
+          if (reg) {
+            elProg.textContent = 'Recorde: ' + reg.melhorAcertos + '/' + reg.total + ' • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★';
+          }
         }
       }
+      var btnA = document.getElementById('btn-abrir-top5-grp');
+      var btnF = document.getElementById('btn-fechar-top5-grp');
+      var fundo = document.getElementById('modal-top5-grp-fundo');
+      if (btnA && fundo) btnA.addEventListener('click', function () { fundo.classList.add('aberto'); });
+      if (btnF && fundo) btnF.addEventListener('click', function () { fundo.classList.remove('aberto'); });
+      if (fundo) fundo.addEventListener('click', function (ev) { if (ev.target === fundo) fundo.classList.remove('aberto'); });
       document.addEventListener('DOMContentLoaded', atualizarCardJogo);
       document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
     })();

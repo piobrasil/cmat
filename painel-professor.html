@@ -192,10 +192,10 @@
         <div id="depara-status"><strong>De-Para privado:</strong> não carregado (exibindo apenas codinomes e chaves).</div>
         <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
           <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-            📂 Carregar CSV De-Para
+            <span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Carregar CSV De-Para</span></span>
             <input id="depara-csv-input" type="file" accept=".csv,text/csv" style="display:none;" />
           </label>
-          <button id="depara-toggle-url" type="button" class="btn btn-outline btn-sm">☁ Online (Somente eu)</button>
+          <button id="depara-toggle-url" type="button" class="btn btn-outline btn-sm"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg><span>Online (Somente eu)</span></span></button>
         </div>
         <div id="depara-url-box" style="display:none; width:100%; margin-top:0.35rem; gap:0.4rem; flex-wrap:wrap;">
           <input id="depara-url-input" type="url" class="passaporte-campo" placeholder="URL do Apps Script privado ('Quem tem acesso: Somente eu')" style="flex:1; min-width:260px; font-size:0.78rem;" />
@@ -204,10 +204,11 @@
       </div>
 
       <div class="painel-tabs no-print" role="tablist">
-        <button type="button" class="painel-tab ativo" data-aba="turma">📊 Turma &amp; Semáforo</button>
-        <button type="button" class="painel-tab" data-aba="busca">🔎 Buscar Aluno / Passaporte</button>
-        <button type="button" class="painel-tab" data-aba="passaportes">🪪 Passaportes &amp; Impressão</button>
-        <button type="button" class="painel-tab" data-aba="recursos">📚 Pitches &amp; Recursos</button>
+        <button type="button" class="painel-tab ativo" data-aba="turma"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"></line><line x1="12" y1="20" x2="12" y2="6"></line><line x1="18" y1="20" x2="18" y2="10"></line></svg><span>Turma &amp; Semáforo</span></span></button>
+        <button type="button" class="painel-tab" data-aba="busca"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg><span>Buscar Aluno / Passaporte</span></span></button>
+        <button type="button" class="painel-tab" data-aba="passaportes"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="7" y1="10" x2="11" y2="10"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg><span>Passaportes &amp; Impressão</span></span></button>
+        <button type="button" class="painel-tab" data-aba="forms"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg><span>Forms × CMAT</span></span></button>
+        <button type="button" class="painel-tab" data-aba="recursos"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span>Pitches &amp; Recursos</span></span></button>
       </div>
 
       <!-- ABA 1: TURMA & SEMÁFORO -->
@@ -281,10 +282,10 @@
             </p>
             <textarea id="lote-entrada" class="passaporte-campo" rows="6" placeholder="Maria Clara Souza;7º 1&#10;João Pedro Lima;7º 1&#10;Ana Beatriz Rocha;8º 2" style="width:100%; font-family:monospace; font-size:0.8rem;"></textarea>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.65rem;">
-              <button id="btn-gerar-lote" type="button" class="btn btn-blue btn-sm">⚙️ Gerar chaves únicas</button>
+              <button id="btn-gerar-lote" type="button" class="btn btn-blue btn-sm">Gerar chaves únicas</button>
               <button id="btn-baixar-depara" type="button" class="btn btn-outline btn-sm" disabled>⬇ Baixar CSV De-Para (Privado)</button>
-              <button id="btn-enviar-lote-nuvem" type="button" class="btn btn-outline btn-sm" disabled>☁ Enviar só chaves p/ nuvem</button>
-              <button id="btn-imprimir-cartoes" type="button" class="btn btn-outline btn-sm" disabled>🖨 Imprimir Cartões A4</button>
+              <button id="btn-enviar-lote-nuvem" type="button" class="btn btn-outline btn-sm" disabled><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg><span>Enviar só chaves p/ nuvem</span></span></button>
+              <button id="btn-imprimir-cartoes" type="button" class="btn btn-outline btn-sm" disabled><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Imprimir Cartões A4</span></span></button>
             </div>
             <div id="lote-status" style="font-size:0.8rem; margin-top:0.55rem; font-weight:700;" aria-live="polite"></div>
           </div>
@@ -292,23 +293,46 @@
         </div>
       </section>
 
-      <!-- ABA 4: PITCHES & RECURSOS -->
+      <!-- ABA 4: CRUZAMENTO FORMS × CMAT -->
+      <section id="aba-forms" class="painel-aba">
+        <div class="painel-card">
+          <span class="kicker">Sinal Duplo • Diário de Tarefas (Forms) × Passaporte CMAT</span>
+          <h2 class="card-title" style="font-size:1.08rem; margin-bottom:0.4rem;">Cruzamento Pedagógico (100% no seu navegador)</h2>
+          <p style="font-size:0.84rem; color:var(--text-sec); margin:0 0 0.7rem;">
+            Carregue o <strong>CSV do Diário de Tarefas</strong> (aceita resumo <code>Nome;Turma;Entregues;Total</code> ou exportação bruta do Google Forms com coluna <code>Nome completo</code>). O cruzamento acontece <strong>somente na memória do seu navegador</strong> usando o De-Para privado carregado no topo.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <label class="btn btn-blue btn-sm" style="cursor:pointer;">
+              <span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Carregar CSV do Diário / Forms</span></span>
+              <input id="forms-csv-input" type="file" accept=".csv,text/csv" style="display:none;" />
+            </label>
+            <label style="font-size:0.78rem; color:#475569; font-weight:700;">Total de tarefas no período (se CSV bruto):
+              <input id="forms-total-input" type="number" min="1" max="100" value="1" class="passaporte-campo" style="width:68px; padding:0.3rem 0.45rem; font-size:0.8rem; margin-left:0.25rem;" />
+            </label>
+          </div>
+          <div id="forms-status" style="font-size:0.8rem; margin-top:0.55rem; font-weight:700; color:#475569;"></div>
+          <div id="forms-semaforo" class="painel-semaforo" style="margin-top:0.85rem;"></div>
+          <div id="forms-tabela-wrap" class="painel-tabela-wrap" style="margin-top:0.6rem;"></div>
+        </div>
+      </section>
+
+      <!-- ABA 5: PITCHES & RECURSOS -->
       <section id="aba-recursos" class="painel-aba">
         <div class="painel-card">
           <span class="kicker">Sala de Aula &amp; Apresentações</span>
           <h2 class="card-title" style="font-size:1.08rem; margin-bottom:0.65rem;">Pitches e Atalhos Rápidos</h2>
           <div class="recursos-grid">
-            <a class="recurso-link" href="guia-professor.html" id="link-guia-prof" style="border-color:var(--serie-cor, var(--blue));"><strong>📘 Guia Completo da Central</strong><small>Manual detalhado: antes, durante e após as aulas, exemplos e FAQ.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-primeiros-passos.html"><strong>🎒 Primeiros Passos (Alunos)</strong><small>Guia de uso, perfil, chave e instalação.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-alunos.html"><strong>🚀 Pitch Alunos</strong><small>Apresentação dinâmica para 1ª aula.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-pais.html"><strong>🏠 Pitch Pais &amp; Famílias</strong><small>Método, tarefas e privacidade.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-coordenacao.html"><strong>🏫 Pitch Coordenação</strong><small>Visão institucional e LGPD.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-colegas.html"><strong>👩‍🏫 Pitch Colegas</strong><small>Troca pedagógica e bastidores.</small></a>
-            <a class="recurso-link" href="apresentacoes/index.html"><strong>🎬 Central de Apresentações</strong><small>Todos os materiais e misturador.</small></a>
-            <a class="recurso-link" href="7ano/index.html"><strong>🟣 CMAT 7º Ano</strong><small>Coleção Infinito 2027.</small></a>
-            <a class="recurso-link" href="8ano/index.html"><strong>🟢 CMAT 8º Ano</strong><small>Livros 1–9 • 22 capítulos.</small></a>
-            <a class="recurso-link" href="index.html"><strong>🔵 CMAT 9º Ano</strong><small>Livros 1–9 • 23 capítulos.</small></a>
-            <a class="recurso-link" href="arena.html"><strong>🏆 Arena ao Vivo</strong><small>Quiz síncrono em sala de aula.</small></a>
+            <a class="recurso-link" href="guia-professor.html" id="link-guia-prof" style="border-color:var(--serie-cor, var(--blue));"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Guia Completo da Central</span></span></strong><small>Manual detalhado: antes, durante e após as aulas, exemplos e FAQ.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-primeiros-passos.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line></svg><span>Primeiros Passos (Alunos)</span></span></strong><small>Guia de uso, perfil, chave e instalação.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-alunos.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line></svg><span>Pitch Alunos</span></span></strong><small>Apresentação dinâmica para 1ª aula.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-pais.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Pitch Pais &amp; Famílias</span></span></strong><small>Método, tarefas e privacidade.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-coordenacao.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"></path></svg><span>Pitch Coordenação</span></span></strong><small>Visão institucional e LGPD.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-colegas.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg><span>Pitch Colegas</span></span></strong><small>Troca pedagógica e bastidores.</small></a>
+            <a class="recurso-link" href="apresentacoes/index.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span>Central de Apresentações</span></span></strong><small>Todos os materiais e misturador.</small></a>
+            <a class="recurso-link" href="7ano/index.html"><strong><span class="dot-sem violeta"></span>CMAT 7º Ano</strong><small>Coleção Infinito 2027.</small></a>
+            <a class="recurso-link" href="8ano/index.html"><strong><span class="dot-sem verde"></span>CMAT 8º Ano</strong><small>Livros 1–9 • 22 capítulos.</small></a>
+            <a class="recurso-link" href="index.html"><strong><span class="dot-sem azul"></span>CMAT 9º Ano</strong><small>Livros 1–9 • 23 capítulos.</small></a>
+            <a class="recurso-link" href="arena.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span>Arena ao Vivo</span></span></strong><small>Quiz síncrono em sala de aula.</small></a>
           </div>
         </div>
         <div class="painel-card">
@@ -593,9 +617,9 @@
         }
 
         el('painel-semaforo').innerHTML =
-          '<div class="sem-card apoio"><strong style="font-size:0.84rem;color:#991b1b;">🔴 Esforço alto / Precisam de apoio (' + emApoio.length + ')</strong>' + listaSem(emApoio, 'Nenhum aluno em alerta nesta seleção.') + '</div>' +
-          '<div class="sem-card parado"><strong style="font-size:0.84rem;color:#92400e;">🟡 Parados há 14+ dias ou sem uso (' + parados.length + ')</strong>' + listaSem(parados, 'Todos os alunos ativos nos últimos 14 dias!') + '</div>' +
-          '<div class="sem-card destaque"><strong style="font-size:0.84rem;color:#166534;">🟢 Dominando / Monitoria (' + destaques.length + ')</strong>' + listaSem(destaques, 'Aguardando 3+ atividades com 1ª tentativa ≥ 80%.') + '</div>';
+          '<div class="sem-card apoio"><strong style="font-size:0.84rem;color:#991b1b;"><span class="dot-sem vermelho"></span>Esforço alto / Precisam de apoio (' + emApoio.length + ')</strong>' + listaSem(emApoio, 'Nenhum aluno em alerta nesta seleção.') + '</div>' +
+          '<div class="sem-card parado"><strong style="font-size:0.84rem;color:#92400e;"><span class="dot-sem amarelo"></span>Parados há 14+ dias ou sem uso (' + parados.length + ')</strong>' + listaSem(parados, 'Todos os alunos ativos nos últimos 14 dias!') + '</div>' +
+          '<div class="sem-card destaque"><strong style="font-size:0.84rem;color:#166534;"><span class="dot-sem verde"></span>Dominando / Monitoria (' + destaques.length + ')</strong>' + listaSem(destaques, 'Aguardando 3+ atividades com 1ª tentativa ≥ 80%.') + '</div>';
 
         el('painel-semaforo').querySelectorAll('[data-abrir-ficha]').forEach(function (btn) {
           btn.addEventListener('click', function () { abrirFichaAluno(btn.getAttribute('data-abrir-ficha')); });
@@ -642,7 +666,7 @@
 
         var wlBadge = el('painel-badge-wl');
         if (wlBadge) {
-          wlBadge.textContent = dadosAtuais.modoWhitelist ? '🛡 Whitelist ativa (somente chaves oficiais)' : '⚠ Whitelist desativada';
+          wlBadge.textContent = dadosAtuais.modoWhitelist ? 'Whitelist ativa (somente chaves oficiais)' : 'Whitelist desativada';
         }
         var atualizadoTxt = 'Última leitura: ' + new Date(dadosAtuais.geradoEm || Date.now()).toLocaleString('pt-BR');
         el('painel-atualizado').textContent = atualizadoTxt;
@@ -664,6 +688,7 @@
           ? '<strong>✓ De-Para privado carregado:</strong> ' + total + ' aluno(s) identificado(s) <em>somente nesta tela</em>.'
           : '<strong>De-Para privado:</strong> nenhum registro válido encontrado.';
         render();
+        if (typeof renderCruzamentoForms === 'function' && dadosForms) renderCruzamentoForms();
       }
 
       function parseCsvDePara(texto) {
@@ -861,6 +886,131 @@
         window.print();
         setTimeout(function () { document.body.classList.remove('imprimindo-cartoes'); }, 500);
       });
+
+      /* ---------- Cruzamento Forms (Diário de Tarefas) × CMAT ---------- */
+      var dadosForms = null; // { nomeNorm: { nome, turma, entregues, total } }
+
+      function normNome(s) {
+        return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+      }
+
+      function parseCsvForms(texto) {
+        var linhas = String(texto || '').replace(/\r/g, '').split('\n').filter(function (l) { return l.trim(); });
+        if (linhas.length < 2) return null;
+        var sep = linhas[0].indexOf(';') !== -1 ? ';' : ',';
+        var cab = linhas[0].split(sep).map(function (c) { return normNome(c.replace(/^"|"$/g, '')); });
+        var iNome = cab.findIndex(function (c) { return c.indexOf('nome') !== -1 || c.indexOf('aluno') !== -1; });
+        var iTurma = cab.findIndex(function (c) { return c.indexOf('turma') !== -1; });
+        var iEnt = cab.findIndex(function (c) { return c.indexOf('entreg') !== -1; });
+        var iTot = cab.findIndex(function (c) { return c.indexOf('total') !== -1; });
+        if (iNome === -1) return null;
+
+        var totalPadrao = Math.max(1, parseInt((el('forms-total-input') && el('forms-total-input').value) || '1', 10) || 1);
+        var mapa = {};
+        for (var i = 1; i < linhas.length; i++) {
+          var cols = linhas[i].split(sep).map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
+          var nome = cols[iNome] || '';
+          if (!nome) continue;
+          var key = normNome(nome);
+          if (iEnt !== -1) {
+            mapa[key] = {
+              nome: nome,
+              turma: iTurma !== -1 ? (cols[iTurma] || '') : '',
+              entregues: Math.max(0, Number(cols[iEnt] || 0)),
+              total: iTot !== -1 ? Math.max(1, Number(cols[iTot] || totalPadrao)) : totalPadrao
+            };
+          } else {
+            if (!mapa[key]) {
+              mapa[key] = { nome: nome, turma: iTurma !== -1 ? (cols[iTurma] || '') : '', entregues: 0, total: totalPadrao };
+            }
+            mapa[key].entregues += 1;
+          }
+        }
+        return mapa;
+      }
+
+      function renderCruzamentoForms() {
+        var stEl = el('forms-status');
+        var semEl = el('forms-semaforo');
+        var tabEl = el('forms-tabela-wrap');
+        if (!dadosForms) return;
+        if (!dadosAtuais || !Object.keys(mapaDePara).length) {
+          stEl.textContent = '⚠ Carregue também o CSV De-Para privado no topo da página para cruzar nomes reais × chaves CMAT.';
+          semEl.innerHTML = '';
+          tabEl.innerHTML = '';
+          return;
+        }
+        var cmatPorNome = {};
+        (dadosAtuais.alunos || []).forEach(function (a) {
+          var real = nomeRealDe(a.chave);
+          if (real) cmatPorNome[normNome(real)] = { aluno: a, real: real };
+        });
+
+        var entregaTrava = [], dominaNaoEntrega = [], abaixoAmbos = [], consistentes = [], linhas = [];
+        Object.keys(dadosForms).forEach(function (k) {
+          var f = dadosForms[k];
+          var pctForms = Math.min(100, Math.round((f.entregues / Math.max(1, f.total)) * 100));
+          var match = cmatPorNome[k];
+          var pctCmat = (match && match.aluno.mediaPrimPct !== null && match.aluno.mediaPrimPct !== undefined)
+            ? match.aluno.mediaPrimPct : null;
+
+          var perfil = '—';
+          if (pctCmat !== null) {
+            if (pctForms >= 70 && pctCmat < 55) { perfil = 'Entrega, mas trava na CMAT'; entregaTrava.push(f.nome); }
+            else if (pctCmat >= 75 && pctForms < 50) { perfil = 'Domina CMAT, não entrega'; dominaNaoEntrega.push(f.nome); }
+            else if (pctForms < 50 && pctCmat < 55) { perfil = 'Abaixo nos dois'; abaixoAmbos.push(f.nome); }
+            else if (pctForms >= 70 && pctCmat >= 70) { perfil = 'Consistente'; consistentes.push(f.nome); }
+            else { perfil = 'Em evolução'; }
+          } else {
+            perfil = match ? 'Sem 1ª tentativa CMAT ainda' : 'Sem vínculo no De-Para';
+          }
+          linhas.push({ nome: f.nome, turma: f.turma || (match ? match.aluno.turma : '—'), forms: f.entregues + '/' + f.total + ' (' + pctForms + '%)', cmat: pctCmat !== null ? (pctCmat + '%') : '—', perfil: perfil });
+        });
+
+        stEl.textContent = '✓ ' + linhas.length + ' estudante(s) analisado(s) localmente (nenhum nome foi enviado à internet).';
+        function cardF(cls, tit, arr) {
+          var txt = arr.length ? arr.slice(0, 6).map(esc).join(', ') + (arr.length > 6 ? ' +' + (arr.length - 6) : '') : 'Nenhum neste perfil.';
+          return '<div class="sem-card ' + cls + '"><strong style="font-size:0.82rem;">' + tit + ' (' + arr.length + ')</strong><div style="font-size:0.78rem;margin-top:0.3rem;color:#334155;">' + txt + '</div></div>';
+        }
+        semEl.innerHTML =
+          cardF('apoio', '<span class="dot-sem vermelho"></span>Abaixo nos dois (prioridade)', abaixoAmbos) +
+          cardF('parado', '<span class="dot-sem laranja"></span>Entrega Forms, trava na CMAT', entregaTrava) +
+          cardF('parado', '<span class="dot-sem azul"></span>Domina CMAT, não entrega Forms', dominaNaoEntrega) +
+          cardF('destaque', '<span class="dot-sem verde"></span>Consistente nos dois', consistentes);
+
+        tabEl.innerHTML = '<table class="painel-tabela"><thead><tr><th>Estudante</th><th>Turma</th><th>Diário / Forms</th><th>CMAT (1ª tent.)</th><th>Leitura Pedagógica</th></tr></thead><tbody>' +
+          linhas.map(function (l) {
+            return '<tr><td><strong>' + esc(l.nome) + '</strong></td><td>' + esc(l.turma) + '</td><td>' + esc(l.forms) + '</td><td>' + esc(l.cmat) + '</td><td>' + esc(l.perfil) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+
+      var formsInput = el('forms-csv-input');
+      if (formsInput) {
+        formsInput.addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            dadosForms = parseCsvForms(reader.result);
+            if (!dadosForms) {
+              el('forms-status').textContent = '⚠ Não encontrei uma coluna "Nome" neste CSV.';
+              return;
+            }
+            renderCruzamentoForms();
+          };
+          reader.readAsText(f, 'UTF-8');
+        });
+      }
+      var formsTotInp = el('forms-total-input');
+      if (formsTotInp) {
+        formsTotInp.addEventListener('change', function () {
+          if (dadosForms) {
+            var novoTot = Math.max(1, parseInt(formsTotInp.value || '1', 10) || 1);
+            Object.keys(dadosForms).forEach(function (k) { dadosForms[k].total = novoTot; });
+            renderCruzamentoForms();
+          }
+        });
+      }
     })();
   </script>
 </body>

@@ -69,92 +69,94 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 1</h1>
+          <span class="arena-clean-sub">Razão e proporção</span>
         </div>
 
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Jogo do Grupo 1 • Laboratório de Misturas (2D)</h2>
-            <span class="arena-selo">Capítulo 1</span>
+        <!-- PROTAGONISTA: ARQUIVO 9 -->
+        <section class="arena-hero-campanha" aria-label="Missão Arquivo 9">
+          <div class="arena-hero-campanha-txt">
+            <div><span class="arena-step-pill missao">Missão • Destaque do 9º Ano</span></div>
+            <h2>🗂️ Arquivo 9 — Setor 01: DILUTOR</h2>
+            <p>Quebre o firewall visual, vença o duelo tático e desbloqueie o <strong>Calibrador de Escala</strong> no seu Dossiê.</p>
           </div>
-
-          <div class="grid-2">
-            <div class="base-card">
-              <div>
-                <span class="fase-tag ciano">Arcade Matemático • Grupo 1</span>
-                <h3 class="fase-titulo">Laboratório de Misturas: Razão, Proporção &amp; Variações</h3>
-                <p class="fase-desc">Escolha seu personagem no perfil do topo e misture os frascos corretos sobre Razão, Escalas, Proporções, Regra de Três, Porcentagem e Variações Gráficas.</p>
-                <div id="rev-grp01-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-                <a href="jogo-grupo-01.html" class="btn-arena ciano" style="flex:1;">Abrir Laboratório de Misturas →</a>
-              </div>
-            </div>
-
-            <div id="rev-grp01-top5"></div>
-          </div>
+          <a href="../arquivo-9.html?fase=1" class="btn-arena ouro">Jogar Setor 01 →</a>
         </section>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
+        <!-- ARENA CMAT LIMPA (K2/K3 + K1 compacto + botão Modo Professor) -->
+        <section data-arena-cap-slot="9ano-l01-cap-01" data-arena-layout="limpo"></section>
+
+        <!-- APOIO & EXTRAS (compacto) -->
         <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 01</span>
-          </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 01</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Laboratório Químico — Sub-rotina DILUTOR</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>DILUTOR</strong> no duelo tático e desbloqueie o item <strong>Calibrador de Escala</strong> no Dossiê.</p>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido &amp; Extra</h2>
             </div>
-            <a href="../arquivo-9.html?fase=1" class="btn-arena ciano">Jogar Arquivo 9 — Setor 01 →</a>
-          </div>
-        </section>
-
-        <section data-arena-cap-slot="9ano-l01-cap-01"></section>
-
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 1</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-01.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com fórmulas e exemplos do capítulo.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/f036e269-ff8f-4c2b-a4c7-96503764897f/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Explique com exemplos do cotidiano a diferença entre razão de mesma espécie (como escalas) e razão entre grandezas de espécies diferentes (como velocidade média).”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique com exemplos do cotidiano a diferença entre razão de mesma espécie (como escalas) e razão entre grandezas de espécies diferentes (como velocidade média).">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Monte um resumo comparando os gráficos de proporção direta, variação linear, variação do quadrado, variação do cubo, proporção inversa e inverso do quadrado.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um resumo comparando os gráficos de proporção direta, variação linear, variação do quadrado, variação do cubo, proporção inversa e inverso do quadrado.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Elabore 3 problemas inéditos envolvendo escala cartográfica, variação do cubo e variação com o inverso do quadrado para meu treino antes da avaliação.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 3 problemas inéditos envolvendo escala cartográfica, variação do cubo e variação com o inverso do quadrado para meu treino antes da avaliação.">Copiar</button>
-                </div>
-              </div>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir e ODA Painel das proporções</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 1 • Grupo 1 • Módulos 1 a 18</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 1 e explorar o ODA <strong>Painel das proporções</strong> (Módulos 3 e 4).</p>
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/f036e269-ff8f-4c2b-a4c7-96503764897f/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Diferencie razão de mesma espécie (escalas) de razão entre espécies diferentes (velocidade).”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique com exemplos do cotidiano a diferença entre razão de mesma espécie (como escalas) e razão entre grandezas de espécies diferentes (como velocidade média).">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Compare os gráficos de proporção direta, linear, quadrado, cubo, inversa e inverso do quadrado.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Monte um resumo comparando os gráficos de proporção direta, variação linear, variação do quadrado, variação do cubo, proporção inversa e inverso do quadrado.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Crie 3 problemas de escala, variação do cubo e inverso do quadrado para eu treinar.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 3 problemas inéditos envolvendo escala cartográfica, variação do cubo e variação com o inverso do quadrado para meu treino antes da avaliação.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção <strong>Para Conferir</strong> e ODA <strong>Painel das proporções</strong>.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="jogo-grupo-01.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🧪 Jogo do Grupo 1 <small>(extra)</small></h3>
+                  <p id="rev-grp01-progresso">Laboratório de Misturas (2D)</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <button type="button" id="btn-abrir-top5-g1" class="arena-mini-textlink">🏆 Ver Top 5</button>
               </div>
             </div>
           </div>
@@ -162,6 +164,15 @@
       </div>
     </div>
   </main>
+
+  <!-- ==================== MODAL TOP 5 (JOGO DO GRUPO 1) ==================== -->
+  <div id="modal-top5-g1-fundo" class="modal-fundo">
+    <div class="modal-caixa escuro" role="dialog" aria-modal="true" style="max-width:520px;">
+      <div id="rev-grp01-top5"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
+        <button type="button" id="btn-fechar-top5-g1" class="btn btn-outline" style="background:#1e293b;color:#f8fafc;border-color:#334155;">Fechar</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
@@ -206,10 +217,16 @@
           var p = window.CMAT_PERFIL.carregarPerfil();
           var reg = p.progresso && p.progresso['jogo-grupo-01'];
           elProg.textContent = reg
-            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' misturas • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
-            : 'Seu perfil ainda não registrou partida neste jogo.';
+            ? ('Recorde: ' + reg.melhorAcertos + '/' + reg.total + ' • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
+            : 'Laboratório de Misturas (2D)';
         }
       }
+      var btnAbrirT5 = document.getElementById('btn-abrir-top5-g1');
+      var btnFecharT5 = document.getElementById('btn-fechar-top5-g1');
+      var fundoT5 = document.getElementById('modal-top5-g1-fundo');
+      if (btnAbrirT5 && fundoT5) btnAbrirT5.addEventListener('click', function () { fundoT5.classList.add('aberto'); });
+      if (btnFecharT5 && fundoT5) btnFecharT5.addEventListener('click', function () { fundoT5.classList.remove('aberto'); });
+      if (fundoT5) fundoT5.addEventListener('click', function (ev) { if (ev.target === fundoT5) fundoT5.classList.remove('aberto'); });
       document.addEventListener('DOMContentLoaded', atualizarCardJogo);
       document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
     })();

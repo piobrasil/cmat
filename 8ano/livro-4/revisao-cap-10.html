@@ -55,54 +55,80 @@
 
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 10</h1>
+          <span class="arena-clean-sub">Polígonos</span>
         </div>
 
-        <section data-arena-cap-slot="8ano-l04-cap-10"></section>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../vila-brisa.html?fase=4" class="arena-campanha-strip" aria-label="Vila Brisa — Fase 4">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Vila Brisa • Fase 4</span>
+            <strong>🌤️ Vila Brisa — Fase 4</strong>
+            <span>Fase 4 em andamento — este capítulo faz parte do caminho até a próxima missão em Vila Brisa.</span>
+          </div>
+          <span class="arena-campanha-strip-cta">Explorar campanha →</span>
+        </a>
+
+        <section data-arena-cap-slot="8ano-l04-cap-10" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 10</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-10.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/9594d40d-ef83-4a95-a620-fa33e1c5b573/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Deduza a fórmula d = n(n − 3)/2 explicando o papel do (n − 3) e da divisão por 2.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Deduza a fórmula d = n(n − 3)/2 explicando o papel do (n − 3) e da divisão por 2.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/9594d40d-ef83-4a95-a620-fa33e1c5b573/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Explique por que Sᵢ = (n − 2)·180° e por que Sₑ = 360° vale para qualquer polígono convexo.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique por que Sᵢ = (n − 2)·180° e por que Sₑ = 360° vale para qualquer polígono convexo.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Calcule aₑ = 360°/n e aᵢ = 180° − aₑ para o pentágono, hexágono e octógono regulares, e explique quais ladrilham o plano.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Calcule aₑ = 360°/n e aᵢ = 180° − aₑ para o pentágono, hexágono e octógono regulares, e explique quais ladrilham o plano.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Deduza a fórmula d = n(n − 3)/2 explicando o papel do (n − 3) e da divisão por 2.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Deduza a fórmula d = n(n − 3)/2 explicando o papel do (n − 3) e da divisão por 2.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Explique por que Sᵢ = (n − 2)·180° e por que Sₑ = 360° vale para qualquer polígono convexo.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique por que Sᵢ = (n − 2)·180° e por que Sₑ = 360° vale para qualquer polígono convexo.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Calcule aₑ = 360°/n e aᵢ = 180° − aₑ para o pentágono, hexágono e octógono regulares, e explique quais ladrilham o plano.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Calcule aₑ = 360°/n e aᵢ = 180° − aₑ para o pentágono, hexágono e octógono regulares, e explique quais ladrilham o plano.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Seção Para Conferir — Capítulo 10</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 4 • Grupo 4 • Módulos 61 a 67</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 10 (Polígonos).</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 10.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>

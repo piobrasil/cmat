@@ -793,6 +793,77 @@
     setTimeout(function () { inp.focus(); }, 60);
   }
 
+  /* ==================== PAINEL CONSOLIDADO DO MODO PROFESSOR (LAYOUT LIMPO) ==================== */
+  function abrirModalModoProfessor(chaveCap, capObj) {
+    var fundo = document.getElementById('cmat-prof-arena-fundo');
+    if (!fundo) {
+      fundo = document.createElement('div');
+      fundo.id = 'cmat-prof-arena-fundo';
+      fundo.className = 'modal-fundo';
+      fundo.innerHTML =
+        '<div class="modal-caixa escuro" role="dialog" aria-modal="true" style="max-width:480px;">' +
+          '<span class="fase-tag ouro">🔒 Modo Professor • Arena CMAT</span>' +
+          '<h3 class="card-title" id="cmat-pa-tit" style="font-size:1.15rem;margin-top:0.25rem;">Controles da Sala</h3>' +
+          '<div id="cmat-pa-body"></div>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:1rem;">' +
+            '<button type="button" id="cmat-pa-fechar" class="btn btn-outline" style="background:#1e293b;color:#f8fafc;border-color:#334155;">Fechar</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(fundo);
+      fundo.addEventListener('click', function (ev) { if (ev.target === fundo) fundo.classList.remove('aberto'); });
+      fundo.querySelector('#cmat-pa-fechar').addEventListener('click', function () { fundo.classList.remove('aberto'); });
+    }
+
+    var k1Cache = lerCacheK1(chaveCap);
+    var fasesPub = Object.keys(capObj.fases || {}).sort();
+    fundo.querySelector('#cmat-pa-tit').textContent = capObj.titulo;
+    var body = fundo.querySelector('#cmat-pa-body');
+
+    var htmlFasesSala = fasesPub.map(function (fk) {
+      var fv = capObj.fases[fk];
+      return '<button type="button" class="arena-prof-panel-btn" data-pa-sala="' + esc(fk) + '">' +
+        '<span>🎯 Abrir ' + esc(fk + ' (' + fv.rotulo + ')') + ' como Sala ao Vivo<small>' + fv.total + ' questões • Celular (PIN/QR) ou Mão levantada</small></span>' +
+        '<span>→</span>' +
+      '</button>';
+    }).join('');
+
+    body.innerHTML =
+      '<p style="font-size:0.84rem;color:#cbd5e1;margin:0.35rem 0 0;">Escolha como deseja conduzir a atividade com a turma (a senha docente será validada ao abrir):</p>' +
+      '<div class="arena-prof-panel-list">' +
+        '<button type="button" class="arena-prof-panel-btn ouro" data-pa-k1="iniciar">' +
+          '<span>🔒 Iniciar K1 — Em Sala (10 questões)<small>Questões protegidas no servidor • rende selos + 1–3 ★ sem velocidade</small></span>' +
+          '<span>▶</span>' +
+        '</button>' +
+        htmlFasesSala +
+        '<button type="button" class="arena-prof-panel-btn" data-pa-k1="precarregar">' +
+          '<span>📥 ' + (k1Cache ? 'Atualizar / Limpar cache offline do K1' : 'Pré-carregar K1 para uso offline') +
+          '<small>' + (k1Cache ? '✓ Já guardado neste navegador' : 'Recomendado antes da aula caso o Wi-Fi da sala oscile') + '</small></span>' +
+          '<span>' + (k1Cache ? '✓' : '↓') + '</span>' +
+        '</button>' +
+      '</div>';
+
+    body.querySelectorAll('[data-pa-k1]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ac = btn.getAttribute('data-pa-k1');
+        fundo.classList.remove('aberto');
+        abrirModalK1(chaveCap, capObj.titulo, ac);
+      });
+    });
+    body.querySelectorAll('[data-pa-sala]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var fk = btn.getAttribute('data-pa-sala');
+        var fv = capObj.fases[fk];
+        fundo.classList.remove('aberto');
+        var banco = converterParaBancoSala(capObj, fk + ' • ' + fv.rotulo, fv.questoes);
+        if (window.CMAT_ARENA && typeof window.CMAT_ARENA.abrirComBanco === 'function') {
+          window.CMAT_ARENA.abrirComBanco('arena-' + fk.toLowerCase() + '-' + chaveCap, 'fechamento', banco);
+        }
+      });
+    });
+
+    fundo.classList.add('aberto');
+  }
+
   /* ==================== MONTAGEM DO BLOCO ARENA CMAT NO CAPÍTULO ==================== */
   function montarSlot(slot) {
     var chaveCap = slot.getAttribute('data-arena-cap-slot');
@@ -801,6 +872,55 @@
     if (!capObj) return;
 
     var fasesPub = Object.keys(capObj.fases || {}).sort(); // ['K2'] ou ['K2','K3']
+    var layoutLimpo = slot.getAttribute('data-arena-layout') === 'limpo';
+
+    if (layoutLimpo) {
+      var cardsLimpos = fasesPub.map(function (fk, idx) {
+        var fv = capObj.fases[fk];
+        var cor = idx === 0 ? 'ciano' : 'esmeralda';
+        var reg = obterRegistroTreino(chaveCap, fk);
+        var tituloLimpo = fk === 'K3' ? 'Desafio Completo' : (fasesPub.length > 1 ? 'Treino do Capítulo' : 'Revisão Completa');
+        var descLimpa = fk === 'K3'
+          ? 'Questões extras para consolidar tudo e mandar bem nas avaliações.'
+          : 'Pratique no seu ritmo e veja onde reforçar ao final.';
+        var rotuloBtn = fk === 'K3' ? ('▶ Desafio (' + fv.total + 'q)') : ('▶ Treinar agora (' + fv.total + 'q)');
+        return '<div class="arena-clean-card ' + cor + '">' +
+          '<div>' +
+            '<div class="arena-clean-card-top">' +
+              '<span class="fase-tag ' + cor + '">' + esc(fk) + '</span>' +
+              (reg ? '<span class="cmat-k-badge-ok" style="margin-top:0;">Melhor: ' + reg.melhorPct + '% • ' + (reg.estrelas || 1) + ' ★</span>' : '') +
+            '</div>' +
+            '<h3>' + esc(tituloLimpo) + '</h3>' +
+            '<p>' + esc(descLimpa) + '</p>' +
+          '</div>' +
+          '<button type="button" class="btn-arena ' + cor + '" data-tr-abrir="' + esc(fk) + '">' + rotuloBtn + '</button>' +
+        '</div>';
+      }).join('');
+
+      slot.innerHTML =
+        '<div class="arena-clean-sec-head">' +
+          '<div class="arena-clean-sec-title">' +
+            '<span class="arena-step-pill praticar">Praticar</span>' +
+            '<h2>Arena CMAT</h2>' +
+          '</div>' +
+          '<button type="button" class="arena-btn-prof-mini" data-modo-prof="1">🔒 Modo Professor</button>' +
+        '</div>' +
+        '<div class="arena-clean-grid">' + cardsLimpos + '</div>' +
+        '<div class="arena-clean-k1-strip">' +
+          '<div><strong>🔒 K1 • Em Sala (10 questões)</strong> — <span>aguardando o professor iniciar na projeção.</span></div>' +
+        '</div>';
+
+      slot.querySelector('[data-modo-prof]').addEventListener('click', function () {
+        abrirModalModoProfessor(chaveCap, capObj);
+      });
+      slot.querySelectorAll('[data-tr-abrir]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          abrirTreinoConfig(chaveCap, btn.getAttribute('data-tr-abrir'));
+        });
+      });
+      return;
+    }
+
     var totalQ = 10;
     fasesPub.forEach(function (fk) { totalQ += capObj.fases[fk].total; });
     var qtdFases = 1 + fasesPub.length;

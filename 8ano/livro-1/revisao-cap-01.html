@@ -55,54 +55,80 @@
 
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 1</h1>
+          <span class="arena-clean-sub">Elementos da Geometria</span>
         </div>
 
-        <section data-arena-cap-slot="8ano-l01-cap-01"></section>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../vila-brisa.html?fase=1" class="arena-campanha-strip" aria-label="Vila Brisa — Fase 1">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Vila Brisa • Fase 1</span>
+            <strong>🌤️ Vila Brisa — Fase 1</strong>
+            <span>Fase 1 em andamento — este capítulo faz parte do caminho até a próxima missão em Vila Brisa.</span>
+          </div>
+          <span class="arena-campanha-strip-cta">Explorar campanha →</span>
+        </a>
+
+        <section data-arena-cap-slot="8ano-l01-cap-01" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 1</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-01.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/50d4561f-5f1a-4cd8-a521-63046238783f/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Explique a diferença entre ponto, reta, plano, semirreta e segmento de reta usando exemplos visuais.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique a diferença entre ponto, reta, plano, semirreta e segmento de reta usando exemplos visuais.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/50d4561f-5f1a-4cd8-a521-63046238783f/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Compare retas paralelas, concorrentes oblíquas, perpendiculares e coincidentes no mesmo plano.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Compare retas paralelas, concorrentes oblíquas, perpendiculares e coincidentes no mesmo plano.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Descreva o passo a passo com régua e compasso para construir a mediatriz de um segmento e a bissetriz de um ângulo.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Descreva o passo a passo com régua e compasso para construir a mediatriz de um segmento e a bissetriz de um ângulo.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Explique a diferença entre ponto, reta, plano, semirreta e segmento de reta usando exemplos visuais.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique a diferença entre ponto, reta, plano, semirreta e segmento de reta usando exemplos visuais.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Compare retas paralelas, concorrentes oblíquas, perpendiculares e coincidentes no mesmo plano.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Compare retas paralelas, concorrentes oblíquas, perpendiculares e coincidentes no mesmo plano.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Descreva o passo a passo com régua e compasso para construir a mediatriz de um segmento e a bissetriz de um ângulo.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Descreva o passo a passo com régua e compasso para construir a mediatriz de um segmento e a bissetriz de um ângulo.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Seção Para Conferir — Capítulo 1</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 1 • Grupo 1 • Módulos 1 a 2</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 1 (Elementos da Geometria).</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 1.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>

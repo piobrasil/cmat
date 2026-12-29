@@ -1694,3 +1694,438 @@ body.arena-mobile-body {
   .cmat-tr-pergunta { font-size: 1.08rem; }
   .cmat-tr-kpis { text-align: left; }
 }
+
+/* ==================== LAYOUT LIMPO DA ARENA CMAT — TEMA CLARO "TELA LIMPA" (OPÇÃO 1) ==================== */
+.arena-shell.arena-clean-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 2.35rem;
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  padding: 0.6rem 0 2rem;
+  box-shadow: none;
+}
+.arena-clean-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: -0.35rem;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+.arena-clean-head .arena-titulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.7vw, 2.05rem);
+  color: #0f172a;
+  background: none;
+  -webkit-text-fill-color: #0f172a;
+}
+.arena-clean-sub {
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Micro-selos de trilha (Revisar / Praticar / Missão) */
+.arena-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+.arena-step-pill.revisar {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+.arena-step-pill.praticar {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.arena-step-pill.missao {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+}
+
+/* Único contraste escuro: Banner Protagonista (Arquivo 9 / Campanha) */
+.arena-hero-campanha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.4rem;
+  padding: 1.3rem 1.55rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.24), transparent 55%),
+    linear-gradient(135deg, #0b192c 0%, #132c4a 60%, #0f172a 100%);
+  border: 1.5px solid #1e3a5f;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+.arena-hero-campanha-txt {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.arena-hero-campanha-txt h2 {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: #f8fafc;
+}
+.arena-hero-campanha-txt p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+.arena-hero-campanha .btn-arena {
+  width: auto;
+  padding: 0.78rem 1.35rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* Cabeçalho da seção Arena limpa + botão discreto Modo Professor */
+.arena-clean-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+.arena-clean-sec-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.arena-clean-sec-title h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.arena-btn-prof-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.38rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.arena-btn-prof-mini:hover {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #f8fafc;
+}
+
+/* Cards de Treino claros e nítidos */
+.arena-clean-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.95rem;
+}
+.arena-clean-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+  padding: 1.2rem 1.3rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 10px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.arena-clean-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+.arena-clean-card.ciano { border-top: 4px solid #1d4ed8; }
+.arena-clean-card.esmeralda { border-top: 4px solid #059669; }
+.arena-clean-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.arena-clean-card .fase-tag.ciano {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+.arena-clean-card .fase-tag.esmeralda {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+.arena-clean-card .cmat-k-badge-ok {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+.arena-clean-card h3 {
+  margin: 0.35rem 0 0.22rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.arena-clean-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: #475569;
+  line-height: 1.44;
+}
+.arena-clean-card .btn-arena.ciano {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);
+}
+.arena-clean-card .btn-arena.ciano:hover { background: #1e40af; }
+.arena-clean-card .btn-arena.esmeralda {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+.arena-clean-card .btn-arena.esmeralda:hover { background: #1e293b; }
+
+.arena-clean-k1-strip {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+  padding: 0.72rem 1.05rem;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1.5px dashed #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+  font-size: 0.84rem;
+  color: #92400e;
+}
+.arena-clean-k1-strip span { color: #78350f; }
+
+/* Faixa compacta de Apoio & Extras — cards clicáveis (zero botõezinhos) */
+.arena-apoio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+.arena-mini-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06), 0 8px 18px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.arena-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+.arena-mini-card-hit {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.95rem 1.05rem;
+  text-decoration: none;
+  color: inherit;
+}
+.arena-mini-card-hit-txt { min-width: 0; }
+.arena-mini-card h3 {
+  margin: 0 0 0.22rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.arena-mini-card h3 small { color: #64748b !important; }
+.arena-mini-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: #475569;
+  line-height: 1.4;
+}
+.arena-mini-arrow {
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #64748b;
+  transition: transform 0.14s ease, color 0.14s ease;
+  padding-top: 0.05rem;
+}
+.arena-mini-card:hover .arena-mini-arrow {
+  transform: translateX(2px);
+  color: #1d4ed8;
+}
+.arena-mini-card-foot {
+  padding: 0 1.05rem 0.72rem;
+  margin-top: -0.35rem;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 0.45rem;
+}
+.arena-mini-textlink {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.arena-mini-textlink:hover { color: #0f172a; }
+
+/* Roteiros recolhidos (contraste claro!) */
+.arena-roteiros-det { margin: 0; }
+.arena-roteiros-det summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  user-select: none;
+  list-style: none;
+  padding: 0.05rem 0;
+}
+.arena-roteiros-det summary::-webkit-details-marker { display: none; }
+.arena-roteiros-det summary::before { content: '▸ '; }
+.arena-roteiros-det[open] summary::before { content: '▾ '; }
+.arena-roteiros-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+.arena-clean-shell .roteiro-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 0.8rem;
+}
+.arena-clean-shell .btn-copiar-roteiro {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #0f172a;
+}
+.arena-clean-shell .btn-copiar-roteiro:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+.arena-prof-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+.arena-prof-panel-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.78rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.arena-prof-panel-btn:hover { border-color: #fbbf24; background: #26354d; }
+.arena-prof-panel-btn.ouro { border-color: rgba(251, 191, 36, 0.6); background: rgba(245, 158, 11, 0.16); color: #fef3c7; }
+.arena-prof-panel-btn small { display: block; font-size: 0.75rem; font-weight: 600; color: #94a3b8; }
+
+@media (max-width: 640px) {
+  .arena-hero-campanha { padding: 1.05rem; }
+  .arena-hero-campanha .btn-arena { width: 100%; }
+}
+
+/* Faixa discreta de campanha em andamento (capítulos intermediários — 7º, 8º e 9º) */
+.arena-campanha-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #1d4ed8;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05), 0 6px 16px rgba(15, 23, 42, 0.06);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.arena-campanha-strip:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+  border-left-color: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), 0 12px 24px rgba(15, 23, 42, 0.1);
+}
+.arena-campanha-strip-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 220px;
+  flex: 1;
+}
+.arena-campanha-strip-txt strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.arena-campanha-strip-txt span {
+  font-size: 0.82rem;
+  color: #475569;
+}
+.arena-campanha-strip-cta {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+.arena-campanha-strip .arena-step-pill.missao-soft {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  align-self: flex-start;
+  margin-bottom: 0.15rem;
+}

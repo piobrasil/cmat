@@ -67,92 +67,91 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 12</h1>
+          <span class="arena-clean-sub">Trigonometria no triângulo retângulo</span>
         </div>
 
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Jogo do Grupo 6 • Canhão com Ângulo (2D)</h2>
-            <span class="arena-selo">Capítulos 11 e 12</span>
+        <!-- PROTAGONISTA: ARQUIVO 9 -->
+        <section class="arena-hero-campanha" aria-label="Missão Arquivo 9">
+          <div class="arena-hero-campanha-txt">
+            <div><span class="arena-step-pill missao">Missão • Destaque do 9º Ano</span></div>
+            <h2>🗂️ Arquivo 9 — Setor 06: Sub-rotina AZIMUTE</h2>
+            <p>Quebre o firewall visual, derrote &lt;strong&gt;AZIMUTE&lt;/strong&gt; no duelo tático e desbloqueie o item &lt;strong&gt;Mira Trigonométrica&lt;/strong&gt; no Dossiê.</p>
           </div>
-
-          <div class="grid-2">
-            <div class="base-card">
-              <div>
-                <span class="fase-tag ciano">Jogo 2D Interativo • Grupo 6</span>
-                <h3 class="fase-titulo">Canhão com Ângulo: Pitágoras &amp; Trigonometria</h3>
-                <p class="fase-desc">Calibre o canhão para atingir os alvos resolvendo desafios do Teorema de Pitágoras, relações métricas no triângulo retângulo e razões trigonométricas.</p>
-                <div id="rev-grp06-progresso" style="font-size:0.82rem; color:#34d399; font-weight:700; margin-top:0.55rem;"></div>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
-                <a href="jogo-grupo-06.html" class="btn-arena ciano" style="flex:1;">Abrir Canhão com Ângulo (2D) →</a>
-              </div>
-            </div>
-
-            <div id="rev-grp06-top5"></div>
-          </div>
+          <a href="../arquivo-9.html?fase=6" class="btn-arena ouro">Jogar Setor 06 →</a>
         </section>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 06</span>
-          </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 06</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Terraço da Antena — Sub-rotina AZIMUTE</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>AZIMUTE</strong> no duelo tático e desbloqueie o item <strong>Mira Trigonométrica</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=6" class="btn-arena ciano">Jogar Arquivo 9 — Setor 06 →</a>
-          </div>
-        </section>
-
-        <section data-arena-cap-slot="9ano-l05-cap-12"></section>
+        <section data-arena-cap-slot="9ano-l05-cap-12" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido &amp; Extra</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 12</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-12.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para fechar o Livro 5 com segurança total em trigonometria:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Explique como identificar corretamente cateto oposto, cateto adjacente e hipotenusa em triângulos rotacionados e escolher entre seno, cosseno e tangente.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique como identificar corretamente cateto oposto, cateto adjacente e hipotenusa em triângulos rotacionados e escolher entre seno, cosseno e tangente.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Mostre como a tabela exata de 30°, 45° e 60° nasce do triângulo equilátero e do quadrado, e resolva um problema que exija racionalizar o denominador.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Mostre como a tabela exata de 30°, 45° e 60° nasce do triângulo equilátero e do quadrado, e resolva um problema que exija racionalizar o denominador.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Crie 3 situações-problema envolvendo ângulo de elevação, ângulo de depressão e dupla visada (30° e 60°) com resolução comentada.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Crie 3 situações-problema envolvendo ângulo de elevação, ângulo de depressão e dupla visada (30° e 60°) com resolução comentada.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Explique como identificar corretamente cateto oposto, cateto adjacente e hipotenusa em triângulos rotacionados e escolher entre seno, cosseno e tangente.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique como identificar corretamente cateto oposto, cateto adjacente e hipotenusa em triângulos rotacionados e escolher entre seno, cosseno e tangente.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Mostre como a tabela exata de 30°, 45° e 60° nasce do triângulo equilátero e do quadrado, e resolva um problema que exija racionalizar o denominador.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Mostre como a tabela exata de 30°, 45° e 60° nasce do triângulo equilátero e do quadrado, e resolva um problema que exija racionalizar o denominador.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Crie 3 situações-problema envolvendo ângulo de elevação, ângulo de depressão e dupla visada (30° e 60°) com resolução comentada.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Crie 3 situações-problema envolvendo ângulo de elevação, ângulo de depressão e dupla visada (30° e 60°) com resolução comentada.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir — Capítulo 12</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 5 • Grupo 6 • Módulos 96 a 102</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 12 e encerrar o Livro 5.</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 12.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="arena-mini-card">
+              <a href="jogo-grupo-06.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🕹️ Jogo do Grupo 6 <small>(extra)</small></h3>
+                  <p id="rev-grp-progresso">Canhão com Ângulo</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <button type="button" id="btn-abrir-top5-grp" class="arena-mini-textlink">🏆 Ver Top 5</button>
               </div>
             </div>
           </div>
@@ -160,6 +159,15 @@
       </div>
     </div>
   </main>
+
+  <!-- ==================== MODAL TOP 5 (JOGO DO GRUPO) ==================== -->
+  <div id="modal-top5-grp-fundo" class="modal-fundo">
+    <div class="modal-caixa escuro" role="dialog" aria-modal="true" style="max-width:520px;">
+      <div id="rev-grp-top5" data-gid="jogo-grupo-06"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:0.9rem;">
+        <button type="button" id="btn-fechar-top5-grp" class="btn btn-outline" style="background:#1e293b;color:#f8fafc;border-color:#334155;">Fechar</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
@@ -195,19 +203,25 @@
     (function () {
       function atualizarCardJogo() {
         if (!window.CMAT_PERFIL) return;
-        window.CMAT_PERFIL.renderizarTop5('rev-grp06-top5', 'jogo-grupo-06', {
+        window.CMAT_PERFIL.renderizarTop5('rev-grp-top5', 'jogo-grupo-06', {
           titulo: 'Canhão com Ângulo (Grupo 6)',
           tema: 'escuro'
         });
-        var elProg = document.getElementById('rev-grp06-progresso');
+        var elProg = document.getElementById('rev-grp-progresso');
         if (elProg) {
           var p = window.CMAT_PERFIL.carregarPerfil();
           var reg = p.progresso && p.progresso['jogo-grupo-06'];
-          elProg.textContent = reg
-            ? ('Seu melhor desempenho: ' + reg.melhorAcertos + '/' + reg.total + ' alvos • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★')
-            : 'Seu perfil ainda não registrou partida neste jogo.';
+          if (reg) {
+            elProg.textContent = 'Recorde: ' + reg.melhorAcertos + '/' + reg.total + ' • ' + reg.melhorPts + ' pts • ' + reg.estrelas + ' ★';
+          }
         }
       }
+      var btnA = document.getElementById('btn-abrir-top5-grp');
+      var btnF = document.getElementById('btn-fechar-top5-grp');
+      var fundo = document.getElementById('modal-top5-grp-fundo');
+      if (btnA && fundo) btnA.addEventListener('click', function () { fundo.classList.add('aberto'); });
+      if (btnF && fundo) btnF.addEventListener('click', function () { fundo.classList.remove('aberto'); });
+      if (fundo) fundo.addEventListener('click', function (ev) { if (ev.target === fundo) fundo.classList.remove('aberto'); });
       document.addEventListener('DOMContentLoaded', atualizarCardJogo);
       document.addEventListener('cmat:perfil-atualizado', atualizarCardJogo);
     })();

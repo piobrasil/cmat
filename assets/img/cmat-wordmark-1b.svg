@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 8 206 41" fill="none" role="img" aria-label="CMAT">
+  <path d="M46 16 A16 16 0 1 0 46 40" stroke="#0f172a" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M68 44 V13 L86 32 L104 13 V44" stroke="#0f172a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 44 L140 12.5 L158 44" stroke="#0f172a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="129.5" y1="33" x2="150.5" y2="33" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M174 13.5 H214" stroke="#0f172a" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M194 21 V44" stroke="#2563eb" stroke-width="4.6" stroke-linecap="round"/>
+</svg>

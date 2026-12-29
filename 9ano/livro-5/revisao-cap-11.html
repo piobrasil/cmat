@@ -65,77 +65,86 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 11</h1>
+          <span class="arena-clean-sub">Triângulo retângulo</span>
         </div>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 06</span>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../arquivo-9.html?fase=6" class="arena-campanha-strip" aria-label="Arquivo 9 — Setor 06: Sub-rotina AZIMUTE">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Arquivo 9 • Setor 06</span>
+            <strong>🗂️ Arquivo 9 — Setor 06: Sub-rotina AZIMUTE</strong>
+            <span>Este capítulo prepara você para o Setor 06 da campanha do 9º Ano.</span>
           </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 06</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Terraço da Antena — Sub-rotina AZIMUTE</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>AZIMUTE</strong> no duelo tático e desbloqueie o item <strong>Mira Trigonométrica</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=6" class="btn-arena ciano">Jogar Arquivo 9 — Setor 06 →</a>
-          </div>
-        </section>
+          <span class="arena-campanha-strip-cta">Abrir mapa da campanha →</span>
+        </a>
 
-        <section data-arena-cap-slot="9ano-l05-cap-11"></section>
+        <section data-arena-cap-slot="9ano-l05-cap-11" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 11</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-11.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para dominar Pitágoras e as relações métricas no triângulo retângulo:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Liste os principais ternos pitagóricos e explique como classificar um triângulo (acutângulo, retângulo ou obtusângulo) comparando a² com b² + c².”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Liste os principais ternos pitagóricos e explique como classificar um triângulo (acutângulo, retângulo ou obtusângulo) comparando a² com b² + c².">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Monte um guia rápido indicando quando escolher cada relação métrica (h² = mn, b² = an, c² = am e ah = bc) a partir dos dados do problema.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um guia rápido indicando quando escolher cada relação métrica (h² = mn, b² = an, c² = am e ah = bc) a partir dos dados do problema.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Deduza, passo a passo por Pitágoras, as fórmulas da diagonal do quadrado (d = ℓ√2) e da altura do triângulo equilátero (h = ℓ√3/2) com exemplos.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Deduza, passo a passo por Pitágoras, as fórmulas da diagonal do quadrado (d = ℓ√2) e da altura do triângulo equilátero (h = ℓ√3/2) com exemplos.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Liste os principais ternos pitagóricos e explique como classificar um triângulo (acutângulo, retângulo ou obtusângulo) comparando a² com b² + c².”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Liste os principais ternos pitagóricos e explique como classificar um triângulo (acutângulo, retângulo ou obtusângulo) comparando a² com b² + c².">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Monte um guia rápido indicando quando escolher cada relação métrica (h² = mn, b² = an, c² = am e ah = bc) a partir dos dados do problema.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Monte um guia rápido indicando quando escolher cada relação métrica (h² = mn, b² = an, c² = am e ah = bc) a partir dos dados do problema.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Deduza, passo a passo por Pitágoras, as fórmulas da diagonal do quadrado (d = ℓ√2) e da altura do triângulo equilátero (h = ℓ√3/2) com exemplos.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Deduza, passo a passo por Pitágoras, as fórmulas da diagonal do quadrado (d = ℓ√2) e da altura do triângulo equilátero (h = ℓ√3/2) com exemplos.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir — Capítulo 11</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 5 • Grupo 6 • Módulos 91 a 95</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 11 e explorar o conteúdo digital <strong>ODA - Teorema de Pitágoras</strong>.</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 11.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-  </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
   <div id="modal-info-fundo" class="modal-fundo">

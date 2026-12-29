@@ -65,77 +65,86 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 9</h1>
+          <span class="arena-clean-sub">Equação do 2º grau</span>
         </div>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 05</span>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../arquivo-9.html?fase=5" class="arena-campanha-strip" aria-label="Arquivo 9 — Setor 05: Sub-rotina DISCRIMINANTE">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Arquivo 9 • Setor 05</span>
+            <strong>🗂️ Arquivo 9 — Setor 05: Sub-rotina DISCRIMINANTE</strong>
+            <span>Este capítulo prepara você para o Setor 05 da campanha do 9º Ano.</span>
           </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 05</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Torre do Roteador — Sub-rotina DISCRIMINANTE</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>DISCRIMINANTE</strong> no duelo tático e desbloqueie o item <strong>Chave de Bhaskara</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=5" class="btn-arena ciano">Jogar Arquivo 9 — Setor 05 →</a>
-          </div>
-        </section>
+          <span class="arena-campanha-strip-cta">Abrir mapa da campanha →</span>
+        </a>
 
-        <section data-arena-cap-slot="9ano-l05-cap-09"></section>
+        <section data-arena-cap-slot="9ano-l05-cap-09" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 9</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-09.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para dominar Bhaskara, discriminante Δ e relações de Girard:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Explique passo a passo como resolver equações do 2º grau incompletas (b = 0 e c = 0) sem precisar recorrer à Fórmula de Bhaskara.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique passo a passo como resolver equações do 2º grau incompletas (b = 0 e c = 0) sem precisar recorrer à Fórmula de Bhaskara.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/e99ec7eb-3531-4172-82be-99d57e5eca52/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Resuma o papel do discriminante Δ = b² − 4ac na quantidade de raízes reais e resolva um problema de parâmetro exigindo raiz dupla.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Resuma o papel do discriminante Δ = b² − 4ac na quantidade de raízes reais e resolva um problema de parâmetro exigindo raiz dupla.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Crie 3 exercícios aplicando Soma (S = −b/a) e Produto (P = c/a), incluindo o cálculo de x₁² + x₂² e 1/x₁ + 1/x₂ sem achar as raízes.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Crie 3 exercícios aplicando Soma (S = −b/a) e Produto (P = c/a), incluindo o cálculo de x₁² + x₂² e 1/x₁ + 1/x₂ sem achar as raízes.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Explique passo a passo como resolver equações do 2º grau incompletas (b = 0 e c = 0) sem precisar recorrer à Fórmula de Bhaskara.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique passo a passo como resolver equações do 2º grau incompletas (b = 0 e c = 0) sem precisar recorrer à Fórmula de Bhaskara.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Resuma o papel do discriminante Δ = b² − 4ac na quantidade de raízes reais e resolva um problema de parâmetro exigindo raiz dupla.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Resuma o papel do discriminante Δ = b² − 4ac na quantidade de raízes reais e resolva um problema de parâmetro exigindo raiz dupla.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Crie 3 exercícios aplicando Soma (S = −b/a) e Produto (P = c/a), incluindo o cálculo de x₁² + x₂² e 1/x₁ + 1/x₂ sem achar as raízes.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Crie 3 exercícios aplicando Soma (S = −b/a) e Produto (P = c/a), incluindo o cálculo de x₁² + x₂² e 1/x₁ + 1/x₂ sem achar as raízes.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir — Capítulo 9</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 5 • Grupo 5 • Módulos 73 a 81</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 9 e explorar o conteúdo digital <strong>ODA - Roleta das raízes</strong>.</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 9.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-  </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
   <div id="modal-info-fundo" class="modal-fundo">

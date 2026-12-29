@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meu Plano de Estudos na CMAT: trilha personalizada, habilidades, pré-requisitos, Caderno de Erros, revisão espaçada e perguntas frequentes." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>CMAT — Meu Plano de Estudos</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/cmat.css" />
+  <style>
+    .rota-wrap { max-width: 1020px; margin: 1.25rem auto 3.5rem; padding: 0 1rem; }
+    .rota-hero { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--serie-cor, var(--blue)); border-radius: 16px; padding: 1.25rem 1.35rem; margin-bottom: 1rem; }
+    .rota-hero-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.7rem; }
+    .rota-btn-duvidas { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.38rem 0.78rem; border-radius: 999px; background: var(--prof-bg, #eff6ff); border: 1px solid var(--prof-borda, #cbd7ea); color: var(--prof-texto, var(--serie-cor, var(--blue))); font-size: 0.78rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: filter 0.15s ease; }
+    .rota-btn-duvidas:hover { filter: brightness(0.96); }
+    .rota-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.55rem; margin-top: 0.9rem; }
+    .rota-kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.65rem 0.75rem; text-align: center; }
+    .rota-kpi strong { display: block; font-size: 1.35rem; line-height: 1.1; }
+    .rota-kpi span { font-size: 0.72rem; font-weight: 700; color: #475569; }
+    .rota-sec { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.15rem 1.3rem; margin-bottom: 1rem; }
+    .rota-sec h2 { font-size: 1.12rem; margin: 0.1rem 0 0.65rem; color: #0f172a; }
+    .rota-lista { display: flex; flex-direction: column; gap: 0.65rem; }
+    .rota-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; border: 1px solid #e2e8f0; border-left: 4px solid var(--serie-cor, var(--blue)); border-radius: 12px; padding: 0.85rem 1rem; background: #fff; }
+    .rota-card.erros { border-left-color: #2563eb; background: #eff6ff; }
+    .rota-card.apoio { border-left-color: #dc2626; background: #fef2f2; }
+    .rota-card.revisar { border-left-color: #7c3aed; background: #f5f3ff; }
+    .rota-card.praticando { border-left-color: #d97706; background: #fffbeb; }
+    .rota-card.inicio { border-left-color: #059669; background: #ecfdf5; }
+    .rota-card-info { flex: 1; min-width: 220px; }
+    .rota-card-tit { font-weight: 800; font-size: 0.94rem; color: #0f172a; }
+    .rota-card-sub { font-size: 0.8rem; color: #475569; margin-top: 0.18rem; line-height: 1.45; }
+    .rota-prereq { margin-top: 0.32rem; font-size: 0.76rem; color: #7f1d1d; }
+    .rota-prereq a { color: inherit; font-weight: 800; text-decoration: underline; }
+    .rota-hab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.7rem; }
+    .rota-hab-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.85rem 0.95rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.35rem; }
+    .rota-hab-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .rota-hab-nome { font-weight: 800; font-size: 0.86rem; color: #0f172a; line-height: 1.3; }
+    .rota-hab-eixo { font-size: 0.68rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+    .rota-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .rota-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--serie-cor, var(--blue)); }
+    .rota-hab-meta { font-size: 0.75rem; color: #475569; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .rota-hab-link { font-size: 0.76rem; font-weight: 800; color: var(--serie-cor, var(--blue)); text-decoration: none; }
+    .rota-hab-link:hover { text-decoration: underline; }
+    .tag-dom { display: inline-block; padding: 0.14rem 0.46rem; border-radius: 999px; font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
+    .tag-dom.dominado { background: #dcfce7; color: #166534; }
+    .tag-dom.consolidado { background: #dbeafe; color: #1e40af; }
+    .tag-dom.praticando { background: #fef3c7; color: #92400e; }
+    .tag-dom.revisar { background: #f3e8ff; color: #6b21a8; }
+    .tag-dom.apoio { background: #fee2e2; color: #991b1b; }
+    .tag-dom.nao_iniciado { background: #e2e8f0; color: #475569; }
+    .rota-faq details { border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; background: #f8fafc; }
+    .rota-faq summary { font-weight: 800; font-size: 0.88rem; color: #0f172a; cursor: pointer; }
+    .rota-faq details p { font-size: 0.84rem; color: #334155; line-height: 1.55; margin: 0.45rem 0 0; }
+    .rota-aviso-treino { background: #fffbeb; border: 1px solid #f59e0b; color: #92400e; border-radius: 12px; padding: 0.7rem 0.95rem; font-size: 0.84rem; margin-bottom: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  </style>
+</head>
+<body data-base="./" data-pagina="rota-recomendada.html">
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || '');
+      var s = p.get('serie') || '9ano';
+      if (['7ano', '8ano', '9ano'].indexOf(s) === -1) s = '9ano';
+      document.body.setAttribute('data-serie', s);
+      window.__CMAT_SERIE_ROTA = s;
+    })();
+  </script>
+
+  <!-- ==================== BARRA SUPERIOR PADRÃO CMAT (FIXA) ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a id="rota-brand-home" href="index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span id="rota-trilha-serie">9º Ano</span><span>›</span><strong>Meu Plano de Estudos</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT">
+    <div class="gaveta-topo">
+      <div>
+        <strong id="rota-gaveta-titulo" style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 9º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Navegação rápida</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div id="rota-gaveta-secao" class="gaveta-secao">CMAT — Central de Matemática</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <main class="rota-wrap">
+    <div id="rota-aviso-treino" class="rota-aviso-treino" style="display:none;">
+      <span><strong>Modo Treino ativo:</strong> suas recomendações abaixo usam apenas os testes deste navegador. Vincule sua Chave Oficial para salvar sua evolução o ano todo.</span>
+      <button type="button" id="rota-btn-vincular" class="btn btn-sm" style="background:#d97706; color:#fff; border:none;">Vincular chave</button>
+    </div>
+
+    <section class="rota-hero">
+      <div class="rota-hero-topo">
+        <div>
+          <span class="kicker">Trilha Personalizada • Evolução Real</span>
+          <h1 class="card-title" style="font-size:1.42rem; margin:0.15rem 0 0.35rem;"><span class="ico-ui-row"><svg class="ico-ui lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg><span>Meu Plano de Estudos</span></span></h1>
+        </div>
+        <a href="#faq" class="rota-btn-duvidas" title="Ir para as perguntas frequentes">? Dúvidas ↓</a>
+      </div>
+      <p id="rota-subtitulo" style="font-size:0.88rem; color:#475569; margin:0; max-width:740px;">
+        A CMAT analisa suas 1ª tentativas, seu <em>Caderno de Erros</em> e o tempo desde sua última prática para indicar exatamente o melhor próximo passo — no seu ritmo.
+      </p>
+      <div class="rota-kpis" id="rota-kpis"></div>
+    </section>
+
+    <section class="rota-sec">
+      <span class="kicker">Próximos Passos Sugeridos</span>
+      <h2>Foque nestas prioridades agora</h2>
+      <div id="rota-prioridades" class="rota-lista"></div>
+    </section>
+
+    <section class="rota-sec">
+      <span class="kicker">Mapa de Domínio • Base Conectada (7º → 9º)</span>
+      <h2>Suas habilidades em Matemática</h2>
+      <p style="font-size:0.82rem; color:#64748b; margin:-0.3rem 0 0.8rem;">
+        Cada atividade feita atualiza automaticamente a habilidade correspondente. Quando um tema exige base anterior, a CMAT aponta o pré-requisito para você reforçar sem travar.
+      </p>
+      <div id="rota-habilidades" class="rota-hab-grid"></div>
+    </section>
+
+    <section class="rota-sec rota-faq" id="faq">
+      <span class="kicker">Dúvidas Frequentes</span>
+      <h2>FAQ — Como funciona Meu Plano de Estudos</h2>
+
+      <details open>
+        <summary>Como a CMAT escolhe o que recomendar para mim?</summary>
+        <p>Ela segue 4 prioridades simples: <strong>1º)</strong> questões pendentes no seu <em>Caderno de Erros</em>; <strong>2º)</strong> atividades em que você precisou de mais apoio (incluindo pré-requisitos de base); <strong>3º)</strong> conteúdos que você já dominou há mais de <strong>21 dias</strong> (revisão para não esquecer antes da prova); e <strong>4º)</strong> temas que ainda estão em prática (50% a 74%).</p>
+      </details>
+
+      <details>
+        <summary>O que significam Dominado, Consolidado, Praticando, Revisar e Em apoio?</summary>
+        <p><strong>Dominado:</strong> acertou 87,5% ou mais já na 1ª tentativa (nos últimos 21 dias). <strong>Consolidado:</strong> alcançou ≥ 75% com boa evolução após praticar. <strong>Praticando:</strong> está entre 50% e 74% — quase lá! <strong>Revisar:</strong> você já mandava bem, mas faz mais de 21 dias que não pratica esse tema. <strong>Em apoio:</strong> merece um reforço calmo no passo a passo ou na habilidade de base.</p>
+      </details>
+
+      <details>
+        <summary>Por que a 1ª tentativa importa tanto?</summary>
+        <p>Quando repetimos o mesmo desafio várias vezes seguidas, é fácil decorar a resposta certa sem ter certeza do raciocínio. A 1ª tentativa mostra com honestidade o que você realmente lembra naquele momento — exatamente como acontece em uma prova!</p>
+      </details>
+
+      <details>
+        <summary>Errar uma questão prejudica minha nota ou meu ranking?</summary>
+        <p><strong>Não!</strong> Os desafios da CMAT são uma <em>academia de treino</em>: errar é seguro e serve só para apontar qual passo você precisa revisar. Suas estrelas (★) e o ranking sempre guardam a sua melhor marca.</p>
+      </details>
+
+      <details>
+        <summary>Como funciona a ligação entre conteúdos de séries diferentes?</summary>
+        <p>A Matemática é uma escada: por exemplo, para mandar bem em <em>Equações do 2º grau</em> no 9º Ano, você precisa de base firme em <em>Produtos notáveis</em> e <em>Equações do 1º grau</em>. Sempre que você trava em um tema avançado, esta página mostra o atalho direto para revisar o pré-requisito.</p>
+      </details>
+
+      <details>
+        <summary>Estou no Modo Treino. Minhas recomendações ficam salvas?</summary>
+        <p>Elas funcionam enquanto os dados ficarem neste navegador, mas <strong>nada é salvo no seu usuário na nuvem</strong>. Vincule sua Chave Oficial CMAT (entregue pelo Prof. Pedro) para levar sua rota, seu <em>Caderno de Erros</em> e suas conquistas para qualquer aparelho.</p>
+      </details>
+
+      <details>
+        <summary>Perdi minha chave ou vou trocar de celular. O que eu faço?</summary>
+        <p>Peça sua chave ao Prof. Pedro em sala (ele recupera em segundos na Central do Professor) e digite após o prefixo <code>CMAT-</code> na aba <strong>Chave</strong> do seu Perfil. Toda a sua evolução volta na hora.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="rodape">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</footer>
+
+  <script>
+    (function () {
+      var s = window.__CMAT_SERIE_ROTA || '9ano';
+      if (s === '7ano') document.write('<script src="dados/estrutura-7ano.js"><\/script>');
+      else if (s === '8ano') document.write('<script src="dados/estrutura-8ano.js"><\/script>');
+      else document.write('<script src="dados/estrutura-9ano.js"><\/script>');
+    })();
+  </script>
+  <script src="dados/habilidades-cmat.js"></script>
+  <script src="assets/js/cmat-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var serie = window.__CMAT_SERIE_ROTA || '9ano';
+      var rotSerie = serie === '7ano' ? '7º Ano' : (serie === '8ano' ? '8º Ano' : '9º Ano');
+      var el = function (id) { return document.getElementById(id); };
+      var esc = function (s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      };
+
+      if (el('rota-trilha-serie')) el('rota-trilha-serie').textContent = rotSerie;
+      if (el('rota-gaveta-titulo')) el('rota-gaveta-titulo').textContent = 'CMAT • ' + rotSerie;
+      if (el('rota-gaveta-secao')) el('rota-gaveta-secao').textContent = 'CMAT — Central de Matemática • ' + rotSerie;
+      if (el('rota-brand-home')) el('rota-brand-home').href = serie === '9ano' ? 'index.html' : (serie + '/index.html');
+
+      var ROT_DOM = {
+        dominado: 'Dominado',
+        consolidado: 'Consolidado',
+        praticando: 'Praticando',
+        revisar: 'Revisar (>21d)',
+        apoio: 'Em apoio',
+        nao_iniciado: 'Não iniciado'
+      };
+
+      function labelAtiv(id) {
+        return String(id || '').replace(/^lab-/, '').replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      }
+
+      function lerMapaAtiv() {
+        try {
+          var raw = window.localStorage.getItem('cmat_atividades_mapa_v1');
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+
+      function lerCadernoErros() {
+        try {
+          var raw = window.localStorage.getItem('cmat_caderno_erros_' + serie + '_v1');
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function primeirosModulosEstrutura(qtd) {
+        var est = window.CMAT_ESTRUTURA;
+        var out = [];
+        if (!est || !Array.isArray(est.livros)) return out;
+        est.livros.forEach(function (liv) {
+          (liv.capitulos || []).forEach(function (cap) {
+            (cap.blocos || []).forEach(function (b) {
+              if (out.length < qtd && b.status === 'pronto' && b.arquivo) {
+                out.push({ titulo: (b.rotulo_modulos || 'Mód.') + ' • ' + b.titulo, href: b.arquivo, cap: cap.titulo });
+              }
+            });
+          });
+        });
+        return out;
+      }
+
+      function renderizarRota() {
+        var perfApi = window.CMAT_PERFIL;
+        if (!perfApi) return;
+        var perfil = perfApi.carregarPerfil();
+        var emTreino = perfApi.ehModoTreino ? perfApi.ehModoTreino(perfil) : false;
+        var avisoT = el('rota-aviso-treino');
+        if (avisoT) avisoT.style.display = emTreino ? 'flex' : 'none';
+        var btnVinc = el('rota-btn-vincular');
+        if (btnVinc) btnVinc.onclick = function () { perfApi.abrirModalPerfil('chave'); };
+
+        var sub = el('rota-subtitulo');
+        if (sub) {
+          sub.innerHTML = emTreino
+            ? 'Você está no <strong>Modo Treino</strong>. Explore sua trilha abaixo e vincule sua Chave Oficial quando quiser salvar sua evolução real.'
+            : 'Olá, <strong>' + esc(perfApi.getCodinome(perfil)) + '</strong> (' + esc(perfil.turma) + ')! Esta rota combina suas 1ª tentativas, seu <em>Caderno de Erros</em> e o tempo de revisão para guiar o seu próximo passo.';
+        }
+
+        var prog = perfil.progresso || {};
+        var ids = Object.keys(prog);
+        var mapaAtiv = lerMapaAtiv();
+        var habApi = window.CMAT_HABILIDADES;
+        var cont = { dominado: 0, consolidado: 0, praticando: 0, revisar: 0, apoio: 0 };
+        var porHab = {};
+        var apoioLista = [];
+        var revisarLista = [];
+        var praticandoLista = [];
+
+        ids.forEach(function (id) {
+          var it = prog[id];
+          if (!it) return;
+          var dm = perfApi.calcularDominioAtividade ? perfApi.calcularDominioAtividade(it) : 'praticando';
+          if (cont[dm] !== undefined) cont[dm]++;
+          var habId = habApi ? habApi.classificarAtividade(id, serie) : 'razoes-proporcoes';
+          if (!porHab[habId]) porHab[habId] = { somaPrim: 0, somaUlt: 0, qtd: 0, qtdPrim: 0, dominadas: 0 };
+          var tot = Math.max(1, Number(it.total || 8));
+          var ultVal = it.ult !== undefined ? Number(it.ult) : Number(it.melhorAcertos || 0);
+          porHab[habId].somaUlt += (ultVal / tot) * 100;
+          porHab[habId].qtd++;
+          if (it.prim !== undefined) {
+            porHab[habId].somaPrim += (Number(it.prim) / tot) * 100;
+            porHab[habId].qtdPrim++;
+          }
+          if (dm === 'dominado' || dm === 'consolidado') porHab[habId].dominadas++;
+
+          var obj = { id: id, it: it, dm: dm, habId: habId, href: mapaAtiv[id] || '' };
+          if (dm === 'apoio') apoioLista.push(obj);
+          else if (dm === 'revisar') revisarLista.push(obj);
+          else if (dm === 'praticando') praticandoLista.push(obj);
+        });
+
+        el('rota-kpis').innerHTML =
+          '<div class="rota-kpi"><strong style="color:#166534;">' + cont.dominado + '</strong><span>Dominadas</span></div>' +
+          '<div class="rota-kpi"><strong style="color:#1e40af;">' + cont.consolidado + '</strong><span>Consolidadas</span></div>' +
+          '<div class="rota-kpi"><strong style="color:#92400e;">' + cont.praticando + '</strong><span>Praticando</span></div>' +
+          '<div class="rota-kpi"><strong style="color:#6b21a8;">' + cont.revisar + '</strong><span>Revisar (&gt;21d)</span></div>' +
+          '<div class="rota-kpi"><strong style="color:#991b1b;">' + cont.apoio + '</strong><span>Em apoio</span></div>';
+
+        var cards = [];
+        var caderno = lerCadernoErros();
+        var ICO_BOOK = '<svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>';
+        if (caderno.length > 0) {
+          cards.push(
+            '<div class="rota-card erros">' +
+              '<div class="rota-card-info">' +
+                '<div class="rota-card-tit"><span class="ico-ui-row">' + ICO_BOOK + '<span>Caderno de Erros (' + caderno.length + (caderno.length === 1 ? ' questão pendente' : ' questões pendentes') + ')</span></span></div>' +
+                '<div class="rota-card-sub">Você errou essas questões recentemente. Acertar agora remove o item e fixa o raciocínio!</div>' +
+              '</div>' +
+              '<button type="button" id="rota-abrir-caderno" class="btn btn-blue btn-sm">Revisar erros →</button>' +
+            '</div>'
+          );
+        } else {
+          cards.push(
+            '<div class="rota-card inicio">' +
+              '<div class="rota-card-info">' +
+                '<div class="rota-card-tit"><span class="ico-ui-row">' + ICO_BOOK + '<span>Caderno de Erros em dia!</span></span></div>' +
+                '<div class="rota-card-sub">Quando você errar alguma questão em um desafio, ela aparece aqui automaticamente para você revisar depois.</div>' +
+              '</div>' +
+              '<button type="button" id="rota-abrir-caderno" class="btn btn-outline btn-sm">Abrir caderno</button>' +
+            '</div>'
+          );
+        }
+
+        function cardAtiv(obj, cls, motivo) {
+          var tot = Math.max(1, Number(obj.it.total || 8));
+          var pctPrim = obj.it.prim !== undefined ? Math.round((Number(obj.it.prim) / tot) * 100) + '% na 1ª tent.' : '';
+          var hab = habApi ? habApi.obter(obj.habId) : null;
+          var hrefFinal = obj.href || (hab && hab.exemplos && hab.exemplos[serie]) || (serie === '9ano' ? 'index.html' : serie + '/index.html');
+          var preHtml = '';
+          if (cls === 'apoio' && habApi) {
+            var pres = habApi.obterPrerequisitos(obj.habId);
+            if (pres.length) {
+              var linksP = pres.map(function (pr) {
+                var pHref = (pr.exemplos && pr.exemplos[serie]) || 'index.html';
+                return '<a href="' + pHref + '">' + esc(pr.nome) + '</a>';
+              }).join(' • ');
+              preHtml = '<div class="rota-prereq">Base recomendada antes: ' + linksP + '</div>';
+            }
+          }
+          return '<div class="rota-card ' + cls + '">' +
+            '<div class="rota-card-info">' +
+              '<div class="rota-card-tit">' + esc(labelAtiv(obj.id)) + ' <span class="tag-dom ' + obj.dm + '">' + ROT_DOM[obj.dm] + '</span></div>' +
+              '<div class="rota-card-sub">' + motivo + (pctPrim ? ' • ' + pctPrim : '') + (hab ? ' • ' + esc(hab.nome) : '') + '</div>' +
+              preHtml +
+            '</div>' +
+            '<a class="btn btn-outline btn-sm" href="' + hrefFinal + '">Praticar agora →</a>' +
+          '</div>';
+        }
+
+        apoioLista.slice(0, 3).forEach(function (o) { cards.push(cardAtiv(o, 'apoio', 'Prioridade máxima: reforce com calma o passo a passo')); });
+        revisarLista.slice(0, 2).forEach(function (o) { cards.push(cardAtiv(o, 'revisar', 'Revisão espaçada: faz mais de 21 dias desde a última vez')); });
+        praticandoLista.slice(0, 2).forEach(function (o) { cards.push(cardAtiv(o, 'praticando', 'Falta pouco para consolidar este conteúdo')); });
+
+        if (!apoioLista.length && !revisarLista.length && !praticandoLista.length && !caderno.length) {
+          var iniciais = primeirosModulosEstrutura(3);
+          if (iniciais.length) {
+            iniciais.forEach(function (m) {
+              cards.push(
+                '<div class="rota-card inicio">' +
+                  '<div class="rota-card-info">' +
+                    '<div class="rota-card-tit">' + esc(m.titulo) + '</div>' +
+                    '<div class="rota-card-sub">Ótimo ponto de partida no ' + rotSerie + ' • ' + esc(m.cap) + '</div>' +
+                  '</div>' +
+                  '<a class="btn btn-blue btn-sm" href="' + m.href + '">Começar →</a>' +
+                '</div>'
+              );
+            });
+          } else {
+            cards.push('<div class="rota-card inicio"><div class="rota-card-info"><div class="rota-card-tit">Comece explorando qualquer módulo do ' + rotSerie + '</div><div class="rota-card-sub">Assim que você concluir seu primeiro desafio, sua rota personalizada aparece aqui!</div></div></div>');
+          }
+        }
+
+        el('rota-prioridades').innerHTML = cards.join('');
+        var btnCad = el('rota-abrir-caderno');
+        if (btnCad) {
+          btnCad.addEventListener('click', function () {
+            if (window.CMAT_DESAFIO && typeof window.CMAT_DESAFIO.abrirModalCadernoErros === 'function') {
+              window.CMAT_DESAFIO.abrirModalCadernoErros();
+              return;
+            }
+            var sc = document.createElement('script');
+            sc.src = 'assets/js/cmat-desafio-engine.js';
+            sc.onload = function () {
+              if (window.CMAT_DESAFIO && typeof window.CMAT_DESAFIO.abrirModalCadernoErros === 'function') {
+                window.CMAT_DESAFIO.abrirModalCadernoErros();
+              }
+            };
+            document.body.appendChild(sc);
+          });
+        }
+
+        // Mapa de Habilidades
+        var habEl = el('rota-habilidades');
+        if (habApi && habEl) {
+          habEl.innerHTML = habApi.lista.map(function (h) {
+            var st = porHab[h.id];
+            var media = st ? Math.round((st.qtdPrim > 0 ? st.somaPrim / st.qtdPrim : st.somaUlt / st.qtd)) : 0;
+            var dm = !st ? 'nao_iniciado' : (media >= 85 ? 'dominado' : (media >= 70 ? 'consolidado' : (media >= 50 ? 'praticando' : 'apoio')));
+            var href = (h.exemplos && h.exemplos[serie]) || 'index.html';
+            return '<div class="rota-hab-card">' +
+              '<div class="rota-hab-topo">' +
+                '<div><div class="rota-hab-eixo">' + esc(h.eixo) + '</div><div class="rota-hab-nome">' + esc(h.nome) + '</div></div>' +
+                '<span class="tag-dom ' + dm + '">' + ROT_DOM[dm] + '</span>' +
+              '</div>' +
+              '<div class="rota-bar"><span style="width:' + (st ? media : 0) + '%;"></span></div>' +
+              '<div class="rota-hab-meta">' +
+                '<span>' + (st ? (st.qtd + ' ativ. • média ' + media + '%') : 'Ainda não praticada') + '</span>' +
+                '<a class="rota-hab-link" href="' + href + '">' + (st ? 'Reforçar →' : 'Explorar →') + '</a>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      // Aguarda cmat-perfil.js carregado pelo cmat-core.js
+      var tentativas = 0;
+      var timer = setInterval(function () {
+        tentativas++;
+        if (window.CMAT_PERFIL) {
+          clearInterval(timer);
+          renderizarRota();
+          document.addEventListener('cmat:perfil-atualizado', renderizarRota);
+          document.addEventListener('cmat:caderno-erros', renderizarRota);
+        } else if (tentativas > 40) {
+          clearInterval(timer);
+        }
+      }, 100);
+    })();
+  </script>
+</body>
+</html>

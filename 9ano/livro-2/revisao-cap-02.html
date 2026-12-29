@@ -69,77 +69,86 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 2</h1>
+          <span class="arena-clean-sub">Números reais e potenciação</span>
         </div>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 02</span>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../arquivo-9.html?fase=2" class="arena-campanha-strip" aria-label="Arquivo 9 — Setor 02: Sub-rotina CRIPTO-R">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Arquivo 9 • Setor 02</span>
+            <strong>🗂️ Arquivo 9 — Setor 02: Sub-rotina CRIPTO-R</strong>
+            <span>Este capítulo prepara você para o Setor 02 da campanha do 9º Ano.</span>
           </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 02</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Subsolo dos Servidores — Sub-rotina CRIPTO-R</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>CRIPTO-R</strong> no duelo tático e desbloqueie o item <strong>Chave de Radical</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=2" class="btn-arena ciano">Jogar Arquivo 9 — Setor 02 →</a>
-          </div>
-        </section>
+          <span class="arena-campanha-strip-cta">Abrir mapa da campanha →</span>
+        </a>
 
-        <section data-arena-cap-slot="9ano-l02-cap-02"></section>
+        <section data-arena-cap-slot="9ano-l02-cap-02" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 2</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-02.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/ecfa24a9-6991-48c0-baac-8c525f528bc4/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Explique as relações entre os conjuntos ℕ, ℤ, ℚ, 𝕀 e ℝ, dando exemplos de decimais exatos, dízimas periódicas e irracionais localizados na reta real.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique as relações entre os conjuntos ℕ, ℤ, ℚ, 𝕀 e ℝ, dando exemplos de decimais exatos, dízimas periódicas e irracionais localizados na reta real.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/ecfa24a9-6991-48c0-baac-8c525f528bc4/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5<sup>2</sup>)<sup>3</sup> e 5<sup>2<sup>3</sup></sup>.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5²)³ e 5 elevado a 2³.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Elabore 3 problemas inéditos envolvendo notação científica (números muito grandes e muito pequenos) e as quatro operações com potências de base 10 para revisão antes da avaliação.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 3 problemas inéditos envolvendo notação científica (números muito grandes e muito pequenos) e as quatro operações com potências de base 10 para revisão antes da avaliação.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Explique as relações entre os conjuntos ℕ, ℤ, ℚ, 𝕀 e ℝ, dando exemplos de decimais exatos, dízimas periódicas e irracionais localizados na reta real.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique as relações entre os conjuntos ℕ, ℤ, ℚ, 𝕀 e ℝ, dando exemplos de decimais exatos, dízimas periódicas e irracionais localizados na reta real.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5<sup>2</sup>)<sup>3</sup> e 5<sup>2<sup>3</sup></sup>.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Monte um quadro comparando as 5 propriedades da potenciação nos reais, a justificativa para expoente zero e expoente inteiro negativo, e a diferença entre (5²)³ e 5 elevado a 2³.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Elabore 3 problemas inéditos envolvendo notação científica (números muito grandes e muito pequenos) e as quatro operações com potências de base 10 para revisão antes da avaliação.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 3 problemas inéditos envolvendo notação científica (números muito grandes e muito pequenos) e as quatro operações com potências de base 10 para revisão antes da avaliação.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir e ODA Jogo dos montes</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 2 • Grupo 2 • Módulos 19 a 23</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 2 e explorar o ODA <strong>Jogo dos montes</strong> (Módulo 19).</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 2.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-  </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
   <div id="modal-info-fundo" class="modal-fundo">

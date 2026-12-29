@@ -55,85 +55,80 @@
 
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 4</h1>
+          <span class="arena-clean-sub">Números reais</span>
         </div>
 
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Vila Brisa: O Verão que Tentaram Cancelar • Fase 1</h2>
-            <span class="arena-selo">Encerramento do Grupo 1</span>
+        <!-- PROTAGONISTA: VILA BRISA -->
+        <section class="arena-hero-campanha" aria-label="Missão Vila Brisa">
+          <div class="arena-hero-campanha-txt">
+            <div><span class="arena-step-pill missao">Missão • Destaque do 8º Ano</span></div>
+            <h2>🌤️ Vila Brisa — Fase 1 — Beco do Sinal Fraco</h2>
+            <p>Você chegou ao fechamento da Fase 1! Encare os desafios da campanha e salve o bairro.</p>
           </div>
-
-          <div class="grid-2">
-            <div class="base-card">
-              <div>
-                <span class="fase-tag ciano">RPG Híbrido • Livro 1 • Grupo 1 (Cap. 1 a 4)</span>
-                <h3 class="fase-titulo">Fase 1 — Beco do Sinal Fraco</h3>
-                <p class="fase-desc">Crie seu personagem, junte-se a Tainá, Breno e Malu e encare o <strong>Seu Severino (Fiscal do Silêncio)</strong> usando Pitágoras, π, fração geratriz, raízes, potenciação e notação científica para restaurar as cores do primeiro bairro de Vila Brisa.</p>
-                <div style="margin-top:0.65rem; padding:0.55rem 0.78rem; border-radius:10px; background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.45); color:#fde047; font-size:0.82rem; font-weight:700;">
-                  💻 Jogue no computador ou no tablet para obter a melhor experiência!
-                </div>
-                <div id="rev-vb-progresso" style="font-size:0.84rem; color:#34d399; font-weight:700; margin-top:0.65rem;"></div>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.5rem;">
-                <a href="../vila-brisa.html?fase=1" class="btn-arena ciano" style="flex:1;">Jogar Vila Brisa — Fase 1 →</a>
-              </div>
-            </div>
-
-            <div class="base-card" style="padding:0; overflow:hidden; position:relative; min-height:220px; border-color:rgba(34,211,238,0.4);">
-              <img src="../../assets/img/jogo-8ano/cenario-fase-01.jpg" alt="Cenário da Fase 1 — Beco do Sinal Fraco em Vila Brisa" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              <div style="position:absolute; inset:auto 0 0 0; padding:0.75rem 1rem; background:linear-gradient(transparent, rgba(15,23,42,0.92)); color:#f8fafc; font-size:0.82rem;">
-                <strong>Beco do Sinal Fraco</strong> • Desbloqueie a habilidade <em>Atalho Diagonal</em> e descubra o primeiro recado do <strong>Mr. PIB</strong>.
-              </div>
-            </div>
-          </div>
+          <a href="../vila-brisa.html?fase=1" class="btn-arena ouro">Jogar Fase 1 →</a>
         </section>
 
-        <section data-arena-cap-slot="8ano-l01-cap-04"></section>
+        <section data-arena-cap-slot="8ano-l01-cap-04" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 4</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-04.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/50d4561f-5f1a-4cd8-a521-63046238783f/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para estudar de forma organizada antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Desenhe mentalmente a inclusão ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ e dê dois exemplos de números irracionais (𝕀) que completam a reta real.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Desenhe mentalmente a inclusão ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ e dê dois exemplos de números irracionais (𝕀) que completam a reta real.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/50d4561f-5f1a-4cd8-a521-63046238783f/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Explique com exemplos por que expoente negativo inverte a base e como converter potência de expoente fracionário em radical.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique com exemplos por que expoente negativo inverte a base e como converter potência de expoente fracionário em radical.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Elabore 3 conversões para notação científica (números muito grandes e muito pequenos) e uma multiplicação entre potências de 10.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 3 conversões para notação científica (números muito grandes e muito pequenos) e uma multiplicação entre potências de 10.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Desenhe mentalmente a inclusão ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ e dê dois exemplos de números irracionais (𝕀) que completam a reta real.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Desenhe mentalmente a inclusão ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ e dê dois exemplos de números irracionais (𝕀) que completam a reta real.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Explique com exemplos por que expoente negativo inverte a base e como converter potência de expoente fracionário em radical.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique com exemplos por que expoente negativo inverte a base e como converter potência de expoente fracionário em radical.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Elabore 3 conversões para notação científica (números muito grandes e muito pequenos) e uma multiplicação entre potências de 10.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Elabore 3 conversões para notação científica (números muito grandes e muito pequenos) e uma multiplicação entre potências de 10.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Seção Para Conferir — Capítulo 4</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 1 • Grupo 1 • Módulos 16 a 18</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 4 (Números reais).</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 4.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>

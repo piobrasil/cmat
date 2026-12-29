@@ -67,77 +67,86 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 22</h1>
+          <span class="arena-clean-sub">Área de figuras planas</span>
         </div>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 12</span>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../arquivo-9.html?fase=12" class="arena-campanha-strip" aria-label="Arquivo 9 — Setor 12: Sub-rotina VÉRTICE-9">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Arquivo 9 • Setor 12</span>
+            <strong>🗂️ Arquivo 9 — Setor 12: Sub-rotina VÉRTICE-9</strong>
+            <span>Este capítulo prepara você para o Setor 12 da campanha do 9º Ano.</span>
           </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 12</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Núcleo VÉRTICE-9 — Sub-rotina VÉRTICE-9</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>VÉRTICE-9</strong> no duelo tático e desbloqueie o item <strong>Matriz Isométrica</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=12" class="btn-arena ciano">Jogar Arquivo 9 — Setor 12 →</a>
-          </div>
-        </section>
+          <span class="arena-campanha-strip-cta">Abrir mapa da campanha →</span>
+        </a>
 
-        <section data-arena-cap-slot="9ano-l09-cap-22"></section>
+        <section data-arena-cap-slot="9ano-l09-cap-22" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 22</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-22.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/9adad9a5-c7ae-4f82-83bd-c8216eb55a74/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para dominar todas as fórmulas de área antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Compare as fórmulas de área do paralelogramo, losango e trapézio, explicando como cada uma se relaciona com a área de um retângulo e aplicando o trapézio à superfície lateral de um tronco de pirâmide.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Compare as fórmulas de área do paralelogramo, losango e trapézio, explicando como cada uma se relaciona com a área de um retângulo e aplicando o trapézio à superfície lateral de um tronco de pirâmide.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/9adad9a5-c7ae-4f82-83bd-c8216eb55a74/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Quando devemos usar (b·h)/2, (ℓ²√3)/4 ou a Fórmula de Heron na área do triângulo? Resolva um exemplo completo de cada caso destacando os cuidados com unidades.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Quando devemos usar (b·h)/2, (ℓ²√3)/4 ou a Fórmula de Heron na área do triângulo? Resolva um exemplo completo de cada caso destacando os cuidados com unidades.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Mostre passo a passo como calcular o apótema com trigonometria para usar A = p·a e resolva um problema combinando coroa circular π(R² − r²) e setor circular (α/360°)πr².”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Mostre passo a passo como calcular o apótema com trigonometria para usar A = p·a e resolva um problema combinando coroa circular π(R² − r²) e setor circular (α/360°)πr².">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Compare as fórmulas de área do paralelogramo, losango e trapézio, explicando como cada uma se relaciona com a área de um retângulo e aplicando o trapézio à superfície lateral de um tronco de pirâmide.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Compare as fórmulas de área do paralelogramo, losango e trapézio, explicando como cada uma se relaciona com a área de um retângulo e aplicando o trapézio à superfície lateral de um tronco de pirâmide.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Quando devemos usar (b·h)/2, (ℓ²√3)/4 ou a Fórmula de Heron na área do triângulo? Resolva um exemplo completo de cada caso destacando os cuidados com unidades.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Quando devemos usar (b·h)/2, (ℓ²√3)/4 ou a Fórmula de Heron na área do triângulo? Resolva um exemplo completo de cada caso destacando os cuidados com unidades.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Mostre passo a passo como calcular o apótema com trigonometria para usar A = p·a e resolva um problema combinando coroa circular π(R² − r²) e setor circular (α/360°)πr².”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Mostre passo a passo como calcular o apótema com trigonometria para usar A = p·a e resolva um problema combinando coroa circular π(R² − r²) e setor circular (α/360°)πr².">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir — Capítulo 22</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 9 • Grupo 12 • Módulos 169 a 175</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 22.</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 22.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-  </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
   <div id="modal-info-fundo" class="modal-fundo">

@@ -1056,33 +1056,54 @@
 
     var html = '';
 
+    // Ícones SVG minimalistas (monocromáticos na cor da série)
+    function icoNav(d) {
+      return '<svg class="gaveta-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+    }
+    var ICO_CONHECA = icoNav('<circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>');
+    var ICO_PLANO = icoNav('<circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>');
+    var ICO_LOCK = icoNav('<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>');
+    var ICO_UNLOCK = icoNav('<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path>');
+    var ICO_ZAP = icoNav('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>');
+    var ICO_SUN = icoNav('<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>');
+    var ICO_FOLDER = icoNav('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>');
+    var ICO_USERS = icoNav('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>');
+    var ICO_CHART = icoNav('<line x1="6" y1="20" x2="6" y2="14"></line><line x1="12" y1="20" x2="12" y2="6"></line><line x1="18" y1="20" x2="18" y2="10"></line>');
+    var ICO_SEARCH = icoNav('<circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>');
+    var ICO_CARD = icoNav('<rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="7" y1="10" x2="11" y2="10"></line><line x1="7" y1="14" x2="17" y2="14"></line>');
+    var ICO_ORDER = icoNav('<path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path>');
+    var ICO_SLIDES = icoNav('<rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line>');
+    var ICO_LAYERS = icoNav('<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline>');
+    var ICO_BOOK = icoNav('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>');
+    var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
+
     // Atalho fixo "Conheça a CMAT" (substitui o link redundante de Início já presente na barra superior)
     var linkVilaBrisa = (serie === '8ano')
       ? ('<a class="nav-item' + (paginaAtual === '8ano/vila-brisa.html' ? ' ativo' : '') + '" href="' + base + '8ano/vila-brisa.html">' +
-          '<span class="nav-item-top">🌴 Vila Brisa • Campanha (8º Ano)</span>' +
+          '<span class="nav-item-top gaveta-linha-ico">' + ICO_SUN + '<span>Vila Brisa • Campanha (8º Ano)</span></span>' +
           '<span class="nav-item-sub">Mapa Vivo, Enigmas Visuais e Duelos</span>' +
         '</a>')
       : (serie === '7ano'
         ? ('<a class="nav-item' + (paginaAtual === '7ano/sinal-fantasma.html' ? ' ativo' : '') + '" href="' + base + '7ano/sinal-fantasma.html">' +
-            '<span class="nav-item-top">⚡ Sinal Fantasma • Campanha (7º Ano)</span>' +
+            '<span class="nav-item-top gaveta-linha-ico">' + ICO_ZAP + '<span>Sinal Fantasma • Campanha (7º Ano)</span></span>' +
             '<span class="nav-item-sub">Mapa das Fendas, Enigmas e Duelos</span>' +
           '</a>')
         : (serie === '9ano'
           ? ('<a class="nav-item' + (paginaAtual === '9ano/arquivo-9.html' ? ' ativo' : '') + '" href="' + base + '9ano/arquivo-9.html">' +
-              '<span class="nav-item-top">🗂️ Arquivo 9 • Campanha (9º Ano)</span>' +
+              '<span class="nav-item-top gaveta-linha-ico">' + ICO_FOLDER + '<span>Arquivo 9 • Campanha (9º Ano)</span></span>' +
               '<span class="nav-item-sub">Mapa da Rede, Enigmas e Duelos</span>' +
             '</a>')
           : ''));
 
     // Itens da Central do Professor no menu lateral (ordem fácil de reorganizar aqui)
     var ITENS_CENTRAL_PROF = [
-      { id: 'turma', label: '📊 Painel & Semáforo da Turma', href: base + 'painel-professor.html?serie=' + serie + '&aba=turma' },
-      { id: 'busca', label: '🔎 Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
-      { id: 'passaportes', label: '🪪 Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
-      { id: 'ordem', label: '🔄 Reorganizar ordem dos livros', acao: 'ordem' },
-      { id: 'pitches', label: '🎬 Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
-      { id: 'recursos', label: '📚 Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
-      { id: 'guia', label: '📘 Guia de Uso da Central', href: base + 'guia-professor.html?serie=' + serie }
+      { id: 'turma', ico: ICO_CHART, label: 'Painel & Semáforo da Turma', href: base + 'painel-professor.html?serie=' + serie + '&aba=turma' },
+      { id: 'busca', ico: ICO_SEARCH, label: 'Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
+      { id: 'passaportes', ico: ICO_CARD, label: 'Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
+      { id: 'ordem', ico: ICO_ORDER, label: 'Reorganizar ordem dos livros', acao: 'ordem' },
+      { id: 'pitches', ico: ICO_SLIDES, label: 'Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
+      { id: 'recursos', ico: ICO_LAYERS, label: 'Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
+      { id: 'guia', ico: ICO_BOOK, label: 'Guia de Uso da Central', href: base + 'guia-professor.html?serie=' + serie }
     ];
     var centralProfAberta = false;
     try {
@@ -1092,8 +1113,8 @@
     var blocoCentralProfHtml =
       '<div id="gaveta-central-prof" class="gaveta-prof-box' + (centralProfAberta ? ' aberto' : '') + '">' +
         '<button type="button" id="btn-gaveta-central-prof" class="gaveta-prof-toggle" aria-expanded="' + (centralProfAberta ? 'true' : 'false') + '">' +
-          '<span class="nav-item-top" id="gaveta-prof-titulo">' + (centralProfAberta ? '🔓' : '🔒') + ' Central do Professor</span>' +
-          '<span class="nav-item-sub">Acesso restrito • ' + rotuloAno + '</span>' +
+          '<span class="nav-item-top gaveta-linha-ico" id="gaveta-prof-titulo">' + (centralProfAberta ? ICO_UNLOCK : ICO_LOCK) + '<span>Central do Professor</span></span>' +
+          '<span class="nav-item-sub">Acesso restrito</span>' +
         '</button>' +
         '<div id="gaveta-prof-senha-box" class="gaveta-prof-senha" style="display:none;">' +
           '<input type="password" id="gaveta-prof-senha-input" class="gaveta-prof-input" placeholder="Senha do professor" autocomplete="current-password" />' +
@@ -1105,30 +1126,34 @@
         '</div>' +
         '<div id="gaveta-prof-lista" class="gaveta-prof-lista" style="display:' + (centralProfAberta ? 'flex' : 'none') + ';">' +
           ITENS_CENTRAL_PROF.map(function (it) {
+            var interno = '<span class="gaveta-linha-ico">' + it.ico + '<span>' + it.label + '</span></span>';
             if (it.acao) {
-              return '<button type="button" class="gaveta-prof-item" data-prof-acao="' + it.acao + '">' + it.label + '</button>';
+              return '<button type="button" class="gaveta-prof-item" data-prof-acao="' + it.acao + '">' + interno + '</button>';
             }
-            return '<a class="gaveta-prof-item" href="' + it.href + '">' + it.label + '</a>';
+            return '<a class="gaveta-prof-item" href="' + it.href + '">' + interno + '</a>';
           }).join('') +
-          '<button type="button" id="btn-gaveta-prof-sair" class="gaveta-prof-item gaveta-prof-sair">🚪 Bloquear Central</button>' +
+          '<button type="button" id="btn-gaveta-prof-sair" class="gaveta-prof-item gaveta-prof-sair"><span class="gaveta-linha-ico">' + ICO_LOGOUT + '<span>Bloquear Central</span></span></button>' +
         '</div>' +
       '</div>';
+
+    var linkRotaRecomendada =
+      '<a class="nav-item' + (paginaAtual === 'rota-recomendada.html' ? ' ativo' : '') + '" href="' + base + 'rota-recomendada.html?serie=' + serie + '">' +
+        '<span class="nav-item-top cmat-caderno-btn-gaveta"><span class="gaveta-linha-ico">' + ICO_PLANO + '<span>Meu Plano de Estudos</span></span><span id="cmat-caderno-badge" class="cmat-caderno-badge" style="display:none;" title="Questões pendentes no Caderno de Erros">0</span></span>' +
+        '<span class="nav-item-sub">Revisões, Caderno de Erros e FAQ</span>' +
+      '</a>';
 
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item gaveta-conheca-btn">' +
-        '<span class="nav-item-top">Conheça a CMAT</span>' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_CONHECA + '<span>Conheça a CMAT</span></span>' +
         '<span class="nav-item-sub">Guias para Alunos e Pais</span>' +
       '</button>' +
+      linkRotaRecomendada +
       blocoCentralProfHtml +
       linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
-        '<span class="nav-item-top">🤝 Colaboradores</span>' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_USERS + '<span>Colaboradores</span></span>' +
         '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
-      '</button>' +
-      '<button type="button" id="btn-gaveta-caderno-erros" class="nav-item gaveta-colab-btn">' +
-        '<span class="nav-item-top cmat-caderno-btn-gaveta"><span>📓 Caderno de Erros</span><span id="cmat-caderno-badge" class="cmat-caderno-badge" style="display:none;">0</span></span>' +
-        '<span class="nav-item-sub">Revisar questões que você errou nesta série</span>' +
       '</button>' +
       '<div class="gaveta-separador"></div>' +
       '</div>';
@@ -1330,7 +1355,7 @@
       if (btnProfToggle) btnProfToggle.setAttribute('aria-expanded', aberta ? 'true' : 'false');
       if (listaProfGav) listaProfGav.style.display = aberta ? 'flex' : 'none';
       if (boxProfSenha) boxProfSenha.style.display = 'none';
-      if (titProfGav) titProfGav.textContent = (aberta ? '🔓' : '🔒') + ' Central do Professor';
+      if (titProfGav) titProfGav.innerHTML = (aberta ? ICO_UNLOCK : ICO_LOCK) + '<span>Central do Professor</span>';
       if (errProfGav) errProfGav.textContent = '';
       if (inpProfSenha) inpProfSenha.value = '';
       try {
@@ -2109,6 +2134,26 @@
     }
   }
 
+  // Wordmark oficial CMAT — 1B Editorial Suíço (Arco + Seta), cor dinâmica por série
+  function aplicarWordmarkCMAT() {
+    var links = document.querySelectorAll('.brand-link');
+    if (!links || !links.length) return;
+    var svg =
+      '<svg class="cmat-wordmark-svg" viewBox="14 8 206 41" fill="none" role="img" aria-label="CMAT">' +
+        '<path d="M46 16 A16 16 0 1 0 46 40" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round"/>' +
+        '<path d="M68 44 V13 L86 32 L104 13 V44" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M122 44 L140 12.5 L158 44" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<line x1="129.5" y1="33" x2="150.5" y2="33" stroke="var(--serie-cor, #2563eb)" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M174 13.5 H214" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round"/>' +
+        '<path d="M194 21 V44" stroke="var(--serie-cor, #2563eb)" stroke-width="4.6" stroke-linecap="round"/>' +
+      '</svg>';
+    links.forEach(function (a) {
+      if (a.getAttribute('data-wordmark') === '1b') return;
+      a.setAttribute('data-wordmark', '1b');
+      a.innerHTML = svg;
+    });
+  }
+
   function iniciarControleOrdemLivros() {
     // O botão "Reorganizar ordem dos livros" foi movido para a Central do Professor no menu lateral.
     if (!byId('modal-ordem-fundo')) {
@@ -2805,6 +2850,7 @@
     aplicarTravaPaginaLivro();
     ativarLinkTopoGaveta();
     carregarEstruturaMenu();
+    aplicarWordmarkCMAT();
     iniciarControleOrdemLivros();
     iniciarControleTrocaSerie();
     sincronizarOrdemRemota();

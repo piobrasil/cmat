@@ -67,77 +67,86 @@
   <!-- ==================== ÁREA PRINCIPAL ==================== -->
   <main>
     <div class="container">
-      <div class="arena-shell">
-        <div class="arena-header-limpo">
+      <div class="arena-shell arena-clean-shell">
+        <div class="arena-clean-head">
           <h1 class="arena-titulo">Arena CMAT • Capítulo 15</h1>
+          <span class="arena-clean-sub">Inequações do 1º e 2º graus</span>
         </div>
 
-        <!-- CAMPANHA ARQUIVO 9 -->
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>🗂️ Arquivo 9 — Campanha (9º Ano)</h2>
-            <span class="arena-selo">Setor 08</span>
+        <!-- CAMPANHA EM ANDAMENTO -->
+        <a href="../arquivo-9.html?fase=8" class="arena-campanha-strip" aria-label="Arquivo 9 — Setor 08: Sub-rotina CORTA-FOGO">
+          <div class="arena-campanha-strip-txt">
+            <span class="arena-step-pill missao-soft">Arquivo 9 • Setor 08</span>
+            <strong>🗂️ Arquivo 9 — Setor 08: Sub-rotina CORTA-FOGO</strong>
+            <span>Este capítulo prepara você para o Setor 08 da campanha do 9º Ano.</span>
           </div>
-          <div class="base-card" style="border-color:rgba(34,211,238,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex:1; min-width:240px;">
-              <span class="fase-tag ciano">O Algoritmo da Escola • Setor 08</span>
-              <h3 class="fase-titulo" style="margin-top:0.25rem;">Corredor de Acesso — Sub-rotina CORTA-FOGO</h3>
-              <p style="font-size:0.88rem; color:var(--text-sec); margin-top:0.35rem;">Quebre o firewall visual, derrote <strong>CORTA-FOGO</strong> no duelo tático e desbloqueie o item <strong>Filtro de Intervalos</strong> no Dossiê.</p>
-            </div>
-            <a href="../arquivo-9.html?fase=8" class="btn-arena ciano">Jogar Arquivo 9 — Setor 08 →</a>
-          </div>
-        </section>
+          <span class="arena-campanha-strip-cta">Abrir mapa da campanha →</span>
+        </a>
 
-        <section data-arena-cap-slot="9ano-l07-cap-15"></section>
+        <section data-arena-cap-slot="9ano-l07-cap-15" data-arena-layout="limpo"></section>
 
         <section>
-          <div class="arena-secao-titulo">
-            <h2>Base de Apoio</h2>
-            <span class="arena-selo" style="color:#a7f3d0; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.12);">Estudo Guiado &amp; Jornada COC</span>
+          <div class="arena-clean-sec-head" style="margin-bottom:0.55rem;">
+            <div class="arena-clean-sec-title">
+              <span class="arena-step-pill revisar">Revisar</span>
+              <h2>Apoio Rápido</h2>
+            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="base-card">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-                <div>
-                  <span class="fase-tag ciano">Estudo Guiado</span>
-                  <h3 class="fase-titulo">Caderno de Revisão — Capítulo 15</h3>
+          <div class="arena-apoio-grid">
+            <div class="arena-mini-card">
+              <a href="mapa-cap-15.html" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🗺️ Mapa Mental</h3>
+                  <p>Resumo visual com regras, fórmulas e exemplos.</p>
                 </div>
-                <a href="https://notebook.google.com/notebook/36b7bbf6-5b95-4dcf-9b48-00a2148cb76e/preview" target="_blank" rel="noopener noreferrer" class="btn-arena ciano" style="width:auto; padding:0.55rem 0.95rem;">Abrir Caderno de Estudo Guiado ↗</a>
-              </div>
-              <p class="fase-desc" style="margin-top:0;">Utilize os roteiros de revisão e as perguntas-chave abaixo para dominar o estudo de sinais e inequações antes das provas:</p>
-              <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                <div class="roteiro-item">
-                  <span>“Explique passo a passo como o sinal de a e os zeros da função determinam o estudo do sinal nas inequações do 1º e do 2º grau.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Explique passo a passo como o sinal de a e os zeros da função determinam o estudo do sinal nas inequações do 1º e do 2º grau.">Copiar</button>
+                <span class="arena-mini-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="arena-mini-card">
+              <a href="https://notebook.google.com/notebook/36b7bbf6-5b95-4dcf-9b48-00a2148cb76e/preview" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>📘 Estudo Guiado</h3>
+                  <p>Caderno de revisão para consultar antes da prova.</p>
                 </div>
-                <div class="roteiro-item">
-                  <span>“Monte um guia comparando os casos em que Δ = 0 ou Δ &lt; 0 produzem S = ℝ, S = ∅, S = {x₀} ou S = ℝ − {x₀}.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Monte um guia comparando os casos em que Δ = 0 ou Δ &lt; 0 produzem S = ℝ, S = ∅, S = {x₀} ou S = ℝ − {x₀}.">Copiar</button>
-                </div>
-                <div class="roteiro-item">
-                  <span>“Resolva exemplos de inequação-quociente (x − 3)/(x + 2) ≥ 0 e de domínio real de √(9 − x²) destacando por que o denominador exige bolinha aberta.”</span>
-                  <button type="button" class="btn-copiar-roteiro" data-texto="Resolva exemplos de inequação-quociente (x − 3)/(x + 2) ≥ 0 e de domínio real de √(9 − x²) destacando por que o denominador exige bolinha aberta.">Copiar</button>
-                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
+              <div class="arena-mini-card-foot">
+                <details class="arena-roteiros-det">
+                  <summary>Ver 3 perguntas para revisar</summary>
+                  <div class="arena-roteiros-lista">
+                    <div class="roteiro-item">
+                      <span>“Explique passo a passo como o sinal de a e os zeros da função determinam o estudo do sinal nas inequações do 1º e do 2º grau.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Explique passo a passo como o sinal de a e os zeros da função determinam o estudo do sinal nas inequações do 1º e do 2º grau.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Monte um guia comparando os casos em que Δ = 0 ou Δ &lt; 0 produzem S = ℝ, S = ∅, S = {x₀} ou S = ℝ − {x₀}.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Monte um guia comparando os casos em que Δ = 0 ou Δ &lt; 0 produzem S = ℝ, S = ∅, S = {x₀} ou S = ℝ − {x₀}.">Copiar</button>
+                    </div>
+                    <div class="roteiro-item">
+                      <span>“Resolva exemplos de inequação-quociente (x − 3)/(x + 2) ≥ 0 e de domínio real de √(9 − x²) destacando por que o denominador exige bolinha aberta.”</span>
+                      <button type="button" class="btn-copiar-roteiro" data-texto="Resolva exemplos de inequação-quociente (x − 3)/(x + 2) ≥ 0 e de domínio real de √(9 − x²) destacando por que o denominador exige bolinha aberta.">Copiar</button>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div class="base-card">
-              <div>
-                <span class="fase-tag esmeralda">Jornada COC</span>
-                <h3 class="fase-titulo">Para Conferir — Capítulo 15</h3>
-                <p class="fase-desc" style="margin-top:0.5rem;">Ao finalizar o <strong>Livro 7 • Grupo 8 • Módulos 121 a 126</strong>, acesse o <strong>Jornada COC</strong> para concluir a seção digital <strong>Para Conferir</strong> do Capítulo 15 e explorar o conteúdo digital <strong>ODA - Loteria das Inequações</strong>.</p>
-              </div>
-              <div>
-                <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Acessar Jornada COC ↗</a>
-              </div>
+            <div class="arena-mini-card">
+              <a href="https://jornada.coc.com.br/" target="_blank" rel="noopener noreferrer" class="arena-mini-card-hit">
+                <div class="arena-mini-card-hit-txt">
+                  <h3>🌐 Jornada COC</h3>
+                  <p>Seção digital <strong>Para Conferir</strong> de Capítulo 15.</p>
+                </div>
+                <span class="arena-mini-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-  </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
   <div id="modal-info-fundo" class="modal-fundo">
