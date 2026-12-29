@@ -1156,6 +1156,37 @@ body.slide-dark .pitch-dot.ativa {
   display: block;
 }
 
+.lab-overlay-voltar {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 125;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.3);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.lab-overlay-voltar:hover {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+.lab-overlay.aberto.modulo-real .lab-overlay-voltar {
+  display: inline-flex;
+}
+
 .lab-preview-card {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;

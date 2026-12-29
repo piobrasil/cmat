@@ -274,11 +274,29 @@
   var labOverlay = document.getElementById('lab-overlay');
   var labIframe = document.getElementById('lab-overlay-iframe');
 
+  function garantirBotaoVoltarLab() {
+    if (!labOverlay) return null;
+    var btn = labOverlay.querySelector('.lab-overlay-voltar');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lab-overlay-voltar';
+      btn.setAttribute('aria-label', 'Voltar à apresentação');
+      btn.textContent = '← Voltar à apresentação';
+      btn.addEventListener('click', fecharLabCompleto);
+      labOverlay.appendChild(btn);
+    }
+    return btn;
+  }
+
   function abrirLabCompleto(url) {
     if (!labOverlay || !labIframe) {
       window.open(url, '_blank');
       return;
     }
+    var ehModuloReal = String(url || '').indexOf('lab-misturador.html') === -1;
+    garantirBotaoVoltarLab();
+    labOverlay.classList.toggle('modulo-real', ehModuloReal);
     if (!labIframe.getAttribute('src') || labIframe.getAttribute('src') !== url) {
       labIframe.setAttribute('src', url);
     }
@@ -286,7 +304,10 @@
   }
 
   function fecharLabCompleto() {
-    if (labOverlay) labOverlay.classList.remove('aberto');
+    if (labOverlay) {
+      labOverlay.classList.remove('aberto');
+      labOverlay.classList.remove('modulo-real');
+    }
   }
 
   window.addEventListener('message', function (e) {

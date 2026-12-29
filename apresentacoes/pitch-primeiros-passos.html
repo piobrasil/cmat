@@ -1035,27 +1035,27 @@
         <span class="kicker">04 • Experimente ao vivo</span>
         <h2 class="slide-titulo">Laboratórios Interativos: <span class="destaque">mexa e descubra o porquê</span></h2>
 
-        <div class="lab-preview-card" role="button" tabindex="0" onclick="window.CMAT_PITCH.abrirLab('lab-misturador.html')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.CMAT_PITCH.abrirLab('lab-misturador.html');}" title="Clique para abrir o Misturador de Razão e Diluição em página inteira">
+        <div id="pp-lab-card" class="lab-preview-card" role="button" tabindex="0" onclick="window.CMAT_PITCH.abrirLab(this.getAttribute('data-lab-url') || 'lab-misturador.html')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.CMAT_PITCH.abrirLab(this.getAttribute('data-lab-url') || 'lab-misturador.html');}" data-lab-url="lab-misturador.html" title="Clique para abrir o laboratório interativo em página inteira">
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <span class="lab-preview-pill"><svg class="pitch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-9.5V3"></path><line x1="8" y1="14" x2="16" y2="14"></line></svg> Experimento em Página Inteira</span>
-            <h3 style="font-size:1.4rem; font-weight:900; color:var(--text-main); line-height:1.18;">Misturador de Razão e Diluição</h3>
-            <p class="card-texto" style="font-size:0.95rem;">
+            <span id="pp-lab-pill" class="lab-preview-pill"><svg class="pitch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-9.5V3"></path><line x1="8" y1="14" x2="16" y2="14"></line></svg> 7º Ano • Experimento em Página Inteira</span>
+            <h3 id="pp-lab-titulo" style="font-size:1.4rem; font-weight:900; color:var(--text-main); line-height:1.18;">Misturador de Razão e Diluição</h3>
+            <p id="pp-lab-desc" class="card-texto" style="font-size:0.95rem;">
               Misture <strong>Suco concentrado</strong> e <strong>Água</strong> no frasco graduado, veja a simplificação automática da razão em tempo real e encare os modos <strong>Exploração Livre</strong>, <strong>Alvo de Mistura</strong> e <strong>Desafio</strong>!
             </p>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
-              <span class="btn-acao"><svg class="pitch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-9.5V3"></path><line x1="8" y1="14" x2="16" y2="14"></line></svg> Abrir Experimento Agora →</span>
+              <span class="btn-acao"><svg class="pitch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-9.5V3"></path><line x1="8" y1="14" x2="16" y2="14"></line></svg> Abrir Laboratório Agora →</span>
             </div>
 
             <div class="barra-personagens" style="padding:10px 14px; margin-top:4px;">
               <img class="anim-lobo-festa" style="height:68px;" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo empolgado" />
-              <div class="balao-fala lobo" style="max-width:none; font-size:0.86rem;">
+              <div id="pp-lab-fala" class="balao-fala lobo" style="max-width:none; font-size:0.86rem;">
                 <span class="falante">Lobo • Mascote</span>
                 Testando ao vivo você enxerga na hora por que a regra funciona — e nunca mais esquece!
               </div>
             </div>
           </div>
 
-          <div class="lab-preview-beaker">
+          <div id="pp-lab-preview" class="lab-preview-beaker">
             <svg viewBox="0 0 430 330" role="img" aria-label="Prévia do Misturador de Razão e Diluição">
               <defs>
                 <clipPath id="clip-prev-pp">
@@ -1840,6 +1840,76 @@
         }
       };
 
+      var SVG_LAB_7ANO = document.getElementById('pp-lab-preview') ? document.getElementById('pp-lab-preview').innerHTML : '';
+      var LAB_POR_SERIE = {
+        '7ano': {
+          url: 'lab-misturador.html',
+          pill: '7º Ano • Experimento em Página Inteira',
+          titulo: 'Misturador de Razão e Diluição',
+          desc: 'Misture <strong>Suco concentrado</strong> e <strong>Água</strong> no frasco graduado, veja a simplificação automática da razão em tempo real e encare os modos <strong>Exploração Livre</strong>, <strong>Alvo de Mistura</strong> e <strong>Desafio</strong>!',
+          fala: '<span class="falante">Lobo • Mascote</span>Testando ao vivo você enxerga na hora por que a regra funciona — e nunca mais esquece!',
+          svg: SVG_LAB_7ANO
+        },
+        '8ano': {
+          url: '../8ano/livro-1/mod-01-02.html#lab',
+          pill: '8º Ano • Livro 1 • Mód. 1 e 2',
+          titulo: 'Construções com Régua e Compasso',
+          desc: 'Trace passo a passo <strong>Mediatriz de um segmento</strong> e <strong>Bissetriz de um ângulo</strong> usando régua e compasso digitais, explore a demonstração animada e teste seu domínio no modo <strong>Desafio</strong>!',
+          fala: '<span class="falante">Lobo • Mascote</span>Cada arco do compasso revela exatamente por que a mediatriz divide o segmento ao meio em 90°!',
+          svg: '<svg viewBox="0 0 430 330" role="img" aria-label="Prévia de Mediatriz e Bissetriz com régua e compasso">' +
+            '<rect x="10" y="10" width="410" height="310" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>' +
+            '<g stroke="#e2e8f0" stroke-width="1">' +
+              '<line x1="50" y1="30" x2="50" y2="290"/><line x1="110" y1="30" x2="110" y2="290"/><line x1="170" y1="30" x2="170" y2="290"/><line x1="230" y1="30" x2="230" y2="290"/><line x1="290" y1="30" x2="290" y2="290"/><line x1="350" y1="30" x2="350" y2="290"/>' +
+              '<line x1="30" y1="70" x2="400" y2="70"/><line x1="30" y1="130" x2="400" y2="130"/><line x1="30" y1="190" x2="400" y2="190"/><line x1="30" y1="250" x2="400" y2="250"/>' +
+            '</g>' +
+            '<path d="M180 42 A148 148 0 0 1 215 280" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>' +
+            '<path d="M250 42 A148 148 0 0 0 215 280" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>' +
+            '<line x1="215" y1="34" x2="215" y2="286" stroke="#059669" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="95" y1="162" x2="335" y2="162" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<rect x="215" y="148" width="14" height="14" fill="none" stroke="#059669" stroke-width="2"/>' +
+            '<circle cx="95" cy="162" r="5.5" fill="#2563eb"/><text x="80" y="182" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">A</text>' +
+            '<circle cx="335" cy="162" r="5.5" fill="#7c3aed"/><text x="342" y="182" font-family="sans-serif" font-size="14" font-weight="800" fill="#0f172a">B</text>' +
+            '<circle cx="215" cy="162" r="5" fill="#059669"/><text x="200" y="182" font-family="sans-serif" font-size="13" font-weight="800" fill="#059669">M</text>' +
+            '<circle cx="215" cy="70" r="4.5" fill="#dc2626"/><text x="225" y="74" font-family="sans-serif" font-size="12" font-weight="800" fill="#dc2626">P₁</text>' +
+            '<circle cx="215" cy="254" r="4.5" fill="#dc2626"/><text x="225" y="258" font-family="sans-serif" font-size="12" font-weight="800" fill="#dc2626">P₂</text>' +
+            '<rect x="24" y="22" width="142" height="26" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>' +
+            '<text x="95" y="39" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#047857">Mediatriz &amp; Bissetriz</text>' +
+            '<text x="410" y="310" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>' +
+          '</svg>'
+        },
+        '9ano': {
+          url: '../9ano/livro-1/mod-11-18.html#lab',
+          pill: '9º Ano • Livro 1 • Mód. 11 a 18',
+          titulo: 'Variações e Gráficos',
+          desc: 'Altere parâmetros em tempo real e observe como as <strong>variações de grandeza</strong> transformam tabelas e curvas no <strong>plano cartesiano</strong> com leitura imediata de inclinação, raiz e comportamento!',
+          fala: '<span class="falante">Lobo • Mascote</span>Quando você mexe no controle e vê o gráfico reagir ao vivo, tabela e curva viram a mesma história!',
+          svg: '<svg viewBox="0 0 430 330" role="img" aria-label="Prévia de Variações e Gráficos no plano cartesiano">' +
+            '<rect x="10" y="10" width="410" height="310" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>' +
+            '<g stroke="#e2e8f0" stroke-width="1">' +
+              '<line x1="60" y1="36" x2="60" y2="276"/><line x1="100" y1="36" x2="100" y2="276"/><line x1="140" y1="36" x2="140" y2="276"/><line x1="180" y1="36" x2="180" y2="276"/><line x1="220" y1="36" x2="220" y2="276"/><line x1="260" y1="36" x2="260" y2="276"/><line x1="300" y1="36" x2="300" y2="276"/><line x1="340" y1="36" x2="340" y2="276"/><line x1="380" y1="36" x2="380" y2="276"/>' +
+              '<line x1="60" y1="36" x2="380" y2="36"/><line x1="60" y1="76" x2="380" y2="76"/><line x1="60" y1="116" x2="380" y2="116"/><line x1="60" y1="156" x2="380" y2="156"/><line x1="60" y1="196" x2="380" y2="196"/><line x1="60" y1="236" x2="380" y2="236"/><line x1="60" y1="276" x2="380" y2="276"/>' +
+            '</g>' +
+            '<line x1="60" y1="196" x2="390" y2="196" stroke="#334155" stroke-width="2.2"/>' +
+            '<line x1="180" y1="28" x2="180" y2="282" stroke="#334155" stroke-width="2.2"/>' +
+            '<polygon points="394,196 385,191 385,201" fill="#334155"/><polygon points="180,22 175,31 185,31" fill="#334155"/>' +
+            '<g font-family="sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">' +
+              '<text x="100" y="210">−2</text><text x="140" y="210">−1</text><text x="220" y="210">1</text><text x="260" y="210">2</text><text x="300" y="210">3</text><text x="340" y="210">4</text>' +
+              '<text x="394" y="210" font-weight="800">x</text>' +
+            '</g>' +
+            '<g font-family="sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="end">' +
+              '<text x="173" y="240">−1</text><text x="173" y="160">1</text><text x="173" y="120">2</text><text x="173" y="80">3</text><text x="173" y="40">4</text>' +
+              '<text x="170" y="29" font-weight="800">y</text>' +
+            '</g>' +
+            '<line x1="68" y1="252" x2="368" y2="48" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M96 64 Q180 264 316 58" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+            '<circle cx="180" cy="176" r="5" fill="#2563eb"/><circle cx="260" cy="122" r="5" fill="#2563eb"/><circle cx="300" cy="95" r="5" fill="#2563eb"/>' +
+            '<rect x="26" y="24" width="128" height="24" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>' +
+            '<text x="90" y="40" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#1d4ed8">Variações &amp; Gráficos</text>' +
+            '<text x="410" y="310" text-anchor="end" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#64748b" opacity="0.72">Prof. Pedro Ivo Brasil</text>' +
+          '</svg>'
+        }
+      };
+
       var CHAVE_SERIE = 'cmat_pitch_serie_2027';
 
       function aplicarSerie(id) {
@@ -1847,6 +1917,20 @@
         var chaveSerie = SERIES[id] ? id : '7ano';
         document.body.setAttribute('data-serie', chaveSerie);
         try { localStorage.setItem(CHAVE_SERIE, chaveSerie); } catch (e) {}
+
+        var lab = LAB_POR_SERIE[chaveSerie] || LAB_POR_SERIE['7ano'];
+        var labCard = document.getElementById('pp-lab-card');
+        var labPill = document.getElementById('pp-lab-pill');
+        var labTit = document.getElementById('pp-lab-titulo');
+        var labDesc = document.getElementById('pp-lab-desc');
+        var labFala = document.getElementById('pp-lab-fala');
+        var labPrev = document.getElementById('pp-lab-preview');
+        if (labCard) labCard.setAttribute('data-lab-url', lab.url);
+        if (labPill) labPill.innerHTML = '<svg class="pitch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5 19a2 2 0 0 0 1.8 2.9h10.4A2 2 0 0 0 19 19l-5-9.5V3"></path><line x1="8" y1="14" x2="16" y2="14"></line></svg> ' + lab.pill;
+        if (labTit) labTit.textContent = lab.titulo;
+        if (labDesc) labDesc.innerHTML = lab.desc;
+        if (labFala) labFala.innerHTML = lab.fala;
+        if (labPrev && lab.svg) labPrev.innerHTML = lab.svg;
 
         document.querySelectorAll('[data-set-serie]').forEach(function (btn) {
           btn.classList.toggle('ativa', btn.getAttribute('data-set-serie') === id);
