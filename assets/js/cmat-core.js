@@ -1101,6 +1101,7 @@
       { id: 'busca', ico: ICO_SEARCH, label: 'Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
       { id: 'passaportes', ico: ICO_CARD, label: 'Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
       { id: 'ordem', ico: ICO_ORDER, label: 'Reorganizar ordem dos livros', acao: 'ordem' },
+      { id: 'serie', ico: ICO_LAYERS, label: 'Trocar série (7º / 8º / 9º)', acao: 'serie' },
       { id: 'pitches', ico: ICO_SLIDES, label: 'Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
       { id: 'recursos', ico: ICO_LAYERS, label: 'Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
       { id: 'guia', ico: ICO_BOOK, label: 'Guia de Uso da Central', href: base + 'guia-professor.html?serie=' + serie }
@@ -1418,10 +1419,12 @@
       });
     }
     if (listaProfGav) {
-      listaProfGav.querySelectorAll('[data-prof-acao="ordem"]').forEach(function (btnOrd) {
-        btnOrd.addEventListener('click', function () {
+      listaProfGav.querySelectorAll('[data-prof-acao]').forEach(function (btnAcao) {
+        btnAcao.addEventListener('click', function () {
+          var acao = btnAcao.getAttribute('data-prof-acao');
           fecharGaveta();
-          abrirModalOrdem();
+          if (acao === 'ordem') abrirModalOrdem();
+          else if (acao === 'serie') abrirModalSerie();
         });
       });
     }
