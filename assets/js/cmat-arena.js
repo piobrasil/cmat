@@ -1387,7 +1387,7 @@
                 '<span class="arena-hand-votes">' +
                   '<span class="arena-vote-pct" data-mpct="' + i + '">' + (st.tot > 0 ? pct + '%' : '') + '</span>' +
                   '<button type="button" class="arena-vote-btn" data-mdec="' + i + '" tabindex="-1">−</button>' +
-                  '<input type="number" min="0" inputmode="numeric" class="arena-vote-input" data-minp="' + i + '" value="' + v + '" aria-label="Votos em ' + LETRAS[i] + '" />' +
+                  '<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="arena-vote-input" data-minp="' + i + '" value="' + v + '" aria-label="Votos em ' + LETRAS[i] + '" />' +
                   '<button type="button" class="arena-vote-btn plus" data-minc="' + i + '" tabindex="-1">+</button>' +
                 '</span>' +
               '</div>' +
@@ -1419,14 +1419,29 @@
       });
     });
 
+    function selecionarCelula(inp) {
+      if (!inp) return;
+      try {
+        inp.focus({ preventScroll: true });
+      } catch (e) {
+        try { inp.focus(); } catch (e2) {}
+      }
+      try { inp.select(); } catch (e) {}
+      try { inp.setSelectionRange(0, String(inp.value || '').length); } catch (e) {}
+    }
+
     var inputsMao = Array.prototype.slice.call(host.stage.querySelectorAll('[data-minp]'));
     inputsMao.forEach(function (inp) {
       var i = parseInt(inp.getAttribute('data-minp'), 10);
       inp.addEventListener('focus', function () {
-        setTimeout(function () { try { inp.select(); } catch (e) {} }, 0);
+        setTimeout(function () {
+          try { inp.select(); inp.setSelectionRange(0, String(inp.value || '').length); } catch (e) {}
+        }, 0);
       });
       inp.addEventListener('input', function () {
-        host.votosMao[host.qIdx][i] = Math.max(0, parseInt(inp.value, 10) || 0);
+        var limpo = String(inp.value || '').replace(/\D+/g, '');
+        if (inp.value !== limpo) inp.value = limpo;
+        host.votosMao[host.qIdx][i] = Math.max(0, parseInt(limpo, 10) || 0);
         atualizarVisuaisMaoAoVivo();
       });
       inp.addEventListener('keydown', function (ev) {
@@ -1436,11 +1451,10 @@
         if (avanca) {
           ev.preventDefault();
           host.votosMao[host.qIdx][i] = Math.max(0, parseInt(inp.value, 10) || 0);
+          if (inp.value === '') inp.value = '0';
           atualizarVisuaisMaoAoVivo();
           if (i < inputsMao.length - 1) {
-            var prox = inputsMao[i + 1];
-            prox.focus();
-            prox.select();
+            selecionarCelula(inputsMao[i + 1]);
           } else {
             if (!host.reveladoMao[host.qIdx]) revelarGabaritoMao();
             else {
@@ -1451,10 +1465,9 @@
         } else if (volta && i > 0) {
           ev.preventDefault();
           host.votosMao[host.qIdx][i] = Math.max(0, parseInt(inp.value, 10) || 0);
+          if (inp.value === '') inp.value = '0';
           atualizarVisuaisMaoAoVivo();
-          var ant = inputsMao[i - 1];
-          ant.focus();
-          ant.select();
+          selecionarCelula(inputsMao[i - 1]);
         }
       });
       inp.addEventListener('change', function () {
@@ -1465,9 +1478,10 @@
     });
 
     if (!rev && host.maoAutoFoco && inputsMao[0]) {
+      selecionarCelula(inputsMao[0]);
       setTimeout(function () {
-        try { inputsMao[0].focus(); inputsMao[0].select(); } catch (e) {}
-      }, 20);
+        if (host.fase === 'mao' && !host.reveladoMao[host.qIdx]) selecionarCelula(inputsMao[0]);
+      }, 45);
     }
 
     host.stage.querySelector('#ar-mao-prev').addEventListener('click', function () {
