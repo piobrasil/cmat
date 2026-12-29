@@ -170,6 +170,18 @@ def checar_imagens_js(erros: list[str], avisos: list[str]) -> int:
     return len(encontradas)
 
 
+def checar_arena_provisorias(avisos: list[str]) -> int:
+    total_prov = 0
+    pat = re.compile(r"""origem\s*:\s*['"]provisoria_sem_pdf['"]""")
+    for f in sorted((ROOT / "dados").glob("arena-questoes-*.js")):
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        n = len(pat.findall(txt))
+        if n:
+            total_prov += n
+            avisos.append(f"[ARENA] {f.relative_to(ROOT)}: {n} questão(ões) marcada(s) como provisoria_sem_pdf")
+    return total_prov
+
+
 def main() -> int:
     erros: list[str] = []
     avisos: list[str] = []
@@ -178,8 +190,9 @@ def main() -> int:
     n_pares = checar_paridade_dados(erros)
     n_labs = checar_bancos_labs(erros, avisos)
     n_imgs = checar_imagens_js(erros, avisos)
+    n_prov = checar_arena_provisorias(avisos)
 
-    print(f"CMAT Audit • HTMLs: {n_html} | Pares dados (.json/.js): {n_pares} | Labs 7º/8º: {n_labs} | Imgs em JS: {n_imgs}")
+    print(f"CMAT Audit • HTMLs: {n_html} | Pares dados (.json/.js): {n_pares} | Labs 7º/8º: {n_labs} | Imgs em JS: {n_imgs} | Arena provisórias: {n_prov}")
     if avisos:
         print(f"Avisos ({len(avisos)}):")
         for a in avisos:

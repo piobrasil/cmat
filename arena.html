@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Arena CMAT — Quiz ao Vivo com Passaporte" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>Arena CMAT — Quiz ao Vivo</title>
+  <link rel="stylesheet" href="assets/css/cmat-arena.css" />
+</head>
+<body class="arena-mobile-body" data-base="./">
+  <header class="arena-mob-top">
+    <span id="mob-brand">🎮 Arena CMAT</span>
+    <span id="mob-pin-pill" class="arena-pin-chip" style="display:none;"></span>
+  </header>
+  <main class="arena-mob-shell" id="mob-app"></main>
+
+  <script src="dados/resultados-endpoints.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SHAPES = ['▲', '◆', '●', '■'];
+      var REGEX_CHAVE = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
+      var SKINS_PNG = {
+        astro: 'astro_festa.png', robo: 'robo_festa.png', coruja: 'coruja_festa.png',
+        raposa: 'raposa_festa.png', gato: 'gato_festa.png', lince: 'lince_festa.png',
+        dragao: 'dragao_festa.png', coroa: 'coroa_festa.png', fenix: 'fenix_festa.png',
+        nave: 'nave_festa.png', lobo: 'lobo_festa.png'
+      };
+      var TITULOS = ['Explorador', 'Piloto', 'Mestre', 'Guardião', 'Estrategista', 'Navegador', 'Pioneiro', 'Viajante', 'Engenheiro', 'Alquimista', 'Sentinela', 'Cientista'];
+      var SOBRENOMES = ['de Pitágoras', 'da Parábola', 'Áureo', 'do Vetor', 'Estelar', 'de Tales', 'dos Reais', 'da Potência', 'do Radiano', 'do Infinito', 'de Euclides', 'da Órbita'];
+
+      var app = document.getElementById('mob-app');
+      var pinPill = document.getElementById('mob-pin-pill');
+      var brand = document.getElementById('mob-brand');
+      var params = new URLSearchParams(window.location.search || '');
+      var urlPin = (params.get('pin') || '').replace(/\D+/g, '').slice(0, 6);
+
+      function getUrl() {
+        return String(window.CMAT_RANKING_ENDPOINT || '').trim();
+      }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function sprite(skin) {
+        return 'assets/img/celebracoes/' + (SKINS_PNG[skin] || SKINS_PNG.astro);
+      }
+      function lerPerfilLocal() {
+        try {
+          var raw = localStorage.getItem('cmat_perfil_v1');
+          if (!raw) return null;
+          var p = JSON.parse(raw);
+          if (!p || !REGEX_CHAVE.test(String(p.chave || '').toUpperCase())) return null;
+          return {
+            chave: String(p.chave).toUpperCase(),
+            nome: (TITULOS[p.t] || TITULOS[0]) + ' ' + (SOBRENOMES[p.s] || SOBRENOMES[6]),
+            turma: p.turma || '',
+            skin: p.skin || 'astro',
+            cor: p.cor || '#22d3ee'
+          };
+        } catch (e) { return null; }
+      }
+      function salvarPerfilLocal(dados, chave) {
+        try {
+          if (localStorage.getItem('cmat_perfil_v1')) return; // Não sobrescreve passaporte já salvo
+          localStorage.setItem('cmat_perfil_v1', JSON.stringify({
+            chave: chave,
+            t: typeof dados.t === 'number' ? dados.t : 0,
+            s: typeof dados.s === 'number' ? dados.s : 6,
+            turma: dados.u || '7º 1',
+            skin: dados.k || 'astro',
+            cor: dados.c || '#22d3ee',
+            progresso: dados.p || {}
+          }));
+        } catch (e) {}
+      }
+
+      var st = {
+        pin: urlPin,
+        perfil: lerPerfilLocal(),
+        cid: '',
+        tag: '',
+        modo: 'fechamento',
+        poll: null,
+        tickLocal: null,
+        lastKey: '',
+        enviando: false,
+        respondeuQ: {},
+        errosSalvos: {}
+      };
+
+      function fmtPin(p) {
+        var s = String(p || '');
+        return s.length === 6 ? s.slice(0, 3) + ' ' + s.slice(3) : s;
+      }
+
+      function renderEntrar(erro) {
+        if (st.poll) { clearInterval(st.poll); st.poll = null; }
+        if (st.tickLocal) { clearInterval(st.tickLocal); st.tickLocal = null; }
+        pinPill.style.display = 'none';
+        brand.textContent = '🎮 Arena CMAT';
+
+        var cardPerfil = st.perfil
+          ? '<div class="arena-passport-preview" style="--av-cor:' + esc(st.perfil.cor) + ';">' +
+              '<img src="' + esc(sprite(st.perfil.skin)) + '" alt="' + esc(st.perfil.nome) + '" />' +
+              '<div>' +
+                '<div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:#1D4ED8;">Passaporte vinculado (fixo)</div>' +
+                '<strong style="font-size:1.05rem;display:block;">' + esc(st.perfil.nome) + '</strong>' +
+                '<span style="font-size:0.8rem;color:#64748B;">' + esc(st.perfil.turma) + ' • ' + esc(st.perfil.chave) + '</span>' +
+              '</div>' +
+            '</div>'
+          : '<div style="display:flex;flex-direction:column;gap:0.4rem;">' +
+              '<label for="mob-chave" style="font-size:0.84rem;font-weight:800;color:#334155;">Sua chave do Passaporte (obrigatória)</label>' +
+              '<input class="arena-mob-input" id="mob-chave" type="text" autocapitalize="characters" maxlength="14" placeholder="CMAT-XXXX-XXXX" required />' +
+              '<span style="font-size:0.76rem;color:#64748B;">Sem opção de troca ou edição: seu nome e avatar vêm direto do Passaporte.</span>' +
+            '</div>';
+
+        app.innerHTML =
+          '<form class="arena-mob-card" id="mob-form">' +
+            '<div>' +
+              '<h1 style="margin:0;color:#1D4ED8;font-size:1.45rem;">Entrar na Arena</h1>' +
+              '<p style="margin:0.2rem 0 0;color:#64748B;font-size:0.88rem;">Digite o PIN exibido no projetor da sala.</p>' +
+            '</div>' +
+            '<input class="arena-mob-input" id="mob-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="PIN (6 dígitos)" value="' + esc(st.pin) + '" required />' +
+            cardPerfil +
+            (erro ? '<div style="color:#B91C1C;font-weight:800;font-size:0.88rem;background:#FEF2F2;padding:0.55rem 0.75rem;border-radius:9px;">' + esc(erro) + '</div>' : '') +
+            '<button type="submit" class="cmat-arena-btn-blue" id="mob-go" style="width:100%;font-size:1.05rem;padding:0.9rem;">Entrar →</button>' +
+          '</form>';
+
+        var chInp = app.querySelector('#mob-chave');
+        if (chInp) {
+          chInp.addEventListener('input', function () {
+            this.value = this.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+          });
+        }
+        app.querySelector('#mob-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var pin = (app.querySelector('#mob-pin').value || '').replace(/\D+/g, '').slice(0, 6);
+          if (pin.length !== 6) { renderEntrar('Informe um PIN válido de 6 dígitos.'); return; }
+          var chave = st.perfil ? st.perfil.chave : (app.querySelector('#mob-chave').value || '').trim().toUpperCase();
+          if (!REGEX_CHAVE.test(chave)) { renderEntrar('Use o formato CMAT-XXXX-XXXX.'); return; }
+          st.pin = pin;
+          var btn = app.querySelector('#mob-go');
+          btn.disabled = true; btn.textContent = 'Entrando…';
+          entrarNaSala(pin, chave);
+        });
+      }
+
+      function entrarNaSala(pin, chave) {
+        var url = getUrl();
+        if (!url) { renderEntrar('Endpoint não configurado.'); return; }
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ acao: 'arena_entrar', pin: pin, chave: chave })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || !d.ok) {
+            renderEntrar((d && d.erro) || 'Não foi possível entrar na sala.');
+            return;
+          }
+          st.cid = d.cid;
+          st.tag = d.tag || '';
+          st.modo = d.modo || 'fechamento';
+          st.perfil = { chave: chave, nome: d.nome, turma: d.turma, skin: d.skin, cor: d.cor };
+          // Puxa dados completos silenciosamente p/ salvar localmente se ainda não existiam
+          if (!lerPerfilLocal()) {
+            fetch(url + '?tipo=passaporte&chave=' + encodeURIComponent(chave))
+              .then(function (r) { return r.json(); })
+              .then(function (pd) { if (pd && pd.ok && pd.dados) salvarPerfilLocal(pd.dados, chave); })
+              .catch(function () {});
+          }
+          pinPill.style.display = '';
+          pinPill.textContent = 'PIN: ' + fmtPin(pin);
+          brand.textContent = st.modo === 'abertura' ? '⚡ Revisão CMAT' : '🏆 Arena CMAT';
+          iniciarPolling();
+        }).catch(function () {
+          renderEntrar('Falha de conexão. Tente novamente.');
+        });
+      }
+
+      function iniciarPolling() {
+        if (st.poll) clearInterval(st.poll);
+        buscarEstado();
+        st.poll = setInterval(buscarEstado, 1600 + Math.floor(Math.random() * 500));
+      }
+
+      function buscarEstado() {
+        var url = getUrl();
+        fetch(url + '?acao=arena_estado&pin=' + encodeURIComponent(st.pin) + '&cid=' + encodeURIComponent(st.cid) + '&_=' + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || !d.ok) {
+              if (d && d.naoEncontrada) renderEntrar('A sala foi encerrada pelo professor.');
+              return;
+            }
+            renderEstado(d);
+          }).catch(function () {});
+      }
+
+      function renderEstado(d) {
+        var eu = d.eu || st.perfil;
+        var key = [d.fase, d.qIdx, d.leituraMs > 0 ? 'L' : 'P', st.respondeuQ[d.qIdx] ? 'R' : 'N', eu && eu.jaRespondeu ? 'J' : 'W', d.totalJog].join('|');
+        if (key === st.lastKey && d.fase !== 'pergunta') return;
+        if (key === st.lastKey && d.fase === 'pergunta' && d.leituraMs <= 0) return;
+        st.lastKey = key;
+
+        if (st.tickLocal) { clearInterval(st.tickLocal); st.tickLocal = null; }
+
+        if (d.fase === 'lobby') {
+          app.innerHTML =
+            '<div class="arena-mob-card" style="text-align:center;">' +
+              '<div class="arena-passport-preview" style="--av-cor:' + esc(eu.cor) + ';justify-content:center;">' +
+                '<img src="' + esc(sprite(eu.skin)) + '" alt="" />' +
+                '<div style="text-align:left;">' +
+                  '<strong style="font-size:1.08rem;display:block;">' + esc(eu.nome) + ' ' + esc(st.tag) + '</strong>' +
+                  '<span style="font-size:0.82rem;color:#64748B;">Você está dentro! Olhe para o telão.</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="color:#475569;font-size:0.9rem;font-weight:700;">' + (d.totalJog || 1) + ' alunos conectados</div>' +
+            '</div>';
+          return;
+        }
+
+        if (d.fase === 'pergunta' && d.pergunta) {
+          var jaResp = !!st.respondeuQ[d.qIdx] || (eu && eu.jaRespondeu);
+          if (jaResp) {
+            app.innerHTML =
+              '<div class="arena-mob-card" style="text-align:center;">' +
+                '<div style="font-size:2.4rem;">✅</div>' +
+                '<h2 style="margin:0;">Resposta enviada!</h2>' +
+                '<p style="margin:0;color:#64748B;">Aguarde o professor revelar o gabarito.</p>' +
+              '</div>';
+            return;
+          }
+          var emLeitura = (d.leituraMs || 0) > 300;
+          var q = d.pergunta;
+          app.innerHTML =
+            '<div class="arena-mob-card" style="gap:0.7rem;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;color:#475569;">' +
+                '<span>Questão ' + (d.qIdx + 1) + ' de ' + d.total + '</span>' +
+                '<span id="mob-tempo-lbl">' + (emLeitura ? '👀 Leitura…' : Math.ceil((d.restMs || 0) / 1000) + ' s') + '</span>' +
+              '</div>' +
+              (emLeitura ? '<div class="arena-leitura-banner" id="mob-leit-ban" style="font-size:0.88rem;padding:0.42rem 0.65rem;">Leia com atenção — libera em <strong id="mob-leit-s">' + Math.ceil(d.leituraMs / 1000) + '</strong> s</div>' : '') +
+              '<div style="font-weight:800;font-size:0.98rem;line-height:1.32;">' + q.q + '</div>' +
+              (q.svg ? '<div class="arena-q-svg" style="margin-top:0.2rem;">' + q.svg + '</div>' : '') +
+              '<div class="arena-mob-pad">' +
+                q.alts.map(function (a, i) {
+                  return '<button type="button" class="arena-mob-btn c' + i + '" data-alt="' + i + '"' + (emLeitura ? ' disabled' : '') + '>' +
+                    '<span class="arena-mob-shape">' + SHAPES[i] + '</span>' +
+                    '<span style="font-size:0.82rem;line-height:1.2;">' + a + '</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>';
+
+          app.querySelectorAll('[data-alt]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (st.enviando || b.disabled) return;
+              st.enviando = true;
+              var idx = parseInt(b.getAttribute('data-alt'), 10);
+              fetch(getUrl(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ acao: 'arena_responder', pin: st.pin, chave: st.perfil.chave, qIdx: d.qIdx, idx: idx })
+              }).then(function (r) { return r.json(); }).then(function (res) {
+                st.enviando = false;
+                if (res && res.ok) {
+                  st.respondeuQ[d.qIdx] = true;
+                  st.lastKey = '';
+                  buscarEstado();
+                }
+              }).catch(function () { st.enviando = false; });
+            });
+          });
+
+          if (emLeitura) {
+            var fimL = Date.now() + d.leituraMs;
+            st.tickLocal = setInterval(function () {
+              var rest = Math.max(0, fimL - Date.now());
+              var ls = app.querySelector('#mob-leit-s');
+              var ban = app.querySelector('#mob-leit-ban');
+              var tlbl = app.querySelector('#mob-tempo-lbl');
+              if (rest > 0) {
+                if (ls) ls.textContent = Math.ceil(rest / 1000);
+              } else {
+                clearInterval(st.tickLocal);
+                st.tickLocal = null;
+                if (ban) ban.style.display = 'none';
+                if (tlbl) tlbl.textContent = 'Valendo!';
+                app.querySelectorAll('[data-alt]').forEach(function (btn) { btn.disabled = false; });
+              }
+            }, 150);
+          }
+          return;
+        }
+
+        if (d.fase === 'revelado' && d.pergunta) {
+          var ok = eu && eu.ultOk === true;
+          var ptsTxt = (st.modo === 'fechamento' && ok) ? ('+' + (eu.ultPts || 0) + ' pts') : '';
+          app.innerHTML =
+            '<div class="arena-mob-card" style="text-align:center;border-color:' + (ok ? '#22C55E' : '#F87171') + ';background:' + (ok ? '#F0FDF4' : '#FEF2F2') + ';">' +
+              '<div style="font-size:2.6rem;">' + (ok ? '🎉' : '💡') + '</div>' +
+              '<h2 style="margin:0;color:' + (ok ? '#15803D' : '#B91C1C') + ';">' + (ok ? 'Acertou!' : 'Não foi dessa vez!') + '</h2>' +
+              (ptsTxt ? '<div style="font-size:1.25rem;font-weight:900;color:#15803D;">' + ptsTxt + '</div>' : '') +
+              (d.pergunta.res ? '<div style="font-size:0.88rem;color:#1E293B;background:#FFFFFF;padding:0.65rem 0.8rem;border-radius:10px;border:1px solid #CBD5E1;text-align:left;"><strong>Por quê?</strong> ' + d.pergunta.res + '</div>' : '') +
+              (!ok && !st.errosSalvos[d.qIdx] ? '<button type="button" class="cmat-arena-btn-sec" id="mob-save-err">📌 Salvar no meu Caderno de Erros</button>' : '') +
+              '<div style="font-size:0.8rem;color:#64748B;">Olhe para o telão para a próxima questão.</div>' +
+            '</div>';
+          var btnErr = app.querySelector('#mob-save-err');
+          if (btnErr) {
+            btnErr.addEventListener('click', function () {
+              salvarNoCadernoErros(d.modulo, d.pergunta);
+              st.errosSalvos[d.qIdx] = true;
+              btnErr.disabled = true;
+              btnErr.textContent = '✓ Salvo no Caderno de Erros!';
+            });
+          }
+          return;
+        }
+
+        if (d.fase === 'fim' || d.fase === 'ranking') {
+          if (st.poll && d.fase === 'fim') { clearInterval(st.poll); st.poll = null; }
+          app.innerHTML =
+            '<div class="arena-mob-card" style="text-align:center;">' +
+              '<div style="font-size:2.4rem;">' + (st.modo === 'abertura' ? '⚡' : '🏆') + '</div>' +
+              '<h2 style="margin:0;">Fim da Arena!</h2>' +
+              (eu ? '<div style="font-size:1.15rem;font-weight:900;color:#1D4ED8;">' +
+                (st.modo === 'fechamento' ? (eu.pos + 'º lugar • ' + Number(eu.pts || 0).toLocaleString('pt-BR') + ' pts • ') : '') +
+                (eu.acertos || 0) + '/' + d.total + ' acertos' +
+              '</div>' : '') +
+              '<p style="margin:0;font-size:0.82rem;color:#64748B;">Seu desempenho da Arena fica salvo separadamente no Passaporte (não altera estrelas nem o ranking geral da CMAT).</p>' +
+              '<a href="7ano/index.html" class="cmat-arena-btn-blue" style="text-decoration:none;">Voltar à CMAT</a>' +
+            '</div>';
+        }
+      }
+
+      function salvarNoCadernoErros(modulo, q) {
+        try {
+          var k = 'cmat_caderno_erros_7ano_v1';
+          var raw = localStorage.getItem(k);
+          var obj = raw ? JSON.parse(raw) : {};
+          var id = 'arena_' + (modulo || '7ano') + '_' + (q.id || Date.now());
+          obj[id] = {
+            id: id,
+            origem: 'Arena ao Vivo',
+            enunciado: String(q.q || '').replace(/<[^>]+>/g, ''),
+            resposta: q.alts && q.alts[q.correta] ? String(q.alts[q.correta]).replace(/<[^>]+>/g, '') : '',
+            explicacao: String(q.res || '').replace(/<[^>]+>/g, ''),
+            ts: Date.now()
+          };
+          localStorage.setItem(k, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      renderEntrar('');
+    })();
+  </script>
+</body>
+</html>
