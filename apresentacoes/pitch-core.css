@@ -1397,8 +1397,24 @@ body.slide-dark .pitch-net-pill.offline {
   box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
 }
 
+.pitch-ico {
+  display: inline-block;
+  width: 1.08em;
+  height: 1.08em;
+  vertical-align: -0.17em;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+.icone-caixa .pitch-ico {
+  width: 18px;
+  height: 18px;
+}
+
 .pitch-pwa-step strong {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
   color: var(--blue);
   font-size: 1.02rem;
   margin-bottom: 4px;
