@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAT — Jogo, Kahoot &amp; Revisão • Capítulo 1 (Razão e proporção)</title>
+  <title>CMAT — Arena CMAT • Capítulo 1 (Razão e proporção)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
   <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-arena.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
@@ -34,7 +35,7 @@
         <span class="trilha-sep" aria-hidden="true">|</span>
 
         <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
-          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>★ Jogo, Kahoot &amp; Revisão • Cap. 1</strong>
+          <span>9º Ano</span><span>›</span><span>Livro 1</span><span>›</span><strong>★ Arena CMAT • Cap. 1</strong>
         </nav>
       </div>
     </div>
@@ -70,7 +71,7 @@
     <div class="container">
       <div class="arena-shell">
         <div class="arena-header-limpo">
-          <h1 class="arena-titulo">Jogo, Kahoot &amp; Revisão • Capítulo 1</h1>
+          <h1 class="arena-titulo">Arena CMAT • Capítulo 1</h1>
         </div>
 
         <section>
@@ -112,40 +113,7 @@
           </div>
         </section>
 
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Arena Kahoot!</h2>
-          </div>
-
-          <div class="grid-3">
-            <div class="fase-card ouro">
-              <div>
-                <span class="fase-tag ouro">Fase 1 • Em Sala</span>
-                <h3 class="fase-titulo">Em Sala (10 questões)</h3>
-                <p class="fase-desc">Fechamento do capítulo. Acesso exclusivo do professor para iniciar na projeção.</p>
-              </div>
-              <button id="btn-kahoot-sala" type="button" class="btn-arena ouro">Iniciar Jogo em Sala (Acesso do Professor)</button>
-            </div>
-
-            <div class="fase-card ciano">
-              <div>
-                <span class="fase-tag ciano">Fase 2 • Assíncrona</span>
-                <h3 class="fase-titulo">Assíncrona (15 questões)</h3>
-                <p class="fase-desc">Revisão intermediária disponível desde o início para praticar em casa, no celular ou no computador, consolidando os conceitos do Capítulo 1.</p>
-              </div>
-              <a href="https://create.kahoot.it/share/cmat-9ef-l01-c01-k2-treino-15q/82432e51-a76e-4390-9c3a-12101897a321" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Desafio de 15 Questões</a>
-            </div>
-
-            <div class="fase-card esmeralda">
-              <div>
-                <span class="fase-tag esmeralda">Fase 3 • Aprofundamento</span>
-                <h3 class="fase-titulo">Aprofundamento (20 questões)</h3>
-                <p class="fase-desc">Revisão completa disponível desde o início, voltada para as provas internas e para as Avaliações Nacionais.</p>
-              </div>
-              <a href="https://create.kahoot.it/share/cmat-9ef-l01-c01-k3-desafio-20q/5a8934c7-531a-4cdb-a29b-b5ce79b2da51" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Abrir Desafio de 20 Questões</a>
-            </div>
-          </div>
-        </section>
+        <section data-arena-cap-slot="9ano-l01-cap-01"></section>
 
         <section>
           <div class="arena-secao-titulo">
@@ -252,9 +220,15 @@
     CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
   </footer>
 
+  <script src="../../dados/resultados-endpoints.js"></script>
   <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../dados/arena/k-9ano-l01.js"></script>
+  <script src="../../assets/js/mapas/mapa-9ano-l01-cap-01.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-qrcode.js"></script>
+  <script src="../../assets/js/cmat-arena.js"></script>
+  <script src="../../assets/js/cmat-arena-treino.js"></script>
   <script>
     (function () {
       function atualizarCardJogo() {

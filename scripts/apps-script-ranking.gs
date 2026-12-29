@@ -28,6 +28,46 @@ const SOBRENOMES_VALIDOS = [
 const TURMAS_VALIDAS = ['9º 1', '8º 1', '8º 2', '7º 1', '7º 2'];
 
 const REGEX_CHAVE_PASSAPORTE = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
+// Modo Whitelist: quando true (padrão), apenas chaves pré-emitidas na aba "Passaportes"
+// (ou chaves de professor) podem salvar na nuvem e entrar no ranking.
+// Para desativar temporariamente, crie a Propriedade do Script MODO_WHITELIST = false.
+const MODO_WHITELIST_PADRAO = true;
+// Chave especial do professor (mantida somente no servidor, fora do ranking e dos KPIs).
+// Chaves adicionais podem ser informadas em Propriedades do Script → CHAVES_PROFESSOR (separadas por vírgula).
+const CHAVES_PROFESSOR_PADRAO = ['CMAT-PROF-1987'];
+
+function obterChavesProfessor_() {
+  const mapa = {};
+  CHAVES_PROFESSOR_PADRAO.forEach(c => {
+    const k = String(c || '').trim().toUpperCase();
+    if (k) mapa[k] = true;
+  });
+  try {
+    const extra = String(PropertiesService.getScriptProperties().getProperty('CHAVES_PROFESSOR') || '');
+    extra.split(',').forEach(c => {
+      const k = String(c || '').trim().toUpperCase();
+      if (k) mapa[k] = true;
+    });
+  } catch (e) {}
+  return mapa;
+}
+
+function ehChaveProfessor_(chave) {
+  const k = String(chave || '').trim().toUpperCase();
+  return !!(k && obterChavesProfessor_()[k]);
+}
+
+function modoWhitelistAtivo_() {
+  try {
+    const val = PropertiesService.getScriptProperties().getProperty('MODO_WHITELIST');
+    if (val !== null && val !== '') return String(val).trim().toLowerCase() !== 'false';
+  } catch (e) {}
+  return MODO_WHITELIST_PADRAO;
+}
+
+function obterAbaPassaportesCols_() {
+  return ['Chave', 'Codinome', 'Turma', 'Avatar', 'Cor', 'Estrelas', 'AtualizadoEm', 'DadosJSON', 'Papel', 'Status'];
+}
 
 const CHAVES_BACKUP_EXTRAS = [
   'cmat_easter_eggs_v1',
@@ -38,7 +78,8 @@ const CHAVES_BACKUP_EXTRAS = [
   'cmat_arquivo9_v1',
   'cmat_caderno_erros_7ano_v1',
   'cmat_caderno_erros_8ano_v1',
-  'cmat_caderno_erros_9ano_v1'
+  'cmat_caderno_erros_9ano_v1',
+  'cmat_arena_historico_v1'
 ];
 
 function responderJson(obj) {
@@ -63,16 +104,42 @@ function obterPlanilha() {
 function obterAbaPassaportes(ss) {
   if (!ss) return null;
   let aba = ss.getSheetByName('Passaportes');
+  const cabecalho = obterAbaPassaportesCols_();
   if (!aba) {
     aba = ss.insertSheet('Passaportes');
-    aba.appendRow(['Chave', 'Codinome', 'Turma', 'Avatar', 'Cor', 'Estrelas', 'AtualizadoEm', 'DadosJSON']);
+    aba.appendRow(cabecalho);
     aba.setFrozenRows(1);
+  } else if (aba.getLastColumn() < cabecalho.length) {
+    // Migração suave de planilhas antigas (8 colunas → 10 colunas com Papel e Status)
+    const atual = aba.getRange(1, 1, 1, Math.max(1, aba.getLastColumn())).getValues()[0];
+    if (String(atual[8] || '').trim() !== 'Papel') {
+      aba.getRange(1, 9).setValue('Papel');
+    }
+    if (String(atual[9] || '').trim() !== 'Status') {
+      aba.getRange(1, 10).setValue('Status');
+    }
   }
   return aba;
 }
 
+function lerLinhaPassaporte_(aba, numLinha) {
+  const vals = aba.getRange(numLinha, 1, 1, 10).getValues()[0];
+  return vals;
+}
+
+function buscarLinhaChave_(aba, chave) {
+  const ultimaLinha = aba.getLastRow();
+  if (ultimaLinha < 2) return -1;
+  const col = aba.getRange(2, 1, ultimaLinha - 1, 1).getValues();
+  for (let i = 0; i < col.length; i++) {
+    if (String(col[i][0] || '').trim().toUpperCase() === chave) return i + 2;
+  }
+  return -1;
+}
+
 function chaveEhValida(chave) {
-  return REGEX_CHAVE_PASSAPORTE.test(String(chave || '').trim().toUpperCase());
+  const limpa = String(chave || '').trim().toUpperCase();
+  return REGEX_CHAVE_PASSAPORTE.test(limpa) || ehChaveProfessor_(limpa);
 }
 
 function gerarHashChave(chave) {
@@ -174,29 +241,48 @@ function buscarPassaporte(chaveBruta) {
   if (!chaveEhValida(chave)) {
     return responderJson({ ok: false, erro: 'Formato de chave inválido. Use o padrão CMAT-XXXX-XXXX.' });
   }
+  const isProf = ehChaveProfessor_(chave);
   const ss = obterPlanilha();
   const aba = obterAbaPassaportes(ss);
   if (!aba) {
     return responderJson({ ok: false, erro: 'Planilha de Passaportes não disponível.' });
   }
-  const ultimaLinha = aba.getLastRow();
-  if (ultimaLinha < 2) {
-    return responderJson({ ok: false, erro: 'Chave não encontrada. Confira se digitou corretamente.' });
-  }
-  const valores = aba.getRange(2, 1, ultimaLinha - 1, 8).getValues();
-  for (let i = 0; i < valores.length; i++) {
-    if (String(valores[i][0] || '').trim().toUpperCase() === chave) {
-      let dados = {};
-      try { dados = JSON.parse(String(valores[i][7] || '{}')); } catch (e) {}
+  const linhaAlvo = buscarLinhaChave_(aba, chave);
+  if (linhaAlvo === -1) {
+    if (isProf) {
       return responderJson({
         ok: true,
         chave: chave,
-        atualizadoEm: String(valores[i][6] || ''),
-        dados: dados
+        papel: 'professor',
+        status: 'ativa',
+        atualizadoEm: '',
+        dados: {}
       });
     }
+    return responderJson({
+      ok: false,
+      codigo: 'NAO_EMITIDA',
+      erro: modoWhitelistAtivo_()
+        ? 'Chave não encontrada na lista oficial. Confira seu cartão CMAT ou procure o Prof. Pedro.'
+        : 'Chave não encontrada. Confira se digitou corretamente.'
+    });
   }
-  return responderJson({ ok: false, erro: 'Chave não encontrada. Confira se digitou corretamente.' });
+  const row = lerLinhaPassaporte_(aba, linhaAlvo);
+  const status = String(row[9] || 'ativa').trim().toLowerCase() || 'ativa';
+  if (!isProf && status === 'bloqueada') {
+    return responderJson({ ok: false, codigo: 'BLOQUEADA', erro: 'Esta chave foi bloqueada. Procure o Prof. Pedro.' });
+  }
+  const papel = isProf ? 'professor' : (String(row[8] || 'aluno').trim().toLowerCase() || 'aluno');
+  let dados = {};
+  try { dados = JSON.parse(String(row[7] || '{}')); } catch (e) {}
+  return responderJson({
+    ok: true,
+    chave: chave,
+    papel: papel,
+    status: status,
+    atualizadoEm: String(row[6] || ''),
+    dados: dados
+  });
 }
 
 function limitePontosAtividade(atividadeId) {
@@ -215,6 +301,22 @@ function calcularMaxEstrelas(acertos, total) {
   return 0;
 }
 
+function sanitizarParNivel_(par) {
+  if (!Array.isArray(par) || par.length < 2) return null;
+  const tot = Math.max(0, Math.min(20, Math.round(Number(par[1] || 0))));
+  if (tot <= 0) return null;
+  const ac = Math.max(0, Math.min(tot, Math.round(Number(par[0] || 0))));
+  return [ac, tot];
+}
+
+function sanitizarTimestampSeg_(ts) {
+  const n = Number(ts || 0);
+  if (!isFinite(n) || n <= 0) return 0;
+  // Converte milissegundos para segundos se necessário
+  const seg = n > 1e12 ? Math.floor(n / 1000) : Math.floor(n);
+  return seg > 1577836800 && seg < 4102444800 ? seg : 0; // 2020..2100
+}
+
 function sanitizarItemProgresso(atividadeId, item) {
   if (!item || typeof item !== 'object') return null;
   const total = Math.max(1, Math.min(20, Math.round(Number(item.total || 8))));
@@ -222,12 +324,31 @@ function sanitizarItemProgresso(atividadeId, item) {
   const maxEst = calcularMaxEstrelas(melhorAcertos, total);
   const estrelas = Math.max(0, Math.min(maxEst, Math.round(Number(item.estrelas || 0))));
   const melhorPts = Math.max(0, Math.min(limitePontosAtividade(atividadeId), Math.round(Number(item.melhorPts || 0))));
-  return {
+  const out = {
     estrelas: estrelas,
     melhorPts: melhorPts,
     melhorAcertos: melhorAcertos,
     total: total
   };
+  // Campos v2 compactos (telemetria de domínio estilo Khan)
+  if (item.tent !== undefined) {
+    out.tent = Math.max(1, Math.min(999, Math.round(Number(item.tent || 1))));
+  }
+  if (item.prim !== undefined) {
+    out.prim = Math.max(0, Math.min(total, Math.round(Number(item.prim || 0))));
+  }
+  if (item.ult !== undefined) {
+    out.ult = Math.max(0, Math.min(total, Math.round(Number(item.ult || 0))));
+  }
+  const tsPrim = sanitizarTimestampSeg_(item.tsPrim);
+  const tsUlt = sanitizarTimestampSeg_(item.tsUlt);
+  if (tsPrim > 0) out.tsPrim = tsPrim;
+  if (tsUlt > 0) out.tsUlt = tsUlt;
+  ['n1', 'n2', 'n3'].forEach(nk => {
+    const par = sanitizarParNivel_(item[nk]);
+    if (par) out[nk] = par;
+  });
+  return out;
 }
 
 function mesclarProgresso(antigo, novo) {
@@ -244,12 +365,51 @@ function mesclarProgresso(antigo, novo) {
     const total = Math.max(ra.total, rn.total);
     const melhorAcertos = Math.min(total, Math.max(ra.melhorAcertos, rn.melhorAcertos));
     const maxEst = calcularMaxEstrelas(melhorAcertos, total);
-    out[id] = {
+    const merged = {
       estrelas: Math.min(maxEst, Math.max(ra.estrelas, rn.estrelas)),
       melhorPts: Math.min(limitePontosAtividade(id), Math.max(ra.melhorPts, rn.melhorPts)),
       melhorAcertos: melhorAcertos,
       total: total
     };
+    // Tentativas: mantém o maior contador
+    const tentA = ra.tent || 0;
+    const tentN = rn.tent || 0;
+    if (tentA > 0 || tentN > 0) merged.tent = Math.max(tentA, tentN);
+
+    // 1ª tentativa (imutável: preserva sempre o registro cronologicamente anterior)
+    const taP = ra.tsPrim || 0;
+    const tnP = rn.tsPrim || 0;
+    if (ra.prim !== undefined && rn.prim !== undefined) {
+      if (taP > 0 && tnP > 0) {
+        merged.prim = taP <= tnP ? Math.min(total, ra.prim) : Math.min(total, rn.prim);
+        merged.tsPrim = Math.min(taP, tnP);
+      } else {
+        merged.prim = Math.min(total, ra.prim);
+        if (taP > 0 || tnP > 0) merged.tsPrim = taP || tnP;
+      }
+    } else if (ra.prim !== undefined) {
+      merged.prim = Math.min(total, ra.prim);
+      if (taP > 0) merged.tsPrim = taP;
+    } else if (rn.prim !== undefined) {
+      merged.prim = Math.min(total, rn.prim);
+      if (tnP > 0) merged.tsPrim = tnP;
+    }
+
+    // Última tentativa e quebra por nível (usa sempre o tsUlt mais recente)
+    const taU = ra.tsUlt || 0;
+    const tnU = rn.tsUlt || 0;
+    const novoEhMaisRecente = tnU >= taU;
+    const fonteRecente = novoEhMaisRecente ? rn : ra;
+    const fonteAntiga = novoEhMaisRecente ? ra : rn;
+    if (fonteRecente.ult !== undefined) merged.ult = Math.min(total, fonteRecente.ult);
+    else if (fonteAntiga.ult !== undefined) merged.ult = Math.min(total, fonteAntiga.ult);
+    if (taU > 0 || tnU > 0) merged.tsUlt = Math.max(taU, tnU);
+    ['n1', 'n2', 'n3'].forEach(nk => {
+      if (fonteRecente[nk]) merged[nk] = fonteRecente[nk];
+      else if (fonteAntiga[nk]) merged[nk] = fonteAntiga[nk];
+    });
+
+    out[id] = merged;
   });
   return out;
 }
@@ -314,6 +474,7 @@ function salvarPassaporte(corpo) {
   if (!chaveEhValida(chave)) {
     return responderJson({ ok: false, erro: 'Chave de Passaporte inválida.' });
   }
+  const isProf = ehChaveProfessor_(chave);
   const dados = corpo.dados && typeof corpo.dados === 'object' ? corpo.dados : {};
   const t = parseInt(dados.t, 10);
   const s = parseInt(dados.s, 10);
@@ -343,34 +504,40 @@ function salvarPassaporte(corpo) {
       return responderJson({ ok: false, erro: 'Planilha de Passaportes não disponível.' });
     }
     const agora = new Date().toISOString();
-    const ultimaLinha = aba.getLastRow();
-    let linhaAlvo = -1;
+    const linhaAlvo = buscarLinhaChave_(aba, chave);
     let antigoJson = {};
-    if (ultimaLinha >= 2) {
-      const chavesCol = aba.getRange(2, 1, ultimaLinha - 1, 1).getValues();
-      for (let i = 0; i < chavesCol.length; i++) {
-        if (String(chavesCol[i][0] || '').trim().toUpperCase() === chave) {
-          linhaAlvo = i + 2;
-          break;
-        }
+    let statusAtual = 'emitida';
+
+    if (linhaAlvo === -1) {
+      if (!isProf && modoWhitelistAtivo_()) {
+        return responderJson({
+          ok: false,
+          codigo: 'NAO_EMITIDA',
+          erro: 'Chave não reconhecida na lista oficial. Você está em Modo Treino até vincular sua chave CMAT.'
+        });
       }
-      if (linhaAlvo !== -1) {
-        try {
-          const brutoAntigo = String(aba.getRange(linhaAlvo, 8).getValue() || '{}');
-          antigoJson = JSON.parse(brutoAntigo);
-        } catch (e) {
-          antigoJson = {};
-        }
+    } else {
+      const row = lerLinhaPassaporte_(aba, linhaAlvo);
+      statusAtual = String(row[9] || 'ativa').trim().toLowerCase() || 'ativa';
+      if (!isProf && statusAtual === 'bloqueada') {
+        return responderJson({ ok: false, codigo: 'BLOQUEADA', erro: 'Esta chave foi bloqueada. Procure o Prof. Pedro.' });
+      }
+      try {
+        antigoJson = JSON.parse(String(row[7] || '{}'));
+      } catch (e) {
+        antigoJson = {};
       }
     }
 
-    // Mescla automática: nunca perde estrelas, Easter Eggs nem fases concluídas entre aparelhos!
+    // Mescla automática: preserva estrelas, 1ª tentativa, Easter Eggs e fases entre aparelhos!
     const progressoFinal = mesclarProgresso(antigoJson.p, progressoNovo);
     const extrasFinais = mesclarExtras(antigoJson.e, extrasNovos);
     const estrelas = contarEstrelas(progressoFinal);
+    const papel = isProf ? 'professor' : 'aluno';
+    const statusFinal = 'ativa';
 
     const pacote = {
-      v: 2,
+      v: 3,
       t: idxT,
       s: idxS,
       u: turma,
@@ -384,21 +551,27 @@ function salvarPassaporte(corpo) {
       return responderJson({ ok: false, erro: 'Dados do Passaporte excederam o limite permitido.' });
     }
 
-    const registroLinha = [chave, codinome, turma, skin, cor, estrelas, agora, jsonStr];
+    const registroLinha = [chave, codinome, turma, skin, cor, estrelas, agora, jsonStr, papel, statusFinal];
     if (linhaAlvo !== -1) {
-      aba.getRange(linhaAlvo, 1, 1, 8).setValues([registroLinha]);
+      aba.getRange(linhaAlvo, 1, 1, 10).setValues([registroLinha]);
     } else {
       aba.appendRow(registroLinha);
     }
 
-    // Atualiza automaticamente nome/turma/avatar/cor nos Rankings TOP 5 para esta chave!
-    const cid = gerarHashChave(chave);
-    const rankingsAtualizados = atualizarPerfilNosRankings(cid, codinome, turma, skin, cor);
+    // Professor nunca entra nem altera os Rankings TOP 5 públicos
+    let rankingsAtualizados = 0;
+    if (!isProf) {
+      const cid = gerarHashChave(chave);
+      rankingsAtualizados = atualizarPerfilNosRankings(cid, codinome, turma, skin, cor);
+      invalidarCacheRankingSeries();
+    }
 
     return responderJson({
       ok: true,
       tipo: 'salvar_passaporte',
       chave: chave,
+      papel: papel,
+      status: statusFinal,
       atualizadoEm: agora,
       rankingsAtualizados: rankingsAtualizados
     });
@@ -449,20 +622,39 @@ function zerarTudoCmat() {
   };
 
   try {
-    // 1. Limpar abas da planilha (preservando cabeçalho da linha 1)
+    // 1. Limpar abas da planilha (preservando cabeçalho da linha 1, chaves de professor e chaves pré-emitidas ainda sem uso)
     const ss = obterPlanilha();
     if (ss) {
-      ['Passaportes', 'EasterEggs'].forEach(nomeAba => {
-        const aba = ss.getSheetByName(nomeAba);
-        if (!aba) return;
-        const ultimaLinha = aba.getLastRow();
-        if (ultimaLinha >= 2) {
-          const qtd = ultimaLinha - 1;
-          aba.getRange(2, 1, qtd, Math.max(1, aba.getMaxColumns())).clearContent();
-          if (nomeAba === 'Passaportes') resumo.abaPassaportesApagadas = qtd;
-          if (nomeAba === 'EasterEggs') resumo.abaEasterEggsApagadas = qtd;
+      const abaPass = ss.getSheetByName('Passaportes');
+      if (abaPass && abaPass.getLastRow() >= 2) {
+        const cols = Math.max(10, abaPass.getLastColumn());
+        const linhas = abaPass.getRange(2, 1, abaPass.getLastRow() - 1, cols).getValues();
+        const preservar = [];
+        let apagadas = 0;
+        linhas.forEach(row => {
+          const ch = String(row[0] || '').trim().toUpperCase();
+          const papel = ehChaveProfessor_(ch) ? 'professor' : String(row[8] || '').trim().toLowerCase();
+          const status = String(row[9] || '').trim().toLowerCase();
+          if (ch && (papel === 'professor' || status === 'emitida')) {
+            preservar.push(row);
+          } else if (ch) {
+            apagadas++;
+          }
+        });
+        abaPass.getRange(2, 1, linhas.length, cols).clearContent();
+        if (preservar.length > 0) {
+          abaPass.getRange(2, 1, preservar.length, cols).setValues(preservar);
         }
-      });
+        resumo.abaPassaportesApagadas = apagadas;
+        resumo.abaPassaportesPreservadas = preservar.length;
+      }
+
+      const abaEe = ss.getSheetByName('EasterEggs');
+      if (abaEe && abaEe.getLastRow() >= 2) {
+        const qtd = abaEe.getLastRow() - 1;
+        abaEe.getRange(2, 1, qtd, Math.max(1, abaEe.getMaxColumns())).clearContent();
+        resumo.abaEasterEggsApagadas = qtd;
+      }
     }
 
     // 2. Limpar rankings TOP5_* e contadores EE_CONTADORES (preserva SENHA_PAINEL e outras configs)
@@ -533,7 +725,8 @@ function cancelarZeragemAgendada() {
 
 function obterEngajamentoPainel(token) {
   const props = PropertiesService.getScriptProperties();
-  const senhaEsperada = String(props.getProperty('SENHA_PAINEL') || 'cmat').trim().toLowerCase();
+  const senhaConfigurada = String(props.getProperty('SENHA_PAINEL') || '').trim();
+  const senhaEsperada = (senhaConfigurada || 'cmat').toLowerCase();
   const recebido = String(token || '').trim().toLowerCase();
   if (!recebido || recebido !== senhaEsperada) {
     return responderJson({ ok: false, erro: 'Senha do painel inválida.' });
@@ -542,28 +735,86 @@ function obterEngajamentoPainel(token) {
   const ss = obterPlanilha();
   const aba = obterAbaPassaportes(ss);
   const alunos = [];
-  const porAtividade = {};
+  const porAtividadeGeral = {};
+  const porAtividadePorTurma = {};
+
+  function somarAtividade_(mapa, ativ, it) {
+    if (!mapa[ativ]) {
+      mapa[ativ] = { id: ativ, tentativas: 0, somaPct: 0, somaPrimPct: 0, qtdPrim: 0, perfeitos: 0 };
+    }
+    const pctUlt = it.total > 0 ? (((it.ult !== undefined ? it.ult : it.melhorAcertos) / it.total) * 100) : 0;
+    mapa[ativ].tentativas++;
+    mapa[ativ].somaPct += pctUlt;
+    if (it.prim !== undefined && it.total > 0) {
+      mapa[ativ].somaPrimPct += (it.prim / it.total) * 100;
+      mapa[ativ].qtdPrim++;
+    }
+    if (it.total >= 8 && it.melhorAcertos >= it.total) mapa[ativ].perfeitos++;
+  }
+
+  function formatarListaAtiv_(mapa) {
+    return Object.keys(mapa)
+      .map(k => {
+        const a = mapa[k];
+        return {
+          id: a.id,
+          alunos: a.tentativas,
+          mediaPct: a.tentativas > 0 ? Math.round(a.somaPct / a.tentativas) : 0,
+          mediaPrimPct: a.qtdPrim > 0 ? Math.round(a.somaPrimPct / a.qtdPrim) : null,
+          perfeitos: a.perfeitos
+        };
+      })
+      .sort((a, b) => {
+        const refA = a.mediaPrimPct !== null ? a.mediaPrimPct : a.mediaPct;
+        const refB = b.mediaPrimPct !== null ? b.mediaPrimPct : b.mediaPct;
+        return (refA - refB) || (b.alunos - a.alunos);
+      });
+  }
 
   if (aba && aba.getLastRow() >= 2) {
-    const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues();
+    const numCols = Math.max(8, Math.min(10, aba.getLastColumn()));
+    const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, numCols).getValues();
     linhas.forEach(row => {
+      const chaveRaw = String(row[0] || '').trim().toUpperCase();
+      const papel = ehChaveProfessor_(chaveRaw) ? 'professor' : String(row[8] || 'aluno').trim().toLowerCase();
+      if (papel === 'professor') return; // Exclui conta de testes do professor das métricas da turma
+
+      const status = String(row[9] || 'ativa').trim().toLowerCase() || 'ativa';
       const codinome = String(row[1] || 'Aluno');
       const turma = String(row[2] || '9º 1');
       let dados = {};
       try { dados = JSON.parse(String(row[7] || '{}')); } catch (e) {}
       const prog = (dados && dados.p && typeof dados.p === 'object') ? dados.p : {};
       const chavesProg = Object.keys(prog);
+      const progLimpo = {};
       let estrelas = 0;
       let perfeitos = 0;
+      let tentativasTotal = 0;
+      let somaPrim = 0;
+      let qtdPrim = 0;
+      let somaUlt = 0;
+      let qtdUlt = 0;
+
+      if (!porAtividadePorTurma[turma]) porAtividadePorTurma[turma] = {};
+
       chavesProg.forEach(ativ => {
+        if (!ativ || ativ === 'undefined' || ativ === 'null') return;
         const it = sanitizarItemProgresso(ativ, prog[ativ]);
         if (!it) return;
+        progLimpo[ativ] = it;
         estrelas += it.estrelas;
+        tentativasTotal += (it.tent || 1);
         if (it.total >= 8 && it.melhorAcertos >= it.total) perfeitos++;
-        if (!porAtividade[ativ]) porAtividade[ativ] = { id: ativ, tentativas: 0, somaPct: 0, perfeitos: 0 };
-        porAtividade[ativ].tentativas++;
-        porAtividade[ativ].somaPct += (it.total > 0 ? (it.melhorAcertos / it.total) * 100 : 0);
-        if (it.total >= 8 && it.melhorAcertos >= it.total) porAtividade[ativ].perfeitos++;
+        if (it.prim !== undefined && it.total > 0) {
+          somaPrim += (it.prim / it.total) * 100;
+          qtdPrim++;
+        }
+        if (it.total > 0) {
+          somaUlt += ((it.ult !== undefined ? it.ult : it.melhorAcertos) / it.total) * 100;
+          qtdUlt++;
+        }
+        somarAtividade_(porAtividadeGeral, ativ, it);
+        somarAtividade_(porAtividadePorTurma[turma], ativ, it);
       });
 
       let reliquias = 0;
@@ -575,36 +826,39 @@ function obterEngajamentoPainel(token) {
       });
 
       alunos.push({
+        chave: chaveRaw,
         nome: codinome,
         turma: turma,
+        status: status,
         estrelas: estrelas,
         perfeitos: perfeitos,
-        atividades: chavesProg.length,
+        atividades: Object.keys(progLimpo).length,
+        tentativas: tentativasTotal,
+        mediaPrimPct: qtdPrim > 0 ? Math.round(somaPrim / qtdPrim) : null,
+        mediaUltPct: qtdUlt > 0 ? Math.round(somaUlt / qtdUlt) : null,
         reliquias: reliquias,
-        atualizadoEm: String(row[6] || '')
+        atualizadoEm: String(row[6] || ''),
+        progresso: progLimpo
       });
     });
   }
 
   alunos.sort((a, b) => (b.estrelas - a.estrelas) || (b.perfeitos - a.perfeitos) || (b.reliquias - a.reliquias));
-  const atividades = Object.keys(porAtividade)
-    .map(k => {
-      const a = porAtividade[k];
-      return {
-        id: a.id,
-        alunos: a.tentativas,
-        mediaPct: a.tentativas > 0 ? Math.round(a.somaPct / a.tentativas) : 0,
-        perfeitos: a.perfeitos
-      };
-    })
-    .sort((a, b) => (a.mediaPct - b.mediaPct) || (b.alunos - a.alunos));
+  const atividades = formatarListaAtiv_(porAtividadeGeral);
+  const atividadesPorTurma = { TODAS: atividades };
+  Object.keys(porAtividadePorTurma).forEach(t => {
+    atividadesPorTurma[t] = formatarListaAtiv_(porAtividadePorTurma[t]);
+  });
 
   return responderJson({
     ok: true,
     tipo: 'engajamento',
+    modoWhitelist: modoWhitelistAtivo_(),
+    senhaPadrao: !senhaConfigurada,
     geradoEm: new Date().toISOString(),
     alunos: alunos,
-    atividades: atividades
+    atividades: atividades,
+    atividadesPorTurma: atividadesPorTurma
   });
 }
 
@@ -670,14 +924,19 @@ function carregarRankingSerieCacheado(serie) {
 
   const eggKey = chaveEggsDaSerie(serie);
   if (aba && aba.getLastRow() >= 2) {
-    const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, 8).getValues();
+    const numCols = Math.max(8, Math.min(10, aba.getLastColumn()));
+    const linhas = aba.getRange(2, 1, aba.getLastRow() - 1, numCols).getValues();
     linhas.forEach(row => {
+      const chaveRaw = String(row[0] || '').trim().toUpperCase();
+      const papel = ehChaveProfessor_(chaveRaw) ? 'professor' : String(row[8] || 'aluno').trim().toLowerCase();
+      const status = String(row[9] || 'ativa').trim().toLowerCase();
+      if (papel === 'professor' || status === 'bloqueada') return;
+
       const turma = String(row[2] || '').trim();
       if (serieDaTurma(turma) !== serie) return;
       const codinome = String(row[1] || '').trim();
       if (!codinomeEhValido(codinome)) return;
 
-      const chaveRaw = String(row[0] || '').trim().toUpperCase();
       const cid = chaveEhValida(chaveRaw) ? gerarHashChave(chaveRaw) : '';
       const skin = String(row[3] || 'astro').slice(0, 30);
       const cor = /^#[0-9a-f]{6}$/i.test(String(row[4] || '')) ? String(row[4]) : '#22d3ee';
@@ -804,11 +1063,17 @@ function obterRankingSerie(serieBruta, chaveBruta) {
 }
 
 function doGet(e) {
-  const tipo = String((e && e.parameter && e.parameter.tipo) || '').trim();
+  const param = (e && e.parameter) || {};
+  const tipo = String(param.tipo || '').trim();
+  const acao = String(param.acao || '').trim();
   const props = PropertiesService.getScriptProperties();
 
+  if (acao.indexOf('arena_') === 0 || tipo.indexOf('arena_') === 0) {
+    return tratarArenaCMAT(acao || tipo, param);
+  }
+
   if (tipo === 'ranking_serie') {
-    return obterRankingSerie(e && e.parameter && e.parameter.serie, e && e.parameter && e.parameter.chave);
+    return obterRankingSerie(param.serie, param.chave);
   }
 
   if (tipo === 'easter_eggs') {
@@ -875,9 +1140,107 @@ function registrarEasterEgg(corpo) {
   return responderJson({ ok: true, tipo: 'easter_egg', egg_id: eggId, contadores: contadores[eggId] });
 }
 
+function validarSenhaPainel_(token) {
+  const props = PropertiesService.getScriptProperties();
+  const senhaConfigurada = String(props.getProperty('SENHA_PAINEL') || '').trim();
+  const senhaEsperada = (senhaConfigurada || 'cmat').toLowerCase();
+  const recebido = String(token || '').trim().toLowerCase();
+  return !!(recebido && recebido === senhaEsperada);
+}
+
+function emitirLoteChaves_(corpo) {
+  if (!validarSenhaPainel_(corpo.senha)) {
+    return responderJson({ ok: false, erro: 'Senha do painel inválida.' });
+  }
+  const itens = Array.isArray(corpo.chaves) ? corpo.chaves : [];
+  if (!itens.length || itens.length > 400) {
+    return responderJson({ ok: false, erro: 'Envie entre 1 e 400 chaves por lote.' });
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const ss = obterPlanilha();
+    const aba = obterAbaPassaportes(ss);
+    if (!aba) return responderJson({ ok: false, erro: 'Planilha de Passaportes não disponível.' });
+
+    const existentes = {};
+    if (aba.getLastRow() >= 2) {
+      aba.getRange(2, 1, aba.getLastRow() - 1, 1).getValues().forEach(r => {
+        const k = String(r[0] || '').trim().toUpperCase();
+        if (k) existentes[k] = true;
+      });
+    }
+
+    const agora = new Date().toISOString();
+    const novasLinhas = [];
+    let ignoradas = 0;
+
+    itens.forEach(it => {
+      const ch = String((typeof it === 'string' ? it : it.chave) || '').trim().toUpperCase();
+      if (!REGEX_CHAVE_PASSAPORTE.test(ch) || existentes[ch] || ehChaveProfessor_(ch)) {
+        ignoradas++;
+        return;
+      }
+      const turmaRaw = typeof it === 'object' ? String(it.turma || '9º 1').trim() : '9º 1';
+      const turma = TURMAS_VALIDAS.indexOf(turmaRaw) !== -1 ? turmaRaw : '9º 1';
+      const codinome = 'Explorador de Tales';
+      const pacote = JSON.stringify({ v: 3, t: 0, s: 5, u: turma, k: 'astro', c: '#22d3ee', p: {}, e: {} });
+      novasLinhas.push([ch, codinome, turma, 'astro', '#22d3ee', 0, agora, pacote, 'aluno', 'emitida']);
+      existentes[ch] = true;
+    });
+
+    if (novasLinhas.length > 0) {
+      const linhaInicio = aba.getLastRow() + 1;
+      aba.getRange(linhaInicio, 1, novasLinhas.length, 10).setValues(novasLinhas);
+    }
+
+    return responderJson({ ok: true, emitidas: novasLinhas.length, ignoradas: ignoradas });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function alterarStatusChave_(corpo) {
+  if (!validarSenhaPainel_(corpo.senha)) {
+    return responderJson({ ok: false, erro: 'Senha do painel inválida.' });
+  }
+  const chave = String(corpo.chave || '').trim().toUpperCase();
+  const status = String(corpo.status || '').trim().toLowerCase();
+  if (!REGEX_CHAVE_PASSAPORTE.test(chave)) {
+    return responderJson({ ok: false, erro: 'Chave inválida.' });
+  }
+  if (['emitida', 'ativa', 'bloqueada'].indexOf(status) === -1) {
+    return responderJson({ ok: false, erro: 'Status inválido. Use emitida, ativa ou bloqueada.' });
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = obterPlanilha();
+    const aba = obterAbaPassaportes(ss);
+    if (!aba) return responderJson({ ok: false, erro: 'Planilha não disponível.' });
+    const linha = buscarLinhaChave_(aba, chave);
+    if (linha === -1) return responderJson({ ok: false, erro: 'Chave não encontrada.' });
+    aba.getRange(linha, 10).setValue(status);
+    invalidarCacheRankingSeries();
+    return responderJson({ ok: true, chave: chave, status: status });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doPost(e) {
   try {
     const corpo = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    const acaoArena = String(corpo.acao || corpo.tipo || '').trim();
+    if (acaoArena.indexOf('arena_') === 0) {
+      return tratarArenaCMAT(acaoArena, corpo);
+    }
+    if (corpo.tipo === 'emitir_lote') {
+      return emitirLoteChaves_(corpo);
+    }
+    if (corpo.tipo === 'alterar_status_chave') {
+      return alterarStatusChave_(corpo);
+    }
     if (corpo.tipo === 'easter_egg') {
       return registrarEasterEgg(corpo);
     }
@@ -898,7 +1261,28 @@ function doPost(e) {
     const total = Math.max(1, Math.min(20, Math.round(Number(reg.total || 8))));
     const acertos = Math.max(0, Math.min(total, Math.round(Number(reg.acertos || 0))));
     const pontos = Math.max(0, Math.min(limitePontosAtividade(atividade), Math.round(Number(reg.pontos || 0))));
-    const cid = chaveEhValida(reg.chave) ? gerarHashChave(reg.chave) : '';
+    const chaveRaw = String(reg.chave || '').trim().toUpperCase();
+    if (ehChaveProfessor_(chaveRaw)) {
+      const propsP = PropertiesService.getScriptProperties();
+      const brutoP = propsP.getProperty('TOP5_' + atividade);
+      const listaP = brutoP ? JSON.parse(brutoP) : [];
+      const pubP = sanitizarParaPublico(listaP);
+      return responderJson({ ok: true, ignoradoRanking: true, atividade: atividade, top5: pubP.slice(0, 5), geral: pubP });
+    }
+    if (modoWhitelistAtivo_()) {
+      const ssW = obterPlanilha();
+      const abaW = obterAbaPassaportes(ssW);
+      const lW = abaW ? buscarLinhaChave_(abaW, chaveRaw) : -1;
+      if (lW === -1) {
+        return responderJson({ ok: false, codigo: 'NAO_EMITIDA', erro: 'Vincule sua Chave Oficial CMAT para entrar no ranking.' });
+      }
+      const stW = String(abaW.getRange(lW, 10).getValue() || 'ativa').trim().toLowerCase();
+      if (stW === 'bloqueada') {
+        return responderJson({ ok: false, codigo: 'BLOQUEADA', erro: 'Esta chave foi bloqueada.' });
+      }
+    }
+
+    const cid = chaveEhValida(chaveRaw) ? gerarHashChave(chaveRaw) : '';
 
     const props = PropertiesService.getScriptProperties();
     const chave = 'TOP5_' + atividade;
@@ -925,5 +1309,700 @@ function doPost(e) {
     return responderJson({ ok: true, atividade: atividade, top5: rankingPub.slice(0, 5), geral: rankingPub });
   } catch (err) {
     return responderJson({ ok: false, erro: 'Erro ao registrar pontuação.' });
+  }
+}
+
+/* =========================================================================
+   CMAT — Arena ao Vivo (Quiz em sala com Passaporte • 100% separado das ★)
+   Configure a senha do professor em:
+     Configurações do projeto → Propriedades do script → SENHA_PROF_ARENA
+   ========================================================================= */
+
+const LEITURA_ARENA_MS = 5000;
+const TEMPO_ARENA_POR_NIVEL = { facil: 30, media: 60, dificil: 90 };
+
+function validarSenhaArena_(senhaDigitada) {
+  const props = PropertiesService.getScriptProperties();
+  const esperada = String(props.getProperty('SENHA_PROF_ARENA') || '').trim();
+  if (!esperada) {
+    // Enquanto o professor não definir SENHA_PROF_ARENA nas Propriedades do Script,
+    // avisa de forma clara para evitar salas abertas sem proteção.
+    return { ok: false, erro: 'Configure SENHA_PROF_ARENA em Propriedades do Script no Apps Script.' };
+  }
+  if (String(senhaDigitada || '').trim() !== esperada) {
+    return { ok: false, erro: 'Senha do professor incorreta.' };
+  }
+  return { ok: true };
+}
+
+function gerarPinArena_(cache) {
+  for (let i = 0; i < 20; i++) {
+    const pin = String(100000 + Math.floor(Math.random() * 900000));
+    if (!cache.get('QZ_CMAT_' + pin)) return pin;
+  }
+  return String(Date.now()).slice(-6);
+}
+
+function tagCurtaChave_(chave) {
+  const h = gerarHashChave(chave).replace(/^h_/, '').toUpperCase();
+  return '#' + h.slice(0, 2);
+}
+
+function chaveAceitaArena_(chaveBruta) {
+  const chave = String(chaveBruta || '').trim().toUpperCase();
+  return chaveEhValida(chave) || (typeof ehChaveProfessor_ === 'function' && ehChaveProfessor_(chave));
+}
+
+function ehCidVisitanteValido_(cid) {
+  return /^vis_[a-z0-9]{6,12}$/.test(String(cid || '').trim());
+}
+
+function buscarDadosPassaporteServidor_(chaveBruta) {
+  const chave = String(chaveBruta || '').trim().toUpperCase();
+  const ehProf = (typeof ehChaveProfessor_ === 'function' && ehChaveProfessor_(chave));
+  if (!chaveAceitaArena_(chave)) {
+    return { ok: false, erro: 'Chave inválida. Use o formato CMAT-XXXX-XXXX.' };
+  }
+  const ss = obterPlanilha();
+  const aba = obterAbaPassaportes(ss);
+  if (!aba) {
+    if (ehProf) {
+      return { ok: true, chave: chave, cid: gerarHashChave(chave), tag: '#PR', nome: 'Prof. Pedro Ivo', turma: 'Prof', skin: 'coroa', cor: '#fbbf24', linha: -1 };
+    }
+    return { ok: false, erro: 'Planilha de Passaportes indisponível.' };
+  }
+  const ultimaLinha = aba.getLastRow();
+  if (ultimaLinha >= 2) {
+    const valores = aba.getRange(2, 1, ultimaLinha - 1, 8).getValues();
+    for (let i = 0; i < valores.length; i++) {
+      if (String(valores[i][0] || '').trim().toUpperCase() === chave) {
+        let dados = {};
+        try { dados = JSON.parse(String(valores[i][7] || '{}')); } catch (e) {}
+        const idxT = Number.isInteger(Number(dados.t)) ? Number(dados.t) : 0;
+        const idxS = Number.isInteger(Number(dados.s)) ? Number(dados.s) : 6;
+        const nome = ehProf ? 'Prof. Pedro Ivo' : ((TITULOS_VALIDOS[idxT] || TITULOS_VALIDOS[0]) + ' ' + (SOBRENOMES_VALIDOS[idxS] || SOBRENOMES_VALIDOS[0]));
+        const turma = ehProf ? 'Prof' : (TURMAS_VALIDAS.indexOf(dados.u) !== -1 ? dados.u : String(valores[i][2] || '7º 1'));
+        const skin = String(dados.k || valores[i][3] || (ehProf ? 'coroa' : 'astro')).slice(0, 30);
+        const cor = /^#[0-9a-f]{6}$/i.test(String(dados.c || '')) ? String(dados.c) : String(valores[i][4] || (ehProf ? '#fbbf24' : '#22d3ee'));
+        return {
+          ok: true,
+          chave: chave,
+          cid: gerarHashChave(chave),
+          tag: ehProf ? '#PR' : tagCurtaChave_(chave),
+          nome: nome,
+          turma: turma,
+          skin: skin,
+          cor: cor,
+          linha: i + 2
+        };
+      }
+    }
+  }
+  if (ehProf) {
+    return { ok: true, chave: chave, cid: gerarHashChave(chave), tag: '#PR', nome: 'Prof. Pedro Ivo', turma: 'Prof', skin: 'coroa', cor: '#fbbf24', linha: -1 };
+  }
+  return { ok: false, erro: 'Chave não encontrada na planilha de Passaportes. Confira os caracteres no seu botão Passaporte.' };
+}
+
+function ordenarRankingArena_(jogadoresObj) {
+  const lista = Object.keys(jogadoresObj || {}).map(tk => {
+    const j = jogadoresObj[tk];
+    return {
+      cid: tk,
+      tag: j.tag || '',
+      nome: j.nome,
+      turma: j.turma || '',
+      skin: j.skin || 'astro',
+      cor: j.cor || '#22d3ee',
+      pts: j.pts || 0,
+      acertos: j.acertos || 0,
+      streak: j.streak || 0,
+      ultPts: j.ultPts || 0,
+      ultOk: j.ultOk === true ? true : (j.ultOk === false ? false : null)
+    };
+  });
+  lista.sort((a, b) => {
+    if (b.pts !== a.pts) return b.pts - a.pts;
+    if (b.acertos !== a.acertos) return b.acertos - a.acertos;
+    return String(a.nome).localeCompare(String(b.nome));
+  });
+  return lista;
+}
+
+function obterAbaArenaAlertas_(ss) {
+  if (!ss) return null;
+  let aba = ss.getSheetByName('ArenaAlertas');
+  if (!aba) {
+    aba = ss.insertSheet('ArenaAlertas');
+    aba.appendRow(['DataHora', 'Modulo', 'Modo', 'QuestaoId', 'AcertoPct', 'Respostas', 'EnunciadoResumo']);
+    aba.setFrozenRows(1);
+  }
+  return aba;
+}
+
+function obterAbaArenaK1_(ss) {
+  if (!ss) return null;
+  let aba = ss.getSheetByName('ArenaK1');
+  if (!aba) {
+    aba = ss.insertSheet('ArenaK1');
+    aba.appendRow([
+      'chave_cap', 'serie', 'livro', 'cap', 'componente', 'titulo',
+      'q_id', 'ordem', 'nivel', 'tempo', 'modulo', 'ramo',
+      'pergunta', 'alt_a', 'alt_b', 'alt_c', 'alt_d', 'correta_idx', 'res'
+    ]);
+    aba.setFrozenRows(1);
+  }
+  return aba;
+}
+
+function calcularEstrelasArenaK1_(acertos, total) {
+  if (!total || total <= 0) return 0;
+  const pct = (acertos / total) * 100;
+  if (pct >= 80) return 3;
+  if (pct >= 60) return 2;
+  return 1; // 1 ★ por participação na Sala K1 (sem fator velocidade)
+}
+
+function tratarArenaCMAT(acao, params) {
+  const cache = CacheService.getScriptCache();
+  const agora = Date.now();
+  const TTL = 21600; // 6 horas
+
+  // Busca privada das questões K1 (somente com senha docente no servidor!)
+  if (acao === 'arena_buscar_k1') {
+    const auth = validarSenhaArena_(params.senha);
+    if (!auth.ok) return responderJson({ ok: false, authErro: true, erro: auth.erro });
+
+    const chaveCap = String(params.chave || '').trim().toLowerCase();
+    if (!chaveCap) {
+      return responderJson({ ok: false, erro: 'Informe a chave do capítulo (ex.: 7ano-l01-cap-01).' });
+    }
+    const ss = obterPlanilha();
+    const abaK1 = obterAbaArenaK1_(ss);
+    const ult = abaK1 ? abaK1.getLastRow() : 0;
+    if (!abaK1 || ult < 2) {
+      return responderJson({
+        ok: false,
+        vazia: true,
+        erro: 'A aba privada ArenaK1 está vazia. Importe o arquivo k1-importar-sheets.tsv na aba ArenaK1 da planilha.'
+      });
+    }
+    const rows = abaK1.getRange(2, 1, ult - 1, 19).getValues();
+    let tituloCap = '';
+    const questoes = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (String(r[0] || '').trim().toLowerCase() !== chaveCap) continue;
+      if (!tituloCap) tituloCap = String(r[5] || '').trim();
+      const tempoP = parseInt(r[9], 10);
+      questoes.push({
+        id: String(r[6] || ('k1-q' + (questoes.length + 1))),
+        ordem: parseInt(r[7], 10) || (questoes.length + 1),
+        nivel: String(r[8] || 'media').toLowerCase(),
+        tempo: (isFinite(tempoP) && tempoP >= 10) ? Math.min(300, tempoP) : 45,
+        modulo: String(r[10] || '').trim(),
+        ramo: String(r[11] || '').trim(),
+        q: String(r[12] || ''),
+        alts: [String(r[13] || ''), String(r[14] || ''), String(r[15] || ''), String(r[16] || '')],
+        correta: Math.max(0, Math.min(3, parseInt(r[17], 10) || 0)),
+        res: String(r[18] || ''),
+        origemLabel: 'K1 • Em Sala'
+      });
+    }
+    questoes.sort((a, b) => a.ordem - b.ordem);
+    if (!questoes.length) {
+      return responderJson({ ok: false, erro: 'Capítulo "' + chaveCap + '" não encontrado na aba ArenaK1.' });
+    }
+    return responderJson({
+      ok: true,
+      chave: chaveCap,
+      titulo: tituloCap || ('Arena CMAT K1 — ' + chaveCap),
+      total: questoes.length,
+      questoes: questoes
+    });
+  }
+
+  if (acao === 'arena_criar') {
+    const auth = validarSenhaArena_(params.senha);
+    if (!auth.ok) return responderJson({ ok: false, authErro: true, erro: auth.erro });
+
+    let qs = params.questoes;
+    if (typeof qs === 'string') {
+      try { qs = JSON.parse(qs); } catch (e) { qs = []; }
+    }
+    if (!Array.isArray(qs) || !qs.length) {
+      return responderJson({ ok: false, erro: 'Nenhuma questão recebida para a Arena CMAT.' });
+    }
+
+    const modo = params.modo === 'abertura' ? 'abertura' : 'fechamento';
+    const svgs = {};
+    const limpas = qs.slice(0, 30).map((item, idx) => {
+      const nivRaw = String(item.nivel || 'facil').toLowerCase();
+      const nivel = TEMPO_ARENA_POR_NIVEL[nivRaw] ? nivRaw : 'facil';
+      const tempoP = parseInt(item.tempo, 10);
+      const tempo = (isFinite(tempoP) && tempoP >= 10) ? Math.min(300, tempoP) : TEMPO_ARENA_POR_NIVEL[nivel];
+      const temSvg = typeof item.svg === 'string' && item.svg.trim().length > 0 && item.svg.length <= 12000;
+      if (temSvg) svgs[String(idx)] = item.svg;
+      return {
+        id: String(item.id || ('q' + idx)).slice(0, 48),
+        nivel: nivel,
+        tipo: String(item.tipo || 'conceitual').slice(0, 20),
+        origemLabel: String(item.origemLabel || '').slice(0, 60),
+        tempo: tempo,
+        q: String(item.q || '').slice(0, 600),
+        temSvg: temSvg,
+        alts: (Array.isArray(item.alts) ? item.alts : []).slice(0, 4).map(a => String(a || '').slice(0, 220)),
+        correta: Math.max(0, Math.min(3, parseInt(item.correta, 10) || 0)),
+        res: String(item.res || '').slice(0, 450)
+      };
+    });
+
+    const pin = gerarPinArena_(cache);
+    const hostKey = 'h_' + Math.random().toString(36).slice(2, 10) + agora.toString(36).slice(-4);
+    const sessao = {
+      pin: pin,
+      hostKey: hostKey,
+      modulo: String(params.modulo || '').slice(0, 48),
+      titulo: String(params.titulo || 'Arena CMAT').slice(0, 120),
+      modo: modo,
+      tempoLim: limpas[0].tempo,
+      leituraMs: LEITURA_ARENA_MS,
+      fase: 'lobby', // lobby | pergunta | revelado | ranking | fim
+      qIdx: -1,
+      qInicioMs: 0, // fim da leitura (5 s após abrir a questão)
+      questoes: limpas,
+      jogadores: {},
+      respostas: {},
+      resumoSalvo: false,
+      criadaEm: agora
+    };
+    const json = JSON.stringify(sessao);
+    if (json.length > 95000) {
+      return responderJson({ ok: false, erro: 'Pacote de questões excede o limite de memória do servidor.' });
+    }
+    cache.put('QZ_CMAT_' + pin, json, TTL);
+    if (Object.keys(svgs).length > 0) {
+      const svgsJson = JSON.stringify(svgs);
+      if (svgsJson.length < 95000) cache.put('QZ_CMAT_SVG_' + pin, svgsJson, TTL);
+    }
+    return responderJson({ ok: true, pin: pin, hostKey: hostKey, modo: modo, total: limpas.length, tempoLim: sessao.tempoLim });
+  }
+
+  const pinReq = String(params.pin || '').replace(/\D+/g, '').slice(0, 6);
+  if (!pinReq || pinReq.length !== 6) {
+    return responderJson({ ok: false, erro: 'Informe um PIN válido de 6 dígitos.' });
+  }
+  const chaveCache = 'QZ_CMAT_' + pinReq;
+
+  if (acao === 'arena_estado') {
+    const raw = cache.get(chaveCache);
+    if (!raw) return responderJson({ ok: false, naoEncontrada: true, erro: 'Sala não encontrada ou expirada.' });
+    const s = JSON.parse(raw);
+    const ehHost = Boolean(params.hostKey && params.hostKey === s.hostKey);
+    const cidReq = chaveAceitaArena_(params.chave) ? gerarHashChave(params.chave) : String(params.cid || '').trim().slice(0, 40);
+    const qAtual = (s.qIdx >= 0 && s.qIdx < s.questoes.length) ? s.questoes[s.qIdx] : null;
+    const respQ = (s.respostas && s.respostas[String(s.qIdx)]) || {};
+    const dist = [0, 0, 0, 0];
+    let totalResp = 0;
+    let acertosQ = 0;
+    Object.keys(respQ).forEach(tk => {
+      const ri = respQ[tk].idx;
+      if (ri >= 0 && ri < 4) dist[ri]++;
+      if (respQ[tk].ok) acertosQ++;
+      totalResp++;
+    });
+
+    const rankingFull = ordenarRankingArena_(s.jogadores);
+    const totalJog = rankingFull.length;
+    const leituraMs = s.fase === 'pergunta' ? Math.max(0, s.qInicioMs - agora) : 0;
+    const restMs = s.fase === 'pergunta'
+      ? Math.max(0, (s.qInicioMs + s.tempoLim * 1000) - agora)
+      : 0;
+    const todosAcertaram = (s.fase === 'revelado' && totalJog > 0 && totalResp === totalJog && acertosQ === totalResp);
+
+    const saida = {
+      ok: true,
+      pin: s.pin,
+      modulo: s.modulo,
+      titulo: s.titulo,
+      modo: s.modo,
+      fase: s.fase,
+      qIdx: s.qIdx,
+      total: s.questoes.length,
+      tempoLim: s.tempoLim,
+      leituraMs: leituraMs,
+      restMs: restMs,
+      totalJog: totalJog,
+      totalResp: totalResp,
+      servidorMs: agora
+    };
+
+    if (qAtual) {
+      let svgAtual = '';
+      if (qAtual.temSvg) {
+        try {
+          const svgMap = JSON.parse(cache.get('QZ_CMAT_SVG_' + pinReq) || '{}');
+          svgAtual = svgMap[String(s.qIdx)] || '';
+        } catch (e) {}
+      }
+      saida.pergunta = {
+        id: qAtual.id,
+        origemLabel: qAtual.origemLabel,
+        tempo: qAtual.tempo || s.tempoLim,
+        q: qAtual.q,
+        svg: svgAtual,
+        alts: qAtual.alts
+      };
+      if (ehHost || s.fase === 'revelado' || s.fase === 'ranking' || s.fase === 'fim') {
+        saida.pergunta.correta = qAtual.correta;
+        saida.pergunta.res = qAtual.res;
+        saida.dist = dist;
+        saida.acertosQ = acertosQ;
+        saida.todosAcertaram = todosAcertaram;
+      }
+    }
+
+    if (ehHost) {
+      saida.jogadores = rankingFull.map((j, pos) => Object.assign({}, j, { pos: pos + 1 }));
+      saida.ranking = saida.jogadores.slice(0, 10);
+      saida.resumoSalvo = !!s.resumoSalvo;
+      if (s.fase === 'fim') {
+        saida.estatisticas = s.questoes.map((q, qi) => {
+          const rq = (s.respostas && s.respostas[String(qi)]) || {};
+          let tot = 0, ac = 0;
+          Object.keys(rq).forEach(tk => { tot++; if (rq[tk].ok) ac++; });
+          return {
+            id: q.id,
+            origemLabel: q.origemLabel,
+            q: q.q,
+            correta: q.correta,
+            res: q.res,
+            total: tot,
+            acertos: ac,
+            pctAcertos: tot > 0 ? Math.round((ac / tot) * 100) : 0,
+            pctErros: tot > 0 ? (100 - Math.round((ac / tot) * 100)) : 0
+          };
+        });
+      }
+    } else {
+      if (cidReq && s.jogadores && s.jogadores[cidReq]) {
+        let posEu = -1;
+        for (let pi = 0; pi < rankingFull.length; pi++) {
+          if (rankingFull[pi].cid === cidReq) { posEu = pi + 1; break; }
+        }
+        const me = s.jogadores[cidReq];
+        const minhaR = respQ[cidReq] || null;
+        saida.eu = {
+          nome: me.nome,
+          tag: me.tag,
+          turma: me.turma,
+          skin: me.skin,
+          cor: me.cor,
+          pts: me.pts || 0,
+          streak: me.streak || 0,
+          acertos: me.acertos || 0,
+          pos: posEu,
+          jaRespondeu: !!minhaR,
+          minhaResp: minhaR ? minhaR.idx : null,
+          ultPts: minhaR ? minhaR.pts : (me.ultQ === s.qIdx ? me.ultPts : 0),
+          ultOk: minhaR ? minhaR.ok : null
+        };
+      }
+      if (s.fase === 'ranking' || s.fase === 'fim') {
+        saida.top3 = rankingFull.slice(0, 3).map((j, pos) => ({
+          nome: j.nome, tag: j.tag, skin: j.skin, cor: j.cor, pts: j.pts, acertos: j.acertos, pos: pos + 1
+        }));
+      }
+    }
+    return responderJson(saida);
+  }
+
+  // Operações de escrita protegidas por LockService
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    const curRaw = cache.get(chaveCache);
+    if (!curRaw) return responderJson({ ok: false, naoEncontrada: true, erro: 'Sala não encontrada ou expirada.' });
+    const st = JSON.parse(curRaw);
+
+    if (acao === 'arena_entrar') {
+      const ehVisitante = params.visitante === true || String(params.visitante || '').toLowerCase() === 'true';
+      let pInfo = null;
+      if (ehVisitante) {
+        const rawTok = String(params.visToken || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+        const tok = rawTok.length >= 6 ? rawTok : Math.random().toString(36).slice(2, 8).toUpperCase();
+        const tagVis = '#' + tok.slice(0, 2);
+        pInfo = {
+          ok: true,
+          visitante: true,
+          chave: 'VIS-' + tok,
+          cid: 'vis_' + tok.toLowerCase(),
+          tag: tagVis,
+          nome: 'Visitante ' + tagVis,
+          turma: 'Visitante',
+          skin: 'astro',
+          cor: '#64748b'
+        };
+      } else {
+        pInfo = buscarDadosPassaporteServidor_(params.chave);
+        if (!pInfo.ok) {
+          pInfo.chaveNaoReconhecida = true;
+          return responderJson(pInfo);
+        }
+      }
+      if (!st.jogadores[pInfo.cid]) {
+        if (Object.keys(st.jogadores).length >= 120) {
+          return responderJson({ ok: false, erro: 'Sala lotada (máx. 120 alunos).' });
+        }
+        st.jogadores[pInfo.cid] = {
+          chave: pInfo.chave,
+          visitante: !!pInfo.visitante,
+          nome: pInfo.nome,
+          tag: pInfo.tag,
+          turma: pInfo.turma,
+          skin: pInfo.skin,
+          cor: pInfo.cor,
+          pts: 0,
+          streak: 0,
+          acertos: 0,
+          ultPts: 0,
+          ultOk: null,
+          ultQ: -1,
+          em: agora
+        };
+      } else if (!pInfo.visitante) {
+        // Sincroniza visual do passaporte, sem permitir troca arbitrária
+        st.jogadores[pInfo.cid].nome = pInfo.nome;
+        st.jogadores[pInfo.cid].turma = pInfo.turma;
+        st.jogadores[pInfo.cid].skin = pInfo.skin;
+        st.jogadores[pInfo.cid].cor = pInfo.cor;
+      }
+      cache.put(chaveCache, JSON.stringify(st), TTL);
+      const j = st.jogadores[pInfo.cid];
+      return responderJson({
+        ok: true,
+        visitante: !!j.visitante,
+        pin: st.pin,
+        modulo: st.modulo,
+        titulo: st.titulo,
+        modo: st.modo,
+        cid: pInfo.cid,
+        nome: j.nome,
+        tag: j.tag,
+        turma: j.turma,
+        skin: j.skin,
+        cor: j.cor,
+        fase: st.fase,
+        totalJog: Object.keys(st.jogadores).length
+      });
+    }
+
+    if (acao === 'arena_responder') {
+      const cidVis = ehCidVisitanteValido_(params.cid) ? String(params.cid).trim() : '';
+      const cidR = chaveAceitaArena_(params.chave)
+        ? gerarHashChave(params.chave)
+        : (cidVis && st.jogadores[cidVis] && st.jogadores[cidVis].visitante ? cidVis : '');
+      const qIdxR = parseInt(params.qIdx, 10);
+      const altIdx = parseInt(params.idx, 10);
+      if (!cidR || !st.jogadores[cidR]) {
+        return responderJson({ ok: false, erro: 'Aluno não está inscrito nesta sala.' });
+      }
+      if (st.fase !== 'pergunta' || qIdxR !== st.qIdx) {
+        return responderJson({ ok: false, erro: 'Tempo encerrado para esta questão.' });
+      }
+      if (agora < st.qInicioMs - 250) {
+        return responderJson({ ok: false, leituraAtiva: true, erro: 'Aguarde o tempo de leitura (5 s).' });
+      }
+      if (!isFinite(altIdx) || altIdx < 0 || altIdx > 3) {
+        return responderJson({ ok: false, erro: 'Alternativa inválida.' });
+      }
+      const qKey = String(st.qIdx);
+      if (!st.respostas[qKey]) st.respostas[qKey] = {};
+      if (st.respostas[qKey][cidR]) {
+        return responderJson({ ok: true, jaRespondeu: true });
+      }
+      const elapsed = Math.max(0, agora - st.qInicioMs);
+      const limiteMs = st.tempoLim * 1000;
+      if (elapsed > limiteMs + 3000) {
+        return responderJson({ ok: false, erro: 'Tempo esgotado!' });
+      }
+      const qObj = st.questoes[st.qIdx];
+      const acertou = (altIdx === qObj.correta);
+      const jog = st.jogadores[cidR];
+      let ganho = 0;
+      if (acertou) {
+        jog.streak = (jog.streak || 0) + 1;
+        jog.acertos = (jog.acertos || 0) + 1;
+        if (st.modo === 'abertura') {
+          ganho = 1; // Abertura foca em % e gabaritar (sem corrida por pontos)
+        } else {
+          // 80% precisão (800 fixo) + 20% rapidez (até 200)
+          const fracRest = Math.max(0, 1 - Math.min(elapsed, limiteMs) / limiteMs);
+          ganho = 800 + Math.round(200 * fracRest);
+        }
+        jog.pts = (jog.pts || 0) + ganho;
+      } else {
+        jog.streak = 0;
+      }
+      jog.ultPts = ganho;
+      jog.ultOk = acertou;
+      jog.ultQ = st.qIdx;
+      st.respostas[qKey][cidR] = { idx: altIdx, ok: acertou, pts: ganho, ms: Math.min(elapsed, limiteMs) };
+      cache.put(chaveCache, JSON.stringify(st), TTL);
+      return responderJson({ ok: true, registrada: true, idx: altIdx });
+    }
+
+    // Ações exclusivas do Host
+    if (!params.hostKey || params.hostKey !== st.hostKey) {
+      return responderJson({ ok: false, erro: 'Chave do apresentador inválida.' });
+    }
+
+    if (acao === 'arena_avancar') {
+      const sub = String(params.sub || '').trim();
+      if (sub === 'iniciar') {
+        st.qIdx = 0;
+        st.fase = 'pergunta';
+        st.tempoLim = (st.questoes[0] && st.questoes[0].tempo) || 30;
+        st.qInicioMs = agora + LEITURA_ARENA_MS;
+      } else if (sub === 'revelar') {
+        st.fase = 'revelado';
+        const rq = st.respostas[String(st.qIdx)] || {};
+        Object.keys(st.jogadores).forEach(tk => {
+          if (!rq[tk]) {
+            st.jogadores[tk].streak = 0;
+            st.jogadores[tk].ultPts = 0;
+            st.jogadores[tk].ultOk = false;
+            st.jogadores[tk].ultQ = st.qIdx;
+          }
+        });
+      } else if (sub === 'ranking') {
+        st.fase = 'ranking';
+      } else if (sub === 'proxima') {
+        if (st.qIdx + 1 < st.questoes.length) {
+          st.qIdx += 1;
+          st.fase = 'pergunta';
+          st.tempoLim = (st.questoes[st.qIdx] && st.questoes[st.qIdx].tempo) || 30;
+          st.qInicioMs = agora + LEITURA_ARENA_MS;
+        } else {
+          st.fase = 'fim';
+        }
+      } else if (sub === 'mais_tempo') {
+        if (st.fase === 'pergunta') {
+          const extra = Math.max(5, Math.min(180, parseInt(params.extra, 10) || 30));
+          st.tempoLim = Math.min(360, (st.tempoLim || 30) + extra);
+        }
+      } else if (sub === 'fim') {
+        st.fase = 'fim';
+      } else {
+        return responderJson({ ok: false, erro: 'Transição inválida.' });
+      }
+      cache.put(chaveCache, JSON.stringify(st), TTL);
+      return responderJson({ ok: true, fase: st.fase, qIdx: st.qIdx, tempoLim: st.tempoLim });
+    }
+
+    if (acao === 'arena_salvar_resumo') {
+      if (st.resumoSalvo) return responderJson({ ok: true, jaSalvo: true });
+      const ss = obterPlanilha();
+      const abaP = obterAbaPassaportes(ss);
+      const rankingFull = ordenarRankingArena_(st.jogadores);
+      let salvos = 0;
+
+      if (abaP && abaP.getLastRow() >= 2 && rankingFull.length) {
+        const valores = abaP.getRange(2, 1, abaP.getLastRow() - 1, 8).getValues();
+        const mapaLinha = {};
+        for (let i = 0; i < valores.length; i++) {
+          mapaLinha[String(valores[i][0] || '').trim().toUpperCase()] = { idx: i, linha: i + 2, json: String(valores[i][7] || '{}') };
+        }
+        rankingFull.forEach((j, pos) => {
+          const reg = st.jogadores[j.cid];
+          if (!reg || reg.visitante) return; // Visitantes não salvam histórico nem ★
+          const chaveAl = reg.chave ? String(reg.chave).toUpperCase() : '';
+          const hit = mapaLinha[chaveAl];
+          if (!hit) return;
+          let pacote = {};
+          try { pacote = JSON.parse(hit.json); } catch (e) { pacote = {}; }
+          if (!pacote.e || typeof pacote.e !== 'object') pacote.e = {};
+          if (!pacote.e.cmat_arena_historico_v1 || typeof pacote.e.cmat_arena_historico_v1 !== 'object') {
+            pacote.e.cmat_arena_historico_v1 = { partidas: 0, podios: 0, acertos: 0, questoes: 0, melhorPts: 0, registros: {} };
+          }
+          const ah = pacote.e.cmat_arena_historico_v1;
+          if (!ah.selos || typeof ah.selos !== 'object') ah.selos = {};
+          const sid = st.modulo + ':' + st.modo + ':' + st.pin;
+          if (!ah.registros[sid]) {
+            ah.partidas = (ah.partidas || 0) + 1;
+            ah.selos.presenca = (ah.selos.presenca || 0) + 1;
+            if (st.modo === 'fechamento' && pos < 3 && j.pts > 0) {
+              ah.podios = (ah.podios || 0) + 1;
+              ah.selos.podio = (ah.selos.podio || 0) + 1;
+            }
+            const totalQ = st.questoes.length;
+            const acertosJ = j.acertos || 0;
+            ah.acertos = (ah.acertos || 0) + acertosJ;
+            ah.questoes = (ah.questoes || 0) + totalQ;
+            if (totalQ > 0 && (acertosJ / totalQ) >= 0.8) {
+              ah.selos.mestre_cap = (ah.selos.mestre_cap || 0) + 1;
+            }
+            if (st.modo === 'fechamento' && j.pts > (ah.melhorPts || 0)) ah.melhorPts = j.pts;
+            ah.registros[sid] = { ts: agora, modo: st.modo, pos: pos + 1, acertos: acertosJ, total: totalQ, pts: st.modo === 'fechamento' ? j.pts : 0 };
+
+            // Regra B (K1 Sala): concede 1–3 ★ fixas SEM fator velocidade (teto 3 ★ por capítulo)
+            if (String(st.modulo || '').indexOf('arena-k1-') === 0 && totalQ > 0) {
+              if (!pacote.p || typeof pacote.p !== 'object') pacote.p = {};
+              const estK1 = calcularEstrelasArenaK1_(acertosJ, totalQ);
+              const atualP = pacote.p[st.modulo] || { estrelas: 0, melhorPts: 0, melhorAcertos: 0, total: totalQ };
+              const agoraSeg = Math.floor(agora / 1000);
+              pacote.p[st.modulo] = {
+                estrelas: Math.max(Number(atualP.estrelas || 0), estK1),
+                melhorPts: 0, // sem distorção de velocidade na soma de recordes
+                melhorAcertos: Math.max(Number(atualP.melhorAcertos || 0), acertosJ),
+                total: totalQ,
+                tent: Math.max(0, Number(atualP.tent || 0)) + 1,
+                prim: atualP.prim !== undefined ? atualP.prim : acertosJ,
+                ult: acertosJ,
+                tsPrim: Number(atualP.tsPrim || 0) > 0 ? Number(atualP.tsPrim) : agoraSeg,
+                tsUlt: agoraSeg
+              };
+            }
+
+            const novoJson = JSON.stringify(pacote);
+            if (novoJson.length <= 48000) {
+              abaP.getRange(hit.linha, 8).setValue(novoJson);
+              salvos++;
+            }
+          }
+        });
+      }
+
+      // Registra alertas (< 50% de acerto) para o painel do professor
+      try {
+        const abaA = obterAbaArenaAlertas_(ss);
+        if (abaA) {
+          st.questoes.forEach((q, qi) => {
+            const rq = (st.respostas && st.respostas[String(qi)]) || {};
+            let tot = 0, ac = 0;
+            Object.keys(rq).forEach(tk => { tot++; if (rq[tk].ok) ac++; });
+            const pct = tot > 0 ? Math.round((ac / tot) * 100) : 100;
+            if (tot > 0 && pct < 50) {
+              const resumoQ = String(q.q || '').replace(/<[^>]+>/g, '').slice(0, 140);
+              abaA.appendRow([new Date(), st.modulo, st.modo, q.id, pct, tot, resumoQ]);
+            }
+          });
+        }
+      } catch (errA) {}
+
+      st.resumoSalvo = true;
+      cache.put(chaveCache, JSON.stringify(st), TTL);
+      return responderJson({ ok: true, salvos: salvos });
+    }
+
+    if (acao === 'arena_encerrar') {
+      cache.remove(chaveCache);
+      cache.remove('QZ_CMAT_SVG_' + pinReq);
+      return responderJson({ ok: true, encerrada: true });
+    }
+
+    return responderJson({ ok: false, erro: 'Ação de Arena inválida.' });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
   }
 }
