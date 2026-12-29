@@ -727,15 +727,20 @@
     var errEl = host.stage.querySelector('#ar-cfg-erro');
     host.stage.innerHTML = '<div class="arena-panel-card" style="text-align:center;"><h3>Criando sala ao vivo…</h3><p style="color:#64748B;">Validando credencial do professor e gerando PIN + QR Code offline.</p></div>';
 
+    var senhaEnviar = host.senhaServidor || host.senhaProf;
     apiPost({
       acao: 'arena_criar',
-      senha: host.senhaProf,
+      senha: senhaEnviar,
       modulo: host.moduloId,
       titulo: host.dadosMod.titulo,
       modo: host.modo,
       questoes: host.questoes
     }).then(function (d) {
       if (!d || !d.ok) {
+        if (d && d.authErro) {
+          pedirSenhaServidor(d.erro);
+          return;
+        }
         renderConfigModalidade();
         var e2 = host.stage.querySelector('#ar-cfg-erro');
         if (e2) { e2.style.display = 'block'; e2.textContent = (d && d.erro) || 'Não foi possível criar a sala ao vivo.'; }
@@ -753,6 +758,31 @@
       if (e3) { e3.style.display = 'block'; e3.textContent = 'Sem conexão com o servidor. Use o modo "Mão levantada" agora!'; }
     });
     if (errEl) errEl.style.display = 'none';
+  }
+
+  function pedirSenhaServidor(msgErro) {
+    host.stage.innerHTML =
+      '<form class="arena-panel-card dark" id="ar-form-senha-srv">' +
+        '<span style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#60A5FA;">🔐 Confirmação do Servidor (1× por sessão)</span>' +
+        '<h2 style="margin:0;font-size:1.25rem;color:#F8FAFC;">Senha da Sala ao Vivo</h2>' +
+        '<p style="margin:0;font-size:0.86rem;color:#CBD5E1;line-height:1.42;">Digite a senha configurada em <code>SENHA_PROF_ARENA</code> no Google Apps Script para criar a sala com PIN e QR Code. Ela fica guardada apenas nesta aba até fechar.</p>' +
+        (msgErro && host.senhaServidor ? '<div style="color:#FCA5A5;font-size:0.84rem;font-weight:700;">' + esc(msgErro) + '</div>' : '') +
+        '<input id="ar-inp-senha-srv" type="password" autocomplete="off" placeholder="Senha da sala ao vivo" style="padding:0.75rem 0.9rem;border-radius:10px;border:1.5px solid #475569;background:#1E293B;color:#FFFFFF;font-size:1rem;" required />' +
+        '<div style="display:flex;justify-content:flex-end;gap:0.6rem;">' +
+          '<button type="button" class="cmat-arena-btn-ghost" id="ar-cancel-srv">Voltar</button>' +
+          '<button type="submit" class="cmat-arena-btn-blue">Criar Sala →</button>' +
+        '</div>' +
+      '</form>';
+    var inp = host.stage.querySelector('#ar-inp-senha-srv');
+    setTimeout(function () { if (inp) inp.focus(); }, 60);
+    host.stage.querySelector('#ar-cancel-srv').addEventListener('click', renderConfigModalidade);
+    host.stage.querySelector('#ar-form-senha-srv').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = (inp.value || '').trim();
+      if (!v) return;
+      host.senhaServidor = v;
+      iniciarOnlineCelular();
+    });
   }
 
   function iniciarPollingHost() {
