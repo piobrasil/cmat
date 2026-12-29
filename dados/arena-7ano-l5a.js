@@ -472,11 +472,16 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         res: 'Em 1 : 100, cada 1 unidade no desenho representa 100 dessas mesmas unidades na realidade.'
       },
       {
-        id: 'fe-04', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
-        q: 'Qual é a razão simplificada entre <strong>40 cm</strong> e <strong>2 m</strong>?',
-        alts: ['20/1', '2/5', '1/4', '1/5'],
+        id: 'fe-04', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Para calcular a razão entre <strong>40 cm</strong> e <strong>2 m</strong>, por que a conta <strong>40 ÷ 2 = 20</strong> está incorreta?',
+        alts: [
+          'Porque deveríamos somar 40 + 2.',
+          'Porque só se divide números ímpares.',
+          'Porque o resultado deveria ficar em m².',
+          'Porque as medidas não foram convertidas para a mesma unidade.'
+        ],
         correta: 3,
-        res: 'Convertendo 2 m = 200 cm, a razão é 40/200 = 1/5.'
+        res: 'Convertendo 2 m = 200 cm, a razão correta é 40/200 = 1/5 (e não 20).'
       },
       {
         id: 'fe-05', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
@@ -698,11 +703,16 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         res: 'd = 40 000 ÷ 80 = 500 hab/km².'
       },
       {
-        id: 'fe-06', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
-        q: 'Um carro rodou <strong>360 km</strong> consumindo <strong>30 L</strong> de combustível. Qual foi seu consumo médio?',
-        alts: ['10 km/L', '15 km/L', '12 km/L', '18 km/L'],
+        id: 'fe-06', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'O que significa dizer que um município tem densidade demográfica de <strong>500 hab/km²</strong>?',
+        alts: [
+          'O município tem exatamente 500 habitantes no total.',
+          'A área do município é de 500 km².',
+          'Há, em média, 500 habitantes para cada 1 km² de área.',
+          'Os habitantes moram todos no mesmo quilômetro quadrado.'
+        ],
         correta: 2,
-        res: 'Consumo = 360 ÷ 30 = 12 km/L.'
+        res: 'Densidade demográfica expressa a média de habitantes por quilômetro quadrado (População ÷ Área).'
       },
       {
         id: 'fe-07', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
@@ -791,8 +801,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'ab-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
         q: 'Qual fórmula define a <strong>densidade demográfica</strong> de uma região?',
-        alts: ['Área ÷ População', 'População × Área', 'População ÷ Área', 'População − Área'],
-        correta: 2,
+        alts: ['Área ÷ População', 'População ÷ Área', 'População × Área', 'População − Área'],
+        correta: 1,
         res: 'A densidade demográfica indica quantos habitantes vivem, em média, por km²: População ÷ Área.'
       },
       {
@@ -812,8 +822,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'ab-04', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 30,
         q: 'Uma <strong>porcentagem (p%)</strong> é uma razão especial cujo denominador é sempre:',
-        alts: ['100.', '10.', '1 000.', '1.'],
-        correta: 0,
+        alts: ['10.', '1 000.', '100.', '1.'],
+        correta: 2,
         res: '“Por cento” significa “por cem”: p% = p/100.'
       },
       {
@@ -887,11 +897,16 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         res: '0,08 × 100 = 8%.'
       },
       {
-        id: 'fe-05', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
-        q: 'A porcentagem <strong>25%</strong> escrita como fração irredutível é:',
-        alts: ['1/5', '1/4', '2/5', '1/25'],
+        id: 'fe-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Um estudante escreveu que <strong>0,5 = 5%</strong>. Qual é o erro nessa igualdade?',
+        alts: [
+          '0,5 deveria ser dividido por 100.',
+          '0,5 × 100 = 50%, pois 5% equivale a 0,05.',
+          'Números decimais não podem virar porcentagem.',
+          'Não há erro: 0,5 é realmente 5%.'
+        ],
         correta: 1,
-        res: '25% = 25/100 = 1/4.'
+        res: 'Multiplicando 0,5 por 100 obtemos 50%. Já 5% = 5/100 = 0,05.'
       },
       {
         id: 'fe-06', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
@@ -1044,11 +1059,11 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
 
     fechamento: [
       {
-        id: 'fe-01', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
-        q: 'Quanto é <strong>10% de 240</strong>?',
-        alts: ['2,4', '24', '48', '120'],
-        correta: 1,
-        res: '10% = ÷10, logo 240 ÷ 10 = 24.'
+        id: 'fe-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Qual atalho mental calcula diretamente <strong>50%</strong> de qualquer valor?',
+        alts: ['Dividir o valor por 2.', 'Dividir o valor por 5.', 'Multiplicar o valor por 5.', 'Dividir o valor por 50.'],
+        correta: 0,
+        res: '50% = 50/100 = 1/2, ou seja, exatamente a metade do valor.'
       },
       {
         id: 'fe-02', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
@@ -1280,11 +1295,16 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         res: 'A constante de razão k = a/b expressa o quociente (taxa) entre os dois termos.'
       },
       {
-        id: 'fe-06', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
-        q: 'Em uma cesta com <strong>20 frutas</strong>, <strong>12 são maçãs</strong>. Qual é o percentual de maçãs?',
-        alts: ['40%', '50%', '72%', '60%'],
+        id: 'fe-06', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Para comparar com justiça o desempenho de dois atletas que disputaram <strong>números diferentes de jogos</strong>, o ideal é usar:',
+        alts: [
+          'apenas a soma de vitórias.',
+          'a diferença entre jogos e derrotas.',
+          'o número de empates.',
+          'a razão (ou porcentagem) de vitórias sobre o total de jogos.'
+        ],
         correta: 3,
-        res: '12/20 = 60/100 = 60%.'
+        res: 'Razões e porcentagens permitem comparar desempenhos em totais diferentes na mesma base.'
       },
       {
         id: 'fe-07', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
@@ -1301,12 +1321,12 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
           { rotulo: 'TIME Y', valor: '15/25', bg: '#ecfdf5', bd: '#6ee7b7', cor: '#047857' }
         ]),
         alts: [
-          'Os dois tiveram exatamente o mesmo aproveitamento (60%).',
           'Time X (65% contra 60%).',
           'Time Y (65% contra 60%).',
+          'Os dois tiveram exatamente o mesmo aproveitamento (60%).',
           'Time X (12 é menor que 15).'
         ],
-        correta: 0,
+        correta: 2,
         res: '12/20 = 3/5 = 60% e 15/25 = 3/5 = 60%. Os aproveitamentos são iguais.'
       },
       {
@@ -1391,8 +1411,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'fe-05', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
         q: 'Na proporção <strong>3/4 = x/20</strong>, o valor de <strong>x</strong> é:',
-        alts: ['12', '15', '16', '18'],
-        correta: 1,
+        alts: ['15', '12', '16', '18'],
+        correta: 0,
         res: '4 · x = 3 · 20 ⇒ 4x = 60 ⇒ x = 15.'
       },
       {
@@ -1604,8 +1624,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'fe-06', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
         q: 'Se <strong>x/4 = y/6</strong> e <strong>x + y = 50</strong>, quanto vale a constante <strong>(x + y)/(4 + 6)</strong>?',
-        alts: ['2', '4', '6', '5'],
-        correta: 3,
+        alts: ['2', '4', '5', '6'],
+        correta: 2,
         res: '(x + y)/(4 + 6) = 50/10 = 5.'
       },
       {
@@ -1802,40 +1822,40 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         id: 'fe-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
         q: 'Dois sócios investiram na razão <strong>3 : 4</strong>. É justo dividir o lucro em partes iguais?',
         alts: [
-          'Não, pois quem investiu mais deve receber uma fração maior do lucro.',
           'Sim, sempre.',
           'Sim, se os valores forem pares.',
+          'Não, pois quem investiu mais deve receber uma fração maior do lucro.',
           'Não, pois quem investiu menos deve ficar com tudo.'
         ],
-        correta: 0,
+        correta: 2,
         res: 'A divisão proporcional ao investimento garante a mesma taxa de retorno para ambos os sócios.'
       },
       {
-        id: 'fe-06', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
-        q: 'Dividindo <strong>R$ 420,00</strong> em partes proporcionais a <strong>3 e 4</strong>, qual é a maior parte?',
-        alts: ['R$ 180,00', 'R$ 210,00', 'R$ 280,00', 'R$ 240,00'],
+        id: 'fe-06', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Em uma divisão proporcional a <strong>3 e 4</strong>, se o prêmio total <strong>dobrar</strong>, o que acontece com a constante <strong>k</strong>?',
+        alts: ['Reduz à metade.', 'Permanece igual.', 'Aumenta em 2 reais.', 'Também dobra.'],
         correta: 3,
-        res: 'k = 420 ÷ 7 = 60. Maior parte: 4 × 60 = R$ 240,00.'
+        res: 'Como k = Total ÷ (3 + 4), dobrando o total o valor de cada parte unitária k também dobra.'
       },
       {
         id: 'fe-07', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
         q: 'Em uma escola, <strong>300 estudantes</strong> foram distribuídos em 3 oficinas na proporção <strong>2 : 3 : 5</strong>. Quantos foram para a maior oficina?',
-        alts: ['90 estudantes', '150 estudantes', '120 estudantes', '100 estudantes'],
-        correta: 1,
+        alts: ['90 estudantes', '120 estudantes', '150 estudantes', '100 estudantes'],
+        correta: 2,
         res: 'k = 300 ÷ 10 = 30. Maior oficina: 5 × 30 = 150 estudantes.'
       },
       {
         id: 'fe-08', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
         q: 'Se <strong>a/3 = b/5 = c/7</strong>, qual expressão é sempre igual à mesma constante <strong>k</strong>?',
-        alts: ['(a + b + c)/15', '(a + b + c)/3', '(a · b · c)/15', '(a + b)/15'],
-        correta: 0,
+        alts: ['(a + b + c)/3', '(a + b + c)/15', '(a · b · c)/15', '(a + b)/15'],
+        correta: 1,
         res: '3 + 5 + 7 = 15, logo (a + b + c)/15 = k.'
       },
       {
         id: 'fe-09', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
         q: 'Uma liga metálica mistura cobre e zinco na proporção <strong>5 : 2</strong>. Em <strong>350 g</strong> dessa liga, quantos gramas são de zinco?',
-        alts: ['50 g', '150 g', '100 g', '250 g'],
-        correta: 2,
+        alts: ['100 g', '150 g', '50 g', '250 g'],
+        correta: 0,
         res: 'k = 350 ÷ (5 + 2) = 50 g. Zinco = 2 × 50 = 100 g.'
       },
       {
@@ -2011,8 +2031,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'fe-05', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
         q: 'Uma tela no formato <strong>16 : 9</strong> tem largura de <strong>64 cm</strong>. Qual é a sua altura?',
-        alts: ['32 cm', '36 cm', '40 cm', '48 cm'],
-        correta: 1,
+        alts: ['36 cm', '32 cm', '40 cm', '48 cm'],
+        correta: 0,
         res: '16/9 = 64/h ⇒ 64 = 16 × 4 ⇒ h = 9 × 4 = 36 cm.'
       },
       {
@@ -2108,8 +2128,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'ab-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
         q: 'Qual retângulo é semelhante a um de lados <strong>4 cm × 3 cm</strong>?',
-        alts: ['6 cm × 4 cm', '8 cm × 6 cm', '5 cm × 4 cm', '10 cm × 6 cm'],
-        correta: 1,
+        alts: ['6 cm × 4 cm', '5 cm × 4 cm', '8 cm × 6 cm', '10 cm × 6 cm'],
+        correta: 2,
         res: 'Multiplicando ambos os lados por 2, temos 8 cm × 6 cm.'
       },
       {
@@ -2131,18 +2151,18 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         q: 'Duas sequências numéricas são <strong>diretamente proporcionais</strong> quando:',
         alts: [
           'a soma dos pares é sempre igual.',
-          'a diferença dos pares é sempre igual.',
           'o quociente (divisão) entre termos correspondentes é constante.',
+          'a diferença dos pares é sempre igual.',
           'o produto entre termos correspondentes é constante.'
         ],
-        correta: 2,
+        correta: 1,
         res: 'Sequências diretamente proporcionais satisfazem x/a = y/b = z/c = k.'
       },
       {
         id: 'ab-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 30,
         q: 'Se os termos de uma sequência <strong>dobram</strong>, os termos correspondentes de uma sequência diretamente proporcional:',
-        alts: ['também dobram.', 'reduzem à metade.', 'ficam iguais.', 'aumentam em 2.'],
-        correta: 0,
+        alts: ['reduzem à metade.', 'também dobram.', 'ficam iguais.', 'aumentam em 2.'],
+        correta: 1,
         res: 'A razão constante exige que ambas cresçam ou diminuam no mesmo fator multiplicativo.'
       },
       {
@@ -2206,8 +2226,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'fe-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
         q: 'Em uma sequência diretamente proporcional, se um índice é o <strong>triplo</strong> do outro, sua parte será:',
-        alts: ['um terço da outra.', 'o triplo da outra.', '3 unidades maior.', 'igual à outra.'],
-        correta: 1,
+        alts: ['o triplo da outra.', 'um terço da outra.', '3 unidades maior.', 'igual à outra.'],
+        correta: 0,
         res: 'Como a parte é a · k, se o índice triplica (3a), a parte também triplica (3ak).'
       },
       {
@@ -2388,12 +2408,12 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         id: 'fe-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
         q: 'Uma recompensa será dividida <strong>inversamente</strong> ao número de faltas. Se Ana teve <strong>1 falta</strong> e Beto teve <strong>3 faltas</strong>:',
         alts: [
-          'Beto recebe 3 vezes mais que Ana.',
           'Ana recebe 3 vezes mais que Beto.',
+          'Beto recebe 3 vezes mais que Ana.',
           'Os dois recebem a mesma quantia.',
           'Ana não recebe nada.'
         ],
-        correta: 1,
+        correta: 0,
         res: 'Como a divisão é inversa às faltas, menos faltas significa prêmio maior na proporção 3 : 1.'
       },
       {
@@ -2457,3 +2477,544 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       }
     ]
   };
+
+  // =========================================================================
+  // [12] CAP. 16 — MÓDULOS 106 E 107 (OPENER): Grandezas diretamente proporcionais
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-mod-106-107'] = {
+    titulo: 'Grandezas diretamente proporcionais',
+    referencia: 'Livro 5 • Entre redes e relações • Matemática • Módulos 106 e 107',
+    moduloAnterior: null,
+
+    fechamento: [
+      {
+        id: 'fe-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Qual é o formato do <strong>gráfico</strong> de duas grandezas diretamente proporcionais (<strong>y = k · x</strong>)?',
+        svg: svgGrafico('Gráfico linear passando pela origem (0,0)', 'reta', 'y = k · x', 'x', 'y', ['Semirreta saindo', 'da origem (0, 0)']),
+        alts: [
+          'Uma curva em forma de hipérbole.',
+          'Uma semirreta que passa pela origem (0, 0).',
+          'Uma reta que nunca toca a origem.',
+          'Um círculo.'
+        ],
+        correta: 1,
+        res: 'Em grandezas diretamente proporcionais, x = 0 implica y = 0 e a razão y/x é constante, formando uma reta pela origem.'
+      },
+      {
+        id: 'fe-02', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Duas grandezas são diretamente proporcionais quando, ao <strong>dobrar</strong> uma delas, a outra:',
+        alts: ['também dobra.', 'reduz à metade.', 'permanece igual.', 'aumenta em 2 unidades.'],
+        correta: 0,
+        res: 'Na proporcionalidade direta, ambas variam pelo mesmo fator multiplicativo.'
+      },
+      {
+        id: 'fe-03', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Qual par de grandezas é <strong>diretamente proporcional</strong>?',
+        alts: [
+          'Velocidade média e tempo para a mesma viagem.',
+          'Idade de uma pessoa e sua altura.',
+          'Quantidade de cadernos idênticos e valor total pago (sem desconto).',
+          'Número de operários e tempo para concluir uma obra.'
+        ],
+        correta: 2,
+        res: 'Comprando o dobro de cadernos idênticos, paga-se o dobro do valor.'
+      },
+      {
+        id: 'fe-04', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Uma grandeza obedece à lei <strong>y = 4 · x</strong>. Quando <strong>x = 6</strong>, qual é o valor de <strong>y</strong>?',
+        alts: ['10', '16', '20', '24'],
+        correta: 3,
+        res: 'y = 4 × 6 = 24.'
+      },
+      {
+        id: 'fe-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Na lei <strong>y = k · x</strong>, a constante <strong>k</strong> é encontrada dividindo:',
+        alts: ['y ÷ x (com x ≠ 0).', 'y + x.', 'y · x.', 'y − x.'],
+        correta: 0,
+        res: 'Dividindo ambos os lados por x, obtemos k = y/x.'
+      },
+      {
+        id: 'fe-06', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Se <strong>3 kg</strong> de maçãs custam <strong>R$ 18,00</strong>, quanto custarão <strong>5 kg</strong> (proporção direta)?',
+        alts: ['R$ 24,00', 'R$ 28,00', 'R$ 30,00', 'R$ 36,00'],
+        correta: 2,
+        res: 'Preço por kg: 18 ÷ 3 = R$ 6,00. Para 5 kg: 5 × 6 = R$ 30,00.'
+      },
+      {
+        id: 'fe-07', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Observe o gráfico de uma corrida de táxi com <strong>taxa fixa (bandeirada)</strong>. Essa relação é diretamente proporcional?',
+        svg: svgGrafico('Reta que corta o eixo y acima do zero', 'nao_origem', 'Custo com taxa fixa', 'km', 'R$', ['Reta NÃO passa', 'pela origem (0, 0)']),
+        alts: [
+          'Não, porque a reta não passa pela origem (0, 0).',
+          'Sim, porque é uma linha reta.',
+          'Sim, porque o preço aumenta.',
+          'Não, porque deveria ser uma hipérbole.'
+        ],
+        correta: 0,
+        res: 'Com taxa fixa (y = kx + b, b ≠ 0), dobrar os km não dobra o preço total e o ponto (0, 0) não pertence ao gráfico.'
+      },
+      {
+        id: 'fe-08', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Na tabela de duas grandezas diretamente proporcionais, qual valor substitui a interrogação?',
+        svg: svgTabela('Tabela x: 2, 5, 8 e y: 14, ?, 56', 'GRANDEZAS DIRETAS (y = k·x)', 'x', 'y', [['2', '14'], ['5', '?'], ['8', '56']]),
+        alts: ['28', '30', '42', '35'],
+        correta: 3,
+        res: 'k = 14 ÷ 2 = 7 (e 56 ÷ 8 = 7). Para x = 5: y = 5 × 7 = 35.'
+      },
+      {
+        id: 'fe-09', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'O <strong>perímetro</strong> de um quadrado e a medida de seu <strong>lado</strong> são grandezas diretamente proporcionais porque:',
+        alts: [
+          'P = L², sempre quadrático.',
+          'P = 4 · L, razão constante k = 4.',
+          'P = L + 4, soma constante.',
+          'o lado diminui quando o perímetro aumenta.'
+        ],
+        correta: 1,
+        res: 'Como P = 4 · L, a razão P/L é sempre 4 (constante).'
+      },
+      {
+        id: 'fe-10', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Um carro em velocidade constante percorre <strong>140 km</strong> em <strong>2 h</strong>. Qual é a constante <strong>k</strong> em <strong>d = k · t</strong>?',
+        alts: ['60 km/h', '280 km/h', '70 km/h', '142 km/h'],
+        correta: 2,
+        res: 'k = d ÷ t = 140 ÷ 2 = 70 km/h.'
+      },
+      {
+        id: 'fe-11', nivel: 'dificil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 90,
+        q: 'Uma máquina produz <strong>180 garrafas</strong> em <strong>3 horas</strong>, mantendo ritmo constante. Quantas garrafas produzirá em <strong>7 horas</strong>?',
+        alts: ['360 garrafas', '420 garrafas', '450 garrafas', '480 garrafas'],
+        correta: 1,
+        res: 'k = 180 ÷ 3 = 60 garrafas/h. Em 7 h: 7 × 60 = 420 garrafas.'
+      },
+      {
+        id: 'fe-12', nivel: 'dificil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 90,
+        q: 'Duas grandezas positivas <strong>x</strong> e <strong>y</strong> crescem juntas: quando x = 2, y = 4; quando x = 4, y = 16. Elas são diretamente proporcionais?',
+        alts: [
+          'Sim, pois ambas aumentam.',
+          'Sim, pois x dobrou.',
+          'Sim, pois y é sempre par.',
+          'Não, pois a razão y/x mudou (2 ≠ 4).'
+        ],
+        correta: 3,
+        res: 'Para x = 2: y/x = 4/2 = 2. Para x = 4: y/x = 16/4 = 4. A razão não é constante (aqui y = x²).'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // [13] CAP. 16 — MÓDULOS 108 E 109: Grandezas inversamente proporcionais
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-mod-108-109'] = {
+    titulo: 'Grandezas inversamente proporcionais',
+    referencia: 'Livro 5 • Entre redes e relações • Matemática • Módulos 108 e 109',
+    moduloAnterior: 'Grandezas diretamente proporcionais',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulos 106 e 107',
+      titulo: 'O Essencial: Grandezas Diretamente Proporcionais',
+      mapaSvg: svgMapa(
+        'Mapa mental: Grandezas diretamente proporcionais',
+        'Grandezas Diretas',
+        'y = k · x',
+        ['1. VARIAÇÃO', 'Dobra x → dobra y', 'Mesmo fator multiplicativo'],
+        ['2. CONSTANTE k', 'Quociente y/x = k', 'Sempre igual (x ≠ 0)'],
+        ['3. GRÁFICO', 'Semirreta pela origem', 'O ponto (0, 0) é obrigatório'],
+        ['4. EXEMPLO E ARMADILHA', 'Cadernos × preço (SIM)', 'Taxa fixa (y = kx + b): NÃO']
+      ),
+      pontos: [
+        'Grandezas <strong>diretamente proporcionais</strong> seguem <strong>y = k · x</strong> (quociente constante).',
+        'O gráfico é sempre uma <strong>reta que passa pela origem (0, 0)</strong>.',
+        'Crescer junto não basta: confirme sempre se a <strong>razão y/x</strong> é constante.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'ab-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
+        q: 'Qual ponto deve <strong>obrigatoriamente</strong> pertencer ao gráfico de duas grandezas diretamente proporcionais?',
+        alts: ['(1, 1)', '(0, 1)', '(0, 0)', '(1, 0)'],
+        correta: 2,
+        res: 'Em y = k · x, quando x = 0 temos y = 0; portanto, a reta passa pela origem (0, 0).'
+      },
+      {
+        id: 'ab-02', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
+        q: 'Em <strong>y = 6 · x</strong>, se <strong>x = 4</strong>, então <strong>y</strong> é igual a:',
+        alts: ['24', '10', '18', '30'],
+        correta: 0,
+        res: 'y = 6 × 4 = 24.'
+      },
+      {
+        id: 'ab-03', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
+        q: 'Se <strong>2 L</strong> de tinta pintam <strong>16 m²</strong>, quantos metros quadrados pintam <strong>3 L</strong> da mesma tinta?',
+        alts: ['20 m²', '24 m²', '18 m²', '32 m²'],
+        correta: 1,
+        res: 'k = 16 ÷ 2 = 8 m²/L. Em 3 L: 3 × 8 = 24 m².'
+      },
+      {
+        id: 'ab-04', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 30,
+        q: 'Quando o número de operários <strong>dobra</strong> em uma mesma obra, o tempo necessário para terminá-la:',
+        alts: ['também dobra.', 'permanece o mesmo.', 'quadruplica.', 'reduz à metade.'],
+        correta: 3,
+        res: 'Mais pessoas no mesmo serviço reduzem o tempo na mesma razão inversa.'
+      },
+      {
+        id: 'ab-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 30,
+        q: 'Em grandezas <strong>inversamente</strong> proporcionais, qual operação entre <strong>x</strong> e <strong>y</strong> é constante?',
+        alts: ['Multiplicação (x · y = k).', 'Divisão (y ÷ x = k).', 'Adição (x + y = k).', 'Subtração (y − x = k).'],
+        correta: 0,
+        res: 'Grandezas inversamente proporcionais obedecem a x · y = k (produto constante).'
+      },
+      {
+        id: 'ab-06', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 60,
+        q: 'Uma reta que começa em <strong>(0, 5)</strong> e sobe representa grandezas diretamente proporcionais?',
+        alts: [
+          'Sim, pois é crescente.',
+          'Sim, pois é uma reta.',
+          'Não, pois não passa por (0, 0).',
+          'Não, pois é uma hipérbole.'
+        ],
+        correta: 2,
+        res: 'Sem passar por (0, 0), não há proporcionalidade direta.'
+      },
+      {
+        id: 'ab-07', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_RES, tempo: 60,
+        q: 'Se <strong>x · y = 36</strong> e <strong>x = 9</strong>, qual é o valor de <strong>y</strong>?',
+        alts: ['3', '4', '6', '27'],
+        correta: 1,
+        res: 'y = 36 ÷ 9 = 4.'
+      },
+      {
+        id: 'ab-08', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 60,
+        q: 'Qual formato tem o gráfico de duas grandezas inversamente proporcionais (<strong>x · y = k</strong>)?',
+        alts: [
+          'Reta vertical.',
+          'Reta passando por (0, 0).',
+          'Reta horizontal.',
+          'Curva decrescente chamada hipérbole.'
+        ],
+        correta: 3,
+        res: 'Como x e y não podem ser zero (com k > 0), os pontos formam uma curva chamada hipérbole.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'fe-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Observe o gráfico abaixo. Que tipo de relação entre <strong>x</strong> e <strong>y</strong> ele representa?',
+        svg: svgGrafico('Curva hipérbole no 1º quadrante', 'hiperbole', 'x · y = k', 'x', 'y', ['Curva hipérbole', 'produto constante']),
+        alts: [
+          'Grandezas diretamente proporcionais.',
+          'Grandezas inversamente proporcionais.',
+          'Relação constante sem variação.',
+          'Taxa fixa sem proporcionalidade.'
+        ],
+        correta: 1,
+        res: 'A curva decrescente que se aproxima dos eixos sem tocá-los é uma hipérbole, típica de x · y = k.'
+      },
+      {
+        id: 'fe-02', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Na proporcionalidade inversa, se uma grandeza for multiplicada por <strong>3</strong>, a outra será:',
+        alts: ['dividida por 3.', 'multiplicada por 3.', 'subtraída de 3.', 'mantida igual.'],
+        correta: 0,
+        res: 'Para manter x · y = k, multiplicar x por 3 exige dividir y por 3.'
+      },
+      {
+        id: 'fe-03', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Qual par de grandezas é <strong>inversamente proporcional</strong>?',
+        alts: [
+          'Quantidade de pães e valor a pagar.',
+          'Lado do quadrado e seu perímetro.',
+          'Velocidade média e tempo para percorrer a mesma distância.',
+          'Horas trabalhadas e salário (por hora).'
+        ],
+        correta: 2,
+        res: 'Velocidade × tempo = distância (constante).'
+      },
+      {
+        id: 'fe-04', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Uma equipe de <strong>4 operários</strong> constrói um muro em <strong>12 dias</strong>. Em quantos dias <strong>6 operários</strong> construiriam o mesmo muro?',
+        alts: ['18 dias', '10 dias', '6 dias', '8 dias'],
+        correta: 3,
+        res: 'k = 4 × 12 = 48 operários·dia. Para 6 operários: 48 ÷ 6 = 8 dias.'
+      },
+      {
+        id: 'fe-05', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Sabendo que <strong>x</strong> e <strong>y</strong> são inversamente proporcionais com <strong>k = 24</strong>, se <strong>x = 3</strong> então <strong>y</strong> vale:',
+        alts: ['8', '6', '12', '72'],
+        correta: 0,
+        res: '3 · y = 24 ⇒ y = 8.'
+      },
+      {
+        id: 'fe-06', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Por que a curva da hipérbole (<strong>x · y = 24</strong>) <strong>nunca</strong> toca os eixos x e y?',
+        alts: [
+          'Porque x e y só podem ser ímpares.',
+          'Porque os eixos são negativos.',
+          'Porque, se x = 0 ou y = 0, o produto seria 0 (e não 24).',
+          'Porque o gráfico não cabe na folha.'
+        ],
+        correta: 2,
+        res: 'Um produto diferente de zero exige que ambos os fatores sejam diferentes de zero.'
+      },
+      {
+        id: 'fe-07', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Complete o valor ausente na tabela de grandezas <strong>inversamente proporcionais</strong>:',
+        svg: svgTabela('Tabela x: 2, 4, 8 e y: 20, ?, 5', 'GRANDEZAS INVERSAS (x·y = k)', 'x', 'y', [['2', '20'], ['4', '?'], ['8', '5']]),
+        alts: ['10', '15', '12', '8'],
+        correta: 0,
+        res: 'k = 2 × 20 = 40 (e 8 × 5 = 40). Logo, para x = 4: y = 40 ÷ 4 = 10.'
+      },
+      {
+        id: 'fe-08', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Um tanque tem <strong>2 torneiras idênticas</strong> abertas. Se abrirmos <strong>4 torneiras</strong> idênticas às primeiras, o tempo para encher o tanque:',
+        alts: [
+          'dobra.',
+          'diminui em 2 minutos.',
+          'fica 4 vezes menor.',
+          'cai pela metade.'
+        ],
+        correta: 3,
+        res: 'O número de torneiras dobrou (2 → 4); portanto, o tempo cai pela metade.'
+      },
+      {
+        id: 'fe-09', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Um retângulo tem área fixa de <strong>36 cm²</strong>. Se aumentarmos a base, o que acontece com a altura?',
+        alts: [
+          'Também aumenta.',
+          'Diminui de forma inversamente proporcional (base × altura = 36).',
+          'Permanece constante.',
+          'Passa a ser maior que 36 cm.'
+        ],
+        correta: 1,
+        res: 'Com área fixa (b · h = 36), base e altura são grandezas inversamente proporcionais.'
+      },
+      {
+        id: 'fe-10', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Para embalar certa quantidade de livros, <strong>5 pessoas</strong> levam <strong>6 horas</strong>. Em quanto tempo <strong>10 pessoas</strong> fazem o mesmo trabalho?',
+        alts: ['12 horas', '4 horas', '3 horas', '2 horas'],
+        correta: 2,
+        res: '5 × 6 = 30. Com 10 pessoas: 30 ÷ 10 = 3 horas.'
+      },
+      {
+        id: 'fe-11', nivel: 'dificil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 90,
+        q: 'Um carro a <strong>60 km/h</strong> faz uma viagem em <strong>4 horas</strong>. Quanto ele precisa <strong>aumentar</strong> na velocidade para fazer a mesma viagem em <strong>3 horas</strong>?',
+        alts: ['10 km/h', '20 km/h', '30 km/h', '80 km/h'],
+        correta: 1,
+        res: 'Distância = 60 × 4 = 240 km. Para 3 h: v = 240 ÷ 3 = 80 km/h. Aumento necessário: 80 − 60 = 20 km/h.'
+      },
+      {
+        id: 'fe-12', nivel: 'dificil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 90,
+        q: '<strong>Duas</strong> torneiras iguais enchem um reservatório em <strong>6 horas</strong>. Em quantas horas <strong>três</strong> dessas torneiras encheriam o mesmo reservatório?',
+        alts: ['2 horas', '3 horas', '5 horas', '4 horas'],
+        correta: 3,
+        res: 'k = 2 × 6 = 12 torneiras·hora. Com 3 torneiras: 12 ÷ 3 = 4 horas.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // [14] CAP. 16 — MÓDULO 110: Situações-problema sobre proporção
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-mod-110'] = {
+    titulo: 'Situações-problema sobre proporção',
+    referencia: 'Livro 5 • Entre redes e relações • Matemática • Módulo 110',
+    moduloAnterior: 'Grandezas inversamente proporcionais',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulos 108 e 109',
+      titulo: 'O Essencial: Grandezas Inversamente Proporcionais',
+      mapaSvg: svgMapa(
+        'Mapa mental: Grandezas inversamente proporcionais',
+        'Grandezas Inversas',
+        'x · y = k',
+        ['1. VARIAÇÃO', 'Dobra x → metade de y', 'Fatores inversos'],
+        ['2. CONSTANTE k', 'Produto x · y = k', 'Sempre igual na tabela'],
+        ['3. GRÁFICO', 'Curva hipérbole', 'Não toca os eixos (x, y ≠ 0)'],
+        ['4. EXEMPLOS CLÁSSICOS', 'Velocidade × tempo', 'Operários × dias de obra']
+      ),
+      pontos: [
+        'Grandezas <strong>inversamente proporcionais</strong> têm <strong>produto constante</strong>: <strong>x · y = k</strong>.',
+        'Seu gráfico é uma <strong>hipérbole</strong> decrescente no 1º quadrante.',
+        'Velocidade × tempo (mesma distância) e operários × dias (mesma obra) são exemplos clássicos.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'ab-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
+        q: 'Qual fórmula diferencia grandezas <strong>inversas</strong> de grandezas <strong>diretas</strong>?',
+        alts: ['Inversa: x · y = k', 'Inversa: y = k · x', 'Inversa: y = x + k', 'Inversa: x/y = k'],
+        correta: 0,
+        res: 'Diretas têm quociente constante (y/x = k); inversas têm produto constante (x · y = k).'
+      },
+      {
+        id: 'ab-02', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
+        q: 'Se <strong>3 torneiras</strong> enchem um tanque em <strong>8 horas</strong>, em quanto tempo <strong>6 torneiras</strong> iguais enchem o mesmo tanque?',
+        alts: ['16 horas', '6 horas', '4 horas', '2 horas'],
+        correta: 2,
+        res: 'Dobrando o número de torneiras, o tempo cai pela metade: 4 horas.'
+      },
+      {
+        id: 'ab-03', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_REV, tempo: 30,
+        q: 'O gráfico em forma de <strong>hipérbole</strong> indica qual tipo de proporcionalidade?',
+        alts: ['Direta.', 'Inversa.', 'Não proporcional.', 'Constante.'],
+        correta: 1,
+        res: 'A hipérbole representa x · y = k (proporcionalidade inversa).'
+      },
+      {
+        id: 'ab-04', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 30,
+        q: 'Antes de resolver uma situação-problema com regra de três, qual é a <strong>primeira pergunta</strong> obrigatória?',
+        alts: [
+          'Qual é a média dos números?',
+          'O resultado é par?',
+          'Qual é o MMC dos dados?',
+          'As grandezas são diretas, inversas ou não proporcionais?'
+        ],
+        correta: 3,
+        res: 'Nunca aplique regra de três sem antes diagnosticar se existe proporcionalidade e de qual tipo.'
+      },
+      {
+        id: 'ab-05', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 30,
+        q: 'Na convenção das setas, grandezas <strong>diretamente</strong> proporcionais têm setas:',
+        alts: ['no mesmo sentido.', 'em sentidos opostos.', 'sempre na horizontal.', 'inexistentes.'],
+        correta: 0,
+        res: 'Direta: setas iguais (ambas sobem ou ambas descem). Inversa: setas opostas.'
+      },
+      {
+        id: 'ab-06', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 60,
+        q: 'Se duas grandezas <strong>não</strong> são proporcionais (como idade e altura), o uso da regra de três:',
+        alts: [
+          'dá sempre a resposta exata.',
+          'só falha para idades maiores que 50.',
+          'gera resultados falsos e não deve ser aplicado.',
+          'funciona se invertermos as setas.'
+        ],
+        correta: 2,
+        res: 'A regra de três só vale quando existe proporcionalidade direta ou inversa.'
+      },
+      {
+        id: 'ab-07', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_REV, tempo: 60,
+        q: 'A <strong>80 km/h</strong> uma viagem dura <strong>3 h</strong>. A <strong>60 km/h</strong>, ela duraria:',
+        alts: ['2 h 15 min', '4 h', '3 h 30 min', '5 h'],
+        correta: 1,
+        res: 'Distância = 80 × 3 = 240 km. A 60 km/h: 240 ÷ 60 = 4 h.'
+      },
+      {
+        id: 'ab-08', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_RES, tempo: 60,
+        q: 'Qual situação abaixo é um exemplo de grandezas <strong>NÃO</strong> proporcionais?',
+        alts: [
+          'Distância e tempo a velocidade constante.',
+          'Massa de frutas e preço sem desconto.',
+          'Velocidade e tempo em um mesmo trajeto.',
+          'Tempo de estudo e nota obtida em uma prova.'
+        ],
+        correta: 3,
+        res: 'Estudar o dobro do tempo não garante exatamente o dobro da nota.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'fe-01', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Classifique a relação: <strong>“Número de fotocópias e valor total pago (preço unitário fixo)”</strong>.',
+        alts: ['Inversamente proporcional.', 'Diretamente proporcional.', 'Não proporcional.', 'Impossível classificar.'],
+        correta: 1,
+        res: 'Dobrando o número de fotocópias, dobra o valor pago (semirreta pela origem).'
+      },
+      {
+        id: 'fe-02', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Classifique a relação: <strong>“Número de gols de um time e minutos jogados”</strong>.',
+        alts: ['Não proporcional.', 'Diretamente proporcional.', 'Inversamente proporcional.', 'Sempre constante.'],
+        correta: 0,
+        res: 'Os gols não acontecem em taxa constante ao longo da partida.'
+      },
+      {
+        id: 'fe-03', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Classifique a relação: <strong>“Número de animais e dias que a mesma ração dura”</strong>.',
+        alts: ['Diretamente proporcional.', 'Não proporcional.', 'Inversamente proporcional.', 'Sempre igual a 10.'],
+        correta: 2,
+        res: 'Dobrando o número de animais, a mesma quantidade de ração dura metade dos dias.'
+      },
+      {
+        id: 'fe-04', nivel: 'facil', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Na convenção de diagnóstico rápido, grandezas <strong>inversamente proporcionais</strong> recebem setas:',
+        alts: ['no mesmo sentido.', 'paralelas e iguais.', 'nulas.', 'em sentidos opostos.'],
+        correta: 3,
+        res: 'Enquanto uma grandeza cresce (↑), a outra decresce (↓) na razão inversa.'
+      },
+      {
+        id: 'fe-05', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Um atleta mantém ritmo constante e percorre <strong>6 km</strong> em <strong>30 minutos</strong>. Em <strong>45 minutos</strong> percorrerá:',
+        alts: ['9 km', '8 km', '10 km', '12 km'],
+        correta: 0,
+        res: 'Grandezas diretas: 6 km / 30 min = 0,2 km/min. Em 45 min: 45 × 0,2 = 9 km.'
+      },
+      {
+        id: 'fe-06', nivel: 'facil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 30,
+        q: 'Para ler um livro, <strong>20 folhas por dia</strong> levam <strong>12 dias</strong>. Lendo <strong>30 folhas por dia</strong>, levará:',
+        alts: ['18 dias', '10 dias', '8 dias', '6 dias'],
+        correta: 2,
+        res: 'Grandezas inversas: k = 20 × 12 = 240 folhas. A 30 folhas por dia: 240 ÷ 30 = 8 dias.'
+      },
+      {
+        id: 'fe-07', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Observe a tabela do lado e da área de um quadrado. Essa relação é diretamente proporcional?',
+        svg: svgTabela('Lado (1, 2, 3) e Área (1, 4, 9)', 'LADO × ÁREA DO QUADRADO', 'Lado (cm)', 'Área (cm²)', [['1', '1'], ['2', '4'], ['3', '9']]),
+        alts: [
+          'Não, pois a razão Área/Lado muda (1, 2, 3).',
+          'Sim, pois ambas crescem juntas.',
+          'Sim, pois é um quadrado.',
+          'É inversamente proporcional.'
+        ],
+        correta: 0,
+        res: 'Dobrando o lado, a área quadruplica (1→4). A razão Área/Lado não é constante (A = L²).'
+      },
+      {
+        id: 'fe-08', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Classifique: <strong>“Valor da conta de energia elétrica = taxa mínima fixa + consumo em kWh”</strong>.',
+        alts: [
+          'Diretamente proporcional.',
+          'Inversamente proporcional.',
+          'Sempre constante.',
+          'Não proporcional (por causa da taxa fixa).'
+        ],
+        correta: 3,
+        res: 'A presença de uma parcela fixa faz com que dobrar o consumo não dobre a conta.'
+      },
+      {
+        id: 'fe-09', nivel: 'media', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Uma receita para <strong>4 pessoas</strong> pede <strong>300 g</strong> de farinha. Para <strong>6 pessoas</strong>, quantos gramas são necessários?',
+        alts: ['400 g', '450 g', '500 g', '600 g'],
+        correta: 1,
+        res: 'Grandezas diretas: 300 ÷ 4 = 75 g por pessoa. Para 6 pessoas: 6 × 75 = 450 g.'
+      },
+      {
+        id: 'fe-10', nivel: 'media', tipo: 'conceitual', origem: ORIG, origemLabel: LBL_FEC, tempo: 60,
+        q: 'Um aluno afirmou: <em>“Se 1 pintor pinta uma parede em 6 h, então 2 pintores pintam em 12 h”</em>. Qual foi o erro dele?',
+        alts: [
+          'Não houve erro algum.',
+          'Ele deveria somar 6 + 2 = 8.',
+          'Ele tratou como direta uma situação inversamente proporcional (o certo é 3 h).',
+          'Ele esqueceu de multiplicar por 100.'
+        ],
+        correta: 2,
+        res: 'Mais pintores reduzem o tempo na mesma razão: 6 ÷ 2 = 3 h.'
+      },
+      {
+        id: 'fe-11', nivel: 'dificil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 90,
+        q: 'Um estacionamento cobra <strong>R$ 5,00</strong> de entrada mais <strong>R$ 4,00 por hora</strong>. Um carro ficou <strong>2 h</strong> (pagou R$ 13,00). Se ficasse <strong>4 h</strong> (o dobro do tempo), pagaria quanto?',
+        alts: ['R$ 26,00 (dobro)', 'R$ 21,00 (não é o dobro)', 'R$ 20,00', 'R$ 18,00'],
+        correta: 1,
+        res: 'Para 4 h: 5 + 4 × 4 = R$ 21,00. Como 21 ≠ 26, a relação não é proporcional devido à taxa fixa.'
+      },
+      {
+        id: 'fe-12', nivel: 'dificil', tipo: 'procedimental', origem: ORIG, origemLabel: LBL_FEC, tempo: 90,
+        q: '<strong>6 pintores</strong> pintam <strong>1 parede</strong> em <strong>4 dias</strong>. Se apenas <strong>3 pintores</strong> trabalharem para pintar <strong>2 paredes</strong> idênticas, em quantos dias terminarão?',
+        alts: ['4 dias', '8 dias', '12 dias', '16 dias'],
+        correta: 3,
+        res: 'Metade dos pintores (6 → 3) dobra o tempo para 1 parede (4 → 8 dias, inversa). Dobro de paredes (1 → 2) dobra novamente o tempo (8 → 16 dias, direta).'
+      }
+    ]
+  };
+})();

@@ -297,7 +297,7 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       {
         id: 'm26-f04', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
         origemLabel: 'Aplicação Mód. 26–27', tempo: 30,
-        q: 'Observe o ponto <strong>P</strong> marcado exatamente entre −1 e 0, na quarta divisão? Veja a reta abaixo (4 partes iguais por unidade). Qual número representa <strong>P</strong>?',
+        q: 'Observe a reta abaixo, em que cada unidade foi dividida em 4 partes iguais. Qual número representa o ponto <strong>P</strong>?',
         svg: mkReta('Reta numérica dividida em quartos com ponto P em −0,75 e ponto Q em +1,5', -2, 2, 4, [
           { v: -0.75, lbl: 'P', cor: '#7c3aed' },
           { v: 1.5, lbl: 'Q', cor: '#059669' }
@@ -1900,7 +1900,7 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         q: 'Calcule e escreva em notação científica: <strong>(3 · 10<sup>4</sup>) · (4 · 10<sup>−2</sup>)</strong>.',
         alts: ['1,2 · 10<sup>3</sup>', '12 · 10<sup>2</sup>', '1,2 · 10<sup>2</sup>', '7 · 10<sup>2</sup>'],
         correta: 0,
-        res: '(3 · 4) · 10^(4−2) = 12 · 10² = 1,2 · 10³.'
+        res: '(3 · 4) · 10⁴⁻² = 12 · 10² = 1,2 · 10³.'
       },
       {
         id: 'm41-f12', nivel: 'dificil', tipo: 'conceitual', origem: 'livro_aplicacao',
@@ -2304,3 +2304,751 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       }
     ]
   };
+
+  // =========================================================================
+  // GEOMETRIA • CAPÍTULO 2 — SIMETRIA E TRANSFORMAÇÕES
+  // =========================================================================
+
+  // 13) Geo Módulo 6 (OPENER — apenas fechamento, 12q)
+  window.CMAT_ARENA_BANCO['7ef-l02-geo-mod-06'] = {
+    titulo: 'Simetria de translação',
+    referencia: 'Livro 2 • Diversidade em foco • Geometria • Módulo 6',
+    moduloAnterior: null,
+
+    fechamento: [
+      {
+        id: 'g06-f01', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 30,
+        q: 'O que caracteriza uma <strong>simetria de translação</strong> no plano cartesiano?',
+        alts: ['Giro da figura em torno de um centro.', 'Deslizamento de todos os pontos na mesma direção, sentido e distância.', 'Espelhamento em uma reta.', 'Ampliação proporcional da figura.'],
+        correta: 1,
+        res: 'A translação desloca cada ponto pelo mesmo vetor (Δx, Δy), preservando forma, tamanho e orientação.'
+      },
+      {
+        id: 'g06-f02', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 30,
+        q: 'Na translação <strong>P(x, y) → P\'(x + Δx, y + Δy)</strong>, o que indica <strong>Δx < 0</strong>?',
+        alts: ['Deslocamento para cima.', 'Deslocamento para baixo.', 'Deslocamento para a direita.', 'Deslocamento para a esquerda.'],
+        correta: 3,
+        res: 'O eixo x cresce para a direita; logo Δx negativo desloca a figura para a esquerda.'
+      },
+      {
+        id: 'g06-f03', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 30,
+        q: 'Aplicando o vetor de translação <strong>(+3, −2)</strong> ao ponto <strong>A(1, 5)</strong>, obtemos:',
+        alts: ['A\'(4, 3)', 'A\'(−2, 7)', 'A\'(4, 7)', 'A\'(−2, 3)'],
+        correta: 0,
+        res: '(1 + 3, 5 − 2) = (4, 3).'
+      },
+      {
+        id: 'g06-f04', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 30,
+        q: 'Observe o triângulo <strong>ABC</strong> e sua imagem <strong>A\'B\'C\'</strong> no plano cartesiano. Qual foi o <strong>vetor de translação</strong> aplicado?',
+        svg: mkCart('Plano cartesiano com triângulo A(1,2) B(3,2) C(1,5) transladado para A\'(−3,3) B\'(−1,3) C\'(−3,6)', {
+          xmin: -5, xmax: 5, ymin: -2, ymax: 7, s: 15, ox: 210, oy: 148, tStep: 1,
+          tag: 'Translação: ABC → A\'B\'C\'',
+          polis: [
+            { pts: [[1, 2], [3, 2], [1, 5]], fill: '#3b82f6', stroke: '#1d4ed8', op: '0.28' },
+            { pts: [[-3, 3], [-1, 3], [-3, 6]], fill: '#10b981', stroke: '#047857', op: '0.28' }
+          ],
+          segs: [{ x1: 1, y1: 5, x2: -3, y2: 6, cor: '#d97706', dash: true, arrow: true, lbl: 'v', dy: -8 }],
+          pts: [
+            { x: 1, y: 2, lbl: 'A', cor: '#1d4ed8', dx: -10, dy: 12 },
+            { x: 3, y: 2, lbl: 'B', cor: '#1d4ed8', dx: 6, dy: 12 },
+            { x: 1, y: 5, lbl: 'C', cor: '#1d4ed8', dx: 6, dy: -4 },
+            { x: -3, y: 3, lbl: 'A\'', cor: '#047857', dx: -14, dy: 12 },
+            { x: -1, y: 3, lbl: 'B\'', cor: '#047857', dx: 6, dy: 12 },
+            { x: -3, y: 6, lbl: 'C\'', cor: '#047857', dx: -16, dy: -2 }
+          ]
+        }),
+        alts: ['(+4, −1)', '(−1, +4)', '(−4, +1)', '(+1, −4)'],
+        correta: 2,
+        res: 'Comparando A(1, 2) com A\'(−3, 3): Δx = −3 − 1 = −4 e Δy = 3 − 2 = +1.'
+      },
+      {
+        id: 'g06-f05', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 30,
+        q: 'Por que a translação é chamada de <strong>isometria direta</strong>?',
+        alts: ['Porque gira a figura em 90°.', 'Porque mantém medidas, ângulos e a mesma orientação da figura.', 'Porque muda a área pela metade.', 'Porque inverte esquerda e direita.'],
+        correta: 1,
+        res: '“Isometria” significa mesma medida, e “direta” indica que a orientação da figura não se inverte.'
+      },
+      {
+        id: 'g06-f06', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 30,
+        q: 'O ponto <strong>M(−2, −1)</strong> foi transladado pelo vetor <strong>(+5, +4)</strong>. Quais são as coordenadas de <strong>M\'</strong>?',
+        alts: ['(−7, −5)', '(3, −5)', '(−3, 3)', '(3, 3)'],
+        correta: 3,
+        res: '(−2 + 5, −1 + 4) = (3, 3).'
+      },
+      {
+        id: 'g06-f07', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 60,
+        q: 'Ao transladar um segmento <strong>AB</strong> pelo vetor <strong>(Δx, Δy)</strong> não nulo, qual é a relação geométrica entre <strong>AB</strong> e <strong>A\'B\'</strong>?',
+        alts: ['São paralelos e têm o mesmo comprimento.', 'São perpendiculares.', 'A\'B\' tem o dobro do comprimento de AB.', 'Formam sempre um ângulo de 45°.'],
+        correta: 0,
+        res: 'Na translação, todo segmento imagem permanece paralelo e congruente ao original.'
+      },
+      {
+        id: 'g06-f08', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 60,
+        q: 'Um vértice <strong>P(2, −3)</strong> foi deslocado para <strong>P\'(−4, 1)</strong>. Qual vetor realizou essa translação?',
+        alts: ['(+6, −4)', '(−2, −2)', '(−6, +4)', '(+4, −6)'],
+        correta: 2,
+        res: 'Δx = −4 − 2 = −6 e Δy = 1 − (−3) = +4 → vetor (−6, +4).'
+      },
+      {
+        id: 'g06-f09', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 60,
+        q: 'Em um jogo 2D, um personagem faz duas translações seguidas: primeiro por <strong>(+2, +3)</strong> e depois por <strong>(+1, −5)</strong>. Trocar a ordem das duas translações muda a posição final?',
+        alts: ['Sim, sempre muda.', 'Não; duas translações seguidas somam vetores e o resultado é sempre (+3, −2).', 'Depende da posição inicial.', 'Apenas se houver número negativo.'],
+        correta: 1,
+        res: 'A soma de deslocamentos é comutativa: (+2+1, +3−5) = (+1+2, −5+3) = (+3, −2).'
+      },
+      {
+        id: 'g06-f10', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 60,
+        q: 'Qual vetor <strong>desfaz</strong> (volta à origem inicial) uma translação pelo vetor <strong>(−7, +2)</strong>?',
+        alts: ['(−7, −2)', '(+2, −7)', '(0, 0)', '(+7, −2)'],
+        correta: 3,
+        res: 'Para anular (−7, +2), aplicamos o vetor oposto (+7, −2), cuja soma é (0, 0).'
+      },
+      {
+        id: 'g06-f11', nivel: 'dificil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 90,
+        q: 'Um quadrado tem vértice <strong>A(−1, 1)</strong> e lado <strong>2</strong>. Após transladá-lo pelo vetor <strong>(+3, −2)</strong>, qual será a sua nova <strong>área</strong>?',
+        alts: ['4 u²', '6 u²', '8 u²', '2 u²'],
+        correta: 0,
+        res: 'A translação é uma isometria e preserva a área: 2² = 4 u² (o vetor não muda o tamanho!).'
+      },
+      {
+        id: 'g06-f12', nivel: 'dificil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 6', tempo: 90,
+        q: 'Existe algum <strong>ponto fixo</strong> (que não sai do lugar) em uma translação de vetor não nulo <strong>(Δx, Δy) ≠ (0, 0)</strong>?',
+        alts: ['Sim, a origem (0, 0).', 'Sim, o centro da figura.', 'Não; todos os pontos do plano se movem exatamente a mesma distância.', 'Sim, todos os pontos do eixo x.'],
+        correta: 2,
+        res: 'Se (x + Δx, y + Δy) = (x, y), então Δx = 0 e Δy = 0; portanto, translações não nulas não têm pontos fixos.'
+      }
+    ]
+  };
+
+  // 14) Geo Módulo 7 (Simetria de rotação)
+  window.CMAT_ARENA_BANCO['7ef-l02-geo-mod-07'] = {
+    titulo: 'Simetria de rotação',
+    referencia: 'Livro 2 • Diversidade em foco • Geometria • Módulo 7',
+    moduloAnterior: 'Geo Módulo 6',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Geo Módulo 6',
+      titulo: 'O Essencial: Simetria de Translação',
+      mapaSvg: mkMapa(
+        'Mapa mental do Geo Módulo 6: Simetria de translação',
+        'Translação', 'Deslizamento por vetor (Δx, Δy)',
+        ['1. FÓRMULA', 'Soma em cada vértice', 'P\'(x + Δx, y + Δy)'],
+        ['2. DIREÇÃO E SENTIDO', 'Δx: direita(+) / esq.(−)', 'Δy: cima(+) / baixo(−)'],
+        ['3. INVARIANTES', 'Isometria direta', 'Congruente e paralela'],
+        ['4. INVERSA', 'Desfazer translação', 'Use o vetor oposto (−Δx, −Δy)']
+      ),
+      pontos: [
+        'Na translação, todo ponto soma o mesmo vetor: <strong>(x, y) → (x + Δx, y + Δy)</strong>.',
+        'É uma <strong>isometria direta</strong>: área, perímetro, ângulos e orientação permanecem idênticos.',
+        'Segmentos correspondentes (<strong>AB</strong> e <strong>A\'B\'</strong>) ficam sempre <strong>paralelos</strong> e congruentes.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'g07-a01', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 6', tempo: 30,
+        q: 'Qual transformação desloca todos os pontos da figura em linha reta pelo mesmo vetor <strong>(Δx, Δy)</strong>?',
+        alts: ['Reflexão.', 'Rotação.', 'Translação.', 'Ampliação.'],
+        correta: 2,
+        res: 'A translação é o deslizamento rígido definido por direção, sentido e distância constantes.'
+      },
+      {
+        id: 'g07-a02', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 6', tempo: 30,
+        q: 'Ao transladar uma figura no plano, o que acontece com o seu <strong>perímetro</strong> e sua <strong>área</strong>?',
+        alts: ['Não mudam (são preservados).', 'O perímetro dobra.', 'A área muda de sinal.', 'Ambos diminuem.'],
+        correta: 0,
+        res: 'Como isometria, a translação gera uma figura 100% congruente à original.'
+      },
+      {
+        id: 'g07-a03', nivel: 'facil', tipo: 'procedimental', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 6', tempo: 30,
+        q: 'Qual é a imagem de <strong>P(−1, 4)</strong> pela translação <strong>(+3, −2)</strong>?',
+        alts: ['(−4, 6)', '(2, 6)', '(−2, 2)', '(2, 2)'],
+        correta: 3,
+        res: '(−1 + 3, 4 − 2) = (2, 2).'
+      },
+      {
+        id: 'g07-a04', nivel: 'facil', tipo: 'conceitual', origem: 'autoral_piloto',
+        origemLabel: 'Resgate Geo Mód. 7', tempo: 30,
+        q: 'Qual movimento do dia a dia representa melhor uma <strong>simetria de rotação</strong>?',
+        alts: ['Abertura de uma gaveta.', 'Giro dos ponteiros de um relógio.', 'Imagem no espelho plano.', 'Escada rolante.'],
+        correta: 1,
+        res: 'Os ponteiros giram em torno de um centro fixo, descrevendo arcos de circunferência.'
+      },
+      {
+        id: 'g07-a05', nivel: 'facil', tipo: 'conceitual', origem: 'autoral_piloto',
+        origemLabel: 'Resgate Geo Mód. 7', tempo: 30,
+        q: 'Um giro de <strong>90° no sentido anti-horário</strong> é o mesmo que qual giro no <strong>sentido horário</strong>?',
+        alts: ['90° horário.', '180° horário.', '270° horário.', '360° horário.'],
+        correta: 2,
+        res: 'Uma volta completa tem 360°: girar +90° anti-horário chega ao mesmo lugar que girar 360° − 90° = 270° horário.'
+      },
+      {
+        id: 'g07-a06', nivel: 'media', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 6', tempo: 60,
+        q: 'Se <strong>Q(3, 1)</strong> foi levado para <strong>Q\'(3, −4)</strong> por uma translação, o deslocamento foi exclusivamente:',
+        alts: ['5 unidades para baixo.', '5 unidades para cima.', '5 unidades para a esquerda.', '5 unidades para a direita.'],
+        correta: 0,
+        res: 'x não mudou (Δx = 0) e y foi de 1 para −4 (Δy = −5): 5 unidades para baixo.'
+      },
+      {
+        id: 'g07-a07', nivel: 'media', tipo: 'procedimental', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 6', tempo: 60,
+        q: 'Qual vetor leva <strong>R(−3, −2)</strong> diretamente até a origem <strong>O(0, 0)</strong>?',
+        alts: ['(−3, −2)', '(+2, +3)', '(−2, +3)', '(+3, +2)'],
+        correta: 3,
+        res: 'Δx = 0 − (−3) = +3 e Δy = 0 − (−2) = +2 → vetor (+3, +2).'
+      },
+      {
+        id: 'g07-a08', nivel: 'media', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 6', tempo: 60,
+        q: 'Em uma translação, dois vértices consecutivos A e B têm coordenadas diferentes. As setas que ligam <strong>A → A\'</strong> e <strong>B → B\'</strong> são:',
+        alts: ['De tamanhos diferentes.', 'Paralelas, de mesmo sentido e mesmo comprimento.', 'Perpendiculares entre si.', 'Cruzam-se sempre na origem.'],
+        correta: 1,
+        res: 'Todos os pontos percorrem exatamente o mesmo vetor de translação.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'g07-f01', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 30,
+        q: 'Quais <strong>três elementos</strong> definem completamente uma rotação no plano?',
+        alts: ['Centro de rotação, ângulo e sentido.', 'Base, altura e área.', 'Vetor, eixo x e escala.', 'Apenas o ângulo.'],
+        correta: 0,
+        res: 'Toda rotação exige saber em torno de qual ponto (O), quanto (α) e para que lado (horário ou anti-horário) girar.'
+      },
+      {
+        id: 'g07-f02', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 30,
+        q: 'Na rotação de <strong>90° no sentido anti-horário</strong> em torno da origem, a regra de coordenadas é:',
+        alts: ['(x, y) → (x, −y)', '(x, y) → (−x, −y)', '(x, y) → (−y, x)', '(x, y) → (y, x)'],
+        correta: 2,
+        res: 'Trocamos x e y e invertemos o sinal da nova abscissa: (x, y) → (−y, x).'
+      },
+      {
+        id: 'g07-f03', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 30,
+        q: 'Girando o ponto <strong>P(4, 1)</strong> em <strong>90° no sentido anti-horário</strong> em torno da origem, obtemos:',
+        alts: ['P1(4, −1)', 'P1(−1, 4)', 'P1(1, 4)', 'P1(−4, −1)'],
+        correta: 1,
+        res: 'Aplicando (x, y) → (−y, x): P(4, 1) → P1(−1, 4), no 2º quadrante.'
+      },
+      {
+        id: 'g07-f04', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 30,
+        q: 'Observe o plano cartesiano: <strong>P(4, 1)</strong> girou até <strong>P1(−1, 4)</strong> e depois até <strong>P2(−4, −1)</strong> em torno de <strong>O(0, 0)</strong>. Que relação vale para as distâncias <strong>OP, OP1 e OP2</strong>?',
+        svg: mkCart('Plano cartesiano com rotação de P(4,1) em 90° e 180° anti-horário em torno da origem O', {
+          xmin: -5, xmax: 5, ymin: -3, ymax: 5, s: 16, ox: 210, oy: 118, tStep: 1,
+          tag: 'Rotação em torno de O(0,0)',
+          segs: [
+            { x1: 0, y1: 0, x2: 4, y2: 1, cor: '#2563eb', dash: true },
+            { x1: 0, y1: 0, x2: -1, y2: 4, cor: '#7c3aed', dash: true },
+            { x1: 0, y1: 0, x2: -4, y2: -1, cor: '#059669', dash: true }
+          ],
+          arcos: [
+            { x1: 4, y1: 1, x2: -1, y2: 4, r: 4.123, sweep: 0, cor: '#7c3aed' },
+            { x1: -1, y1: 4, x2: -4, y2: -1, r: 4.123, sweep: 0, cor: '#059669' }
+          ],
+          pts: [
+            { x: 0, y: 0, lbl: 'O', cor: '#dc2626', dx: 6, dy: 12 },
+            { x: 4, y: 1, lbl: 'P', cor: '#2563eb', dx: 7, dy: 3 },
+            { x: -1, y: 4, lbl: 'P1', cor: '#7c3aed', dx: 8, dy: -3 },
+            { x: -4, y: -1, lbl: 'P2', cor: '#059669', dx: -19, dy: 12 }
+          ]
+        }),
+        alts: ['OP2 é o dobro de OP.', 'OP1 é menor que OP.', 'Não há relação entre elas.', 'OP = OP1 = OP2 (estão na mesma circunferência).'],
+        correta: 3,
+        res: 'Na rotação, cada ponto e sua imagem permanecem à mesma distância do centro O.'
+      },
+      {
+        id: 'g07-f05', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 30,
+        q: 'Uma rotação de <strong>180°</strong> em torno da origem leva <strong>(x, y)</strong> para qual coordenada?',
+        alts: ['(−x, −y)', '(y, −x)', '(−y, x)', '(x, −y)'],
+        correta: 0,
+        res: 'Meia-volta (180°) inverte os dois sinais: (x, y) → (−x, −y), seja horário ou anti-horário.'
+      },
+      {
+        id: 'g07-f06', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 30,
+        q: 'Girando <strong>Q(−2, 5)</strong> em <strong>180°</strong> em torno da origem, qual ponto obtemos?',
+        alts: ['(−5, −2)', '(2, 5)', '(2, −5)', '(−2, −5)'],
+        correta: 2,
+        res: 'Trocando os dois sinais: (−2, 5) → (2, −5).'
+      },
+      {
+        id: 'g07-f07', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 60,
+        q: 'Um giro de <strong>180°</strong> depende do sentido (horário ou anti-horário)?',
+        alts: ['Sim: horário vai para o 4º quadrante e anti-horário para o 2º.', 'Depende do ponto ser positivo.', 'Apenas para triângulos.', 'Não; ambos completam meia-volta e chegam ao mesmo ponto (−x, −y).'],
+        correta: 3,
+        res: '+180° e −180° coincidem no lado oposto do centro de rotação.'
+      },
+      {
+        id: 'g07-f08', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 60,
+        q: 'Qual é a imagem de <strong>R(3, 2)</strong> após rotação de <strong>90° no sentido horário</strong> (= 270° anti-horário) em torno da origem?',
+        alts: ['(−2, 3)', '(2, −3)', '(−3, −2)', '(2, 3)'],
+        correta: 1,
+        res: 'A regra de 90° horário é (x, y) → (y, −x): (3, 2) → (2, −3).'
+      },
+      {
+        id: 'g07-f09', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 60,
+        q: 'Em uma rotação de ângulo não múltiplo de 360° em torno de <strong>O</strong>, qual é o <strong>único ponto fixo</strong>?',
+        alts: ['Todos os pontos do eixo x.', 'Nenhum ponto.', 'O próprio centro de rotação O.', 'Qualquer vértice da figura.'],
+        correta: 2,
+        res: 'Apenas o centro O não percorre nenhum arco durante o giro.'
+      },
+      {
+        id: 'g07-f10', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 60,
+        q: 'Uma rosácea de vitral tem <strong>6 pétalas</strong> perfeitamente iguais distribuídas em círculo. Qual é o menor ângulo de rotação que faz a figura coincidir com ela mesma?',
+        alts: ['60°', '90°', '45°', '120°'],
+        correta: 0,
+        res: '360° ÷ 6 pétalas = 60°.'
+      },
+      {
+        id: 'g07-f11', nivel: 'dificil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 90,
+        q: 'Um ponto <strong>A(2, −3)</strong> gira <strong>90° anti-horário</strong> e depois mais <strong>180°</strong> em torno da origem. Onde ele termina?',
+        alts: ['(−2, 3)', '(−3, −2)', '(3, 2)', '(2, −3)'],
+        correta: 1,
+        res: '90° + 180° = 270° anti-horário (= 90° horário): (x, y) → (y, −x) ⇒ (2, −3) → (−3, −2).'
+      },
+      {
+        id: 'g07-f12', nivel: 'dificil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 7', tempo: 90,
+        q: 'A rotação altera o tamanho ou a orientação (horária/anti-horária dos vértices) de uma figura?',
+        alts: ['Inverte a orientação como um espelho.', 'Aumenta a área proporcionalmente ao ângulo.', 'Muda os ângulos internos.', 'Não; a rotação é uma isometria direta e preserva medidas, ângulos e orientação.'],
+        correta: 3,
+        res: 'Girar um objeto no plano não o espelha nem deforma: continua exatamente congruente.'
+      }
+    ]
+  };
+
+  // 15) Geo Módulo 8 (Simetria de reflexão)
+  window.CMAT_ARENA_BANCO['7ef-l02-geo-mod-08'] = {
+    titulo: 'Simetria de reflexão',
+    referencia: 'Livro 2 • Diversidade em foco • Geometria • Módulo 8',
+    moduloAnterior: 'Geo Módulo 7',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Geo Módulo 7',
+      titulo: 'O Essencial: Simetria de Rotação',
+      mapaSvg: mkMapa(
+        'Mapa mental do Geo Módulo 7: Simetria de rotação',
+        'Rotação', 'Giro em torno de um centro O',
+        ['1. TRÊS ELEMENTOS', 'Centro O, ângulo α', 'Sentido horário / anti-hor.'],
+        ['2. 90° ANTI-HORÁRIO', 'Traz p/ próximo quadrante', '(x, y) → (−y, x)'],
+        ['3. 180° (MEIA-VOLTA)', 'Independe do sentido', '(x, y) → (−x, −y)'],
+        ['4. 90° HORÁRIO', '= 270° anti-horário', '(x, y) → (y, −x) • OP = OP\'']
+      ),
+      pontos: [
+        'Toda rotação preserva a distância ao centro: <strong>OP = OP\'</strong> e <strong>m(PÔP\') = α</strong>.',
+        'Regras na origem: <strong>90° anti-horário → (−y, x)</strong> • <strong>180° → (−x, −y)</strong> • <strong>90° horário → (y, −x)</strong>.',
+        'É uma <strong>isometria direta</strong>: não espelha a figura nem altera medidas ou ângulos.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'g08-a01', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 7', tempo: 30,
+        q: 'Em uma rotação de <strong>90° anti-horário</strong> em torno de O(0, 0), o ponto <strong>(x, y)</strong> vai para:',
+        alts: ['(x, −y)', '(−x, y)', '(y, x)', '(−y, x)'],
+        correta: 3,
+        res: 'O giro de 90° anti-horário aplica (x, y) → (−y, x).'
+      },
+      {
+        id: 'g08-a02', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 7', tempo: 30,
+        q: 'Durante uma rotação de <strong>45°</strong> em torno de <strong>O</strong>, a distância do ponto <strong>A</strong> até <strong>O</strong>:',
+        alts: ['Dobra.', 'Permanece exatamente igual (OA = OA\').', 'Cai pela metade.', 'Fica zero.'],
+        correta: 1,
+        res: 'Pontos em rotação descrevem arcos de circunferência centrados em O.'
+      },
+      {
+        id: 'g08-a03', nivel: 'facil', tipo: 'procedimental', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 7', tempo: 30,
+        q: 'Qual é a imagem de <strong>P(1, −3)</strong> após rotação de <strong>180°</strong> em torno da origem?',
+        alts: ['(−1, 3)', '(3, −1)', '(−3, −1)', '(1, 3)'],
+        correta: 0,
+        res: 'Meia-volta inverte os dois sinais: (1, −3) → (−1, 3).'
+      },
+      {
+        id: 'g08-a04', nivel: 'facil', tipo: 'conceitual', origem: 'autoral_piloto',
+        origemLabel: 'Resgate Geo Mód. 8', tempo: 30,
+        q: 'Qual transformação geométrica funciona como um <strong>espelho</strong> e inverte a orientação da figura (mão direita ↔ mão esquerda)?',
+        alts: ['Translação.', 'Rotação.', 'Reflexão em relação a uma reta.', 'Ampliação.'],
+        correta: 2,
+        res: 'A reflexão é uma isometria inversa: preserva medidas, mas inverte a orientação.'
+      },
+      {
+        id: 'g08-a05', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 7', tempo: 30,
+        q: 'Um ponto <strong>B</strong> está a <strong>3 cm</strong> do centro de rotação. Após girar <strong>180°</strong>, a distância entre <strong>B</strong> e <strong>B\'</strong> será:',
+        alts: ['3 cm.', '0 cm.', '9 cm.', '6 cm.'],
+        correta: 3,
+        res: 'B e B\' ficam em lados opostos sobre o mesmo diâmetro: 3 + 3 = 6 cm.'
+      },
+      {
+        id: 'g08-a06', nivel: 'media', tipo: 'conceitual', origem: 'autoral_piloto',
+        origemLabel: 'Resgate Geo Mód. 8', tempo: 60,
+        q: 'Ao refletir um ponto no <strong>eixo y</strong> (espelho vertical), qual coordenada permanece <strong>inalterada</strong>?',
+        alts: ['A abscissa x.', 'A ordenada y.', 'Ambas mudam de sinal.', 'Nenhuma permanece igual.'],
+        correta: 1,
+        res: 'A altura (y) não muda no espelhamento horizontal: (x, y) → (−x, y).'
+      },
+      {
+        id: 'g08-a07', nivel: 'media', tipo: 'procedimental', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 7', tempo: 60,
+        q: 'Girando <strong>S(−2, 3)</strong> em <strong>90° horário</strong> em torno da origem, chegamos em:',
+        alts: ['(3, 2)', '(−3, −2)', '(2, −3)', '(−3, 2)'],
+        correta: 0,
+        res: 'Regra de 90° horário: (x, y) → (y, −x) ⇒ (−2, 3) → (3, 2).'
+      },
+      {
+        id: 'g08-a08', nivel: 'media', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 7', tempo: 60,
+        q: 'Um cata-vento de <strong>4 pás iguais</strong> tem simetria rotacional de:',
+        alts: ['45°.', '60°.', '90°.', '180° apenas.'],
+        correta: 2,
+        res: '360° ÷ 4 pás = 90° (e também seus múltiplos 180° e 270°).'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'g08-f01', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 30,
+        q: 'Por que a simetria de reflexão é classificada como <strong>isometria inversa</strong>?',
+        alts: ['Porque reduz a figura pela metade.', 'Porque desloca em linha reta.', 'Porque mantém medidas e ângulos, mas inverte a orientação.', 'Porque sempre gira 180°.'],
+        correta: 2,
+        res: 'Como olhar a mão direita no espelho e ver a mão esquerda, a reflexão inverte o sentido da figura.'
+      },
+      {
+        id: 'g08-f02', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 30,
+        q: 'Qual é a imagem do ponto <strong>P(5, −2)</strong> após reflexão no <strong>eixo y</strong>?',
+        alts: ['(−5, −2)', '(5, 2)', '(−5, 2)', '(−2, 5)'],
+        correta: 0,
+        res: 'Reflexão no eixo y troca apenas o sinal de x: (x, y) → (−x, y) ⇒ (−5, −2).'
+      },
+      {
+        id: 'g08-f03', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 30,
+        q: 'Na reflexão em relação à reta diagonal (bissetriz) <strong>y = x</strong>, qual é a regra?',
+        alts: ['(x, y) → (−x, y)', '(x, y) → (x, −y)', '(x, y) → (−x, −y)', '(x, y) → (y, x)'],
+        correta: 3,
+        res: 'A bissetriz y = x troca as posições das coordenadas x e y.'
+      },
+      {
+        id: 'g08-f04', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 30,
+        q: 'Observe o plano cartesiano com o segmento <strong>AB</strong> e sua reflexão <strong>A\'B\'</strong> na reta <strong>y = x</strong>. Quais são as coordenadas de <strong>A\'</strong> e <strong>B\'</strong>?',
+        svg: mkCart('Plano cartesiano com segmento A(1,4) B(3,5) refletido na reta y = x em A\'(4,1) B\'(5,3)', {
+          xmin: -1, xmax: 6, ymin: -1, ymax: 6, s: 19, ox: 158, oy: 154, tStep: 1,
+          tag: 'Reflexão na reta y = x',
+          retas: [{ x1: -1, y1: -1, x2: 6, y2: 6, cor: '#dc2626', lbl: 'y = x', lx: 5.1, ly: 5.7 }],
+          segs: [
+            { x1: 1, y1: 4, x2: 3, y2: 5, cor: '#1d4ed8' },
+            { x1: 4, y1: 1, x2: 5, y2: 3, cor: '#059669' }
+          ],
+          pts: [
+            { x: 1, y: 4, lbl: 'A', cor: '#1d4ed8', dx: -13, dy: -4 },
+            { x: 3, y: 5, lbl: 'B', cor: '#1d4ed8', dx: 6, dy: -4 },
+            { x: 4, y: 1, lbl: 'A\'', cor: '#059669', dx: 7, dy: 12 },
+            { x: 5, y: 3, lbl: 'B\'', cor: '#059669', dx: 7, dy: -2 }
+          ]
+        }),
+        alts: ['A\'(−1, 4) e B\'(−3, 5)', 'A\'(4, 1) e B\'(5, 3)', 'A\'(1, −4) e B\'(3, −5)', 'A\'(−4, −1) e B\'(−5, −3)'],
+        correta: 1,
+        res: 'Aplicando (x, y) → (y, x): A(1, 4) → A\'(4, 1) e B(3, 5) → B\'(5, 3).'
+      },
+      {
+        id: 'g08-f05', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 30,
+        q: 'Geometricamente, a reta de reflexão (espelho) é sempre a __________ de qualquer segmento <strong>PP\'</strong>.',
+        alts: ['Diagonal maior.', 'Altura externa.', 'Mediatriz (perpendicular no ponto médio).', 'Bissetriz de um círculo.'],
+        correta: 2,
+        res: 'P e P\' ficam à mesma distância perpendicular do espelho, em lados opostos.'
+      },
+      {
+        id: 'g08-f06', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 30,
+        q: 'Refletindo <strong>M(−3, 4)</strong> no <strong>eixo x</strong>, obtemos:',
+        alts: ['(−3, −4)', '(3, 4)', '(3, −4)', '(4, −3)'],
+        correta: 0,
+        res: 'Reflexão no eixo x troca apenas o sinal de y: (x, y) → (x, −y) ⇒ (−3, −4).'
+      },
+      {
+        id: 'g08-f07', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 60,
+        q: 'Se um ponto está exatamente <strong>sobre a reta de reflexão</strong> (espelho), onde fica a sua imagem?',
+        alts: ['No lado oposto à distância 1.', 'Na origem (0, 0).', 'Desaparece.', 'No mesmo lugar (é um ponto fixo).'],
+        correta: 3,
+        res: 'Sua distância até o espelho é zero, logo ele coincide com sua própria imagem.'
+      },
+      {
+        id: 'g08-f08', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 60,
+        q: 'Qual é a imagem do ponto <strong>P(5, 1)</strong> ao ser refletido na reta vertical <strong>x = 2</strong>?',
+        alts: ['(−5, 1)', '(−1, 1)', '(3, 1)', '(1, 1)'],
+        correta: 1,
+        res: 'P está 3 unidades à direita de x = 2; repetindo 3 unidades à esquerda: 2 − 3 = −1 ⇒ P\'(−1, 1).'
+      },
+      {
+        id: 'g08-f09', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 60,
+        q: 'O que acontece quando aplicamos a <strong>mesma reflexão duas vezes seguidas</strong>?',
+        alts: ['A figura volta exatamente à posição original.', 'A figura gira 90°.', 'A figura fica invertida para sempre.', 'A figura duplica de tamanho.'],
+        correta: 0,
+        res: 'Espelhar o espelho desfaz a inversão: é a transformação identidade.'
+      },
+      {
+        id: 'g08-f10', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 60,
+        q: 'Um ponto <strong>K(−2, 3)</strong> é refletido na reta horizontal <strong>y = 1</strong>. Qual é a sua imagem <strong>K\'</strong>?',
+        alts: ['(−2, −3)', '(2, 1)', '(−2, −1)', '(−2, 5)'],
+        correta: 2,
+        res: 'K está 2 unidades acima de y = 1; descendo 2 unidades abaixo de y = 1: 1 − 2 = −1 ⇒ K\'(−2, −1).'
+      },
+      {
+        id: 'g08-f11', nivel: 'dificil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 90,
+        q: 'Refletir um ponto primeiro no <strong>eixo y</strong> e depois no <strong>eixo x</strong> equivale a qual transformação única em torno da origem?',
+        alts: ['Translação por (−1, −1).', 'Reflexão em y = x.', 'Rotação de 90°.', 'Rotação de 180°: (x, y) → (−x, −y).'],
+        correta: 3,
+        res: '(x, y) → (−x, y) → (−x, −y), que é exatamente a regra da rotação de 180°!'
+      },
+      {
+        id: 'g08-f12', nivel: 'dificil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 8', tempo: 90,
+        q: 'Uma peça em formato de <strong>“L”</strong> é refletida em duas retas <strong>perpendiculares</strong> (eixo y e depois eixo x). A figura final mantém a mesma orientação da original?',
+        alts: ['Não, fica ainda mais invertida.', 'Sim! Duas inversões seguidas recuperam a orientação original (isometria direta).', 'Sim, mas apenas se for um quadrado.', 'Não, muda o comprimento dos lados.'],
+        correta: 1,
+        res: 'Cada reflexão inverte a orientação; fazer duas reflexões seguidas equivale a uma rotação (isometria direta).'
+      }
+    ]
+  };
+
+  // 16) Geo Módulo 9 (Combinação de transformações)
+  window.CMAT_ARENA_BANCO['7ef-l02-geo-mod-09'] = {
+    titulo: 'Combinação de transformações',
+    referencia: 'Livro 2 • Diversidade em foco • Geometria • Módulo 9',
+    moduloAnterior: 'Geo Módulo 8',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Geo Módulo 8',
+      titulo: 'O Essencial: Simetria de Reflexão',
+      mapaSvg: mkMapa(
+        'Mapa mental do Geo Módulo 8: Simetria de reflexão',
+        'Reflexão', 'Espelhamento em uma reta',
+        ['1. EIXO y E EIXO x', 'Eixo y: (−x, y)', 'Eixo x: (x, −y)'],
+        ['2. RETA DIAGONAL', 'Bissetriz y = x', 'Troca: (x, y) → (y, x)'],
+        ['3. RETA x = k ou y = k', 'Mesma distância ao espelho', 'Reta é mediatriz de PP\''],
+        ['4. ISOMETRIA INVERSA', 'Inverte orientação', '2 reflexões = direta!']
+      ),
+      pontos: [
+        'A reflexão é uma <strong>isometria inversa</strong>: preserva medidas, mas inverte esquerda e direita.',
+        'Regras principais: <strong>eixo y → (−x, y)</strong> • <strong>eixo x → (x, −y)</strong> • <strong>reta y = x → (y, x)</strong>.',
+        'A reta espelho é sempre a <strong>mediatriz</strong> do segmento que liga cada ponto à sua imagem.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'g09-a01', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 8', tempo: 30,
+        q: 'Qual transformação leva <strong>(x, y)</strong> em <strong>(−x, y)</strong>?',
+        alts: ['Reflexão no eixo y.', 'Reflexão no eixo x.', 'Translação.', 'Rotação de 180°.'],
+        correta: 0,
+        res: 'Apenas o sinal de x troca, mantendo a altura y: reflexão no eixo vertical y.'
+      },
+      {
+        id: 'g09-a02', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 8', tempo: 30,
+        q: 'Qual propriedade é verdadeira para <strong>TODAS</strong> as isometrias (translação, rotação e reflexão)?',
+        alts: ['Todas invertem a orientação.', 'Todas mudam o perímetro.', 'Todas preservam comprimentos e ângulos (congruência).', 'Todas têm centro de rotação.'],
+        correta: 2,
+        res: 'Translação, rotação e reflexão geram figuras 100% congruentes às originais.'
+      },
+      {
+        id: 'g09-a03', nivel: 'facil', tipo: 'procedimental', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 8', tempo: 30,
+        q: 'Qual é a imagem de <strong>A(2, 5)</strong> pela reflexão na reta <strong>y = x</strong>?',
+        alts: ['(−2, 5)', '(5, 2)', '(2, −5)', '(−5, −2)'],
+        correta: 1,
+        res: 'A regra da reta y = x troca as coordenadas: (2, 5) → (5, 2).'
+      },
+      {
+        id: 'g09-a04', nivel: 'facil', tipo: 'conceitual', origem: 'autoral_piloto',
+        origemLabel: 'Resgate Geo Mód. 9', tempo: 30,
+        q: 'O que acontece quando combinamos uma <strong>reflexão</strong> com uma <strong>translação</strong> paralela ao espelho?',
+        alts: ['Giro de 90°.', 'Ampliação da peça.', 'Eliminação da simetria.', 'Reflexão deslizante (muito usada em mosaicos e pegadas).'],
+        correta: 3,
+        res: 'A composição de reflexão + translação cria o padrão conhecido como reflexão deslizante.'
+      },
+      {
+        id: 'g09-a05', nivel: 'facil', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 8', tempo: 30,
+        q: 'Um ponto sobre a reta <strong>y = x</strong> (por exemplo, <strong>(3, 3)</strong>) após reflexão nessa mesma reta vai para:',
+        alts: ['(3, 3).', '(−3, −3).', '(−3, 3).', '(0, 0).'],
+        correta: 0,
+        res: 'Pontos sobre o espelho são fixos: trocar (3, 3) continua (3, 3).'
+      },
+      {
+        id: 'g09-a06', nivel: 'media', tipo: 'conceitual', origem: 'autoral_piloto',
+        origemLabel: 'Resgate Geo Mód. 9', tempo: 60,
+        q: 'Ao combinar transformações geométricas <strong>diferentes</strong>, trocar a ordem de execução pode mudar o resultado final?',
+        alts: ['Nunca muda.', 'Apenas se uma delas for translação.', 'Sim! Em geral T2(T1(P)) ≠ T1(T2(P)).', 'Somente no 3º quadrante.'],
+        correta: 2,
+        res: 'A composição de isometrias não é comutativa em geral: siga sempre a ordem indicada.'
+      },
+      {
+        id: 'g09-a07', nivel: 'media', tipo: 'procedimental', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 8', tempo: 60,
+        q: 'Refletindo <strong>P(4, 2)</strong> na reta <strong>x = 1</strong>, qual é a imagem <strong>P\'</strong>?',
+        alts: ['(−4, 2)', '(−2, 2)', '(−3, 2)', '(2, 2)'],
+        correta: 1,
+        res: 'P está 3 unidades à direita de x = 1; andando 3 à esquerda: 1 − 3 = −2 ⇒ (−2, 2).'
+      },
+      {
+        id: 'g09-a08', nivel: 'media', tipo: 'conceitual', origem: 'revisao_anterior',
+        origemLabel: 'Revisão Geo Mód. 8', tempo: 60,
+        q: 'Qual das três isometrias básicas é a <strong>única</strong> que inverte a orientação de uma figura?',
+        alts: ['Translação.', 'Rotação de 90°.', 'Rotação de 180°.', 'Reflexão.'],
+        correta: 3,
+        res: 'Apenas a reflexão é uma isometria inversa; translação e rotação são isometrias diretas.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'g09-f01', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 30,
+        q: 'O que é uma <strong>reflexão deslizante</strong>?',
+        alts: ['Uma ampliação seguida de rotação.', 'A combinação de uma reflexão em reta com uma translação.', 'Duas translações verticais.', 'Uma rotação de 360°.'],
+        correta: 1,
+        res: 'Como a sequência de pegadas na areia, ela combina espelhamento e deslizamento.'
+      },
+      {
+        id: 'g09-f02', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 30,
+        q: 'Nos mosaicos e pavimentações criados por artistas como <strong>M. C. Escher</strong>, por que todas as peças se encaixam com o mesmo tamanho?',
+        alts: ['Porque usam ampliações aleatórias.', 'Porque cada peça tem um ângulo diferente.', 'Porque todas são obtidas por composições de isometrias.', 'Porque não têm eixos nem vetores.'],
+        correta: 2,
+        res: 'Compor isometrias (translação, rotação, reflexão) mantém 100% de congruência em cada peça.'
+      },
+      {
+        id: 'g09-f03', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 30,
+        q: 'Observe a sequência no plano: <strong>P(2, 3)</strong> sofre primeiro uma <strong>reflexão no eixo y</strong> (chegando em P1) e depois uma <strong>translação (+4, −2)</strong>. Quais são as coordenadas finais <strong>P2</strong>?',
+        svg: mkCart('Plano cartesiano com P(2,3) refletido no eixo y para P1(−2,3) e transladado (+4,−2) para P2(2,1)', {
+          xmin: -4, xmax: 5, ymin: -1, ymax: 5, s: 19, ox: 200, oy: 150, tStep: 1,
+          tag: '1º Refl. eixo y • 2º Transl. (+4, −2)',
+          segs: [
+            { x1: 2, y1: 3, x2: -2, y2: 3, cor: '#dc2626', dash: true, arrow: true, lbl: 'refl. y', dy: -8 },
+            { x1: -2, y1: 3, x2: 2, y2: 1, cor: '#059669', dash: true, arrow: true, lbl: '(+4,−2)', dx: -4, dy: 14 }
+          ],
+          pts: [
+            { x: 2, y: 3, lbl: 'P', cor: '#1d4ed8', dx: 8, dy: -4 },
+            { x: -2, y: 3, lbl: 'P1', cor: '#dc2626', dx: -20, dy: -4 },
+            { x: 2, y: 1, lbl: 'P2', cor: '#059669', dx: 8, dy: 6 }
+          ]
+        }),
+        alts: ['P2(−2, 1)', 'P2(6, 1)', 'P2(2, 5)', 'P2(2, 1)'],
+        correta: 3,
+        res: 'P(2, 3) → eixo y → P1(−2, 3) → (+4, −2) → P2(2, 1).'
+      },
+      {
+        id: 'g09-f04', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 30,
+        q: 'Se em vez da ordem anterior fizermos em <strong>P(2, 3)</strong> primeiro a translação <strong>(+4, −2)</strong> e só depois a reflexão no eixo y, obtemos:',
+        alts: ['P2(−6, 1) — diferente de (2, 1)!', 'O mesmo ponto (2, 1).', 'O ponto (0, 0).', 'O ponto (6, −1).'],
+        correta: 0,
+        res: 'P(2, 3) → (+4, −2) → (6, 1) → eixo y → (−6, 1); isso prova que a ordem importa!'
+      },
+      {
+        id: 'g09-f05', nivel: 'facil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 30,
+        q: 'Qual é o resultado da composição de <strong>duas rotações</strong> seguidas em torno da origem: <strong>90° anti-horário</strong> e depois <strong>90° anti-horário</strong>?',
+        alts: ['Reflexão no eixo y.', 'Translação por (0, 2).', 'Volta à posição inicial.', 'Rotação de 180° em torno da origem.'],
+        correta: 3,
+        res: 'Rotações com mesmo centro somam os ângulos: 90° + 90° = 180°.'
+      },
+      {
+        id: 'g09-f06', nivel: 'facil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 30,
+        q: 'Aplique em <strong>A(1, 2)</strong>: primeiro <strong>translação (+2, +1)</strong> e depois <strong>reflexão no eixo x</strong>.',
+        alts: ['(−3, 3)', '(3, −3)', '(3, 3)', '(1, −2)'],
+        correta: 1,
+        res: '(1, 2) → (+2, +1) → (3, 3) → eixo x → (3, −3).'
+      },
+      {
+        id: 'g09-f07', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 60,
+        q: 'Uma figura sofre <strong>1 reflexão</strong> seguida de <strong>1 translação</strong>. A imagem final tem orientação direta ou inversa em relação à original?',
+        alts: ['Inversa (a translação não desfaz a inversão da reflexão).', 'Direta.', 'Perde todos os ângulos.', 'Fica simétrica ao zero.'],
+        correta: 0,
+        res: 'Apenas uma segunda reflexão (número par) desfaz a inversão de orientação.'
+      },
+      {
+        id: 'g09-f08', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 60,
+        q: 'O ponto <strong>B(3, 1)</strong> sofre uma <strong>rotação de 180°</strong> em torno da origem e, em seguida, uma <strong>translação (+1, +2)</strong>. Onde ele chega?',
+        alts: ['(4, 3)', '(−4, −3)', '(−2, 1)', '(−2, −1)'],
+        correta: 2,
+        res: '180°: (3, 1) → (−3, −1). Translação (+1, +2): (−3+1, −1+2) = (−2, 1).'
+      },
+      {
+        id: 'g09-f09', nivel: 'media', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 60,
+        q: 'Para voltar à posição original depois de aplicar <strong>“1º reflexão no eixo y; 2º translação (+4, −2)”</strong>, qual é a ordem correta para <strong>desfazer</strong>?',
+        alts: ['Repetir a translação (+4, −2).', '1º translação (−4, +2); 2º reflexão no eixo y.', '1º reflexão no eixo y; 2º translação (−4, +2).', 'Rotação de 90°.'],
+        correta: 1,
+        res: 'Para desfazer uma sequência, revertemos cada passo na ordem inversa (de trás para frente).'
+      },
+      {
+        id: 'g09-f10', nivel: 'media', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 60,
+        q: 'Um ponto <strong>C(1, 4)</strong> sofre <strong>reflexão na reta y = x</strong> e depois <strong>rotação de 90° anti-horário</strong>. Qual é sua coordenada final?',
+        alts: ['(4, 1)', '(−4, −1)', '(1, 4)', '(−1, 4)'],
+        correta: 3,
+        res: 'Reflexão em y = x: (1, 4) → (4, 1). Rotação 90° anti-horário: (x, y) → (−y, x) ⇒ (−1, 4).'
+      },
+      {
+        id: 'g09-f11', nivel: 'dificil', tipo: 'procedimental', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 90,
+        q: 'A sequência <strong>reflexão no eixo x</strong> seguida de <strong>reflexão na reta y = x</strong> aplicada a <strong>P(2, 5)</strong> produz qual imagem?',
+        alts: ['(2, 5)', '(5, −2)', '(−5, 2)', '(−2, −5)'],
+        correta: 2,
+        res: '(2, 5) → eixo x → (2, −5) → reta y = x → (−5, 2) (equivale a girar 90° anti-horário!).'
+      },
+      {
+        id: 'g09-f12', nivel: 'dificil', tipo: 'conceitual', origem: 'livro_aplicacao',
+        origemLabel: 'Aplicação Geo Mód. 9', tempo: 90,
+        q: 'Qual combinação de transformações garante que uma figura passe por <strong>3 etapas</strong> e ainda preserve sua <strong>orientação original</strong> (isometria direta)?',
+        alts: ['2 reflexões e 1 translação.', '1 reflexão e 2 translações.', '3 reflexões.', '1 reflexão, 1 rotação e 1 translação.'],
+        correta: 0,
+        res: 'Um número par de reflexões (2) mantém a orientação original, e a translação também é direta.'
+      }
+    ]
+  };
+})();

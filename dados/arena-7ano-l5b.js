@@ -581,7 +581,7 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 113–114', tempo: 30,
         q: 'Na fórmula <strong>x / x₀ = produto das razões</strong>, o que fazemos com uma grandeza <strong>inversa</strong> ao x?',
         alts: [
-          'Invertamos a sua razão antes de multiplicar.',
+          'Invertemos a sua razão antes de multiplicar.',
           'Retiramos essa grandeza do cálculo.',
           'Somamos 1 ao numerador.',
           'Elevamos a razão ao quadrado.'
@@ -678,8 +678,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         id: 'm113-fe-11', nivel: 'dificil', tipo: 'procedimental',
         origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 113–114', tempo: 90,
         q: '<strong>4 bombas</strong> iguais enchem <strong>2 400 L em 3 horas</strong>. Quantas horas <strong>6 bombas</strong> levam para encher <strong>4 800 L</strong>?',
-        alts: ['3 horas', '4 horas', '5 horas', '6 horas'],
-        correta: 1,
+        alts: ['3 horas', '6 horas', '5 horas', '4 horas'],
+        correta: 3,
         res: 'Volume é direto e bombas é inversa às horas: x = 3 × (4 800/2 400) × (4/6) = 3 × 2 × 2/3 = 4 horas.'
       },
       {
@@ -896,12 +896,12 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 115', tempo: 60,
         q: 'Ao dividir um prêmio de forma proporcional às horas trabalhadas por dois sócios, a razão entre os valores recebidos será igual à razão entre:',
         alts: [
-          'As horas trabalhadas por cada um.',
-          'As idades dos sócios.',
           'A diferença entre as horas.',
+          'As idades dos sócios.',
+          'As horas trabalhadas por cada um.',
           'O produto das horas.'
         ],
-        correta: 0,
+        correta: 2,
         res: 'Dividir proporcionalmente significa manter a mesma razão entre prêmio recebido e participação.'
       },
       {
@@ -916,8 +916,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         id: 'm115-fe-12', nivel: 'dificil', tipo: 'procedimental',
         origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 115', tempo: 90,
         q: 'Um tanque de <strong>2 000 L</strong> enche em <strong>4 h</strong> com <strong>1</strong> torneira. Para encher um tanque de <strong>3 500 L</strong> em <strong>5 h</strong> com torneiras iguais, quantas torneiras são necessárias?',
-        alts: ['1 torneira', '2 torneiras', '3 torneiras', '4 torneiras'],
-        correta: 1,
+        alts: ['1 torneira', '4 torneiras', '3 torneiras', '2 torneiras'],
+        correta: 3,
         res: 'x = 1 × (3 500/2 000) × (4/5) = (7/4) × (4/5) = 7/5 = 1,4 torneira ⇒ precisa-se de 2 torneiras inteiras para cumprir no máximo em 5 h.'
       }
     ]
@@ -1044,8 +1044,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         id: 'm116-fe-12', nivel: 'dificil', tipo: 'procedimental',
         origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 116–117', tempo: 90,
         q: 'Aplicando <strong>R$ 2 000,00</strong> a <strong>1,5% ao mês</strong> em juros simples por <strong>1 ano</strong>, qual será o montante final?',
-        alts: ['R$ 2 360,00', 'R$ 2 180,00', 'R$ 2 300,00', 'R$ 2 030,00'],
-        correta: 0,
+        alts: ['R$ 2 180,00', 'R$ 2 360,00', 'R$ 2 300,00', 'R$ 2 030,00'],
+        correta: 1,
         res: '1 ano = 12 meses. J = 2 000 × 0,015 × 12 = R$ 360,00. Montante: M = 2 000 + 360 = R$ 2 360,00.'
       }
     ]
@@ -1268,8 +1268,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         id: 'm118-fe-12', nivel: 'dificil', tipo: 'procedimental',
         origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 118–119', tempo: 90,
         q: 'Qual será o valor aproximado de <strong>(1,1)⁴</strong> (útil para 4 meses a 10% a.m. em juros compostos)?',
-        alts: ['1,4000', '1,4400', '1,4641', '1,4841'],
-        correta: 2,
+        alts: ['1,4000', '1,4400', '1,4841', '1,4641'],
+        correta: 3,
         res: '1,1² = 1,21; 1,1³ = 1,331; 1,1⁴ = 1,331 × 1,1 = 1,4641 (46,41% de aumento total!).'
       }
     ]
@@ -1622,3 +1622,1382 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       }
     ]
   };
+
+  // =========================================================================
+  // 8) MÓDULOS 123 E 124 — Área do paralelogramo e do trapézio (Cap. 18)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-mod-123-124'] = {
+    titulo: 'Área do paralelogramo e do trapézio',
+    referencia: 'Livro 5 • Entre redes e relações • Matemática • Módulos 123 e 124',
+    moduloAnterior: 'Perímetro e área de um retângulo',
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulos 121 e 122',
+      titulo: 'O Essencial: Perímetro e Área do Retângulo',
+      mapaSvg: svgMapa(
+        'Mapa mental dos Módulos 121 e 122: Perímetro e área de um retângulo',
+        'Retângulo',
+        'Contorno vs. superfície',
+        [
+          ['1. PERÍMETRO (u)', 'Soma dos 4 lados', 'P = 2(b + h)'],
+          ['2. ÁREA (u²)', 'Mede a superfície', 'A = b · h'],
+          ['3. QUADRADO (L)', '4 lados congruentes', 'P = 4L e A = L²'],
+          ['4. ESCALA', 'Dobrar o lado L', 'P × 2   |   A × 4']
+        ]
+      ),
+      pontos: [
+        '<strong>Perímetro</strong> mede o contorno (em m, cm...); <strong>área</strong> mede a superfície (em m², cm²...).',
+        'Retângulo: <strong>P = 2(b + h)</strong> e <strong>A = b · h</strong>. Quadrado: <strong>P = 4L</strong> e <strong>A = L²</strong>.',
+        'Recortar e recompor figuras preserva a área — base para o paralelogramo e o trapézio!'
+      ]
+    },
+    abertura: [
+      {
+        id: 'm123-ab-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 30,
+        q: 'Qual unidade é adequada para expressar a <strong>área</strong> de uma sala de aula?',
+        alts: ['m', 'm²', 'cm', 'kg'],
+        correta: 1,
+        res: 'Área mede superfície plana e usa unidades ao quadrado, como m² ou cm².'
+      },
+      {
+        id: 'm123-ab-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 30,
+        q: 'Qual é a fórmula da <strong>área de um retângulo</strong> de base b e altura h?',
+        alts: ['A = b · h', 'A = 2(b + h)', 'A = b + h', 'A = 4b'],
+        correta: 0,
+        res: 'A área do retângulo é o produto da base pela altura: A = b · h.'
+      },
+      {
+        id: 'm123-ab-03', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 30,
+        q: 'Um quadrado de lado <strong>6 cm</strong> tem perímetro igual a:',
+        alts: ['12 cm', '18 cm', '24 cm', '36 cm'],
+        correta: 2,
+        res: 'P = 4 × 6 = 24 cm.'
+      },
+      {
+        id: 'm123-ab-04', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 30,
+        q: 'Qual a área de um retângulo de <strong>10 cm × 4 cm</strong>?',
+        alts: ['14 cm²', '28 cm²', '44 cm²', '40 cm²'],
+        correta: 3,
+        res: 'A = 10 × 4 = 40 cm².'
+      },
+      {
+        id: 'm123-ab-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 30,
+        q: 'Ao recortar um triângulo de um lado de uma figura e encaixá-lo no outro lado sem sobrepor, a área total:',
+        alts: ['Permanece igual.', 'Dobra.', 'Diminui à metade.', 'Fica zero.'],
+        correta: 0,
+        res: 'Decomposição e recomposição preservam a superfície — princípio usado na área do paralelogramo.'
+      },
+      {
+        id: 'm123-ab-06', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 60,
+        q: 'Um quadrado possui área de <strong>64 m²</strong>. Qual é o seu <strong>perímetro</strong>?',
+        alts: ['16 m', '32 m', '24 m', '64 m'],
+        correta: 1,
+        res: 'L = √64 = 8 m. Perímetro: P = 4 × 8 = 32 m.'
+      },
+      {
+        id: 'm123-ab-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 60,
+        q: 'Se a base de um retângulo <strong>triplica</strong> e a altura não muda, a área fica:',
+        alts: ['Igual.', '6 vezes maior.', '3 vezes maior.', '9 vezes maior.'],
+        correta: 2,
+        res: 'A nova = (3b)·h = 3·(b·h): triplica.'
+      },
+      {
+        id: 'm123-ab-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 121–122', tempo: 60,
+        q: 'Uma parede de <strong>5 m × 3 m</strong> tem uma janela de <strong>2 m × 1 m</strong>. Qual a área a ser pintada?',
+        alts: ['15 m²', '14 m²', '12 m²', '13 m²'],
+        correta: 3,
+        res: 'Área da parede = 15 m²; janela = 2 m². A pintar: 15 − 2 = 13 m².'
+      }
+    ],
+    fechamento: [
+      {
+        id: 'm123-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 30,
+        q: 'No cálculo da área do paralelogramo <strong>A = b · h</strong>, qual medida é a <strong>altura h</strong>?',
+        svg: svgParalelogramo('Paralelogramo com base b, altura h perpendicular e lado inclinado', 'base b = 10 cm', 'h = 6 cm', 'lado = 7 cm'),
+        alts: [
+          'O segmento perpendicular (90°) entre as duas bases paralelas.',
+          'Sempre o lado inclinado do paralelogramo.',
+          'A soma da base com o lado inclinado.',
+          'A metade da base maior.'
+        ],
+        correta: 0,
+        res: 'A altura h forma ângulo reto (90°) com a base; nunca deve ser confundida com o lado inclinado.'
+      },
+      {
+        id: 'm123-fe-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 30,
+        q: 'Qual fórmula calcula a área de um <strong>trapézio</strong> de base maior <strong>B</strong>, base menor <strong>b</strong> e altura <strong>h</strong>?',
+        alts: [
+          'A = B · b · h',
+          'A = (B − b) · h / 2',
+          'A = (B + b) · h / 2',
+          'A = (B + b) · h'
+        ],
+        correta: 2,
+        res: 'Dois trapézios iguais encaixados formam um paralelogramo de base (B + b) e altura h; um só é a metade: (B + b)·h / 2.'
+      },
+      {
+        id: 'm123-fe-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 30,
+        q: 'Um paralelogramo tem base <strong>10 cm</strong>, altura <strong>6 cm</strong> e lado inclinado <strong>7 cm</strong>. Qual é a sua <strong>área</strong>?',
+        alts: ['70 cm²', '60 cm²', '42 cm²', '34 cm²'],
+        correta: 1,
+        res: 'Usamos a altura perpendicular: A = b · h = 10 × 6 = 60 cm² (7 cm só entra no perímetro!).'
+      },
+      {
+        id: 'm123-fe-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 30,
+        q: 'Um paralelogramo tem base <strong>10 cm</strong>, altura <strong>6 cm</strong> e lado inclinado <strong>7 cm</strong>. Qual é o seu <strong>perímetro</strong>?',
+        alts: ['17 cm', '60 cm', '24 cm', '34 cm'],
+        correta: 3,
+        res: 'Perímetro usa os lados externos: P = 2 × (10 + 7) = 34 cm.'
+      },
+      {
+        id: 'm123-fe-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 30,
+        q: 'Um paralelogramo e um retângulo têm a <strong>mesma base</strong> e a <strong>mesma altura</strong>. Sobre suas áreas:',
+        alts: [
+          'Elas são exatamente iguais.',
+          'A do retângulo é sempre maior.',
+          'A do paralelogramo é o dobro.',
+          'Não é possível comparar.'
+        ],
+        correta: 0,
+        res: 'Ambos têm área b · h: cortar o triângulo da ponta do paralelogramo e mover para o outro lado forma o retângulo.'
+      },
+      {
+        id: 'm123-fe-06', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 30,
+        q: 'O que define um <strong>trapézio</strong> entre os quadriláteros?',
+        alts: [
+          'Ter os 4 lados obrigatoriamente iguais.',
+          'Ter 4 ângulos de 90°.',
+          'Possuir exatamente um par de lados paralelos (chamados bases).',
+          'Não possuir lados paralelos.'
+        ],
+        correta: 2,
+        res: 'O trapézio possui um par de lados paralelos: a base maior (B) e a base menor (b).'
+      },
+      {
+        id: 'm123-fe-07', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 60,
+        q: 'Calcule a área de um trapézio com <strong>B = 12 m</strong>, <strong>b = 8 m</strong> e altura <strong>h = 5 m</strong>.',
+        svg: svgTrapezio('Trapézio com B=12 m, b=8 m e h=5 m', 'B = 12 m', 'b = 8 m', 'h = 5 m'),
+        alts: ['40 m²', '50 m²', '60 m²', '100 m²'],
+        correta: 1,
+        res: 'A = (12 + 8) × 5 ÷ 2 = 20 × 5 ÷ 2 = 50 m².'
+      },
+      {
+        id: 'm123-fe-08', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 60,
+        q: 'Na fórmula do trapézio <strong>A = (B + b) · h / 2</strong>, por que dividimos por 2?',
+        alts: [
+          'Porque todo trapézio tem 2 lados inclinados.',
+          'Porque o trapézio nunca tem base maior.',
+          'Para converter cm em m.',
+          'Porque juntar dois trapézios congruentes forma um paralelogramo de área (B + b) · h.'
+        ],
+        correta: 3,
+        res: 'Um trapézio corresponde exatamente à metade desse paralelogramo duplo.'
+      },
+      {
+        id: 'm123-fe-09', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 60,
+        q: 'Um paralelogramo tem área <strong>72 cm²</strong> e base <strong>9 cm</strong>. Qual é a medida da altura <strong>h</strong>?',
+        alts: ['8 cm', '9 cm', '6 cm', '12 cm'],
+        correta: 0,
+        res: 'h = A ÷ b = 72 ÷ 9 = 8 cm.'
+      },
+      {
+        id: 'm123-fe-10', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 60,
+        q: 'Se <strong>inclinarmos</strong> mais um paralelogramo mantendo os comprimentos dos lados fixos, a área:',
+        alts: [
+          'Permanece a mesma.',
+          'Aumenta.',
+          'Diminui, pois a altura perpendicular fica menor.',
+          'Fica igual ao perímetro.'
+        ],
+        correta: 2,
+        res: 'Inclinar reduz a distância perpendicular h entre as bases, diminuindo A = b · h.'
+      },
+      {
+        id: 'm123-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 90,
+        q: 'Um trapézio tem área <strong>45 cm²</strong>, base maior <strong>10 cm</strong> e base menor <strong>8 cm</strong>. Qual é sua <strong>altura h</strong>?',
+        alts: ['4 cm', '5 cm', '6 cm', '2,5 cm'],
+        correta: 1,
+        res: '45 = (10 + 8)·h / 2 ⇒ 90 = 18h ⇒ h = 5 cm.'
+      },
+      {
+        id: 'm123-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 123–124', tempo: 90,
+        q: 'Um jardim em forma de trapézio tem bases <strong>14 m</strong> e <strong>6 m</strong> e altura <strong>7 m</strong>. Se cada caixa de grama cobre <strong>10 m²</strong>, quantas caixas cobrem todo o jardim?',
+        alts: ['5 caixas', '6 caixas', '8 caixas', '7 caixas'],
+        correta: 3,
+        res: 'A = (14 + 6) × 7 ÷ 2 = 20 × 7 ÷ 2 = 70 m². Caixas: 70 ÷ 10 = 7 caixas.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 9) MÓDULO 125 — Área do triângulo e do losango (Cap. 18 • non-opener)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-mod-125'] = {
+    titulo: 'Área do triângulo e do losango',
+    referencia: 'Livro 5 • Entre redes e relações • Matemática • Módulo 125',
+    moduloAnterior: 'Área do paralelogramo e do trapézio',
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulos 123 e 124',
+      titulo: 'O Essencial: Paralelogramo e Trapézio',
+      mapaSvg: svgMapa(
+        'Mapa mental dos Módulos 123 e 124: Área do paralelogramo e do trapézio',
+        'Áreas Planas',
+        'Paralelogramo & Trapézio',
+        [
+          ['1. PARALELOGRAMO', 'Equivalente ao retângulo', 'A = b · h'],
+          ['2. ALTURA h', 'Sempre perpendicular (90°)', 'Não use o lado inclinado'],
+          ['3. TRAPÉZIO', 'Duas bases paralelas', 'A = (B + b) · h / 2'],
+          ['4. PERÍMETRO', 'Soma dos lados externos', 'Altura interna não entra']
+        ]
+      ),
+      pontos: [
+        '<strong>Paralelogramo:</strong> <strong>A = b · h</strong>, com altura h sempre perpendicular à base.',
+        '<strong>Trapézio:</strong> <strong>A = (B + b) · h / 2</strong> (metade de um paralelogramo de base B + b).',
+        'Perímetro usa apenas os <strong>lados do contorno</strong>, nunca a altura interna.'
+      ]
+    },
+    abertura: [
+      {
+        id: 'm125-ab-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 30,
+        q: 'Qual fórmula dá a área do <strong>paralelogramo</strong>?',
+        alts: ['A = b · h', 'A = b · h / 2', 'A = (B + b) · h', 'A = 2(b + h)'],
+        correta: 0,
+        res: 'A área do paralelogramo é base vezes altura perpendicular: A = b · h.'
+      },
+      {
+        id: 'm125-ab-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 30,
+        q: 'Na fórmula do trapézio, as letras <strong>B</strong> e <strong>b</strong> representam:',
+        alts: [
+          'As duas alturas.',
+          'Os dois lados inclinados.',
+          'A base maior e a base menor (lados paralelos).',
+          'As diagonais.'
+        ],
+        correta: 2,
+        res: 'B e b são os comprimentos dos lados paralelos do trapézio.'
+      },
+      {
+        id: 'm125-ab-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 30,
+        q: 'Qual a área de um paralelogramo com <strong>b = 8 m</strong> e <strong>h = 4 m</strong>?',
+        alts: ['12 m²', '32 m²', '16 m²', '24 m²'],
+        correta: 1,
+        res: 'A = 8 × 4 = 32 m².'
+      },
+      {
+        id: 'm125-ab-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 30,
+        q: 'A altura de um polígono sempre forma com a base um ângulo de:',
+        alts: ['45°', '60°', '180°', '90° (reto)'],
+        correta: 3,
+        res: 'A altura é a menor distância entre a base e o lado/vértice oposto: sempre perpendicular (90°).'
+      },
+      {
+        id: 'm125-ab-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 30,
+        q: 'Se traçarmos uma diagonal em um paralelogramo, obtemos:',
+        alts: [
+          'Dois triângulos congruentes (de mesma área).',
+          'Dois quadrados.',
+          'Três trapézios.',
+          'Dois círculos.'
+        ],
+        correta: 0,
+        res: 'Por isso a área do triângulo é exatamente a metade da área do paralelogramo: b · h / 2!'
+      },
+      {
+        id: 'm125-ab-06', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 60,
+        q: 'Um trapézio tem <strong>B = 10 cm</strong>, <strong>b = 4 cm</strong> e <strong>h = 6 cm</strong>. Sua área é:',
+        alts: ['28 cm²', '42 cm²', '84 cm²', '36 cm²'],
+        correta: 1,
+        res: 'A = (10 + 4) × 6 ÷ 2 = 14 × 3 = 42 cm².'
+      },
+      {
+        id: 'm125-ab-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 60,
+        q: 'Ao transformar um trapézio cuja base menor <strong>b</strong> diminui até virar zero (um ponto), obtemos um:',
+        alts: ['Retângulo.', 'Losango.', 'Triângulo.', 'Quadrado.'],
+        correta: 2,
+        res: 'Com b = 0, a fórmula (B + 0)·h/2 vira exatamente B·h/2 — a área do triângulo!'
+      },
+      {
+        id: 'm125-ab-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Mód. 123–124', tempo: 60,
+        q: 'Um paralelogramo tem lados <strong>9 cm</strong> e <strong>5 cm</strong> e altura <strong>4 cm</strong> relativa à base 9 cm. Qual sua área?',
+        alts: ['45 cm²', '28 cm²', '20 cm²', '36 cm²'],
+        correta: 3,
+        res: 'A = base × altura relativa = 9 × 4 = 36 cm².'
+      }
+    ],
+    fechamento: [
+      {
+        id: 'm125-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 30,
+        q: 'Por que a fórmula da área do <strong>triângulo</strong> é <strong>A = (b · h) / 2</strong>?',
+        svg: svgTriangulo('Triângulo com base b e altura perpendicular h', '110,108 310,108 190,26', '#dbeafe', '#1d4ed8', [
+          { x: 210, y: 125, t: 'base b = 12 cm', c: '#1e3a8a' },
+          { x: 200, y: 70, t: 'h = 7 cm', a: 'start', c: '#b91c1c' }
+        ], '<line x1="190" y1="26" x2="190" y2="108" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/><rect x="190" y="96" width="12" height="12" fill="none" stroke="#dc2626" stroke-width="1.5"/>'),
+        alts: [
+          'Porque todo triângulo é a metade de um paralelogramo de mesma base e altura.',
+          'Porque o triângulo tem 2 lados.',
+          'Porque a altura é sempre o dobro da base.',
+          'Para calcular o perímetro.'
+        ],
+        correta: 0,
+        res: 'Dois triângulos idênticos encaixados formam um paralelogramo de área b · h; logo um só tem área b · h / 2.'
+      },
+      {
+        id: 'm125-fe-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 30,
+        q: 'Qual fórmula calcula a área de um <strong>losango</strong> a partir de suas diagonais <strong>D</strong> e <strong>d</strong>?',
+        svg: svgLosango('Losango com diagonais D e d perpendiculares', 'D (diagonal maior)', 'd'),
+        alts: ['A = D · d', 'A = D + d', 'A = (D · d) / 2', 'A = 4 · D'],
+        correta: 2,
+        res: 'O losango ocupa exatamente metade do retângulo circunscrito de lados D e d: A = (D · d) / 2.'
+      },
+      {
+        id: 'm125-fe-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 30,
+        q: 'Calcule a área de um triângulo com base <strong>12 cm</strong> e altura <strong>7 cm</strong>.',
+        alts: ['84 cm²', '42 cm²', '19 cm²', '38 cm²'],
+        correta: 1,
+        res: 'A = (12 × 7) ÷ 2 = 84 ÷ 2 = 42 cm².'
+      },
+      {
+        id: 'm125-fe-04', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 30,
+        q: 'Um losango tem diagonais <strong>D = 10 cm</strong> e <strong>d = 6 cm</strong>. Qual é a sua área?',
+        alts: ['60 cm²', '16 cm²', '32 cm²', '30 cm²'],
+        correta: 3,
+        res: 'A = (10 × 6) ÷ 2 = 60 ÷ 2 = 30 cm².'
+      },
+      {
+        id: 'm125-fe-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 30,
+        q: 'Em um <strong>triângulo retângulo</strong>, quais lados podem ser usados diretamente como base e altura?',
+        alts: [
+          'Os dois lados que formam o ângulo de 90° (catetos).',
+          'Apenas o maior lado (hipotenusa).',
+          'Qualquer par de vértices.',
+          'Apenas a soma dos lados.'
+        ],
+        correta: 0,
+        res: 'Como os catetos já são perpendiculares entre si, um serve de base e o outro de altura.'
+      },
+      {
+        id: 'm125-fe-06', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 30,
+        q: 'As diagonais de um losango sempre se cruzam formando ângulos de:',
+        alts: ['45°', '60°', '90° (perpendiculares)', '120°'],
+        correta: 2,
+        res: 'As diagonais do losango são perpendiculares e se cortam ao meio, dividindo-o em 4 triângulos retângulos iguais.'
+      },
+      {
+        id: 'm125-fe-07', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 60,
+        q: 'Um triângulo retângulo tem lados perpendiculares medindo <strong>6 cm</strong> e <strong>8 cm</strong>. Sua área é:',
+        alts: ['48 cm²', '24 cm²', '14 cm²', '28 cm²'],
+        correta: 1,
+        res: 'A = (6 × 8) ÷ 2 = 24 cm².'
+      },
+      {
+        id: 'm125-fe-08', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 60,
+        q: 'Dois triângulos diferentes têm a mesma base <strong>b</strong> e a mesma altura <strong>h</strong>. Suas áreas são:',
+        alts: [
+          'Sempre diferentes se um for obtusângulo.',
+          'Impossíveis de calcular sem os ângulos.',
+          'Proporcionais ao perímetro.',
+          'Exatamente iguais.'
+        ],
+        correta: 3,
+        res: 'A área depende apenas de b e h: mudar a inclinação mantendo o vértice na mesma paralela à base conserva a área.'
+      },
+      {
+        id: 'm125-fe-09', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 60,
+        q: 'Comparando um <strong>triângulo (b = 8, h = 6)</strong> com um <strong>losango (D = 8, d = 6)</strong>, concluímos que:',
+        alts: [
+          'Ambos têm a mesma área (24 u²).',
+          'O losango tem o dobro da área.',
+          'O triângulo tem metade da área do losango.',
+          'O losango tem área 48 u².'
+        ],
+        correta: 0,
+        res: 'Triângulo: (8×6)/2 = 24. Losango: (8×6)/2 = 24. Áreas iguais!'
+      },
+      {
+        id: 'm125-fe-10', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 60,
+        q: 'Uma bandeirinha triangular de base <strong>20 cm</strong> e altura <strong>15 cm</strong> tem área de:',
+        alts: ['300 cm²', '70 cm²', '150 cm²', '175 cm²'],
+        correta: 2,
+        res: 'A = (20 × 15) ÷ 2 = 300 ÷ 2 = 150 cm².'
+      },
+      {
+        id: 'm125-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 90,
+        q: 'Um losango tem área <strong>48 cm²</strong> e diagonal maior <strong>D = 12 cm</strong>. Quanto mede a diagonal menor <strong>d</strong>?',
+        alts: ['4 cm', '8 cm', '6 cm', '12 cm'],
+        correta: 1,
+        res: '48 = (12 · d) / 2 ⇒ 96 = 12d ⇒ d = 8 cm.'
+      },
+      {
+        id: 'm125-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Mód. 125', tempo: 90,
+        q: 'Um triângulo tem área <strong>36 m²</strong> e base <strong>9 m</strong>. Qual é a medida da altura <strong>h</strong>?',
+        alts: ['4 m', '6 m', '9 m', '8 m'],
+        correta: 3,
+        res: '36 = (9 · h) / 2 ⇒ 72 = 9h ⇒ h = 8 m.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 10) GEO MÓDULO 18 — Adição e subtração de ângulos (Cap. 5 • OPENER)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-geo-mod-18'] = {
+    titulo: 'Adição e subtração de ângulos',
+    referencia: 'Livro 5 • Entre redes e relações • Geometria • Módulo 18',
+    moduloAnterior: null,
+    fechamento: [
+      {
+        id: 'g18-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 30,
+        q: 'No sistema sexagesimal (base 60) de medidas de ângulos, <strong>1 grau (1°)</strong> equivale a:',
+        svg: svgCard('Sistema sexagesimal de ângulos', 'BASE 60 (GRAUS, MINUTOS, SEGUNDOS)', '1° = 60′   •   1′ = 60″', '1° = 3 600″  |  Reagrupe a cada 60!', '#eff6ff', '#2563eb', '#1d4ed8'),
+        alts: ['60 minutos (60′).', '100 minutos (100′).', '10 minutos (10′).', '30 minutos (30′).'],
+        correta: 0,
+        res: 'Na base 60, cada grau divide-se em 60 minutos (60′) e cada minuto em 60 segundos (60″).'
+      },
+      {
+        id: 'g18-fe-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 30,
+        q: 'Em uma soma de ângulos, obtemos <strong>18° 75′</strong>. Como escrever na forma simplificada correta?',
+        alts: ['18° 75′', '19° 25′', '19° 15′', '20° 15′'],
+        correta: 2,
+        res: '75′ = 60′ + 15′ = 1° + 15′. Somando ao 18°: 19° 15′.'
+      },
+      {
+        id: 'g18-fe-03', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 30,
+        q: 'Ao subtrair ângulos, quando o minuto do minuendo é menor que o do subtraendo, devemos:',
+        alts: [
+          'Emprestar 1° e somar 100′ aos minutos.',
+          'Emprestar 1° e somar 60′ aos minutos.',
+          'Inverter a subtração.',
+          'Ignorar os minutos.'
+        ],
+        correta: 1,
+        res: 'Cada grau emprestado vale exatamente 60 minutos (base 60), e não 100!'
+      },
+      {
+        id: 'g18-fe-04', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 30,
+        q: 'Quanto é <strong>25° 20′ + 14° 35′</strong>?',
+        alts: ['39° 15′', '40° 55′', '38° 55′', '39° 55′'],
+        correta: 3,
+        res: 'Graus: 25° + 14° = 39°. Minutos: 20′ + 35′ = 55′ (já menor que 60′). Resultado: 39° 55′.'
+      },
+      {
+        id: 'g18-fe-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 30,
+        q: 'Quantos <strong>segundos (″)</strong> existem em <strong>1 minuto (1′)</strong> de ângulo?',
+        alts: ['60″', '100″', '360″', '10″'],
+        correta: 0,
+        res: 'Assim como no relógio, 1′ = 60″.'
+      },
+      {
+        id: 'g18-fe-06', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 30,
+        q: 'Na forma simplificada de um ângulo em graus, minutos e segundos, minutos e segundos devem ser:',
+        alts: [
+          'Maiores ou iguais a 60.',
+          'Sempre múltiplos de 10.',
+          'Menores que 60.',
+          'Sempre iguais a zero.'
+        ],
+        correta: 2,
+        res: 'Sempre que atingir 60′ ou 60″, reagrupamos 60 para a unidade imediatamente maior.'
+      },
+      {
+        id: 'g18-fe-07', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 60,
+        q: 'Calcule <strong>12° 40′ + 15° 35′</strong> na forma simplificada.',
+        alts: ['27° 15′', '28° 15′', '28° 25′', '27° 75′'],
+        correta: 1,
+        res: '12° + 15° = 27° e 40′ + 35′ = 75′ = 1° 15′. Total: 28° 15′.'
+      },
+      {
+        id: 'g18-fe-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 60,
+        q: 'Qual é o resultado de <strong>40° 15′ − 18° 40′</strong>?',
+        alts: ['22° 25′', '22° 35′', '21° 25′', '21° 35′'],
+        correta: 3,
+        res: 'Emprestamos 1°: 39° 75′ − 18° 40′ = 21° 35′.'
+      },
+      {
+        id: 'g18-fe-09', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 60,
+        q: 'Qual é o <strong>complemento</strong> (o que falta para 90°) de <strong>37° 25′</strong>?',
+        svg: svgCard('Complemento de 37° 25′', 'EMPRÉSTIMO DE 90°', '90° = 89° 60′', '89° 60′ − 37° 25′ = ?', '#fef3c7', '#d97706', '#92400e'),
+        alts: ['52° 35′', '53° 35′', '52° 75′', '53° 25′'],
+        correta: 0,
+        res: '90° = 89° 60′. Subtraindo 37° 25′: (89 − 37)° (60 − 25)′ = 52° 35′.'
+      },
+      {
+        id: 'g18-fe-10', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 60,
+        q: 'Por que somar <strong>45′ + 45′ = 90′</strong> e deixar assim está incompleto?',
+        alts: [
+          'Porque 90′ não existe em ângulos.',
+          'Porque a soma está errada.',
+          'Porque 90′ contém 1 grau inteiro e deve ser escrito como 1° 30′.',
+          'Porque devemos subtrair 100.'
+        ],
+        correta: 2,
+        res: '90′ = 60′ + 30′ = 1° 30′ na forma padronizada.'
+      },
+      {
+        id: 'g18-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 90,
+        q: 'Calcule <strong>23° 45′ 50″ + 10° 20′ 30″</strong> na forma simplificada.',
+        alts: ['33° 06′ 20″', '34° 06′ 20″', '34° 05′ 20″', '34° 16′ 20″'],
+        correta: 1,
+        res: '33° 65′ 80″ → 80″ = 1′ 20″ → 33° 66′ 20″ → 66′ = 1° 06′ → 34° 06′ 20″.'
+      },
+      {
+        id: 'g18-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 18', tempo: 90,
+        q: 'Qual é o <strong>suplemento</strong> (o que falta para 180°) de <strong>112° 18′ 40″</strong>?',
+        alts: ['68° 41′ 20″', '67° 42′ 20″', '67° 41′ 60″', '67° 41′ 20″'],
+        correta: 3,
+        res: '180° = 179° 59′ 60″. Subtraindo 112° 18′ 40″: 67° 41′ 20″.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 11) GEO MÓDULO 19 — Multiplicação e divisão de ângulos (Cap. 5)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-geo-mod-19'] = {
+    titulo: 'Multiplicação e divisão de ângulos',
+    referencia: 'Livro 5 • Entre redes e relações • Geometria • Módulo 19',
+    moduloAnterior: 'Adição e subtração de ângulos',
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Geometria Módulo 18',
+      titulo: 'O Essencial: Adição e Subtração de Ângulos',
+      mapaSvg: svgMapa(
+        'Mapa mental de Geometria Módulo 18: Adição e subtração de ângulos',
+        'Base 60',
+        'Adição e Subtração',
+        [
+          ['1. EQUIVALÊNCIAS', 'Sistema sexagesimal', '1° = 60′  |  1′ = 60″'],
+          ['2. ADIÇÃO', 'Some coluna por coluna', '60′ → +1°  |  60″ → +1′'],
+          ['3. SUBTRAÇÃO', 'Faltou minuto/segundo?', 'Empreste 1° = 60′'],
+          ['4. REESCRITAS', '90° = 89° 60′', '180° = 179° 59′ 60″']
+        ]
+      ),
+      pontos: [
+        'Em ângulos usamos a <strong>base 60</strong>: <strong>1° = 60′</strong> e <strong>1′ = 60″</strong>.',
+        'Na adição, sempre que minutos ou segundos atingirem 60, reagrupamos para a unidade maior.',
+        'Na subtração, emprestamos <strong>1° = 60′</strong> (ou 1′ = 60″) — nunca 100!'
+      ]
+    },
+    abertura: [
+      {
+        id: 'g19-ab-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 30,
+        q: 'Como reescrever <strong>90°</strong> para subtrair <strong>24° 15′</strong> com facilidade?',
+        alts: ['90° 60′', '89° 60′', '89° 100′', '80° 60′'],
+        correta: 1,
+        res: 'Retiramos 1° de 90° e o convertemos em 60′: 89° 60′.'
+      },
+      {
+        id: 'g19-ab-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 30,
+        q: 'Simplificando <strong>80′</strong> (80 minutos de ângulo), obtemos:',
+        alts: ['1° 20′', '1° 30′', '2° 20′', '0° 80′'],
+        correta: 0,
+        res: '80′ = 60′ + 20′ = 1° 20′.'
+      },
+      {
+        id: 'g19-ab-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 30,
+        q: 'Calcule <strong>10° 40′ + 5° 30′</strong>.',
+        alts: ['15° 10′', '15° 70′', '16° 10′', '16° 20′'],
+        correta: 2,
+        res: '15° 70′ = 16° 10′.'
+      },
+      {
+        id: 'g19-ab-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 30,
+        q: 'Quantos minutos equivalem a <strong>2°</strong>?',
+        alts: ['60′', '100′', '200′', '120′'],
+        correta: 3,
+        res: '2 × 60′ = 120′.'
+      },
+      {
+        id: 'g19-ab-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 30,
+        q: 'Na expressão <strong>180° = 179° 59′ 60″</strong>, os valores somados realmente totalizam 180°?',
+        alts: [
+          'Sim, pois 60″ = 1′ e 59′ + 1′ = 60′ = 1°.',
+          'Não, falta 1 segundo.',
+          'Não, passa de 180°.',
+          'Só vale para triângulos.'
+        ],
+        correta: 0,
+        res: 'Reagrupando de trás para frente: 60″ → 1′ → 60′ → 1° → 180° exatos.'
+      },
+      {
+        id: 'g19-ab-06', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 60,
+        q: 'Quanto é <strong>50° 10′ − 20° 25′</strong>?',
+        alts: ['30° 15′', '29° 45′', '29° 85′', '30° 45′'],
+        correta: 1,
+        res: '49° 70′ − 20° 25′ = 29° 45′.'
+      },
+      {
+        id: 'g19-ab-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 60,
+        q: 'Na soma de 3 ângulos de <strong>14° 25′</strong>, também podemos pensar como:',
+        alts: [
+          'Subtração sucessiva.',
+          'Divisão por 3.',
+          'Multiplicação 3 · (14° 25′) com reagrupamento na base 60.',
+          'Potenciação.'
+        ],
+        correta: 2,
+        res: 'Multiplicar um ângulo por um natural n equivale a somá-lo n vezes e simplificar na base 60.'
+      },
+      {
+        id: 'g19-ab-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 18', tempo: 60,
+        q: 'Quanto é <strong>1° + 60′ + 60″</strong>?',
+        alts: ['1° 61′', '2° 00′ 60″', '2° 02′', '2° 01′'],
+        correta: 3,
+        res: '60′ = 1° e 60″ = 1′. Logo 1° + 1° + 1′ = 2° 01′.'
+      }
+    ],
+    fechamento: [
+      {
+        id: 'g19-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 30,
+        q: 'Ao multiplicar um ângulo em graus, minutos e segundos por um número natural <strong>n</strong>, devemos:',
+        alts: [
+          'Multiplicar apenas os graus.',
+          'Multiplicar graus, minutos e segundos por n e depois simplificar na base 60.',
+          'Somar n a cada unidade.',
+          'Dividir os minutos por 60 antes de multiplicar.'
+        ],
+        correta: 1,
+        res: 'Multiplica-se cada coluna separadamente e reagrupa-se de trás para frente (segundos → minutos → graus).'
+      },
+      {
+        id: 'g19-fe-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 30,
+        q: 'Na <strong>divisão</strong> de um ângulo por um natural, o que fazemos quando <strong>sobra resto nos graus</strong>?',
+        svg: svgCard('Divisão na base 60', 'RESTO EM GRAUS', '1° de resto → +60′ nos minutos', 'Ex.: (35° 20′) ÷ 2 → 1° = 60′ ⇒ 80′ ÷ 2', '#f5f3ff', '#7c3aed', '#6d28d9'),
+        alts: [
+          'Multiplicamos o resto por 60 e somamos aos minutos.',
+          'Descartamos o resto.',
+          'Somamos 100 aos minutos.',
+          'Paramos a conta imediatamente.'
+        ],
+        correta: 0,
+        res: 'Cada 1° de resto equivale a 60′, que são somados aos minutos antes de continuar a divisão.'
+      },
+      {
+        id: 'g19-fe-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 30,
+        q: 'Calcule <strong>3 · (14° 25′)</strong> na forma simplificada.',
+        alts: ['42° 75′', '43° 25′', '43° 15′', '44° 15′'],
+        correta: 2,
+        res: '3 × 14° = 42° e 3 × 25′ = 75′ = 1° 15′. Resultado: 43° 15′.'
+      },
+      {
+        id: 'g19-fe-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 30,
+        q: 'Um aluno calculou <strong>2 · (27° 35′) = 54° 70′</strong> e parou por aí. O que falta fazer para padronizar o resultado?',
+        alts: [
+          'Nada, pois 54° 70′ já está simplificado.',
+          'Subtrair 100′ e somar 1°.',
+          'Dividir 70′ por 2.',
+          'Converter 60′ em 1°, obtendo 55° 10′.'
+        ],
+        correta: 3,
+        res: 'Na forma simplificada os minutos devem ser menores que 60: 70′ = 1° 10′, logo 54° + 1° 10′ = 55° 10′.'
+      },
+      {
+        id: 'g19-fe-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 30,
+        q: 'A <strong>bissetriz</strong> de um ângulo realiza qual operação sobre sua medida?',
+        alts: ['Divisão por 2.', 'Multiplicação por 2.', 'Subtração de 90°.', 'Soma de 180°.'],
+        correta: 0,
+        res: 'A bissetriz divide o ângulo em dois ângulos congruentes (metade cada um).'
+      },
+      {
+        id: 'g19-fe-06', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 30,
+        q: 'Se sobram <strong>2° de resto</strong> em uma divisão de ângulo, quantos minutos devemos somar à coluna dos minutos?',
+        alts: ['20′', '60′', '120′', '200′'],
+        correta: 2,
+        res: '2° × 60 = 120′.'
+      },
+      {
+        id: 'g19-fe-07', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 60,
+        q: 'Calcule <strong>(35° 20′) ÷ 2</strong>.',
+        alts: ['17° 10′', '17° 40′', '18° 40′', '17° 30′'],
+        correta: 1,
+        res: '35° ÷ 2 = 17° e resto 1° (= 60′). Somando: 80′ ÷ 2 = 40′. Resultado: 17° 40′.'
+      },
+      {
+        id: 'g19-fe-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 60,
+        q: 'Quanto é <strong>(43° 30′) ÷ 3</strong>?',
+        alts: ['14° 10′', '14° 20′', '15° 30′', '14° 30′'],
+        correta: 3,
+        res: '43° ÷ 3 = 14° e resto 1° (= 60′). Somando: 90′ ÷ 3 = 30′. Resultado: 14° 30′.'
+      },
+      {
+        id: 'g19-fe-09', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 60,
+        q: 'Por que começamos a <strong>simplificação da multiplicação</strong> pelos segundos e a <strong>divisão</strong> pelos graus?',
+        alts: [
+          'Porque na multiplicação o excesso sobe (″→′→°) e na divisão o resto desce (°→′→″).',
+          'Por mera preferência estética.',
+          'Porque graus não podem ser divididos.',
+          'Porque segundos não existem na divisão.'
+        ],
+        correta: 0,
+        res: 'Carregar excesso sobe na base 60; converter resto desce na base 60!'
+      },
+      {
+        id: 'g19-fe-10', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 60,
+        q: 'A bissetriz de um ângulo de <strong>67° 40′</strong> gera dois ângulos iguais de:',
+        alts: ['33° 20′', '34° 50′', '33° 50′', '33° 40′'],
+        correta: 2,
+        res: '67° ÷ 2 = 33° resto 1° (= 60′). (60′ + 40′) ÷ 2 = 100′ ÷ 2 = 50′. Resultado: 33° 50′.'
+      },
+      {
+        id: 'g19-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 90,
+        q: 'Calcule <strong>4 · (12° 18′ 20″)</strong> na forma simplificada.',
+        alts: ['48° 13′ 20″', '49° 13′ 20″', '49° 12′ 20″', '49° 13′ 80″'],
+        correta: 1,
+        res: '48° 72′ 80″ → 80″ = 1′ 20″ → 48° 73′ 20″ → 73′ = 1° 13′ → 49° 13′ 20″.'
+      },
+      {
+        id: 'g19-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 19', tempo: 90,
+        q: 'Calcule <strong>(29° 15′) ÷ 2</strong> com segundos.',
+        alts: ['14° 37′ 15″', '14° 37′ 60″', '14° 36′ 30″', '14° 37′ 30″'],
+        correta: 3,
+        res: '29° ÷ 2 = 14° resto 1° (= 60′). 75′ ÷ 2 = 37′ resto 1′ (= 60″). 60″ ÷ 2 = 30″ ⇒ 14° 37′ 30″.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 12) GEO MÓDULO 22 — Triângulos — introdução (Cap. 6 • OPENER)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-geo-mod-22'] = {
+    titulo: 'Triângulos — introdução',
+    referencia: 'Livro 5 • Entre redes e relações • Geometria • Módulo 22',
+    moduloAnterior: null,
+    fechamento: [
+      {
+        id: 'g22-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 30,
+        q: 'Quantos <strong>lados, vértices e ângulos internos</strong> possui todo triângulo?',
+        alts: ['3 de cada.', '4 lados e 3 vértices.', '3 lados e 4 ângulos.', 'Depende do tipo.'],
+        correta: 0,
+        res: 'O triângulo é o polígono com menor número de lados: 3 lados, 3 vértices e 3 ângulos internos.'
+      },
+      {
+        id: 'g22-fe-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 30,
+        q: 'Um triângulo que possui os <strong>3 lados com medidas diferentes</strong> chama-se:',
+        alts: ['Equilátero.', 'Isósceles.', 'Escaleno.', 'Retângulo.'],
+        correta: 2,
+        res: 'Escaleno: 3 lados distintos. Isósceles: 2 lados congruentes (pelo menos). Equilátero: 3 lados congruentes.'
+      },
+      {
+        id: 'g22-fe-03', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 30,
+        q: 'Qual nome recebe o triângulo que possui os <strong>3 lados congruentes</strong>?',
+        svg: svgTriangulo('Triângulo equilátero com três lados iguais', '150,110 270,110 210,18', '#dcfce7', '#059669', [
+          { x: 210, y: 126, t: 'a = 6 cm', c: '#065f46' },
+          { x: 162, y: 62, t: '6 cm', a: 'end', c: '#065f46' },
+          { x: 258, y: 62, t: '6 cm', a: 'start', c: '#065f46' }
+        ], '<line x1="205" y1="104" x2="215" y2="116" stroke="#065f46" stroke-width="2"/><line x1="173" y1="68" x2="185" y2="62" stroke="#065f46" stroke-width="2"/><line x1="235" y1="62" x2="247" y2="68" stroke="#065f46" stroke-width="2"/>'),
+        alts: ['Escaleno.', 'Equilátero.', 'Isósceles apenas.', 'Obtusângulo.'],
+        correta: 1,
+        res: 'Equilátero significa “lados iguais” (e seus 3 ângulos também medem 60° cada).'
+      },
+      {
+        id: 'g22-fe-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 30,
+        q: 'Quanto aos <strong>ângulos</strong>, um triângulo com <strong>um ângulo de 90°</strong> é classificado como:',
+        alts: ['Acutângulo.', 'Obtusângulo.', 'Equilátero.', 'Retângulo.'],
+        correta: 3,
+        res: 'Triângulo retângulo possui exatamente um ângulo reto (90°).'
+      },
+      {
+        id: 'g22-fe-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 30,
+        q: 'Um triângulo é chamado de <strong>acutângulo</strong> quando:',
+        alts: [
+          'Os 3 ângulos internos são agudos (menores que 90°).',
+          'Possui um ângulo maior que 90°.',
+          'Possui dois ângulos retos.',
+          'Tem 3 lados diferentes.'
+        ],
+        correta: 0,
+        res: 'Acutângulo: todos os três ângulos são menores que 90°.'
+      },
+      {
+        id: 'g22-fe-06', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 30,
+        q: 'Um triângulo tem lados <strong>7 cm, 7 cm e 4 cm</strong>. Qual é sua classificação quanto aos lados e seu perímetro?',
+        alts: [
+          'Escaleno; P = 18 cm.',
+          'Equilátero; P = 21 cm.',
+          'Isósceles; P = 18 cm.',
+          'Isósceles; P = 14 cm.'
+        ],
+        correta: 2,
+        res: 'Dois lados iguais (7 cm) ⇒ isósceles. Perímetro: 7 + 7 + 4 = 18 cm.'
+      },
+      {
+        id: 'g22-fe-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 60,
+        q: 'Um triângulo possui um ângulo interno de <strong>115°</strong>. Ele é classificado como:',
+        alts: ['Acutângulo.', 'Obtusângulo.', 'Retângulo.', 'Equilátero.'],
+        correta: 1,
+        res: 'Como 115° > 90°, trata-se de um ângulo obtuso — logo o triângulo é obtusângulo.'
+      },
+      {
+        id: 'g22-fe-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 60,
+        q: 'Um triângulo <strong>equilátero</strong> tem perímetro <strong>27 cm</strong>. Quanto mede cada lado?',
+        alts: ['6 cm', '7 cm', '8 cm', '9 cm'],
+        correta: 3,
+        res: 'Como os 3 lados são congruentes: 27 ÷ 3 = 9 cm cada.'
+      },
+      {
+        id: 'g22-fe-09', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 60,
+        q: 'Observe o triângulo com ângulos <strong>90°, 45° e 45°</strong>. Sua dupla classificação correta é:',
+        svg: svgTriangulo('Triângulo retângulo isósceles 90, 45, 45 graus', '130,112 270,112 130,26', '#eff6ff', '#1d4ed8', [
+          { x: 152, y: 58, t: '45°', c: '#1d4ed8', sz: 11 },
+          { x: 230, y: 105, t: '45°', c: '#1d4ed8', sz: 11 },
+          { x: 200, y: 127, t: 'L', c: '#0f172a' },
+          { x: 118, y: 72, t: 'L', a: 'end', c: '#0f172a' }
+        ], '<rect x="130" y="98" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="2"/>'),
+        alts: [
+          'Retângulo e isósceles.',
+          'Retângulo e equilátero.',
+          'Obtusângulo e escaleno.',
+          'Acutângulo e isósceles.'
+        ],
+        correta: 0,
+        res: 'Tem um ângulo de 90° (retângulo) e dois ângulos/lados iguais (isósceles).'
+      },
+      {
+        id: 'g22-fe-10', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 60,
+        q: 'Qual combinação de classificação é <strong>IMPOSSÍVEL</strong> em um triângulo plano?',
+        alts: [
+          'Retângulo e escaleno.',
+          'Obtusângulo e isósceles.',
+          'Equilátero e retângulo.',
+          'Acutângulo e escaleno.'
+        ],
+        correta: 2,
+        res: 'Todo triângulo equilátero tem ângulos de 60° (acutângulo) — nunca pode ter um ângulo de 90°.'
+      },
+      {
+        id: 'g22-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 90,
+        q: 'Um triângulo <strong>isósceles</strong> tem base medindo <strong>8 cm</strong> e perímetro <strong>26 cm</strong>. Quanto mede cada um dos dois lados iguais?',
+        alts: ['8 cm', '9 cm', '10 cm', '18 cm'],
+        correta: 1,
+        res: '2L + 8 = 26 ⇒ 2L = 18 ⇒ L = 9 cm cada lado congruente.'
+      },
+      {
+        id: 'g22-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 22', tempo: 90,
+        q: 'Um marceneiro cortou um suporte triangular cujos ângulos internos medem <strong>x</strong>, <strong>x</strong> e <strong>x + 30°</strong>. Qual é a sua classificação quanto aos <strong>ângulos</strong> e aos <strong>lados</strong>?',
+        alts: ['Retângulo e escaleno.', 'Obtusângulo e isósceles.', 'Equilátero e acutângulo.', 'Acutângulo e isósceles.'],
+        correta: 3,
+        res: 'x + x + x + 30° = 180° ⇒ 3x = 150° ⇒ x = 50°. Os ângulos são 50°, 50° e 80° (todos < 90° ⇒ acutângulo; dois iguais ⇒ isósceles).'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 13) GEO MÓDULO 23 — Unidades de medida de tempo (Cap. 6 • non-opener)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-geo-mod-23'] = {
+    titulo: 'Unidades de medida de tempo',
+    referencia: 'Livro 5 • Entre redes e relações • Geometria • Módulo 23',
+    moduloAnterior: 'Triângulos — introdução',
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Geometria Módulo 22',
+      titulo: 'O Essencial: Triângulos — Introdução',
+      mapaSvg: svgMapa(
+        'Mapa mental de Geometria Módulo 22: Triângulos — introdução',
+        'Triângulos',
+        'Lados e Ângulos',
+        [
+          ['1. ELEMENTOS', '3 vértices e 3 lados', '3 ângulos internos'],
+          ['2. PELOS LADOS', 'Equilátero (3 iguais)', 'Isósceles (2) | Escaleno (0)'],
+          ['3. PELOS ÂNGULOS', 'Acutângulo (3 < 90°)', 'Retângulo (90°) | Obtus. (>90°)'],
+          ['4. ATENÇÃO', 'Equilátero = sempre', 'acutângulo (60°, 60°, 60°)']
+        ]
+      ),
+      pontos: [
+        'Quanto aos <strong>lados:</strong> equilátero (3 iguais), isósceles (2 iguais) ou escaleno (todos diferentes).',
+        'Quanto aos <strong>ângulos:</strong> acutângulo (3 < 90°), retângulo (1 = 90°) ou obtusângulo (1 > 90°).',
+        'Um triângulo pode combinar classificações (ex.: <strong>retângulo isósceles</strong>), mas nunca equilátero retângulo.'
+      ]
+    },
+    abertura: [
+      {
+        id: 'g23-ab-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 30,
+        q: 'Um triângulo com lados <strong>5 cm, 5 cm e 5 cm</strong> é chamado de:',
+        alts: ['Equilátero.', 'Isósceles apenas.', 'Escaleno.', 'Obtusângulo.'],
+        correta: 0,
+        res: 'Todos os três lados são congruentes: triângulo equilátero.'
+      },
+      {
+        id: 'g23-ab-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 30,
+        q: 'Qual é o triângulo que possui <strong>um ângulo obtuso</strong> (maior que 90°)?',
+        alts: ['Acutângulo.', 'Retângulo.', 'Obtusângulo.', 'Escaleno.'],
+        correta: 2,
+        res: 'Obtusângulo possui um ângulo maior que 90° e dois agudos.'
+      },
+      {
+        id: 'g23-ab-03', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 30,
+        q: 'Um triângulo com lados <strong>4 cm, 6 cm e 8 cm</strong> é:',
+        alts: ['Equilátero.', 'Escaleno.', 'Isósceles.', 'Retângulo.'],
+        correta: 1,
+        res: 'Três lados diferentes entre si: triângulo escaleno.'
+      },
+      {
+        id: 'g23-ab-04', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 30,
+        q: 'O perímetro de um triângulo equilátero de lado <strong>8 cm</strong> é:',
+        alts: ['16 cm', '20 cm', '32 cm', '24 cm'],
+        correta: 3,
+        res: 'P = 3 × 8 = 24 cm.'
+      },
+      {
+        id: 'g23-ab-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 30,
+        q: 'Quantos ângulos <strong>retos (90°)</strong> pode ter um único triângulo?',
+        alts: ['No máximo 1.', 'Até 2.', 'Sempre 3.', 'Nenhum.'],
+        correta: 0,
+        res: 'A soma dos ângulos é 180°; dois ângulos de 90° já somariam 180°, sobrando 0° para o terceiro.'
+      },
+      {
+        id: 'g23-ab-06', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 60,
+        q: 'Um triângulo isósceles tem lados iguais de <strong>6 cm</strong> e perímetro <strong>17 cm</strong>. A base mede:',
+        alts: ['4 cm', '5 cm', '6 cm', '7 cm'],
+        correta: 1,
+        res: 'Base = 17 − (6 + 6) = 17 − 12 = 5 cm.'
+      },
+      {
+        id: 'g23-ab-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 60,
+        q: 'No triângulo retângulo, os ângulos que não são retos são necessariamente:',
+        alts: ['Obtusos.', 'Retos.', 'Agudos (< 90°).', 'Maiores que 100°.'],
+        correta: 2,
+        res: 'Os outros dois juntos somam 90°, então cada um é obrigatoriamente menor que 90°.'
+      },
+      {
+        id: 'g23-ab-08', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 22', tempo: 60,
+        q: 'Qual ligação o módulo de <strong>unidades de tempo</strong> tem com ângulos?',
+        alts: [
+          'Nenhuma ligação.',
+          'Ambos usam base 100.',
+          'Ambos são medidos em metros.',
+          'Ambos usam a base sexagesimal (base 60): 1 h = 60 min e 1° = 60′.'
+        ],
+        correta: 3,
+        res: 'A estrutura de conversão e reagrupamento da base 60 é exatamente a mesma no relógio e nos ângulos!'
+      }
+    ],
+    fechamento: [
+      {
+        id: 'g23-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 30,
+        q: 'Quantos <strong>segundos</strong> existem em <strong>1 hora</strong>?',
+        svg: svgCard('Relações de tempo (base 60)', 'UNIDADES DE TEMPO', '1 h = 60 min   •   1 min = 60 s', '1 h = 60 × 60 = 3 600 s', '#ecfdf5', '#10b981', '#047857'),
+        alts: ['3 600 s', '600 s', '1 200 s', '360 s'],
+        correta: 0,
+        res: '1 h = 60 min × 60 s = 3 600 segundos.'
+      },
+      {
+        id: 'g23-fe-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 30,
+        q: 'A medida decimal <strong>1,5 hora</strong> equivale a:',
+        alts: ['1 h 50 min', '1 h 05 min', '1 h 30 min', '1 h 45 min'],
+        correta: 2,
+        res: '0,5 hora é metade de 60 minutos = 30 min. Logo 1,5 h = 1 h 30 min (90 min)!'
+      },
+      {
+        id: 'g23-fe-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 30,
+        q: 'Converta <strong>2 h 35 min</strong> para <strong>minutos</strong>.',
+        alts: ['135 min', '155 min', '235 min', '145 min'],
+        correta: 1,
+        res: '2 × 60 + 35 = 120 + 35 = 155 minutos.'
+      },
+      {
+        id: 'g23-fe-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 30,
+        q: 'Por que a afirmação <strong>“1,30 h = 1 h 30 min”</strong> está <strong>incorreta</strong>?',
+        alts: [
+          'Porque 1 h tem apenas 30 min.',
+          'Porque deveríamos somar 100 min.',
+          'Porque a parte decimal não pode ser usada com tempo.',
+          'Porque 0,30 h equivale a 0,30 × 60 = 18 min, e não 30 min.'
+        ],
+        correta: 3,
+        res: 'O relógio funciona na base 60: 0,30 h = 18 min (1 h 18 min). Já 1 h 30 min corresponde a 1,5 h.'
+      },
+      {
+        id: 'g23-fe-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 30,
+        q: 'Para converter <strong>minutos em horas</strong>, devemos:',
+        alts: ['Dividir por 60.', 'Multiplicar por 60.', 'Dividir por 100.', 'Multiplicar por 24.'],
+        correta: 0,
+        res: 'Passando de uma unidade menor (min) para uma maior (h), dividimos por 60.'
+      },
+      {
+        id: 'g23-fe-06', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 30,
+        q: 'Qual fração de hora corresponde a <strong>15 minutos</strong>?',
+        alts: ['1/2 hora', '1/3 hora', '1/4 hora', '1/5 hora'],
+        correta: 2,
+        res: '15 / 60 = 1/4 = 0,25 hora.'
+      },
+      {
+        id: 'g23-fe-07', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 60,
+        q: 'Converta <strong>195 minutos</strong> para horas e minutos.',
+        alts: ['2 h 55 min', '3 h 15 min', '3 h 25 min', '3 h 05 min'],
+        correta: 1,
+        res: '195 ÷ 60 = 3 e resto 15 ⇒ 3 h 15 min.'
+      },
+      {
+        id: 'g23-fe-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 60,
+        q: 'Qual é a soma <strong>2 h 40 min + 1 h 35 min</strong>?',
+        alts: ['3 h 75 min', '4 h 05 min', '4 h 25 min', '4 h 15 min'],
+        correta: 3,
+        res: '3 h 75 min = 3 h + 1 h 15 min = 4 h 15 min.'
+      },
+      {
+        id: 'g23-fe-09', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 60,
+        q: 'Uma aula começou às <strong>08:45</strong> e um evento terminou às <strong>11:20</strong>. Quanto tempo se passou?',
+        svg: svgRelogio('Relógio marcando 08:45', 8, 45, 'Início 08:45 → Término 11:20'),
+        alts: ['2 h 35 min', '3 h 25 min', '2 h 25 min', '2 h 45 min'],
+        correta: 0,
+        res: 'De 08:45 a 10:45 são 2 h; de 10:45 a 11:20 são 35 min. Total: 2 h 35 min.'
+      },
+      {
+        id: 'g23-fe-10', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 60,
+        q: 'Por que <strong>2,25 h</strong> é igual a <strong>2 h 15 min</strong> e não 2 h 25 min?',
+        alts: [
+          'Porque o relógio tem 25 horas.',
+          'Porque cada hora tem 100 minutos.',
+          'Porque 0,25 = 1/4 e um quarto de 60 min é 15 min.',
+          'Porque subtraímos 10 de qualquer número decimal.'
+        ],
+        correta: 2,
+        res: 'A parte decimal multiplica 60 min: 0,25 × 60 = 15 minutos.'
+      },
+      {
+        id: 'g23-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 90,
+        q: 'Um filme de <strong>118 minutos</strong> começou às <strong>14:30</strong>. A que horas terminou?',
+        alts: ['16:18', '16:28', '16:38', '15:88'],
+        correta: 1,
+        res: '118 min = 1 h 58 min. 14:30 + 1 h 58 min = 15:88 = 16:28.'
+      },
+      {
+        id: 'g23-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 23', tempo: 90,
+        q: 'Uma prova de <strong>3 horas</strong> será dividida em <strong>4 partes iguais</strong>. Qual será a duração de cada parte?',
+        alts: ['30 min', '40 min', '50 min', '45 min'],
+        correta: 3,
+        res: '3 h = 180 min. Dividindo por 4: 180 ÷ 4 = 45 minutos (0,75 h) cada parte.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 14) GEO MÓDULO 24 — Ângulos internos e condição de existência (Cap. 6)
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l05-geo-mod-24'] = {
+    titulo: 'Ângulos internos e condição de existência',
+    referencia: 'Livro 5 • Entre redes e relações • Geometria • Módulo 24',
+    moduloAnterior: 'Unidades de medida de tempo',
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Geometria Módulo 23',
+      titulo: 'O Essencial: Unidades de Medida de Tempo',
+      mapaSvg: svgMapa(
+        'Mapa mental de Geometria Módulo 23: Unidades de medida de tempo',
+        'Tempo',
+        'Base sexagesimal (60)',
+        [
+          ['1. CONVERSÕES', '1 h = 60 min', '1 min = 60 s | 1 h = 3 600 s'],
+          ['2. DECIMAL × HORA', 'Multiplique por 60', '1,5 h = 1 h 30 min'],
+          ['3. REAGRUPAMENTO', 'Igual aos ângulos', '75 min → 1 h 15 min'],
+          ['4. INTERVALOS', 'Conte até a hora cheia', 'Some o trecho restante']
+        ]
+      ),
+      pontos: [
+        '<strong>1 h = 60 min</strong>, <strong>1 min = 60 s</strong> e <strong>1 h = 3 600 s</strong> (mesma base 60 dos ângulos).',
+        'Atenção: <strong>1,5 h ≠ 1 h 50 min</strong> — o correto é <strong>1 h 30 min</strong> (0,5 × 60 = 30).',
+        'Para somar ou subtrair intervalos, reagrupe ou empreste sempre de <strong>60 em 60</strong>.'
+      ]
+    },
+    abertura: [
+      {
+        id: 'g24-ab-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 30,
+        q: 'Quantos minutos há em <strong>2 horas</strong>?',
+        alts: ['100 min', '120 min', '60 min', '200 min'],
+        correta: 1,
+        res: '2 × 60 = 120 minutos.'
+      },
+      {
+        id: 'g24-ab-02', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 30,
+        q: 'Quanto vale <strong>0,5 hora</strong> em minutos?',
+        alts: ['30 min', '50 min', '5 min', '45 min'],
+        correta: 0,
+        res: '0,5 × 60 = 30 minutos.'
+      },
+      {
+        id: 'g24-ab-03', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 30,
+        q: 'Simplificando <strong>1 h 80 min</strong>, obtemos:',
+        alts: ['1 h 20 min', '2 h 10 min', '2 h 20 min', '3 h 20 min'],
+        correta: 2,
+        res: '80 min = 1 h 20 min ⇒ 2 h 20 min.'
+      },
+      {
+        id: 'g24-ab-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 30,
+        q: 'Para passar de <strong>segundos</strong> para <strong>minutos</strong>, dividimos por:',
+        alts: ['10', '24', '100', '60'],
+        correta: 3,
+        res: '1 min = 60 s ⇒ dividimos por 60.'
+      },
+      {
+        id: 'g24-ab-05', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 30,
+        q: 'Qual é o valor de <strong>1 h</strong> em segundos?',
+        alts: ['3 600 s', '600 s', '1 800 s', '60 s'],
+        correta: 0,
+        res: '60 × 60 = 3 600 segundos.'
+      },
+      {
+        id: 'g24-ab-06', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 60,
+        q: 'De <strong>13:50</strong> até <strong>15:10</strong> passaram-se:',
+        alts: ['1 h 40 min', '1 h 20 min', '2 h 20 min', '1 h 10 min'],
+        correta: 1,
+        res: '10 min até 14:00 + 1 h 10 min até 15:10 = 1 h 20 min.'
+      },
+      {
+        id: 'g24-ab-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 60,
+        q: 'Qual medida equivale a <strong>3/4 de hora</strong>?',
+        alts: ['30 min', '40 min', '45 min', '50 min'],
+        correta: 2,
+        res: '(3 × 60) ÷ 4 = 180 ÷ 4 = 45 minutos.'
+      },
+      {
+        id: 'g24-ab-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Rev. Geo Mód. 23', tempo: 60,
+        q: 'Quanto é <strong>2 h 15 min − 45 min</strong>?',
+        alts: ['1 h 70 min', '1 h 15 min', '1 h 45 min', '1 h 30 min'],
+        correta: 3,
+        res: '1 h 75 min − 45 min = 1 h 30 min.'
+      }
+    ],
+    fechamento: [
+      {
+        id: 'g24-fe-01', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 30,
+        q: 'Qual é a <strong>soma dos ângulos internos</strong> de qualquer triângulo no plano?',
+        svg: svgTriangulo('Triângulo com ângulos internos alfa, beta e gama', '100,112 320,112 200,22', '#fef3c7', '#d97706', [
+          { x: 138, y: 103, t: '55°', c: '#92400e' },
+          { x: 274, y: 103, t: '75°', c: '#92400e' },
+          { x: 200, y: 50, t: 'x', c: '#b91c1c', sz: 14 }
+        ]),
+        alts: ['180°', '90°', '270°', '360°'],
+        correta: 0,
+        res: 'Em todo triângulo plano, α + β + γ = 180°.'
+      },
+      {
+        id: 'g24-fe-02', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 30,
+        q: 'Em um triângulo, dois ângulos internos medem <strong>55°</strong> e <strong>75°</strong>. Quanto mede o terceiro ângulo <strong>x</strong>?',
+        svg: svgTriangulo('Triângulo com ângulos 55, 75 e x', '100,112 320,112 200,22', '#eff6ff', '#1d4ed8', [
+          { x: 138, y: 103, t: '55°', c: '#1e3a8a' },
+          { x: 274, y: 103, t: '75°', c: '#1e3a8a' },
+          { x: 200, y: 50, t: 'x = ?', c: '#b91c1c', sz: 13 }
+        ]),
+        alts: ['40°', '60°', '50°', '70°'],
+        correta: 2,
+        res: '55° + 75° = 130°. Logo x = 180° − 130° = 50°.'
+      },
+      {
+        id: 'g24-fe-03', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 30,
+        q: 'Para que 3 segmentos formem um triângulo (<strong>condição de existência</strong>), basta verificar se:',
+        alts: [
+          'Os 3 lados são pares.',
+          'O maior lado é estritamente menor que a soma dos outros dois.',
+          'O maior lado é igual à soma dos outros dois.',
+          'O menor lado é maior que 10.'
+        ],
+        correta: 1,
+        res: 'Desigualdade triangular: a < b + c (e na prática basta checar se o MAIOR lado < soma dos outros dois).'
+      },
+      {
+        id: 'g24-fe-04', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 30,
+        q: 'Cada ângulo interno de um triângulo <strong>equilátero</strong> mede:',
+        alts: ['45°', '90°', '30°', '60°'],
+        correta: 3,
+        res: 'Os 3 ângulos são iguais: 180° ÷ 3 = 60°.'
+      },
+      {
+        id: 'g24-fe-05', nivel: 'facil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 30,
+        q: 'Em um <strong>triângulo retângulo</strong>, um dos ângulos agudos mede <strong>32°</strong>. Quanto mede o outro?',
+        alts: ['58°', '68°', '48°', '148°'],
+        correta: 0,
+        res: '180° − 90° − 32° = 58° (os dois ângulos agudos são complementares: somam 90°).'
+      },
+      {
+        id: 'g24-fe-06', nivel: 'facil', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 30,
+        q: 'Qual das triplas de medidas abaixo <strong>PERMITE</strong> construir um triângulo?',
+        alts: ['2 cm, 5 cm, 9 cm', '3 cm, 4 cm, 7 cm', '4 cm, 5 cm, 8 cm', '1 cm, 2 cm, 4 cm'],
+        correta: 2,
+        res: 'Em (4, 5, 8): maior lado 8 < 4 + 5 = 9 ✓. Nas outras: 9 > 7, 7 = 7 e 4 > 3 (não fecham triângulo!).'
+      },
+      {
+        id: 'g24-fe-07', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 60,
+        q: 'O que acontece quando tentamos montar um triângulo com varetas de <strong>3 cm, 4 cm e 7 cm</strong>?',
+        svg: svgCard('Desigualdade triangular limite', 'CASO 3 + 4 = 7', '3 cm + 4 cm = 7 cm', 'Não fecha triângulo — ficam alinhadas!', '#fef2f2', '#dc2626', '#b91c1c'),
+        alts: [
+          'Forma um triângulo retângulo.',
+          'Os segmentos ficam colineares (achatados sobre uma reta), não formando triângulo.',
+          'Forma um triângulo equilátero.',
+          'Forma um triângulo obtusângulo.'
+        ],
+        correta: 1,
+        res: 'Como 7 = 3 + 4 (não é estritamente menor), as varetas deitam exatamente em cima da maior.'
+      },
+      {
+        id: 'g24-fe-08', nivel: 'media', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 60,
+        q: 'Em um triângulo <strong>isósceles</strong>, o ângulo entre os dois lados iguais mede <strong>40°</strong>. Quanto mede cada ângulo da base?',
+        alts: ['40°', '50°', '60°', '70°'],
+        correta: 3,
+        res: 'Restam 180° − 40° = 140° para os dois ângulos congruentes da base: 140° ÷ 2 = 70° cada.'
+      },
+      {
+        id: 'g24-fe-09', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 60,
+        q: 'Um triângulo pode ter ângulos internos de <strong>100°, 60° e 30°</strong>?',
+        alts: [
+          'Não, pois a soma é 190° e todo triângulo plano soma exatamente 180°.',
+          'Sim, pois 100° é obtuso.',
+          'Sim, basta desenhar bem pequeno.',
+          'Não, pois 30° é muito pequeno.'
+        ],
+        correta: 0,
+        res: '100° + 60° + 30° = 190° ≠ 180° — logo é impossível existir esse triângulo plano.'
+      },
+      {
+        id: 'g24-fe-10', nivel: 'media', tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 60,
+        q: 'Se dois lados de um triângulo medem <strong>5 cm e 8 cm</strong>, a medida <strong>c</strong> do terceiro lado deve satisfazer:',
+        alts: [
+          '0 < c < 13',
+          '5 < c < 8',
+          '3 < c < 13',
+          'c = 13'
+        ],
+        correta: 2,
+        res: 'O terceiro lado fica entre a diferença (8 − 5 = 3) e a soma (8 + 5 = 13): 3 < c < 13.'
+      },
+      {
+        id: 'g24-fe-11', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 90,
+        q: 'Dois lados de um triângulo medem <strong>5 cm e 8 cm</strong>. Qual é o <strong>maior valor inteiro</strong> possível para o terceiro lado?',
+        alts: ['13 cm', '12 cm', '11 cm', '14 cm'],
+        correta: 1,
+        res: 'Como 3 < c < 13, o maior inteiro estritamente menor que 13 é c = 12 cm.'
+      },
+      {
+        id: 'g24-fe-12', nivel: 'dificil', tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf', origemLabel: 'Provisória • Geo Mód. 24', tempo: 90,
+        q: 'Os ângulos internos de um triângulo medem <strong>x</strong>, <strong>2x</strong> e <strong>3x</strong>. Quais são essas medidas e como ele se classifica?',
+        alts: [
+          '20°, 40° e 60° (acutângulo).',
+          '30°, 60° e 90° (equilátero).',
+          '40°, 60° e 80° (acutângulo).',
+          '30°, 60° e 90° (retângulo escaleno).'
+        ],
+        correta: 3,
+        res: 'x + 2x + 3x = 180° ⇒ 6x = 180° ⇒ x = 30°. Ângulos: 30°, 60° e 90° (retângulo e escaleno).'
+      }
+    ]
+  };
+})();

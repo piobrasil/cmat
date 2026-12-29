@@ -310,10 +310,10 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         alts: [
           'O valor do número fica dez vezes maior a cada zero.',
           'O valor do número fica dez vezes menor a cada zero.',
-          'O valor do número permanece exatamente igual.',
-          'O número passa a ser negativo.'
+          'O número passa a ser negativo.',
+          'O valor do número permanece exatamente igual.'
         ],
-        correta: 2,
+        correta: 3,
         res: 'Zeros à direita da parte decimal não alteram o valor numérico e ajudam a igualar as casas antes da soma.'
       },
       {
@@ -536,8 +536,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         origemLabel: 'Provisória • Rev. Mód. 46–47',
         tempo: 30,
         q: 'Qual estimativa está mais próxima de <strong>4,9 + 2,05</strong>?',
-        alts: ['5', '6', '7', '9'],
-        correta: 2,
+        alts: ['5', '6', '9', '7'],
+        correta: 3,
         res: '4,9 ≈ 5 e 2,05 ≈ 2, então a soma fica próxima de 5 + 2 = 7 (valor exato: 6,95).'
       },
       {
@@ -661,10 +661,10 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         alts: [
           'Esqueceu de subtrair os inteiros.',
           'Alinhou os números pela esquerda em vez da vírgula.',
-          'Apenas desceu o 0,35 sem completar 8,00 e reagrupar.',
-          'Somou em vez de subtrair.'
+          'Somou em vez de subtrair.',
+          'Apenas desceu o 0,35 sem completar 8,00 e reagrupar.'
         ],
-        correta: 2,
+        correta: 3,
         res: 'O aluno subtraiu 8 − 2 = 6 e simplesmente copiou ,35. O correto é 8,00 − 2,35 = 5,65.'
       },
       {
@@ -982,10 +982,10 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         alts: [
           'Há R$ 13,70 disponíveis para saque.',
           'Não houve movimentação no mês.',
-          'Faltaram R$ 13,70 para cobrir os débitos (saldo devedor).',
-          'O banco depositou R$ 13,70 de bônus.'
+          'O banco depositou R$ 13,70 de bônus.',
+          'Faltaram R$ 13,70 para cobrir os débitos (saldo devedor).'
         ],
-        correta: 2,
+        correta: 3,
         res: 'Saldo negativo indica que as saídas superaram o saldo inicial mais os depósitos em R$ 13,70.'
       },
       {
@@ -1278,8 +1278,8 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
         origemLabel: 'Provisória • Mód. 51–52',
         tempo: 30,
         q: 'Ao multiplicar um número positivo por <strong>10, 100 ou 1 000</strong>, para que lado a vírgula se desloca?',
-        alts: ['Para a esquerda.', 'Para a direita.', 'Não se desloca.', 'Alterna conforme o número for par ou ímpar.'],
-        correta: 1,
+        alts: ['Para a esquerda.', 'Alterna conforme o número for par ou ímpar.', 'Não se desloca.', 'Para a direita.'],
+        correta: 3,
         res: 'Multiplicar por potências de 10 aumenta o número, deslocando a vírgula para a direita (1, 2 ou 3 casas).'
       },
       {
@@ -3348,3 +3348,1098 @@ window.CMAT_ARENA_BANCO = window.CMAT_ARENA_BANCO || {};
       }
     ]
   };
+
+  // =========================================================================
+  // 12) GEOMETRIA MÓDULO 10 — CAP 3 (OPENER) — Ângulo: conceito e medida
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l03-geo-mod-10'] = {
+    titulo: 'Ângulo: conceito e medida',
+    referencia: 'Livro 3 • Mundos conectados • Geometria • Módulo 10',
+    moduloAnterior: '',
+
+    fechamento: [
+      {
+        id: 'fe-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 30,
+        q: 'Um <strong>ângulo</strong> é formado por duas semirretas que possuem a mesma origem. Como chamamos esse ponto de origem?',
+        alts: ['Vértice', 'Bissetriz', 'Corda', 'Transferidor'],
+        correta: 0,
+        res: 'O ponto O comum às duas semirretas é o vértice do ângulo; as semirretas são os lados.'
+      },
+      {
+        id: 'fe-02',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 30,
+        q: 'Se desenharmos os <strong>lados de um ângulo mais longos</strong> (mantendo a mesma abertura), o que acontece com a medida em graus?',
+        alts: [
+          'A medida aumenta proporcionalmente.',
+          'A medida permanece exatamente a mesma.',
+          'A medida diminui pela metade.',
+          'O ângulo vira reto.'
+        ],
+        correta: 1,
+        res: 'A medida de um ângulo depende apenas da abertura entre as semirretas, nunca do comprimento desenhado para os lados.'
+      },
+      {
+        id: 'fe-03',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 30,
+        q: 'Qual alternativa apresenta corretamente a medida de <strong>1 volta completa</strong>, <strong>meia volta (raso)</strong> e <strong>1/4 de volta (reto)</strong>?',
+        alts: [
+          '180°, 90° e 45°',
+          '360°, 90° e 45°',
+          '360°, 180° e 90°',
+          '100°, 50° e 25°'
+        ],
+        correta: 2,
+        res: 'Uma volta completa mede 360°, meia volta (ângulo raso) mede 180° e um quarto de volta (ângulo reto) mede 90°.'
+      },
+      {
+        id: 'fe-04',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 30,
+        q: 'Observe o símbolo de pequeno quadrado com ponto interno no vértice. Ele identifica um ângulo:',
+        svg: svgAngulo('Ângulo reto de 90 graus com símbolo de quadrado e ponto interno', 90, '90°', { reto: true }),
+        alts: ['Agudo (menor que 90°)', 'Obtuso (entre 90° e 180°)', 'Raso (180°)', 'Reto (exatamente 90°)'],
+        correta: 3,
+        res: 'O quadradinho com ponto interno no vértice é a notação padrão do ângulo reto (90°).'
+      },
+      {
+        id: 'fe-05',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 30,
+        q: 'Como se classifica um ângulo cuja medida é <strong>68°</strong>?',
+        svg: svgAngulo('Ângulo agudo de 68 graus', 68, '68°', {}),
+        alts: ['Agudo', 'Reto', 'Obtuso', 'Raso'],
+        correta: 0,
+        res: 'Como 0° < 68° < 90°, trata-se de um ângulo agudo.'
+      },
+      {
+        id: 'fe-06',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 30,
+        q: 'Qual instrumento usamos tradicionalmente para <strong>medir</strong> a abertura de um ângulo em graus?',
+        alts: ['Compasso', 'Transferidor', 'Esquadro sem escala', 'Bússola'],
+        correta: 1,
+        res: 'O transferidor é o instrumento graduado em graus (°) usado para medir e construir ângulos.'
+      },
+      {
+        id: 'fe-07',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 60,
+        q: 'Observe o relógio às <strong>4 horas em ponto</strong>. Qual é o menor ângulo formado pelos ponteiros e como ele se classifica?',
+        svg: svgRelogio('Relógio analógico marcando 4 horas em ponto', 4, 'Menor ângulo = ?'),
+        alts: [
+          '90° — ângulo reto',
+          '150° — ângulo obtuso',
+          '120° — ângulo obtuso',
+          '60° — ângulo agudo'
+        ],
+        correta: 2,
+        res: 'Cada hora equivale a 360° ÷ 12 = 30°. Entre 12 e 4 há 4 espaços: 4 × 30° = 120° (obtuso).'
+      },
+      {
+        id: 'fe-08',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 60,
+        q: 'Qual é o menor ângulo entre os ponteiros de um relógio às <strong>2 horas em ponto</strong>?',
+        alts: ['30°', '45°', '90°', '60°'],
+        correta: 3,
+        res: '2 espaços × 30° por hora = 60° (ângulo agudo).'
+      },
+      {
+        id: 'fe-09',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 60,
+        q: 'Um ângulo <strong>obtuso</strong> satisfaz qual condição?',
+        alts: ['90° < α < 180°', '0° < α < 90°', 'α = 90°', 'α = 180°'],
+        correta: 0,
+        res: 'O ângulo obtuso é maior que o reto (90°) e menor que o raso (180°).'
+      },
+      {
+        id: 'fe-10',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 60,
+        q: 'Ao posicionar o <strong>transferidor</strong> para medir um ângulo AÔB, qual ponto deve coincidir exatamente com o centro do transferidor?',
+        alts: [
+          'O ponto A de uma semirreta.',
+          'O vértice O do ângulo.',
+          'A marca de 90°.',
+          'Qualquer ponto fora do ângulo.'
+        ],
+        correta: 1,
+        res: 'O centro do transferidor coincide com o vértice O, e a linha base (0°/180°) coincide com um dos lados.'
+      },
+      {
+        id: 'fe-11',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 90,
+        q: 'Às <strong>5 horas em ponto</strong>, qual é a medida do <strong>menor</strong> e do <strong>maior</strong> ângulo entre os ponteiros do relógio?',
+        alts: [
+          '120° e 240°',
+          '150° e 180°',
+          '150° e 210°',
+          '135° e 225°'
+        ],
+        correta: 2,
+        res: 'Menor: 5 × 30° = 150°. Maior: 360° − 150° = 210°.'
+      },
+      {
+        id: 'fe-12',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 10',
+        tempo: 90,
+        q: 'Um giro corresponde a <strong>3/4 de volta completa</strong>. Quantos graus mede esse giro e quanto falta para completar 1 volta?',
+        alts: [
+          '240°; faltam 120°.',
+          '180°; faltam 180°.',
+          '270°; faltam 60°.',
+          '270°; faltam 90°.'
+        ],
+        correta: 3,
+        res: '3/4 de 360° = 270°. Falta 1/4 de volta = 360° − 270° = 90°.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 13) GEOMETRIA MÓDULO 11 — CAP 3 — Bissetriz de um ângulo
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l03-geo-mod-11'] = {
+    titulo: 'Bissetriz de um ângulo',
+    referencia: 'Livro 3 • Mundos conectados • Geometria • Módulo 11',
+    moduloAnterior: 'Módulo 10',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulo 10',
+      titulo: 'O Essencial: Ângulo — Conceito e Medida',
+      mapaSvg: svgMapa(
+        'Mapa mental do Módulo 10: Ângulo — conceito e medida',
+        'Ângulo:', 'Conceito',
+        'Elementos', 'Vértice O e 2 semirretas',
+        'Voltas Notáveis', '360° • 180° • 90°',
+        'Classificação', 'Agudo, Reto, Obtuso, Raso',
+        'Transferidor', 'Mede só a abertura'
+      ),
+      pontos: [
+        '<strong>A abertura manda</strong>: o comprimento desenhado dos lados NÃO altera a medida em graus.',
+        '<strong>Classificação</strong>: agudo (0° &lt; α &lt; 90°), reto (90°), obtuso (90° &lt; α &lt; 180°), raso (180°).',
+        '<strong>Relógio</strong>: cada hora equivale a 360° ÷ 12 = 30° entre os números consecutivos.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'ab-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 30,
+        q: 'Qual é a medida de um <strong>ângulo raso</strong> (meia volta)?',
+        alts: ['180°', '90°', '360°', '45°'],
+        correta: 0,
+        res: 'Meia volta completa corresponde a 360° ÷ 2 = 180°.'
+      },
+      {
+        id: 'ab-02',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 30,
+        q: 'Um ângulo de <strong>115°</strong> é classificado como:',
+        alts: ['Agudo', 'Obtuso', 'Reto', 'Raso'],
+        correta: 1,
+        res: 'Como 90° < 115° < 180°, ele é obtuso.'
+      },
+      {
+        id: 'ab-03',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 30,
+        q: 'Qual é a metade de um ângulo reto (<strong>90° ÷ 2</strong>)?',
+        alts: ['30°', '60°', '45°', '50°'],
+        correta: 2,
+        res: '90° ÷ 2 = 45° (ângulo agudo).'
+      },
+      {
+        id: 'ab-04',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 30,
+        q: 'Qual afirmação sobre a medida de um ângulo é verdadeira?',
+        alts: [
+          'Lados mais compridos significam maior abertura.',
+          'O vértice não participa da medida.',
+          'Um ângulo de 0° é chamado de reto.',
+          'A medida depende somente da abertura entre as semirretas.'
+        ],
+        correta: 3,
+        res: 'O tamanho do desenho dos lados não altera os graus.'
+      },
+      {
+        id: 'ab-05',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 30,
+        q: 'Às <strong>3 horas em ponto</strong>, o menor ângulo entre os ponteiros do relógio mede:',
+        alts: ['90°', '60°', '120°', '30°'],
+        correta: 0,
+        res: '3 espaços × 30° = 90° (reto).'
+      },
+      {
+        id: 'ab-06',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 60,
+        q: 'Dividir um ângulo de <strong>130°</strong> em <strong>duas partes iguais</strong> gera dois ângulos:',
+        alts: ['Obtusos de 65°.', 'Agudos de 65°.', 'Retos de 65°.', 'Agudos de 75°.'],
+        correta: 1,
+        res: '130° ÷ 2 = 65°, que é menor que 90° (agudo).'
+      },
+      {
+        id: 'ab-07',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 60,
+        q: 'Quando dividimos um <strong>ângulo raso</strong> exatamente ao meio, obtemos:',
+        alts: ['Dois ângulos agudos.', 'Dois ângulos obtusos.', 'Dois ângulos retos de 90°.', 'Um ângulo de 360°.'],
+        correta: 2,
+        res: '180° ÷ 2 = 90° (dois ângulos retos).'
+      },
+      {
+        id: 'ab-08',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 10',
+        tempo: 60,
+        q: 'No relógio, quantos graus percorre o ponteiro das horas das <strong>12h às 4h</strong>?',
+        alts: ['90°', '100°', '150°', '120°'],
+        correta: 3,
+        res: '4 horas × 30° = 120°.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'fe-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 30,
+        q: 'O que é a <strong>bissetriz</strong> de um ângulo AÔB?',
+        svg: svgAngulo('Ângulo AÔB de 80° com semirreta bissetriz OP tracejada em verde', 80, '80°', { bissetriz: true, bissetrizLabel: 'P', notaT: 'BISSETRIZ OP', nota: '40° | 40°' }),
+        alts: [
+          'Uma reta que não passa pelo vértice.',
+          'A semirreta interna de origem O que divide o ângulo em duas partes congruentes.',
+          'O ponto médio de um dos lados do ângulo.',
+          'Um arco de compasso de raio fixo.'
+        ],
+        correta: 1,
+        res: 'A bissetriz parte do vértice O e divide AÔB ao meio: m(AÔP) = m(PÔB) = m(AÔB) ÷ 2.'
+      },
+      {
+        id: 'fe-02',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 30,
+        q: 'Todo ponto pertencente à <strong>bissetriz</strong> de um ângulo possui qual propriedade geométrica especial?',
+        alts: [
+          'Está sempre mais perto do vértice O.',
+          'Pertence aos dois lados ao mesmo tempo.',
+          'Está à mesma distância dos dois lados do ângulo.',
+          'Forma apenas ângulos obtusos.'
+        ],
+        correta: 2,
+        res: 'A bissetriz é o lugar geométrico dos pontos equidistantes dos dois lados do ângulo.'
+      },
+      {
+        id: 'fe-03',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 30,
+        q: 'Se OP é bissetriz de AÔB e <strong>m(AÔB) = 68°</strong>, quanto mede <strong>m(AÔP)</strong>?',
+        alts: ['34°', '136°', '68°', '28°'],
+        correta: 0,
+        res: '68° ÷ 2 = 34°.'
+      },
+      {
+        id: 'fe-04',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 30,
+        q: 'Se OP é bissetriz de AÔB e <strong>m(PÔB) = 52°</strong>, qual é a medida total de <strong>AÔB</strong>?',
+        alts: ['26°', '52°', '94°', '104°'],
+        correta: 3,
+        res: 'Cada metade mede 52°, logo m(AÔB) = 2 × 52° = 104°.'
+      },
+      {
+        id: 'fe-05',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 30,
+        q: 'Quais instrumentos bastam para construir a <strong>bissetriz exata</strong> de qualquer ângulo sem medir graus?',
+        alts: ['Régua (sem escala) e compasso.', 'Apenas transferidor.', 'Apenas calculadora.', 'Apenas régua graduada.'],
+        correta: 0,
+        res: 'A construção clássica usa apenas compasso e régua sem escala em 3 passos!'
+      },
+      {
+        id: 'fe-06',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 30,
+        q: 'Na construção da bissetriz com compasso, após achar os pontos <strong>M</strong> e <strong>N</strong> nos lados com um arco centrado em O, qual é o próximo passo?',
+        alts: [
+          'Apagar o vértice O.',
+          'Traçar dois arcos de mesma abertura centrados em M e N para encontrar o ponto P.',
+          'Medir M e N com transferidor.',
+          'Ligar M diretamente a N e encerrar.'
+        ],
+        correta: 1,
+        res: 'Os arcos centrados em M e N com mesma abertura cruzam-se em P; a semirreta OP é a bissetriz.'
+      },
+      {
+        id: 'fe-07',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 60,
+        q: 'A semirreta OP é bissetriz de AÔB. Se <strong>m(AÔP) = 3x − 8°</strong> e <strong>m(PÔB) = x + 24°</strong>, qual é o valor de <strong>x</strong> e de <strong>m(AÔB)</strong>?',
+        svg: svgAngulo('Bissetriz OP com metades 3x−8° e x+24°', 80, '80°?', { bissetriz: true, bissetrizLabel: 'P', notaT: 'IGUALE AS METADES', nota: '3x−8° = x+24°' }),
+        alts: [
+          'x = 16° e m(AÔB) = 40°',
+          'x = 8° e m(AÔB) = 64°',
+          'x = 16° e m(AÔB) = 80°',
+          'x = 32° e m(AÔB) = 112°'
+        ],
+        correta: 2,
+        res: '3x − 8° = x + 24° ⇒ 2x = 32° ⇒ x = 16°. Cada metade mede 40°, logo m(AÔB) = 80°.'
+      },
+      {
+        id: 'fe-08',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 60,
+        q: 'A bissetriz de um <strong>ângulo obtuso</strong> (entre 90° e 180°) sempre o divide em dois ângulos:',
+        alts: ['Retos', 'Obtusos', 'Rasos', 'Agudos'],
+        correta: 3,
+        res: 'Metade de qualquer número entre 90° e 180° fica entre 45° e 90°, portanto sempre agudo.'
+      },
+      {
+        id: 'fe-09',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 60,
+        q: 'Se <strong>OP</strong> é bissetriz de um ângulo reto e <strong>OQ</strong> é bissetriz de AÔP, quanto mede <strong>m(AÔQ)</strong>?',
+        alts: ['22,5°', '45°', '15°', '30°'],
+        correta: 0,
+        res: '90° ÷ 2 = 45°; dividindo novamente ao meio: 45° ÷ 2 = 22,5°.'
+      },
+      {
+        id: 'fe-10',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 60,
+        q: 'Se <strong>m(AÔP) = 35°</strong> e <strong>m(PÔB) = 40°</strong>, podemos afirmar que OP é bissetriz de AÔB?',
+        alts: [
+          'Sim, pois 35° + 40° = 75°.',
+          'Não, pois as duas partes não têm a mesma medida.',
+          'Sim, pois ambos são ângulos agudos.',
+          'Depende do comprimento de OP.'
+        ],
+        correta: 1,
+        res: 'A bissetriz exige partes congruentes (iguais); 35° ≠ 40°.'
+      },
+      {
+        id: 'fe-11',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 90,
+        q: 'Sendo OP bissetriz de AÔB, temos <strong>m(AÔP) = 4x − 15°</strong> e <strong>m(PÔB) = 2x + 21°</strong>. Qual é a medida de <strong>m(AÔB)</strong>?',
+        alts: ['57°', '94°', '114°', '120°'],
+        correta: 2,
+        res: '4x − 15° = 2x + 21° ⇒ 2x = 36° ⇒ x = 18°. Cada metade = 57°; total m(AÔB) = 114°.'
+      },
+      {
+        id: 'fe-12',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 11',
+        tempo: 90,
+        q: 'As bissetrizes de dois ângulos adjacentes que somam <strong>180°</strong> formam entre si um ângulo de:',
+        alts: ['45°', '60°', '120°', '90°'],
+        correta: 3,
+        res: 'α/2 + β/2 = (α + β)/2 = 180°/2 = 90° (sempre um ângulo reto!).'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 14) GEOMETRIA MÓDULO 12 — CAP 3 — Ângulos congruentes com compasso
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l03-geo-mod-12'] = {
+    titulo: 'Ângulos congruentes com compasso',
+    referencia: 'Livro 3 • Mundos conectados • Geometria • Módulo 12',
+    moduloAnterior: 'Módulo 11',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulo 11',
+      titulo: 'O Essencial: Bissetriz de um Ângulo',
+      mapaSvg: svgMapa(
+        'Mapa mental do Módulo 11: Bissetriz de um ângulo',
+        'Bissetriz', 'de Ângulo',
+        'Definição', 'Divide em 2 partes iguais',
+        'Fórmula', 'm(AÔP) = m(AÔB) ÷ 2',
+        'Régua e Compasso', 'Arco O, depois arcos M e N',
+        'Equações', 'Iguale as duas metades'
+      ),
+      pontos: [
+        '<strong>Bissetriz</strong> é a semirreta interna que parte do vértice e divide o ângulo em duas metades congruentes.',
+        '<strong>Equidistância</strong>: todo ponto da bissetriz está à mesma distância dos dois lados do ângulo.',
+        '<strong>Com equações</strong>: igualamos as expressões das duas metades para descobrir o valor de x.'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'ab-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 30,
+        q: 'A bissetriz divide um ângulo em duas partes:',
+        alts: ['Congruentes (de mesma medida).', 'Sempre retas (90°).', 'Sempre obtusas.', 'Uma o dobro da outra.'],
+        correta: 0,
+        res: 'Por definição, a bissetriz parte o ângulo exatamente ao meio.'
+      },
+      {
+        id: 'ab-02',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 30,
+        q: 'Se <strong>m(AÔB) = 120°</strong> e OP é sua bissetriz, quanto mede <strong>m(AÔP)</strong>?',
+        alts: ['40°', '60°', '30°', '240°'],
+        correta: 1,
+        res: '120° ÷ 2 = 60°.'
+      },
+      {
+        id: 'ab-03',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 30,
+        q: 'Qual instrumento é essencial para construir a bissetriz exata sem usar transferidor?',
+        alts: ['Esquadro de 30°', 'Apenas lápis', 'Compasso', 'Balança'],
+        correta: 2,
+        res: 'O compasso permite traçar arcos de mesma abertura a partir do vértice e dos pontos M e N.'
+      },
+      {
+        id: 'ab-04',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 30,
+        q: 'Se cada metade formada pela bissetriz mede <strong>27°</strong>, quanto mede o ângulo inteiro?',
+        alts: ['13,5°', '45°', '90°', '54°'],
+        correta: 3,
+        res: '2 × 27° = 54°.'
+      },
+      {
+        id: 'ab-05',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 30,
+        q: 'O que significa o símbolo geométrico <strong>≅</strong>?',
+        alts: ['Congruente (mesma medida)', 'Perpendicular', 'Paralelo', 'Maior que'],
+        correta: 0,
+        res: 'Dois ângulos congruentes (AÔB ≅ CÔ\'D) têm exatamente a mesma abertura em graus.'
+      },
+      {
+        id: 'ab-06',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 60,
+        q: 'Se OP é bissetriz de AÔB com <strong>m(AÔP) = 2x</strong> e <strong>m(PÔB) = 40°</strong>, qual equação determina <strong>x</strong>?',
+        alts: ['2x + 40° = 90°', '2x = 40°', '2x = 80°', 'x = 80°'],
+        correta: 1,
+        res: 'Igualamos as duas metades: 2x = 40° ⇒ x = 20°.'
+      },
+      {
+        id: 'ab-07',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 60,
+        q: 'Um ponto P pertence à bissetriz de um ângulo. A distância de P até um lado é <strong>5 cm</strong>. Qual é a distância até o outro lado?',
+        alts: ['10 cm', '2,5 cm', '5 cm', 'Não é possível saber.'],
+        correta: 2,
+        res: 'Todo ponto da bissetriz é equidistante dos lados do ângulo: também 5 cm.'
+      },
+      {
+        id: 'ab-08',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 11',
+        tempo: 60,
+        q: 'Se <strong>3x = x + 30°</strong> representa as duas metades de uma bissetriz, quanto mede o ângulo total?',
+        alts: ['15°', '45°', '60°', '90°'],
+        correta: 3,
+        res: '2x = 30° ⇒ x = 15°. Cada metade = 45°; total = 45° + 45° = 90°.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'fe-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 30,
+        q: 'Quando dois ângulos <strong>AÔB</strong> e <strong>CÔ\'D</strong> são chamados de <strong>congruentes (≅)</strong>?',
+        alts: [
+          'Quando têm exatamente a mesma medida em graus.',
+          'Quando seus lados têm o mesmo comprimento em centímetros.',
+          'Quando somam 180°.',
+          'Quando compartilham o mesmo vértice.'
+        ],
+        correta: 0,
+        res: 'AÔB ≅ CÔ\'D ⇔ m(AÔB) = m(CÔ\'D). Congruência é a igualdade de medidas geométricas.'
+      },
+      {
+        id: 'fe-02',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 30,
+        q: 'No <strong>transporte de ângulo com compasso</strong>, depois de traçar o mesmo arco de raio <strong>r</strong> no original e no destino, o que transportamos em seguida?',
+        svg: svgCompasso('Transporte de ângulo congruente com compasso usando raio r e corda MN', 'TRANSPORTE COM COMPASSO', 'Raio igual (r) + Corda igual (MN) ⇒ Ângulo congruente!'),
+        alts: [
+          'O comprimento do lado OA.',
+          'A abertura (corda) MN entre os cruzamentos do arco com os lados.',
+          'A distância entre O e O\'.',
+          'A medida em graus com a régua.'
+        ],
+        correta: 1,
+        res: 'Com o raio r igual e a corda MN igual, o cruzamento N\' garante a mesma abertura angular.'
+      },
+      {
+        id: 'fe-03',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 30,
+        q: 'Qual caso de <strong>congruência de triângulos</strong> justifica por que o transporte com compasso copia o ângulo com exatidão?',
+        alts: ['Caso ALA', 'Caso LAL', 'Caso LLL (três lados correspondentes iguais)', 'Caso AA'],
+        correta: 2,
+        res: 'Os triângulos OMN e O\'M\'N\' têm os três lados iguais (r, r e corda MN), logo são congruentes pelo caso LLL.'
+      },
+      {
+        id: 'fe-04',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 30,
+        q: 'Construímos um ângulo congruente a <strong>35°</strong> e, adjacente a ele, outro congruente a <strong>55°</strong>. Qual ângulo total obtemos?',
+        alts: ['80° (agudo)', '100° (obtuso)', '180° (raso)', '90° (reto)'],
+        correta: 3,
+        res: '35° + 55° = 90° (ângulo reto). Por isso dizemos que 35° e 55° são complementares.'
+      },
+      {
+        id: 'fe-05',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 30,
+        q: 'Dois ângulos cuja soma é exatamente <strong>90°</strong> são chamados de:',
+        alts: ['Complementares', 'Suplementares', 'Opostos pelo vértice', 'Congruentes'],
+        correta: 0,
+        res: 'Complementares somam 90°; suplementares somam 180°.'
+      },
+      {
+        id: 'fe-06',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 30,
+        q: 'Para transportar um ângulo com régua e compasso, é necessário que a régua possua <strong>escala em centímetros</strong>?',
+        alts: [
+          'Sim, sem centímetros é impossível.',
+          'Não — basta régua sem escala para traçar semirretas.',
+          'Sim, mas só para ângulos obtusos.',
+          'Não, porque não usamos régua nessa construção.'
+        ],
+        correta: 1,
+        res: 'Na geometria clássica, a régua sem escala serve apenas para traçar retas; o compasso copia as medidas.'
+      },
+      {
+        id: 'fe-07',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 60,
+        q: 'Se dois ângulos congruentes medem <strong>2x + 10°</strong> e <strong>x + 35°</strong>, qual é a medida de cada ângulo?',
+        alts: ['25°', '50°', '60°', '70°'],
+        correta: 2,
+        res: '2x + 10° = x + 35° ⇒ x = 25°. Substituindo: 25° + 35° = 60° (e 2·25° + 10° = 60°).'
+      },
+      {
+        id: 'fe-08',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 60,
+        q: 'Se um estudante usar <strong>raios diferentes</strong> no arco original e no arco destino ao tentar copiar um ângulo:',
+        alts: [
+          'O ângulo copiado continua igual.',
+          'A cópia fica automaticamente dobrada.',
+          'O ângulo copiado vira raso.',
+          'A corda MN não corresponderá mais à mesma abertura angular (erro na cópia).'
+        ],
+        correta: 3,
+        res: 'A garantia LLL exige que os dois lados do triângulo isósceles tenham exatamente o mesmo raio r.'
+      },
+      {
+        id: 'fe-09',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 60,
+        q: 'Transportando um ângulo de <strong>42°</strong> <strong>três vezes</strong> de forma adjacente, qual ângulo total formamos?',
+        alts: ['126° (obtuso)', '84° (agudo)', '136° (obtuso)', '180° (raso)'],
+        correta: 0,
+        res: '3 × 42° = 126°, que é obtuso (entre 90° e 180°).'
+      },
+      {
+        id: 'fe-10',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 60,
+        q: 'Qual é o <strong>complemento</strong> de um ângulo de <strong>28°</strong>?',
+        alts: ['152°', '62°', '72°', '52°'],
+        correta: 1,
+        res: 'Complemento = 90° − 28° = 62°.'
+      },
+      {
+        id: 'fe-11',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 90,
+        q: 'Transportamos um ângulo <strong>α = 75°</strong> e, depois, construímos sua <strong>diferença</strong> com um ângulo <strong>β = 30°</strong>. Que ângulo resulta?',
+        alts: ['105° (obtuso)', '35° (agudo)', '45° (agudo)', '60° (agudo)'],
+        correta: 2,
+        res: 'Diferença angular: 75° − 30° = 45° (agudo).'
+      },
+      {
+        id: 'fe-12',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 12',
+        tempo: 90,
+        q: 'Um ângulo de <strong>180°</strong> foi formado copiando-se <strong>5 vezes</strong> o mesmo ângulo <strong>θ</strong> de forma adjacente. Quanto mede <strong>θ</strong>?',
+        alts: ['30°', '45°', '40°', '36°'],
+        correta: 3,
+        res: '5 · θ = 180° ⇒ θ = 180° ÷ 5 = 36°.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 15) GEOMETRIA MÓDULO 13 — CAP 3 — Ângulos adjacentes, consecutivos e OPV
+  // =========================================================================
+  window.CMAT_ARENA_BANCO['7ef-l03-geo-mod-13'] = {
+    titulo: 'Ângulos adjacentes, consecutivos e OPV',
+    referencia: 'Livro 3 • Mundos conectados • Geometria • Módulo 13',
+    moduloAnterior: 'Módulo 12',
+
+    revisaoSlide: {
+      kicker: 'REVISÃO • Aula Passada • Módulo 12',
+      titulo: 'O Essencial: Ângulos Congruentes com Compasso',
+      mapaSvg: svgMapa(
+        'Mapa mental do Módulo 12: Ângulos congruentes com compasso',
+        'Ângulos', 'Congruentes',
+        'Congruência (≅)', 'Mesma medida em graus',
+        'Passo 1: Arco r', 'Igual no original e destino',
+        'Passo 2: Corda MN', 'Copia a abertura exata',
+        'Justificativa', 'Triângulos iguais (LLL)'
+      ),
+      pontos: [
+        '<strong>Ângulos congruentes (≅)</strong> possuem exatamente a mesma medida em graus.',
+        '<strong>Transporte com compasso</strong>: mantenha o mesmo raio <strong>r</strong> e copie a corda <strong>MN</strong> (caso LLL).',
+        '<strong>Complementares</strong>: dois ângulos cuja soma resulta em <strong>90°</strong> (ex.: 35° + 55°).'
+      ]
+    },
+
+    abertura: [
+      {
+        id: 'ab-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 30,
+        q: 'Dois ângulos são <strong>congruentes</strong> quando:',
+        alts: [
+          'Têm a mesma medida em graus.',
+          'Somam 90°.',
+          'Somam 180°.',
+          'Têm lados paralelos apenas.'
+        ],
+        correta: 0,
+        res: 'A congruência geométrica corresponde à igualdade das medidas angulares.'
+      },
+      {
+        id: 'ab-02',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 30,
+        q: 'Qual é a medida de dois ângulos que são <strong>complementares</strong> e somados?',
+        alts: ['180°', '90°', '360°', '45°'],
+        correta: 1,
+        res: 'Por definição, ângulos complementares somam 90°.'
+      },
+      {
+        id: 'ab-03',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 30,
+        q: 'Qual é o <strong>complemento</strong> de um ângulo de <strong>35°</strong>?',
+        alts: ['45°', '145°', '55°', '65°'],
+        correta: 2,
+        res: '90° − 35° = 55°.'
+      },
+      {
+        id: 'ab-04',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 30,
+        q: 'No transporte de ângulo com compasso, após manter o mesmo raio <strong>r</strong>, usamos a mesma <strong>corda MN</strong> graças ao caso:',
+        alts: ['LAL', 'ALA', 'AA', 'LLL'],
+        correta: 3,
+        res: 'Os três lados correspondentes iguais garantem triângulos congruentes (LLL).'
+      },
+      {
+        id: 'ab-05',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 30,
+        q: 'Qual é o <strong>suplemento</strong> de um ângulo de <strong>70°</strong> (quanto falta para 180°)?',
+        alts: ['110°', '20°', '120°', '100°'],
+        correta: 0,
+        res: '180° − 70° = 110°.'
+      },
+      {
+        id: 'ab-06',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 60,
+        q: 'Se dois ângulos congruentes somam <strong>180°</strong>, quanto mede cada um deles?',
+        alts: ['45°', '90°', '60°', '180°'],
+        correta: 1,
+        res: 'x + x = 180° ⇒ 2x = 180° ⇒ x = 90°.'
+      },
+      {
+        id: 'ab-07',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 60,
+        q: 'Dois ângulos sobre uma reta formam meia volta. Podemos dizer que sua soma é:',
+        alts: ['90° (complementares)', '360° (volta completa)', '180° (suplementares)', 'Depende do vértice'],
+        correta: 2,
+        res: 'Sobre uma mesma reta, dois ângulos adjacentes formam um ângulo raso (180° — suplementares).'
+      },
+      {
+        id: 'ab-08',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Rev. Geo Mód. 12',
+        tempo: 60,
+        q: 'Se <strong>3x + 16°</strong> e <strong>5x − 20°</strong> são congruentes, qual é o valor de <strong>x</strong>?',
+        alts: ['12°', '16°', '20°', '18°'],
+        correta: 3,
+        res: '5x − 20° = 3x + 16° ⇒ 2x = 36° ⇒ x = 18°.'
+      }
+    ],
+
+    fechamento: [
+      {
+        id: 'fe-01',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 30,
+        q: 'Qual é a diferença fundamental entre ângulos <strong>consecutivos</strong> e ângulos <strong>adjacentes</strong>?',
+        alts: [
+          'Adjacentes têm mesmo vértice e lado comum, e não têm pontos internos em comum.',
+          'Adjacentes sempre somam 90°.',
+          'Consecutivos nunca podem compartilhar lados.',
+          'Não existe diferença: são sempre sinônimos.'
+        ],
+        correta: 0,
+        res: 'Todo par adjacente é consecutivo, mas consecutivos podem ter sobreposição interna — adjacentes nunca têm!'
+      },
+      {
+        id: 'fe-02',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 30,
+        q: 'Observe o cruzamento de duas retas concorrentes. Os ângulos verdes <strong>α</strong> e <strong>γ</strong> são <strong>opostos pelo vértice (OPV)</strong>, logo são:',
+        svg: svgRetasOPV('Duas retas concorrentes com ângulos OPV α e γ (verdes) e β e δ (roxos)', 40, 'γ', 'α', 'β', 'δ'),
+        alts: ['Sempre complementares.', 'Sempre congruentes (α = γ).', 'Sempre retos.', 'Sempre diferentes.'],
+        correta: 1,
+        res: 'Ângulos OPV são sempre congruentes: α = γ e β = δ.'
+      },
+      {
+        id: 'fe-03',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 30,
+        q: 'Em duas retas concorrentes, qual é a soma de um ângulo <strong>α</strong> com o seu ângulo <strong>adjacente β</strong>?',
+        alts: ['90°', '360°', '180°', 'Depende da inclinação.'],
+        correta: 2,
+        res: 'Um par adjacente sobre uma reta forma um ângulo raso: α + β = 180° (suplementares).'
+      },
+      {
+        id: 'fe-04',
+        nivel: 'facil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 30,
+        q: 'Se duas retas se cruzam formando um ângulo de <strong>65°</strong>, quanto medem os <strong>outros três</strong> ângulos?',
+        alts: ['65°, 65° e 65°', '115°, 115° e 115°', '25°, 65° e 25°', '65°, 115° e 115°'],
+        correta: 3,
+        res: 'O OPV mede 65°; cada adjacente suplementar mede 180° − 65° = 115°.'
+      },
+      {
+        id: 'fe-05',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 30,
+        q: 'Qual afirmação está <strong>correta</strong>?',
+        alts: [
+          'Todo par de ângulos adjacentes é consecutivo.',
+          'Todo par de ângulos consecutivos é adjacente.',
+          'Dois ângulos OPV nunca podem medir 90°.',
+          'A soma dos 4 ângulos em retas concorrentes é 180°.'
+        ],
+        correta: 0,
+        res: 'Adjacentes são consecutivos sem sobreposição interna. Nem todo consecutivo é adjacente.'
+      },
+      {
+        id: 'fe-06',
+        nivel: 'facil',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 30,
+        q: 'Como provamos rapidamente que dois ângulos OPV (<strong>α</strong> e <strong>γ</strong>) são sempre iguais?',
+        alts: [
+          'Medindo com régua graduada.',
+          'Porque α + β = 180° e γ + β = 180°, logo α = γ.',
+          'Porque todos os ângulos de retas são retos.',
+          'Porque α + γ = 90°.'
+        ],
+        correta: 1,
+        res: 'Ambos têm o mesmo suplemento (β); portanto α = 180° − β = γ.'
+      },
+      {
+        id: 'fe-07',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 60,
+        q: 'Duas retas se cruzam formando ângulos OPV de medidas <strong>5x − 20°</strong> e <strong>3x + 16°</strong>. Quais são as medidas dos <strong>quatro ângulos</strong>?',
+        svg: svgRetasOPV('Retas concorrentes com ângulos OPV 5x−20° e 3x+16°', 38, '5x−20°', '3x+16°', '?', '?'),
+        alts: [
+          '50°, 130°, 50° e 130°',
+          '80°, 100°, 80° e 100°',
+          '70°, 110°, 70° e 110°',
+          '60°, 120°, 60° e 120°'
+        ],
+        correta: 2,
+        res: '5x − 20° = 3x + 16° ⇒ 2x = 36° ⇒ x = 18°. Primeiro par: 3(18°) + 16° = 70°; suplementar: 110°.'
+      },
+      {
+        id: 'fe-08',
+        nivel: 'media',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 60,
+        q: 'Dois ângulos adjacentes sobre uma mesma reta medem <strong>2x + 10°</strong> e <strong>3x + 20°</strong>. Qual é o valor de <strong>x</strong>?',
+        alts: ['20°', '25°', '36°', '30°'],
+        correta: 3,
+        res: '2x + 10° + 3x + 20° = 180° ⇒ 5x + 30° = 180° ⇒ 5x = 150° ⇒ x = 30°.'
+      },
+      {
+        id: 'fe-09',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 60,
+        q: 'Se dois ângulos OPV são <strong>suplementares entre si</strong> (somam 180°), então as duas retas concorrentes são:',
+        alts: ['Perpendiculares (quatro ângulos de 90°).', 'Paralelas.', 'Coincidentes.', 'Formam ângulos de 60° e 120°.'],
+        correta: 0,
+        res: 'Como α = γ e α + γ = 180°, temos 2α = 180° ⇒ α = 90° (retas perpendiculares).'
+      },
+      {
+        id: 'fe-10',
+        nivel: 'media',
+        tipo: 'conceitual',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 60,
+        q: 'Um aluno olha para duas retas concorrentes e soma <strong>todos os 4 ângulos</strong> formados ao redor do vértice. O resultado é sempre:',
+        alts: ['180°', '360°', '270°', '90°'],
+        correta: 1,
+        res: 'Os 4 ângulos formam uma volta completa ao redor do ponto de interseção: 360°.'
+      },
+      {
+        id: 'fe-11',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 90,
+        q: 'Dois ângulos OPV medem <strong>6x − 25°</strong> e <strong>4x + 15°</strong>. Qual é a medida do ângulo <strong>suplementar adjacente</strong> a eles?',
+        alts: ['95°', '75°', '85°', '105°'],
+        correta: 2,
+        res: '6x − 25° = 4x + 15° ⇒ 2x = 40° ⇒ x = 20°. Par OPV = 4(20°) + 15° = 95°. Adjacente = 180° − 95° = 85°.'
+      },
+      {
+        id: 'fe-12',
+        nivel: 'dificil',
+        tipo: 'procedimental',
+        origem: 'provisoria_sem_pdf',
+        origemLabel: 'Provisória • Geo Mód. 13',
+        tempo: 90,
+        q: 'Em um cruzamento de retas, um ângulo agudo é a <strong>metade</strong> do seu ângulo adjacente obtuso. Quais são os 4 ângulos formados?',
+        alts: [
+          '45°, 135°, 45° e 135°',
+          '30°, 150°, 30° e 150°',
+          '50°, 130°, 50° e 130°',
+          '60°, 120°, 60° e 120°'
+        ],
+        correta: 3,
+        res: 'x + 2x = 180° ⇒ 3x = 180° ⇒ x = 60° e 2x = 120°.'
+      }
+    ]
+  };
+
+})();

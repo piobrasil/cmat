@@ -173,7 +173,7 @@ def checar_imagens_js(erros: list[str], avisos: list[str]) -> int:
 def checar_arena_provisorias(avisos: list[str]) -> int:
     total_prov = 0
     pat = re.compile(r"""origem\s*:\s*['"]provisoria_sem_pdf['"]""")
-    for f in sorted((ROOT / "dados").glob("arena-questoes-*.js")):
+    for f in sorted((ROOT / "dados").glob("arena-*.js")):
         txt = f.read_text(encoding="utf-8", errors="ignore")
         n = len(pat.findall(txt))
         if n:
