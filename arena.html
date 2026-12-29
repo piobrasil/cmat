@@ -2,15 +2,17 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Arena CMAT — Quiz ao Vivo com Passaporte" />
   <meta name="theme-color" content="#1D4ED8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="manifest.webmanifest?v=2" />
   <title>Arena CMAT — Quiz ao Vivo</title>
   <link rel="stylesheet" href="assets/css/cmat-arena.css" />
 </head>
-<body class="arena-mobile-body" data-base="./">
+<body class="arena-mobile-body" data-base="./" data-pagina="arena.html">
   <header class="arena-mob-top">
     <span id="mob-brand">🎮 Arena CMAT</span>
     <span id="mob-pin-pill" class="arena-pin-chip" style="display:none;"></span>
@@ -65,9 +67,15 @@
       }
       function salvarPerfilLocal(dados, chave) {
         try {
-          if (localStorage.getItem('cmat_perfil_v1')) return; // Não sobrescreve passaporte já salvo
+          var existenteRaw = localStorage.getItem('cmat_perfil_v1');
+          if (existenteRaw) {
+            var existente = JSON.parse(existenteRaw);
+            if (existente && existente.vinculada && existente.chave) return;
+          }
           localStorage.setItem('cmat_perfil_v1', JSON.stringify({
             chave: chave,
+            vinculada: true,
+            papel: 'aluno',
             t: typeof dados.t === 'number' ? dados.t : 0,
             s: typeof dados.s === 'number' ? dados.s : 6,
             turma: dados.u || '7º 1',
@@ -76,6 +84,27 @@
             progresso: dados.p || {}
           }));
         } catch (e) {}
+      }
+
+      function seriePorTurma(turma) {
+        var t = String(turma || '').trim();
+        if (t.indexOf('7º') === 0) return '7ano';
+        if (t.indexOf('8º') === 0) return '8ano';
+        if (t.indexOf('9º') === 0) return '9ano';
+        return '';
+      }
+
+      function seriePorModulo(modulo) {
+        var m = String(modulo || '').toLowerCase();
+        if (m.indexOf('7ef') !== -1 || m.indexOf('7ano') !== -1) return '7ano';
+        if (m.indexOf('8ef') !== -1 || m.indexOf('8ano') !== -1) return '8ano';
+        if (m.indexOf('9ef') !== -1 || m.indexOf('9ano') !== -1) return '9ano';
+        return '';
+      }
+
+      function urlHomeCMAT(modulo) {
+        var s = seriePorTurma(st.perfil && st.perfil.turma) || seriePorModulo(modulo) || '9ano';
+        return s === '9ano' ? 'index.html' : (s + '/index.html');
       }
 
       var st = {
@@ -279,8 +308,27 @@
                   st.respondeuQ[d.qIdx] = true;
                   st.lastKey = '';
                   buscarEstado();
+                } else {
+                  var fbAlt = app.querySelector('#mob-alt-erro');
+                  if (!fbAlt) {
+                    fbAlt = document.createElement('div');
+                    fbAlt.id = 'mob-alt-erro';
+                    fbAlt.style.cssText = 'color:#B91C1C;font-weight:800;font-size:0.84rem;background:#FEF2F2;padding:0.45rem 0.7rem;border-radius:8px;text-align:center;';
+                    app.querySelector('.arena-mob-card').appendChild(fbAlt);
+                  }
+                  fbAlt.textContent = (res && res.erro) || 'Não foi possível registrar sua resposta. Tente novamente.';
                 }
-              }).catch(function () { st.enviando = false; });
+              }).catch(function () {
+                st.enviando = false;
+                var fbAlt = app.querySelector('#mob-alt-erro');
+                if (!fbAlt) {
+                  fbAlt = document.createElement('div');
+                  fbAlt.id = 'mob-alt-erro';
+                  fbAlt.style.cssText = 'color:#B91C1C;font-weight:800;font-size:0.84rem;background:#FEF2F2;padding:0.45rem 0.7rem;border-radius:8px;text-align:center;';
+                  app.querySelector('.arena-mob-card').appendChild(fbAlt);
+                }
+                fbAlt.textContent = 'Sem conexão no momento. Tente tocar novamente.';
+              });
             });
           });
 
@@ -340,26 +388,40 @@
                 (eu.acertos || 0) + '/' + d.total + ' acertos' +
               '</div>' : '') +
               '<p style="margin:0;font-size:0.82rem;color:#64748B;">Seu desempenho da Arena fica salvo separadamente no Passaporte (não altera estrelas nem o ranking geral da CMAT).</p>' +
-              '<a href="7ano/index.html" class="cmat-arena-btn-blue" style="text-decoration:none;">Voltar à CMAT</a>' +
+              '<a href="' + esc(urlHomeCMAT(d.modulo)) + '" class="cmat-arena-btn-blue" style="text-decoration:none;">Voltar à CMAT</a>' +
             '</div>';
         }
       }
 
       function salvarNoCadernoErros(modulo, q) {
         try {
-          var k = 'cmat_caderno_erros_7ano_v1';
+          if (!q || !q.q || !Array.isArray(q.alts) || q.alts.length < 2) return;
+          var serie = seriePorModulo(modulo) || seriePorTurma(st.perfil && st.perfil.turma) || '9ano';
+          var k = 'cmat_caderno_erros_' + serie + '_v1';
           var raw = localStorage.getItem(k);
-          var obj = raw ? JSON.parse(raw) : {};
-          var id = 'arena_' + (modulo || '7ano') + '_' + (q.id || Date.now());
-          obj[id] = {
-            id: id,
-            origem: 'Arena ao Vivo',
-            enunciado: String(q.q || '').replace(/<[^>]+>/g, ''),
-            resposta: q.alts && q.alts[q.correta] ? String(q.alts[q.correta]).replace(/<[^>]+>/g, '') : '',
-            explicacao: String(q.res || '').replace(/<[^>]+>/g, ''),
+          var parsed = raw ? JSON.parse(raw) : [];
+          var lista = Array.isArray(parsed) ? parsed : [];
+          var chave = String(q.q).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 180);
+          if (!chave) return;
+          var idx = -1;
+          for (var i = 0; i < lista.length; i++) {
+            if (lista[i] && lista[i].chave === chave) { idx = i; break; }
+          }
+          var item = {
+            chave: chave,
+            atividadeId: 'arena-ao-vivo-' + (modulo || serie),
+            titulo: 'Arena ao Vivo',
+            nivel: q.nivel === 'dificil' ? 3 : (q.nivel === 'media' ? 2 : 1),
+            enunciado: q.q,
+            opcoes: q.alts.slice(),
+            correta: q.correta,
+            explicacao: q.res || '',
+            erros: idx >= 0 ? ((lista[idx].erros || 1) + 1) : 1,
             ts: Date.now()
           };
-          localStorage.setItem(k, JSON.stringify(obj));
+          if (idx >= 0) lista.splice(idx, 1);
+          lista.unshift(item);
+          localStorage.setItem(k, JSON.stringify(lista.slice(0, 40)));
         } catch (e) {}
       }
 

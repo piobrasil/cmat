@@ -456,6 +456,59 @@
     } catch (e) {}
   }
 
+  var arenaZoom = 1;
+  var ARENA_ZOOM_MIN = 0.7;
+  var ARENA_ZOOM_MAX = 2.2;
+
+  function aplicarZoomArena(novo) {
+    var z = Math.max(ARENA_ZOOM_MIN, Math.min(ARENA_ZOOM_MAX, Math.round(novo * 100) / 100));
+    arenaZoom = z;
+    if (host.stage) {
+      host.stage.style.zoom = z === 1 ? '' : String(z);
+    }
+    if (host.overlay) {
+      var lbl = host.overlay.querySelector('#ar-zoom-lbl');
+      if (lbl) lbl.textContent = Math.round(z * 100) + '%';
+    }
+  }
+
+  function ligarGestosZoom(el, getZoom, setZoom, ativoFn) {
+    if (!el) return;
+    // Desktop: Ctrl/Cmd + roda do mouse (e pinça no trackpad do Mac!)
+    el.addEventListener('wheel', function (ev) {
+      if (!ativoFn()) return;
+      if (!(ev.ctrlKey || ev.metaKey)) return;
+      ev.preventDefault();
+      var delta = ev.deltaY < 0 ? 0.1 : -0.1;
+      setZoom(getZoom() + delta);
+    }, { passive: false });
+
+    // Celular/tablet: gesto de pinça com 2 dedos
+    var distIni = 0;
+    var zoomIni = 1;
+    function dist2(t) {
+      var dx = t[0].clientX - t[1].clientX;
+      var dy = t[0].clientY - t[1].clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    el.addEventListener('touchstart', function (ev) {
+      if (!ativoFn() || ev.touches.length !== 2) return;
+      distIni = dist2(ev.touches);
+      zoomIni = getZoom();
+    }, { passive: true });
+    el.addEventListener('touchmove', function (ev) {
+      if (!ativoFn() || ev.touches.length !== 2 || !distIni) return;
+      var d = dist2(ev.touches);
+      if (d > 0) {
+        ev.preventDefault();
+        setZoom(zoomIni * (d / distIni));
+      }
+    }, { passive: false });
+    el.addEventListener('touchend', function (ev) {
+      if (ev.touches.length < 2) distIni = 0;
+    }, { passive: true });
+  }
+
   function garantirOverlay() {
     if (host.overlay) return;
     var ov = document.createElement('div');
@@ -470,15 +523,30 @@
         '</div>' +
         '<div class="arena-topbar-actions">' +
           '<button type="button" class="arena-top-btn btn-fallback" id="ar-btn-fallback" style="display:none;" title="Troca instantaneamente para o modo Mão Levantada na questão atual">' + SVG_HAND + '<span>Trocar p/ Mão</span></button>' +
+          '<div class="arena-zoom-group" role="group" aria-label="Zoom">' +
+            '<button type="button" class="arena-zoom-btn" id="ar-zoom-out" title="Reduzir zoom (−)" aria-label="Reduzir zoom">−</button>' +
+            '<button type="button" class="arena-zoom-lbl" id="ar-zoom-lbl" title="Resetar zoom (100%)" aria-label="Resetar zoom para 100%">100%</button>' +
+            '<button type="button" class="arena-zoom-btn" id="ar-zoom-in" title="Aumentar zoom (+)" aria-label="Aumentar zoom">+</button>' +
+          '</div>' +
           '<button type="button" class="arena-top-btn arena-top-icon" id="ar-btn-som" title="Silenciar trilha e efeitos" aria-label="Silenciar trilha e efeitos">' + SVG_SOM_ON + '</button>' +
           '<button type="button" class="arena-top-btn arena-top-icon" id="ar-btn-fs" title="Tela cheia" aria-label="Tela cheia">' + SVG_FS_ENTER + '</button>' +
           '<button type="button" class="arena-top-btn arena-top-icon btn-fechar" id="ar-btn-fechar" title="Fechar Arena" aria-label="Fechar Arena">' + SVG_CLOSE + '</button>' +
         '</div>' +
       '</div>' +
-      '<div class="arena-stage" id="ar-stage"></div>';
+      '<div class="arena-stage" id="ar-stage-scroll"><div class="arena-zoom-layer" id="ar-stage"></div></div>';
     document.body.appendChild(ov);
     host.overlay = ov;
+    host.scrollWrap = ov.querySelector('#ar-stage-scroll');
     host.stage = ov.querySelector('#ar-stage');
+    ov.querySelector('#ar-zoom-out').addEventListener('click', function () { aplicarZoomArena(arenaZoom - 0.15); });
+    ov.querySelector('#ar-zoom-in').addEventListener('click', function () { aplicarZoomArena(arenaZoom + 0.15); });
+    ov.querySelector('#ar-zoom-lbl').addEventListener('click', function () { aplicarZoomArena(1); });
+    ligarGestosZoom(
+      host.scrollWrap,
+      function () { return arenaZoom; },
+      aplicarZoomArena,
+      function () { return !!(host.overlay && host.overlay.classList.contains('aberto')); }
+    );
     ov.querySelector('#ar-btn-som').addEventListener('click', function () {
       somAtivo = !somAtivo;
       atualizarBotaoSom();
@@ -499,6 +567,11 @@
     document.addEventListener('keydown', function (ev) {
       if (!host.overlay || !host.overlay.classList.contains('aberto')) return;
       var k = ev.key;
+      if (ev.ctrlKey || ev.metaKey) {
+        if (k === '+' || k === '=') { ev.preventDefault(); aplicarZoomArena(arenaZoom + 0.15); return; }
+        if (k === '-' || k === '_') { ev.preventDefault(); aplicarZoomArena(arenaZoom - 0.15); return; }
+        if (k === '0') { ev.preventDefault(); aplicarZoomArena(1); return; }
+      }
       var avanca = (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'ArrowRight');
       if (!avanca) return;
       var parabens = document.getElementById('ar-parabens-ov');
@@ -561,6 +634,7 @@
     pararTrilha();
     pararConfetes();
     removerParabens();
+    aplicarZoomArena(1);
     if (host.overlay) host.overlay.classList.remove('aberto');
     document.body.style.overflow = '';
   }
@@ -790,7 +864,13 @@
     host.poll = setInterval(function () {
       if (host.modalidade !== 'celular' || !host.pin) return;
       apiGetEstado().then(function (d) {
-        if (!d || !d.ok) return;
+        if (!d || !d.ok) {
+          if (d && d.naoEncontrada) {
+            if (host.poll) { clearInterval(host.poll); host.poll = null; }
+            alert('A sala ao vivo expirou ou foi encerrada no servidor. Você pode continuar no modo Mão levantada.');
+          }
+          return;
+        }
         host.totalJog = d.totalJog || 0;
         host.totalResp = d.totalResp || 0;
         host.jogadores = d.jogadores || [];
@@ -841,13 +921,21 @@
     if (window.CFIS_QR && typeof window.CFIS_QR.renderCanvas === 'function') {
       try { window.CFIS_QR.renderCanvas(host.stage.querySelector('#ar-qr-cv'), urlAluno, 196); } catch (e) {}
     }
-    host.stage.querySelector('#ar-btn-start-q').addEventListener('click', function () {
+    var btnStartQ = host.stage.querySelector('#ar-btn-start-q');
+    btnStartQ.addEventListener('click', function () {
       ctxAudio();
+      btnStartQ.disabled = true;
       apiPost({ acao: 'arena_avancar', pin: host.pin, hostKey: host.hostKey, sub: 'iniciar' }).then(function (d) {
         if (d && d.ok) {
           host.qIdx = 0;
           abrirQuestaoOnline(d.tempoLim || host.questoes[0].tempo);
+        } else {
+          btnStartQ.disabled = false;
+          alert((d && d.erro) || 'Não foi possível iniciar o quiz. Tente novamente.');
         }
+      }).catch(function () {
+        btnStartQ.disabled = false;
+        alert('Falha de conexão ao iniciar o quiz. Verifique o Wi-Fi ou troque para Mão levantada.');
       });
     });
   }
@@ -1015,7 +1103,9 @@
       mostrarParabensTurma();
     }
 
-    host.stage.querySelector('#ar-btn-next-q').addEventListener('click', function () {
+    var btnNextQ = host.stage.querySelector('#ar-btn-next-q');
+    btnNextQ.addEventListener('click', function () {
+      btnNextQ.disabled = true;
       if (ehUltima) {
         apiPost({ acao: 'arena_avancar', pin: host.pin, hostKey: host.hostKey, sub: 'fim' }).then(function () {
           return apiGetEstado();
@@ -1028,13 +1118,22 @@
           salvarResumoNoServidor();
           if (host.modo === 'abertura') renderResumoAbertura();
           else renderPodioKahoot();
+        }).catch(function () {
+          btnNextQ.disabled = false;
+          alert('Falha de conexão ao finalizar. Tente novamente.');
         });
       } else {
         apiPost({ acao: 'arena_avancar', pin: host.pin, hostKey: host.hostKey, sub: 'proxima' }).then(function (d) {
           if (d && d.ok) {
             host.qIdx = d.qIdx;
             abrirQuestaoOnline(d.tempoLim || host.questoes[host.qIdx].tempo);
+          } else {
+            btnNextQ.disabled = false;
+            alert((d && d.erro) || 'Não foi possível avançar para a próxima questão.');
           }
+        }).catch(function () {
+          btnNextQ.disabled = false;
+          alert('Falha de conexão ao avançar. Tente novamente ou troque para Mão levantada.');
         });
       }
     });
@@ -1072,7 +1171,9 @@
     var mapaNomes = {};
     host.jogadores.forEach(function (j) { mapaNomes[j.nome] = (mapaNomes[j.nome] || 0) + 1; });
 
-    var maisErradas = (host.estatisticas || []).slice().sort(function (a, b) { return a.pctAcertos - b.pctAcertos; });
+    var maisErradas = (host.estatisticas || []).map(function (s, idx) {
+      return Object.assign({}, s, { qNum: s.qNum || (idx + 1) });
+    }).sort(function (a, b) { return a.pctAcertos - b.pctAcertos; });
     host.stage.innerHTML =
       '<div class="arena-panel-card" style="max-width:860px;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.7rem;">' +
@@ -1095,7 +1196,7 @@
         '<div class="arena-summary-list">' +
           maisErradas.map(function (s, i) {
             return '<div class="arena-summary-row">' +
-              '<strong>Q' + (i + 1) + '</strong>' +
+              '<strong>Q' + (s.qNum || (i + 1)) + '</strong>' +
               '<span class="arena-pill-origem" style="font-size:0.72rem;">' + esc(s.origemLabel || '') + '</span>' +
               '<span style="flex:1;">' + s.q.replace(/<[^>]+>/g, '').slice(0, 72) + '…</span>' +
               '<strong style="color:' + (s.pctAcertos >= 70 ? '#15803D' : '#B91C1C') + ';">' + s.pctAcertos + '% ✓</strong>' +
@@ -1207,7 +1308,9 @@
     host.stage.querySelector('#ar-pod-skip').addEventListener('click', revelarTodosAgora);
     host.stage.querySelector('#ar-pod-fechar').addEventListener('click', fecharArena);
     host.stage.querySelector('#ar-pod-erradas').addEventListener('click', function () {
-      var list = (host.estatisticas || []).slice().sort(function (a, b) { return a.pctAcertos - b.pctAcertos; });
+      var list = (host.estatisticas || []).map(function (s, idx) {
+        return Object.assign({}, s, { qNum: s.qNum || (idx + 1) });
+      }).sort(function (a, b) { return a.pctAcertos - b.pctAcertos; });
       renderModalErradas(list);
     });
     host.stage.querySelector('#ar-pod-csv').addEventListener('click', function () {
@@ -1229,7 +1332,7 @@
         corpo.map(function (s, idx) {
           return '<div style="border:1.5px solid #CBD5E1;border-radius:12px;padding:0.9rem 1rem;background:#F8FAFC;">' +
             '<div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">' +
-              '<strong>Questão ' + (idx + 1) + '</strong>' +
+              '<strong>Questão ' + (s.qNum || (idx + 1)) + '</strong>' +
               '<span style="color:#B91C1C;font-weight:900;">' + s.pctAcertos + '% acertaram</span>' +
             '</div>' +
             '<div style="font-weight:700;margin-bottom:0.35rem;">' + s.q + '</div>' +
@@ -1520,7 +1623,7 @@
     var media = calcMediaTurmaMao();
     var lista = host.questoes.map(function (q, qi) {
       var st = calcStatsMao(qi);
-      return { id: q.id, origemLabel: q.origemLabel, q: q.q, res: q.res, total: st.tot, acertos: st.ac, pctAcertos: st.pct };
+      return { id: q.id, qNum: qi + 1, origemLabel: q.origemLabel, q: q.q, res: q.res, total: st.tot, acertos: st.ac, pctAcertos: st.pct };
     });
     host.estatisticas = lista;
     if (media.tot > 0 && media.pct >= 80) {

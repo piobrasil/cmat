@@ -9,7 +9,7 @@
   var timerAviso = null;
   var passoAtual = 0;
 
-  var URL_KAHOOT_B64 = 'aHR0cHM6Ly9rYWhvb3QuaXQv'; // https://kahoot.it/
+  var URL_KAHOOT_B64 = ''; // Legado removido — substituído pela Arena CMAT nativa
   var SENHA_PROF_B64 = 'Y21hdA==';                 // cmat
   var URL_CONFIG_ORDEM = 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
   var CHAVE_CACHE_ORDEM = 'cmat_livro_inicial_v1';
@@ -389,9 +389,9 @@
       : (serie === '8ano'
         ? { nome: 'Vila Brisa (8º Ano)', url: '8ano/vila-brisa.html', desc: '12 fases (uma por grupo) com enigmas visuais e restauração do mapa da cidade.' }
         : { nome: 'Arquivo 9 (9º Ano)', url: '9ano/arquivo-9.html', desc: '12 setores (um por grupo) com firewall visual, duelos e os 12 simuladores integrados.' });
-    var kahootDesc = serie === '9ano'
-      ? 'No 9º Ano são <strong>45 questões por capítulo</strong> em 3 fases (10 em sala, 15 intermediária e 20 revisão completa).'
-      : 'São <strong>35 questões por capítulo</strong> em 2 fases: <strong>Em Sala</strong> (10q, liberada pelo professor) e <strong>Revisão Completa</strong> (25q, sempre aberta).';
+    var arenaDesc = serie === '9ano'
+      ? 'No 9º Ano são <strong>45 questões por capítulo</strong> em 3 fases (K1 em sala, K2 treino e K3 desafio).'
+      : 'São <strong>35 questões por capítulo</strong> em 2 fases: <strong>K1 — Em Sala</strong> (10q, iniciada pelo professor) e <strong>K2 — Revisão Completa</strong> (25q, treino aberto + sala ao vivo).';
 
     return [
       {
@@ -506,12 +506,12 @@
         acoes: []
       },
       {
-        id: 'kahoot',
+        id: 'arena-cmat',
         kicker: 'Arena CMAT',
         titulo: 'Como funciona a Arena CMAT',
-        texto: 'Fica na página de <strong>Revisão</strong> de cada capítulo. ' + kahootDesc,
-        chaves: ['kahoot', 'quiz', 'arena', 'pin', 'sala', 'fase'],
-        frases: ['como jogar kahoot', 'fase 1 kahoot', 'link kahoot'],
+        texto: 'Fica na página de <strong>Revisão</strong> de cada capítulo. ' + arenaDesc,
+        chaves: ['arena', 'quiz', 'pin', 'sala', 'fase', 'kahoot'],
+        frases: ['como jogar arena', 'arena cmat', 'fase 1 arena', 'como jogar kahoot'],
         acoes: []
       },
       {
@@ -651,9 +651,24 @@
             window.CMAT_PERFIL.abrirModalPerfil(aba);
           }
         } else if (tipo === 'caderno') {
-          var btnCad = byId('btn-gaveta-caderno-erros');
-          if (btnCad) btnCad.click();
-          else abrirGaveta();
+          if (window.CMAT_DESAFIO && typeof window.CMAT_DESAFIO.abrirModalCadernoErros === 'function') {
+            window.CMAT_DESAFIO.abrirModalCadernoErros();
+          } else {
+            var scCad = document.createElement('script');
+            scCad.src = base + 'assets/js/cmat-desafio-engine.js';
+            scCad.async = false;
+            scCad.onload = function () {
+              if (window.CMAT_DESAFIO && typeof window.CMAT_DESAFIO.abrirModalCadernoErros === 'function') {
+                window.CMAT_DESAFIO.abrirModalCadernoErros();
+              } else {
+                window.location.href = base + 'rota-recomendada.html?serie=' + getSerieAtual();
+              }
+            };
+            scCad.onerror = function () {
+              window.location.href = base + 'rota-recomendada.html?serie=' + getSerieAtual();
+            };
+            document.body.appendChild(scCad);
+          }
         } else if (tipo === 'colaboradores') {
           if (window.CMAT_COLABORADORES && typeof window.CMAT_COLABORADORES.abrirModal === 'function') {
             window.CMAT_COLABORADORES.abrirModal('reportar');
@@ -826,8 +841,11 @@
         return false;
       }
       var lPad = livro.numero < 10 ? ('0' + livro.numero) : String(livro.numero);
+      if (serie === '7ano') {
+        return idAtiv.indexOf('lab-7ef-l' + lPad + '-') === 0 || idAtiv.indexOf('7ano-l' + lPad + '-') !== -1;
+      }
       if (serie === '8ano') {
-        return idAtiv.indexOf('lab-8ef-l' + lPad + '-') === 0;
+        return idAtiv.indexOf('lab-8ef-l' + lPad + '-') === 0 || idAtiv.indexOf('8ano-l' + lPad + '-') !== -1;
       }
       if (serie === '9ano') {
         var grupos = Array.isArray(livro.grupos) ? livro.grupos : (livro.grupo_numero ? [livro.grupo_numero] : []);
@@ -1575,6 +1593,12 @@
     registrarUltimoAcesso(estrutura);
     renderizarCardContinuar(estrutura);
     renderizarNavegacaoSequencial(estrutura);
+
+    // Se a gaveta já tinha filtro digitado (ex.: re-render após sincronizar ordem remota), reaplica
+    var buscaAtualEl = byId('gaveta-busca');
+    if (buscaAtualEl && buscaAtualEl.value.trim()) {
+      buscaAtualEl.dispatchEvent(new Event('input'));
+    }
   }
 
   function renderizarNavegacaoSequencial(estrutura) {
@@ -1905,10 +1929,10 @@
     var urlDestino = '';
     try {
       senhaEsperada = atob(SENHA_PROF_B64);
-      urlDestino = atob(URL_KAHOOT_B64);
+      urlDestino = URL_KAHOOT_B64 ? atob(URL_KAHOOT_B64) : '';
     } catch (e) {
       senhaEsperada = 'cmat';
-      urlDestino = 'https://kahoot.it/';
+      urlDestino = '';
     }
 
     if (link) {
@@ -2937,6 +2961,15 @@
     var indiceAtual = 0;
     var pausadoManual = false;
     var barra = null;
+    var slideZoom = 1;
+
+    function aplicarSlideZoom(novo) {
+      var z = Math.max(0.7, Math.min(2.2, Math.round(novo * 100) / 100));
+      slideZoom = z;
+      painel.style.zoom = z === 1 ? '' : String(z);
+      var lbl = byId('btn-slide-zoom-reset');
+      if (lbl) lbl.textContent = Math.round(z * 100) + '%';
+    }
 
     function garantirBarra() {
       if (barra) return barra;
@@ -2958,6 +2991,11 @@
           '<button type="button" id="btn-slide-prox" class="btn btn-blue btn-sm">Próximo →</button>' +
         '</div>' +
         '<div class="barra-slides-dir">' +
+          '<div role="group" aria-label="Zoom do slide" style="display:inline-flex;align-items:center;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#ffffff;height:30px;">' +
+            '<button type="button" id="btn-slide-zoom-out" title="Reduzir zoom (−)" style="border:none;background:transparent;width:28px;height:100%;font-weight:900;font-size:1rem;cursor:pointer;color:#0f172a;">−</button>' +
+            '<button type="button" id="btn-slide-zoom-reset" title="Resetar zoom (100%)" style="border:none;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;background:transparent;min-width:44px;height:100%;font-weight:800;font-size:0.74rem;cursor:pointer;color:#1e293b;padding:0 4px;">100%</button>' +
+            '<button type="button" id="btn-slide-zoom-in" title="Aumentar zoom (+)" style="border:none;background:transparent;width:28px;height:100%;font-weight:900;font-size:1rem;cursor:pointer;color:#0f172a;">+</button>' +
+          '</div>' +
           '<span class="slide-assinatura">CMAT • Prof. Pedro Ivo Brasil</span>' +
           '<button type="button" id="btn-slide-sair-modo" class="btn btn-outline btn-sm" title="Ver todos os cartões contínuos sem sair do Modo Projetor">Página contínua</button>' +
         '</div>';
@@ -2966,6 +3004,9 @@
 
       byId('btn-slide-ant').addEventListener('click', function () { irParaSlide(indiceAtual - 1); });
       byId('btn-slide-prox').addEventListener('click', function () { irParaSlide(indiceAtual + 1); });
+      byId('btn-slide-zoom-out').addEventListener('click', function () { aplicarSlideZoom(slideZoom - 0.15); });
+      byId('btn-slide-zoom-in').addEventListener('click', function () { aplicarSlideZoom(slideZoom + 0.15); });
+      byId('btn-slide-zoom-reset').addEventListener('click', function () { aplicarSlideZoom(1); });
       byId('btn-slide-sair-modo').addEventListener('click', function () {
         pausadoManual = true;
         sincronizarSlides();
@@ -3018,9 +3059,48 @@
         irParaSlide(indiceAtual);
       } else {
         document.body.classList.remove('slides-ultimo');
+        aplicarSlideZoom(1);
         cards.forEach(function (c) { c.classList.remove('slide-ativo'); });
       }
     }
+
+    // Gestos de zoom em tela cheia / Modo Slides (Ctrl/Cmd+roda, pinça trackpad e 2 dedos no celular)
+    (function ligarZoomSlides() {
+      function zoomAtivo() {
+        var emSlides = document.body.classList.contains('modo-slides-sintese');
+        var emFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        return (emSlides || (emFs && painel.classList.contains('ativo'))) && !document.querySelector('.arena-overlay.aberto');
+      }
+      document.addEventListener('wheel', function (ev) {
+        if (!zoomAtivo() || !(ev.ctrlKey || ev.metaKey)) return;
+        ev.preventDefault();
+        aplicarSlideZoom(slideZoom + (ev.deltaY < 0 ? 0.1 : -0.1));
+      }, { passive: false });
+
+      var distIni = 0;
+      var zoomIni = 1;
+      function dist2(t) {
+        var dx = t[0].clientX - t[1].clientX;
+        var dy = t[0].clientY - t[1].clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+      painel.addEventListener('touchstart', function (ev) {
+        if (!zoomAtivo() || ev.touches.length !== 2) return;
+        distIni = dist2(ev.touches);
+        zoomIni = slideZoom;
+      }, { passive: true });
+      painel.addEventListener('touchmove', function (ev) {
+        if (!zoomAtivo() || ev.touches.length !== 2 || !distIni) return;
+        var d = dist2(ev.touches);
+        if (d > 0) {
+          ev.preventDefault();
+          aplicarSlideZoom(zoomIni * (d / distIni));
+        }
+      }, { passive: false });
+      painel.addEventListener('touchend', function (ev) {
+        if (ev.touches.length < 2) distIni = 0;
+      }, { passive: true });
+    })();
 
     document.addEventListener('cmat:projetor', function (ev) {
       if (ev && ev.detail && ev.detail.ativo) {
@@ -3047,6 +3127,11 @@
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
 
       var k = e.key;
+      if (e.ctrlKey || e.metaKey) {
+        if (k === '+' || k === '=') { e.preventDefault(); aplicarSlideZoom(slideZoom + 0.15); return; }
+        if (k === '-' || k === '_') { e.preventDefault(); aplicarSlideZoom(slideZoom - 0.15); return; }
+        if (k === '0') { e.preventDefault(); aplicarSlideZoom(1); return; }
+      }
       var teclaPasso = (k === 'ArrowRight' || k === 'Enter' || k === ' ' || k === 'Spacebar' || (k === 'Tab' && !e.shiftKey));
       if (teclaPasso) {
         var cardAtual = emSlides ? cards[indiceAtual] : null;
