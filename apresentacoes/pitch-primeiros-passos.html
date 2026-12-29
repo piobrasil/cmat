@@ -8,6 +8,37 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2" />
   <link rel="icon" type="image/png" href="../favicon.png?v=2" />
   <style>
+    /* Cor dinâmica oficial da série no ícone Compasso & Arco D e no Wordmark CMAT */
+    body[data-serie="7ano"] {
+      --serie-cor-pitch: #7c3aed;
+      --serie-cor-grad: #a855f7;
+      --serie-cor-dark: #a78bfa;
+      --serie-sombra: rgba(124, 58, 237, 0.36);
+    }
+    body[data-serie="8ano"] {
+      --serie-cor-pitch: #059669;
+      --serie-cor-grad: #10b981;
+      --serie-cor-dark: #34d399;
+      --serie-sombra: rgba(5, 150, 105, 0.36);
+    }
+    body[data-serie="9ano"] {
+      --serie-cor-pitch: #2563eb;
+      --serie-cor-grad: #0891b2;
+      --serie-cor-dark: #60a5fa;
+      --serie-sombra: rgba(37, 99, 235, 0.36);
+    }
+    body[data-serie] .pitch-brand-mark {
+      background: linear-gradient(135deg, var(--serie-cor-pitch), var(--serie-cor-grad));
+      box-shadow: 0 4px 12px var(--serie-sombra);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    body[data-serie] .cmat-wordmark-pitch {
+      --wm-acc: var(--serie-cor-pitch);
+    }
+    body[data-serie].slide-dark .cmat-wordmark-pitch {
+      --wm-acc: var(--serie-cor-dark);
+    }
+
     /* Seletor compacto de série encapsulado no badge da esquerda */
     .serie-dropdown-wrap {
       position: relative;
@@ -1813,7 +1844,9 @@
 
       function aplicarSerie(id) {
         var s = SERIES[id] || SERIES['7ano'];
-        try { localStorage.setItem(CHAVE_SERIE, id); } catch (e) {}
+        var chaveSerie = SERIES[id] ? id : '7ano';
+        document.body.setAttribute('data-serie', chaveSerie);
+        try { localStorage.setItem(CHAVE_SERIE, chaveSerie); } catch (e) {}
 
         document.querySelectorAll('[data-set-serie]').forEach(function (btn) {
           btn.classList.toggle('ativa', btn.getAttribute('data-set-serie') === id);
