@@ -2142,13 +2142,13 @@
     var links = document.querySelectorAll('.brand-link');
     if (!links || !links.length) return;
     var svg =
-      '<svg class="cmat-wordmark-svg" viewBox="14 8 206 41" fill="none" role="img" aria-label="CMAT">' +
-        '<path d="M46 16 A16 16 0 1 0 46 40" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round"/>' +
-        '<path d="M68 44 V13 L86 32 L104 13 V44" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M122 44 L140 12.5 L158 44" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<line x1="129.5" y1="33" x2="150.5" y2="33" stroke="var(--serie-cor, #2563eb)" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<path d="M174 13.5 H214" stroke="var(--text-main, #0f172a)" stroke-width="4.6" stroke-linecap="round"/>' +
-        '<path d="M194 21 V44" stroke="var(--serie-cor, #2563eb)" stroke-width="4.6" stroke-linecap="round"/>' +
+      '<svg class="cmat-wordmark-svg" viewBox="13 7 208 43" fill="none" role="img" aria-label="CMAT">' +
+        '<path d="M46 16 A16 16 0 1 0 46 40" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<path d="M68 44 V13 L86 32 L104 13 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M122 44 L140 12.5 L158 44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<line x1="129.5" y1="33" x2="150.5" y2="33" stroke="var(--serie-cor, #2563eb)" stroke-width="3.7" stroke-linecap="round"/>' +
+        '<path d="M174 13.5 H214" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<path d="M194 21.5 V44" stroke="var(--serie-cor, #2563eb)" stroke-width="5.3" stroke-linecap="round"/>' +
       '</svg>';
     links.forEach(function (a) {
       if (a.getAttribute('data-wordmark') === '1b') return;
