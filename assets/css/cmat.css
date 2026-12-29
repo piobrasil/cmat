@@ -1717,7 +1717,49 @@ footer strong {
 
 @media (max-width: 600px) {
   .cmat-wordmark-svg {
-    height: 21px;
+    height: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 0.5rem 0.65rem;
+    gap: 0.35rem;
+  }
+  .topbar-left {
+    gap: 0.45rem;
+  }
+  .cmat-wordmark-svg {
+    height: 17px;
+  }
+  .btn-indice,
+  .btn-ranking-topo,
+  .btn-projetor {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin-right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .btn-perfil-topo {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin-right: 0;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .btn-perfil-topo .btn-perfil-nome,
+  .btn-perfil-topo .btn-perfil-estrelas {
+    display: none !important;
+  }
+  .btn-perfil-topo .btn-perfil-avatar {
+    width: 26px;
+    height: 26px;
   }
 }
 
