@@ -192,6 +192,10 @@
                 if (!primeiroArquivo && b.arquivo) primeiroArquivo = b.arquivo;
               }
             });
+            if (cap.mapa && cap.mapa.status === 'pronto') {
+              totalProntos++;
+              if (!primeiroArquivo && cap.mapa.arquivo) primeiroArquivo = cap.mapa.arquivo;
+            }
             if (cap.revisao && cap.revisao.status === 'pronto') {
               totalProntos++;
               if (!primeiroArquivo && cap.revisao.arquivo) primeiroArquivo = cap.revisao.arquivo;
@@ -275,9 +279,24 @@
               }
             });
 
+            if (cap.mapa) {
+              var rotuloMapa = '◎ Mapa Mental • ' + (isGeo ? 'Geo Cap. ' : 'Cap. ') + cap.numero;
+              if (livroLiberado && cap.mapa.status === 'pronto' && cap.mapa.arquivo) {
+                html +=
+                  '<a class="link-mod mapa" href="' + base + cap.mapa.arquivo + '">' +
+                    '<span>' + rotuloMapa + '</span>' +
+                  '</a>';
+              } else {
+                html +=
+                  '<span class="link-mod indisponivel" aria-disabled="true">' +
+                    '<span>' + rotuloMapa + '</span>' +
+                  '</span>';
+              }
+            }
+
             if (cap.revisao) {
               var temJogo = !!cap.revisao.tem_jogo;
-              var rotuloRev = (temJogo ? '★ Jogo, Kahoot &amp; Revisão • ' : '★ Kahoot &amp; Revisão • ') + (isGeo ? 'Geo Cap. ' : 'Cap. ') + cap.numero;
+              var rotuloRev = (temJogo ? '★ Arena CMAT &amp; Jogo • ' : '★ Arena CMAT • ') + (isGeo ? 'Geo Cap. ' : 'Cap. ') + cap.numero;
               if (livroLiberado && cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
                 html +=
                   '<a class="link-mod revisao" href="' + base + cap.revisao.arquivo + '">' +

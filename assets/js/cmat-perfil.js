@@ -53,36 +53,68 @@
   ];
 
   var REGEX_CHAVE_UNICA = /^CMAT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
+  // Formato amplo para envio ao servidor (permite chaves especiais validadas só no backend)
+  var REGEX_CHAVE_ENVIO = /^CMAT-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
   var ALFABETO_CHAVE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var timerSyncPassaporte = null;
-  var ultimoStatusSync = 'Salvo neste aparelho';
+  var ultimoStatusSync = 'Modo Treino ativo — vincule sua Chave Oficial CMAT para salvar.';
 
-  function gerarChaveUnica() {
-    var parte = function () {
-      var s = '';
-      for (var i = 0; i < 4; i++) {
-        var idx = Math.floor(Math.random() * ALFABETO_CHAVE.length);
-        s += ALFABETO_CHAVE.charAt(idx);
-      }
-      return s;
-    };
-    return 'CMAT-' + parte() + '-' + parte();
-  }
+  /* ---------- Adaptador de Backend (CMAT_BACKEND — pronto p/ sandbox ou Supabase) ---------- */
+  var CMAT_BACKEND = {
+    endpoint: function () {
+      return window.CMAT_RANKING_ENDPOINT || URL_RANKING_REMOTO || '';
+    },
+    buscarPassaporte: function (chave) {
+      var url = this.endpoint();
+      if (!url || typeof fetch !== 'function') return Promise.reject(new Error('offline'));
+      return fetch(url + '?tipo=passaporte&chave=' + encodeURIComponent(chave)).then(function (r) { return r.json(); });
+    },
+    salvarPassaporte: function (chave, dados) {
+      var url = this.endpoint();
+      if (!url || typeof fetch !== 'function') return Promise.reject(new Error('offline'));
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ tipo: 'salvar_passaporte', chave: chave, dados: dados })
+      }).then(function (r) { return r.json(); });
+    },
+    registrarRanking: function (atividadeId, registro) {
+      var url = this.endpoint();
+      if (!url || typeof fetch !== 'function') return Promise.reject(new Error('offline'));
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ acao: 'registrar', atividade: atividadeId, registro: registro })
+      }).then(function (r) { return r.json(); });
+    }
+  };
 
   function chaveUnicaValida(ch) {
-    return REGEX_CHAVE_UNICA.test(String(ch || '').trim().toUpperCase());
+    return REGEX_CHAVE_ENVIO.test(String(ch || '').trim().toUpperCase());
   }
 
   function perfilPadrao() {
     return {
-      chave: gerarChaveUnica(),
+      chave: '',
+      papel: 'treino', // 'treino' | 'aluno' | 'professor'
+      vinculada: false,
       t: 0,
       s: 6,
       turma: TURMA_PADRAO,
       skin: 'astro',
       cor: '#22d3ee',
-      progresso: {} // { atividadeId: { estrelas, melhorPts, melhorAcertos, total } }
+      progresso: {} // { atividadeId: { estrelas, melhorPts, melhorAcertos, total, tent, prim, ult, tsPrim, tsUlt, n1, n2, n3 } }
     };
+  }
+
+  function ehModoTreino(p) {
+    var perfil = p || carregarPerfil();
+    return !perfil.vinculada || !perfil.chave || perfil.papel === 'treino';
+  }
+
+  function ehProfessorPassaporte(p) {
+    var perfil = p || carregarPerfil();
+    return !!perfil.vinculada && perfil.papel === 'professor';
   }
 
   function lerJSON(chave, fallback) {
@@ -107,7 +139,15 @@
   function sanitizarPerfil(p) {
     var base = perfilPadrao();
     if (!p || typeof p !== 'object') return base;
-    base.chave = chaveUnicaValida(p.chave) ? String(p.chave).trim().toUpperCase() : gerarChaveUnica();
+    var chaveLimpa = String(p.chave || '').trim().toUpperCase();
+    var vinculada = (p.vinculada === true) && chaveUnicaValida(chaveLimpa);
+    base.chave = vinculada ? chaveLimpa : '';
+    base.vinculada = vinculada;
+    if (vinculada) {
+      base.papel = (p.papel === 'professor') ? 'professor' : 'aluno';
+    } else {
+      base.papel = 'treino';
+    }
     var t = parseInt(p.t, 10);
     var s = parseInt(p.s, 10);
     base.t = (!isNaN(t) && t >= 0 && t < TITULOS.length) ? t : 0;
@@ -129,7 +169,7 @@
   function carregarPerfil() {
     var raw = lerJSON(CHAVE_PERFIL, null);
     var limpo = sanitizarPerfil(raw);
-    if (!raw || !chaveUnicaValida(raw.chave)) {
+    if (!raw || (raw.chave && !limpo.vinculada)) {
       salvarJSON(CHAVE_PERFIL, limpo);
     }
     return limpo;
@@ -142,7 +182,7 @@
     if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
       document.dispatchEvent(new CustomEvent('cmat:perfil-atualizado', { detail: limpo }));
     }
-    if (!opcoes || !opcoes.semSync) {
+    if ((!opcoes || !opcoes.semSync) && limpo.vinculada && limpo.chave) {
       agendarSyncPassaporte(900);
     }
     return limpo;
@@ -371,7 +411,8 @@
     'cmat_arquivo9_v1',
     'cmat_caderno_erros_7ano_v1',
     'cmat_caderno_erros_8ano_v1',
-    'cmat_caderno_erros_9ano_v1'
+    'cmat_caderno_erros_9ano_v1',
+    'cmat_arena_historico_v1'
   ];
 
   function paraBase64Url(str) {
@@ -423,27 +464,34 @@
   }
 
   function sincronizarPassaporteNuvem(cb) {
-    if (!URL_RANKING_REMOTO || typeof fetch !== 'function') {
+    var perfil = carregarPerfil();
+    if (ehModoTreino(perfil)) {
+      atualizarLabelSyncNuvem('Modo Treino: nada foi salvo na nuvem. Vincule sua Chave Oficial CMAT.', 'aviso');
+      if (cb) cb({ ok: false, modoTreino: true, erro: 'Modo Treino ativo.' });
+      return;
+    }
+    if (!CMAT_BACKEND.endpoint() || typeof fetch !== 'function') {
       atualizarLabelSyncNuvem('Salvo neste aparelho (offline).', '');
       if (cb) cb({ ok: false, erro: 'Sem conexão.' });
       return;
     }
-    var perfil = carregarPerfil();
     var pacote = montarPacotePassaporte(perfil);
     atualizarLabelSyncNuvem('Sincronizando com a nuvem…', '');
-    fetch(URL_RANKING_REMOTO, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        tipo: 'salvar_passaporte',
-        chave: perfil.chave,
-        dados: pacote
-      })
-    })
-      .then(function (r) { return r.json(); })
+    CMAT_BACKEND.salvarPassaporte(perfil.chave, pacote)
       .then(function (res) {
         if (res && res.ok) {
-          atualizarLabelSyncNuvem('✓ Sincronizado na nuvem! Use sempre esta mesma chave.', 'ok');
+          if (res.papel && res.papel !== perfil.papel) {
+            perfil.papel = res.papel === 'professor' ? 'professor' : 'aluno';
+            salvarJSON(CHAVE_PERFIL, perfil);
+            atualizarBotaoTopo(perfil);
+          }
+          var msg = res.papel === 'professor'
+            ? '✓ Passaporte do Professor sincronizado (fora do ranking dos alunos).'
+            : '✓ Sincronizado na nuvem! Use sempre esta mesma chave.';
+          atualizarLabelSyncNuvem(msg, 'ok');
+          if (cb) cb(res);
+        } else if (res && (res.codigo === 'NAO_EMITIDA' || res.codigo === 'BLOQUEADA')) {
+          atualizarLabelSyncNuvem(res.erro || 'Chave não autorizada na nuvem.', 'erro');
           if (cb) cb(res);
         } else {
           atualizarLabelSyncNuvem('Salvo neste aparelho — sincronizará depois.', '');
@@ -457,6 +505,8 @@
   }
 
   function agendarSyncPassaporte(atrasoMs) {
+    var perfil = carregarPerfil();
+    if (ehModoTreino(perfil)) return;
     if (timerSyncPassaporte) clearTimeout(timerSyncPassaporte);
     timerSyncPassaporte = setTimeout(function () {
       timerSyncPassaporte = null;
@@ -464,48 +514,151 @@
     }, atrasoMs || 1200);
   }
 
-  function recuperarPassaportePorChave(chaveBruta, cb) {
+  function mesclarProgressoLocalComNuvem(nuvemP, localP) {
+    var out = {};
+    var a = (nuvemP && typeof nuvemP === 'object') ? nuvemP : {};
+    var b = (localP && typeof localP === 'object') ? localP : {};
+    Object.keys(a).concat(Object.keys(b)).forEach(function (id) {
+      if (!chaveProgressoValida(id) || out[id]) return;
+      var ra = a[id];
+      var rb = b[id];
+      if (ra && !rb) { out[id] = ra; return; }
+      if (!ra && rb) { out[id] = rb; return; }
+      var total = Math.max(Number(ra.total || 8), Number(rb.total || 8));
+      var melhorAcertos = Math.min(total, Math.max(Number(ra.melhorAcertos || 0), Number(rb.melhorAcertos || 0)));
+      var item = {
+        estrelas: Math.max(Number(ra.estrelas || 0), Number(rb.estrelas || 0)),
+        melhorPts: Math.max(Number(ra.melhorPts || 0), Number(rb.melhorPts || 0)),
+        melhorAcertos: melhorAcertos,
+        total: total
+      };
+      var tentA = Number(ra.tent || 0), tentB = Number(rb.tent || 0);
+      if (tentA || tentB) item.tent = Math.max(tentA, tentB);
+      var taP = Number(ra.tsPrim || 0), tbP = Number(rb.tsPrim || 0);
+      if (ra.prim !== undefined && rb.prim !== undefined) {
+        item.prim = (taP && tbP && tbP < taP) ? rb.prim : ra.prim;
+        if (taP || tbP) item.tsPrim = (taP && tbP) ? Math.min(taP, tbP) : (taP || tbP);
+      } else if (ra.prim !== undefined) {
+        item.prim = ra.prim; if (taP) item.tsPrim = taP;
+      } else if (rb.prim !== undefined) {
+        item.prim = rb.prim; if (tbP) item.tsPrim = tbP;
+      }
+      var taU = Number(ra.tsUlt || 0), tbU = Number(rb.tsUlt || 0);
+      var rec = tbU >= taU ? rb : ra;
+      var ant = tbU >= taU ? ra : rb;
+      if (rec.ult !== undefined) item.ult = rec.ult; else if (ant.ult !== undefined) item.ult = ant.ult;
+      if (taU || tbU) item.tsUlt = Math.max(taU, tbU);
+      ['n1', 'n2', 'n3'].forEach(function (nk) {
+        if (Array.isArray(rec[nk])) item[nk] = rec[nk];
+        else if (Array.isArray(ant[nk])) item[nk] = ant[nk];
+      });
+      out[id] = item;
+    });
+    return out;
+  }
+
+  function aplicarDadosPassaporte(chave, papel, d, opcoes) {
+    var atual = carregarPerfil();
+    var aproveitarLocal = !!(opcoes && opcoes.aproveitarSessaoLocal);
+    var progressoFinal = aproveitarLocal
+      ? mesclarProgressoLocalComNuvem(d.p, atual.progresso)
+      : ((d && d.p && typeof d.p === 'object') ? d.p : {});
+    var novo = salvarPerfil({
+      chave: chave,
+      vinculada: true,
+      papel: papel === 'professor' ? 'professor' : 'aluno',
+      t: d.t !== undefined ? d.t : atual.t,
+      s: d.s !== undefined ? d.s : atual.s,
+      turma: d.u || atual.turma,
+      skin: d.k || atual.skin,
+      cor: d.c || atual.cor,
+      progresso: progressoFinal
+    }, { semSync: !aproveitarLocal });
+    if (d && d.e && typeof d.e === 'object' && window.localStorage) {
+      CHAVES_BACKUP_EXTRAS.forEach(function (k) {
+        if (d.e[k] && typeof d.e[k] === 'object') {
+          if (!aproveitarLocal || !window.localStorage.getItem(k)) {
+            try { window.localStorage.setItem(k, JSON.stringify(d.e[k])); } catch (err) {}
+          }
+        }
+      });
+    }
+    if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('cmat:easter-egg-atualizado', { detail: { restaurado: true } }));
+    }
+    return novo;
+  }
+
+  function desvincularPassaporte() {
+    var limpo = perfilPadrao();
+    salvarJSON(CHAVE_PERFIL, limpo);
+    atualizarBotaoTopo(limpo);
+    atualizarLabelSyncNuvem('Modo Treino ativo — vincule sua Chave Oficial CMAT para salvar.', 'aviso');
+    if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('cmat:perfil-atualizado', { detail: limpo }));
+    }
+    return limpo;
+  }
+
+  function recuperarPassaportePorChave(chaveBruta, cb, opcoes) {
     var chave = String(chaveBruta || '').trim().toUpperCase();
     if (!chaveUnicaValida(chave)) {
       if (cb) cb({ ok: false, erro: 'Formato inválido. Use o padrão CMAT-XXXX-XXXX.' });
       return;
     }
-    if (!URL_RANKING_REMOTO || typeof fetch !== 'function') {
-      if (cb) cb({ ok: false, erro: 'Sem conexão para recuperar agora.' });
+    if (!CMAT_BACKEND.endpoint() || typeof fetch !== 'function') {
+      if (cb) cb({ ok: false, erro: 'Sem conexão para validar sua chave agora.' });
       return;
     }
-    fetch(URL_RANKING_REMOTO + '?tipo=passaporte&chave=' + encodeURIComponent(chave))
-      .then(function (r) { return r.json(); })
+    CMAT_BACKEND.buscarPassaporte(chave)
       .then(function (res) {
-        if (!res || !res.ok || !res.dados) {
+        if (!res || !res.ok) {
           if (cb) cb({ ok: false, erro: (res && res.erro) || 'Chave não encontrada.' });
           return;
         }
-        var d = res.dados;
-        var novo = salvarPerfil({
-          chave: chave,
-          t: d.t,
-          s: d.s,
-          turma: d.u,
-          skin: d.k,
-          cor: d.c,
-          progresso: d.p
-        }, { semSync: true });
-        if (d.e && typeof d.e === 'object' && window.localStorage) {
-          CHAVES_BACKUP_EXTRAS.forEach(function (k) {
-            if (d.e[k] && typeof d.e[k] === 'object') {
-              try { window.localStorage.setItem(k, JSON.stringify(d.e[k])); } catch (err) {}
-            }
-          });
+        var d = res.dados || {};
+        var papel = res.papel === 'professor' ? 'professor' : 'aluno';
+        var atual = carregarPerfil();
+        var qtdLocal = Object.keys(atual.progresso || {}).length;
+        // Se estava em Modo Treino com progresso local e o chamador pediu confirmação, devolve pendência
+        if (opcoes && opcoes.pedirConfirmacao && ehModoTreino(atual) && qtdLocal > 0) {
+          if (cb) {
+            cb({
+              ok: true,
+              precisaConfirmar: true,
+              qtdLocal: qtdLocal,
+              chave: chave,
+              papel: papel,
+              dados: d
+            });
+          }
+          return;
         }
-        if (typeof document !== 'undefined' && typeof CustomEvent === 'function') {
-          document.dispatchEvent(new CustomEvent('cmat:easter-egg-atualizado', { detail: { restaurado: true } }));
-        }
-        if (cb) cb({ ok: true, perfil: novo });
+        var novo = aplicarDadosPassaporte(chave, papel, d, opcoes);
+        if (cb) cb({ ok: true, perfil: novo, papel: papel });
       })
       .catch(function () {
         if (cb) cb({ ok: false, erro: 'Não foi possível conectar. Tente novamente com internet.' });
       });
+  }
+
+  function calcularDominioAtividade(item) {
+    if (!item || typeof item !== 'object') return 'nao_iniciado';
+    var total = Math.max(1, Number(item.total || 8));
+    var tent = Number(item.tent || 1);
+    var prim = item.prim !== undefined ? Number(item.prim) : Number(item.melhorAcertos || 0);
+    var ult = item.ult !== undefined ? Number(item.ult) : Number(item.melhorAcertos || 0);
+    var pctPrim = prim / total;
+    var pctUlt = ult / total;
+    var tsUlt = Number(item.tsUlt || 0);
+    var diasSem = tsUlt > 0 ? Math.floor((Math.floor(Date.now() / 1000) - tsUlt) / 86400) : 0;
+
+    if (diasSem > 21 && (pctUlt >= 0.75 || pctPrim >= 0.75)) return 'revisar';
+    if (pctPrim >= 0.875 && diasSem <= 21) return 'dominado';
+    if (pctUlt >= 0.75 && tent >= 2 && pctPrim >= 0.5) return 'consolidado';
+    if (tent >= 2 && (pctPrim < 0.5 || pctUlt < 0.5)) return 'apoio';
+    if (pctUlt >= 0.5) return 'praticando';
+    return 'apoio';
   }
 
   function exportarPassaporte(p) {
@@ -583,12 +736,35 @@
 
     var atual = perfil.progresso[atividadeId] || { estrelas: 0, melhorPts: 0, melhorAcertos: 0, total: total };
     var novoRecorde = pontos > (atual.melhorPts || 0) && pontos > 0;
-    perfil.progresso[atividadeId] = {
+    var agoraSeg = Math.floor(Date.now() / 1000);
+    var novoItem = {
       estrelas: Math.max(atual.estrelas || 0, estrelas),
       melhorPts: Math.max(atual.melhorPts || 0, pontos),
       melhorAcertos: Math.max(atual.melhorAcertos || 0, acertos),
-      total: total
+      total: total,
+      tent: Math.max(0, Number(atual.tent || 0)) + 1,
+      prim: atual.prim !== undefined ? atual.prim : acertos,
+      ult: acertos,
+      tsPrim: Number(atual.tsPrim || 0) > 0 ? Number(atual.tsPrim) : agoraSeg,
+      tsUlt: agoraSeg
     };
+    if (dados && dados.porNivel && typeof dados.porNivel === 'object') {
+      ['n1', 'n2', 'n3'].forEach(function (nk) {
+        var par = dados.porNivel[nk];
+        if (Array.isArray(par) && par.length >= 2 && Number(par[1]) > 0) {
+          novoItem[nk] = [Math.min(Number(par[1]), Math.max(0, Number(par[0]))), Number(par[1])];
+        } else if (Array.isArray(atual[nk])) {
+          novoItem[nk] = atual[nk];
+        }
+      });
+    } else {
+      ['n1', 'n2', 'n3'].forEach(function (nk) {
+        if (Array.isArray(atual[nk])) novoItem[nk] = atual[nk];
+      });
+    }
+    perfil.progresso[atividadeId] = novoItem;
+    var emTreino = ehModoTreino(perfil);
+    var ehProf = ehProfessorPassaporte(perfil);
     perfil = salvarPerfil(perfil);
 
     var desbloqueios = [];
@@ -600,99 +776,94 @@
     var rankings = lerRankings();
     var lista = Array.isArray(rankings[atividadeId]) ? rankings[atividadeId] : [];
     var meuNome = getCodinome(perfil);
-    var minhaChave = perfil.chave;
-    var registro = {
-      chaveLocal: minhaChave,
-      nome: meuNome,
-      turma: perfil.turma,
-      skin: perfil.skin,
-      cor: perfil.cor,
-      pontos: pontos,
-      acertos: acertos,
-      total: total,
-      estrelas: estrelas,
-      ts: Date.now()
-    };
+    var minhaChave = perfil.chave || 'TREINO';
 
-    // Deduplicação local por chave única (com fallback por nome + turma para registros antigos)
-    var idxExistente = -1;
-    for (var i = 0; i < lista.length; i++) {
-      if ((lista[i].chaveLocal && lista[i].chaveLocal === minhaChave) ||
-          (!lista[i].chaveLocal && lista[i].nome === meuNome && lista[i].turma === perfil.turma)) {
-        idxExistente = i;
-        break;
-      }
-    }
-    if (idxExistente !== -1) {
-      var prev = lista[idxExistente];
-      var melhor = {
+    // Em Modo Treino ou Passaporte do Professor, NÃO grava no ranking local nem remoto
+    if (!emTreino && !ehProf) {
+      var registro = {
         chaveLocal: minhaChave,
         nome: meuNome,
         turma: perfil.turma,
         skin: perfil.skin,
         cor: perfil.cor,
-        pontos: Math.max(prev.pontos || 0, pontos),
-        acertos: Math.max(prev.acertos || 0, acertos),
+        pontos: pontos,
+        acertos: acertos,
         total: total,
-        estrelas: Math.max(prev.estrelas || 0, estrelas),
+        estrelas: estrelas,
         ts: Date.now()
       };
-      lista[idxExistente] = melhor;
-      registro = melhor;
-    } else {
-      lista.push(registro);
-    }
 
-    // Mantém lista geral deduplicada (até 100 alunos) para calcular posição fora do TOP 5
-    rankings[atividadeId] = ordenarRegistros(lista).slice(0, 100);
-    salvarJSON(CHAVE_RANKINGS, rankings);
+      // Deduplicação local por chave única (com fallback por nome + turma para registros antigos)
+      var idxExistente = -1;
+      for (var i = 0; i < lista.length; i++) {
+        if ((lista[i].chaveLocal && lista[i].chaveLocal === minhaChave) ||
+            (!lista[i].chaveLocal && lista[i].nome === meuNome && lista[i].turma === perfil.turma)) {
+          idxExistente = i;
+          break;
+        }
+      }
+      if (idxExistente !== -1) {
+        var prev = lista[idxExistente];
+        var melhor = {
+          chaveLocal: minhaChave,
+          nome: meuNome,
+          turma: perfil.turma,
+          skin: perfil.skin,
+          cor: perfil.cor,
+          pontos: Math.max(prev.pontos || 0, pontos),
+          acertos: Math.max(prev.acertos || 0, acertos),
+          total: total,
+          estrelas: Math.max(prev.estrelas || 0, estrelas),
+          ts: Date.now()
+        };
+        lista[idxExistente] = melhor;
+        registro = melhor;
+      } else {
+        lista.push(registro);
+      }
 
-    // Salva também nas 5 melhores marcas pessoais deste jogador (por chave única) nesta atividade
-    var CHAVE_PESSOAL = 'cmat_meus_top5_v1';
-    var pessoais = lerJSON(CHAVE_PESSOAL, {});
-    var chaveP = minhaChave + '|' + atividadeId;
-    var chavePAntiga = meuNome + '|' + perfil.turma + '|' + atividadeId;
-    var listaP = Array.isArray(pessoais[chaveP])
-      ? pessoais[chaveP]
-      : (Array.isArray(pessoais[chavePAntiga]) ? pessoais[chavePAntiga].slice() : []);
-    listaP.push({
-      nome: meuNome,
-      turma: perfil.turma,
-      skin: perfil.skin,
-      cor: perfil.cor,
-      pontos: pontos,
-      acertos: acertos,
-      total: total,
-      estrelas: estrelas,
-      ts: Date.now()
-    });
-    pessoais[chaveP] = ordenarRegistros(listaP).slice(0, 5);
-    if (chavePAntiga !== chaveP && pessoais[chavePAntiga]) delete pessoais[chavePAntiga];
-    salvarJSON(CHAVE_PESSOAL, pessoais);
+      // Mantém lista geral deduplicada (até 100 alunos) para calcular posição fora do TOP 5
+      rankings[atividadeId] = ordenarRegistros(lista).slice(0, 100);
+      salvarJSON(CHAVE_RANKINGS, rankings);
 
-    if (URL_RANKING_REMOTO && typeof fetch === 'function') {
-      var registroRemoto = {
-        nome: registro.nome,
-        turma: registro.turma,
-        skin: registro.skin,
-        cor: registro.cor,
-        pontos: registro.pontos,
-        acertos: registro.acertos,
-        total: registro.total,
-        chave: perfil.chave
-      };
-      fetch(URL_RANKING_REMOTO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ acao: 'registrar', atividade: atividadeId, registro: registroRemoto })
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (dados) {
-          if (dados && dados.ok) {
-            mesclarRankingRemoto(atividadeId, dados.geral || dados.top5);
-          }
-        })
-        .catch(function () {});
+      // Salva também nas 5 melhores marcas pessoais deste jogador (por chave única) nesta atividade
+      var CHAVE_PESSOAL = 'cmat_meus_top5_v1';
+      var pessoais = lerJSON(CHAVE_PESSOAL, {});
+      var chaveP = minhaChave + '|' + atividadeId;
+      var listaP = Array.isArray(pessoais[chaveP]) ? pessoais[chaveP] : [];
+      listaP.push({
+        nome: meuNome,
+        turma: perfil.turma,
+        skin: perfil.skin,
+        cor: perfil.cor,
+        pontos: pontos,
+        acertos: acertos,
+        total: total,
+        estrelas: estrelas,
+        ts: Date.now()
+      });
+      pessoais[chaveP] = ordenarRegistros(listaP).slice(0, 5);
+      salvarJSON(CHAVE_PESSOAL, pessoais);
+
+      if (CMAT_BACKEND.endpoint() && typeof fetch === 'function') {
+        var registroRemoto = {
+          nome: registro.nome,
+          turma: registro.turma,
+          skin: registro.skin,
+          cor: registro.cor,
+          pontos: registro.pontos,
+          acertos: registro.acertos,
+          total: registro.total,
+          chave: perfil.chave
+        };
+        CMAT_BACKEND.registrarRanking(atividadeId, registroRemoto)
+          .then(function (dadosRes) {
+            if (dadosRes && dadosRes.ok) {
+              mesclarRankingRemoto(atividadeId, dadosRes.geral || dadosRes.top5);
+            }
+          })
+          .catch(function () {});
+      }
     }
 
     if (window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
@@ -729,7 +900,9 @@
     return {
       estrelas: estrelas,
       desbloqueios: desbloqueios,
-      top5: rankings[atividadeId].slice(0, 5),
+      modoTreino: emTreino,
+      ignoradoRanking: ehProf,
+      top5: (rankings[atividadeId] || []).slice(0, 5),
       perfil: perfil
     };
   }
@@ -1068,11 +1241,20 @@
     var perfil = p || carregarPerfil();
     var ee = lerDadosEggs();
     var estrelas = totalEstrelas(perfil);
-    btn.title = getCodinome(perfil) + ' (' + perfil.turma + ') • ' + estrelas + ' ★ • ' + ee.encontrados + '/' + ee.total + ' relíquias • Clique para abrir Conquistas & Perfil';
+    var emTreino = ehModoTreino(perfil);
+    var ehProf = ehProfessorPassaporte(perfil);
+    var selo = emTreino
+      ? '<span class="btn-perfil-estrelas" style="background:#fef3c7;color:#92400e;border-color:#f59e0b;">TREINO</span>'
+      : (ehProf
+        ? '<span class="btn-perfil-estrelas" style="background:#dbeafe;color:#1e40af;border-color:#60a5fa;">PROF</span>'
+        : '<span class="btn-perfil-estrelas">' + estrelas + ' ★</span>');
+    btn.title = getCodinome(perfil) + ' (' + perfil.turma + ') • ' +
+      (emTreino ? 'MODO TREINO — vincule sua Chave Oficial para salvar' : (ehProf ? 'Passaporte de Teste do Professor' : (estrelas + ' ★ • ' + ee.encontrados + '/' + ee.total + ' relíquias'))) +
+      ' • Clique para abrir Conquistas & Perfil';
     btn.innerHTML =
       '<span class="btn-perfil-avatar">' + svgAvatar(perfil.skin, perfil.cor, 22) + '</span>' +
       '<span class="btn-perfil-nome">' + getCodinome(perfil) + '</span>' +
-      '<span class="btn-perfil-estrelas">' + estrelas + ' ★</span>';
+      selo;
   }
 
   function selecionarAbaPerfil(aba) {
@@ -1116,7 +1298,21 @@
     if (selS) selS.value = String(p.s);
     if (selU) selU.value = p.turma;
     var campoChave = document.getElementById('cmat-chave-unica-input');
-    if (campoChave && p.chave) campoChave.value = p.chave;
+    var boxAtiva = document.getElementById('cmat-chave-vinculada-box');
+    var boxTreino = document.getElementById('cmat-chave-treino-box');
+    var seloPapel = document.getElementById('cmat-chave-selo-estado');
+    if (campoChave) campoChave.value = p.vinculada ? p.chave : '';
+    if (boxAtiva) boxAtiva.style.display = p.vinculada ? 'flex' : 'none';
+    if (boxTreino) boxTreino.style.display = p.vinculada ? 'none' : 'block';
+    if (seloPapel) {
+      if (ehModoTreino(p)) {
+        seloPapel.innerHTML = '<div class="passaporte-nota" style="margin-top:0; background:#fffbeb; border-color:#f59e0b; color:#92400e;"><strong>Modo Treino ativo:</strong> você pode explorar e jogar tudo normalmente, mas <strong>nenhuma pontuação, estrela ou evolução será salva no seu usuário</strong> até vincular sua Chave Oficial CMAT.</div>';
+      } else if (ehProfessorPassaporte(p)) {
+        seloPapel.innerHTML = '<div class="passaporte-nota" style="margin-top:0; background:#eff6ff; border-color:#60a5fa; color:#1e40af;"><strong>Passaporte de Teste do Professor:</strong> seu progresso é salvo na nuvem e fica automaticamente <strong>fora do ranking e das médias das turmas</strong>.</div>';
+      } else {
+        seloPapel.innerHTML = '<div class="passaporte-nota" style="margin-top:0; background:#ecfdf5; border-color:#34d399; color:#065f46;"><strong>Passaporte Oficial vinculado:</strong> sua evolução, estrelas, domínio e conquistas são salvos automaticamente na nuvem.</div>';
+      }
+    }
     if (prevAv) prevAv.innerHTML = svgAvatar(p.skin, p.cor, 50);
     if (prevNome) prevNome.textContent = getCodinome(p);
     if (prevSub) {
@@ -1207,6 +1403,12 @@
         somaRecordes += Number((p.progresso[k] && p.progresso[k].melhorPts) || 0);
       });
       var perfeitosResumo = totalDesafiosPerfeitos(p);
+      var arenaHist = lerJSON('cmat_arena_historico_v1', {});
+      var arenaPartidas = Number(arenaHist.partidas || 0);
+      var arenaPodios = Number(arenaHist.podios || 0);
+      var arenaAcertos = Number(arenaHist.acertos || 0);
+      var arenaQuestoes = Number(arenaHist.questoes || 0);
+      var arenaMelhor = Number(arenaHist.melhorPts || 0);
       var htmlAtiv =
         '<div class="perfil-ativ-item" style="background:#f8fafc; border-color:#cbd5e1;">' +
           '<div><strong>📊 Resumo da Jornada</strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
@@ -1219,6 +1421,14 @@
         '<div class="perfil-ativ-item" style="background:#eff6ff; border-color:#bfdbfe;">' +
           '<div><strong>🔎 Pontos de Explorador (Easter Eggs)</strong><div style="font-size:0.74rem; color:var(--text-sec);">' + ee.encontrados + ' de ' + ee.total + ' relíquias descobertas</div></div>' +
           '<strong style="color:var(--blue);">+' + ee.pontos + ' pts</strong>' +
+        '</div>' +
+        '<div class="perfil-ativ-item" style="background:#f0f9ff; border-color:#bae6fd;">' +
+          '<div><strong>🏆 Arena ao Vivo (separada do ranking geral ★)</strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
+            arenaPartidas + (arenaPartidas === 1 ? ' participação' : ' participações') +
+            ' • ' + arenaPodios + (arenaPodios === 1 ? ' pódio' : ' pódios') +
+            ' • ' + arenaAcertos + '/' + arenaQuestoes + ' acertos' +
+          '</div></div>' +
+          '<strong style="color:#0369a1;">' + (arenaMelhor > 0 ? (arenaMelhor.toLocaleString('pt-BR') + ' pts (recorde)') : '—') + '</strong>' +
         '</div>';
 
       if (!chaves.length) {
@@ -1358,23 +1568,33 @@
         '</div>' +
 
         '<div class="perfil-tab-painel" data-ppanel="chave">' +
-          '<div class="passaporte-nota" style="margin-top:0;">' +
-            '<strong>Salvamento automático:</strong> seu codinome, suas estrelas, conquistas, Easter Eggs e campanhas ficam gravados neste navegador e são recuperados automaticamente nos próximos acessos.' +
-          '</div>' +
+          '<div id="cmat-chave-selo-estado"></div>' +
           '<div class="passaporte-backup-box">' +
-            '<div class="passaporte-backup-titulo">🔑 Sua Chave Única Permanente</div>' +
-            '<p class="passaporte-backup-desc">Guarde esta <strong>única chave</strong> no e-mail, Google Keep ou notas. Mesmo que você troque de aparelho, limpe o navegador ou mude seu codinome/avatar depois, ela recupera seu progresso mais recente e atualiza seu nome no ranking!</p>' +
-            '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
-              '<input type="text" id="cmat-chave-unica-input" class="passaporte-campo" readonly style="flex:1; min-width:170px; font-weight:800; font-size:0.9rem; text-align:center; letter-spacing:0.06em;" />' +
-              '<button type="button" id="btn-copiar-chave-unica" class="btn btn-blue" style="padding:0.5rem 0.85rem; font-size:0.82rem;">📋 Copiar minha chave</button>' +
+            '<div class="passaporte-backup-titulo">🔑 Passaporte Oficial CMAT</div>' +
+            '<div id="cmat-chave-treino-box">' +
+              '<p class="passaporte-backup-desc">Digite a <strong>Chave Oficial</strong> entregue pelo Prof. Pedro (ex.: <code>CMAT-K7P2-9X4M</code>) para salvar sua evolução e participar do ranking. Somente o seu professor consegue vincular sua chave para acompanhar seu desenvolvimento — no site público aparece apenas seu codinome.</p>' +
+              '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+                '<input type="text" id="cmat-recuperar-chave-input" class="passaporte-campo" placeholder="Digite sua chave (ex.: CMAT-K7P2-9X4M)" style="flex:1; min-width:190px; font-size:0.86rem; text-transform:uppercase; font-weight:700; letter-spacing:0.04em;" />' +
+                '<button type="button" id="btn-recuperar-chave" class="btn btn-blue" style="padding:0.5rem 0.9rem; font-size:0.82rem;">Vincular chave</button>' +
+              '</div>' +
+              '<div id="cmat-chave-confirmar-mescla" style="display:none; margin-top:0.7rem; padding:0.75rem; border-radius:10px; border:1px solid #f59e0b; background:#fffbeb; color:#92400e; font-size:0.8rem;">' +
+                '<div id="cmat-chave-confirmar-txt" style="margin-bottom:0.55rem; font-weight:700;"></div>' +
+                '<div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' +
+                  '<button type="button" id="btn-mescla-so-nuvem" class="btn btn-blue btn-sm">Só carregar minha chave</button>' +
+                  '<button type="button" id="btn-mescla-aproveitar" class="btn btn-outline btn-sm">Aproveitar sessão atual</button>' +
+                  '<button type="button" id="btn-mescla-cancelar" class="btn btn-outline btn-sm">Cancelar</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div id="cmat-chave-vinculada-box" style="display:none; flex-direction:column; gap:0.55rem;">' +
+              '<p class="passaporte-backup-desc" style="margin:0;">Esta é a sua chave vinculada neste navegador. Em computadores compartilhados, lembre-se de clicar em <strong>Sair desta chave</strong> ao terminar.</p>' +
+              '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+                '<input type="text" id="cmat-chave-unica-input" class="passaporte-campo" readonly style="flex:1; min-width:170px; font-weight:800; font-size:0.9rem; text-align:center; letter-spacing:0.06em;" />' +
+                '<button type="button" id="btn-copiar-chave-unica" class="btn btn-blue" style="padding:0.5rem 0.85rem; font-size:0.82rem;">📋 Copiar</button>' +
+                '<button type="button" id="btn-desvincular-chave" class="btn btn-outline" style="padding:0.5rem 0.85rem; font-size:0.82rem;">Sair desta chave</button>' +
+              '</div>' +
             '</div>' +
             '<div id="cmat-passaporte-status" class="passaporte-status" aria-live="polite"></div>' +
-            '<hr style="border:0; border-top:1px dashed #cbd5e1; margin:0.25rem 0;" />' +
-            '<div class="passaporte-backup-titulo" style="font-size:0.8rem;">📥 Já tem uma chave salva? Recuperar progresso</div>' +
-            '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
-              '<input type="text" id="cmat-recuperar-chave-input" class="passaporte-campo" placeholder="Cole aqui sua chave (ex.: CMAT-K7P2-9X4M)" style="flex:1; min-width:190px; font-size:0.8rem;" />' +
-              '<button type="button" id="btn-recuperar-chave" class="btn" style="padding:0.5rem 0.85rem; font-size:0.82rem;">Recuperar</button>' +
-            '</div>' +
           '</div>' +
         '</div>' +
 
@@ -1486,12 +1706,17 @@
 
     var campoChaveUnica = document.getElementById('cmat-chave-unica-input');
     var btnCopiarChave = document.getElementById('btn-copiar-chave-unica');
+    var btnDesvincular = document.getElementById('btn-desvincular-chave');
     var campoRecuperar = document.getElementById('cmat-recuperar-chave-input');
     var btnRecuperar = document.getElementById('btn-recuperar-chave');
     var statusPass = document.getElementById('cmat-passaporte-status');
+    var boxConfirmar = document.getElementById('cmat-chave-confirmar-mescla');
+    var txtConfirmar = document.getElementById('cmat-chave-confirmar-txt');
+    var pendenciaVinculo = null;
 
     if (campoChaveUnica) {
-      campoChaveUnica.value = carregarPerfil().chave;
+      var pIni = carregarPerfil();
+      campoChaveUnica.value = pIni.vinculada ? pIni.chave : '';
     }
     if (statusPass) {
       statusPass.textContent = ultimoStatusSync;
@@ -1501,9 +1726,40 @@
       atualizarLabelSyncNuvem(msg, tipo);
     }
 
+    function finalizarVinculo(aproveitar) {
+      if (!pendenciaVinculo) return;
+      var info = pendenciaVinculo;
+      pendenciaVinculo = null;
+      if (boxConfirmar) boxConfirmar.style.display = 'none';
+      aplicarDadosPassaporte(info.chave, info.papel, info.dados, { aproveitarSessaoLocal: aproveitar });
+      if (campoRecuperar) campoRecuperar.value = '';
+      if (aproveitar) {
+        sincronizarPassaporteNuvem();
+      }
+      preencherModalPerfil();
+      mostrarStatusPass(
+        aproveitar
+          ? '✓ Chave vinculada e sessão atual mesclada com seu progresso!'
+          : '✓ Chave vinculada! Progresso oficial carregado da nuvem.',
+        'ok'
+      );
+    }
+
+    var btnSoNuvem = document.getElementById('btn-mescla-so-nuvem');
+    var btnAproveitar = document.getElementById('btn-mescla-aproveitar');
+    var btnCancelarMescla = document.getElementById('btn-mescla-cancelar');
+    if (btnSoNuvem) btnSoNuvem.addEventListener('click', function () { finalizarVinculo(false); });
+    if (btnAproveitar) btnAproveitar.addEventListener('click', function () { finalizarVinculo(true); });
+    if (btnCancelarMescla) btnCancelarMescla.addEventListener('click', function () {
+      pendenciaVinculo = null;
+      if (boxConfirmar) boxConfirmar.style.display = 'none';
+      mostrarStatusPass('Vínculo cancelado. Você segue em Modo Treino.', '');
+    });
+
     if (btnCopiarChave && campoChaveUnica) {
       btnCopiarChave.addEventListener('click', function () {
         var ch = carregarPerfil().chave;
+        if (!ch) return;
         campoChaveUnica.value = ch;
         campoChaveUnica.focus();
         campoChaveUnica.select();
@@ -1511,35 +1767,62 @@
         sincronizarPassaporteNuvem();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(ch).then(function () {
-            mostrarStatusPass('✓ Chave ' + ch + ' copiada! Guarde uma única vez em local seguro.', 'ok');
+            mostrarStatusPass('✓ Chave ' + ch + ' copiada!', 'ok');
           }).catch(function () {
-            mostrarStatusPass('Chave pronta acima! Copie manualmente e guarde em local seguro.', 'ok');
+            mostrarStatusPass('Chave pronta acima! Copie manualmente.', 'ok');
           });
         } else {
-          mostrarStatusPass('Chave pronta acima! Copie manualmente e guarde em local seguro.', 'ok');
+          mostrarStatusPass('Chave pronta acima! Copie manualmente.', 'ok');
         }
       });
     }
 
+    if (btnDesvincular) {
+      btnDesvincular.addEventListener('click', function () {
+        desvincularPassaporte();
+        pendenciaVinculo = null;
+        if (boxConfirmar) boxConfirmar.style.display = 'none';
+        preencherModalPerfil();
+      });
+    }
+
     if (btnRecuperar && campoRecuperar) {
-      btnRecuperar.addEventListener('click', function () {
+      var executarVinculo = function () {
         var ch = (campoRecuperar.value || '').trim().toUpperCase();
         if (!ch) {
-          mostrarStatusPass('Cole sua chave no formato CMAT-XXXX-XXXX.', 'erro');
+          mostrarStatusPass('Digite sua chave oficial no formato CMAT-XXXX-XXXX.', 'erro');
           campoRecuperar.focus();
           return;
         }
-        mostrarStatusPass('Buscando seu progresso na nuvem…', '');
+        mostrarStatusPass('Validando sua chave na nuvem…', '');
         recuperarPassaportePorChave(ch, function (res) {
+          if (res && res.ok && res.precisaConfirmar) {
+            pendenciaVinculo = res;
+            if (txtConfirmar) {
+              txtConfirmar.textContent = 'Você jogou ' + res.qtdLocal + ' atividade(s) nesta sessão de Modo Treino. Deseja aproveitar esses dados na chave ' + res.chave + '?';
+            }
+            if (boxConfirmar) boxConfirmar.style.display = 'block';
+            mostrarStatusPass('Escolha abaixo como deseja concluir o vínculo.', '');
+            return;
+          }
           if (res && res.ok) {
             if (campoChaveUnica) campoChaveUnica.value = carregarPerfil().chave;
             campoRecuperar.value = '';
             preencherModalPerfil();
-            mostrarStatusPass('✓ Progresso recuperado! Perfil, estrelas, Easter Eggs e campanhas restaurados.', 'ok');
+            mostrarStatusPass(
+              res.papel === 'professor'
+                ? '✓ Passaporte do Professor ativado (fora do ranking das turmas).'
+                : '✓ Passaporte vinculado! Perfil, estrelas, domínio e conquistas restaurados.',
+              'ok'
+            );
           } else {
             mostrarStatusPass((res && res.erro) || 'Chave não encontrada.', 'erro');
           }
-        });
+        }, { pedirConfirmacao: true });
+      };
+      btnRecuperar.addEventListener('click', executarVinculo);
+      campoRecuperar.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') executarVinculo();
       });
     }
 
@@ -1856,11 +2139,15 @@
     atualizarBotaoTopo();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injetarBotaoTopo);
-  } else {
-    injetarBotaoTopo();
-  }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        injetarBotaoTopo();
+        verificarPopupModoTreino();
+      });
+    } else {
+      injetarBotaoTopo();
+      verificarPopupModoTreino();
+    }
   document.addEventListener('cmat:easter-egg-atualizado', function () {
     atualizarBotaoTopo();
     var fundo = document.getElementById('modal-perfil-fundo');
@@ -1875,10 +2162,138 @@
       preencherModalPerfil();
     }
   });
+  var CHAVE_AVISO_TREINO_SESSAO = 'cmat_aviso_treino_dispensado_v1';
+
+  function fecharPopupModoTreino() {
+    var m = document.getElementById('modal-treino-popup-fundo');
+    if (m) m.classList.remove('aberto');
+  }
+
+  function dispensarPopupModoTreino() {
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(CHAVE_AVISO_TREINO_SESSAO, '1');
+    } catch (e) {}
+    fecharPopupModoTreino();
+  }
+
+  function verificarPopupModoTreino() {
+    if (typeof document === 'undefined' || !document.body) return;
+    var pagina = String(document.body.getAttribute('data-pagina') || '');
+    var caminho = String((window.location && window.location.pathname) || '');
+    if (pagina === 'painel-professor.html' || pagina === 'arena.html' || caminho.indexOf('/apresentacoes/') !== -1) return;
+    if (document.body.classList.contains('modo-projetor')) return;
+    if (!ehModoTreino()) return;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(CHAVE_AVISO_TREINO_SESSAO) === '1') return;
+    } catch (e) {}
+
+    if (!document.getElementById('modal-treino-popup-fundo')) {
+      var fundo = document.createElement('div');
+      fundo.id = 'modal-treino-popup-fundo';
+      fundo.className = 'modal-fundo';
+      fundo.innerHTML =
+        '<div id="modal-treino-popup-caixa" class="modal-caixa treino-popup-caixa" role="dialog" aria-modal="true" aria-labelledby="treino-popup-titulo">' +
+          '<span class="kicker" style="color:#b45309;">🔑 Acesso CMAT • Modo Treino</span>' +
+          '<h3 id="treino-popup-titulo" class="card-title" style="font-size:1.18rem; margin:0.15rem 0 0.45rem;">Você está sem chave vinculada</h3>' +
+          '<p style="font-size:0.86rem; color:var(--text-sec); line-height:1.45; margin:0;">' +
+            'Sem a sua <strong>Chave Oficial CMAT</strong>, você pode navegar e jogar normalmente no <strong>Modo Treino</strong> — mas <strong>nenhuma pontuação, estrela ou evolução será salva no seu usuário</strong> nem entrará no ranking.' +
+          '</p>' +
+          '<div class="treino-popup-row">' +
+            '<div class="treino-popup-input-wrap">' +
+              '<span class="treino-popup-prefixo" aria-hidden="true">CMAT-</span>' +
+              '<input id="treino-popup-chave" type="text" class="treino-popup-input" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="Digite os 8 caracteres da sua chave CMAT após CMAT-" />' +
+            '</div>' +
+            '<button id="treino-popup-enviar" type="button" class="treino-popup-seta" disabled title="Vincular chave" aria-label="Vincular chave">→</button>' +
+          '</div>' +
+          '<div id="treino-popup-erro" class="treino-popup-erro" role="alert" aria-live="polite"></div>' +
+          '<button id="treino-popup-continuar" type="button" class="treino-popup-continuar">Continuar sem minha chave</button>' +
+        '</div>';
+      document.body.appendChild(fundo);
+
+      var inp = document.getElementById('treino-popup-chave');
+      var btnSeta = document.getElementById('treino-popup-enviar');
+      var errEl = document.getElementById('treino-popup-erro');
+      var btnCont = document.getElementById('treino-popup-continuar');
+
+      var formatarSufixoChave = function (bruto) {
+        var limpo = String(bruto || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (limpo.indexOf('CMAT') === 0 && limpo.length > 8) {
+          limpo = limpo.slice(4);
+        }
+        limpo = limpo.slice(0, 8);
+        return limpo.length > 4 ? (limpo.slice(0, 4) + '-' + limpo.slice(4)) : limpo;
+      };
+
+      var atualizarBotaoSeta = function () {
+        var suf = formatarSufixoChave(inp.value);
+        if (inp.value !== suf) inp.value = suf;
+        var completa = 'CMAT-' + suf;
+        btnSeta.disabled = !(suf.length === 9 && chaveUnicaValida(completa));
+        if (errEl.textContent) errEl.textContent = '';
+      };
+
+      var enviarChavePopup = function () {
+        var suf = formatarSufixoChave(inp.value);
+        var ch = 'CMAT-' + suf;
+        if (suf.length !== 9 || !chaveUnicaValida(ch)) return;
+        btnSeta.disabled = true;
+        errEl.style.color = '#475569';
+        errEl.textContent = 'Validando sua chave…';
+        recuperarPassaportePorChave(ch, function (res) {
+          if (res && res.ok && res.precisaConfirmar) {
+            fecharPopupModoTreino();
+            dispensarPopupModoTreino();
+            abrirModalPerfil('chave');
+            var inpModal = document.getElementById('cmat-recuperar-chave-input');
+            var btnModal = document.getElementById('btn-recuperar-chave');
+            if (inpModal) inpModal.value = ch;
+            if (btnModal) btnModal.click();
+            return;
+          }
+          if (res && res.ok) {
+            dispensarPopupModoTreino();
+            if (window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
+              window.CMAT_CELEBRACOES.dispararFaixaTela({
+                quem: 'aluno',
+                anim: 'pulo',
+                banner: res.papel === 'professor'
+                  ? '✓ Passaporte do Professor vinculado!'
+                  : '✓ Chave oficial vinculada! Boa jornada!'
+              });
+            }
+          } else {
+            errEl.style.color = '#b91c1c';
+            errEl.textContent = (res && res.erro) || 'Chave não encontrada. Confira seu cartão CMAT.';
+            atualizarBotaoSeta();
+          }
+        }, { pedirConfirmacao: true });
+      };
+
+      inp.addEventListener('input', atualizarBotaoSeta);
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !btnSeta.disabled) enviarChavePopup();
+      });
+      btnSeta.addEventListener('click', enviarChavePopup);
+      btnCont.addEventListener('click', dispensarPopupModoTreino);
+      document.getElementById('modal-treino-popup-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
+      fundo.addEventListener('click', dispensarPopupModoTreino);
+    }
+
+    setTimeout(function () {
+      var m = document.getElementById('modal-treino-popup-fundo');
+      if (m && ehModoTreino()) {
+        m.classList.add('aberto');
+        var inp = document.getElementById('treino-popup-chave');
+        if (inp) setTimeout(function () { inp.focus(); }, 120);
+      }
+    }, 280);
+  }
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       fecharModalPerfil();
       fecharModalRankingSerie();
+      fecharPopupModoTreino();
     }
   });
 
@@ -1961,6 +2376,10 @@
     limitePontosAtividade: limitePontosAtividade,
     chaveFoiConfirmada: chaveFoiConfirmada,
     marcarChaveConfirmada: marcarChaveConfirmada,
+    ehModoTreino: ehModoTreino,
+    ehProfessorPassaporte: ehProfessorPassaporte,
+    calcularDominioAtividade: calcularDominioAtividade,
+    desvincularPassaporte: desvincularPassaporte,
     carregarPerfil: carregarPerfil,
     salvarPerfil: salvarPerfil,
     getCodinome: getCodinome,

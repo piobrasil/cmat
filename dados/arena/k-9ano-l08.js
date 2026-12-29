@@ -22,11 +22,11 @@ Object.assign(window.CMAT_ARENA_K, {
           {
             "id": "9ano-l08-cap-18-k2-q01",
             "ordem": 1,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa turma de 40 alunos, 10 preferem Física. Qual é a frequência relativa?",
             "alts": [
               "25%",
@@ -35,16 +35,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "A frequência relativa é 10 / 40 = 0,25 = 25%."
           },
           {
             "id": "9ano-l08-cap-18-k2-q02",
             "ordem": 2,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Num gráfico de setores, um item com 20% dos votos ocupa um ângulo de:",
             "alts": [
               "20°",
@@ -53,16 +53,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "60°"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Calculamos 20% de 360°: 0,20 · 360° = 72°."
           },
           {
             "id": "9ano-l08-cap-18-k2-q03",
             "ordem": 3,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "O nível de escolaridade (Fundamental, Médio, Superior) é variável:",
             "alts": [
               "Qualitativa nominal",
@@ -71,16 +71,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Quantitativa contínua"
             ],
             "correta": 2,
-            "res": ""
+            "res": "São categorias com ordem lógica de progressão; portanto, variável qualitativa ordinal."
           },
           {
             "id": "9ano-l08-cap-18-k2-q04",
             "ordem": 4,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Num conjunto de dados cujo mínimo é 12 e o máximo é 47, a amplitude total é:",
             "alts": [
               "59",
@@ -89,16 +89,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "35"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A amplitude total é a diferença entre o maior e o menor valor: 47 – 12 = 35."
           },
           {
             "id": "9ano-l08-cap-18-k2-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa pesquisa com 200 pessoas, 35% escolheram a opção A. Quantas pessoas são?",
             "alts": [
               "70",
@@ -107,16 +107,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "80"
             ],
             "correta": 0,
-            "res": ""
+            "res": "35% de 200 equivale a 0,35 · 200 = 70 pessoas."
           },
           {
             "id": "9ano-l08-cap-18-k2-q06",
             "ordem": 6,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "O gráfico de barras coladas usado para dados agrupados em classes chama-se:",
             "alts": [
               "Gráfico de setores",
@@ -125,16 +125,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Pictograma"
             ],
             "correta": 1,
-            "res": ""
+            "res": "O histograma usa retângulos contíguos (colados) para representar classes contínuas."
           },
           {
             "id": "9ano-l08-cap-18-k2-q07",
             "ordem": 7,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Se a frequência acumulada até a 3ª linha é 28 e a 4ª linha tem 12, a nova acumulada é:",
             "alts": [
               "16",
@@ -143,16 +143,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "28"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Somando a nova frequência à acumulada anterior: 28 + 12 = 40."
           },
           {
             "id": "9ano-l08-cap-18-k2-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Num gráfico de setores, um setor de 108° representa qual porcentagem do total?",
             "alts": [
               "25%",
@@ -161,16 +161,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "30%"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A fração do círculo é 108° / 360° = 0,30 = 30%."
           },
           {
             "id": "9ano-l08-cap-18-k2-q09",
             "ordem": 9,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Quando entrevistamos TODOS os elementos da população, fazemos um:",
             "alts": [
               "Censo",
@@ -179,16 +179,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Histograma"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Pesquisar todos os elementos da população sem exceção caracteriza um censo."
           },
           {
             "id": "9ano-l08-cap-18-k2-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Em uma classe de intervalo [10; 20[, qual valor NÃO pertence a essa classe?",
             "alts": [
               "10",
@@ -197,16 +197,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "19,9"
             ],
             "correta": 1,
-            "res": ""
+            "res": "No intervalo [10; 20[, o colchete aberto indica que o extremo 20 não pertence à classe."
           },
           {
             "id": "9ano-l08-cap-18-k2-q11",
             "ordem": 11,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Qual é o ponto médio da classe [20; 30[?",
             "alts": [
               "20",
@@ -215,16 +215,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "10"
             ],
             "correta": 2,
-            "res": ""
+            "res": "O ponto médio é a média dos limites da classe: (20 + 30) / 2 = 25."
           },
           {
             "id": "9ano-l08-cap-18-k2-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa turma de 50 alunos, 8 tiraram nota 10. A frequência relativa é:",
             "alts": [
               "8%",
@@ -233,16 +233,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "16%"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A frequência relativa é 8 / 50 = 16 / 100 = 16%."
           },
           {
             "id": "9ano-l08-cap-18-k2-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Se um gráfico de barras começa o eixo vertical no 80 em vez do 0, ele pode:",
             "alts": [
               "Exagerar visualmente pequenas diferenças",
@@ -251,16 +251,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Alterar os dados reais"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Cortar a base do eixo vertical altera a proporção das barras e amplia visualmente diferenças pequenas."
           },
           {
             "id": "9ano-l08-cap-18-k2-q14",
             "ordem": 14,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Qual gráfico usa ícones ou desenhos proporcionais às quantidades?",
             "alts": [
               "Histograma",
@@ -269,16 +269,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Setores"
             ],
             "correta": 1,
-            "res": ""
+            "res": "O pictograma utiliza figuras ou símbolos relacionados ao tema para representar quantidades."
           },
           {
             "id": "9ano-l08-cap-18-k2-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa pesquisa, 60 pessoas representam 15% do total. Quantas foram entrevistadas?",
             "alts": [
               "90",
@@ -287,7 +287,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "600"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Se 0,15 · Total = 60, então Total = 60 / 0,15 = 400 pessoas."
           }
         ]
       },
@@ -301,10 +301,10 @@ Object.assign(window.CMAT_ARENA_K, {
             "id": "9ano-l08-cap-18-k3-q01",
             "ordem": 1,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Num gráfico de setores, 3 categorias ocupam 15%, 45% e 25%. A 4ª ocupa:",
             "alts": [
               "15% (54°)",
@@ -313,16 +313,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "25% (90°)"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Restam 100% – (15% + 45% + 25%) = 15%. Em graus: 0,15 · 360° = 54°."
           },
           {
             "id": "9ano-l08-cap-18-k3-q02",
             "ordem": 2,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Numa pesquisa com 360 pessoas, cada pessoa corresponde a qual ângulo na pizza?",
             "alts": [
               "2°",
@@ -331,16 +331,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "10°"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Dividindo o círculo completo pelo total: 360° / 360 = 1° por pessoa."
           },
           {
             "id": "9ano-l08-cap-18-k3-q03",
             "ordem": 3,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Numa pesquisa com 120 pessoas, 40 escolheram B. O ângulo do setor B é:",
             "alts": [
               "40°",
@@ -349,16 +349,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "150°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "40 de 120 é 1/3 do total. Assim, o ângulo é 360° / 3 = 120°."
           },
           {
             "id": "9ano-l08-cap-18-k3-q04",
             "ordem": 4,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Se 45° de um gráfico de setores correspondem a 30 alunos, o total da escola é:",
             "alts": [
               "120",
@@ -367,16 +367,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "240"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Como 45° / 360° = 1/8 do círculo, o total é 8 · 30 = 240 alunos."
           },
           {
             "id": "9ano-l08-cap-18-k3-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Um histograma tem 4 classes de largura 5 iniciando em 10. A 4ª classe é:",
             "alts": [
               "[25; 30[",
@@ -385,16 +385,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "[15; 20["
             ],
             "correta": 0,
-            "res": ""
+            "res": "As classes são [10;15[, [15;20[, [20;25[ e a 4ª é [25; 30[."
           },
           {
             "id": "9ano-l08-cap-18-k3-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Em uma tabela com 80 dados, a frequência relativa de um valor é 0,35. Sua absoluta é:",
             "alts": [
               "35",
@@ -403,16 +403,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "32"
             ],
             "correta": 1,
-            "res": ""
+            "res": "A frequência absoluta é f = fᵣ · n = 0,35 · 80 = 28."
           },
           {
             "id": "9ano-l08-cap-18-k3-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Para comparar o desempenho de duas turmas em 5 disciplinas, o melhor gráfico é:",
             "alts": [
               "Setores simples",
@@ -421,16 +421,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Pizza única"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Barras agrupadas (duplas) facilitam a comparação direta entre dois grupos em cada categoria."
           },
           {
             "id": "9ano-l08-cap-18-k3-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "A linha que liga os pontos médios dos topos das barras de um histograma é o:",
             "alts": [
               "Gráfico de setores",
@@ -439,17 +439,17 @@ Object.assign(window.CMAT_ARENA_K, {
               "Polígono de frequências"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Unindo os pontos médios superiores das barras do histograma forma-se o polígono de frequências."
           },
           {
             "id": "9ano-l08-cap-18-k3-q09",
             "ordem": 9,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
-            "q": "Se a frequência relativa de A é 3/8, qual é sua porcentagem aproximada?",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
+            "q": "Se a frequência relativa de A é 3/8, qual é sua porcentagem?",
             "alts": [
               "37,5%",
               "38%",
@@ -457,16 +457,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "26,7%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Dividindo 3 por 8 obtemos 0,375, o que corresponde a 37,5%."
           },
           {
             "id": "9ano-l08-cap-18-k3-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa amostra de 250 itens, 15 têm defeito. A taxa percentual de defeitos é:",
             "alts": [
               "15%",
@@ -475,16 +475,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "15 / 250 = 60 / 1 000 = 0,06 = 6%."
           },
           {
             "id": "9ano-l08-cap-18-k3-q11",
             "ordem": 11,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "A temperatura medida em °C ao longo do dia é uma variável:",
             "alts": [
               "Qualitativa nominal",
@@ -493,16 +493,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Qualitativa ordinal"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A temperatura é medida em escala contínua, podendo assumir valores decimais intermediários."
           },
           {
             "id": "9ano-l08-cap-18-k3-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "A classificação de um hotel (1 a 5 estrelas) é uma variável:",
             "alts": [
               "Quantitativa contínua",
@@ -511,16 +511,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Qualitativa ordinal"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Estrelas representam categorias hierarquizadas de qualidade; trata-se de qualitativa ordinal."
           },
           {
             "id": "9ano-l08-cap-18-k3-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa tabela, 40% gostam de rock, 30% pop, 20% MPB e 25 pessoas outros. Total:",
             "alts": [
               "250",
@@ -529,16 +529,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "500"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Outros equivalem a 100% – (40% + 30% + 20%) = 10%. Se 10% = 25, o total é 250."
           },
           {
             "id": "9ano-l08-cap-18-k3-q14",
             "ordem": 14,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Se um pictograma usa 1 carro = 500 veículos, 4,5 carros representam:",
             "alts": [
               "2 000 veículos",
@@ -547,16 +547,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "2 500 veículos"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Multiplicando o número de símbolos pela escala: 4,5 · 500 = 2 250 veículos."
           },
           {
             "id": "9ano-l08-cap-18-k3-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Qual tipo de amostragem divide a população em grupos (ex.: séries) proporcionalmente?",
             "alts": [
               "Amostragem aleatória simples",
@@ -565,16 +565,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Amostragem por conveniência"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Na amostragem estratificada, a população é dividida em estratos para garantir representatividade."
           },
           {
             "id": "9ano-l08-cap-18-k3-q16",
             "ordem": 16,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Num gráfico de linhas, um trecho horizontal (paralelo ao eixo x) indica:",
             "alts": [
               "Crescimento rápido",
@@ -583,16 +583,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Estabilidade (valor constante)"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Um segmento horizontal indica que o valor de y não mudou durante aquele intervalo de tempo."
           },
           {
             "id": "9ano-l08-cap-18-k3-q17",
             "ordem": 17,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa tabela de frequências, a frequência relativa acumulada da última linha é:",
             "alts": [
               "100% (ou 1)",
@@ -601,16 +601,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Igual ao total n"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Ao acumular todas as linhas da tabela, chegamos sempre ao total completo: 100% (ou 1)."
           },
           {
             "id": "9ano-l08-cap-18-k3-q18",
             "ordem": 18,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Em 500 entrevistados, 180 são do sexo masculino. A porcentagem feminina é:",
             "alts": [
               "36%",
@@ -619,16 +619,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "60%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "São 500 – 180 = 320 mulheres. Em porcentagem: 320 / 500 = 64 / 100 = 64%."
           },
           {
             "id": "9ano-l08-cap-18-k3-q19",
             "ordem": 19,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-147-150",
+            "ramo": "ramo-2",
             "q": "Um setor circular de 144° representa qual fração irredutível do círculo?",
             "alts": [
               "1/4",
@@ -637,16 +637,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/3"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Simplificando 144° / 360° dividindo numerador e denominador por 72, obtemos 2/5."
           },
           {
             "id": "9ano-l08-cap-18-k3-q20",
             "ordem": 20,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145-146",
+            "ramo": "ramo-1",
             "q": "Numa pesquisa, entrevistar apenas pessoas saindo de uma academia gera:",
             "alts": [
               "Amostra perfeita",
@@ -655,11 +655,12 @@ Object.assign(window.CMAT_ARENA_K, {
               "Viés amostral"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Esse local super-representa um público específico, produzindo viés amostral na pesquisa."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   },
   "9ano-l08-cap-19": {
     "chave": "9ano-l08-cap-19",
@@ -681,11 +682,11 @@ Object.assign(window.CMAT_ARENA_K, {
           {
             "id": "9ano-l08-cap-19-k2-q01",
             "ordem": 1,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Aplicando R$ 2 000 a 5% ao mês (juros simples) por 4 meses, o juro é:",
             "alts": [
               "R$ 400,00",
@@ -694,16 +695,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 2 400,00"
             ],
             "correta": 0,
-            "res": ""
+            "res": "J = 2 000 · 0,05 · 4 = 2 000 · 0,20 = R$ 400,00."
           },
           {
             "id": "9ano-l08-cap-19-k2-q02",
             "ordem": 2,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Na questão anterior (C = R$ 2 000, J = R$ 400), qual é o montante final?",
             "alts": [
               "R$ 1 600,00",
@@ -712,16 +713,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 2 500,00"
             ],
             "correta": 1,
-            "res": ""
+            "res": "M = C + J = 2 000 + 400 = R$ 2 400,00."
           },
           {
             "id": "9ano-l08-cap-19-k2-q03",
             "ordem": 3,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Dois aumentos sucessivos de 10% equivalem a um aumento único de:",
             "alts": [
               "20%",
@@ -730,16 +731,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "22%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Multiplicando os fatores: 1,10 · 1,10 = 1,21, o que corresponde a aumento único de 21%."
           },
           {
             "id": "9ano-l08-cap-19-k2-q04",
             "ordem": 4,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Dois descontos sucessivos de 10% equivalem a um desconto único de:",
             "alts": [
               "20%",
@@ -748,16 +749,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "19%"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Multiplicando os fatores: 0,90 · 0,90 = 0,81. Como 1 – 0,81 = 0,19, o desconto é de 19%."
           },
           {
             "id": "9ano-l08-cap-19-k2-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Um produto sobe 20% e depois cai 20%. Em relação ao preço inicial, ele:",
             "alts": [
               "Fica 4% mais barato",
@@ -766,16 +767,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Fica 2% mais barato"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Fator resultante: 1,20 · 0,80 = 0,96, o que representa redução de 4% sobre o preço inicial."
           },
           {
             "id": "9ano-l08-cap-19-k2-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Em quanto tempo R$ 1 000 rendem R$ 300 a 5% ao mês em juros simples?",
             "alts": [
               "5 meses",
@@ -784,16 +785,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "10 meses"
             ],
             "correta": 1,
-            "res": ""
+            "res": "De J = C·i·t: 300 = 1 000 · 0,05 · t ⇒ 300 = 50t ⇒ t = 6 meses."
           },
           {
             "id": "9ano-l08-cap-19-k2-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Qual taxa mensal (juros simples) faz R$ 500 renderem R$ 150 em 10 meses?",
             "alts": [
               "1%",
@@ -802,16 +803,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "5%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "De 150 = 500 · i · 10: 150 = 5 000i ⇒ i = 0,03 = 3% ao mês."
           },
           {
             "id": "9ano-l08-cap-19-k2-q08",
             "ordem": 8,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Um capital de R$ 500 aplicado a 10% ao ano (juros compostos) em 3 anos gera:",
             "alts": [
               "R$ 650,00",
@@ -820,16 +821,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 665,50"
             ],
             "correta": 3,
-            "res": ""
+            "res": "M = 500 · (1,10)³ = 500 · 1,331 = R$ 665,50."
           },
           {
             "id": "9ano-l08-cap-19-k2-q09",
             "ordem": 9,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Se um produto passou de R$ 100 para R$ 135, o aumento percentual foi de:",
             "alts": [
               "35%",
@@ -838,16 +839,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "30%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "O acréscimo foi de R$ 35 sobre a base R$ 100, logo 35 / 100 = 35%."
           },
           {
             "id": "9ano-l08-cap-19-k2-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Após 20% de desconto, uma camisa custou R$ 80. Qual era o preço original?",
             "alts": [
               "R$ 96,00",
@@ -856,16 +857,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 90,00"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Se 0,80 · P = 80, então P = 80 / 0,80 = R$ 100,00."
           },
           {
             "id": "9ano-l08-cap-19-k2-q11",
             "ordem": 11,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Uma taxa de 24% ao ano, no regime de juros simples, equivale a quanto ao mês?",
             "alts": [
               "1% a.m.",
@@ -874,16 +875,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "12% a.m."
             ],
             "correta": 2,
-            "res": ""
+            "res": "Nos juros simples, taxas proporcionais dividem-se pelo tempo: 24% / 12 = 2% a.m."
           },
           {
             "id": "9ano-l08-cap-19-k2-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Qual é o juro obtido ao aplicar R$ 1 000 a 10% a.m. por 2 meses (compostos)?",
             "alts": [
               "R$ 200,00",
@@ -892,16 +893,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 210,00"
             ],
             "correta": 3,
-            "res": ""
+            "res": "M = 1 000 · 1,1² = 1 210. Os juros são J = M – C = 1 210 – 1 000 = R$ 210,00."
           },
           {
             "id": "9ano-l08-cap-19-k2-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Se uma mercadoria custa R$ 400 e é vendida por R$ 500, o lucro sobre o custo é:",
             "alts": [
               "25%",
@@ -910,16 +911,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "15%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "O lucro é R$ 100 sobre custo de R$ 400: 100 / 400 = 0,25 = 25%."
           },
           {
             "id": "9ano-l08-cap-19-k2-q14",
             "ordem": 14,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Para que um capital dobre no regime de juros simples a 10% a.m., leva:",
             "alts": [
               "5 meses",
@@ -928,16 +929,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "12 meses"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Para dobrar, o juro precisa igualar o capital (J = C): 1 = 0,10 · t ⇒ t = 10 meses."
           },
           {
             "id": "9ano-l08-cap-19-k2-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "O gráfico do montante em função do tempo nos juros simples é uma:",
             "alts": [
               "Parábola",
@@ -946,7 +947,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "Reta horizontal"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Como M(t) = C + (C·i)·t é uma função do 1º grau positiva, seu gráfico é uma reta crescente."
           }
         ]
       },
@@ -960,10 +961,10 @@ Object.assign(window.CMAT_ARENA_K, {
             "id": "9ano-l08-cap-19-k3-q01",
             "ordem": 1,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "O gráfico do montante em função do tempo nos juros compostos é uma:",
             "alts": [
               "Curva exponencial",
@@ -972,16 +973,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Hipérbole"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Como M(t) = C·(1 + i)ᵗ depende de t no expoente, o gráfico forma uma curva exponencial."
           },
           {
             "id": "9ano-l08-cap-19-k3-q02",
             "ordem": 2,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Um boleto de R$ 500 atrasado cobra 2% de multa + 0,5% de juro simples ao dia. Em 4 dias:",
             "alts": [
               "R$ 510,00",
@@ -990,16 +991,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 512,00"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total percentual: 2% + 4·0,5% = 4%. Logo, 500 · 1,04 = R$ 520,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q03",
             "ordem": 3,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Aplicando R$ 4 000 a 5% a.m. (juros compostos) por 2 meses, o montante é:",
             "alts": [
               "R$ 4 400,00",
@@ -1008,16 +1009,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 4 840,00"
             ],
             "correta": 2,
-            "res": ""
+            "res": "M = 4 000 · (1,05)² = 4 000 · 1,1025 = R$ 4 410,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q04",
             "ordem": 4,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Um celular de R$ 2 000 tem 10% de desconto à vista ou 2x de R$ 1 000. À vista sai:",
             "alts": [
               "R$ 1 900,00",
@@ -1026,16 +1027,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 1 800,00"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Desconto de 10% sobre R$ 2 000 é R$ 200; logo, à vista custa R$ 1 800,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q05",
             "ordem": 5,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Um aluguel de R$ 1 200 sofreu reajuste de 5% e depois de 10%. Novo valor:",
             "alts": [
               "R$ 1 386,00",
@@ -1044,16 +1045,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 1 400,00"
             ],
             "correta": 0,
-            "res": ""
+            "res": "1 200 · 1,05 = 1 260; depois 1 260 · 1,10 = 1 260 + 126 = R$ 1 386,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Após aumento de 25%, um item passou a custar R$ 250. Qual era o preço anterior?",
             "alts": [
               "R$ 187,50",
@@ -1062,16 +1063,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 210,00"
             ],
             "correta": 1,
-            "res": ""
+            "res": "1,25 · P = 250 ⇒ P = 250 / 1,25 = R$ 200,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q07",
             "ordem": 7,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Qual desconto deve ser dado após um aumento de 25% para voltar ao preço inicial?",
             "alts": [
               "25%",
@@ -1080,16 +1081,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "30%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Para voltar de 1,25 a 1, multiplicamos por 1 / 1,25 = 0,80, isto é, desconto de 20%."
           },
           {
             "id": "9ano-l08-cap-19-k3-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Um capital aplicado a 4% a.m. (simples) gerou montante de R$ 1 200 em 5 meses. C =",
             "alts": [
               "R$ 960,00",
@@ -1098,16 +1099,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 1 000,00"
             ],
             "correta": 3,
-            "res": ""
+            "res": "M = C(1 + i·t) ⇒ 1 200 = C(1 + 0,20) = 1,2C ⇒ C = R$ 1 000,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q09",
             "ordem": 9,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Em juros compostos, 10% ao mês por 2 meses equivale a qual taxa bimestral?",
             "alts": [
               "21%",
@@ -1116,16 +1117,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "100%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "A taxa equivalente é (1,10)² – 1 = 1,21 – 1 = 0,21 = 21% ao bimestre."
           },
           {
             "id": "9ano-l08-cap-19-k3-q10",
             "ordem": 10,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Uma loja vende à vista por R$ 100 ou em 30 dias por R$ 112. A taxa mensal embutida é:",
             "alts": [
               "10%",
@@ -1134,16 +1135,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "24%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "O acréscimo de R$ 12 sobre R$ 100 equivale diretamente a 12% ao mês."
           },
           {
             "id": "9ano-l08-cap-19-k3-q11",
             "ordem": 11,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Qual é a diferença entre juros compostos e simples de R$ 1 000 a 10% a.m. em 2 meses?",
             "alts": [
               "R$ 0,00",
@@ -1152,16 +1153,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 100,00"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Juros compostos: R$ 210. Juros simples: R$ 200. Diferença: 210 – 200 = R$ 10,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Um investimento rendeu 50% em um ano. Se o montante final foi R$ 3 000, o capital era:",
             "alts": [
               "R$ 1 500,00",
@@ -1170,16 +1171,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 2 000,00"
             ],
             "correta": 3,
-            "res": ""
+            "res": "1,50 · C = 3 000 ⇒ C = 3 000 / 1,5 = R$ 2 000,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "A inflação anual foi de 10% e o salário subiu 10%. O ganho real de poder de compra foi:",
             "alts": [
               "0%",
@@ -1188,17 +1189,17 @@ Object.assign(window.CMAT_ARENA_K, {
               "20%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "O fator real é 1,10 / 1,10 = 1,00; portanto, não houve ganho nem perda (0%)."
           },
           {
             "id": "9ano-l08-cap-19-k3-q14",
             "ordem": 14,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
-            "q": "A inflação foi 10% e o salário subiu 21%. Qual foi o aumento real aproximado?",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
+            "q": "A inflação foi 10% e o salário subiu 21%. Qual foi o aumento real?",
             "alts": [
               "11%",
               "10%",
@@ -1206,16 +1207,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Dividimos os fatores: 1,21 / 1,10 = 1,10, indicando aumento real de 10%."
           },
           {
             "id": "9ano-l08-cap-19-k3-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Um capital de R$ 800 rendeu R$ 160 em 8 meses (simples). Qual foi a taxa mensal?",
             "alts": [
               "2%",
@@ -1224,16 +1225,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "4%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "160 = 800 · i · 8 ⇒ 160 = 6 400i ⇒ i = 0,025 = 2,5% ao mês."
           },
           {
             "id": "9ano-l08-cap-19-k3-q16",
             "ordem": 16,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Em juros compostos, se o fator anual é 1,08, a taxa anual de juros é:",
             "alts": [
               "108%",
@@ -1242,16 +1243,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8%"
             ],
             "correta": 3,
-            "res": ""
+            "res": "O fator é 1 + i = 1,08 ⇒ i = 0,08 = 8% ao ano."
           },
           {
             "id": "9ano-l08-cap-19-k3-q17",
             "ordem": 17,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-154-156",
+            "ramo": "ramo-3",
             "q": "Uma dívida de R$ 1 000 no cartão a 10% a.m. (compostos) em 3 meses chega a:",
             "alts": [
               "R$ 1 331,00",
@@ -1260,16 +1261,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "R$ 1 330,00"
             ],
             "correta": 0,
-            "res": ""
+            "res": "M = 1 000 · (1,10)³ = 1 000 · 1,331 = R$ 1 331,00."
           },
           {
             "id": "9ano-l08-cap-19-k3-q18",
             "ordem": 18,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Se o preço cai de R$ 50 para R$ 40, qual foi a porcentagem de desconto?",
             "alts": [
               "25%",
@@ -1278,16 +1279,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "15%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "A queda foi de R$ 10 sobre o valor inicial de R$ 50: 10 / 50 = 0,20 = 20%."
           },
           {
             "id": "9ano-l08-cap-19-k3-q19",
             "ordem": 19,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-151",
+            "ramo": "ramo-1",
             "q": "Se o preço sobe de R$ 40 para R$ 50, qual foi a porcentagem de aumento?",
             "alts": [
               "20%",
@@ -1296,16 +1297,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "30%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "O aumento foi de R$ 10 sobre o valor inicial de R$ 40: 10 / 40 = 0,25 = 25%."
           },
           {
             "id": "9ano-l08-cap-19-k3-q20",
             "ordem": 20,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-152-153",
+            "ramo": "ramo-2",
             "q": "Qual taxa semestral equivale a 1,5% ao mês no regime de juros simples?",
             "alts": [
               "6%",
@@ -1314,11 +1315,12 @@ Object.assign(window.CMAT_ARENA_K, {
               "9%"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Um semestre tem 6 meses. Nos juros simples: 6 · 1,5% = 9% ao semestre."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   },
   "9ano-l08-cap-20": {
     "chave": "9ano-l08-cap-20",
@@ -1340,11 +1342,11 @@ Object.assign(window.CMAT_ARENA_K, {
           {
             "id": "9ano-l08-cap-20-k2-q01",
             "ordem": 1,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "As idades de 5 amigos são 14, 15, 13, 16 e 14. Qual é a mediana?",
             "alts": [
               "14",
@@ -1353,16 +1355,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "14,4"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Ordenando: {13, 14, 14, 15, 16}. O elemento central (3º) é 14."
           },
           {
             "id": "9ano-l08-cap-20-k2-q02",
             "ordem": 2,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "No conjunto {10, 12, 12, 15, 18, 18, 20}, a distribuição é classificada como:",
             "alts": [
               "Amodal",
@@ -1371,16 +1373,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Constante"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Os valores 12 e 18 empatam com maior frequência (2 vezes cada); logo, é bimodal."
           },
           {
             "id": "9ano-l08-cap-20-k2-q03",
             "ordem": 3,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "A média de 4 números é 10. Qual é a soma desses 4 números?",
             "alts": [
               "14",
@@ -1389,16 +1391,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A soma é a média multiplicada pela quantidade de dados: 4 · 10 = 40."
           },
           {
             "id": "9ano-l08-cap-20-k2-q04",
             "ordem": 4,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Um aluno tirou 6, 7 e 8 nas 3 primeiras provas. Quanto precisa na 4ª p/ média 7,5?",
             "alts": [
               "7,5",
@@ -1407,16 +1409,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9,0"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A soma necessária é 4 · 7,5 = 30. Como 6 + 7 + 8 = 21, falta 30 – 21 = 9,0."
           },
           {
             "id": "9ano-l08-cap-20-k2-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Qual é a mediana dos dados {12, 5, 8, 20, 15, 10}?",
             "alts": [
               "11",
@@ -1425,16 +1427,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "11,6"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Em ordem: {5, 8, 10, 12, 15, 20}. Os centrais são 10 e 12; logo, (10 + 12) / 2 = 11."
           },
           {
             "id": "9ano-l08-cap-20-k2-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Numa prova: nota 6 (peso 1), nota 8 (peso 2) e nota 10 (peso 2). Média ponderada:",
             "alts": [
               "8,0",
@@ -1443,16 +1445,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8,6"
             ],
             "correta": 1,
-            "res": ""
+            "res": "M = (6·1 + 8·2 + 10·2) / (1 + 2 + 2) = (6 + 16 + 20) / 5 = 42 / 5 = 8,4."
           },
           {
             "id": "9ano-l08-cap-20-k2-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Se somarmos 3 unidades a todos os números de uma lista, a média aritmética:",
             "alts": [
               "Não se altera",
@@ -1461,16 +1463,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Diminui em 3 unidades"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Somar uma constante a todos os valores desloca a média exatamente nessa mesma constante (+3)."
           },
           {
             "id": "9ano-l08-cap-20-k2-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Se multiplicarmos todos os dados de uma lista por 2, a mediana:",
             "alts": [
               "Aumenta em 2",
@@ -1479,16 +1481,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Também fica multiplicada por 2"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Multiplicar todo o rol por 2 mantém as posições relativas e dobra também o valor central."
           },
           {
             "id": "9ano-l08-cap-20-k2-q09",
             "ordem": 9,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Em uma empresa com 4 salários de R$ 2 000 e 1 de R$ 22 000, qual medida representa melhor?",
             "alts": [
               "Mediana (R$ 2 000)",
@@ -1497,16 +1499,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Soma (R$ 30 000)"
             ],
             "correta": 0,
-            "res": ""
+            "res": "O salário muito alto distorce a média; a mediana (R$ 2 000) reflete melhor o salário típico."
           },
           {
             "id": "9ano-l08-cap-20-k2-q10",
             "ordem": 10,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Qual é a média dos 5 primeiros números ímpares positivos (1, 3, 5, 7, 9)?",
             "alts": [
               "4",
@@ -1515,16 +1517,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "25"
             ],
             "correta": 1,
-            "res": ""
+            "res": "M = (1 + 3 + 5 + 7 + 9) / 5 = 25 / 5 = 5 (o termo central, pois é sequência simétrica)."
           },
           {
             "id": "9ano-l08-cap-20-k2-q11",
             "ordem": 11,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "A média de 3 números é 8. Se acrescentarmos o número 12, a nova média será:",
             "alts": [
               "10",
@@ -1533,16 +1535,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9,5"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Soma inicial: 3·8 = 24. Nova soma: 24 + 12 = 36. Nova média: 36 / 4 = 9."
           },
           {
             "id": "9ano-l08-cap-20-k2-q12",
             "ordem": 12,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Numa tabela: 3 alunos têm 13 anos, 5 têm 14 anos e 2 têm 15 anos. Qual é a moda?",
             "alts": [
               "13 anos",
@@ -1551,16 +1553,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "14 anos"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A idade de maior frequência (5 alunos) é 14 anos."
           },
           {
             "id": "9ano-l08-cap-20-k2-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Na questão anterior (3 de 13; 5 de 14; 2 de 15), qual é a média das idades?",
             "alts": [
               "13,9 anos",
@@ -1569,16 +1571,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "13,5 anos"
             ],
             "correta": 0,
-            "res": ""
+            "res": "M = (3·13 + 5·14 + 2·15) / (3 + 5 + 2) = (39 + 70 + 30) / 10 = 139 / 10 = 13,9."
           },
           {
             "id": "9ano-l08-cap-20-k2-q14",
             "ordem": 14,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "A mediana de 7 números distintos é o elemento que ocupa qual posição no rol?",
             "alts": [
               "3ª posição",
@@ -1587,16 +1589,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "3,5ª posição"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Para n ímpar, a posição central é (n + 1) / 2 = (7 + 1) / 2 = 4ª posição."
           },
           {
             "id": "9ano-l08-cap-20-k2-q15",
             "ordem": 15,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "A mediana de 10 números ordenados é a média aritmética de quais posições?",
             "alts": [
               "4ª e 5ª",
@@ -1605,7 +1607,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "1ª e 10ª"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Para n = 10 (par), dividimos ao meio em 5º e 6º termos (n/2 e n/2 + 1)."
           }
         ]
       },
@@ -1619,10 +1621,10 @@ Object.assign(window.CMAT_ARENA_K, {
             "id": "9ano-l08-cap-20-k3-q01",
             "ordem": 1,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "A média de 5 números é 12. Retirando o número 20, qual é a média dos 4 restantes?",
             "alts": [
               "10",
@@ -1631,16 +1633,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "12"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Soma inicial: 5·12 = 60. Retirando 20 restam 40 divididos por 4: 40 / 4 = 10."
           },
           {
             "id": "9ano-l08-cap-20-k3-q02",
             "ordem": 2,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "A turma A (20 alunos) teve média 7 e a turma B (30 alunos) teve média 8. Média geral:",
             "alts": [
               "7,5",
@@ -1649,16 +1651,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "7,8"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Média ponderada: (20·7 + 30·8) / (20 + 30) = (140 + 240) / 50 = 380 / 50 = 7,6."
           },
           {
             "id": "9ano-l08-cap-20-k3-q03",
             "ordem": 3,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Para dados {x, 6, 8, 10, 12} com média 9, qual é o valor de x?",
             "alts": [
               "7",
@@ -1667,16 +1669,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "10"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A soma precisa ser 5·9 = 45. Como 6 + 8 + 10 + 12 = 36, temos x = 45 – 36 = 9."
           },
           {
             "id": "9ano-l08-cap-20-k3-q04",
             "ordem": 4,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Se a mediana de {3, 5, x, 11, 15} (em ordem) é 8, qual é o valor de x?",
             "alts": [
               "7",
@@ -1685,16 +1687,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8"
             ],
             "correta": 3,
-            "res": ""
+            "res": "No conjunto ordenado de 5 termos, o 3º elemento (x) é diretamente a mediana: x = 8."
           },
           {
             "id": "9ano-l08-cap-20-k3-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Se a mediana de {2, 5, x, 10} (em ordem) é 6,5, qual é o valor de x?",
             "alts": [
               "8",
@@ -1703,16 +1705,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9"
             ],
             "correta": 0,
-            "res": ""
+            "res": "A média dos centrais é 6,5: (5 + x) / 2 = 6,5 ⇒ 5 + x = 13 ⇒ x = 8."
           },
           {
             "id": "9ano-l08-cap-20-k3-q06",
             "ordem": 6,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Um carro faz 100 km a 50 km/h e volta 100 km a 100 km/h. Velocidade média total:",
             "alts": [
               "75 km/h",
@@ -1721,16 +1723,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "80 km/h"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Tempo de ida: 2 h; de volta: 1 h. Velocidade média: 200 km / 3 h ≈ 66,7 km/h."
           },
           {
             "id": "9ano-l08-cap-20-k3-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Qual é a única medida de tendência central que pode ser usada em dados qualitativos?",
             "alts": [
               "Média",
@@ -1739,16 +1741,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Amplitude"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Não se pode somar nem ordenar categorias nominais; apenas a moda (mais frequente) se aplica."
           },
           {
             "id": "9ano-l08-cap-20-k3-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Numa lista de 9 notas, a soma é 63. Se uma nota 5 for corrigida para 9,5, a nova média é:",
             "alts": [
               "7,0",
@@ -1757,16 +1759,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "7,5"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A soma sobe 4,5 (de 5 para 9,5): 63 + 4,5 = 67,5. Nova média: 67,5 / 9 = 7,5."
           },
           {
             "id": "9ano-l08-cap-20-k3-q09",
             "ordem": 9,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Qual é a diferença entre a média e a mediana de {2, 4, 6, 8, 30}?",
             "alts": [
               "4 (10 – 6)",
@@ -1775,16 +1777,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "0"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Média: (2 + 4 + 6 + 8 + 30) / 5 = 10. Mediana: 6. Diferença: 10 – 6 = 4."
           },
           {
             "id": "9ano-l08-cap-20-k3-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Numa distribuição perfeitamente simétrica unimodal, média, mediana e moda são:",
             "alts": [
               "Sempre diferentes",
@@ -1793,17 +1795,17 @@ Object.assign(window.CMAT_ARENA_K, {
               "Decrescentes"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Quando a distribuição tem um pico central e é simétrica, média, mediana e moda coincidem."
           },
           {
             "id": "9ano-l08-cap-20-k3-q11",
             "ordem": 11,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
-            "q": "A média de 6 números é 15. Se somarmos 12 ao conjunto (7º número? Não, somar 12 na soma):",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
+            "q": "A média de 6 números é 15. Se somarmos 12 à soma total dos 6 números, a média:",
             "alts": [
               "Aumenta 12",
               "Aumenta 6",
@@ -1811,16 +1813,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "Aumenta 1"
             ],
             "correta": 2,
-            "res": ""
+            "res": "O acréscimo de 12 é dividido pelos 6 números: 12 / 6 = +2, levando a média de 15 para 17."
           },
           {
             "id": "9ano-l08-cap-20-k3-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Numa escola, a média das 4 notas bimestrais precisa ser 6. Com 5, 5 e 6, falta na 4ª:",
             "alts": [
               "6",
@@ -1829,16 +1831,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A soma necessária é 4·6 = 24. Como 5 + 5 + 6 = 16, faltam 24 – 16 = 8 pontos."
           },
           {
             "id": "9ano-l08-cap-20-k3-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-160-162",
+            "ramo": "ramo-2",
             "q": "Em {1, 2, 2, 3, 4, 4, 4, 5}, qual é a soma da moda com a mediana?",
             "alts": [
               "7,5 (4 + 3,5)",
@@ -1847,16 +1849,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "6,5"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Moda = 4. Mediana = (3 + 4) / 2 = 3,5. Soma: 4 + 3,5 = 7,5."
           },
           {
             "id": "9ano-l08-cap-20-k3-q14",
             "ordem": 14,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "A média das idades de um casal é 35 anos. Com o filho de 5 anos, a média dos 3 é:",
             "alts": [
               "20 anos",
@@ -1865,16 +1867,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "15 anos"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Soma do casal: 2·35 = 70. Com o filho: 70 + 5 = 75. Nova média: 75 / 3 = 25 anos."
           },
           {
             "id": "9ano-l08-cap-20-k3-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Se a média de 10 valores é 50 e um valor 50 é removido, a nova média é:",
             "alts": [
               "45",
@@ -1883,16 +1885,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "49"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Remover um valor exatamente igual à média mantém a média inalterada: 450 / 9 = 50."
           },
           {
             "id": "9ano-l08-cap-20-k3-q16",
             "ordem": 16,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Qual é a média dos números –4, –2, 0, 2 e 4?",
             "alts": [
               "2",
@@ -1901,16 +1903,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "0"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Os valores opostos se cancelam na soma: (–4 – 2 + 0 + 2 + 4) / 5 = 0 / 5 = 0."
           },
           {
             "id": "9ano-l08-cap-20-k3-q17",
             "ordem": 17,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Em uma classe [10; 20[ com frequência 4 e [20; 30[ com freq. 6, a média estimada é:",
             "alts": [
               "21",
@@ -1919,16 +1921,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "19"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Usando os pontos médios (15 e 25): (4·15 + 6·25) / (4 + 6) = 210 / 10 = 21."
           },
           {
             "id": "9ano-l08-cap-20-k3-q18",
             "ordem": 18,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Num conjunto de 5 inteiros positivos, a média é 4. Qual é o maior valor possível p/ um deles?",
             "alts": [
               "12",
@@ -1937,16 +1939,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "15"
             ],
             "correta": 1,
-            "res": ""
+            "res": "A soma é 5·4 = 20. Minimizando os 4 outros inteiros positivos (1+1+1+1 = 4), sobra 16."
           },
           {
             "id": "9ano-l08-cap-20-k3-q19",
             "ordem": 19,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Se a média de a e b é 10, e a média de b e c é 14, quanto vale c – a?",
             "alts": [
               "4",
@@ -1955,16 +1957,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "12"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Temos a + b = 20 e b + c = 28. Subtraindo as equações: c – a = 28 – 20 = 8."
           },
           {
             "id": "9ano-l08-cap-20-k3-q20",
             "ordem": 20,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-157-159",
+            "ramo": "ramo-1",
             "q": "Num concurso, Português tem peso 3 e Matemática peso 5. Com 6 em Port. e 8 em Mat.:",
             "alts": [
               "7,0",
@@ -1973,11 +1975,12 @@ Object.assign(window.CMAT_ARENA_K, {
               "7,25"
             ],
             "correta": 3,
-            "res": ""
+            "res": "M = (6·3 + 8·5) / (3 + 5) = (18 + 40) / 8 = 58 / 8 = 7,25."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   },
   "9ano-l08-cap-21": {
     "chave": "9ano-l08-cap-21",
@@ -1999,11 +2002,11 @@ Object.assign(window.CMAT_ARENA_K, {
           {
             "id": "9ano-l08-cap-21-k2-q01",
             "ordem": 1,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Um restaurante oferece 2 saladas, 3 pratos principais e 4 sobremesas. Combinações:",
             "alts": [
               "24",
@@ -2012,16 +2015,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "18"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Pelo princípio multiplicativo: 2 · 3 · 4 = 24 opções de refeição."
           },
           {
             "id": "9ano-l08-cap-21-k2-q02",
             "ordem": 2,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantos números de 2 algarismos DISTINTOS podem ser formados com {1, 2, 3, 4}?",
             "alts": [
               "16",
@@ -2030,16 +2033,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "24"
             ],
             "correta": 1,
-            "res": ""
+            "res": "São 4 escolhas para a dezena e 3 restantes para a unidade: 4 · 3 = 12 números."
           },
           {
             "id": "9ano-l08-cap-21-k2-q03",
             "ordem": 3,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantos números de 2 algarismos (podendo repetir) existem com {1, 2, 3, 4}?",
             "alts": [
               "12",
@@ -2048,16 +2051,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Com repetição permitida, há 4 opções em cada posição: 4 · 4 = 16 números."
           },
           {
             "id": "9ano-l08-cap-21-k2-q04",
             "ordem": 4,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantos anagramas possui a palavra LIVRO (5 letras distintas)?",
             "alts": [
               "25",
@@ -2066,16 +2069,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "120"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Permutação de 5 letras distintas: 5! = 5 · 4 · 3 · 2 · 1 = 120."
           },
           {
             "id": "9ano-l08-cap-21-k2-q05",
             "ordem": 5,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Ao lançar dois dados comuns, quantos resultados possíveis existem no espaço amostral?",
             "alts": [
               "36",
@@ -2084,16 +2087,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "6"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Cada dado tem 6 faces; pelos dois lançamentos: 6 · 6 = 36 pares ordenados."
           },
           {
             "id": "9ano-l08-cap-21-k2-q06",
             "ordem": 6,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Ao lançar um dado de 6 faces, qual a probabilidade de sair número maior que 4?",
             "alts": [
               "1/6",
@@ -2102,16 +2105,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "2/3"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Os números maiores que 4 são 5 e 6 (2 casos): 2 / 6 = 1/3."
           },
           {
             "id": "9ano-l08-cap-21-k2-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Ao lançar duas moedas honestas, qual a probabilidade de saírem duas 'caras'?",
             "alts": [
               "1/2",
@@ -2120,16 +2123,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "3/4"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Entre os 4 pares (CC, CK, KC, KK), apenas CC serve: 1/4 (25%)."
           },
           {
             "id": "9ano-l08-cap-21-k2-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Num baralho de 52 cartas, qual a probabilidade de sortear um Ás (há 4 ases)?",
             "alts": [
               "1/52",
@@ -2138,16 +2141,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/13"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Simplificando 4 ases em 52 cartas: 4 / 52 = 1 / 13."
           },
           {
             "id": "9ano-l08-cap-21-k2-q09",
             "ordem": 9,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "De quantas formas 4 amigos podem formar uma fila indiana?",
             "alts": [
               "24",
@@ -2156,16 +2159,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "4"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Permutação de 4 pessoas: 4! = 4 · 3 · 2 · 1 = 24 filas distintas."
           },
           {
             "id": "9ano-l08-cap-21-k2-q10",
             "ordem": 10,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Uma senha tem 3 dígitos (0 a 9) podendo repetir. Quantas senhas existem?",
             "alts": [
               "720",
@@ -2174,16 +2177,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "100"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Cada dígito tem 10 opções (0 a 9): 10 · 10 · 10 = 1 000 senhas."
           },
           {
             "id": "9ano-l08-cap-21-k2-q11",
             "ordem": 11,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Ao lançar um dado comum, qual a probabilidade de sair número primo (2, 3 ou 5)?",
             "alts": [
               "1/3",
@@ -2192,34 +2195,34 @@ Object.assign(window.CMAT_ARENA_K, {
               "2/3"
             ],
             "correta": 2,
-            "res": ""
+            "res": "São 3 números primos (2, 3 e 5) em 6 faces: 3 / 6 = 1/2."
           },
           {
             "id": "9ano-l08-cap-21-k2-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Numa urna com bolas numeradas de 1 a 20, a probabilidade de sair múltiplo de 5 é:",
             "alts": [
-              "1/5? Sim, 4/20",
+              "1/2 (50%)",
               "1/4",
               "1/10",
               "1/5 (20%)"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Os múltiplos de 5 de 1 a 20 são 5, 10, 15 e 20 (4 casos): 4 / 20 = 1/5 (20%)."
           },
           {
             "id": "9ano-l08-cap-21-k2-q13",
             "ordem": 13,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "A probabilidade de qualquer evento P(E) está sempre no intervalo:",
             "alts": [
               "0 ≤ P(E) ≤ 1",
@@ -2228,16 +2231,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "P(E) ≥ 1"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Toda probabilidade varia entre o evento impossível (0) e o certo (1): 0 ≤ P(E) ≤ 1."
           },
           {
             "id": "9ano-l08-cap-21-k2-q14",
             "ordem": 14,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Lançando dois dados, qual é a probabilidade de saírem faces iguais (dupla)?",
             "alts": [
               "1/36",
@@ -2246,16 +2249,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/3"
             ],
             "correta": 1,
-            "res": ""
+            "res": "São 6 pares iguais: (1,1), (2,2), (3,3), (4,4), (5,5) e (6,6). Logo, 6 / 36 = 1/6."
           },
           {
             "id": "9ano-l08-cap-21-k2-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Se 5 equipes disputam ouro e prata (1º e 2º lugares), quantos pódios existem?",
             "alts": [
               "10",
@@ -2264,7 +2267,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "120"
             ],
             "correta": 2,
-            "res": ""
+            "res": "5 opções para ouro e 4 restantes para prata: 5 · 4 = 20 pódios."
           }
         ]
       },
@@ -2278,10 +2281,10 @@ Object.assign(window.CMAT_ARENA_K, {
             "id": "9ano-l08-cap-21-k3-q01",
             "ordem": 1,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Lançando dois dados comuns, qual a probabilidade de a soma das faces ser 7?",
             "alts": [
               "1/6 (6/36)",
@@ -2290,16 +2293,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/9"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Os 6 pares de soma 7 são (1,6), (2,5), (3,4), (4,3), (5,2) e (6,1): 6 / 36 = 1/6."
           },
           {
             "id": "9ano-l08-cap-21-k3-q02",
             "ordem": 2,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Lançando dois dados comuns, qual a probabilidade de a soma ser 12?",
             "alts": [
               "1/6",
@@ -2308,16 +2311,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/12"
             ],
             "correta": 1,
-            "res": ""
+            "res": "A soma 12 ocorre apenas em (6, 6): 1 caso em 36, logo 1/36."
           },
           {
             "id": "9ano-l08-cap-21-k3-q03",
             "ordem": 3,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Lançando três moedas honestas, qual a probabilidade de saírem 3 coroas?",
             "alts": [
               "1/3",
@@ -2326,16 +2329,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "3/8"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Por eventos independentes: (1/2) · (1/2) · (1/2) = 1/8."
           },
           {
             "id": "9ano-l08-cap-21-k3-q04",
             "ordem": 4,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantos números ímpares de 3 algarismos distintos existem com {1, 2, 3, 4, 5}?",
             "alts": [
               "60",
@@ -2344,16 +2347,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "36"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Unidade ímpar (1, 3 ou 5): 3 opções. Depois sobram 4 e 3 opções: 3 · 4 · 3 = 36."
           },
           {
             "id": "9ano-l08-cap-21-k3-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantos anagramas da palavra AMOR começam pela letra A?",
             "alts": [
               "6",
@@ -2362,16 +2365,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "4"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Fixando A no início, permutam as 3 letras restantes (M, O, R): 3! = 6."
           },
           {
             "id": "9ano-l08-cap-21-k3-q06",
             "ordem": 6,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Numa urna com 4 verdes e 6 amarelas, sorteiam-se 2 SEM reposição. P(2 verdes):",
             "alts": [
               "4/25",
@@ -2380,16 +2383,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "4/15"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Sem reposição: (4/10) · (3/9) = 12 / 90 = 2 / 15."
           },
           {
             "id": "9ano-l08-cap-21-k3-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Na mesma urna (4 verdes, 6 amarelas), sorteando 2 COM reposição, P(2 verdes):",
             "alts": [
               "2/15",
@@ -2398,16 +2401,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/4"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Com reposição: (4/10) · (4/10) = 16 / 100 = 4 / 25 (16%)."
           },
           {
             "id": "9ano-l08-cap-21-k3-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Em uma turma de 30 alunos, 18 jogam futebol, 12 vôlei e 5 ambos. P(só futebol):",
             "alts": [
               "18/30",
@@ -2416,16 +2419,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "13/30"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Jogam somente futebol: 18 – 5 = 13 alunos. Logo, P = 13 / 30."
           },
           {
             "id": "9ano-l08-cap-21-k3-q09",
             "ordem": 9,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantas comissões de 2 alunos podem ser escolhidas entre 5 (ordem não importa)?",
             "alts": [
               "10",
@@ -2434,16 +2437,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "120"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Como a ordem não importa: C(5,2) = (5 · 4) / 2 = 10 comissões."
           },
           {
             "id": "9ano-l08-cap-21-k3-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantas senhas de 2 letras distintas (26 letras) existem?",
             "alts": [
               "676",
@@ -2452,16 +2455,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "325"
             ],
             "correta": 1,
-            "res": ""
+            "res": "26 escolhas para a 1ª letra e 25 para a 2ª: 26 · 25 = 650 senhas."
           },
           {
             "id": "9ano-l08-cap-21-k3-q11",
             "ordem": 11,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Lançando um dado e uma moeda, qual a probabilidade de sair '6' e 'cara'?",
             "alts": [
               "1/6",
@@ -2470,16 +2473,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/8"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Eventos independentes: P(6) · P(cara) = (1/6) · (1/2) = 1/12."
           },
           {
             "id": "9ano-l08-cap-21-k3-q12",
             "ordem": 12,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Num sorteio de 1 a 100, qual a probabilidade de sair um número divisível por 10?",
             "alts": [
               "1/100",
@@ -2488,16 +2491,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/10 (10%)"
             ],
             "correta": 3,
-            "res": ""
+            "res": "De 1 a 100 existem 10 múltiplos de 10 (10, 20, ..., 100): 10 / 100 = 1/10 (10%)."
           },
           {
             "id": "9ano-l08-cap-21-k3-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Em 200 bilhetes de rifa, João comprou 8. Qual a chance dele ganhar?",
             "alts": [
               "4%",
@@ -2506,16 +2509,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "5%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Razão entre bilhetes comprados e total: 8 / 200 = 4 / 100 = 4%."
           },
           {
             "id": "9ano-l08-cap-21-k3-q14",
             "ordem": 14,
-            "nivel": "media",
+            "nivel": "dificil",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "De quantas formas 3 meninos e 2 meninas sentam num banco com as meninas juntas?",
             "alts": [
               "120",
@@ -2524,16 +2527,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "12"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Tratamos as 2 meninas como um bloco (4! posições) e permutamos entre si (2!): 24 · 2 = 48."
           },
           {
             "id": "9ano-l08-cap-21-k3-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Lançando 2 dados, qual é a probabilidade de a soma ser menor ou igual a 3?",
             "alts": [
               "1/36",
@@ -2542,16 +2545,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/9"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Casos com soma ≤ 3: (1,1), (1,2) e (2,1). Logo, 3 / 36 = 1/12."
           },
           {
             "id": "9ano-l08-cap-21-k3-q16",
             "ordem": 16,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Se P(A) = 0,4 e P(B) = 0,5 para eventos independentes, quanto vale P(A e B)?",
             "alts": [
               "0,9",
@@ -2560,16 +2563,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "0,20"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Para eventos independentes, multiplicamos as probabilidades: 0,4 · 0,5 = 0,20."
           },
           {
             "id": "9ano-l08-cap-21-k3-q17",
             "ordem": 17,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Quantas placas com 2 letras (26) e 2 dígitos (10) podem ser formadas (repetindo)?",
             "alts": [
               "67 600",
@@ -2578,16 +2581,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "65 000"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Princípio multiplicativo: 26 · 26 · 10 · 10 = 676 · 100 = 67 600 placas."
           },
           {
             "id": "9ano-l08-cap-21-k3-q18",
             "ordem": 18,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Numa caixa há 5 lâmpadas boas e 3 queimadas. Sorteando 1, P(boa):",
             "alts": [
               "3/8",
@@ -2596,16 +2599,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/5"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total de lâmpadas: 5 + 3 = 8. Probabilidade de sortear boa: 5 / 8."
           },
           {
             "id": "9ano-l08-cap-21-k3-q19",
             "ordem": 19,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-166-168",
+            "ramo": "ramo-2",
             "q": "Qual é a probabilidade de, ao escolher um dia da semana ao acaso, começar com 'S'?",
             "alts": [
               "2/7",
@@ -2614,16 +2617,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "4/7"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Começam com 'S': segunda, sexta e sábado (3 em 7 dias): 3/7."
           },
           {
             "id": "9ano-l08-cap-21-k3-q20",
             "ordem": 20,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-163-165",
+            "ramo": "ramo-1",
             "q": "Qual é o valor de 6! / 4!?",
             "alts": [
               "1,5",
@@ -2632,10 +2635,11 @@ Object.assign(window.CMAT_ARENA_K, {
               "30"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Simplificando o fatorial: (6 · 5 · 4!) / 4! = 6 · 5 = 30."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   }
 });

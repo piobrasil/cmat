@@ -338,6 +338,7 @@
       acertos: 0,
       combo: 0,
       erros: [],
+      porNivel: { n1: [0, 0], n2: [0, 0], n3: [0, 0] },
       modoRevisaoErros: false,
       respondida: false,
       animFim: null,
@@ -379,11 +380,16 @@
       }).join('');
 
       var rotuloTopo = state.modoRevisaoErros ? 'Revisão de Erros' : (state.treino ? 'Treino Livre' : 'Desafio');
+      var emModoTreinoChave = (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.ehModoTreino === 'function')
+        ? window.CMAT_PERFIL.ehModoTreino()
+        : false;
       var avisoTreino = state.modoRevisaoErros
         ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#2563eb; background:#eff6ff; color:#1e40af;"><strong>Revisão dos seus erros:</strong> pratique apenas as questões que você errou — esta rodada é só estudo e não altera ranking nem estrelas.</div>'
-        : (state.treino
-            ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre:</strong> você já fez 3 rodadas valendo neste desafio recentemente. Continue praticando à vontade — estrelas e ranking voltam a valer em cerca de ' + (state.minutosTreino || 30) + ' min!</div>'
-            : '');
+        : (emModoTreinoChave
+            ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino:</strong> nenhuma pontuação, estrela ou evolução será salva no seu usuário até vincular sua Chave Oficial CMAT.</div>'
+            : (state.treino
+                ? '<div class="exemplo-box" style="margin:0 0 0.65rem; padding:0.45rem 0.7rem; font-size:0.78rem; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino Livre:</strong> você já fez 3 rodadas valendo neste desafio recentemente. Continue praticando à vontade — estrelas e ranking voltam a valer em cerca de ' + (state.minutosTreino || 30) + ' min!</div>'
+                : ''));
 
       container.innerHTML =
         '<div class="desafio-wrap">' +
@@ -421,7 +427,12 @@
             else if (bi === esc && !acertou) b.classList.add('errada');
           });
 
+          var nivKey = (q.nivel === 2) ? 'n2' : ((q.nivel === 3) ? 'n3' : 'n1');
+          if (!state.porNivel) state.porNivel = { n1: [0, 0], n2: [0, 0], n3: [0, 0] };
+          state.porNivel[nivKey][1] += 1;
+
           if (acertou) {
+            state.porNivel[nivKey][0] += 1;
             state.acertos += 1;
             state.combo += 1;
             var ganho = infoNiv.pts + 25 * (state.combo - 1);
@@ -498,9 +509,14 @@
           acertos: state.acertos,
           total: state.rodada.length,
           pontos: state.pontos,
+          porNivel: state.porNivel || null,
           silenciarOverlay: true
         });
-        if (typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
+        if (resPerfil && resPerfil.modoTreino) {
+          notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; border-color:#f59e0b; background:#fffbeb; color:#92400e;"><strong>Modo Treino ativo:</strong> nenhuma pontuação, estrela ou evolução foi salva no seu usuário. <button type="button" id="btn-vincular-chave-fim" class="btn btn-sm" style="margin-left:0.3rem; margin-top:0.25rem; background:#d97706; color:#fff; border:none;">Vincular minha chave</button></div>';
+        } else if (resPerfil && resPerfil.ignoradoRanking) {
+          notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; border-color:#60a5fa; background:#eff6ff; color:#1e40af;"><strong>Passaporte de Teste do Professor:</strong> salvo na nuvem, mas mantido fora do ranking e das médias da turma.</div>';
+        } else if (typeof window.CMAT_PERFIL.registrarPartidaConsecutiva === 'function') {
           var stApos = window.CMAT_PERFIL.registrarPartidaConsecutiva(idAtiv);
           if (stApos.bloqueado) {
             notaRodada = '<div class="exemplo-box" style="margin:0; text-align:left; font-size:0.78rem;">Você completou as ' + stApos.limite + ' rodadas valendo nesta janela. As próximas rodadas agora funcionam em <strong>Modo Treino Livre</strong> (volta a valer em ~' + stApos.minutosRestantes + ' min).</div>';
@@ -592,6 +608,14 @@
       var btnErros = document.getElementById('cmat-des-refazer-erros');
       var btnCaderno = document.getElementById('cmat-des-caderno');
       var btnPerf = document.getElementById('cmat-des-perfil');
+      var btnVincularFim = document.getElementById('btn-vincular-chave-fim');
+      if (btnVincularFim) {
+        btnVincularFim.addEventListener('click', function () {
+          if (window.CMAT_PERFIL && typeof window.CMAT_PERFIL.abrirModalPerfil === 'function') {
+            window.CMAT_PERFIL.abrirModalPerfil('chave');
+          }
+        });
+      }
       if (btnCaderno) {
         btnCaderno.addEventListener('click', abrirModalCadernoErros);
       }
@@ -650,6 +674,7 @@
           state.acertos = 0;
           state.combo = 0;
           state.erros = [];
+          state.porNivel = { n1: [0, 0], n2: [0, 0], n3: [0, 0] };
           state.modoRevisaoErros = false;
           state.treino = !!stProx.bloqueado;
           state.minutosTreino = stProx.minutosRestantes || 0;

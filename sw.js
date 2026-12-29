@@ -7,12 +7,13 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v4';
+var CACHE_NOME = 'cmat-pwa-v5';
 var PRECACHE = [
   './',
   './index.html',
   './404.html',
   './painel-professor.html',
+  './arena.html',
   './manifest.webmanifest',
   './favicon.svg',
   './favicon.png',
@@ -21,15 +22,22 @@ var PRECACHE = [
   './icon-512.png',
   './assets/css/cmat.css',
   './assets/css/cmat-jogos.css',
+  './assets/css/cmat-mapa.css',
+  './assets/css/cmat-arena.css',
   './assets/js/cmat-core.js',
   './assets/js/cmat-perfil.js',
   './assets/js/cmat-desafio-engine.js',
+  './assets/js/cmat-mapa-engine.js',
+  './assets/js/cmat-arena.js',
+  './assets/js/cmat-arena-treino.js',
+  './assets/js/cmat-qrcode.js',
   './assets/js/cmat-easter-eggs.js',
   './assets/js/cmat-celebracoes.js',
   './assets/js/cmat-colaboradores.js',
   './assets/js/cmat-jogo-saiba-mais.js',
   './assets/js/cmat-resultados.js',
-  './dados/resultados-endpoints.js'
+  './dados/resultados-endpoints.js',
+  './dados/arena/k-indice.js'
 ];
 
 self.addEventListener('install', function (event) {

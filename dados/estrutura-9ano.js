@@ -1,4 +1,3 @@
-// Espelho offline de dados/estrutura-9ano.json gerado por scripts/gerar_esqueleto.py
 window.CMAT_ESTRUTURA = {
   "projeto": "CMAT — Central de Matemática",
   "ano": "9º Ano",
@@ -271,6 +270,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-01",
+            "arquivo": "9ano/livro-1/mapa-cap-01.html",
+            "titulo": "Mapa Mental — Cap. 1",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-01",
             "arquivo": "9ano/livro-1/revisao-cap-01.html",
@@ -403,6 +408,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-02",
+            "arquivo": "9ano/livro-2/mapa-cap-02.html",
+            "titulo": "Mapa Mental — Cap. 2",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-02",
             "arquivo": "9ano/livro-2/revisao-cap-02.html",
@@ -698,6 +709,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-03",
+            "arquivo": "9ano/livro-2/mapa-cap-03.html",
+            "titulo": "Mapa Mental — Cap. 3",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-03",
             "arquivo": "9ano/livro-2/revisao-cap-03.html",
@@ -883,6 +900,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-04",
+            "arquivo": "9ano/livro-3/mapa-cap-04.html",
+            "titulo": "Mapa Mental — Cap. 4",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-04",
             "arquivo": "9ano/livro-3/revisao-cap-04.html",
@@ -974,6 +997,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-05",
+            "arquivo": "9ano/livro-3/mapa-cap-05.html",
+            "titulo": "Mapa Mental — Cap. 5",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-05",
             "arquivo": "9ano/livro-3/revisao-cap-05.html",
@@ -1065,6 +1094,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-06",
+            "arquivo": "9ano/livro-3/mapa-cap-06.html",
+            "titulo": "Mapa Mental — Cap. 6",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-06",
             "arquivo": "9ano/livro-3/revisao-cap-06.html",
@@ -1265,6 +1300,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-07",
+            "arquivo": "9ano/livro-4/mapa-cap-07.html",
+            "titulo": "Mapa Mental — Cap. 7",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-07",
             "arquivo": "9ano/livro-4/revisao-cap-07.html",
@@ -1472,6 +1513,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-08",
+            "arquivo": "9ano/livro-4/mapa-cap-08.html",
+            "titulo": "Mapa Mental — Cap. 8",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-08",
             "arquivo": "9ano/livro-4/revisao-cap-08.html",
@@ -1705,6 +1752,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-09",
+            "arquivo": "9ano/livro-5/mapa-cap-09.html",
+            "titulo": "Mapa Mental — Cap. 9",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-09",
             "arquivo": "9ano/livro-5/revisao-cap-09.html",
@@ -1902,6 +1955,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-10",
+            "arquivo": "9ano/livro-5/mapa-cap-10.html",
+            "titulo": "Mapa Mental — Cap. 10",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-10",
             "arquivo": "9ano/livro-5/revisao-cap-10.html",
@@ -2027,6 +2086,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-11",
+            "arquivo": "9ano/livro-5/mapa-cap-11.html",
+            "titulo": "Mapa Mental — Cap. 11",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-11",
             "arquivo": "9ano/livro-5/revisao-cap-11.html",
@@ -2212,6 +2277,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-12",
+            "arquivo": "9ano/livro-5/mapa-cap-12.html",
+            "titulo": "Mapa Mental — Cap. 12",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-12",
             "arquivo": "9ano/livro-5/revisao-cap-12.html",
@@ -2384,6 +2455,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-13",
+            "arquivo": "9ano/livro-6/mapa-cap-13.html",
+            "titulo": "Mapa Mental — Cap. 13",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-13",
             "arquivo": "9ano/livro-6/revisao-cap-13.html",
@@ -2653,6 +2730,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-14",
+            "arquivo": "9ano/livro-6/mapa-cap-14.html",
+            "titulo": "Mapa Mental — Cap. 14",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-14",
             "arquivo": "9ano/livro-6/revisao-cap-14.html",
@@ -2770,6 +2853,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-15",
+            "arquivo": "9ano/livro-7/mapa-cap-15.html",
+            "titulo": "Mapa Mental — Cap. 15",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-15",
             "arquivo": "9ano/livro-7/revisao-cap-15.html",
@@ -2902,6 +2991,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-16",
+            "arquivo": "9ano/livro-7/mapa-cap-16.html",
+            "titulo": "Mapa Mental — Cap. 16",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-16",
             "arquivo": "9ano/livro-7/revisao-cap-16.html",
@@ -3177,6 +3272,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-17",
+            "arquivo": "9ano/livro-7/mapa-cap-17.html",
+            "titulo": "Mapa Mental — Cap. 17",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-17",
             "arquivo": "9ano/livro-7/revisao-cap-17.html",
@@ -3291,6 +3392,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-18",
+            "arquivo": "9ano/livro-8/mapa-cap-18.html",
+            "titulo": "Mapa Mental — Cap. 18",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-18",
             "arquivo": "9ano/livro-8/revisao-cap-18.html",
@@ -3419,6 +3526,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-19",
+            "arquivo": "9ano/livro-8/mapa-cap-19.html",
+            "titulo": "Mapa Mental — Cap. 19",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-19",
             "arquivo": "9ano/livro-8/revisao-cap-19.html",
@@ -3522,6 +3635,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-20",
+            "arquivo": "9ano/livro-8/mapa-cap-20.html",
+            "titulo": "Mapa Mental — Cap. 20",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-20",
             "arquivo": "9ano/livro-8/revisao-cap-20.html",
@@ -3627,6 +3746,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-21",
+            "arquivo": "9ano/livro-8/mapa-cap-21.html",
+            "titulo": "Mapa Mental — Cap. 21",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-21",
             "arquivo": "9ano/livro-8/revisao-cap-21.html",
@@ -3819,6 +3944,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-22",
+            "arquivo": "9ano/livro-9/mapa-cap-22.html",
+            "titulo": "Mapa Mental — Cap. 22",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-22",
             "arquivo": "9ano/livro-9/revisao-cap-22.html",
@@ -3941,6 +4072,12 @@ window.CMAT_ESTRUTURA = {
               "status": "pronto"
             }
           ],
+          "mapa": {
+            "id": "mapa-cap-23",
+            "arquivo": "9ano/livro-9/mapa-cap-23.html",
+            "titulo": "Mapa Mental — Cap. 23",
+            "status": "pronto"
+          },
           "revisao": {
             "id": "revisao-cap-23",
             "arquivo": "9ano/livro-9/revisao-cap-23.html",

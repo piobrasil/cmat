@@ -22,11 +22,11 @@ Object.assign(window.CMAT_ARENA_K, {
           {
             "id": "7ano-l06-cap-18-k2-q01",
             "ordem": 1,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Uma caixa-d'água de 8 m³ armazena quantos litros?",
             "alts": [
               "80 L",
@@ -35,16 +35,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "80.000 L"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Como 1 m³ = 1.000 L, multiplicamos: 8 × 1.000 = 8.000 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q02",
             "ordem": 2,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 4 dm × 3 dm × 4 dm. Quantos litros de água cabem nele?",
             "alts": [
               "48 L",
@@ -53,16 +53,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "48000 L"
             ],
             "correta": 0,
-            "res": ""
+            "res": "V = 4 × 3 × 4 = 48 dm³. Como 1 dm³ = 1 L, cabem 48 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q03",
             "ordem": 3,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um cubo de aresta 7 cm?",
             "alts": [
               "294 cm³",
@@ -71,16 +71,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "21 cm³"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Volume do cubo = a³ = 7 × 7 × 7 = 343 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q04",
             "ordem": 4,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Uma caixa-d'água de 3 m³ armazena quantos litros?",
             "alts": [
               "30.000 L",
@@ -89,16 +89,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "30 L"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Como 1 m³ = 1.000 L, multiplicamos: 3 × 1.000 = 3.000 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q05",
             "ordem": 5,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 4 cm × 3 cm × 7 cm?",
             "alts": [
               "14 cm³",
@@ -107,16 +107,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "84 cm³"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 4 × 3 × 7 = 84 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 5 dm × 3 dm × 3 dm. Quantos litros de água cabem nele?",
             "alts": [
               "45 L",
@@ -125,16 +125,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "45000 L"
             ],
             "correta": 0,
-            "res": ""
+            "res": "V = 5 × 3 × 3 = 45 dm³. Como 1 dm³ = 1 L, cabem 45 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q07",
             "ordem": 7,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Uma caixa-d'água de 5 m³ armazena quantos litros?",
             "alts": [
               "50 L",
@@ -143,16 +143,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "500 L"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Como 1 m³ = 1.000 L, multiplicamos: 5 × 1.000 = 5.000 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um cubo de aresta 9 cm?",
             "alts": [
               "81 cm³",
@@ -161,16 +161,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "27 cm³"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Volume do cubo = a³ = 9 × 9 × 9 = 729 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q09",
             "ordem": 9,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Quantos mililitros (mL) há em 2 litros?",
             "alts": [
               "20 mL",
@@ -179,16 +179,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20.000 mL"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Como 1 L = 1.000 mL, multiplicamos: 2 × 1.000 = 2.000 mL."
           },
           {
             "id": "7ano-l06-cap-18-k2-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 4 dm × 2 dm × 4 dm. Quantos litros de água cabem nele?",
             "alts": [
               "3200 L",
@@ -197,16 +197,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "32 L"
             ],
             "correta": 3,
-            "res": ""
+            "res": "V = 4 × 2 × 4 = 32 dm³. Como 1 dm³ = 1 L, cabem 32 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q11",
             "ordem": 11,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 2 dm × 5 dm × 2 dm. Quantos litros de água cabem nele?",
             "alts": [
               "200 L",
@@ -215,16 +215,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20000 L"
             ],
             "correta": 2,
-            "res": ""
+            "res": "V = 2 × 5 × 2 = 20 dm³. Como 1 dm³ = 1 L, cabem 20 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q12",
             "ordem": 12,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Uma caixa-d'água de 12 m³ armazena quantos litros?",
             "alts": [
               "1200 L",
@@ -233,16 +233,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "120.000 L"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Como 1 m³ = 1.000 L, multiplicamos: 12 × 1.000 = 12.000 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q13",
             "ordem": 13,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 8 cm × 7 cm × 3 cm?",
             "alts": [
               "18 cm³",
@@ -251,16 +251,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "202 cm³"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 8 × 7 × 3 = 168 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q14",
             "ordem": 14,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Quantos mililitros (mL) há em 5 litros?",
             "alts": [
               "5.000 mL",
@@ -269,16 +269,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "500 mL"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Como 1 L = 1.000 mL, multiplicamos: 5 × 1.000 = 5.000 mL."
           },
           {
             "id": "7ano-l06-cap-18-k2-q15",
             "ordem": 15,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Quantos mililitros (mL) há em 4 litros?",
             "alts": [
               "4.000 mL",
@@ -287,16 +287,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "40 mL"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Como 1 L = 1.000 mL, multiplicamos: 4 × 1.000 = 4.000 mL."
           },
           {
             "id": "7ano-l06-cap-18-k2-q16",
             "ordem": 16,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 6 dm × 3 dm × 2 dm. Quantos litros de água cabem nele?",
             "alts": [
               "36000 L",
@@ -305,16 +305,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "3600 L"
             ],
             "correta": 1,
-            "res": ""
+            "res": "V = 6 × 3 × 2 = 36 dm³. Como 1 dm³ = 1 L, cabem 36 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q17",
             "ordem": 17,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um cubo de aresta 2 cm?",
             "alts": [
               "4 cm³",
@@ -323,16 +323,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8 cm³"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Volume do cubo = a³ = 2 × 2 × 2 = 8 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q18",
             "ordem": 18,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 2 cm × 7 cm × 6 cm?",
             "alts": [
               "15 cm³",
@@ -341,16 +341,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "136 cm³"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 2 × 7 × 6 = 84 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q19",
             "ordem": 19,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 2 cm × 2 cm × 2 cm?",
             "alts": [
               "6 cm³",
@@ -359,16 +359,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8 cm³"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 2 × 2 × 2 = 8 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q20",
             "ordem": 20,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um cubo de aresta 11 cm?",
             "alts": [
               "726 cm³",
@@ -377,16 +377,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "33 cm³"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Volume do cubo = a³ = 11 × 11 × 11 = 1331 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q21",
             "ordem": 21,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 3 cm × 3 cm × 4 cm?",
             "alts": [
               "66 cm³",
@@ -395,16 +395,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "72 cm³"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 3 × 3 × 4 = 36 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q22",
             "ordem": 22,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 4 dm × 5 dm × 4 dm. Quantos litros de água cabem nele?",
             "alts": [
               "80000 L",
@@ -413,16 +413,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8000 L"
             ],
             "correta": 2,
-            "res": ""
+            "res": "V = 4 × 5 × 4 = 80 dm³. Como 1 dm³ = 1 L, cabem 80 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q23",
             "ordem": 23,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 4 cm × 8 cm × 5 cm?",
             "alts": [
               "17 cm³",
@@ -431,16 +431,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "160 cm³"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 4 × 8 × 5 = 160 cm³."
           },
           {
             "id": "7ano-l06-cap-18-k2-q24",
             "ordem": 24,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-130",
+            "ramo": "ramo-3",
             "q": "Um aquário mede 6 dm × 4 dm × 4 dm. Quantos litros de água cabem nele?",
             "alts": [
               "96 L",
@@ -449,16 +449,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9600 L"
             ],
             "correta": 0,
-            "res": ""
+            "res": "V = 6 × 4 × 4 = 96 dm³. Como 1 dm³ = 1 L, cabem 96 L."
           },
           {
             "id": "7ano-l06-cap-18-k2-q25",
             "ordem": 25,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-126-127",
+            "ramo": "ramo-1",
             "q": "Qual é o volume de um bloco retangular de 2 cm × 7 cm × 2 cm?",
             "alts": [
               "56 cm³",
@@ -467,11 +467,12 @@ Object.assign(window.CMAT_ARENA_K, {
               "11 cm³"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Volume = comprimento × largura × altura = 2 × 7 × 2 = 28 cm³."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   },
   "7ano-l06-cap-19": {
     "chave": "7ano-l06-cap-19",
@@ -493,11 +494,11 @@ Object.assign(window.CMAT_ARENA_K, {
           {
             "id": "7ano-l06-cap-19-k2-q01",
             "ordem": 1,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 9 bolas verdes e 7 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "9/16",
@@ -506,16 +507,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "7/16"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Total = 9 + 7 = 16 bolas. Há 9 favoráveis, logo P(verde) = 9/16."
           },
           {
             "id": "7ano-l06-cap-19-k2-q02",
             "ordem": 2,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 25%, qual a chance de NÃO chover?",
             "alts": [
               "75%",
@@ -524,16 +525,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "25%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 25% = 75%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q03",
             "ordem": 3,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 8 bolas verdes e 5 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "1/13",
@@ -542,16 +543,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8/5"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total = 8 + 5 = 13 bolas. Há 8 favoráveis, logo P(verde) = 8/13."
           },
           {
             "id": "7ano-l06-cap-19-k2-q04",
             "ordem": 4,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 20%, qual a chance de NÃO chover?",
             "alts": [
               "20%",
@@ -560,16 +561,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "90%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 20% = 80%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q05",
             "ordem": 5,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 7 bolas verdes e 8 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "7/8",
@@ -578,16 +579,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/15"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Total = 7 + 8 = 15 bolas. Há 7 favoráveis, logo P(verde) = 7/15."
           },
           {
             "id": "7ano-l06-cap-19-k2-q06",
             "ordem": 6,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Em uma rifa de 100 números, Ana comprou 10. Qual sua chance de ganhar?",
             "alts": [
               "5%",
@@ -596,16 +597,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "90%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Chance = 10/100 = 0,1 = 10%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q07",
             "ordem": 7,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 40%, qual a chance de NÃO chover?",
             "alts": [
               "60%",
@@ -614,16 +615,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "70%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 40% = 60%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-133-134",
+            "ramo": "ramo-2",
             "q": "Ao lançar um dado comum de 6 faces, qual a probabilidade de sair múltiplo de 3?",
             "alts": [
               "2/5",
@@ -632,16 +633,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/3"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Múltiplos de 3 no dado: 3, 6 (2 casos). P = 2/6 = 1/3."
           },
           {
             "id": "7ano-l06-cap-19-k2-q09",
             "ordem": 9,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 5 bolas verdes e 6 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "6/11",
@@ -650,16 +651,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "5/6"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Total = 5 + 6 = 11 bolas. Há 5 favoráveis, logo P(verde) = 5/11."
           },
           {
             "id": "7ano-l06-cap-19-k2-q10",
             "ordem": 10,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Em uma rifa de 20 números, Ana comprou 12. Qual sua chance de ganhar?",
             "alts": [
               "60%",
@@ -668,16 +669,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "30%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Chance = 12/20 = 0,6 = 60%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q11",
             "ordem": 11,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 65%, qual a chance de NÃO chover?",
             "alts": [
               "35%",
@@ -686,16 +687,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "25%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 65% = 35%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q12",
             "ordem": 12,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 15%, qual a chance de NÃO chover?",
             "alts": [
               "75%",
@@ -704,16 +705,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "85%"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 15% = 85%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q13",
             "ordem": 13,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 5 bolas verdes e 2 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "2/7",
@@ -722,16 +723,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "5/2"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total = 5 + 2 = 7 bolas. Há 5 favoráveis, logo P(verde) = 5/7."
           },
           {
             "id": "7ano-l06-cap-19-k2-q14",
             "ordem": 14,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 7 bolas verdes e 2 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "1/9",
@@ -740,16 +741,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "7/2"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total = 7 + 2 = 9 bolas. Há 7 favoráveis, logo P(verde) = 7/9."
           },
           {
             "id": "7ano-l06-cap-19-k2-q15",
             "ordem": 15,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 9 bolas verdes e 4 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "1/13",
@@ -758,16 +759,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9/4"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total = 9 + 4 = 13 bolas. Há 9 favoráveis, logo P(verde) = 9/13."
           },
           {
             "id": "7ano-l06-cap-19-k2-q16",
             "ordem": 16,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 3 bolas verdes e 10 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "1/13",
@@ -776,16 +777,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "10/13"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Total = 3 + 10 = 13 bolas. Há 3 favoráveis, logo P(verde) = 3/13."
           },
           {
             "id": "7ano-l06-cap-19-k2-q17",
             "ordem": 17,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 70%, qual a chance de NÃO chover?",
             "alts": [
               "70%",
@@ -794,16 +795,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 70% = 30%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q18",
             "ordem": 18,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-131-132",
+            "ramo": "ramo-1",
             "q": "Se a probabilidade de chover hoje é 35%, qual a chance de NÃO chover?",
             "alts": [
               "65%",
@@ -812,16 +813,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "75%"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Eventos complementares somam 100%: 100% − 35% = 65%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q19",
             "ordem": 19,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Em uma rifa de 40 números, Ana comprou 30. Qual sua chance de ganhar?",
             "alts": [
               "25%",
@@ -830,16 +831,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "37%"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Chance = 30/40 = 0,75 = 75%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q20",
             "ordem": 20,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 9 bolas verdes e 5 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "9/5",
@@ -848,16 +849,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9/14"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Total = 9 + 5 = 14 bolas. Há 9 favoráveis, logo P(verde) = 9/14."
           },
           {
             "id": "7ano-l06-cap-19-k2-q21",
             "ordem": 21,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-133-134",
+            "ramo": "ramo-2",
             "q": "Ao lançar um dado comum de 6 faces, qual a probabilidade de sair número maior que 2?",
             "alts": [
               "1/3",
@@ -866,16 +867,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "2/3"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Faces maiores que 2: 3, 4, 5, 6 (4 casos). P = 4/6 = 2/3."
           },
           {
             "id": "7ano-l06-cap-19-k2-q22",
             "ordem": 22,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Uma urna tem 8 bolas verdes e 9 azuis. Qual a probabilidade de sortear verde?",
             "alts": [
               "8/9",
@@ -884,16 +885,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1/17"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Total = 8 + 9 = 17 bolas. Há 8 favoráveis, logo P(verde) = 8/17."
           },
           {
             "id": "7ano-l06-cap-19-k2-q23",
             "ordem": 23,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Em uma rifa de 25 números, Ana comprou 6. Qual sua chance de ganhar?",
             "alts": [
               "76%",
@@ -902,16 +903,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "29%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Chance = 6/25 = 0,24 = 24%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q24",
             "ordem": 24,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Em uma rifa de 20 números, Ana comprou 4. Qual sua chance de ganhar?",
             "alts": [
               "25%",
@@ -920,16 +921,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "10%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Chance = 4/20 = 0,2 = 20%."
           },
           {
             "id": "7ano-l06-cap-19-k2-q25",
             "ordem": 25,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-135",
+            "ramo": "ramo-3",
             "q": "Em uma rifa de 40 números, Ana comprou 10. Qual sua chance de ganhar?",
             "alts": [
               "12%",
@@ -938,11 +939,12 @@ Object.assign(window.CMAT_ARENA_K, {
               "30%"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Chance = 10/40 = 0,25 = 25%."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   },
   "7ano-l06-cap-20": {
     "chave": "7ano-l06-cap-20",
@@ -965,10 +967,10 @@ Object.assign(window.CMAT_ARENA_K, {
             "id": "7ano-l06-cap-20-k2-q01",
             "ordem": 1,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-148-149",
+            "ramo": "ramo-5",
             "q": "Qual é a mediana do conjunto {22, 16, 29, 28, 20}?",
             "alts": [
               "28",
@@ -977,7 +979,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "29"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Ordenando os dados: 16, 20, 22, 28, 29. O valor central é 22."
           },
           {
             "id": "7ano-l06-cap-20-k2-q02",
@@ -985,8 +987,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 7 (peso 2) e 9 (peso 3):",
             "alts": [
               "8,6",
@@ -995,7 +997,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "7,8"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Média = (7·2 + 9·3) ÷ (2+3) = 41 ÷ 5 = 8,2."
           },
           {
             "id": "7ano-l06-cap-20-k2-q03",
@@ -1003,8 +1005,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 5 (peso 2) e 8 (peso 3):",
             "alts": [
               "6,8",
@@ -1013,16 +1015,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "7,2"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Média = (5·2 + 8·3) ÷ (2+3) = 34 ÷ 5 = 6,8."
           },
           {
             "id": "7ano-l06-cap-20-k2-q04",
             "ordem": 4,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {35, 31, 9, 7, 28}?",
             "alts": [
               "35",
@@ -1031,16 +1033,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "28"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 35 − 7 = 28."
           },
           {
             "id": "7ano-l06-cap-20-k2-q05",
             "ordem": 5,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {5, 10, 39, 27, 18}?",
             "alts": [
               "39",
@@ -1049,16 +1051,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "36"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 39 − 5 = 34."
           },
           {
             "id": "7ano-l06-cap-20-k2-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-145",
+            "ramo": "ramo-3",
             "q": "Em um gráfico de setores, qual ângulo central representa 75%?",
             "alts": [
               "288°",
@@ -1067,7 +1069,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "90°"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Como 100% equivale a 360°, 75% corresponde a (75/100) × 360° = 270°."
           },
           {
             "id": "7ano-l06-cap-20-k2-q07",
@@ -1075,8 +1077,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 9 (peso 2) e 10 (peso 3):",
             "alts": [
               "10",
@@ -1085,16 +1087,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9,5"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Média = (9·2 + 10·3) ÷ (2+3) = 48 ÷ 5 = 9,6."
           },
           {
             "id": "7ano-l06-cap-20-k2-q08",
             "ordem": 8,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-148-149",
+            "ramo": "ramo-5",
             "q": "Qual é a moda dos dados: 14, 18, 5, 3, 14, 14?",
             "alts": [
               "18",
@@ -1103,16 +1105,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "14"
             ],
             "correta": 3,
-            "res": ""
+            "res": "O número 14 aparece 3 vezes, sendo o mais frequente do conjunto."
           },
           {
             "id": "7ano-l06-cap-20-k2-q09",
             "ordem": 9,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {33, 28, 29, 7, 34}?",
             "alts": [
               "34",
@@ -1121,16 +1123,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "27"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 34 − 7 = 27."
           },
           {
             "id": "7ano-l06-cap-20-k2-q10",
             "ordem": 10,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {9, 36, 19, 30, 27}?",
             "alts": [
               "29",
@@ -1139,7 +1141,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "9"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 36 − 9 = 27."
           },
           {
             "id": "7ano-l06-cap-20-k2-q11",
@@ -1147,8 +1149,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 7 (peso 2) e 6 (peso 3):",
             "alts": [
               "6",
@@ -1157,16 +1159,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "6,4"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Média = (7·2 + 6·3) ÷ (2+3) = 32 ÷ 5 = 6,4."
           },
           {
             "id": "7ano-l06-cap-20-k2-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-148-149",
+            "ramo": "ramo-5",
             "q": "Qual é a mediana do conjunto {7, 26, 20, 19, 24}?",
             "alts": [
               "19",
@@ -1175,16 +1177,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Ordenando os dados: 7, 19, 20, 24, 26. O valor central é 20."
           },
           {
             "id": "7ano-l06-cap-20-k2-q13",
             "ordem": 13,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {27, 18, 30, 6, 13}?",
             "alts": [
               "30",
@@ -1193,16 +1195,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "26"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 30 − 6 = 24."
           },
           {
             "id": "7ano-l06-cap-20-k2-q14",
             "ordem": 14,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Qual é a média aritmética dos números 13, 15, 11, 17?",
             "alts": [
               "13",
@@ -1211,16 +1213,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "56"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Somamos os valores (56) e dividimos por 4: 56 ÷ 4 = 14."
           },
           {
             "id": "7ano-l06-cap-20-k2-q15",
             "ordem": 15,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-148-149",
+            "ramo": "ramo-5",
             "q": "Qual é a moda dos dados: 6, 8, 8, 19, 8, 10?",
             "alts": [
               "10",
@@ -1229,16 +1231,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "19"
             ],
             "correta": 1,
-            "res": ""
+            "res": "O número 8 aparece 3 vezes, sendo o mais frequente do conjunto."
           },
           {
             "id": "7ano-l06-cap-20-k2-q16",
             "ordem": 16,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Qual é a média aritmética dos números 10, 18, 18, 10?",
             "alts": [
               "13",
@@ -1247,16 +1249,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "15"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Somamos os valores (56) e dividimos por 4: 56 ÷ 4 = 14."
           },
           {
             "id": "7ano-l06-cap-20-k2-q17",
             "ordem": 17,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {39, 7, 34, 22, 43}?",
             "alts": [
               "43",
@@ -1265,16 +1267,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "36"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 43 − 7 = 36."
           },
           {
             "id": "7ano-l06-cap-20-k2-q18",
             "ordem": 18,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Qual é a média aritmética dos números 7, 3, 8, 2?",
             "alts": [
               "20",
@@ -1283,7 +1285,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "6"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Somamos os valores (20) e dividimos por 4: 20 ÷ 4 = 5."
           },
           {
             "id": "7ano-l06-cap-20-k2-q19",
@@ -1291,8 +1293,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 6 (peso 2) e 9 (peso 3):",
             "alts": [
               "7,5",
@@ -1301,7 +1303,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "7,4"
             ],
             "correta": 1,
-            "res": ""
+            "res": "Média = (6·2 + 9·3) ÷ (2+3) = 39 ÷ 5 = 7,8."
           },
           {
             "id": "7ano-l06-cap-20-k2-q20",
@@ -1309,8 +1311,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 6 (peso 2) e 7 (peso 3):",
             "alts": [
               "6,5",
@@ -1319,16 +1321,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "6,6"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Média = (6·2 + 7·3) ÷ (2+3) = 33 ÷ 5 = 6,6."
           },
           {
             "id": "7ano-l06-cap-20-k2-q21",
             "ordem": 21,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-148-149",
+            "ramo": "ramo-5",
             "q": "Qual é a mediana do conjunto {9, 21, 11, 20, 4}?",
             "alts": [
               "20",
@@ -1337,16 +1339,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "9"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Ordenando os dados: 4, 9, 11, 20, 21. O valor central é 11."
           },
           {
             "id": "7ano-l06-cap-20-k2-q22",
             "ordem": 22,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {35, 31, 8, 34, 28}?",
             "alts": [
               "27",
@@ -1355,7 +1357,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "8"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 35 − 8 = 27."
           },
           {
             "id": "7ano-l06-cap-20-k2-q23",
@@ -1363,8 +1365,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 8 (peso 2) e 9 (peso 3):",
             "alts": [
               "8,5",
@@ -1373,16 +1375,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "8,2"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Média = (8·2 + 9·3) ÷ (2+3) = 43 ÷ 5 = 8,6."
           },
           {
             "id": "7ano-l06-cap-20-k2-q24",
             "ordem": 24,
-            "nivel": "media",
-            "tempo": 60,
+            "nivel": "facil",
+            "tempo": 30,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-150",
+            "ramo": "ramo-6",
             "q": "Qual é a amplitude do conjunto {23, 15, 28, 30, 6}?",
             "alts": [
               "26",
@@ -1391,7 +1393,7 @@ Object.assign(window.CMAT_ARENA_K, {
               "30"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Amplitude = maior valor − menor valor = 30 − 6 = 24."
           },
           {
             "id": "7ano-l06-cap-20-k2-q25",
@@ -1399,8 +1401,8 @@ Object.assign(window.CMAT_ARENA_K, {
             "nivel": "media",
             "tempo": 60,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "mod-146-147",
+            "ramo": "ramo-4",
             "q": "Calcule a média ponderada das notas 8 (peso 2) e 10 (peso 3):",
             "alts": [
               "9,2",
@@ -1409,11 +1411,12 @@ Object.assign(window.CMAT_ARENA_K, {
               "9,6"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Média = (8·2 + 10·3) ÷ (2+3) = 46 ÷ 5 = 9,2."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   },
   "7ano-l06-geo-cap-07": {
     "chave": "7ano-l06-geo-cap-07",
@@ -1436,10 +1439,10 @@ Object.assign(window.CMAT_ARENA_K, {
             "id": "7ano-l06-geo-cap-07-k2-q01",
             "ordem": 1,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de diâmetro 10 cm?",
             "alts": [
               "37,68 cm",
@@ -1448,16 +1451,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "15,7 cm"
             ],
             "correta": 1,
-            "res": ""
+            "res": "C = π · d = 3,14 × 10 = 31,4 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q02",
             "ordem": 2,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 98°, 99° e 58°. Quanto mede o 4º ângulo?",
             "alts": [
               "75°",
@@ -1466,16 +1469,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "95°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (98°+99°+58°) = 360° − 255° = 105°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q03",
             "ordem": 3,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de diâmetro 18 cm?",
             "alts": [
               "113,04 cm",
@@ -1484,16 +1487,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "56,52 cm"
             ],
             "correta": 3,
-            "res": ""
+            "res": "C = π · d = 3,14 × 18 = 56,52 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q04",
             "ordem": 4,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-26",
+            "ramo": "ramo-2",
             "q": "Quanto mede cada ângulo externo de um polígono regular de 9 lados?",
             "alts": [
               "40°",
@@ -1502,16 +1505,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "140°"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Os 9 ângulos externos são iguais e somam 360°: 360° ÷ 9 = 40°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q05",
             "ordem": 5,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-25",
+            "ramo": "ramo-1",
             "q": "Qual é a soma dos ângulos internos de um eneágono (9 lados)?",
             "alts": [
               "1440°",
@@ -1520,16 +1523,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "1260°"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Pela fórmula S = (n − 2) × 180°: (9 − 2) × 180° = 7 × 180° = 1260°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q06",
             "ordem": 6,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 77°, 102° e 80°. Quanto mede o 4º ângulo?",
             "alts": [
               "111°",
@@ -1538,16 +1541,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "91°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (77°+102°+80°) = 360° − 259° = 101°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q07",
             "ordem": 7,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de diâmetro 14 cm?",
             "alts": [
               "43,96 cm",
@@ -1556,16 +1559,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "50,24 cm"
             ],
             "correta": 0,
-            "res": ""
+            "res": "C = π · d = 3,14 × 14 = 43,96 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q08",
             "ordem": 8,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 61°, 85° e 55°. Quanto mede o 4º ângulo?",
             "alts": [
               "169°",
@@ -1574,16 +1577,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "159°"
             ],
             "correta": 3,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (61°+85°+55°) = 360° − 201° = 159°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q09",
             "ordem": 9,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de raio 7 cm?",
             "alts": [
               "43,96 cm",
@@ -1592,16 +1595,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "153,86 cm"
             ],
             "correta": 0,
-            "res": ""
+            "res": "C = 2 · π · r = 2 × 3,14 × 7 = 43,96 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q10",
             "ordem": 10,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de raio 4 cm?",
             "alts": [
               "50,24 cm",
@@ -1610,16 +1613,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "25,12 cm"
             ],
             "correta": 3,
-            "res": ""
+            "res": "C = 2 · π · r = 2 × 3,14 × 4 = 25,12 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q11",
             "ordem": 11,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-25",
+            "ramo": "ramo-1",
             "q": "Qual é a soma dos ângulos internos de um hexágono (6 lados)?",
             "alts": [
               "720°",
@@ -1628,16 +1631,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "540°"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Pela fórmula S = (n − 2) × 180°: (6 − 2) × 180° = 4 × 180° = 720°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q12",
             "ordem": 12,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 79°, 58° e 82°. Quanto mede o 4º ângulo?",
             "alts": [
               "131°",
@@ -1646,16 +1649,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "151°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (79°+58°+82°) = 360° − 219° = 141°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q13",
             "ordem": 13,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de raio 12 cm?",
             "alts": [
               "78,5 cm",
@@ -1664,16 +1667,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "452,16 cm"
             ],
             "correta": 2,
-            "res": ""
+            "res": "C = 2 · π · r = 2 × 3,14 × 12 = 75,36 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q14",
             "ordem": 14,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de raio 13 cm?",
             "alts": [
               "84,78 cm",
@@ -1682,16 +1685,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "530,66 cm"
             ],
             "correta": 1,
-            "res": ""
+            "res": "C = 2 · π · r = 2 × 3,14 × 13 = 81,64 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q15",
             "ordem": 15,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 85°, 57° e 67°. Quanto mede o 4º ângulo?",
             "alts": [
               "29°",
@@ -1700,16 +1703,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "161°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (85°+57°+67°) = 360° − 209° = 151°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q16",
             "ordem": 16,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 94°, 71° e 76°. Quanto mede o 4º ângulo?",
             "alts": [
               "119°",
@@ -1718,16 +1721,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "129°"
             ],
             "correta": 0,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (94°+71°+76°) = 360° − 241° = 119°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q17",
             "ordem": 17,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-26",
+            "ramo": "ramo-2",
             "q": "Quanto mede cada ângulo externo de um polígono regular de 18 lados?",
             "alts": [
               "40°",
@@ -1736,16 +1739,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "20°"
             ],
             "correta": 3,
-            "res": ""
+            "res": "Os 18 ângulos externos são iguais e somam 360°: 360° ÷ 18 = 20°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q18",
             "ordem": 18,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de raio 11 cm?",
             "alts": [
               "72,22 cm",
@@ -1754,16 +1757,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "69,08 cm"
             ],
             "correta": 3,
-            "res": ""
+            "res": "C = 2 · π · r = 2 × 3,14 × 11 = 69,08 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q19",
             "ordem": 19,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de diâmetro 4 cm?",
             "alts": [
               "25,12 cm",
@@ -1772,16 +1775,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "18,84 cm"
             ],
             "correta": 2,
-            "res": ""
+            "res": "C = π · d = 3,14 × 4 = 12,56 cm."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q20",
             "ordem": 20,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-25",
+            "ramo": "ramo-1",
             "q": "Qual é a soma dos ângulos internos de um quadrilátero (4 lados)?",
             "alts": [
               "180°",
@@ -1790,16 +1793,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "720°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Pela fórmula S = (n − 2) × 180°: (4 − 2) × 180° = 2 × 180° = 360°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q21",
             "ordem": 21,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-26",
+            "ramo": "ramo-2",
             "q": "Quanto mede cada ângulo externo de um polígono regular de 12 lados?",
             "alts": [
               "30°",
@@ -1808,16 +1811,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "36°"
             ],
             "correta": 0,
-            "res": ""
+            "res": "Os 12 ângulos externos são iguais e somam 360°: 360° ÷ 12 = 30°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q22",
             "ordem": 22,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 117°, 60° e 79°. Quanto mede o 4º ângulo?",
             "alts": [
               "104°",
@@ -1826,16 +1829,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "114°"
             ],
             "correta": 0,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (117°+60°+79°) = 360° − 256° = 104°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q23",
             "ordem": 23,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-28",
+            "ramo": "ramo-4",
             "q": "Um quadrilátero tem ângulos 85°, 50° e 94°. Quanto mede o 4º ângulo?",
             "alts": [
               "121°",
@@ -1844,16 +1847,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "49°"
             ],
             "correta": 1,
-            "res": ""
+            "res": "A soma dos ângulos de um quadrilátero é 360°: 360° − (85°+50°+94°) = 360° − 229° = 131°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q24",
             "ordem": 24,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-26",
+            "ramo": "ramo-2",
             "q": "Quanto mede cada ângulo externo de um polígono regular de 8 lados?",
             "alts": [
               "135°",
@@ -1862,16 +1865,16 @@ Object.assign(window.CMAT_ARENA_K, {
               "90°"
             ],
             "correta": 2,
-            "res": ""
+            "res": "Os 8 ângulos externos são iguais e somam 360°: 360° ÷ 8 = 45°."
           },
           {
             "id": "7ano-l06-geo-cap-07-k2-q25",
             "ordem": 25,
             "nivel": "media",
-            "tempo": 60,
+            "tempo": 45,
             "tempoPlanilha": 240,
-            "modulo": "",
-            "ramo": "",
+            "modulo": "geo-mod-29",
+            "ramo": "ramo-5",
             "q": "Usando π = 3,14, qual o comprimento de uma circunferência de diâmetro 16 cm?",
             "alts": [
               "56,52 cm",
@@ -1880,10 +1883,11 @@ Object.assign(window.CMAT_ARENA_K, {
               "25,12 cm"
             ],
             "correta": 2,
-            "res": ""
+            "res": "C = π · d = 3,14 × 16 = 50,24 cm."
           }
         ]
       }
-    }
+    },
+    "enriquecido": true
   }
 });

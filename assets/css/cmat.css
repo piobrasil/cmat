@@ -2083,6 +2083,285 @@ body[data-serie="6ano"] .gaveta-topo-ico {
   color: #d97706;
 }
 
+/* ---------- Central do Professor no Menu Lateral (cor da série bastante atenuada) ---------- */
+:root {
+  --prof-bg: #eef3fa;
+  --prof-bg-item: rgba(255, 255, 255, 0.72);
+  --prof-bg-item-hover: #ffffff;
+  --prof-borda: #cbd7ea;
+  --prof-texto: #35507a;
+  --prof-sub: #5b7194;
+}
+
+body[data-serie="8ano"] {
+  --prof-bg: #edf5f1;
+  --prof-borda: #c7ddd3;
+  --prof-texto: #285947;
+  --prof-sub: #52786a;
+}
+
+body[data-serie="7ano"] {
+  --prof-bg: #f2eef9;
+  --prof-borda: #d6cceb;
+  --prof-texto: #4f3a78;
+  --prof-sub: #746294;
+}
+
+body[data-serie="6ano"] {
+  --prof-bg: #f9f3e9;
+  --prof-borda: #e6d7bd;
+  --prof-texto: #725224;
+  --prof-sub: #8e7248;
+}
+
+.gaveta-prof-box {
+  background-color: var(--prof-bg);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--prof-borda);
+  margin: 0.2rem 0 0.35rem;
+}
+
+.gaveta-prof-toggle {
+  width: 100%;
+  text-align: left;
+  background-color: var(--prof-bg);
+  color: var(--prof-texto);
+  border: none;
+  padding: 0.56rem 0.72rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  transition: filter 0.15s ease;
+}
+
+.gaveta-prof-toggle:hover {
+  filter: brightness(0.98);
+}
+
+.gaveta-prof-toggle .nav-item-top {
+  color: var(--prof-texto);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.gaveta-prof-toggle .nav-item-sub {
+  color: var(--prof-sub);
+  font-size: 0.72rem;
+}
+
+.gaveta-prof-senha {
+  padding: 0.5rem 0.65rem 0.65rem;
+  background-color: var(--prof-bg);
+  border-top: 1px solid var(--prof-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.gaveta-prof-input {
+  width: 100%;
+  padding: 0.42rem 0.58rem;
+  border-radius: 7px;
+  border: 1px solid var(--prof-borda);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-family: var(--font-sans);
+}
+
+.gaveta-prof-senha-acoes {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.gaveta-prof-btn-mini {
+  flex: 1;
+  padding: 0.36rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--prof-borda);
+  background: #ffffff;
+  color: var(--prof-texto);
+  font-weight: 700;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.gaveta-prof-btn-mini:hover {
+  background: var(--prof-bg-item-hover);
+  filter: brightness(0.97);
+}
+
+.gaveta-prof-btn-mini.sec {
+  background: transparent;
+  color: var(--prof-sub);
+}
+
+.gaveta-prof-erro {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #b91c1c;
+  min-height: 0;
+}
+
+.gaveta-prof-lista {
+  background-color: var(--prof-bg);
+  border-top: 1px solid var(--prof-borda);
+  padding: 0.4rem 0.5rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.gaveta-prof-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.44rem 0.6rem;
+  border-radius: 7px;
+  background: var(--prof-bg-item);
+  border: 1px solid var(--prof-borda);
+  color: var(--prof-texto) !important;
+  text-decoration: none;
+  font-size: 0.79rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.gaveta-prof-item:hover {
+  background: var(--prof-bg-item-hover);
+}
+
+.gaveta-prof-sair {
+  background: transparent;
+  border-style: dashed;
+  color: var(--prof-sub) !important;
+  margin-top: 0.15rem;
+}
+
+body.modo-projetor .gaveta-prof-lista,
+body.modo-projetor .gaveta-prof-senha {
+  display: none !important;
+}
+
+/* ---------- Pop-up de Entrada do Modo Treino / Chave Oficial ---------- */
+.treino-popup-caixa {
+  max-width: 440px;
+  width: calc(100% - 1.6rem);
+  text-align: left;
+}
+
+.treino-popup-row {
+  display: flex;
+  gap: 0.45rem;
+  align-items: stretch;
+  margin-top: 0.85rem;
+}
+
+.treino-popup-input-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.treino-popup-input-wrap:focus-within {
+  border-color: var(--serie-cor, var(--blue));
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.treino-popup-prefixo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.5rem 0 0.72rem;
+  font-family: monospace;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #475569;
+  background: #f1f5f9;
+  border-right: 1px solid #e2e8f0;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.treino-popup-input {
+  flex: 1;
+  min-width: 0;
+  font-family: monospace;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.62rem 0.6rem;
+  border: none;
+  outline: none;
+  color: #0f172a;
+  background: transparent;
+}
+
+.treino-popup-seta {
+  width: 46px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--serie-cor, var(--blue));
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.treino-popup-seta:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.treino-popup-seta:not(:disabled):hover {
+  filter: brightness(1.06);
+  transform: translateX(1px);
+}
+
+.treino-popup-erro {
+  min-height: 1.1em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin-top: 0.45rem;
+}
+
+.treino-popup-continuar {
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.56rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.treino-popup-continuar:hover {
+  background: #eef2f6;
+}
+
 /* ---------- Seção Colaboradores (Rodapé, Gaveta e Modal) ---------- */
 .btn-link-rodape-colab {
   background: none;
@@ -2553,6 +2832,19 @@ body[data-serie="6ano"] .gaveta-topo-ico {
   background-color: var(--blue-soft);
   border-color: var(--blue-border);
   color: var(--blue);
+}
+
+.link-mod.mapa {
+  background-color: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0369a1;
+  font-weight: 700;
+}
+
+.link-mod.mapa:hover {
+  background-color: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0c4a6e;
 }
 
 .link-mod.revisao {

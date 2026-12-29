@@ -3,75 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Painel agregado de engajamento e diagnóstico de turmas da CMAT — Central de Matemática (acesso restrito ao professor)." />
+  <meta name="description" content="Central do Professor da CMAT — acompanhamento de turmas, busca por aluno/passaporte, emissão de chaves, diagnóstico e recursos (acesso restrito)." />
   <meta name="theme-color" content="#1d4ed8" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>CMAT — Painel de Engajamento do Professor</title>
+  <title>CMAT — Central do Professor</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="assets/css/cmat.css" />
   <style>
-    .painel-wrap { max-width: 1080px; margin: 1.4rem auto 3rem; padding: 0 1rem; }
-    .painel-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0 1.25rem; }
-    .painel-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0.9rem 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
-    .painel-kpi-num { font-size: 1.6rem; font-weight: 900; color: var(--blue); line-height: 1.1; }
-    .painel-kpi-lbl { font-size: 0.78rem; color: var(--text-sec); margin-top: 0.2rem; font-weight: 600; }
-    .painel-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.15rem 1.2rem; margin-bottom: 1.1rem; }
+    .painel-wrap { max-width: 1120px; margin: 1.25rem auto 3rem; padding: 0 1rem; }
+    .painel-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.7rem; margin: 0.9rem 0 1.15rem; }
+    .painel-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0.85rem 1rem; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .painel-kpi-num { font-size: 1.5rem; font-weight: 900; color: var(--serie-cor, var(--blue)); line-height: 1.1; }
+    .painel-kpi-lbl { font-size: 0.76rem; color: var(--text-sec); margin-top: 0.2rem; font-weight: 600; }
+    .painel-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
     .painel-tabela-wrap { overflow-x: auto; }
-    .painel-tabela { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .painel-tabela th, .painel-tabela td { padding: 0.55rem 0.65rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    .painel-tabela th { background: #f8fafc; font-weight: 800; color: #334155; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    .painel-barra { display: inline-block; width: 90px; height: 8px; background: #e2e8f0; border-radius: 99px; vertical-align: middle; margin-right: 0.45rem; overflow: hidden; }
+    .painel-tabela { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .painel-tabela th, .painel-tabela td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+    .painel-tabela th { background: #f8fafc; font-weight: 800; color: #334155; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .painel-tabela tr.clicavel { cursor: pointer; }
+    .painel-tabela tr.clicavel:hover { background: #f8fafc; }
+    .painel-barra { display: inline-block; width: 78px; height: 8px; background: #e2e8f0; border-radius: 99px; vertical-align: middle; margin-right: 0.4rem; overflow: hidden; }
     .painel-barra > span { display: block; height: 100%; border-radius: 99px; }
-    .painel-filtros { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 0.85rem; }
-    .painel-login { max-width: 420px; margin: 2.5rem auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.4rem; }
-    .painel-acoes { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .painel-filtros { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 0.8rem; }
+    .painel-login { max-width: 440px; margin: 2.5rem auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.4rem; border-top: 4px solid var(--serie-cor, var(--blue)); }
+    .painel-acoes { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .painel-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.9rem 0 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.65rem; }
+    .painel-tab { padding: 0.48rem 0.9rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    .painel-tab.ativo { background: var(--serie-cor, var(--blue)); border-color: var(--serie-cor, var(--blue)); color: #fff; }
+    .painel-aba { display: none; }
+    .painel-aba.ativo { display: block; }
+    .painel-semaforo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .sem-card { border-radius: 14px; padding: 0.85rem 1rem; border: 1px solid #e2e8f0; background: #fff; }
+    .sem-card.apoio { border-left: 4px solid #dc2626; background: #fef2f2; }
+    .sem-card.parado { border-left: 4px solid #d97706; background: #fffbeb; }
+    .sem-card.destaque { border-left: 4px solid #16a34a; background: #f0fdf4; }
+    .sem-lista { list-style: none; margin: 0.45rem 0 0; padding: 0; font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .sem-lista button { background: none; border: none; padding: 0; text-align: left; color: #0f172a; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .tag-dom { display: inline-block; padding: 0.14rem 0.48rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .tag-dom.dominado { background: #dcfce7; color: #166534; }
+    .tag-dom.consolidado { background: #dbeafe; color: #1e40af; }
+    .tag-dom.praticando { background: #fef3c7; color: #92400e; }
+    .tag-dom.revisar { background: #f3e8ff; color: #6b21a8; }
+    .tag-dom.apoio { background: #fee2e2; color: #991b1b; }
+    .tag-dom.nao_iniciado { background: #f1f5f9; color: #475569; }
+    .depara-bar { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; font-size: 0.8rem; }
+    .alerta-senha { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 0.65rem 0.85rem; font-size: 0.82rem; margin-bottom: 0.85rem; }
+    .recursos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; }
+    .recurso-link { display: block; text-decoration: none; color: #0f172a; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.85rem 0.95rem; transition: border-color .15s, background .15s; }
+    .recurso-link:hover { border-color: var(--serie-cor, var(--blue)); background: #fff; }
+    .recurso-link strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .recurso-link small { color: #64748b; font-size: 0.76rem; }
+    .cartoes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 0.85rem; }
+    .cartao-pass { border: 1.5px dashed #64748b; border-radius: 12px; padding: 0.75rem 0.9rem; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+    .cartao-pass-topo { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: #475569; text-transform: uppercase; }
+    .cartao-pass-nome { font-size: 0.92rem; font-weight: 800; color: #0f172a; margin: 0.28rem 0 0.2rem; }
+    .cartao-pass-chave { font-family: monospace; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.08em; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.3rem 0.5rem; text-align: center; margin: 0.25rem 0; }
+    .cartao-pass-rod { font-size: 0.7rem; color: #475569; margin-top: 0.28rem; }
     .painel-print-cabecalho { display: none; }
+    .ficha-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 1rem; margin-top: 0.85rem; }
 
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
+      @page { size: A4 portrait; margin: 10mm; }
       body { background: #fff !important; color: #0f172a !important; }
-      .topbar, .painel-acoes, .painel-filtros, #painel-login-box { display: none !important; }
+      .topbar, .painel-acoes, .painel-filtros, .painel-tabs, .depara-bar, .alerta-senha, #painel-login-box, .no-print, footer { display: none !important; }
       .painel-wrap { max-width: 100%; margin: 0; padding: 0; }
-      .painel-print-cabecalho {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        border-bottom: 2px solid #1d4ed8;
-        padding-bottom: 0.5rem;
-        margin-bottom: 0.9rem;
-      }
-      .painel-print-cabecalho h2 { font-size: 1.1rem; margin: 0; color: #0f172a; }
-      .painel-print-cabecalho small { font-size: 0.78rem; color: #475569; }
-      .painel-kpis { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.75rem 0; }
-      .painel-kpi { box-shadow: none; border: 1px solid #cbd5e1; padding: 0.6rem 0.7rem; break-inside: avoid; }
-      .painel-kpi-num { font-size: 1.25rem; }
-      .painel-card { border: 1px solid #cbd5e1; box-shadow: none; padding: 0.8rem 0.9rem; break-inside: avoid; page-break-inside: avoid; }
-      .painel-tabela { font-size: 0.78rem; }
-      .painel-tabela th, .painel-tabela td { padding: 0.35rem 0.45rem; border-bottom: 1px solid #cbd5e1; }
-      .painel-tabela thead { display: table-header-group; }
-      .painel-tabela tr { break-inside: avoid; }
-      footer { position: static; border-top: 1px solid #cbd5e1; margin-top: 1rem; padding-top: 0.4rem; background: #fff !important; }
+      .painel-print-cabecalho { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1d4ed8; padding-bottom: 0.45rem; margin-bottom: 0.75rem; }
+      body.imprimindo-cartoes .painel-print-cabecalho { display: none !important; }
+      body.imprimindo-cartoes .painel-aba { display: none !important; }
+      body.imprimindo-cartoes #aba-passaportes { display: block !important; }
+      body.imprimindo-cartoes #painel-pass-controles { display: none !important; }
+      body.imprimindo-cartoes .painel-card { border: none; padding: 0; margin: 0; }
+      .cartoes-grid { gap: 4mm; }
+      .cartao-pass { border: 1px dashed #334155; padding: 5mm; }
+      .painel-kpis { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+      .painel-kpi { box-shadow: none; border: 1px solid #cbd5e1; }
+      .painel-card { border: 1px solid #cbd5e1; box-shadow: none; break-inside: avoid; }
+      .painel-tabela { font-size: 0.75rem; }
     }
   </style>
 </head>
 <body data-base="./" data-pagina="painel-professor.html">
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || '');
+      var s = p.get('serie') || '9ano';
+      if (['7ano', '8ano', '9ano'].indexOf(s) === -1) s = '9ano';
+      document.body.setAttribute('data-serie', s);
+      window.__CMAT_SERIE_PAINEL = s;
+    })();
+  </script>
+
+  <!-- ==================== BARRA SUPERIOR PADRÃO CMAT (FIXA) ==================== -->
   <header class="topbar">
-    <a href="index.html" class="brand" style="text-decoration:none;">CMAT — Painel do Professor</a>
-    <span class="topbar-loc">Engajamento &amp; Diagnóstico • 2027</span>
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a id="painel-brand-home" href="index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span id="painel-trilha-serie">9º Ano</span><span>›</span><strong>Central do Professor</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
   </header>
+
+  <!-- ==================== GAVETA LATERAL RETRÁTIL (☰ ÍNDICE) ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT">
+    <div class="gaveta-topo">
+      <div>
+        <strong id="painel-gaveta-titulo" style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 9º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Navegação rápida</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+
+    <div>
+      <div id="painel-gaveta-secao" class="gaveta-secao">CMAT — Central de Matemática</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
 
   <main class="painel-wrap">
     <div id="painel-login-box" class="painel-login">
       <span class="kicker">Acesso Restrito • Professor</span>
-      <h1 class="card-title" style="font-size:1.25rem; margin-bottom:0.4rem;">Painel de Engajamento</h1>
+      <h1 class="card-title" style="font-size:1.28rem; margin-bottom:0.4rem;">Central do Professor</h1>
       <p style="font-size:0.86rem; color:var(--text-sec); margin-bottom:0.9rem;">
-        Informe a senha do painel configurada no Apps Script. Nenhum código-chave pessoal de aluno é exibido.
+        Informe a senha configurada em <code>SENHA_PAINEL</code> no Apps Script. Os nomes reais permanecem separados na sua planilha privada De-Para (ou CSV local).
       </p>
       <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <input id="painel-senha" type="password" class="passaporte-campo" placeholder="Senha do professor" autocomplete="current-password" style="flex:1; min-width:170px;" />
+        <input id="painel-senha" type="password" class="passaporte-campo" placeholder="Senha do painel" autocomplete="current-password" style="flex:1; min-width:170px;" />
         <button id="painel-entrar" type="button" class="btn btn-blue">Entrar</button>
       </div>
       <div id="painel-login-erro" style="font-size:0.8rem; color:#dc2626; margin-top:0.5rem; font-weight:700;" role="alert"></div>
@@ -80,16 +165,20 @@
     <div id="painel-conteudo" style="display:none;">
       <div class="painel-print-cabecalho">
         <div>
-          <h2>CMAT — Relatório de Engajamento e Diagnóstico</h2>
+          <h2 style="font-size:1.05rem; margin:0;">CMAT — Relatório de Acompanhamento e Domínio</h2>
           <small id="painel-print-meta">Turma: Todas</small>
         </div>
         <small>Prof. Pedro Ivo Brasil • Anos Finais 2027</small>
       </div>
 
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+      <div id="painel-alerta-senha" class="alerta-senha" style="display:none;">
+        <strong>⚠ Segurança:</strong> o Apps Script ainda está usando a senha padrão. Antes de associar dados reais em 2027, defina uma senha forte em <em>Configurações do projeto → Propriedades do script → <code>SENHA_PAINEL</code></em> (diferente de <code>CMAT-PROF-1987</code>).
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;" class="no-print">
         <div>
-          <span class="kicker">Diagnóstico Agregado • Sem Dados Pessoais</span>
-          <h1 class="card-title" style="font-size:1.35rem; margin:0;">Engajamento das Turmas</h1>
+          <span class="kicker">Acompanhamento Formativo • Passaporte Único</span>
+          <h1 class="card-title" style="font-size:1.35rem; margin:0;">Central do Professor</h1>
           <div id="painel-atualizado" style="font-size:0.78rem; color:var(--text-sec); margin-top:0.15rem;"></div>
         </div>
         <div class="painel-acoes">
@@ -99,43 +188,137 @@
         </div>
       </div>
 
-      <div class="painel-filtros" style="margin-top:0.9rem;">
-        <label for="painel-filtro-turma" style="font-size:0.8rem; font-weight:800;">Turma:</label>
-        <select id="painel-filtro-turma" class="perfil-select" style="width:auto; min-width:130px;">
-          <option value="TODAS">Todas</option>
-          <option value="7º 1">7º 1</option>
-          <option value="7º 2">7º 2</option>
-          <option value="8º 1">8º 1</option>
-          <option value="8º 2">8º 2</option>
-          <option value="9º 1">9º 1</option>
-        </select>
+      <div class="depara-bar no-print">
+        <div id="depara-status"><strong>De-Para privado:</strong> não carregado (exibindo apenas codinomes e chaves).</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            📂 Carregar CSV De-Para
+            <input id="depara-csv-input" type="file" accept=".csv,text/csv" style="display:none;" />
+          </label>
+          <button id="depara-toggle-url" type="button" class="btn btn-outline btn-sm">☁ Online (Somente eu)</button>
+        </div>
+        <div id="depara-url-box" style="display:none; width:100%; margin-top:0.35rem; gap:0.4rem; flex-wrap:wrap;">
+          <input id="depara-url-input" type="url" class="passaporte-campo" placeholder="URL do Apps Script privado ('Quem tem acesso: Somente eu')" style="flex:1; min-width:260px; font-size:0.78rem;" />
+          <button id="depara-url-carregar" type="button" class="btn btn-blue btn-sm">Conectar</button>
+        </div>
       </div>
 
-      <div class="painel-kpis" id="painel-kpis"></div>
+      <div class="painel-tabs no-print" role="tablist">
+        <button type="button" class="painel-tab ativo" data-aba="turma">📊 Turma &amp; Semáforo</button>
+        <button type="button" class="painel-tab" data-aba="busca">🔎 Buscar Aluno / Passaporte</button>
+        <button type="button" class="painel-tab" data-aba="passaportes">🪪 Passaportes &amp; Impressão</button>
+        <button type="button" class="painel-tab" data-aba="recursos">📚 Pitches &amp; Recursos</button>
+      </div>
 
-      <section class="painel-card">
-        <span class="kicker">Diagnóstico para Aula Seguinte</span>
-        <h2 class="card-title" style="font-size:1.05rem; margin-bottom:0.65rem;">Atividades com menor taxa média de acerto</h2>
-        <div class="painel-tabela-wrap">
-          <table class="painel-tabela" id="painel-tab-ativ">
-            <thead>
-              <tr><th>Atividade</th><th>Alunos</th><th>Média de acerto</th><th>Gabaritos 8/8</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+      <!-- ABA 1: TURMA & SEMÁFORO -->
+      <section id="aba-turma" class="painel-aba ativo">
+        <div class="painel-filtros">
+          <label for="painel-filtro-turma" style="font-size:0.8rem; font-weight:800;">Turma:</label>
+          <select id="painel-filtro-turma" class="perfil-select" style="width:auto; min-width:130px;">
+            <option value="TODAS">Todas</option>
+            <option value="7º 1">7º 1</option>
+            <option value="7º 2">7º 2</option>
+            <option value="8º 1">8º 1</option>
+            <option value="8º 2">8º 2</option>
+            <option value="9º 1">9º 1</option>
+          </select>
+          <span id="painel-badge-wl" style="font-size:0.75rem; font-weight:700; color:#475569;"></span>
+        </div>
+
+        <div class="painel-kpis" id="painel-kpis"></div>
+
+        <div class="painel-semaforo" id="painel-semaforo"></div>
+
+        <section class="painel-card">
+          <span class="kicker">Diagnóstico da Turma Selecionada</span>
+          <h2 class="card-title" style="font-size:1.05rem; margin-bottom:0.6rem;">Atividades com menor acerto (1ª tentativa / geral)</h2>
+          <div class="painel-tabela-wrap">
+            <table class="painel-tabela" id="painel-tab-ativ">
+              <thead>
+                <tr><th>Atividade</th><th>Alunos</th><th>1ª Tentativa</th><th>Última / Melhor</th><th>8/8</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="painel-card">
+          <span class="kicker">Visão por Estudante (clique na linha para abrir a ficha)</span>
+          <h2 class="card-title" style="font-size:1.05rem; margin-bottom:0.6rem;">Desempenho &amp; Engajamento</h2>
+          <div class="painel-tabela-wrap">
+            <table class="painel-tabela" id="painel-tab-alunos">
+              <thead>
+                <tr><th>#</th><th>Estudante / Codinome</th><th>Turma</th><th>1ª Tent.</th><th>Última</th><th>★</th><th>8/8</th><th>Ativ.</th><th>Último acesso</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ABA 2: BUSCA INDIVIDUAL / FICHA ESTILO KHAN -->
+      <section id="aba-busca" class="painel-aba">
+        <div class="painel-card">
+          <span class="kicker">Recuperação &amp; Acompanhamento Individual</span>
+          <h2 class="card-title" style="font-size:1.08rem; margin-bottom:0.55rem;">Buscar por nome, codinome ou chave</h2>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <input id="busca-aluno-input" type="search" class="passaporte-campo" placeholder="Ex.: Maria, CMAT-7A3K, Coruja de Pitágoras ou 8º 1" style="flex:1; min-width:240px;" />
+            <button id="busca-aluno-limpar" type="button" class="btn btn-outline btn-sm">Limpar</button>
+          </div>
+          <div id="busca-resultados" style="margin-top:0.85rem;"></div>
+          <div id="ficha-aluno" style="display:none;"></div>
         </div>
       </section>
 
-      <section class="painel-card">
-        <span class="kicker">Ranking Agregado</span>
-        <h2 class="card-title" style="font-size:1.05rem; margin-bottom:0.65rem;">Desempenho por codinome</h2>
-        <div class="painel-tabela-wrap">
-          <table class="painel-tabela" id="painel-tab-alunos">
-            <thead>
-              <tr><th>#</th><th>Codinome</th><th>Turma</th><th>Estrelas ★</th><th>8/8</th><th>Atividades</th><th>Relíquias</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+      <!-- ABA 3: EMISSÃO E IMPRESSÃO DE PASSAPORTES -->
+      <section id="aba-passaportes" class="painel-aba">
+        <div class="painel-card">
+          <div id="painel-pass-controles">
+            <span class="kicker">Lote Oficial 2027 • 1 Chave por Aluno</span>
+            <h2 class="card-title" style="font-size:1.08rem; margin-bottom:0.4rem;">Gerar Passaportes &amp; Cartões A4</h2>
+            <p style="font-size:0.84rem; color:var(--text-sec); margin:0 0 0.65rem;">
+              Cole abaixo a lista de chamada no formato <code>Nome completo;Turma</code> (uma linha por aluno). O gerador cria chaves únicas <strong>no seu navegador</strong>, baixa o <strong>De-Para privado</strong> para a sua planilha separada e envia <strong>apenas as chaves (sem nomes!)</strong> para a planilha pública.
+            </p>
+            <textarea id="lote-entrada" class="passaporte-campo" rows="6" placeholder="Maria Clara Souza;7º 1&#10;João Pedro Lima;7º 1&#10;Ana Beatriz Rocha;8º 2" style="width:100%; font-family:monospace; font-size:0.8rem;"></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.65rem;">
+              <button id="btn-gerar-lote" type="button" class="btn btn-blue btn-sm">⚙️ Gerar chaves únicas</button>
+              <button id="btn-baixar-depara" type="button" class="btn btn-outline btn-sm" disabled>⬇ Baixar CSV De-Para (Privado)</button>
+              <button id="btn-enviar-lote-nuvem" type="button" class="btn btn-outline btn-sm" disabled>☁ Enviar só chaves p/ nuvem</button>
+              <button id="btn-imprimir-cartoes" type="button" class="btn btn-outline btn-sm" disabled>🖨 Imprimir Cartões A4</button>
+            </div>
+            <div id="lote-status" style="font-size:0.8rem; margin-top:0.55rem; font-weight:700;" aria-live="polite"></div>
+          </div>
+          <div id="cartoes-preview" class="cartoes-grid"></div>
+        </div>
+      </section>
+
+      <!-- ABA 4: PITCHES & RECURSOS -->
+      <section id="aba-recursos" class="painel-aba">
+        <div class="painel-card">
+          <span class="kicker">Sala de Aula &amp; Apresentações</span>
+          <h2 class="card-title" style="font-size:1.08rem; margin-bottom:0.65rem;">Pitches e Atalhos Rápidos</h2>
+          <div class="recursos-grid">
+            <a class="recurso-link" href="guia-professor.html" id="link-guia-prof" style="border-color:var(--serie-cor, var(--blue));"><strong>📘 Guia Completo da Central</strong><small>Manual detalhado: antes, durante e após as aulas, exemplos e FAQ.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-primeiros-passos.html"><strong>🎒 Primeiros Passos (Alunos)</strong><small>Guia de uso, perfil, chave e instalação.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-alunos.html"><strong>🚀 Pitch Alunos</strong><small>Apresentação dinâmica para 1ª aula.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-pais.html"><strong>🏠 Pitch Pais &amp; Famílias</strong><small>Método, tarefas e privacidade.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-coordenacao.html"><strong>🏫 Pitch Coordenação</strong><small>Visão institucional e LGPD.</small></a>
+            <a class="recurso-link" href="apresentacoes/pitch-colegas.html"><strong>👩‍🏫 Pitch Colegas</strong><small>Troca pedagógica e bastidores.</small></a>
+            <a class="recurso-link" href="apresentacoes/index.html"><strong>🎬 Central de Apresentações</strong><small>Todos os materiais e misturador.</small></a>
+            <a class="recurso-link" href="7ano/index.html"><strong>🟣 CMAT 7º Ano</strong><small>Coleção Infinito 2027.</small></a>
+            <a class="recurso-link" href="8ano/index.html"><strong>🟢 CMAT 8º Ano</strong><small>Livros 1–9 • 22 capítulos.</small></a>
+            <a class="recurso-link" href="index.html"><strong>🔵 CMAT 9º Ano</strong><small>Livros 1–9 • 23 capítulos.</small></a>
+            <a class="recurso-link" href="arena.html"><strong>🏆 Arena ao Vivo</strong><small>Quiz síncrono em sala de aula.</small></a>
+          </div>
+        </div>
+        <div class="painel-card">
+          <span class="kicker">Checklist de Segurança • 24/01/2027</span>
+          <ul style="font-size:0.84rem; color:#334155; margin:0.35rem 0 0; padding-left:1.2rem; line-height:1.65;">
+            <li>Definir <code>SENHA_PAINEL</code> forte em <em>Apps Script → Propriedades do script</em> (diferente de <code>CMAT-PROF-1987</code>).</li>
+            <li>Manter <code>MODO_WHITELIST = true</code> para impedir passaportes fantasmas na nuvem.</li>
+            <li>Guardar o De-Para (<code>Chave ↔ Nome Real</code>) em uma <strong>planilha privada separada</strong> com <em>Quem tem acesso: Somente eu</em> (template em <code>scripts/apps-script-depara-privado.gs</code>).</li>
+            <li>Ao testar nos seus dispositivos, vincular a chave especial do professor — ela salva tudo e fica automaticamente fora dos rankings e KPIs.</li>
+          </ul>
         </div>
       </section>
     </div>
@@ -143,16 +326,228 @@
 
   <footer class="rodape">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</footer>
 
+  <script>
+    (function () {
+      var s = window.__CMAT_SERIE_PAINEL || '9ano';
+      var arqEst = 'dados/estrutura-' + s + '.js';
+      document.write('<script src="' + arqEst + '"><\/script>');
+    })();
+  </script>
+  <script src="assets/js/cmat-core.js"></script>
   <script src="dados/resultados-endpoints.js"></script>
   <script>
     (function () {
       'use strict';
       var ENDPOINT = window.CMAT_RANKING_ENDPOINT || '';
+      var ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var TURMAS_VALIDAS = ['7º 1', '7º 2', '8º 1', '8º 2', '9º 1'];
       var dadosAtuais = null;
       var senhaAtual = '';
+      var mapaDePara = {}; // { CHAVE: { nome, turma, obs } }
+      var loteGerado = [];
 
       function el(id) { return document.getElementById(id); }
-      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      // Aplica cor, trilha e aba vindas da URL (?serie=8ano&aba=busca)
+      var paramsUrl = new URLSearchParams(window.location.search || '');
+      var serieParam = window.__CMAT_SERIE_PAINEL || paramsUrl.get('serie') || '9ano';
+      var rotSerie = serieParam === '7ano' ? '7º Ano' : (serieParam === '8ano' ? '8º Ano' : (serieParam === '6ano' ? '6º Ano' : '9º Ano'));
+      var trilhaSerie = el('painel-trilha-serie');
+      if (trilhaSerie) trilhaSerie.textContent = rotSerie;
+      var gavTit = el('painel-gaveta-titulo');
+      if (gavTit) gavTit.textContent = 'CMAT • ' + rotSerie;
+      var gavSec = el('painel-gaveta-secao');
+      if (gavSec) gavSec.textContent = 'CMAT — Central de Matemática • ' + rotSerie;
+      var linkGuia = el('link-guia-prof');
+      if (linkGuia) linkGuia.href = 'guia-professor.html?serie=' + serieParam;
+      var homeLink = el('painel-brand-home');
+      if (homeLink) homeLink.href = (serieParam === '9ano' ? 'index.html' : (serieParam + '/index.html'));
+      var abaInicial = paramsUrl.get('aba') || 'turma';
+
+      function ativarAba(nome) {
+        document.querySelectorAll('.painel-tab').forEach(function (b) {
+          b.classList.toggle('ativo', b.getAttribute('data-aba') === nome);
+        });
+        document.querySelectorAll('.painel-aba').forEach(function (s) {
+          s.classList.toggle('ativo', s.id === 'aba-' + nome);
+        });
+      }
+
+      function nomeRealDe(chave) {
+        var k = String(chave || '').trim().toUpperCase();
+        return (mapaDePara[k] && mapaDePara[k].nome) || '';
+      }
+
+      function formatarDataBr(iso) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '—';
+        var dias = Math.floor((Date.now() - d.getTime()) / 86400000);
+        var dataTxt = d.toLocaleDateString('pt-BR');
+        if (dias <= 0) return dataTxt + ' (hoje)';
+        if (dias === 1) return dataTxt + ' (ontem)';
+        return dataTxt + ' (' + dias + 'd)';
+      }
+
+      function diasDesde(iso) {
+        if (!iso) return 9999;
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return 9999;
+        return Math.floor((Date.now() - d.getTime()) / 86400000);
+      }
+
+      function dominioItem(it) {
+        if (!it) return 'nao_iniciado';
+        var total = Math.max(1, Number(it.total || 8));
+        var tent = Number(it.tent || 1);
+        var prim = it.prim !== undefined ? Number(it.prim) : Number(it.melhorAcertos || 0);
+        var ult = it.ult !== undefined ? Number(it.ult) : Number(it.melhorAcertos || 0);
+        var pctPrim = prim / total;
+        var pctUlt = ult / total;
+        var dias = it.tsUlt ? Math.floor((Math.floor(Date.now() / 1000) - Number(it.tsUlt)) / 86400) : 0;
+        if (dias > 21 && (pctUlt >= 0.75 || pctPrim >= 0.75)) return 'revisar';
+        if (pctPrim >= 0.875 && dias <= 21) return 'dominado';
+        if (pctUlt >= 0.75 && tent >= 2 && pctPrim >= 0.5) return 'consolidado';
+        if (tent >= 2 && (pctPrim < 0.5 || pctUlt < 0.5)) return 'apoio';
+        if (pctUlt >= 0.5) return 'praticando';
+        return 'apoio';
+      }
+
+      var ROT_DOM = {
+        dominado: 'Dominado',
+        consolidado: 'Consolidado',
+        praticando: 'Praticando',
+        revisar: 'Revisar (>21d)',
+        apoio: 'Em apoio',
+        nao_iniciado: 'Não iniciado'
+      };
+
+      function fmtNivel(par) {
+        if (!Array.isArray(par) || par.length < 2 || !par[1]) return '—';
+        return par[0] + '/' + par[1];
+      }
+
+      function abrirFichaAluno(chave) {
+        if (!dadosAtuais) return;
+        var a = (dadosAtuais.alunos || []).find(function (x) { return x.chave === chave; });
+        if (!a) return;
+        ativarAba('busca');
+        var box = el('ficha-aluno');
+        var real = nomeRealDe(a.chave);
+        var prog = a.progresso || {};
+        var ids = Object.keys(prog).sort();
+        var cont = { dominado: 0, consolidado: 0, praticando: 0, revisar: 0, apoio: 0 };
+        ids.forEach(function (id) {
+          var dm = dominioItem(prog[id]);
+          if (cont[dm] !== undefined) cont[dm]++;
+        });
+
+        var linhas = ids.length ? ids.map(function (id) {
+          var it = prog[id];
+          var tot = Math.max(1, Number(it.total || 8));
+          var dm = dominioItem(it);
+          var primTxt = it.prim !== undefined ? (it.prim + '/' + tot + ' (' + Math.round((it.prim / tot) * 100) + '%)') : '—';
+          var ultVal = it.ult !== undefined ? it.ult : it.melhorAcertos;
+          var ultTxt = ultVal + '/' + tot + ' (' + Math.round((ultVal / tot) * 100) + '%)';
+          var dtTxt = it.tsUlt ? new Date(Number(it.tsUlt) * 1000).toLocaleDateString('pt-BR') : '—';
+          return '<tr>' +
+            '<td><code>' + esc(id) + '</code></td>' +
+            '<td><span class="tag-dom ' + dm + '">' + ROT_DOM[dm] + '</span></td>' +
+            '<td>' + primTxt + '</td>' +
+            '<td>' + ultTxt + '</td>' +
+            '<td>' + (it.tent || 1) + '</td>' +
+            '<td>' + fmtNivel(it.n1) + ' / ' + fmtNivel(it.n2) + ' / ' + fmtNivel(it.n3) + '</td>' +
+            '<td>' + dtTxt + '</td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="7" style="color:var(--text-sec);">Nenhuma atividade concluída ainda.</td></tr>';
+
+        var proxStatus = a.status === 'bloqueada' ? 'ativa' : 'bloqueada';
+        var btnStatusTxt = a.status === 'bloqueada' ? 'Reativar chave' : 'Bloquear chave';
+
+        box.style.display = 'block';
+        box.innerHTML =
+          '<div class="ficha-box">' +
+            '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; align-items:flex-start;">' +
+              '<div>' +
+                '<div style="font-size:1.1rem; font-weight:900; color:#0f172a;">' + (real ? esc(real) + ' <span style="font-weight:600;color:#64748b;">(' + esc(a.nome) + ')</span>' : esc(a.nome)) + '</div>' +
+                '<div style="font-size:0.8rem; color:#475569; margin-top:0.15rem;">Turma: <strong>' + esc(a.turma) + '</strong> • Chave: <code style="font-weight:800;">' + esc(a.chave) + '</code> • Status: <strong>' + esc(a.status) + '</strong> • Último acesso: ' + esc(formatarDataBr(a.atualizadoEm)) + '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:0.4rem; flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-outline btn-sm" id="btn-ficha-copiar">Copiar chave</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="btn-ficha-status">' + btnStatusTxt + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin:0.75rem 0;">' +
+              '<span class="tag-dom dominado">Dominado: ' + cont.dominado + '</span>' +
+              '<span class="tag-dom consolidado">Consolidado: ' + cont.consolidado + '</span>' +
+              '<span class="tag-dom praticando">Praticando: ' + cont.praticando + '</span>' +
+              '<span class="tag-dom revisar">Revisar: ' + cont.revisar + '</span>' +
+              '<span class="tag-dom apoio">Em apoio: ' + cont.apoio + '</span>' +
+            '</div>' +
+            '<div class="painel-tabela-wrap">' +
+              '<table class="painel-tabela"><thead><tr><th>Atividade</th><th>Domínio</th><th>1ª Tent.</th><th>Última</th><th>Tent.</th><th>N1 / N2 / N3</th><th>Data</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
+            '</div>' +
+          '</div>';
+
+        el('btn-ficha-copiar').addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(a.chave).catch(function () {});
+          }
+          el('btn-ficha-copiar').textContent = '✓ Copiada!';
+        });
+        el('btn-ficha-status').addEventListener('click', function () {
+          fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ tipo: 'alterar_status_chave', senha: senhaAtual, chave: a.chave, status: proxStatus })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (res && res.ok) {
+              a.status = proxStatus;
+              abrirFichaAluno(a.chave);
+              render();
+            }
+          }).catch(function () {});
+        });
+      }
+
+      function renderBusca() {
+        var box = el('busca-resultados');
+        if (!dadosAtuais) { box.innerHTML = ''; return; }
+        var termo = (el('busca-aluno-input').value || '').trim().toLowerCase();
+        var lista = (dadosAtuais.alunos || []).filter(function (a) {
+          if (!termo) return true;
+          var real = nomeRealDe(a.chave).toLowerCase();
+          return real.indexOf(termo) !== -1 ||
+            String(a.nome || '').toLowerCase().indexOf(termo) !== -1 ||
+            String(a.chave || '').toLowerCase().indexOf(termo) !== -1 ||
+            String(a.turma || '').toLowerCase().indexOf(termo) !== -1;
+        }).slice(0, 40);
+
+        if (!lista.length) {
+          box.innerHTML = '<div style="font-size:0.84rem; color:var(--text-sec);">Nenhum aluno encontrado para "' + esc(termo) + '".</div>';
+          return;
+        }
+        box.innerHTML = '<div class="painel-tabela-wrap"><table class="painel-tabela"><thead><tr><th>Estudante / Codinome</th><th>Turma</th><th>Chave</th><th>1ª Tent.</th><th>Último acesso</th></tr></thead><tbody>' +
+          lista.map(function (a) {
+            var real = nomeRealDe(a.chave);
+            return '<tr class="clicavel" data-chave="' + esc(a.chave) + '">' +
+              '<td><strong>' + esc(real || a.nome) + '</strong>' + (real ? '<div style="font-size:0.73rem;color:#64748b;">' + esc(a.nome) + '</div>' : '') + '</td>' +
+              '<td>' + esc(a.turma) + '</td>' +
+              '<td><code>' + esc(a.chave) + '</code></td>' +
+              '<td>' + (a.mediaPrimPct !== null && a.mediaPrimPct !== undefined ? (a.mediaPrimPct + '%') : '—') + '</td>' +
+              '<td>' + esc(formatarDataBr(a.atualizadoEm)) + '</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody></table></div>';
+        box.querySelectorAll('tr[data-chave]').forEach(function (tr) {
+          tr.addEventListener('click', function () { abrirFichaAluno(tr.getAttribute('data-chave')); });
+        });
+      }
 
       function render() {
         if (!dadosAtuais) return;
@@ -160,99 +555,312 @@
         var alunos = (dadosAtuais.alunos || []).filter(function (a) {
           return turmaSel === 'TODAS' || a.turma === turmaSel;
         });
-        var somaEst = 0, somaPerf = 0, somaRel = 0;
+
+        var somaEst = 0, somaPerf = 0, somaPrim = 0, qtdPrim = 0;
+        var emApoio = [], parados = [], destaques = [];
+
         alunos.forEach(function (a) {
           somaEst += Number(a.estrelas || 0);
           somaPerf += Number(a.perfeitos || 0);
-          somaRel += Number(a.reliquias || 0);
+          if (a.mediaPrimPct !== null && a.mediaPrimPct !== undefined) {
+            somaPrim += Number(a.mediaPrimPct);
+            qtdPrim++;
+          }
+          var dias = diasDesde(a.atualizadoEm);
+          if (a.status === 'emitida' || a.atividades === 0 || dias >= 14) parados.push(a);
+          if ((a.mediaPrimPct !== null && a.mediaPrimPct < 55 && a.atividades >= 1) || (a.tentativas >= 4 && a.mediaUltPct !== null && a.mediaUltPct < 60)) {
+            emApoio.push(a);
+          } else if (a.mediaPrimPct !== null && a.mediaPrimPct >= 80 && a.atividades >= 3) {
+            destaques.push(a);
+          }
         });
+
+        var mediaPrimGeral = qtdPrim > 0 ? Math.round(somaPrim / qtdPrim) + '%' : '—';
         el('painel-kpis').innerHTML =
-          '<div class="painel-kpi"><div class="painel-kpi-num">' + alunos.length + '</div><div class="painel-kpi-lbl">Alunos registrados</div></div>' +
-          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaEst.toLocaleString('pt-BR') + ' ★</div><div class="painel-kpi-lbl">Estrelas acumuladas</div></div>' +
-          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaPerf + '</div><div class="painel-kpi-lbl">Desafios 8/8</div></div>' +
-          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaRel + '</div><div class="painel-kpi-lbl">Relíquias descobertas</div></div>';
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + alunos.length + '</div><div class="painel-kpi-lbl">Passaportes na turma</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + mediaPrimGeral + '</div><div class="painel-kpi-lbl">Média na 1ª tentativa</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + emApoio.length + '</div><div class="painel-kpi-lbl">Precisam de apoio</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + parados.length + '</div><div class="painel-kpi-lbl">Parados (14+ dias / novos)</div></div>' +
+          '<div class="painel-kpi"><div class="painel-kpi-num">' + somaPerf + '</div><div class="painel-kpi-lbl">Gabaritos 8/8</div></div>';
+
+        function listaSem(arr, vazia) {
+          if (!arr.length) return '<div style="font-size:0.78rem; color:#475569; margin-top:0.35rem;">' + vazia + '</div>';
+          return '<ul class="sem-lista">' + arr.slice(0, 6).map(function (a) {
+            var rot = nomeRealDe(a.chave) || a.nome;
+            var info = a.mediaPrimPct !== null ? (a.mediaPrimPct + '% 1ª') : (a.atividades === 0 ? 'sem uso' : formatarDataBr(a.atualizadoEm));
+            return '<li><button type="button" data-abrir-ficha="' + esc(a.chave) + '">' + esc(rot) + '</button> <span style="color:#64748b;">(' + esc(info) + ')</span></li>';
+          }).join('') + (arr.length > 6 ? '<li style="color:#64748b;">+ ' + (arr.length - 6) + ' estudante(s)</li>' : '') + '</ul>';
+        }
+
+        el('painel-semaforo').innerHTML =
+          '<div class="sem-card apoio"><strong style="font-size:0.84rem;color:#991b1b;">🔴 Esforço alto / Precisam de apoio (' + emApoio.length + ')</strong>' + listaSem(emApoio, 'Nenhum aluno em alerta nesta seleção.') + '</div>' +
+          '<div class="sem-card parado"><strong style="font-size:0.84rem;color:#92400e;">🟡 Parados há 14+ dias ou sem uso (' + parados.length + ')</strong>' + listaSem(parados, 'Todos os alunos ativos nos últimos 14 dias!') + '</div>' +
+          '<div class="sem-card destaque"><strong style="font-size:0.84rem;color:#166534;">🟢 Dominando / Monitoria (' + destaques.length + ')</strong>' + listaSem(destaques, 'Aguardando 3+ atividades com 1ª tentativa ≥ 80%.') + '</div>';
+
+        el('painel-semaforo').querySelectorAll('[data-abrir-ficha]').forEach(function (btn) {
+          btn.addEventListener('click', function () { abrirFichaAluno(btn.getAttribute('data-abrir-ficha')); });
+        });
+
+        var mapaPorTurma = dadosAtuais.atividadesPorTurma || {};
+        var ativs = mapaPorTurma[turmaSel] || (turmaSel === 'TODAS' ? (dadosAtuais.atividades || []) : []);
+        var tbAt = el('painel-tab-ativ').querySelector('tbody');
+        tbAt.innerHTML = ativs.length
+          ? ativs.map(function (at) {
+              var p1 = (at.mediaPrimPct !== null && at.mediaPrimPct !== undefined) ? at.mediaPrimPct : null;
+              var cor1 = p1 === null ? '#94a3b8' : (p1 < 55 ? '#dc2626' : (p1 < 75 ? '#d97706' : '#16a34a'));
+              var corU = at.mediaPct < 55 ? '#dc2626' : (at.mediaPct < 75 ? '#d97706' : '#16a34a');
+              return '<tr>' +
+                '<td><code>' + esc(at.id) + '</code></td>' +
+                '<td>' + at.alunos + '</td>' +
+                '<td>' + (p1 !== null ? '<span class="painel-barra"><span style="width:' + p1 + '%;background:' + cor1 + ';"></span></span><strong>' + p1 + '%</strong>' : '—') + '</td>' +
+                '<td><span class="painel-barra"><span style="width:' + at.mediaPct + '%;background:' + corU + ';"></span></span><strong>' + at.mediaPct + '%</strong></td>' +
+                '<td>' + at.perfeitos + '</td>' +
+              '</tr>';
+            }).join('')
+          : '<tr><td colspan="5" style="color:var(--text-sec);">Nenhuma atividade sincronizada nesta turma ainda.</td></tr>';
 
         var tbAl = el('painel-tab-alunos').querySelector('tbody');
         tbAl.innerHTML = alunos.length
           ? alunos.map(function (a, i) {
-              return '<tr><td>' + (i + 1) + 'º</td><td><strong>' + esc(a.nome) + '</strong></td><td>' + esc(a.turma) + '</td><td>' + a.estrelas + ' ★</td><td>' + a.perfeitos + '</td><td>' + a.atividades + '</td><td>' + a.reliquias + '</td></tr>';
+              var real = nomeRealDe(a.chave);
+              return '<tr class="clicavel" data-chave="' + esc(a.chave) + '">' +
+                '<td>' + (i + 1) + 'º</td>' +
+                '<td><strong>' + esc(real || a.nome) + '</strong>' + (real ? '<div style="font-size:0.72rem;color:#64748b;">' + esc(a.nome) + '</div>' : '') + '</td>' +
+                '<td>' + esc(a.turma) + '</td>' +
+                '<td>' + (a.mediaPrimPct !== null && a.mediaPrimPct !== undefined ? (a.mediaPrimPct + '%') : '—') + '</td>' +
+                '<td>' + (a.mediaUltPct !== null && a.mediaUltPct !== undefined ? (a.mediaUltPct + '%') : '—') + '</td>' +
+                '<td>' + a.estrelas + ' ★</td>' +
+                '<td>' + a.perfeitos + '</td>' +
+                '<td>' + a.atividades + '</td>' +
+                '<td style="white-space:nowrap;">' + esc(formatarDataBr(a.atualizadoEm)) + '</td>' +
+              '</tr>';
             }).join('')
-          : '<tr><td colspan="7" style="color:var(--text-sec);">Nenhum aluno nesta seleção ainda.</td></tr>';
+          : '<tr><td colspan="9" style="color:var(--text-sec);">Nenhum passaporte nesta seleção ainda.</td></tr>';
+        tbAl.querySelectorAll('tr[data-chave]').forEach(function (tr) {
+          tr.addEventListener('click', function () { abrirFichaAluno(tr.getAttribute('data-chave')); });
+        });
 
-        var ativs = dadosAtuais.atividades || [];
-        var tbAt = el('painel-tab-ativ').querySelector('tbody');
-        tbAt.innerHTML = ativs.length
-          ? ativs.map(function (at) {
-              var cor = at.mediaPct < 55 ? '#dc2626' : (at.mediaPct < 75 ? '#d97706' : '#16a34a');
-              return '<tr><td><code>' + esc(at.id) + '</code></td><td>' + at.alunos + '</td><td><span class="painel-barra"><span style="width:' + at.mediaPct + '%; background:' + cor + ';"></span></span><strong>' + at.mediaPct + '%</strong></td><td>' + at.perfeitos + '</td></tr>';
-            }).join('')
-          : '<tr><td colspan="4" style="color:var(--text-sec);">Nenhuma atividade sincronizada ainda.</td></tr>';
-
+        var wlBadge = el('painel-badge-wl');
+        if (wlBadge) {
+          wlBadge.textContent = dadosAtuais.modoWhitelist ? '🛡 Whitelist ativa (somente chaves oficiais)' : '⚠ Whitelist desativada';
+        }
         var atualizadoTxt = 'Última leitura: ' + new Date(dadosAtuais.geradoEm || Date.now()).toLocaleString('pt-BR');
         el('painel-atualizado').textContent = atualizadoTxt;
-        var pMeta = el('painel-print-meta');
-        if (pMeta) {
-          pMeta.textContent = 'Turma: ' + (turmaSel === 'TODAS' ? 'Todas' : turmaSel) + ' • ' + atualizadoTxt;
+        el('painel-print-meta').textContent = 'Turma: ' + (turmaSel === 'TODAS' ? 'Todas' : turmaSel) + ' • ' + atualizadoTxt;
+        renderBusca();
+      }
+
+      function aplicarDePara(lista) {
+        mapaDePara = {};
+        var total = 0;
+        (lista || []).forEach(function (it) {
+          var ch = String(it.chave || '').trim().toUpperCase();
+          var nm = String(it.nome || '').trim();
+          if (!ch || !nm) return;
+          mapaDePara[ch] = { nome: nm, turma: String(it.turma || ''), obs: String(it.obs || '') };
+          total++;
+        });
+        el('depara-status').innerHTML = total > 0
+          ? '<strong>✓ De-Para privado carregado:</strong> ' + total + ' aluno(s) identificado(s) <em>somente nesta tela</em>.'
+          : '<strong>De-Para privado:</strong> nenhum registro válido encontrado.';
+        render();
+      }
+
+      function parseCsvDePara(texto) {
+        var linhas = String(texto || '').replace(/\r/g, '').split('\n').filter(function (l) { return l.trim(); });
+        if (!linhas.length) return [];
+        var sep = linhas[0].indexOf(';') !== -1 ? ';' : ',';
+        var cab = linhas[0].split(sep).map(function (c) { return c.trim().toLowerCase(); });
+        var idxCh = cab.findIndex(function (c) { return c.indexOf('chave') !== -1 || c.indexOf('passaporte') !== -1; });
+        var idxNm = cab.findIndex(function (c) { return c.indexOf('nome') !== -1 || c.indexOf('aluno') !== -1; });
+        var idxTu = cab.findIndex(function (c) { return c.indexOf('turma') !== -1; });
+        var start = (idxCh !== -1 && idxNm !== -1) ? 1 : 0;
+        if (idxCh === -1) idxCh = 0;
+        if (idxNm === -1) idxNm = 1;
+        if (idxTu === -1) idxTu = 2;
+        var out = [];
+        for (var i = start; i < linhas.length; i++) {
+          var cols = linhas[i].split(sep).map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
+          if (cols[idxCh] && cols[idxNm]) {
+            out.push({ chave: cols[idxCh], nome: cols[idxNm], turma: cols[idxTu] || '' });
+          }
         }
+        return out;
+      }
+
+      function gerarChave() {
+        var p = function () {
+          var s = '';
+          for (var i = 0; i < 4; i++) s += ALFABETO.charAt(Math.floor(Math.random() * ALFABETO.length));
+          return s;
+        };
+        return 'CMAT-' + p() + '-' + p();
+      }
+
+  function normalizarTurma(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (TURMAS_VALIDAS.indexOf(s) !== -1) return s;
+    var m = s.match(/([6789])\D*([12])/);
+    if (m) {
+      var cand = m[1] + 'º ' + m[2];
+      if (TURMAS_VALIDAS.indexOf(cand) !== -1) return cand;
+    }
+    return '';
+  }
+
+  function gerarLote() {
+    var raw = (el('lote-entrada').value || '').replace(/\r/g, '').split('\n');
+    var usadas = {};
+    if (dadosAtuais && Array.isArray(dadosAtuais.alunos)) {
+      dadosAtuais.alunos.forEach(function (a) { usadas[a.chave] = true; });
+    }
+    loteGerado = [];
+    var invalidas = [];
+    raw.forEach(function (linha) {
+      var txt = linha.trim();
+      if (!txt) return;
+      var sep = txt.indexOf(';') !== -1 ? ';' : (txt.indexOf('\t') !== -1 ? '\t' : ',');
+      var parts = txt.split(sep).map(function (s) { return s.trim(); });
+      var nome = parts[0] || '';
+      var turmaRaw = parts[1] || '';
+      var turmaNorm = normalizarTurma(turmaRaw);
+      if (!nome) return;
+      if (!turmaNorm) {
+        invalidas.push(nome + ' ("' + (turmaRaw || 'vazia') + '")');
+      }
+      var ch = gerarChave();
+      while (usadas[ch]) ch = gerarChave();
+      usadas[ch] = true;
+      loteGerado.push({ nome: nome, turma: turmaNorm || '9º 1', turmaInvalida: !turmaNorm, chave: ch });
+    });
+        if (!loteGerado.length) {
+          el('lote-status').textContent = 'Cole ao menos uma linha no formato Nome;Turma.';
+          return;
+        }
+        el('btn-baixar-depara').disabled = false;
+        el('btn-enviar-lote-nuvem').disabled = false;
+        el('btn-imprimir-cartoes').disabled = false;
+        el('lote-status').textContent = invalidas.length
+          ? '⚠ ' + loteGerado.length + ' chave(s) gerada(s), mas confira a turma de: ' + invalidas.join(', ') + ' (use ex.: 7º 1, 7º1, 8º 2, 9º 1).'
+          : '✓ ' + loteGerado.length + ' chave(s) única(s) gerada(s)! Baixe o CSV De-Para privado e envie apenas as chaves para a nuvem.';
+        aplicarDePara(loteGerado);
+        el('cartoes-preview').innerHTML = loteGerado.map(function (it) {
+          return '<div class="cartao-pass">' +
+            '<div class="cartao-pass-topo"><span>CMAT • Passaporte Oficial</span><span>' + esc(it.turma) + '</span></div>' +
+            '<div class="cartao-pass-nome">' + esc(it.nome) + '</div>' +
+            '<div class="cartao-pass-chave">' + esc(it.chave) + '</div>' +
+            '<div class="cartao-pass-rod">Guarde na capa da apostila. Meu codinome: __________________</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function baixarCsv(nome, conteudo) {
+        var blob = new Blob([conteudo], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = nome;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }
 
       function carregar(senha) {
         var err = el('painel-login-erro');
-        if (!ENDPOINT) {
-          err.textContent = 'Endpoint do ranking não encontrado em dados/resultados-endpoints.js.';
-          return;
-        }
+        if (!ENDPOINT) { err.textContent = 'Endpoint não configurado em dados/resultados-endpoints.js.'; return; }
         err.textContent = 'Carregando…';
         fetch(ENDPOINT + '?tipo=engajamento&chave=' + encodeURIComponent(senha))
           .then(function (r) { return r.json(); })
           .then(function (res) {
-            if (!res || !res.ok) {
-              err.textContent = (res && res.erro) || 'Não foi possível carregar o painel.';
-              return;
-            }
+            if (!res || !res.ok) { err.textContent = (res && res.erro) || 'Não foi possível entrar.'; return; }
             senhaAtual = senha;
             dadosAtuais = res;
             err.textContent = '';
             el('painel-login-box').style.display = 'none';
             el('painel-conteudo').style.display = 'block';
+            el('painel-alerta-senha').style.display = res.senhaPadrao ? 'block' : 'none';
+            ativarAba(abaInicial);
             render();
           })
-          .catch(function () {
-            err.textContent = 'Erro de conexão com o Apps Script.';
-          });
+          .catch(function () { err.textContent = 'Erro de conexão com o Apps Script.'; });
       }
 
-      function exportarCsv() {
-        if (!dadosAtuais) return;
-        var turmaSel = el('painel-filtro-turma').value;
-        var alunos = (dadosAtuais.alunos || []).filter(function (a) {
-          return turmaSel === 'TODAS' || a.turma === turmaSel;
-        });
-        var linhas = ['Codinome;Turma;Estrelas;Perfeitos_8_8;Atividades;Reliquias'];
-        alunos.forEach(function (a) {
-          linhas.push([a.nome, a.turma, a.estrelas, a.perfeitos, a.atividades, a.reliquias].join(';'));
-        });
-        var blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'cmat-engajamento-' + turmaSel.replace(/\s+/g, '') + '.csv';
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      }
-
+      document.querySelectorAll('.painel-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { ativarAba(btn.getAttribute('data-aba')); });
+      });
       el('painel-entrar').addEventListener('click', function () {
         var s = (el('painel-senha').value || '').trim();
         if (!s) { el('painel-login-erro').textContent = 'Digite a senha.'; return; }
         carregar(s);
       });
-      el('painel-senha').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') el('painel-entrar').click();
-      });
+      el('painel-senha').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('painel-entrar').click(); });
       el('painel-filtro-turma').addEventListener('change', render);
       el('painel-recarregar').addEventListener('click', function () { if (senhaAtual) carregar(senhaAtual); });
-      el('painel-imprimir').addEventListener('click', function () { window.print(); });
-      el('painel-csv').addEventListener('click', exportarCsv);
+      el('painel-imprimir').addEventListener('click', function () {
+        document.body.classList.remove('imprimindo-cartoes');
+        window.print();
+      });
+      el('painel-csv').addEventListener('click', function () {
+        if (!dadosAtuais) return;
+        var turmaSel = el('painel-filtro-turma').value;
+        var alunos = (dadosAtuais.alunos || []).filter(function (a) { return turmaSel === 'TODAS' || a.turma === turmaSel; });
+        var linhas = ['Nome_Real_Local;Codinome;Chave;Turma;Status;Media_1a_Tent;Media_Ultima;Estrelas;Perfeitos_8_8;Atividades;Ultimo_Acesso'];
+        alunos.forEach(function (a) {
+          linhas.push([nomeRealDe(a.chave), a.nome, a.chave, a.turma, a.status, a.mediaPrimPct == null ? '' : a.mediaPrimPct, a.mediaUltPct == null ? '' : a.mediaUltPct, a.estrelas, a.perfeitos, a.atividades, a.atualizadoEm].join(';'));
+        });
+        baixarCsv('cmat-central-' + turmaSel.replace(/\s+/g, '') + '.csv', linhas.join('\n'));
+      });
+      el('busca-aluno-input').addEventListener('input', renderBusca);
+      el('busca-aluno-limpar').addEventListener('click', function () { el('busca-aluno-input').value = ''; el('ficha-aluno').style.display = 'none'; renderBusca(); });
+      el('depara-csv-input').addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () { aplicarDePara(parseCsvDePara(reader.result)); };
+        reader.readAsText(f, 'UTF-8');
+      });
+      el('depara-toggle-url').addEventListener('click', function () {
+        var box = el('depara-url-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+      });
+      el('depara-url-carregar').addEventListener('click', function () {
+        var u = (el('depara-url-input').value || '').trim();
+        if (!u) return;
+        el('depara-status').textContent = 'Conectando à sua planilha privada…';
+        fetch(u, { credentials: 'include' }).then(function (r) { return r.json(); }).then(function (res) {
+          if (res && res.ok && Array.isArray(res.depara)) aplicarDePara(res.depara);
+          else el('depara-status').textContent = 'Não foi possível ler a planilha privada. Confira a permissão "Somente eu" ou use CSV local.';
+        }).catch(function () {
+          el('depara-status').textContent = 'Bloqueado por CORS/autenticação neste navegador — exporte o CSV da planilha privada e carregue pelo botão "Carregar CSV De-Para".';
+        });
+      });
+      el('btn-gerar-lote').addEventListener('click', gerarLote);
+      el('btn-baixar-depara').addEventListener('click', function () {
+        var linhas = ['Chave;Nome;Turma;Status;Observacoes'].concat(loteGerado.map(function (it) { return [it.chave, it.nome, it.turma, 'emitida', ''].join(';'); }));
+        baixarCsv('cmat-2027-depara-PRIVADO.csv', linhas.join('\n'));
+      });
+      el('btn-enviar-lote-nuvem').addEventListener('click', function () {
+        if (!loteGerado.length || !senhaAtual) return;
+        el('lote-status').textContent = 'Enviando somente as chaves (sem nomes) para a planilha pública…';
+        var payload = loteGerado.map(function (it) { return { chave: it.chave, turma: it.turma }; });
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ tipo: 'emitir_lote', senha: senhaAtual, chaves: payload })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (res && res.ok) {
+            el('lote-status').textContent = '✓ ' + res.emitidas + ' chave(s) cadastrada(s) na whitelist pública (' + res.ignoradas + ' já existente(s)). Zero nomes foram enviados!';
+            carregar(senhaAtual);
+          } else {
+            el('lote-status').textContent = 'Erro: ' + ((res && res.erro) || 'não foi possível enviar.');
+          }
+        }).catch(function () { el('lote-status').textContent = 'Erro de conexão ao enviar o lote.'; });
+      });
+      el('btn-imprimir-cartoes').addEventListener('click', function () {
+        document.body.classList.add('imprimindo-cartoes');
+        window.print();
+        setTimeout(function () { document.body.classList.remove('imprimindo-cartoes'); }, 500);
+      });
     })();
   </script>
 </body>

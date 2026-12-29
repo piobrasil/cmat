@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Central de Matemática do 8º Ano: aulas interativas, laboratórios digitais, revisões Kahoot!, Estudo Guiado e campanha Vila Brisa • Prof. Pedro Ivo Brasil." />
+  <meta name="description" content="Central de Matemática do 8º Ano: aulas interativas, laboratórios digitais, Arena CMAT, Estudo Guiado e campanha Vila Brisa • Prof. Pedro Ivo Brasil." />
   <meta name="theme-color" content="#1d4ed8" />
   <meta property="og:title" content="CMAT — Central de Matemática (8º Ano)" />
   <meta property="og:description" content="Aulas, laboratórios interativos, desafios e campanha Vila Brisa para o 8º Ano • Prof. Pedro Ivo Brasil." />
@@ -178,6 +178,10 @@
                 if (!primeiroArquivo && b.arquivo) primeiroArquivo = b.arquivo;
               }
             });
+            if (cap.mapa && cap.mapa.status === 'pronto') {
+              totalProntos++;
+              if (!primeiroArquivo && cap.mapa.arquivo) primeiroArquivo = cap.mapa.arquivo;
+            }
             if (cap.revisao && cap.revisao.status === 'pronto') {
               totalProntos++;
               if (!primeiroArquivo && cap.revisao.arquivo) primeiroArquivo = cap.revisao.arquivo;
@@ -259,8 +263,23 @@
               }
             });
 
+            if (cap.mapa) {
+              var rotuloMapa = '◎ Mapa Mental • Cap. ' + cap.numero;
+              if (livroLiberado && cap.mapa.status === 'pronto' && cap.mapa.arquivo) {
+                html +=
+                  '<a class="link-mod mapa" href="' + base + cap.mapa.arquivo + '">' +
+                    '<span>' + rotuloMapa + '</span>' +
+                  '</a>';
+              } else {
+                html +=
+                  '<span class="link-mod indisponivel" aria-disabled="true">' +
+                    '<span>' + rotuloMapa + '</span>' +
+                  '</span>';
+              }
+            }
+
             if (cap.revisao) {
-              var rotuloRev = '★ Kahoot &amp; Revisão • Cap. ' + cap.numero;
+              var rotuloRev = '★ Arena CMAT • Cap. ' + cap.numero;
               if (livroLiberado && cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
                 html +=
                   '<a class="link-mod revisao" href="' + base + cap.revisao.arquivo + '">' +

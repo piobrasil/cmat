@@ -45,7 +45,7 @@ window.CMAT_MAPA_DADOS = {
   proximoPasso: {
     arquivo: '7ano/livro-1/revisao-cap-01.html',
     titulo: 'Hora da Prática — Revisão & Desafios do Capítulo 1',
-    descricao: 'Agora teste tudo o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.',
+    descricao: 'Agora teste tudo o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.',
     rotuloBotao: 'Ir para Revisão & Desafios →'
   },
   ramos: [

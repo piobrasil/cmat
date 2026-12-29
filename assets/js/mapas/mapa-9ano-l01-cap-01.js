@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-1/revisao-cap-01.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 1",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
   },
   "ramos": [
     {

@@ -259,10 +259,19 @@
             };
           }
         });
+        if (cap.mapa && cap.mapa.arquivo === paginaAtual) {
+          encontrado = {
+            arquivo: cap.mapa.arquivo,
+            titulo: 'Mapa Mental • Cap. ' + cap.numero,
+            contexto: 'Livro ' + livro.numero + ' • ' + cap.titulo,
+            livroNumero: livro.numero,
+            ts: Date.now()
+          };
+        }
         if (cap.revisao && cap.revisao.arquivo === paginaAtual) {
           encontrado = {
             arquivo: cap.revisao.arquivo,
-            titulo: (cap.revisao.tem_jogo ? 'Jogo, Kahoot & Revisão • Cap. ' : 'Kahoot & Revisão • Cap. ') + cap.numero,
+            titulo: (cap.revisao.tem_jogo ? 'Arena CMAT & Jogo • Cap. ' : 'Arena CMAT • Cap. ') + cap.numero,
             contexto: 'Livro ' + livro.numero + ' • ' + cap.titulo,
             livroNumero: livro.numero,
             ts: Date.now()
@@ -498,8 +507,8 @@
       },
       {
         id: 'kahoot',
-        kicker: 'Arena Kahoot!',
-        titulo: 'Como funciona a Arena Kahoot!',
+        kicker: 'Arena CMAT',
+        titulo: 'Como funciona a Arena CMAT',
         texto: 'Fica na página de <strong>Revisão</strong> de cada capítulo. ' + kahootDesc,
         chaves: ['kahoot', 'quiz', 'arena', 'pin', 'sala', 'fase'],
         frases: ['como jogar kahoot', 'fase 1 kahoot', 'link kahoot'],
@@ -689,8 +698,19 @@
               livroNumero: livro.numero
             });
           });
+          if (cap.mapa) {
+            var mapaTit = 'Mapa Mental • Cap. ' + cap.numero;
+            lista.push({
+              titulo: mapaTit,
+              sub: prefixo + ' — ' + cap.titulo,
+              busca: normalizarBusca([mapaTit, 'mapa mental resumo sintese visual esquema revisao', cap.titulo, cap.componente, rotGrupo, 'livro ' + livro.numero, 'cap ' + cap.numero].join(' ')),
+              arquivo: (liberado && cap.mapa.status === 'pronto') ? (base + cap.mapa.arquivo) : '',
+              liberado: liberado && cap.mapa.status === 'pronto',
+              livroNumero: livro.numero
+            });
+          }
           if (cap.revisao) {
-            var revTit = (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero;
+            var revTit = (cap.revisao.tem_jogo ? '★ Arena CMAT & Jogo • Cap. ' : '★ Arena CMAT • Cap. ') + cap.numero;
             lista.push({
               titulo: revTit,
               sub: prefixo + ' — ' + cap.titulo,
@@ -1054,12 +1074,53 @@
             '</a>')
           : ''));
 
+    // Itens da Central do Professor no menu lateral (ordem fácil de reorganizar aqui)
+    var ITENS_CENTRAL_PROF = [
+      { id: 'turma', label: '📊 Painel & Semáforo da Turma', href: base + 'painel-professor.html?serie=' + serie + '&aba=turma' },
+      { id: 'busca', label: '🔎 Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
+      { id: 'passaportes', label: '🪪 Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
+      { id: 'ordem', label: '🔄 Reorganizar ordem dos livros', acao: 'ordem' },
+      { id: 'pitches', label: '🎬 Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
+      { id: 'recursos', label: '📚 Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
+      { id: 'guia', label: '📘 Guia de Uso da Central', href: base + 'guia-professor.html?serie=' + serie }
+    ];
+    var centralProfAberta = false;
+    try {
+      centralProfAberta = !!(window.sessionStorage && window.sessionStorage.getItem('cmat_central_prof_aberta_v1') === '1');
+    } catch (e) {}
+
+    var blocoCentralProfHtml =
+      '<div id="gaveta-central-prof" class="gaveta-prof-box' + (centralProfAberta ? ' aberto' : '') + '">' +
+        '<button type="button" id="btn-gaveta-central-prof" class="gaveta-prof-toggle" aria-expanded="' + (centralProfAberta ? 'true' : 'false') + '">' +
+          '<span class="nav-item-top" id="gaveta-prof-titulo">' + (centralProfAberta ? '🔓' : '🔒') + ' Central do Professor</span>' +
+          '<span class="nav-item-sub">Acesso restrito • ' + rotuloAno + '</span>' +
+        '</button>' +
+        '<div id="gaveta-prof-senha-box" class="gaveta-prof-senha" style="display:none;">' +
+          '<input type="password" id="gaveta-prof-senha-input" class="gaveta-prof-input" placeholder="Senha do professor" autocomplete="current-password" />' +
+          '<div class="gaveta-prof-senha-acoes">' +
+            '<button type="button" id="gaveta-prof-entrar" class="gaveta-prof-btn-mini">Entrar</button>' +
+            '<button type="button" id="gaveta-prof-cancelar" class="gaveta-prof-btn-mini sec">Cancelar</button>' +
+          '</div>' +
+          '<div id="gaveta-prof-erro" class="gaveta-prof-erro" role="alert"></div>' +
+        '</div>' +
+        '<div id="gaveta-prof-lista" class="gaveta-prof-lista" style="display:' + (centralProfAberta ? 'flex' : 'none') + ';">' +
+          ITENS_CENTRAL_PROF.map(function (it) {
+            if (it.acao) {
+              return '<button type="button" class="gaveta-prof-item" data-prof-acao="' + it.acao + '">' + it.label + '</button>';
+            }
+            return '<a class="gaveta-prof-item" href="' + it.href + '">' + it.label + '</a>';
+          }).join('') +
+          '<button type="button" id="btn-gaveta-prof-sair" class="gaveta-prof-item gaveta-prof-sair">🚪 Bloquear Central</button>' +
+        '</div>' +
+      '</div>';
+
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item gaveta-conheca-btn">' +
         '<span class="nav-item-top">Conheça a CMAT</span>' +
         '<span class="nav-item-sub">Guias para Alunos e Pais</span>' +
       '</button>' +
+      blocoCentralProfHtml +
       linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
         '<span class="nav-item-top">🤝 Colaboradores</span>' +
@@ -1078,6 +1139,10 @@
       var contemAtual = false;
       var temPronto = false;
       livro.capitulos.forEach(function (cap) {
+        if (cap.mapa) {
+          if (cap.mapa.arquivo === paginaAtual) contemAtual = true;
+          if (cap.mapa.status === 'pronto') temPronto = true;
+        }
         if (cap.revisao) {
           if (cap.revisao.arquivo === paginaAtual) contemAtual = true;
           if (cap.revisao.status === 'pronto') temPronto = true;
@@ -1134,11 +1199,30 @@
           }
         });
 
+        if (cap.mapa) {
+          var isMapaAtivo = (cap.mapa.arquivo === paginaAtual);
+          var tituloMapaHtml = '◎ Mapa Mental • Cap. ' + cap.numero;
+          var subMapaHtml = 'Síntese visual interativa, auto-teste e impressão';
+          if (liberado && cap.mapa.status === 'pronto' && cap.mapa.arquivo) {
+            html +=
+              '<a class="nav-item' + (isMapaAtivo ? ' ativo' : '') + '" href="' + base + cap.mapa.arquivo + '">' +
+                '<span class="nav-item-top">' + tituloMapaHtml + '</span>' +
+                '<span class="nav-item-sub">' + subMapaHtml + '</span>' +
+              '</a>';
+          } else {
+            html +=
+              '<div class="nav-item indisponivel" aria-disabled="true">' +
+                '<span class="nav-item-top">' + tituloMapaHtml + '</span>' +
+                '<span class="nav-item-sub">' + subMapaHtml + '</span>' +
+              '</div>';
+          }
+        }
+
         if (cap.revisao) {
           var isRevAtivo = (cap.revisao.arquivo === paginaAtual);
           var temJogo = !!cap.revisao.tem_jogo;
-          var tituloRevHtml = (temJogo ? '★ Jogo, Kahoot &amp; Revisão • Cap. ' : '★ Kahoot &amp; Revisão • Cap. ') + cap.numero;
-          var subRevHtml = temJogo ? 'Jogo do Grupo, Kahoot!, Estudo Guiado e Jornada' : 'Arena Kahoot!, Estudo Guiado e Jornada';
+          var tituloRevHtml = (temJogo ? '★ Arena CMAT &amp; Jogo • Cap. ' : '★ Arena CMAT • Cap. ') + cap.numero;
+          var subRevHtml = temJogo ? 'Jogo do Grupo, Arena CMAT, Estudo Guiado e Jornada' : 'Arena CMAT, Estudo Guiado e Jornada';
           if (liberado && cap.revisao.status === 'pronto' && cap.revisao.arquivo) {
             html +=
               '<a class="nav-item' + (isRevAtivo ? ' ativo' : '') + '" href="' + base + cap.revisao.arquivo + '">' +
@@ -1190,7 +1274,7 @@
               '<a class="conheca-card alunos" href="' + urlAlunos + '">' +
                 '<span class="conheca-card-kicker">🎒 Alunos</span>' +
                 '<strong class="conheca-card-tit">Primeiros Passos</strong>' +
-                '<span class="conheca-card-desc">Laboratórios, campanha, perfil, chave única, tarefas, Arena <em>Kahoot!</em>, instalação do app e checklist.</span>' +
+                '<span class="conheca-card-desc">Laboratórios, campanha, perfil, chave única, tarefas, <strong>Arena CMAT</strong>, instalação do app e checklist.</span>' +
                 '<span class="conheca-card-cta">Abrir guia dos Alunos →</span>' +
               '</a>' +
               '<a class="conheca-card pais" href="' + urlPais + '">' +
@@ -1226,6 +1310,94 @@
       btnConhecaGav.addEventListener('click', function () {
         fecharGaveta();
         abrirModalConheca();
+      });
+    }
+
+    // Central do Professor no menu lateral (fundo --serie-cor, sessão temporária)
+    var boxProfGav = byId('gaveta-central-prof');
+    var btnProfToggle = byId('btn-gaveta-central-prof');
+    var boxProfSenha = byId('gaveta-prof-senha-box');
+    var inpProfSenha = byId('gaveta-prof-senha-input');
+    var btnProfEntrar = byId('gaveta-prof-entrar');
+    var btnProfCancelar = byId('gaveta-prof-cancelar');
+    var errProfGav = byId('gaveta-prof-erro');
+    var listaProfGav = byId('gaveta-prof-lista');
+    var titProfGav = byId('gaveta-prof-titulo');
+    var btnProfSair = byId('btn-gaveta-prof-sair');
+
+    function definirEstadoCentralProf(aberta) {
+      if (boxProfGav) boxProfGav.classList.toggle('aberto', aberta);
+      if (btnProfToggle) btnProfToggle.setAttribute('aria-expanded', aberta ? 'true' : 'false');
+      if (listaProfGav) listaProfGav.style.display = aberta ? 'flex' : 'none';
+      if (boxProfSenha) boxProfSenha.style.display = 'none';
+      if (titProfGav) titProfGav.textContent = (aberta ? '🔓' : '🔒') + ' Central do Professor';
+      if (errProfGav) errProfGav.textContent = '';
+      if (inpProfSenha) inpProfSenha.value = '';
+      try {
+        if (window.sessionStorage) {
+          if (aberta) window.sessionStorage.setItem('cmat_central_prof_aberta_v1', '1');
+          else window.sessionStorage.removeItem('cmat_central_prof_aberta_v1');
+        }
+      } catch (e) {}
+    }
+
+    if (btnProfToggle) {
+      btnProfToggle.addEventListener('click', function () {
+        var jaAberta = boxProfGav && boxProfGav.classList.contains('aberto');
+        if (jaAberta) {
+          if (listaProfGav) {
+            var vis = listaProfGav.style.display !== 'none';
+            listaProfGav.style.display = vis ? 'none' : 'flex';
+            btnProfToggle.setAttribute('aria-expanded', vis ? 'false' : 'true');
+          }
+          return;
+        }
+        if (boxProfSenha) {
+          var mostrar = boxProfSenha.style.display === 'none';
+          boxProfSenha.style.display = mostrar ? 'flex' : 'none';
+          if (errProfGav) errProfGav.textContent = '';
+          if (mostrar && inpProfSenha) setTimeout(function () { inpProfSenha.focus(); }, 30);
+        }
+      });
+    }
+    if (btnProfCancelar) {
+      btnProfCancelar.addEventListener('click', function () {
+        if (boxProfSenha) boxProfSenha.style.display = 'none';
+        if (errProfGav) errProfGav.textContent = '';
+        if (inpProfSenha) inpProfSenha.value = '';
+      });
+    }
+    if (btnProfEntrar && inpProfSenha) {
+      var tentarEntrarProf = function () {
+        var s = (inpProfSenha.value || '').trim();
+        if (!s) {
+          if (errProfGav) errProfGav.textContent = 'Digite a senha.';
+          inpProfSenha.focus();
+          return;
+        }
+        if (validarSenhaProfessor(s)) {
+          definirEstadoCentralProf(true);
+        } else {
+          if (errProfGav) errProfGav.textContent = 'Senha incorreta.';
+          inpProfSenha.select();
+        }
+      };
+      btnProfEntrar.addEventListener('click', tentarEntrarProf);
+      inpProfSenha.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') tentarEntrarProf();
+      });
+    }
+    if (btnProfSair) {
+      btnProfSair.addEventListener('click', function () {
+        definirEstadoCentralProf(false);
+      });
+    }
+    if (listaProfGav) {
+      listaProfGav.querySelectorAll('[data-prof-acao="ordem"]').forEach(function (btnOrd) {
+        btnOrd.addEventListener('click', function () {
+          fecharGaveta();
+          abrirModalOrdem();
+        });
       });
     }
 
@@ -1400,10 +1572,18 @@
             pronto: (bloco.status === 'pronto')
           });
         });
+        if (cap.mapa) {
+          sequencia.push({
+            arquivo: cap.mapa.arquivo,
+            rotulo: '◎ Mapa Mental • Cap. ' + cap.numero,
+            livroNumero: livro.numero,
+            pronto: (cap.mapa.status === 'pronto')
+          });
+        }
         if (cap.revisao) {
           sequencia.push({
             arquivo: cap.revisao.arquivo,
-            rotulo: (cap.revisao.tem_jogo ? '★ Jogo, Kahoot & Revisão • Cap. ' : '★ Kahoot & Revisão • Cap. ') + cap.numero,
+            rotulo: (cap.revisao.tem_jogo ? '★ Arena CMAT & Jogo • Cap. ' : '★ Arena CMAT • Cap. ') + cap.numero,
             livroNumero: livro.numero,
             pronto: (cap.revisao.status === 'pronto')
           });
@@ -1930,29 +2110,7 @@
   }
 
   function iniciarControleOrdemLivros() {
-    var trilha = byId('trilha-topo');
-    if (trilha && trilha.parentNode && !byId('btn-ordem-livros')) {
-      var btn = document.createElement('button');
-      btn.id = 'btn-ordem-livros';
-      btn.type = 'button';
-      btn.className = 'btn-ordem-livros';
-      btn.title = 'Reorganizar ordem dos livros (a partir do livro em andamento)';
-      btn.setAttribute('aria-label', 'Reorganizar ordem dos livros');
-      btn.innerHTML =
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>' +
-          '<path d="M3 3v5h5"></path>' +
-          '<path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>' +
-          '<path d="M16 16h5v5"></path>' +
-        '</svg>';
-      btn.addEventListener('click', abrirModalOrdem);
-      if (trilha.nextSibling) {
-        trilha.parentNode.insertBefore(btn, trilha.nextSibling);
-      } else {
-        trilha.parentNode.appendChild(btn);
-      }
-    }
-
+    // O botão "Reorganizar ordem dos livros" foi movido para a Central do Professor no menu lateral.
     if (!byId('modal-ordem-fundo')) {
       var fundo = document.createElement('div');
       fundo.id = 'modal-ordem-fundo';
@@ -2462,6 +2620,7 @@
     getLivrosLiberados: getLivrosLiberados,
     abrirModalCadeado: abrirModalCadeado,
     fecharModalCadeado: fecharModalCadeado,
+    validarSenhaProfessor: validarSenhaProfessor,
     abrirModalSerie: abrirModalSerie,
     fecharModalSerie: fecharModalSerie
   };
@@ -2829,19 +2988,42 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (!document.body.classList.contains('modo-slides-sintese')) return;
+      var emSlides = document.body.classList.contains('modo-slides-sintese');
+      var emFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      var sinteseAtiva = painel.classList.contains('ativo');
+      if (!emSlides && !(emFs && sinteseAtiva)) return;
+      if (document.querySelector('.arena-overlay.aberto, .modal-fundo.aberto')) return;
+
       var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+
+      var k = e.key;
+      var teclaPasso = (k === 'ArrowRight' || k === 'Enter' || k === ' ' || k === 'Spacebar' || (k === 'Tab' && !e.shiftKey));
+      if (teclaPasso) {
+        var cardAtual = emSlides ? cards[indiceAtual] : null;
+        var btnRev = cardAtual ? cardAtual.querySelector('#btn-revelar-passo') : painel.querySelector('#btn-revelar-passo');
+        if (btnRev && !btnRev.disabled) {
+          var escopoPassos = cardAtual || btnRev.closest('.card') || painel;
+          var proximoOculto = escopoPassos.querySelector('.passo:not(.visivel)');
+          if (proximoOculto) {
+            e.preventDefault();
+            btnRev.click();
+            return;
+          }
+        }
+      }
+
+      if (!emSlides) return;
+      if (k === 'ArrowRight' || k === 'PageDown') {
         e.preventDefault();
         irParaSlide(indiceAtual + 1);
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      } else if (k === 'ArrowLeft' || k === 'PageUp') {
         e.preventDefault();
         irParaSlide(indiceAtual - 1);
-      } else if (e.key === 'Home') {
+      } else if (k === 'Home') {
         e.preventDefault();
         irParaSlide(0);
-      } else if (e.key === 'End') {
+      } else if (k === 'End') {
         e.preventDefault();
         irParaSlide(cards.length - 1);
       }

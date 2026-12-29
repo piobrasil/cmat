@@ -4,9 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMAT — Jogo, Kahoot &amp; Revisão • Capítulo 12 (Relações trigonométricas no triângulo retângulo)</title>
+  <title>CMAT — Arena CMAT • Capítulo 12 (Relações trigonométricas no triângulo retângulo)</title>
   <link rel="stylesheet" href="../../assets/css/cmat.css" />
   <link rel="stylesheet" href="../../assets/css/cmat-jogos.css" />
+  <link rel="stylesheet" href="../../assets/css/cmat-arena.css" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <link rel="icon" type="image/png" href="../../favicon.png" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
@@ -33,7 +34,7 @@
 
         <span class="trilha-sep" aria-hidden="true">|</span>
 
-        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>★ Jogo, Kahoot &amp; Revisão • Cap. 12</strong></nav>
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual"><span>9º Ano</span><span>›</span><span>Livro 5</span><span>›</span><strong>★ Arena CMAT • Cap. 12</strong></nav>
       </div>
     </div>
 
@@ -68,7 +69,7 @@
     <div class="container">
       <div class="arena-shell">
         <div class="arena-header-limpo">
-          <h1 class="arena-titulo">Jogo, Kahoot &amp; Revisão • Capítulo 12</h1>
+          <h1 class="arena-titulo">Arena CMAT • Capítulo 12</h1>
         </div>
 
         <section>
@@ -110,40 +111,7 @@
           </div>
         </section>
 
-        <section>
-          <div class="arena-secao-titulo">
-            <h2>Arena Kahoot!</h2>
-          </div>
-
-          <div class="grid-3">
-            <div class="fase-card ouro">
-              <div>
-                <span class="fase-tag ouro">Fase 1 • Em Sala</span>
-                <h3 class="fase-titulo">Em Sala (10 questões)</h3>
-                <p class="fase-desc">Fechamento do capítulo. Acesso exclusivo do professor para iniciar na projeção.</p>
-              </div>
-              <button id="btn-kahoot-sala" type="button" class="btn-arena ouro">Iniciar Jogo em Sala (Acesso do Professor)</button>
-            </div>
-
-            <div class="fase-card ciano">
-              <div>
-                <span class="fase-tag ciano">Fase 2 • Assíncrona</span>
-                <h3 class="fase-titulo">Assíncrona (15 questões)</h3>
-                <p class="fase-desc">Revisão intermediária disponível desde o início para praticar seno, cosseno, tangente, tabela trigonométrica e ângulos notáveis.</p>
-              </div>
-              <a href="https://create.kahoot.it/share/cmat-9ef-l05-c12-k2-treino-15q/65de6a8c-3af3-4cbd-996c-64625a595cdb" target="_blank" rel="noopener noreferrer" class="btn-arena ciano">Abrir Desafio de 15 Questões</a>
-            </div>
-
-            <div class="fase-card esmeralda">
-              <div>
-                <span class="fase-tag esmeralda">Fase 3 • Aprofundamento</span>
-                <h3 class="fase-titulo">Aprofundamento (20 questões)</h3>
-                <p class="fase-desc">Revisão completa disponível desde o início, voltada para as provas internas e para as Avaliações Nacionais.</p>
-              </div>
-              <a href="https://create.kahoot.it/share/cmat-9ef-l05-c12-k3-desafio-20q/47b5180b-99e0-43c0-be19-d3c6b5e5c2be" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda">Abrir Desafio de 20 Questões</a>
-            </div>
-          </div>
-        </section>
+        <section data-arena-cap-slot="9ano-l05-cap-12"></section>
 
         <section>
           <div class="arena-secao-titulo">
@@ -192,42 +160,6 @@
       </div>
     </div>
   </main>
-
-  <!-- ==================== MODAL ESCURO: ACESSO RESTRITO AO PROFESSOR ==================== -->
-  <div id="modal-senha-fundo" class="modal-fundo">
-    <div id="modal-senha-caixa" class="modal-caixa escuro" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-senha">
-      <span class="fase-tag ouro">Acesso Restrito ao Professor</span>
-      <h3 id="titulo-modal-senha" class="card-title" style="font-size: 1.15rem; margin-top: 0.25rem;">Fase 1 — Em Sala (10 questões)</h3>
-      <p class="text-sec" style="font-size: 0.88rem; margin-bottom: 0.95rem;">
-        Espaço reservado ao professor para iniciar o jogo na projeção. Os alunos entram na atividade em sala utilizando o <strong>PIN</strong> projetado.
-      </p>
-
-      <form id="form-senha-kahoot">
-        <label for="campo-senha-kahoot" style="font-size: 0.82rem; font-weight: 700; color: #e2e8f0;">Senha do professor:</label>
-        <input id="campo-senha-kahoot" type="password" class="input-senha" placeholder="Digite a senha reservada..." autocomplete="off" />
-
-        <div id="erro-senha" class="msg-erro">
-          Senha incorreta. Este acesso é exclusivo do professor para iniciar o jogo em sala.
-        </div>
-
-        <div id="sucesso-senha" class="msg-sucesso">
-          <strong>Acesso liberado!</strong> Redirecionando para o Kahoot! em nova aba.<br />
-          <span style="font-size: 0.78rem; color: #a7f3d0;">Se o navegador bloquear a abertura automática, utilize o botão abaixo:</span><br />
-          <a id="link-contingencia-kahoot" data-url="https://create.kahoot.it/share/cmat-9ef-l05-c12-k1-sala-10q/f8a10c3f-4826-42fb-9ee1-f3f6d6c32e10" href="https://create.kahoot.it/share/cmat-9ef-l05-c12-k1-sala-10q/f8a10c3f-4826-42fb-9ee1-f3f6d6c32e10" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">
-            Abrir Jogo no Kahoot! ↗
-          </a>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem; margin-top: 1.15rem;">
-          <button id="btn-cancelar-senha" type="button" class="btn btn-outline" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Cancelar</button>
-          <button type="submit" class="btn-arena ouro" style="width:auto; padding:0.65rem 1.15rem;">Validar e Abrir Jogo</button>
-        </div>
-      </form>
-
-      <div class="dica-proto">
-        Ambiente de validação: utilize a senha <strong style="color:#f8fafc;">cmat</strong> para testar o desbloqueio.
-      </div>
-    </div>
   </div>
 
   <!-- ==================== MODAL INFORMATIVO ==================== -->
@@ -250,9 +182,15 @@
     CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
   </footer>
 
+  <script src="../../dados/resultados-endpoints.js"></script>
   <script src="../../dados/estrutura-9ano.js"></script>
+  <script src="../../dados/arena/k-9ano-l05.js"></script>
+  <script src="../../assets/js/mapas/mapa-9ano-l05-cap-12.js"></script>
   <script src="../../assets/js/cmat-core.js"></script>
   <script src="../../assets/js/cmat-perfil.js"></script>
+  <script src="../../assets/js/cmat-qrcode.js"></script>
+  <script src="../../assets/js/cmat-arena.js"></script>
+  <script src="../../assets/js/cmat-arena-treino.js"></script>
   <script>
     (function () {
       function atualizarCardJogo() {
