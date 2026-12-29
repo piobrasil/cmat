@@ -24,11 +24,11 @@
   gap: 0.7rem;
 }
 
-body.modo-slides-sintese .tela-header {
+body.modo-slides-sintese:has(.card-revisao-inicial.slide-ativo) .tela-header {
   display: none !important;
 }
 
-body.modo-slides-sintese main {
+body.modo-slides-sintese:has(.card-revisao-inicial.slide-ativo) main {
   padding-top: 0.5rem !important;
   padding-bottom: 4.5rem !important;
 }
