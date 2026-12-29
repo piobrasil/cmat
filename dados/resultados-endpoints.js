@@ -25,6 +25,18 @@ window.CMAT_RANKING_ENDPOINT = window.CMAT_RANKING_ENDPOINT || 'https://script.g
 // Ordem e trava remota de livros (multi-série) — já ativo:
 window.CMAT_ORDEM_LIVROS_ENDPOINT = window.CMAT_ORDEM_LIVROS_ENDPOINT || 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
 
+// Turmas ativas em 2027 (fonte única compartilhada por perfil, colaboradores e painel)
+// Para 2028, basta ajustar '9ano' (ex.: incluir '9º 2') neste único arquivo.
+window.CMAT_TURMAS_ATIVAS = window.CMAT_TURMAS_ATIVAS || {
+  porSerie: {
+    '9ano': ['9º 1'],
+    '8ano': ['8º 1', '8º 2'],
+    '7ano': ['7º 1', '7º 2'],
+    '6ano': ['6º 1', '6º 2']
+  },
+  todas: ['7º 1', '7º 2', '8º 1', '8º 2', '9º 1']
+};
+
 // Opcional: sobrescreva a URL de um módulo específico se algum dia precisar:
 window.CMAT_RESULTADOS_ENDPOINTS = window.CMAT_RESULTADOS_ENDPOINTS || {
   // Exemplo de override individual:

@@ -293,8 +293,18 @@ function limitePontosAtividade(atividadeId) {
   return 1850;
 }
 
-function calcularMaxEstrelas(acertos, total) {
+function ehArenaCapitulo_(atividadeId) {
+  return String(atividadeId || '').trim().indexOf('arena-') === 0;
+}
+
+function calcularMaxEstrelas(acertos, total, atividadeId) {
   if (total <= 0) return 0;
+  if (ehArenaCapitulo_(atividadeId)) {
+    const pct = (acertos / total) * 100;
+    if (pct >= 80) return 3;
+    if (pct >= 60) return 2;
+    return 1;
+  }
   if (acertos >= total) return 3;
   if (acertos >= Math.ceil(total * 0.75)) return 2;
   if (acertos >= Math.ceil(total * 0.5)) return 1;
@@ -319,9 +329,10 @@ function sanitizarTimestampSeg_(ts) {
 
 function sanitizarItemProgresso(atividadeId, item) {
   if (!item || typeof item !== 'object') return null;
-  const total = Math.max(1, Math.min(20, Math.round(Number(item.total || 8))));
+  const maxTotal = ehArenaCapitulo_(atividadeId) ? 60 : 20;
+  const total = Math.max(1, Math.min(maxTotal, Math.round(Number(item.total || 8))));
   const melhorAcertos = Math.max(0, Math.min(total, Math.round(Number(item.melhorAcertos || 0))));
-  const maxEst = calcularMaxEstrelas(melhorAcertos, total);
+  const maxEst = calcularMaxEstrelas(melhorAcertos, total, atividadeId);
   const estrelas = Math.max(0, Math.min(maxEst, Math.round(Number(item.estrelas || 0))));
   const melhorPts = Math.max(0, Math.min(limitePontosAtividade(atividadeId), Math.round(Number(item.melhorPts || 0))));
   const out = {
@@ -364,7 +375,7 @@ function mesclarProgresso(antigo, novo) {
     if (!ra && !rn) return;
     const total = Math.max(ra.total, rn.total);
     const melhorAcertos = Math.min(total, Math.max(ra.melhorAcertos, rn.melhorAcertos));
-    const maxEst = calcularMaxEstrelas(melhorAcertos, total);
+    const maxEst = calcularMaxEstrelas(melhorAcertos, total, id);
     const merged = {
       estrelas: Math.min(maxEst, Math.max(ra.estrelas, rn.estrelas)),
       melhorPts: Math.min(limitePontosAtividade(id), Math.max(ra.melhorPts, rn.melhorPts)),
@@ -1111,33 +1122,39 @@ function registrarEasterEgg(corpo) {
   const acertouBonus = Boolean(corpo.acertou_bonus);
   const pontos = Math.max(0, Math.min(200, Math.round(Number(corpo.pontos || 0))));
 
-  const props = PropertiesService.getScriptProperties();
-  const bruto = props.getProperty('EE_CONTADORES');
-  const contadores = bruto ? JSON.parse(bruto) : {};
-  if (!contadores[eggId]) {
-    contadores[eggId] = { descobertas: 0, bonus: 0 };
-  }
-  if (acertouBonus) {
-    contadores[eggId].bonus += 1;
-  } else {
-    contadores[eggId].descobertas += 1;
-  }
-  props.setProperty('EE_CONTADORES', JSON.stringify(contadores));
-
-  // Registra também na aba "EasterEggs" da planilha vinculada
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
   try {
-    const ss = obterPlanilha();
-    if (ss) {
-      let aba = ss.getSheetByName('EasterEggs');
-      if (!aba) {
-        aba = ss.insertSheet('EasterEggs');
-        aba.appendRow(['Data/Hora', 'Egg ID', 'Classe', 'Página', 'Codinome', 'Turma', 'Acertou Bônus', 'Pontos']);
-      }
-      aba.appendRow([new Date(), eggId, classe, pagina, codinome, turma, acertouBonus ? 'Sim' : 'Não', pontos]);
+    const props = PropertiesService.getScriptProperties();
+    const bruto = props.getProperty('EE_CONTADORES');
+    const contadores = bruto ? JSON.parse(bruto) : {};
+    if (!contadores[eggId]) {
+      contadores[eggId] = { descobertas: 0, bonus: 0 };
     }
-  } catch (errSheet) {}
+    if (acertouBonus) {
+      contadores[eggId].bonus += 1;
+    } else {
+      contadores[eggId].descobertas += 1;
+    }
+    props.setProperty('EE_CONTADORES', JSON.stringify(contadores));
 
-  return responderJson({ ok: true, tipo: 'easter_egg', egg_id: eggId, contadores: contadores[eggId] });
+    // Registra também na aba "EasterEggs" da planilha vinculada
+    try {
+      const ss = obterPlanilha();
+      if (ss) {
+        let aba = ss.getSheetByName('EasterEggs');
+        if (!aba) {
+          aba = ss.insertSheet('EasterEggs');
+          aba.appendRow(['Data/Hora', 'Egg ID', 'Classe', 'Página', 'Codinome', 'Turma', 'Acertou Bônus', 'Pontos']);
+        }
+        aba.appendRow([new Date(), eggId, classe, pagina, codinome, turma, acertouBonus ? 'Sim' : 'Não', pontos]);
+      }
+    } catch (errSheet) {}
+
+    return responderJson({ ok: true, tipo: 'easter_egg', egg_id: eggId, contadores: contadores[eggId] });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function validarSenhaPainel_(token) {
@@ -1284,29 +1301,35 @@ function doPost(e) {
 
     const cid = chaveEhValida(chaveRaw) ? gerarHashChave(chaveRaw) : '';
 
-    const props = PropertiesService.getScriptProperties();
-    const chave = 'TOP5_' + atividade;
-    const bruto = props.getProperty(chave);
-    const lista = bruto ? JSON.parse(bruto) : [];
+    const lockRank = LockService.getScriptLock();
+    lockRank.waitLock(10000);
+    try {
+      const props = PropertiesService.getScriptProperties();
+      const chave = 'TOP5_' + atividade;
+      const bruto = props.getProperty(chave);
+      const lista = bruto ? JSON.parse(bruto) : [];
 
-    const entrada = {
-      nome: reg.nome,
-      turma: turma,
-      skin: String(reg.skin || 'astro'),
-      cor: String(reg.cor || '#22d3ee'),
-      pontos: pontos,
-      acertos: acertos,
-      total: total,
-      ts: Date.now()
-    };
-    if (cid) entrada.cid = cid;
-    lista.push(entrada);
+      const entrada = {
+        nome: reg.nome,
+        turma: turma,
+        skin: String(reg.skin || 'astro'),
+        cor: String(reg.cor || '#22d3ee'),
+        pontos: pontos,
+        acertos: acertos,
+        total: total,
+        ts: Date.now()
+      };
+      if (cid) entrada.cid = cid;
+      lista.push(entrada);
 
-    const ranking = ordenarRanking(lista);
-    props.setProperty(chave, JSON.stringify(ranking));
+      const ranking = ordenarRanking(lista);
+      props.setProperty(chave, JSON.stringify(ranking));
 
-    const rankingPub = sanitizarParaPublico(ranking);
-    return responderJson({ ok: true, atividade: atividade, top5: rankingPub.slice(0, 5), geral: rankingPub });
+      const rankingPub = sanitizarParaPublico(ranking);
+      return responderJson({ ok: true, atividade: atividade, top5: rankingPub.slice(0, 5), geral: rankingPub });
+    } finally {
+      lockRank.releaseLock();
+    }
   } catch (err) {
     return responderJson({ ok: false, erro: 'Erro ao registrar pontuação.' });
   }
@@ -1369,9 +1392,14 @@ function buscarDadosPassaporteServidor_(chaveBruta) {
   }
   const ultimaLinha = aba.getLastRow();
   if (ultimaLinha >= 2) {
-    const valores = aba.getRange(2, 1, ultimaLinha - 1, 8).getValues();
+    const numCols = Math.max(8, Math.min(10, aba.getLastColumn()));
+    const valores = aba.getRange(2, 1, ultimaLinha - 1, numCols).getValues();
     for (let i = 0; i < valores.length; i++) {
       if (String(valores[i][0] || '').trim().toUpperCase() === chave) {
+        const statusChave = numCols >= 10 ? String(valores[i][9] || 'ativa').trim().toLowerCase() : 'ativa';
+        if (!ehProf && statusChave === 'bloqueada') {
+          return { ok: false, erro: 'Esta chave foi bloqueada. Procure o Prof. Pedro.' };
+        }
         let dados = {};
         try { dados = JSON.parse(String(valores[i][7] || '{}')); } catch (e) {}
         const idxT = Number.isInteger(Number(dados.t)) ? Number(dados.t) : 0;
@@ -1937,11 +1965,14 @@ function tratarArenaCMAT(acao, params) {
 
             const novoJson = JSON.stringify(pacote);
             if (novoJson.length <= 48000) {
-              abaP.getRange(hit.linha, 8).setValue(novoJson);
+              const estrelasAtualizadas = contarEstrelas(pacote.p);
+              const agoraIso = new Date(agora).toISOString();
+              abaP.getRange(hit.linha, 6, 1, 3).setValues([[estrelasAtualizadas, agoraIso, novoJson]]);
               salvos++;
             }
           }
         });
+        if (salvos > 0) invalidarCacheRankingSeries();
       }
 
       // Registra alertas (< 50% de acerto) para o painel do professor

@@ -21,12 +21,13 @@
     'dos Reais', 'da Potência', 'do Radiano', 'do Infinito', 'de Euclides', 'da Órbita'
   ];
 
-  // Turmas ativas por série (2027). Para 2028, basta restaurar '9º 2' em '9ano' se necessário.
-  var TURMAS_POR_SERIE = {
+  // Turmas ativas por série (2027) — lê fonte única window.CMAT_TURMAS_ATIVAS quando disponível.
+  var TURMAS_POR_SERIE = (window.CMAT_TURMAS_ATIVAS && window.CMAT_TURMAS_ATIVAS.porSerie) || {
     '9ano': ['9º 1'],
     '8ano': ['8º 1', '8º 2'],
     '7ano': ['7º 1', '7º 2']
   };
+  var TODAS_TURMAS_VALIDAS = (window.CMAT_TURMAS_ATIVAS && window.CMAT_TURMAS_ATIVAS.todas) || ['7º 1', '7º 2', '8º 1', '8º 2', '9º 1'];
   var seriePagina = (typeof document !== 'undefined' && document.body && document.body.getAttribute('data-serie')) || '9ano';
   var TURMAS = TURMAS_POR_SERIE[seriePagina] || TURMAS_POR_SERIE['9ano'];
   var TURMA_PADRAO = TURMAS[0];
@@ -152,7 +153,7 @@
     var s = parseInt(p.s, 10);
     base.t = (!isNaN(t) && t >= 0 && t < TITULOS.length) ? t : 0;
     base.s = (!isNaN(s) && s >= 0 && s < SOBRENOMES.length) ? s : 0;
-    base.turma = TURMAS.indexOf(p.turma) !== -1 ? p.turma : TURMA_PADRAO;
+    base.turma = TODAS_TURMAS_VALIDAS.indexOf(p.turma) !== -1 ? p.turma : TURMA_PADRAO;
     base.cor = CORES.some(function (c) { return c.hex === p.cor; }) ? p.cor : '#22d3ee';
     base.progresso = (p.progresso && typeof p.progresso === 'object') ? p.progresso : {};
     delete base.progresso['undefined'];
@@ -579,6 +580,32 @@
         if (d.e[k] && typeof d.e[k] === 'object') {
           if (!aproveitarLocal || !window.localStorage.getItem(k)) {
             try { window.localStorage.setItem(k, JSON.stringify(d.e[k])); } catch (err) {}
+          } else {
+            try {
+              var localExtra = JSON.parse(window.localStorage.getItem(k) || 'null');
+              var cloudExtra = d.e[k];
+              if (Array.isArray(localExtra) && Array.isArray(cloudExtra)) {
+                var vistos = {};
+                var uniao = [];
+                localExtra.concat(cloudExtra).forEach(function (it) {
+                  var sig = (it && it.chave) ? ('c|' + it.chave) : JSON.stringify(it);
+                  if (!vistos[sig]) { vistos[sig] = true; uniao.push(it); }
+                });
+                window.localStorage.setItem(k, JSON.stringify(uniao.slice(0, 40)));
+              } else if (localExtra && typeof localExtra === 'object' && !Array.isArray(cloudExtra)) {
+                var mesclado = Object.assign({}, cloudExtra, localExtra);
+                if (cloudExtra.descobertos && localExtra.descobertos) {
+                  mesclado.descobertos = Object.assign({}, cloudExtra.descobertos, localExtra.descobertos);
+                }
+                if (cloudExtra.treinos && localExtra.treinos) {
+                  mesclado.treinos = Object.assign({}, cloudExtra.treinos, localExtra.treinos);
+                }
+                if (cloudExtra.registros && localExtra.registros) {
+                  mesclado.registros = Object.assign({}, cloudExtra.registros, localExtra.registros);
+                }
+                window.localStorage.setItem(k, JSON.stringify(mesclado));
+              }
+            } catch (err) {}
           }
         }
       });
@@ -723,7 +750,8 @@
       return { estrelas: 0, desbloqueios: [], top5: [], perfil: carregarPerfil() };
     }
     var perfil = carregarPerfil();
-    var total = Math.max(1, Math.min(20, Math.round(Number(dados.total || 8))));
+    var maxTotalPermitido = String(atividadeId).indexOf('arena-') === 0 ? 60 : 20;
+    var total = Math.max(1, Math.min(maxTotalPermitido, Math.round(Number(dados.total || 8))));
     var acertos = Math.max(0, Math.min(total, Math.round(Number(dados.acertos || 0))));
     var pontos = Math.max(0, Math.min(limitePontosAtividade(atividadeId), Math.round(Number(dados.pontos || 0))));
 
@@ -1014,8 +1042,8 @@
           '<span class="top5-pos">' + posTxt + '</span>' +
           '<span class="btn-perfil-avatar" style="width:22px; height:22px;">' + svgAvatar(item.skin, item.cor, 20) + '</span>' +
           '<div style="min-width:0;">' +
-            '<div class="top5-nome">' + item.nome + tagEu + '</div>' +
-            '<div class="top5-turma">' + item.turma + ' • ' + item.acertos + '/' + item.total + ' acertos' + estItem + dataTxt + '</div>' +
+            '<div class="top5-nome">' + escHtmlPerfil(item.nome) + tagEu + '</div>' +
+            '<div class="top5-turma">' + escHtmlPerfil(item.turma) + ' • ' + item.acertos + '/' + item.total + ' acertos' + estItem + dataTxt + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="top5-pts">' + item.pontos + ' pts</div>' +
@@ -1060,7 +1088,7 @@
     el.innerHTML =
       '<div class="top5-card' + (escuro ? ' escuro' : '') + '">' +
         '<div class="top5-header">' +
-          '<span class="top5-titulo">🏆 TOP 5 — ' + (opts.titulo || 'Ranking') + '</span>' +
+          '<span class="top5-titulo">🏆 TOP 5 — ' + escHtmlPerfil(opts.titulo || 'Ranking') + '</span>' +
           '<span style="font-size:0.72rem; opacity:0.75;">' + totalEstrelas(perfil) + ' ★ no perfil</span>' +
         '</div>' +
         '<div class="top5-tabs" role="tablist" aria-label="Modo de visualização do ranking">' +
@@ -1296,7 +1324,15 @@
 
     if (selT) selT.value = String(p.t);
     if (selS) selS.value = String(p.s);
-    if (selU) selU.value = p.turma;
+    if (selU) {
+      if (p.turma && !Array.prototype.some.call(selU.options, function (o) { return o.value === p.turma; })) {
+        var optExtra = document.createElement('option');
+        optExtra.value = p.turma;
+        optExtra.textContent = p.turma;
+        selU.appendChild(optExtra);
+      }
+      selU.value = p.turma;
+    }
     var campoChave = document.getElementById('cmat-chave-unica-input');
     var boxAtiva = document.getElementById('cmat-chave-vinculada-box');
     var boxTreino = document.getElementById('cmat-chave-treino-box');
@@ -1436,7 +1472,7 @@
       } else {
         chaves.forEach(function (k) {
           var item = p.progresso[k] || {};
-          var label = k.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          var label = escHtmlPerfil(k.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }));
           htmlAtiv +=
             '<div class="perfil-ativ-item">' +
               '<div><strong>' + label + '</strong><div style="font-size:0.74rem; color:var(--text-sec);">Melhor marca: ' + (item.melhorAcertos || 0) + '/' + (item.total || 8) + ' acertos • ' + (item.melhorPts || 0) + ' pts</div></div>' +

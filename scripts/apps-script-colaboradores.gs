@@ -329,6 +329,8 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
   try {
     var corpo = (e && e.postData && e.postData.contents) ? JSON.parse(e.postData.contents) : {};
     var acao = String(corpo.acao || 'enviar').trim();
@@ -406,5 +408,7 @@ function doPost(e) {
     });
   } catch (err) {
     return responderJson_({ ok: false, erro: 'Erro ao registrar relato.' });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
   }
 }

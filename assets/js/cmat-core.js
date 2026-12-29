@@ -9,7 +9,6 @@
   var timerAviso = null;
   var passoAtual = 0;
 
-  var URL_KAHOOT_B64 = ''; // Legado removido — substituído pela Arena CMAT nativa
   var SENHA_PROF_B64 = 'Y21hdA==';                 // cmat
   var URL_CONFIG_ORDEM = 'https://script.google.com/macros/s/AKfycbwkgXE0Lu3_aCRxc7FkpYK4uhUHhMoL6ajIne5OPW-vanrlTZ6RJW1MXkX-fRB2g4SGRg/exec';
   var CHAVE_CACHE_ORDEM = 'cmat_livro_inicial_v1';
@@ -1877,7 +1876,7 @@
   }
 
   /* =======================================================================
-     MODAIS (INFORMATIVO E ACESSO RESTRITO AO PROFESSOR NO KAHOOT!)
+     MODAIS (INFORMATIVO) — antigo modal Kahoot! substituído pela Arena CMAT
      ======================================================================= */
   function abrirModalInfo(kicker, titulo, htmlCorpo) {
     var k = byId('modal-info-kicker');
@@ -1895,72 +1894,12 @@
     if (f) f.classList.remove('aberto');
   }
 
-  function abrirModalSenha() {
-    var campo = byId('campo-senha-kahoot');
-    var erro = byId('erro-senha');
-    var sucesso = byId('sucesso-senha');
-    var fundo = byId('modal-senha-fundo');
-    if (campo) campo.value = '';
-    if (erro) erro.style.display = 'none';
-    if (sucesso) sucesso.style.display = 'none';
-    if (fundo) fundo.classList.add('aberto');
-    if (campo) setTimeout(function () { campo.focus(); }, 60);
-  }
-
-  function fecharModalSenha() {
-    var campo = byId('campo-senha-kahoot');
-    var fundo = byId('modal-senha-fundo');
-    if (campo) campo.value = '';
-    if (fundo) fundo.classList.remove('aberto');
-  }
-
-  function validarSenhaKahoot(ev) {
-    ev.preventDefault();
-    var campo = byId('campo-senha-kahoot');
-    var erro = byId('erro-senha');
-    var sucesso = byId('sucesso-senha');
-    var link = byId('link-contingencia-kahoot');
-    if (!campo) return;
-
-    var digitada = campo.value.trim();
-    campo.value = '';
-
-    var senhaEsperada = '';
-    var urlDestino = '';
-    try {
-      senhaEsperada = atob(SENHA_PROF_B64);
-      urlDestino = URL_KAHOOT_B64 ? atob(URL_KAHOOT_B64) : '';
-    } catch (e) {
-      senhaEsperada = 'cmat';
-      urlDestino = '';
-    }
-
-    if (link) {
-      var urlData = (link.getAttribute('data-url') || '').trim();
-      var hrefCustom = (link.getAttribute('href') || '').trim();
-      if (urlData.indexOf('http') === 0) {
-        urlDestino = urlData;
-      } else if (hrefCustom.indexOf('http') === 0) {
-        urlDestino = hrefCustom;
-      }
-    }
-
-    if (digitada === senhaEsperada) {
-      if (erro) erro.style.display = 'none';
-      if (link) link.setAttribute('href', urlDestino);
-      if (sucesso) sucesso.style.display = 'block';
-      try {
-        window.open(urlDestino, '_blank', 'noopener,noreferrer');
-      } catch (e) {}
-    } else {
-      if (sucesso) sucesso.style.display = 'none';
-      if (erro) erro.style.display = 'block';
-      campo.focus();
-    }
-  }
+  // Stubs de compatibilidade (Arena CMAT agora gerencia senha e sala ao vivo)
+  function abrirModalSenha() {}
+  function fecharModalSenha() {}
 
   /* =======================================================================
-     EVENTOS DE TAREFA E REVISÃO (KAHOOT!, ESTUDO GUIADO, ROTEIROS)
+     EVENTOS DE TAREFA E REVISÃO (ESTUDO GUIADO, ROTEIROS)
      ======================================================================= */
   function iniciarEventosComuns() {
     var btnTar = byId('btn-registrar-tarefa');
@@ -1968,11 +1907,6 @@
       btnTar.addEventListener('click', function () {
         mostrarAviso('Na versão publicada, este botão abre a atividade exata no Google Sala de Aula.');
       });
-    }
-
-    var btnK = byId('btn-kahoot-sala');
-    if (btnK) {
-      btnK.addEventListener('click', abrirModalSenha);
     }
 
     var btnEG = byId('btn-estudo-guiado');
@@ -2904,15 +2838,6 @@
     if (btnFecharInd) btnFecharInd.addEventListener('click', fecharGaveta);
     if (gavetaFundo) gavetaFundo.addEventListener('click', fecharGaveta);
     if (btnProj) btnProj.addEventListener('click', alternarModoProjetor);
-
-    var mSenhaFundo = byId('modal-senha-fundo');
-    var mSenhaCaixa = byId('modal-senha-caixa');
-    var formSenha = byId('form-senha-kahoot');
-    var btnCancSenha = byId('btn-cancelar-senha');
-    if (mSenhaFundo) mSenhaFundo.addEventListener('click', fecharModalSenha);
-    if (mSenhaCaixa) mSenhaCaixa.addEventListener('click', function (e) { e.stopPropagation(); });
-    if (formSenha) formSenha.addEventListener('submit', validarSenhaKahoot);
-    if (btnCancSenha) btnCancSenha.addEventListener('click', fecharModalSenha);
 
     var mInfoFundo = byId('modal-info-fundo');
     var mInfoCaixa = byId('modal-info-caixa');

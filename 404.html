@@ -5,42 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1d4ed8" />
   <title>Página não encontrada — CMAT</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="icon" type="image/png" href="./favicon.png" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="stylesheet" href="./assets/css/cmat.css" />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --sec: #475569; --border: #cbd5e1; --blue: #1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar-404 { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 0.7rem; }
+    .brand-404 { font-weight: 900; letter-spacing: 0.04em; color: var(--text); text-decoration: none; font-size: 1.05rem; }
+    .sep-404 { color: #cbd5e1; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .card-404 { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
+    .kicker-404 { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
+    h1 { font-size: 1.5rem; margin: 0.4rem 0 0.6rem; line-height: 1.2; }
+    p { color: var(--sec); margin: 0 0 1.35rem; line-height: 1.5; font-size: 0.95rem; }
+    .btns-404 { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+    .btn-404 { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1.05rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: #fff; }
+    .btn-404.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    footer { text-align: center; padding: 1.25rem; font-size: 0.8rem; color: var(--sec); }
+  </style>
+  <link id="lk-icon-svg" rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link id="lk-icon-png" rel="icon" type="image/png" href="./favicon.png?v=2" />
+  <link id="lk-icon-apple" rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+  <link id="lk-css" rel="stylesheet" href="./assets/css/cmat.css" />
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar topbar-404">
     <div class="topbar-left">
-      <div class="brand-group">
-        <a href="./index.html" class="brand-link" title="Início — CMAT">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19L12 5l8 14H4z"></path>
-              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
-            </svg>
-          </span>
+      <div class="brand-group" style="display:flex;align-items:center;gap:0.65rem;">
+        <a id="lk-home-top" href="./index.html" class="brand-link brand-404" title="Início — CMAT">
           <span class="brand-code">CMAT</span>
         </a>
-        <span class="trilha-sep" aria-hidden="true">|</span>
+        <span class="trilha-sep sep-404" aria-hidden="true">|</span>
         <span class="trilha"><strong>Página não encontrada</strong></span>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="container" style="max-width:640px; padding-top:3rem; padding-bottom:3rem;">
-      <section class="card" style="text-align:center; padding:2rem 1.5rem;">
-        <span class="kicker">Erro 404</span>
-        <h1 class="tela-titulo" style="font-size:1.55rem; margin:0.35rem 0 0.6rem;">Esse endereço não existe na CMAT</h1>
-        <p class="text-sec" style="margin:0 0 1.35rem;">
+    <div class="container" style="max-width:640px;">
+      <section class="card card-404">
+        <span class="kicker kicker-404">Erro 404</span>
+        <h1 class="tela-titulo">Esse endereço não existe na CMAT</h1>
+        <p class="text-sec">
           O link pode ter sido digitado incorretamente ou movido. Escolha abaixo a página inicial da sua série.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center;">
-          <a href="./7ano/index.html" class="btn btn-outline">7º Ano</a>
-          <a href="./8ano/index.html" class="btn btn-outline">8º Ano</a>
-          <a href="./index.html" class="btn btn-blue">9º Ano (Início)</a>
+        <div class="btns-404">
+          <a id="lk-7ano" href="./7ano/index.html" class="btn btn-outline btn-404">7º Ano</a>
+          <a id="lk-8ano" href="./8ano/index.html" class="btn btn-outline btn-404">8º Ano</a>
+          <a id="lk-9ano" href="./index.html" class="btn btn-blue btn-404 primary">9º Ano (Início)</a>
         </div>
       </section>
     </div>
@@ -49,5 +60,28 @@
   <footer>
     CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
   </footer>
+
+  <script>
+    (function () {
+      var proto = window.location ? window.location.protocol : '';
+      if (proto !== 'http:' && proto !== 'https:') return;
+      var path = (window.location && window.location.pathname) || '/';
+      var base = /^\/cmat(\/|$)/i.test(path) ? '/cmat/' : '/';
+      var mapa = {
+        'lk-icon-svg': 'favicon.svg?v=2',
+        'lk-icon-png': 'favicon.png?v=2',
+        'lk-icon-apple': 'apple-touch-icon.png?v=2',
+        'lk-css': 'assets/css/cmat.css',
+        'lk-home-top': 'index.html',
+        'lk-7ano': '7ano/index.html',
+        'lk-8ano': '8ano/index.html',
+        'lk-9ano': 'index.html'
+      };
+      Object.keys(mapa).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('href', base + mapa[id]);
+      });
+    })();
+  </script>
 </body>
 </html>

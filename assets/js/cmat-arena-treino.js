@@ -744,7 +744,7 @@
       var url = endpointRanking();
       if (!url) {
         var cLocal = lerCacheK1(chaveCap);
-        if (cLocal && window.CMAT && window.CMAT.verificarSenhaProfessor && window.CMAT.verificarSenhaProfessor(senha)) {
+        if (cLocal && window.CMAT && window.CMAT.validarSenhaProfessor && window.CMAT.validarSenhaProfessor(senha)) {
           abrirSalaComK1(cLocal);
           return;
         }
@@ -778,7 +778,7 @@
         abrirSalaComK1(d);
       }).catch(function () {
         var cOffline = lerCacheK1(chaveCap);
-        if (cOffline && window.CMAT && window.CMAT.verificarSenhaProfessor && window.CMAT.verificarSenhaProfessor(senha)) {
+        if (cOffline && window.CMAT && window.CMAT.validarSenhaProfessor && window.CMAT.validarSenhaProfessor(senha)) {
           abrirSalaComK1(cOffline);
           return;
         }

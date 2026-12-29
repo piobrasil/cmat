@@ -379,46 +379,10 @@ def html_chrome_topo(base: str, trilha_html: str, gaveta_titulo: str, gaveta_sub
 
 def html_chrome_base(incluir_modal_senha: bool = False, url_k1: str = "#") -> str:
     modal_senha = ""
+    # Legado: modais escuros do antigo Kahoot! foram substituídos pela Arena CMAT nativa
+    # (cmat-arena.js + cmat-arena-treino.js). Mantido apenas o parâmetro para compatibilidade.
     if incluir_modal_senha:
-        k1_esc = html.escape(url_k1, quote=True)
-        modal_senha = f"""  <!-- ==================== MODAL ESCURO: ACESSO RESTRITO AO PROFESSOR ==================== -->
-  <div id="modal-senha-fundo" class="modal-fundo">
-    <div id="modal-senha-caixa" class="modal-caixa escuro" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-senha">
-      <span class="fase-tag ouro">Acesso Restrito ao Professor</span>
-      <h3 id="titulo-modal-senha" class="card-title" style="font-size: 1.15rem; margin-top: 0.25rem;">Fase 1 — Em Sala (10 questões)</h3>
-      <p class="text-sec" style="font-size: 0.88rem; margin-bottom: 0.95rem;">
-        Espaço reservado ao professor para iniciar o jogo na projeção. Os alunos entram na atividade em sala utilizando o <strong>PIN</strong> projetado.
-      </p>
-
-      <form id="form-senha-kahoot">
-        <label for="campo-senha-kahoot" style="font-size: 0.82rem; font-weight: 700; color: #e2e8f0;">Senha do professor:</label>
-        <input id="campo-senha-kahoot" type="password" class="input-senha" placeholder="Digite a senha reservada..." autocomplete="off" />
-
-        <div id="erro-senha" class="msg-erro">
-          Senha incorreta. Este acesso é exclusivo do professor para iniciar o jogo em sala.
-        </div>
-
-        <div id="sucesso-senha" class="msg-sucesso">
-          <strong>Acesso liberado!</strong> Redirecionando para o Kahoot! em nova aba.<br />
-          <span style="font-size: 0.78rem; color: #a7f3d0;">Se o navegador bloquear a abertura automática, utilize o botão abaixo:</span><br />
-          <a id="link-contingencia-kahoot" data-url="{k1_esc}" href="{k1_esc}" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">
-            Abrir Jogo no Kahoot! ↗
-          </a>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem; margin-top: 1.15rem;">
-          <button id="btn-cancelar-senha" type="button" class="btn btn-outline" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Cancelar</button>
-          <button type="submit" class="btn-arena ouro" style="width:auto; padding:0.65rem 1.15rem;">Validar e Abrir Jogo</button>
-        </div>
-      </form>
-
-      <div class="dica-proto">
-        Ambiente de validação: utilize a senha <strong style="color:#f8fafc;">cmat</strong> para testar o desbloqueio.
-      </div>
-    </div>
-  </div>
-
-"""
+        modal_senha = ""
 
     return f"""{modal_senha}  <!-- ==================== MODAL INFORMATIVO ==================== -->
   <div id="modal-info-fundo" class="modal-fundo">
@@ -679,7 +643,7 @@ def gerar_html_revisao(livro, cap) -> str:
                 <h3 class="fase-titulo">Em Sala (10 questões)</h3>
                 <p class="fase-desc">Fechamento do capítulo. Acesso exclusivo do professor para iniciar na projeção.</p>
               </div>
-              <button id="btn-kahoot-sala" type="button" class="btn-arena ouro">Iniciar Jogo em Sala (Acesso do Professor)</button>
+              <div data-arena-cap-slot="9ano-l01-cap-01" data-arena-layout="limpo"></div>
             </div>
 
             <div class="fase-card ciano">

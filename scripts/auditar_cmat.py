@@ -84,23 +84,49 @@ def checar_htmls(erros: list[str], avisos: list[str]) -> int:
 def checar_paridade_dados(erros: list[str]) -> int:
     dados_dir = ROOT / "dados"
     pares = 0
-    for jf in sorted(dados_dir.glob("*.json")):
+    for jf in sorted(list(dados_dir.glob("*.json")) + list((dados_dir / "arena").glob("*.json"))):
         if jf.name.startswith("curriculo-"):
             continue
         jsf = jf.with_suffix(".js")
         if not jsf.exists():
-            erros.append(f"[DADOS] Falta espelho .js para dados/{jf.name}")
+            erros.append(f"[DADOS] Falta espelho .js para {jf.relative_to(ROOT)}")
             continue
         try:
             json.loads(jf.read_text(encoding="utf-8"))
         except Exception as exc:
-            erros.append(f"[DADOS] JSON inválido em dados/{jf.name}: {exc}")
+            erros.append(f"[DADOS] JSON inválido em {jf.relative_to(ROOT)}: {exc}")
             continue
         js_txt = jsf.read_text(encoding="utf-8", errors="ignore").strip()
         if len(js_txt) < 10 or "=" not in js_txt:
-            erros.append(f"[DADOS] Espelho JS suspeito/vazio em dados/{jsf.name}")
+            erros.append(f"[DADOS] Espelho JS suspeito/vazio em {jsf.relative_to(ROOT)}")
         pares += 1
     return pares
+
+
+def checar_chamadas_api(erros: list[str]) -> None:
+    core_path = ROOT / "assets" / "js" / "cmat-core.js"
+    perfil_path = ROOT / "assets" / "js" / "cmat-perfil.js"
+    if not core_path.exists() or not perfil_path.exists():
+        return
+    core_txt = core_path.read_text(encoding="utf-8", errors="ignore")
+    perfil_txt = perfil_path.read_text(encoding="utf-8", errors="ignore")
+    mc = re.search(r"window\.CMAT\s*=\s*\{(.*?)\};", core_txt, re.S)
+    mp = re.search(r"window\.CMAT_PERFIL\s*=\s*\{(.*?)\};", perfil_txt, re.S)
+    cmat_exp = set(re.findall(r"^\s*([a-zA-Z0-9_]+)\s*:", mc.group(1), re.M)) if mc else set()
+    perf_exp = set(re.findall(r"^\s*([a-zA-Z0-9_]+)\s*:", mp.group(1), re.M)) if mp else set()
+    for p in sorted(ROOT.rglob("*")):
+        if ".git" in p.parts or not p.is_file() or p.suffix not in (".js", ".html"):
+            continue
+        if p.name in ("cmat-core.js", "cmat-perfil.js"):
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        rel = p.relative_to(ROOT)
+        for m in re.finditer(r"window\.CMAT\.([a-zA-Z0-9_]+)", txt):
+            if m.group(1) not in cmat_exp:
+                erros.append(f"[API] Chamada inexistente window.CMAT.{m.group(1)} em {rel}")
+        for m in re.finditer(r"window\.CMAT_PERFIL\.([a-zA-Z0-9_]+)", txt):
+            if m.group(1) not in perf_exp:
+                erros.append(f"[API] Chamada inexistente window.CMAT_PERFIL.{m.group(1)} em {rel}")
 
 
 def contar_questoes_nivel(txt: str, chave: str) -> int:
@@ -191,6 +217,7 @@ def main() -> int:
     n_labs = checar_bancos_labs(erros, avisos)
     n_imgs = checar_imagens_js(erros, avisos)
     n_prov = checar_arena_provisorias(avisos)
+    checar_chamadas_api(erros)
 
     print(f"CMAT Audit • HTMLs: {n_html} | Pares dados (.json/.js): {n_pares} | Labs 7º/8º: {n_labs} | Imgs em JS: {n_imgs} | Arena provisórias: {n_prov}")
     if avisos:

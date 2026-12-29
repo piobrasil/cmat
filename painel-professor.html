@@ -364,7 +364,7 @@
       'use strict';
       var ENDPOINT = window.CMAT_RANKING_ENDPOINT || '';
       var ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      var TURMAS_VALIDAS = ['7º 1', '7º 2', '8º 1', '8º 2', '9º 1'];
+      var TURMAS_VALIDAS = (window.CMAT_TURMAS_ATIVAS && window.CMAT_TURMAS_ATIVAS.todas) || ['7º 1', '7º 2', '8º 1', '8º 2', '9º 1'];
       var dadosAtuais = null;
       var senhaAtual = '';
       var mapaDePara = {}; // { CHAVE: { nome, turma, obs } }
@@ -525,6 +525,8 @@
           el('btn-ficha-copiar').textContent = '✓ Copiada!';
         });
         el('btn-ficha-status').addEventListener('click', function () {
+          var btnSt = el('btn-ficha-status');
+          btnSt.disabled = true;
           fetch(ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -534,8 +536,14 @@
               a.status = proxStatus;
               abrirFichaAluno(a.chave);
               render();
+            } else {
+              btnSt.disabled = false;
+              alert((res && res.erro) || 'Não foi possível alterar o status da chave.');
             }
-          }).catch(function () {});
+          }).catch(function () {
+            btnSt.disabled = false;
+            alert('Erro de conexão ao alterar o status da chave.');
+          });
         });
       }
 
@@ -691,11 +699,37 @@
         if (typeof renderCruzamentoForms === 'function' && dadosForms) renderCruzamentoForms();
       }
 
+      function splitCsvLinha(linha, sep) {
+        var out = [];
+        var cur = '';
+        var emAspas = false;
+        for (var i = 0; i < linha.length; i++) {
+          var ch = linha.charAt(i);
+          if (ch === '"') {
+            if (emAspas && linha.charAt(i + 1) === '"') { cur += '"'; i++; }
+            else { emAspas = !emAspas; }
+          } else if (ch === sep && !emAspas) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function csvCell(val) {
+        var s = String(val == null ? '' : val);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
       function parseCsvDePara(texto) {
         var linhas = String(texto || '').replace(/\r/g, '').split('\n').filter(function (l) { return l.trim(); });
         if (!linhas.length) return [];
         var sep = linhas[0].indexOf(';') !== -1 ? ';' : ',';
-        var cab = linhas[0].split(sep).map(function (c) { return c.trim().toLowerCase(); });
+        var cab = splitCsvLinha(linhas[0], sep).map(function (c) { return c.toLowerCase(); });
         var idxCh = cab.findIndex(function (c) { return c.indexOf('chave') !== -1 || c.indexOf('passaporte') !== -1; });
         var idxNm = cab.findIndex(function (c) { return c.indexOf('nome') !== -1 || c.indexOf('aluno') !== -1; });
         var idxTu = cab.findIndex(function (c) { return c.indexOf('turma') !== -1; });
@@ -705,7 +739,7 @@
         if (idxTu === -1) idxTu = 2;
         var out = [];
         for (var i = start; i < linhas.length; i++) {
-          var cols = linhas[i].split(sep).map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
+          var cols = splitCsvLinha(linhas[i], sep);
           if (cols[idxCh] && cols[idxNm]) {
             out.push({ chave: cols[idxCh], nome: cols[idxNm], turma: cols[idxTu] || '' });
           }
@@ -831,9 +865,9 @@
         var alunos = (dadosAtuais.alunos || []).filter(function (a) { return turmaSel === 'TODAS' || a.turma === turmaSel; });
         var linhas = ['Nome_Real_Local;Codinome;Chave;Turma;Status;Media_1a_Tent;Media_Ultima;Estrelas;Perfeitos_8_8;Atividades;Ultimo_Acesso'];
         alunos.forEach(function (a) {
-          linhas.push([nomeRealDe(a.chave), a.nome, a.chave, a.turma, a.status, a.mediaPrimPct == null ? '' : a.mediaPrimPct, a.mediaUltPct == null ? '' : a.mediaUltPct, a.estrelas, a.perfeitos, a.atividades, a.atualizadoEm].join(';'));
+          linhas.push([nomeRealDe(a.chave), a.nome, a.chave, a.turma, a.status, a.mediaPrimPct == null ? '' : a.mediaPrimPct, a.mediaUltPct == null ? '' : a.mediaUltPct, a.estrelas, a.perfeitos, a.atividades, a.atualizadoEm].map(csvCell).join(';'));
         });
-        baixarCsv('cmat-central-' + turmaSel.replace(/\s+/g, '') + '.csv', linhas.join('\n'));
+        baixarCsv('cmat-central-' + turmaSel.replace(/\s+/g, '') + '.csv', '\uFEFF' + linhas.join('\n'));
       });
       el('busca-aluno-input').addEventListener('input', renderBusca);
       el('busca-aluno-limpar').addEventListener('click', function () { el('busca-aluno-input').value = ''; el('ficha-aluno').style.display = 'none'; renderBusca(); });
@@ -861,8 +895,8 @@
       });
       el('btn-gerar-lote').addEventListener('click', gerarLote);
       el('btn-baixar-depara').addEventListener('click', function () {
-        var linhas = ['Chave;Nome;Turma;Status;Observacoes'].concat(loteGerado.map(function (it) { return [it.chave, it.nome, it.turma, 'emitida', ''].join(';'); }));
-        baixarCsv('cmat-2027-depara-PRIVADO.csv', linhas.join('\n'));
+        var linhas = ['Chave;Nome;Turma;Status;Observacoes'].concat(loteGerado.map(function (it) { return [it.chave, it.nome, it.turma, 'emitida', ''].map(csvCell).join(';'); }));
+        baixarCsv('cmat-2027-depara-PRIVADO.csv', '\uFEFF' + linhas.join('\n'));
       });
       el('btn-enviar-lote-nuvem').addEventListener('click', function () {
         if (!loteGerado.length || !senhaAtual) return;
@@ -898,7 +932,7 @@
         var linhas = String(texto || '').replace(/\r/g, '').split('\n').filter(function (l) { return l.trim(); });
         if (linhas.length < 2) return null;
         var sep = linhas[0].indexOf(';') !== -1 ? ';' : ',';
-        var cab = linhas[0].split(sep).map(function (c) { return normNome(c.replace(/^"|"$/g, '')); });
+        var cab = splitCsvLinha(linhas[0], sep).map(function (c) { return normNome(c); });
         var iNome = cab.findIndex(function (c) { return c.indexOf('nome') !== -1 || c.indexOf('aluno') !== -1; });
         var iTurma = cab.findIndex(function (c) { return c.indexOf('turma') !== -1; });
         var iEnt = cab.findIndex(function (c) { return c.indexOf('entreg') !== -1; });
@@ -908,7 +942,7 @@
         var totalPadrao = Math.max(1, parseInt((el('forms-total-input') && el('forms-total-input').value) || '1', 10) || 1);
         var mapa = {};
         for (var i = 1; i < linhas.length; i++) {
-          var cols = linhas[i].split(sep).map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
+          var cols = splitCsvLinha(linhas[i], sep);
           var nome = cols[iNome] || '';
           if (!nome) continue;
           var key = normNome(nome);

@@ -26,7 +26,7 @@ var NOME_ABA = 'Respostas ao formulário 1';
 // Padrão observado no Formulário real dos Módulos 22 e 23:
 var COL_CARIMBO_PADRAO = 0;           // Coluna A: Carimbo de data/hora
 var COL_ALUNO_PADRAO = 1;             // Coluna B: Nome completo
-var COL_TURMA_PADRAO = 2;             // Coluna C: Turma (ex.: "9º1", "9º2")
+var COL_TURMA_PADRAO = 2;             // Coluna C: Turma (ex.: "9º 1", "8º 1", "7º 1")
 var COL_PRIMEIRA_QUESTAO_PADRAO = 3;  // Coluna D em diante: questões do Forms
 
 // Configurado exatamente conforme o Formulário Google real:

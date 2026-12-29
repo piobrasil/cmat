@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v13';
+var CACHE_NOME = 'cmat-pwa-v15';
 var PRECACHE = [
   './',
   './index.html',
@@ -92,7 +92,7 @@ self.addEventListener('fetch', function (event) {
   // Imagens locais: cache-first (pesam mais e raramente mudam)
   if (!ehHtml && ehImagem(url.pathname)) {
     event.respondWith(
-      caches.match(req).then(function (cached) {
+      caches.match(req, { ignoreSearch: true }).then(function (cached) {
         if (cached) return cached;
         return fetch(req).then(function (resp) {
           if (resp && resp.ok) {
@@ -115,7 +115,7 @@ self.addEventListener('fetch', function (event) {
       }
       return resp;
     }).catch(function () {
-      return caches.match(req).then(function (cached) {
+      return caches.match(req, { ignoreSearch: true }).then(function (cached) {
         if (cached) return cached;
         if (ehHtml) return caches.match('./index.html');
         return undefined;

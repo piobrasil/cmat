@@ -151,7 +151,7 @@
           <thead><tr><th>Recurso</th><th>Chave / Senha</th><th>Para que serve</th><th>Nível de proteção</th></tr></thead>
           <tbody>
             <tr><td><strong>Menu lateral — Central do Professor</strong></td><td>Senha local (padrão offline)</td><td>Esconder atalhos docentes e <em>Reorganizar ordem dos livros</em> dos cliques casuais</td><td>Cortina visual (sessionStorage; fecha ao sair da aba)</td></tr>
-            <tr><td><strong>Passaporte de Teste do Professor</strong></td><td><code>CMAT-PROF-1987</code></td><td>Demonstrar desafios no projetor e testar tudo salvando na nuvem <strong>fora do ranking e KPIs</strong></td><td>Validada somente no servidor (invisível no JS do aluno)</td></tr>
+            <tr><td><strong>Passaporte de Teste do Professor</strong></td><td><code>CMAT-PROF-1987</code></td><td>Demonstrar desafios no projetor e testar tudo salvando na nuvem <strong>fora do ranking e KPIs</strong></td><td>Validada no servidor (em 2027, recomenda-se trocar por chave própria em <code>CHAVES_PROFESSOR</code>)</td></tr>
             <tr><td><strong>Painel do Professor (<code>painel-professor.html</code>)</strong></td><td><code>SENHA_PAINEL</code> forte</td><td>Ler engajamento, ficha individual, emitir lotes de chaves e bloquear/reativar</td><td>Servidor (Propriedades do Script no Apps Script)</td></tr>
             <tr><td><strong>De-Para Privado (<code>Chave ↔ Nome</code>)</strong></td><td>Login da sua conta Google</td><td>Exibir nomes reais ao lado dos codinomes na sua tela</td><td>OAuth Google (<em>Somente eu</em>) ou CSV local em memória</td></tr>
           </tbody>
@@ -268,6 +268,7 @@
             <li><strong>Turma &amp; Semáforo:</strong> KPIs, 3 baldes acionáveis, atividades <em>por turma</em> e tabela clicável.</li>
             <li><strong>Buscar Aluno / Passaporte:</strong> busca por nome real, codinome, chave ou turma + ficha N1/N2/N3 + bloqueio.</li>
             <li><strong>Passaportes &amp; Impressão:</strong> gerador de chaves em lote, CSV privado, envio só de chaves e cartões A4.</li>
+            <li><strong>Forms × CMAT:</strong> cruzamento local do Diário de Tarefas (CSV do Forms) com as 1ª tentativas da CMAT.</li>
             <li><strong>Pitches &amp; Recursos:</strong> todos os pitches, capas 7º/8º/9º, Arena e este Guia.</li>
           </ul>
         </div>

@@ -20,11 +20,11 @@
     'Laboratório',
     'Tarefa',
     'Jogo',
-    'Kahoot',
+    'Arena CMAT',
     'Caderno de Estudos'
   ];
 
-  var TURMAS_POR_SERIE = {
+  var TURMAS_POR_SERIE = (window.CMAT_TURMAS_ATIVAS && window.CMAT_TURMAS_ATIVAS.porSerie) || {
     '9ano': ['9º 1'], // 2028: reativar '9º 2' se necessário -> ['9º 1', '9º 2']
     '8ano': ['8º 1', '8º 2'],
     '7ano': ['7º 1', '7º 2'],

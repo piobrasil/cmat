@@ -1,7 +1,7 @@
 /* =========================================================================
    CMAT — Gerador de QR Code 100% Nativo (JS Puro • Zero Dependências)
    Padrão ISO/IEC 18004 • Modo Byte UTF-8 • ECC Nível L • Versões 1 a 10
-   Prof. Dr. Pedro Ivo Brasil
+   Prof. Pedro Ivo Brasil
    ========================================================================= */
 (function () {
   'use strict';
@@ -329,6 +329,28 @@
           score += 3;
         }
       }
+    }
+    // Regra 3: padrões semelhantes ao finder (1:1:3:1:1 com 4 módulos claros antes ou depois)
+    function contarPadraoFinder(arr) {
+      var hits = 0;
+      for (var i = 0; i <= arr.length - 11; i++) {
+        var a =
+          arr[i] === 1 && arr[i + 1] === 0 && arr[i + 2] === 1 && arr[i + 3] === 1 && arr[i + 4] === 1 &&
+          arr[i + 5] === 0 && arr[i + 6] === 1 &&
+          arr[i + 7] === 0 && arr[i + 8] === 0 && arr[i + 9] === 0 && arr[i + 10] === 0;
+        var b =
+          arr[i] === 0 && arr[i + 1] === 0 && arr[i + 2] === 0 && arr[i + 3] === 0 &&
+          arr[i + 4] === 1 && arr[i + 5] === 0 && arr[i + 6] === 1 && arr[i + 7] === 1 && arr[i + 8] === 1 &&
+          arr[i + 9] === 0 && arr[i + 10] === 1;
+        if (a || b) hits++;
+      }
+      return hits;
+    }
+    var colBuf = new Uint8Array(size);
+    for (var rr = 0; rr < size; rr++) {
+      score += contarPadraoFinder(mat[rr]) * 40;
+      for (var cc = 0; cc < size; cc++) colBuf[cc] = mat[cc][rr];
+      score += contarPadraoFinder(colBuf) * 40;
     }
     // Regra 4: proporção de módulos escuros
     var dark = 0;

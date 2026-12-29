@@ -158,7 +158,7 @@
           '<div>' +
             '<div class="mapa-proximo-kicker">Próximo Passo do Capítulo</div>' +
             '<div class="mapa-proximo-titulo">' + esc(dados.proximoPasso.titulo || 'Ir para Revisão & Desafios') + '</div>' +
-            '<div class="mapa-proximo-desc">' + esc(dados.proximoPasso.descricao || 'Agora pratique com a Arena Kahoot!, Estudo Guiado e Jornada COC.') + '</div>' +
+            '<div class="mapa-proximo-desc">' + esc(dados.proximoPasso.descricao || 'Agora pratique com a Arena CMAT, Estudo Guiado e Jornada COC.') + '</div>' +
           '</div>' +
           '<a class="mapa-btn-avancar" href="' + esc(base + dados.proximoPasso.arquivo) + '">' +
             esc(dados.proximoPasso.rotuloBotao || 'Revisão & Desafios →') +
@@ -197,7 +197,7 @@
           '<div class="mapa-ramo-topo">' +
             '<span class="mapa-ramo-num">' + (idx + 1) + '. ' + esc(r.rotuloCurto || 'Conceito') + '</span>' +
             (qtd > 0
-              ? '<button type="button" class="mapa-ramo-toggle" data-toggle-ramo="' + esc(r.id) + '" aria-label="' + (exp ? 'Recolher' : 'Expandir') + ' ramo ' + esc(r.titulo) + '" title="' + (exp ? 'Recolher ramo' : 'Expandir ramo') + '">' + (exp ? '−' : '+') + '</button>'
+              ? '<button type="button" class="mapa-ramo-toggle" data-toggle-ramo="' + esc(r.id) + '" aria-label="' + (exp ? 'Recolher' : 'Expandir') + ' ramo ' + esc((r.tituloTexto || r.tituloHtml || r.rotuloCurto || '').replace(/<[^>]+>/g, '')) + '" title="' + (exp ? 'Recolher ramo' : 'Expandir ramo') + '">' + (exp ? '−' : '+') + '</button>'
               : '') +
           '</div>' +
           '<div class="mapa-ramo-titulo">' + r.tituloHtml + '</div>' +

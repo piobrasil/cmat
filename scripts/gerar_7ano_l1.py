@@ -343,26 +343,8 @@ def render_revisao(cfg):
             <span class="arena-selo">2 Fases • 35 questões</span>
           </div>
 
-          <div class="grid-2">
-            <div class="fase-card ouro">
-              <div>
-                <span class="fase-tag ouro">Fase 1 • Em Sala</span>
-                <h3 class="fase-titulo">Em Sala (10 questões)</h3>
-                <p class="fase-desc">Fechamento rápido de {cap_full} ({cfg['cap_titulo']}). Acesso exclusivo do professor para iniciar na projeção.</p>
-              </div>
-              <button id="btn-kahoot-sala" type="button" class="btn-arena ouro" data-link-codigo="{k_pref}-K1">Iniciar Jogo em Sala (Acesso do Professor)</button>
-            </div>
-
-            <div class="fase-card ciano">
-              <div>
-                <span class="fase-tag ciano">Fase 2 • Revisão Completa</span>
-                <h3 class="fase-titulo">Revisão Completa (25 questões)</h3>
-                <p class="fase-desc">Revisão abrangente disponível para praticar em casa, no celular ou no computador, consolidando todo o {cap_full} para provas internas e Avaliações Nacionais.</p>
-              </div>
-              <button id="btn-kahoot-revisao" type="button" class="btn-arena ciano" data-link-codigo="{k_pref}-K2">Abrir Revisão de 25 Questões</button>
-            </div>
-          </div>
-        </section>
+        <section data-arena-cap-slot="7ano-l{cfg['livro']:02d}-cap-{cfg['cap']:02d}" data-arena-layout="limpo"></section>
+        <!-- Legado: seções antigas do Kahoot! substituídas pela Arena CMAT nativa -->
 
         <section>
           <div class="arena-secao-titulo">
@@ -400,28 +382,7 @@ def render_revisao(cfg):
     </div>
   </main>
 
-  <div id="modal-senha-fundo" class="modal-fundo">
-    <div id="modal-senha-caixa" class="modal-caixa escuro" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-senha">
-      <span class="fase-tag ouro">Acesso Restrito ao Professor</span>
-      <h3 id="titulo-modal-senha" class="card-title" style="font-size: 1.15rem; margin-top: 0.25rem;">Fase 1 — Em Sala (10 questões)</h3>
-      <p class="text-sec" style="font-size: 0.88rem; margin-bottom: 0.95rem;">
-        Espaço reservado ao professor para iniciar o jogo na projeção. Os alunos entram utilizando o <strong>PIN</strong> projetado.
-      </p>
-      <form id="form-senha-kahoot">
-        <label for="campo-senha-kahoot" style="font-size: 0.82rem; font-weight: 700; color: #e2e8f0;">Senha do professor:</label>
-        <input id="campo-senha-kahoot" type="password" class="input-senha" placeholder="Digite a senha reservada..." autocomplete="off" />
-        <div id="erro-senha" class="msg-erro">Senha incorreta. Este acesso é exclusivo do professor.</div>
-        <div id="sucesso-senha" class="msg-sucesso">
-          <strong>Acesso liberado!</strong> O link do Kahoot! ({k_pref}-K1) está disponível para cadastro na Planilha-Mestre de Links — 7º Ano.<br />
-          <a id="link-contingencia-kahoot" data-url="https://kahoot.it/" href="https://kahoot.it/" target="_blank" rel="noopener noreferrer" class="btn-arena esmeralda" style="margin-top: 0.65rem;">Abrir Kahoot! ↗</a>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.55rem; margin-top: 1.15rem;">
-          <button id="btn-cancelar-senha" type="button" class="btn btn-outline" style="background:#1e293b; color:#f8fafc; border-color:#334155;">Cancelar</button>
-          <button type="submit" class="btn-arena ouro" style="width:auto; padding:0.65rem 1.15rem;">Validar e Abrir Jogo</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <!-- Legado: modal escuro do antigo Kahoot! substituído pela Arena CMAT nativa -->
 
   <div id="modal-info-fundo" class="modal-fundo">
     <div id="modal-info-caixa" class="modal-caixa" role="dialog" aria-modal="true">
