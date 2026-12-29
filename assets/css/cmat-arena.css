@@ -24,12 +24,21 @@
   gap: 0.7rem;
 }
 
+body.modo-slides-sintese .tela-header {
+  display: none !important;
+}
+
+body.modo-slides-sintese main {
+  padding-top: 0.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
+
 body.modo-slides-sintese .card-revisao-inicial.slide-ativo {
   display: flex !important;
   flex-direction: column;
   justify-content: space-between;
-  min-height: calc(100vh - 150px);
-  padding: 1.2rem 1.65rem !important;
+  min-height: calc(100vh - 100px);
+  padding: 1.15rem 1.65rem !important;
 }
 
 .revisao-topo-row {
@@ -56,13 +65,13 @@ body.modo-slides-sintese .card-revisao-inicial.slide-ativo {
 .revisao-mapa-wrap svg {
   width: 100%;
   max-width: 100%;
-  max-height: 58vh;
+  max-height: 60vh;
   height: auto;
   display: block;
 }
 
 body.modo-slides-sintese .revisao-mapa-wrap svg {
-  max-height: 62vh;
+  max-height: 68vh;
 }
 
 .revisao-pontos-grid {
