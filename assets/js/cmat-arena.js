@@ -29,7 +29,8 @@
     nave: 'nave_festa.png',
     lobo: 'lobo_festa.png'
   };
-  var POSES_PEDRO = ['pedro_confetes.png', 'pedro_pulo.png', 'pedro_aura.png', 'pedro_moonwalk.png'];
+  var POSES_PEDRO = ['pedro_confetes.png', 'pedro_pulo.png', 'pedro_aura.png', 'pedro_moonwalk.png', 'pedro_corrida.png'];
+  var idxPosePedro = 0;
   var BASE_PUBLICA = 'https://piobrasil.github.io/cmat/';
 
   function getBasePath() {
@@ -47,7 +48,8 @@
   }
 
   function pedroUrl() {
-    var arq = POSES_PEDRO[Math.floor(Math.random() * POSES_PEDRO.length)];
+    var arq = POSES_PEDRO[idxPosePedro % POSES_PEDRO.length];
+    idxPosePedro++;
     return getBasePath() + 'assets/img/celebracoes/' + arq;
   }
 
@@ -268,7 +270,8 @@
     cv.className = 'arena-canvas-confetti';
     cv.width = window.innerWidth;
     cv.height = window.innerHeight;
-    document.body.appendChild(cv);
+    var paiConf = host.overlay && host.overlay.classList.contains('aberto') ? host.overlay : document.body;
+    paiConf.appendChild(cv);
     confCanvas = cv;
     var ctx = cv.getContext('2d');
     var cores = ['#22d3ee', '#34d399', '#a78bfa', '#fbbf24', '#fb7185', '#3b82f6', '#fde047'];
@@ -562,7 +565,10 @@
     document.body.style.overflow = '';
   }
 
+  var parabensTimer = null;
+
   function removerParabens() {
+    if (parabensTimer) { clearTimeout(parabensTimer); parabensTimer = null; }
     var old = document.getElementById('ar-parabens-ov');
     if (old && old.parentNode) old.parentNode.removeChild(old);
   }
@@ -1016,9 +1022,12 @@
       '<div class="arena-parabens-txt">PARABÉNS TURMA!</div>' +
       '<div style="color:#F8FAFC;font-size:1.15rem;font-weight:800;">100% da sala acertou esta questão! 🎉</div>' +
       '<button type="button" class="cmat-arena-btn-blue" id="ar-fechar-parabens">Continuar →</button>';
-    document.body.appendChild(ov);
+    // Anexa dentro de host.overlay para aparecer TAMBÉM em Tela Cheia (Fullscreen API)!
+    var pai = (host.overlay && host.overlay.classList.contains('aberto')) ? host.overlay : document.body;
+    pai.appendChild(ov);
+    ov.addEventListener('click', function (ev) { if (ev.target === ov) removerParabens(); });
     ov.querySelector('#ar-fechar-parabens').addEventListener('click', removerParabens);
-    setTimeout(removerParabens, 6500);
+    parabensTimer = setTimeout(removerParabens, 6500);
   }
 
   function salvarResumoNoServidor() {

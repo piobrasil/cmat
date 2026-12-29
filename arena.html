@@ -97,19 +97,6 @@
         return s.length === 6 ? s.slice(0, 3) + ' ' + s.slice(3) : s;
       }
 
-      function obterTokenVisitante() {
-        try {
-          var t = sessionStorage.getItem('cmat_arena_vis_tok');
-          if (!t || !/^[A-Z0-9]{6,8}$/.test(t)) {
-            t = Math.random().toString(36).slice(2, 8).toUpperCase();
-            sessionStorage.setItem('cmat_arena_vis_tok', t);
-          }
-          return t;
-        } catch (e) {
-          return Math.random().toString(36).slice(2, 8).toUpperCase();
-        }
-      }
-
       function renderEntrar(erro, opts) {
         opts = opts || {};
         if (st.poll) { clearInterval(st.poll); st.poll = null; }
@@ -145,8 +132,6 @@
             cardPerfil +
             (erro ? '<div style="color:#B91C1C;font-weight:800;font-size:0.88rem;background:#FEF2F2;padding:0.55rem 0.75rem;border-radius:9px;">' + esc(erro) + '</div>' : '') +
             '<button type="submit" class="cmat-arena-btn-blue" id="mob-go" style="width:100%;font-size:1.05rem;padding:0.9rem;">Entrar →</button>' +
-            '<button type="button" id="mob-visitante" style="width:100%;background:transparent;border:none;color:#64748B;font-size:0.84rem;font-weight:700;padding:0.45rem 0.5rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Sem chave agora? Entrar como visitante</button>' +
-            '<div style="font-size:0.72rem;color:#94A3B8;text-align:center;margin-top:-0.45rem;">No modo visitante você participa desta partida com perfil básico, sem contar ★ nem ranking.</div>' +
           '</form>';
 
         var chInp = app.querySelector('#mob-chave');
@@ -155,60 +140,19 @@
             this.value = this.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
           });
         }
-        var btnVis = app.querySelector('#mob-visitante');
-        if (btnVis) {
-          btnVis.addEventListener('click', function () {
-            var pin = (app.querySelector('#mob-pin').value || '').replace(/\D+/g, '').slice(0, 6);
-            if (pin.length !== 6) {
-              renderEntrar('Informe um PIN válido de 6 dígitos para entrar como visitante.', { forcarCampoChave: mostrarCampoChave, valorChave: chInp ? chInp.value : '' });
-              return;
-            }
-            st.pin = pin;
-            btnVis.disabled = true;
-            btnVis.textContent = 'Entrando como visitante…';
-            entrarComoVisitante(pin);
-          });
-        }
         app.querySelector('#mob-form').addEventListener('submit', function (ev) {
           ev.preventDefault();
           var pin = (app.querySelector('#mob-pin').value || '').replace(/\D+/g, '').slice(0, 6);
           if (pin.length !== 6) { renderEntrar('Informe um PIN válido de 6 dígitos.', { forcarCampoChave: mostrarCampoChave }); return; }
           var chave = chInp ? (chInp.value || '').trim().toUpperCase() : st.perfil.chave;
           if (!REGEX_CHAVE.test(chave)) {
-            renderEntrar('Chave não reconhecida. Use o formato CMAT-XXXX-XXXX ou entre como visitante.', { forcarCampoChave: true, valorChave: chave });
+            renderEntrar('Chave não reconhecida. Use o formato CMAT-XXXX-XXXX.', { forcarCampoChave: true, valorChave: chave });
             return;
           }
           st.pin = pin;
           var btn = app.querySelector('#mob-go');
           btn.disabled = true; btn.textContent = 'Entrando…';
           entrarNaSala(pin, chave);
-        });
-      }
-
-      function entrarComoVisitante(pin) {
-        var url = getUrl();
-        if (!url) { renderEntrar('Endpoint não configurado.', { forcarCampoChave: true }); return; }
-        var tok = obterTokenVisitante();
-        fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ acao: 'arena_entrar', pin: pin, visitante: true, visToken: tok })
-        }).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d || !d.ok) {
-            renderEntrar((d && d.erro) || 'Não foi possível entrar como visitante.', { forcarCampoChave: true });
-            return;
-          }
-          st.cid = d.cid;
-          st.tag = d.tag || '';
-          st.modo = d.modo || 'fechamento';
-          st.visitante = true;
-          st.perfil = { chave: '', nome: d.nome, turma: 'Visitante', skin: d.skin || 'astro', cor: d.cor || '#64748b', visitante: true };
-          pinPill.style.display = '';
-          pinPill.textContent = 'PIN: ' + fmtPin(pin);
-          brand.textContent = st.modo === 'abertura' ? '⚡ Revisão CMAT' : '🏆 Arena CMAT';
-          iniciarPolling();
-        }).catch(function () {
-          renderEntrar('Falha de conexão. Tente novamente.', { forcarCampoChave: true });
         });
       }
 
@@ -228,7 +172,6 @@
           st.cid = d.cid;
           st.tag = d.tag || '';
           st.modo = d.modo || 'fechamento';
-          st.visitante = false;
           st.perfil = { chave: chave, nome: d.nome, turma: d.turma, skin: d.skin, cor: d.cor };
           // Puxa dados completos silenciosamente p/ salvar localmente se ainda não existiam
           if (!lerPerfilLocal()) {
@@ -329,7 +272,7 @@
               fetch(getUrl(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ acao: 'arena_responder', pin: st.pin, chave: st.perfil.chave || '', cid: st.cid || '', qIdx: d.qIdx, idx: idx })
+                body: JSON.stringify({ acao: 'arena_responder', pin: st.pin, chave: st.perfil.chave, qIdx: d.qIdx, idx: idx })
               }).then(function (r) { return r.json(); }).then(function (res) {
                 st.enviando = false;
                 if (res && res.ok) {

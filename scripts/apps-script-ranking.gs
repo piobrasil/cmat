@@ -1353,10 +1353,6 @@ function chaveAceitaArena_(chaveBruta) {
   return chaveEhValida(chave) || (typeof ehChaveProfessor_ === 'function' && ehChaveProfessor_(chave));
 }
 
-function ehCidVisitanteValido_(cid) {
-  return /^vis_[a-z0-9]{6,12}$/.test(String(cid || '').trim());
-}
-
 function buscarDadosPassaporteServidor_(chaveBruta) {
   const chave = String(chaveBruta || '').trim().toUpperCase();
   const ehProf = (typeof ehChaveProfessor_ === 'function' && ehChaveProfessor_(chave));
@@ -1726,29 +1722,10 @@ function tratarArenaCMAT(acao, params) {
     const st = JSON.parse(curRaw);
 
     if (acao === 'arena_entrar') {
-      const ehVisitante = params.visitante === true || String(params.visitante || '').toLowerCase() === 'true';
-      let pInfo = null;
-      if (ehVisitante) {
-        const rawTok = String(params.visToken || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-        const tok = rawTok.length >= 6 ? rawTok : Math.random().toString(36).slice(2, 8).toUpperCase();
-        const tagVis = '#' + tok.slice(0, 2);
-        pInfo = {
-          ok: true,
-          visitante: true,
-          chave: 'VIS-' + tok,
-          cid: 'vis_' + tok.toLowerCase(),
-          tag: tagVis,
-          nome: 'Visitante ' + tagVis,
-          turma: 'Visitante',
-          skin: 'astro',
-          cor: '#64748b'
-        };
-      } else {
-        pInfo = buscarDadosPassaporteServidor_(params.chave);
-        if (!pInfo.ok) {
-          pInfo.chaveNaoReconhecida = true;
-          return responderJson(pInfo);
-        }
+      const pInfo = buscarDadosPassaporteServidor_(params.chave);
+      if (!pInfo.ok) {
+        pInfo.chaveNaoReconhecida = true;
+        return responderJson(pInfo);
       }
       if (!st.jogadores[pInfo.cid]) {
         if (Object.keys(st.jogadores).length >= 120) {
@@ -1756,7 +1733,6 @@ function tratarArenaCMAT(acao, params) {
         }
         st.jogadores[pInfo.cid] = {
           chave: pInfo.chave,
-          visitante: !!pInfo.visitante,
           nome: pInfo.nome,
           tag: pInfo.tag,
           turma: pInfo.turma,
@@ -1770,7 +1746,7 @@ function tratarArenaCMAT(acao, params) {
           ultQ: -1,
           em: agora
         };
-      } else if (!pInfo.visitante) {
+      } else {
         // Sincroniza visual do passaporte, sem permitir troca arbitrária
         st.jogadores[pInfo.cid].nome = pInfo.nome;
         st.jogadores[pInfo.cid].turma = pInfo.turma;
@@ -1781,7 +1757,6 @@ function tratarArenaCMAT(acao, params) {
       const j = st.jogadores[pInfo.cid];
       return responderJson({
         ok: true,
-        visitante: !!j.visitante,
         pin: st.pin,
         modulo: st.modulo,
         titulo: st.titulo,
@@ -1798,10 +1773,7 @@ function tratarArenaCMAT(acao, params) {
     }
 
     if (acao === 'arena_responder') {
-      const cidVis = ehCidVisitanteValido_(params.cid) ? String(params.cid).trim() : '';
-      const cidR = chaveAceitaArena_(params.chave)
-        ? gerarHashChave(params.chave)
-        : (cidVis && st.jogadores[cidVis] && st.jogadores[cidVis].visitante ? cidVis : '');
+      const cidR = chaveAceitaArena_(params.chave) ? gerarHashChave(params.chave) : '';
       const qIdxR = parseInt(params.qIdx, 10);
       const altIdx = parseInt(params.idx, 10);
       if (!cidR || !st.jogadores[cidR]) {
@@ -1915,8 +1887,7 @@ function tratarArenaCMAT(acao, params) {
         }
         rankingFull.forEach((j, pos) => {
           const reg = st.jogadores[j.cid];
-          if (!reg || reg.visitante) return; // Visitantes não salvam histórico nem ★
-          const chaveAl = reg.chave ? String(reg.chave).toUpperCase() : '';
+          const chaveAl = reg && reg.chave ? String(reg.chave).toUpperCase() : '';
           const hit = mapaLinha[chaveAl];
           if (!hit) return;
           let pacote = {};
