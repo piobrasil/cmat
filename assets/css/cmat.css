@@ -2097,35 +2097,14 @@ body[data-serie="6ano"] .gaveta-topo-ico {
   color: #d97706;
 }
 
-/* ---------- Central do Professor no Menu Lateral (cor da série bastante atenuada) ---------- */
+/* ---------- Central do Professor no Menu Lateral (cinza claro discreto em todas as séries) ---------- */
 :root {
-  --prof-bg: #eef3fa;
-  --prof-bg-item: rgba(255, 255, 255, 0.72);
+  --prof-bg: #f1f5f9;
+  --prof-bg-item: rgba(255, 255, 255, 0.78);
   --prof-bg-item-hover: #ffffff;
-  --prof-borda: #cbd7ea;
-  --prof-texto: #35507a;
-  --prof-sub: #5b7194;
-}
-
-body[data-serie="8ano"] {
-  --prof-bg: #edf5f1;
-  --prof-borda: #c7ddd3;
-  --prof-texto: #285947;
-  --prof-sub: #52786a;
-}
-
-body[data-serie="7ano"] {
-  --prof-bg: #f2eef9;
-  --prof-borda: #d6cceb;
-  --prof-texto: #4f3a78;
-  --prof-sub: #746294;
-}
-
-body[data-serie="6ano"] {
-  --prof-bg: #f9f3e9;
-  --prof-borda: #e6d7bd;
-  --prof-texto: #725224;
-  --prof-sub: #8e7248;
+  --prof-borda: #e2e8f0;
+  --prof-texto: #475569;
+  --prof-sub: #64748b;
 }
 
 .ico-ui {
@@ -6034,7 +6013,7 @@ body[data-serie="7ano"] .btn-lupa-topo:hover {
 .modal-busca-chip {
   border: 1px solid var(--border);
   background: #f8fafc;
-  color: var(--text-main);
+  color: var(--text-muted);
   border-radius: 999px;
   padding: 0.36rem 0.78rem;
   font-size: 0.82rem;
