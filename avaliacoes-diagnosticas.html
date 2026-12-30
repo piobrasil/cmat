@@ -304,6 +304,13 @@
     CMAT — Central de Matemática • Prof. Pedro Ivo Brasil
   </footer>
 
+  <script>
+    (function () {
+      var s = window.__CMAT_SERIE_DIAG || '7ano';
+      var arqEst = 'dados/estrutura-' + s + '.js';
+      document.write('<script src="' + arqEst + '"><\/script>');
+    })();
+  </script>
   <script src="dados/resultados-endpoints.js"></script>
   <script src="dados/habilidades-cmat.js"></script>
   <script src="assets/js/cmat-core.js"></script>
