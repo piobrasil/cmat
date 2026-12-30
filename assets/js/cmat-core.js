@@ -1217,6 +1217,7 @@
     var ICO_ORDER = icoNav('<path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path>');
     var ICO_SLIDES = icoNav('<rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line>');
     var ICO_LAYERS = icoNav('<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline>');
+    var ICO_CLIPBOARD = icoNav('<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>');
     var ICO_BOOK = icoNav('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>');
     var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
@@ -1242,7 +1243,7 @@
     // Itens da Central do Professor no menu lateral (ordem fácil de reorganizar aqui)
     var ITENS_CENTRAL_PROF = [
       { id: 'turma', ico: ICO_CHART, label: 'Painel & Semáforo da Turma', href: base + 'painel-professor.html?serie=' + serie + '&aba=turma' },
-      { id: 'recursos', ico: ICO_LAYERS, label: 'Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
+      { id: 'recursos', ico: ICO_CLIPBOARD, label: 'Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
       { id: 'busca', ico: ICO_SEARCH, label: 'Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
       { id: 'passaportes', ico: ICO_CARD, label: 'Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
       { id: 'pitches', ico: ICO_SLIDES, label: 'Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
