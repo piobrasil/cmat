@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v16';
+var CACHE_NOME = 'cmat-pwa-v17';
 var PRECACHE = [
   './',
   './index.html',
@@ -49,7 +49,7 @@ self.addEventListener('install', function (event) {
     caches.open(CACHE_NOME).then(function (cache) {
       return Promise.all(
         PRECACHE.map(function (url) {
-          return cache.add(url).catch(function () {});
+          return cache.add(new Request(url, { cache: 'reload' })).catch(function () {});
         })
       );
     }).then(function () {
