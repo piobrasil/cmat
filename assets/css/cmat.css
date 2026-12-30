@@ -5858,6 +5858,7 @@ body[data-serie="7ano"] .btn-lupa-topo:hover {
   }
   .btn-indice,
   .btn-ranking-topo,
+  .btn-lupa-topo,
   .btn-projetor {
     width: 34px !important;
     height: 34px !important;
