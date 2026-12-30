@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-5/revisao-cap-12.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 12",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 96",
       "tituloHtml": "Razão trigonométrica tangente",
       "tituloTexto": "Razão trigonométrica tangente",
-      "resumoCurto": "Razão cateto oposto / cateto adjacente…",
+      "resumoCurto": "Razão cateto oposto / cateto adjacente, inclinação e invariância por semelhança",
       "descricaoHtml": "Em qualquer triângulo retângulo que possua um ângulo agudo α, a razão entre o <strong>cateto oposto</strong> a α e o <strong>cateto adjacente</strong> a α é constante:",
       "formulaHtml": "<strong>tg(α) = <span class=\"frac\"><span class=\"num\">Cateto Oposto a α</span><span class=\"den\">Cateto Adjacente a α</span></span></strong>",
       "exemploHtml": "<strong>No cotidiano:</strong> uma rampa que sobe 2 m em 10 m horizontais tem inclinação tg(α) = 2/10 = 0,20 (ou <strong>20%</strong>).",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 97",
       "tituloHtml": "Outras razões trigonométricas: seno e cosseno",
       "tituloTexto": "Outras razões trigonométricas: seno e cosseno",
-      "resumoCurto": "Seno, cosseno, tangente, ângulos…",
+      "resumoCurto": "Seno, cosseno, tangente, ângulos complementares e identidade fundamental",
       "descricaoHtml": "Seno, cosseno, tangente, ângulos complementares e identidade fundamental",
       "formulaHtml": "<span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">Cateto Oposto</span><span class=\"den\">Hipotenusa</span></span></span>",
       "exemploHtml": "<strong>Limites naturais:</strong> como a hipotenusa é sempre o maior lado, para qualquer ângulo agudo α vale <strong>0 &lt; sen(α) &lt; 1</strong> e <strong>0 &lt; cos(α) &lt; 1</strong>.",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 98–99",
       "tituloHtml": "Problemas utilizando a tabela trigonométrica",
       "tituloTexto": "Problemas utilizando a tabela trigonométrica",
-      "resumoCurto": "Leitura da tabela trigonométrica (1° a 89°)…",
+      "resumoCurto": "Leitura da tabela trigonométrica (1° a 89°) e medições indiretas",
       "descricaoHtml": "Quando o ângulo não é notável (ex.: 23°, 38°, 52°), consultamos a tabela trigonométrica (4 casas decimais) e seguimos 3 passos:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Comportamento na tabela:</strong> de 1° a 89°, <strong>sen</strong> e <strong>tg crescem</strong> enquanto <strong>cos decresce</strong>; em 45°, sen(45°) = cos(45°) e tg(45°) = 1.",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 100–101",
       "tituloHtml": "Razões trigonométricas de 30°, 45° e 60°",
       "tituloTexto": "Razões trigonométricas de 30°, 45° e 60°",
-      "resumoCurto": "Dedução geométrica e tabela exata dos…",
+      "resumoCurto": "Dedução geométrica e tabela exata dos ângulos notáveis com radicais",
       "descricaoHtml": "Obtidos exatamente por Pitágoras no quadrado (45°) e no triângulo equilátero (30° e 60°):",
       "formulaHtml": "",
       "exemploHtml": "<strong>Padrão fácil de memorizar:</strong> nos senos de 30°, 45° e 60°, os numeradores são √1, √2, √3 (tudo sobre 2). Os cossenos vêm na ordem inversa: √3, √2, √1 (sobre 2)!",
@@ -201,7 +201,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 102",
       "tituloHtml": "Situações-problema",
       "tituloTexto": "Situações-problema",
-      "resumoCurto": "Ângulos de elevação, depressão e problemas…",
+      "resumoCurto": "Ângulos de elevação, depressão e problemas integrados de trigonometria",
       "descricaoHtml": "Ambos são medidos sempre a partir da <strong>linha horizontal</strong> do observador (nunca a partir da parede ou da vertical!):",
       "formulaHtml": "",
       "exemploHtml": "",

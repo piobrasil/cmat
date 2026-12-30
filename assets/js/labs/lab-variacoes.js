@@ -7,6 +7,8 @@
   'use strict';
 
   var modeloAtivo = 'cubo';
+  var quadrantesAtivo = 1;
+  var ultimoK = 1;
   var canvasResizeObs = null;
   var desafioMontado = false;
 
@@ -198,26 +200,41 @@
     return document.getElementById(id);
   }
 
+  function normalizarZero(n) {
+    return (Math.abs(n) < 1e-9) ? 0 : n;
+  }
+
+  function sinalMatematico(txt) {
+    return String(txt).replace(/-/g, '−');
+  }
+
   function fmtBr(n, casas) {
-    if (window.CMAT && window.CMAT.fmtBr) return window.CMAT.fmtBr(n, casas);
     if (!isFinite(n)) return '—';
+    n = normalizarZero(n);
+    if (window.CMAT && window.CMAT.fmtBr) return sinalMatematico(window.CMAT.fmtBr(n, casas));
     var c = (typeof casas === 'number') ? casas : 2;
     var fix = Number(n).toFixed(c);
     if (c > 0) fix = fix.replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
-    return fix.replace('.', ',');
+    return sinalMatematico(fix.replace('.', ','));
   }
 
   function fmtCoord(n) {
-    if (window.CMAT && window.CMAT.fmtCoord) return window.CMAT.fmtCoord(n);
     if (!isFinite(n)) return '—';
+    n = normalizarZero(n);
+    if (window.CMAT && window.CMAT.fmtCoord) return sinalMatematico(window.CMAT.fmtCoord(n));
     if (Math.abs(n) >= 100) return fmtBr(n, 1);
     var rounded = Math.round(n * 100) / 100;
     var fracPart = Math.abs(rounded - Math.trunc(rounded));
-    if (fracPart < 0.001) return rounded.toFixed(1).replace('.', ',');
-    return Number(rounded).toFixed(2).replace(/0$/, '').replace('.', ',');
+    if (fracPart < 0.001) return sinalMatematico(rounded.toFixed(1).replace('.', ','));
+    return sinalMatematico(Number(rounded).toFixed(2).replace(/0$/, '').replace('.', ','));
+  }
+
+  function ehInversa(modelo) {
+    return modelo === 'inversa' || modelo === 'invquad';
   }
 
   function calcularF(modelo, k, b, x) {
+    if (ehInversa(modelo) && Math.abs(x) < 1e-9) return NaN;
     if (modelo === 'direta') return k * x;
     if (modelo === 'linear') return k * x + b;
     if (modelo === 'quadrado') return k * x * x;
@@ -227,30 +244,99 @@
   }
 
   /* Escala automática limpa ("passos bonitos") para o eixo Y */
-  function calcularEscalaY(alvoBruto) {
+  function calcularPassoLimpo(alvoBruto, minDiv, maxDiv) {
     var alvo = Math.max(4, alvoBruto);
-    var passos = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
-    var passoEscolhido = 500;
+    var passos = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+    var passoEscolhido = 1000;
     for (var i = 0; i < passos.length; i++) {
       var p = passos[i];
       var qtd = Math.ceil(alvo / p);
-      if (qtd >= 4 && qtd <= 7) {
+      if (qtd >= minDiv && qtd <= maxDiv) {
         passoEscolhido = p;
         break;
       }
-      if (qtd < 4) {
+      if (qtd < minDiv) {
         passoEscolhido = p;
         break;
       }
     }
-    var maxY = Math.ceil(alvo / passoEscolhido) * passoEscolhido;
-    if (maxY < passoEscolhido * 4) maxY = passoEscolhido * 4;
-    return { maxY: maxY, stepY: passoEscolhido };
+    return passoEscolhido;
   }
 
-  function desenharFormulaCanvas(ctx, xCenter, yTop, modelo, kStr, bStr) {
+  function calcularEscalaY(alvoBruto) {
+    var alvo = Math.max(4, alvoBruto);
+    var passoEscolhido = calcularPassoLimpo(alvo, 4, 7);
+    var maxY = Math.ceil(alvo / passoEscolhido) * passoEscolhido;
+    if (maxY < passoEscolhido * 4) maxY = passoEscolhido * 4;
+    return { minY: 0, maxY: maxY, stepY: passoEscolhido };
+  }
+
+  function calcularLimitesY4Q(modelo, k, b, x0) {
+    var y0 = calcularF(modelo, k, b, x0);
+    var absY0 = isFinite(y0) ? Math.abs(y0) : 0;
+
+    if (Math.abs(k) < 1e-9) {
+      if (modelo === 'linear' && Math.abs(b) > 0) {
+        var stepC = calcularPassoLimpo(Math.max(4, Math.abs(b) * 1.4), 3, 6);
+        var maxYC = Math.max(stepC * 2, Math.ceil((Math.abs(b) * 1.3) / stepC) * stepC);
+        return { minY: -stepC, maxY: maxYC, stepY: stepC };
+      }
+      return { minY: -4, maxY: 4, stepY: 1 };
+    }
+
+    if (modelo === 'direta' || modelo === 'cubo') {
+      var ampSim = Math.max(Math.abs(calcularF(modelo, k, b, 5)), absY0) * 1.1;
+      var stepSim = calcularPassoLimpo(ampSim, 2, 4);
+      var maxSim = Math.max(stepSim * 2, Math.ceil(ampSim / stepSim) * stepSim);
+      return { minY: -maxSim, maxY: maxSim, stepY: stepSim };
+    }
+
+    if (modelo === 'inversa') {
+      var ampInv = Math.max(Math.abs(k) * 2.1, absY0 * 1.15);
+      var stepInv = calcularPassoLimpo(ampInv, 2, 4);
+      var maxInv = Math.max(stepInv * 2, Math.ceil(ampInv / stepInv) * stepInv);
+      return { minY: -maxInv, maxY: maxInv, stepY: stepInv };
+    }
+
+    if (modelo === 'quadrado' || modelo === 'invquad') {
+      var ampPar = (modelo === 'quadrado')
+        ? Math.max(Math.abs(calcularF(modelo, k, b, 5)), absY0) * 1.1
+        : Math.max(Math.abs(k) * 1.6, absY0 * 1.15);
+      var stepPar = calcularPassoLimpo(ampPar, 4, 6);
+      var magPar = Math.max(stepPar * 3, Math.ceil(ampPar / stepPar) * stepPar);
+      var margemOposta = Math.max(stepPar, Math.ceil((magPar * 0.24) / stepPar) * stepPar);
+      if (k > 0) {
+        return { minY: -margemOposta, maxY: magPar, stepY: stepPar };
+      }
+      return { minY: -magPar, maxY: margemOposta, stepY: stepPar };
+    }
+
+    /* Variação linear em 4 quadrantes */
+    var valsLin = [
+      calcularF('linear', k, b, -5),
+      calcularF('linear', k, b, 5),
+      b
+    ];
+    if (isFinite(y0)) valsLin.push(y0);
+    var vMin = Math.min.apply(null, valsLin);
+    var vMax = Math.max.apply(null, valsLin);
+    var ampLin = Math.max(Math.abs(vMin), Math.abs(vMax)) * 1.1;
+    var stepLin = calcularPassoLimpo(Math.max(4, ampLin), 2, 5);
+    var maxYLin = Math.max(stepLin, Math.ceil(Math.max(0, vMax * 1.1) / stepLin) * stepLin);
+    var minYLin = Math.min(-stepLin, Math.floor(Math.min(0, vMin * 1.1) / stepLin) * stepLin);
+    /* Garante leitura confortável quando o lado negativo é muito pequeno */
+    if (maxYLin - minYLin < stepLin * 4) {
+      maxYLin = Math.max(maxYLin, stepLin * 2);
+      minYLin = Math.min(minYLin, -stepLin * 2);
+    }
+    return { minY: minYLin, maxY: maxYLin, stepY: stepLin };
+  }
+
+  function desenharFormulaCanvas(ctx, xCenter, yTop, modelo, kStr, bStr, bVal) {
     ctx.save();
-    var boxW = 204;
+    ctx.font = 'italic 700 15.5px Georgia, "Times New Roman", serif';
+    var textoMedida = 'y = ' + kStr + ' · x + ' + bStr;
+    var boxW = Math.max(204, Math.ceil(ctx.measureText(textoMedida).width + 44));
     var boxH = 36;
     var bx = xCenter - boxW / 2;
     var by = yTop;
@@ -272,7 +358,7 @@
     var fontNorm = '700 15px Georgia, "Times New Roman", serif';
     var fontSup = '700 10.5px Georgia, "Times New Roman", serif';
 
-    if (modelo === 'direta') {
+    if (modelo === 'direta' || (modelo === 'linear' && Math.abs(bVal) < 1e-9)) {
       ctx.font = fontBase;
       ctx.textAlign = 'center';
       ctx.fillText('y = ' + kStr + ' · x', xCenter, baseY);
@@ -298,8 +384,8 @@
       var wPreInv = ctx.measureText(preInv).width;
       ctx.font = fontNorm;
       var wK = ctx.measureText(kStr).width;
-      var fracW = Math.max(38, wK + 12);
-      var halfBar = Math.max(15, wK / 2 + 4);
+      var fracW = Math.max(38, wK + 14);
+      var halfBar = Math.max(15, wK / 2 + 5);
       var startXInv = xCenter - (wPreInv + fracW) / 2;
       ctx.font = fontBase;
       ctx.fillText(preInv, startXInv, baseY);
@@ -331,38 +417,145 @@
     ctx.restore();
   }
 
-  function textoConclusaoDobro(modelo, k, b) {
+  function textoConclusaoDobro(modelo, k, b, x0) {
+    if (ehInversa(modelo) && Math.abs(x0) < 1e-9) {
+      return '<strong>Conclusão:</strong> Em <span class="m-inline"><span class="m-var">x</span><sub>0</sub> = 0</span>, a divisão por zero não é definida — o eixo vertical é uma assíntota da curva.';
+    }
+    if (Math.abs(k) < 1e-9) {
+      var valConst = (modelo === 'linear') ? fmtCoord(b) : '0';
+      return '<strong>Conclusão:</strong> Com <span class="m-inline"><span class="m-var">k</span> = 0</span>, a relação é constante (<span class="m-inline"><span class="m-var">y</span> = ' + valConst + '</span>), portanto dobrar <span class="m-var">x</span> não altera <span class="m-var">y</span>.';
+    }
+    if (Math.abs(x0) < 1e-9) {
+      return '<strong>Conclusão:</strong> Em <span class="m-inline"><span class="m-var">x</span><sub>0</sub> = 0</span>, tem-se <span class="m-inline">2·<span class="m-var">x</span><sub>0</sub> = 0</span>; escolha um <span class="m-var">x</span><sub>0</sub> ≠ 0 para observar o fator do Teste do Dobro.';
+    }
     if (modelo === 'direta') {
-      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span> também <strong>dobra</strong> (multiplicado por <strong>2</strong>), característica da proporção direta.';
+      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, o valor de <span class="m-var">y</span> também <strong>dobra</strong> (multiplicado por <strong>2</strong>)' + (k < 0 ? ', mantendo o sinal negativo (reta decrescente)' : ', característica da proporção direta') + '.';
     }
     if (modelo === 'linear') {
-      if (b === 0) {
+      if (Math.abs(b) < 1e-9) {
         return '<strong>Conclusão:</strong> Com termo inicial <span class="m-inline"><span class="m-var">b</span> = 0</span>, a variação linear coincide com a proporção direta e dobrar <span class="m-var">x</span> dobra <span class="m-var">y</span>.';
       }
-      return '<strong>Conclusão:</strong> Como há um valor inicial fixo (<span class="m-inline"><span class="m-var">b</span> = ' + fmtCoord(b) + ' &gt; 0</span>), dobrar <span class="m-var">x</span> <strong>NÃO dobra</strong> <span class="m-var">y</span> — apenas a parcela <span class="m-inline"><span class="m-var">k</span>·<span class="m-var">x</span></span> dobra, enquanto <span class="m-var">b</span> permanece constante.';
+      var y0Lin = k * x0 + b;
+      if (Math.abs(y0Lin) < 1e-9) {
+        return '<strong>Conclusão:</strong> Neste ponto <span class="m-inline"><span class="m-var">y</span>(' + fmtCoord(x0) + ') = 0</span> (raiz da reta), então a razão <span class="m-inline"><span class="m-var">y</span>(2<span class="m-var">x</span><sub>0</sub>)/<span class="m-var">y</span>(<span class="m-var">x</span><sub>0</sub>)</span> não é definida.';
+      }
+      return '<strong>Conclusão:</strong> Como há um valor inicial fixo (<span class="m-inline"><span class="m-var">b</span> = ' + fmtCoord(b) + '</span>), dobrar <span class="m-var">x</span> <strong>NÃO dobra</strong> <span class="m-var">y</span> — apenas a parcela <span class="m-inline"><span class="m-var">k</span>·<span class="m-var">x</span></span> dobra, enquanto <span class="m-var">b</span> permanece constante.';
     }
     if (modelo === 'quadrado') {
-      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é multiplicado por <strong>4</strong> (<strong>2<sup>2</sup> = 4</strong>).';
+      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é multiplicado por <strong>4</strong> (<strong>2<sup>2</sup> = 4</strong>)' + (k < 0 ? ' — com <span class="m-var">k</span> &lt; 0, os valores ficam negativos (parábola voltada para baixo).' : '.') ;
     }
     if (modelo === 'cubo') {
-      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é multiplicado por <strong>8</strong> (<strong>2<sup>3</sup> = 8</strong>).';
+      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é multiplicado por <strong>8</strong> (<strong>2<sup>3</sup> = 8</strong>)' + (k < 0 ? ' — com <span class="m-var">k</span> &lt; 0, o sinal de <span class="m-var">y</span> é oposto ao de <span class="m-var">x</span>.' : '.');
     }
     if (modelo === 'inversa') {
-      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> cai pela <strong>metade</strong> (razão <strong>0,5</strong>, ou seja, dividido por <strong>2</strong>).';
+      return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é dividido por <strong>2</strong> (razão <strong>0,5</strong>)' + (k < 0 ? ', com ramos no 2º e 4º quadrantes.' : '.');
     }
-    return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é dividido por <strong>4</strong> (razão <strong>0,25</strong>, pois <strong>2<sup>2</sup> = 4</strong>).';
+    return '<strong>Conclusão:</strong> Ao dobrar <span class="m-var">x</span>, <span class="m-var">y</span> é dividido por <strong>4</strong> (razão <strong>0,25</strong>, pois <strong>2<sup>2</sup> = 4</strong>)' + (k < 0 ? ', com ramos no 3º e 4º quadrantes.' : '.');
   }
 
-  function resumoCurtoModelo(modelo) {
+  function resumoCurtoModelo(modelo, k, b, quadrantes) {
+    if (Math.abs(k) < 1e-9) {
+      if (modelo === 'linear') return 'Mód. 13–14 • Reta horizontal constante y = ' + fmtCoord(b) + '.';
+      return 'Constante k = 0 • Reta horizontal sobre o eixo x (y = 0).';
+    }
+    if (quadrantes === 4) {
+      if (modelo === 'direta') {
+        return k > 0
+          ? 'Mód. 11–12 • Reta crescente pela origem (1º e 3º quadrantes).'
+          : 'Mód. 11–12 • Reta decrescente pela origem (2º e 4º quadrantes).';
+      }
+      if (modelo === 'linear') {
+        return k > 0
+          ? 'Mód. 13–14 • Reta crescente cruzando o eixo y em (0 ; ' + fmtCoord(b) + ').'
+          : 'Mód. 13–14 • Reta decrescente cruzando o eixo y em (0 ; ' + fmtCoord(b) + ').';
+      }
+      if (modelo === 'quadrado') {
+        return k > 0
+          ? 'Mód. 15 • Parábola voltada para cima (1º e 2º quadrantes).'
+          : 'Mód. 15 • Parábola voltada para baixo (3º e 4º quadrantes).';
+      }
+      if (modelo === 'cubo') {
+        return k > 0
+          ? 'Mód. 16 • Curva cúbica crescente em "S" (3º e 1º quadrantes).'
+          : 'Mód. 16 • Curva cúbica decrescente em "S" (2º e 4º quadrantes).';
+      }
+      if (modelo === 'inversa') {
+        return k > 0
+          ? 'Mód. 17 • Hipérbole com dois ramos (1º e 3º quadrantes).'
+          : 'Mód. 17 • Hipérbole refletida (2º e 4º quadrantes).';
+      }
+      return k > 0
+        ? 'Mód. 18 • Simetria par acima do eixo x (1º e 2º quadrantes).'
+        : 'Mód. 18 • Simetria par abaixo do eixo x (3º e 4º quadrantes).';
+    }
     var mapas = {
-      direta: 'Mód. 11–12 • Reta passando pela origem (0, 0).',
-      linear: 'Mód. 13–14 • Reta que cruza o eixo vertical em (0, b).',
-      quadrado: 'Mód. 15 • Parábola crescente com vértice na origem.',
-      cubo: 'Mód. 16 • Curva cúbica de crescimento acelerado.',
-      inversa: 'Mód. 17 • Hipérbole no 1º quadrante (produto x·y = k).',
-      invquad: 'Mód. 18 • Decaimento rápido proporcional a 1/x².'
+      direta: k > 0 ? 'Mód. 11–12 • Reta passando pela origem (0, 0).' : 'Mód. 11–12 • Com k < 0, a reta ocupa o 2º e 4º quadrantes.',
+      linear: k > 0 ? 'Mód. 13–14 • Reta que cruza o eixo vertical em (0, b).' : 'Mód. 13–14 • Reta decrescente cruzando (0 ; ' + fmtCoord(b) + ').',
+      quadrado: k > 0 ? 'Mód. 15 • Parábola crescente com vértice na origem.' : 'Mód. 15 • Com k < 0, a parábola fica abaixo do eixo x.',
+      cubo: k > 0 ? 'Mód. 16 • Curva cúbica de crescimento acelerado.' : 'Mód. 16 • Com k < 0, a curva para x > 0 fica abaixo do eixo x.',
+      inversa: k > 0 ? 'Mód. 17 • Hipérbole no 1º quadrante (produto x·y = k).' : 'Mód. 17 • Com k < 0, os ramos estão no 2º e 4º quadrantes.',
+      invquad: k > 0 ? 'Mód. 18 • Decaimento rápido proporcional a 1/x².' : 'Mód. 18 • Com k < 0, a curva fica no 3º e 4º quadrantes.'
     };
     return mapas[modelo] || '';
+  }
+
+  function desenharSegmentoCurva(ctx, modelo, k, b, xIni, xFim, toX, toY, padT, padB, H) {
+    var iniciou = false;
+    var passo = 0.025;
+    var limiteSup = padT - 300;
+    var limiteInf = H - padB + 300;
+    ctx.beginPath();
+    for (var cx = xIni; cx <= xFim + 0.0001; cx += passo) {
+      var xClamped = Math.min(cx, xFim);
+      var cy = calcularF(modelo, k, b, xClamped);
+      if (isFinite(cy)) {
+        var cpy = toY(cy);
+        if (cpy < limiteSup || cpy > limiteInf) {
+          iniciou = false;
+          continue;
+        }
+        if (!iniciou) {
+          ctx.moveTo(toX(xClamped), cpy);
+          iniciou = true;
+        } else {
+          ctx.lineTo(toX(xClamped), cpy);
+        }
+      } else {
+        iniciou = false;
+      }
+    }
+    ctx.stroke();
+  }
+
+  function desenharCurvaModelo(ctx, modelo, k, b, minX, maxX, toX, toY, padT, padB, H) {
+    if (ehInversa(modelo)) {
+      if (minX < -0.04) {
+        desenharSegmentoCurva(ctx, modelo, k, b, minX, -0.04, toX, toY, padT, padB, H);
+      }
+      if (maxX > 0.04) {
+        desenharSegmentoCurva(ctx, modelo, k, b, 0.04, maxX, toX, toY, padT, padB, H);
+      }
+    } else {
+      desenharSegmentoCurva(ctx, modelo, k, b, minX, maxX, toX, toY, padT, padB, H);
+    }
+  }
+
+  function desenharRotuloTickComHalo(ctx, texto, x, y, align, baseline, cor) {
+    ctx.save();
+    ctx.textAlign = align;
+    ctx.textBaseline = baseline;
+    var w = ctx.measureText(texto).width;
+    var bx = x;
+    if (align === 'center') bx = x - w / 2;
+    else if (align === 'right') bx = x - w;
+    var by = y;
+    if (baseline === 'middle') by = y - 6.5;
+    else if (baseline === 'bottom') by = y - 13;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.fillRect(bx - 2, by, w + 4, 13);
+    ctx.fillStyle = cor;
+    ctx.fillText(texto, x, y);
+    ctx.restore();
   }
 
   function desenharCanvasVariacoes() {
@@ -402,52 +595,74 @@
 
     var y0 = calcularF(modeloAtivo, k, b, x0);
     var y2x0 = calcularF(modeloAtivo, k, b, 2 * x0);
-    var razaoDobro = (y0 !== 0) ? (y2x0 / y0) : NaN;
+    var razaoDobro = (isFinite(y0) && Math.abs(y0) > 1e-9 && isFinite(y2x0)) ? (y2x0 / y0) : NaN;
 
     var telCoord = byId('tel-coord');
     var telRes = byId('tel-resumo-modelo');
-    if (telCoord) telCoord.textContent = '(' + x0Str + ' ; ' + fmtCoord(y0) + ')';
-    if (telRes) telRes.textContent = resumoCurtoModelo(modeloAtivo);
+    if (telCoord) {
+      telCoord.textContent = isFinite(y0)
+        ? '(' + x0Str + ' ; ' + fmtCoord(y0) + ')'
+        : '(' + x0Str + ' ; ∄)';
+    }
+    if (telRes) telRes.textContent = resumoCurtoModelo(modeloAtivo, k, b, quadrantesAtivo);
 
     var elMet = byId('tel-dobro-metricas');
     var elConc = byId('tel-dobro-conclusao');
     if (elMet) {
       elMet.innerHTML =
-        '<span class="m-inline"><span class="m-var">x</span><sub>0</sub> = <strong>' + x0Str + '</strong> ⇒ <span class="m-var">y</span>(' + x0Str + ') = <strong style="color:var(--red);">' + fmtCoord(y0) + '</strong></span>' +
+        '<span class="m-inline"><span class="m-var">x</span><sub>0</sub> = <strong>' + x0Str + '</strong> ⇒ <span class="m-var">y</span>(' + x0Str + ') = <strong style="color:var(--red);">' + (isFinite(y0) ? fmtCoord(y0) : '∄') + '</strong></span>' +
         '<span style="color:var(--border-strong);">|</span>' +
-        '<span class="m-inline">2·<span class="m-var">x</span><sub>0</sub> = <strong>' + fmtCoord(2 * x0) + '</strong> ⇒ <span class="m-var">y</span>(' + fmtCoord(2 * x0) + ') = <strong style="color:var(--blue);">' + fmtCoord(y2x0) + '</strong></span>' +
+        '<span class="m-inline">2·<span class="m-var">x</span><sub>0</sub> = <strong>' + fmtCoord(2 * x0) + '</strong> ⇒ <span class="m-var">y</span>(' + fmtCoord(2 * x0) + ') = <strong style="color:var(--blue);">' + (isFinite(y2x0) ? fmtCoord(y2x0) : '∄') + '</strong></span>' +
         '<span style="color:var(--border-strong);">|</span>' +
         '<span class="m-expr"><span>Razão</span>' +
         '<span class="frac"><span class="num"><span class="m-var">y</span>(2·<span class="m-var">x</span><sub>0</sub>)</span><span class="den"><span class="m-var">y</span>(<span class="m-var">x</span><sub>0</sub>)</span></span>' +
         '<span>= <strong style="color:var(--blue);">' + fmtBr(razaoDobro, 2) + '</strong></span></span>';
     }
     if (elConc) {
-      elConc.innerHTML = textoConclusaoDobro(modeloAtivo, k, b);
+      elConc.innerHTML = textoConclusaoDobro(modeloAtivo, k, b, x0);
     }
 
-    /* Escala dinâmica limpa para o eixo Y */
-    var alvoY;
-    if (modeloAtivo === 'inversa') {
-      alvoY = Math.max(k * 2.1, y0 * 1.15);
-    } else if (modeloAtivo === 'invquad') {
-      alvoY = Math.max(k * 1.6, y0 * 1.15);
+    var modo4Q = (quadrantesAtivo === 4);
+    var minX, maxX, minY, maxY, stepY;
+
+    if (modo4Q) {
+      minX = -5.5;
+      maxX = 5.5;
+      var lim4 = calcularLimitesY4Q(modeloAtivo, k, b, x0);
+      minY = lim4.minY;
+      maxY = lim4.maxY;
+      stepY = lim4.stepY;
     } else {
-      alvoY = Math.max(calcularF(modeloAtivo, k, b, 5), y0) * 1.1;
+      var alvoY;
+      var absY0 = isFinite(y0) ? Math.abs(y0) : 0;
+      if (modeloAtivo === 'inversa') {
+        alvoY = Math.max(Math.abs(k) * 2.1, absY0 * 1.15);
+      } else if (modeloAtivo === 'invquad') {
+        alvoY = Math.max(Math.abs(k) * 1.6, absY0 * 1.15);
+      } else {
+        var f5 = (k >= 0) ? calcularF(modeloAtivo, k, b, 5) : 0;
+        alvoY = Math.max(Math.max(0, f5), (k < 0 && modeloAtivo === 'linear') ? Math.max(0, b) : 0, (isFinite(y0) && y0 > 0) ? y0 : 0) * 1.1;
+      }
+      var escY = calcularEscalaY(alvoY);
+      minX = 0;
+      maxX = 5.5;
+      minY = 0;
+      maxY = escY.maxY;
+      stepY = escY.stepY;
     }
-    var escY = calcularEscalaY(alvoY);
-    var maxX = 5.5;
-    var maxY = escY.maxY;
-    var stepY = escY.stepY;
 
-    var padL = (maxY >= 1000) ? 58 : (maxY >= 100 ? 50 : 44);
+    var padL = modo4Q ? 24 : (maxY >= 1000 ? 58 : (maxY >= 100 ? 50 : 44));
     var padR = 28;
     var padT = 56;
-    var padB = 42;
+    var padB = modo4Q ? 28 : 42;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
 
-    function toX(x) { return padL + (x / maxX) * plotW; }
-    function toY(y) { return H - padB - (y / maxY) * plotH; }
+    function toX(x) { return padL + ((x - minX) / (maxX - minX)) * plotW; }
+    function toY(y) { return padT + ((maxY - y) / (maxY - minY)) * plotH; }
+
+    var originPxX = toX(0);
+    var originPxY = toY(0);
 
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
@@ -455,7 +670,8 @@
     /* 1. Malha quadriculada fina (#f1f5f9) — SEMPRE ATIVA */
     ctx.strokeStyle = '#f1f5f9';
     ctx.lineWidth = 1;
-    for (var gx = 0.5; gx <= maxX; gx += 0.5) {
+    var startGx = Math.ceil(minX * 2) / 2;
+    for (var gx = startGx; gx <= maxX + 0.0001; gx += 0.5) {
       var gpx = Math.round(toX(gx)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(gpx, padT);
@@ -463,7 +679,8 @@
       ctx.stroke();
     }
     var subStepY = stepY / 2;
-    for (var gy = subStepY; gy <= maxY + 0.0001; gy += subStepY) {
+    var startGy = Math.ceil(minY / subStepY - 0.0001) * subStepY;
+    for (var gy = startGy; gy <= maxY + 0.0001; gy += subStepY) {
       var gpy = Math.round(toY(gy)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(padL, gpy);
@@ -474,14 +691,16 @@
     /* 2. Malha principal (#e2e8f0) — SEMPRE ATIVA */
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
-    for (var mx = 1; mx <= 5; mx++) {
+    var startMx = Math.ceil(minX);
+    for (var mx = startMx; mx <= Math.floor(maxX); mx++) {
       var mpx = Math.round(toX(mx)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(mpx, padT);
       ctx.lineTo(mpx, H - padB);
       ctx.stroke();
     }
-    for (var my = stepY; my <= maxY + 0.0001; my += stepY) {
+    var startMy = Math.ceil(minY / stepY - 0.0001) * stepY;
+    for (var my = startMy; my <= maxY + 0.0001; my += stepY) {
       var mpy = Math.round(toY(my)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(padL, mpy);
@@ -489,30 +708,50 @@
       ctx.stroke();
     }
 
+    /* Rótulos discretos de quadrante no modo 4 Quadrantes */
+    if (modo4Q) {
+      ctx.save();
+      ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillStyle = 'rgba(100, 116, 139, 0.55)';
+      if (maxY > 0 && originPxY - padT > 26) {
+        ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+        ctx.fillText('1º Q', W - padR - 6, padT + 6);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillText('2º Q', padL + 6, padT + 6);
+      }
+      if (minY < 0 && (H - padB) - originPxY > 26) {
+        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+        ctx.fillText('3º Q', padL + 6, H - padB - 6);
+        ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+        ctx.fillText('4º Q', W - padR - 6, H - padB - 6);
+      }
+      ctx.restore();
+    }
+
     /* 3. Eixos X e Y com setas direcionais */
     ctx.strokeStyle = '#0f172a';
     ctx.fillStyle = '#0f172a';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(padL, H - padB);
-    ctx.lineTo(W - padR + 10, H - padB);
-    ctx.moveTo(padL, H - padB);
-    ctx.lineTo(padL, padT - 10);
+    ctx.moveTo(padL, originPxY);
+    ctx.lineTo(W - padR + 10, originPxY);
+    ctx.moveTo(originPxX, H - padB);
+    ctx.lineTo(originPxX, padT - 10);
     ctx.stroke();
 
     // Seta X
     ctx.beginPath();
-    ctx.moveTo(W - padR + 15, H - padB);
-    ctx.lineTo(W - padR + 6, H - padB - 4.5);
-    ctx.lineTo(W - padR + 6, H - padB + 4.5);
+    ctx.moveTo(W - padR + 15, originPxY);
+    ctx.lineTo(W - padR + 6, originPxY - 4.5);
+    ctx.lineTo(W - padR + 6, originPxY + 4.5);
     ctx.closePath();
     ctx.fill();
 
     // Seta Y
     ctx.beginPath();
-    ctx.moveTo(padL, padT - 15);
-    ctx.lineTo(padL - 4.5, padT - 6);
-    ctx.lineTo(padL + 4.5, padT - 6);
+    ctx.moveTo(originPxX, padT - 15);
+    ctx.lineTo(originPxX - 4.5, padT - 6);
+    ctx.lineTo(originPxX + 4.5, padT - 6);
     ctx.closePath();
     ctx.fill();
 
@@ -522,30 +761,46 @@
     ctx.strokeStyle = '#0f172a';
     ctx.lineWidth = 1.5;
 
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'top';
-    ctx.fillText('0', padL - 7, H - padB + 6);
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    for (var tx = 1; tx <= 5; tx++) {
-      var tpx = toX(tx);
-      ctx.beginPath();
-      ctx.moveTo(tpx, H - padB - 3.5);
-      ctx.lineTo(tpx, H - padB + 4);
-      ctx.stroke();
-      ctx.fillText(String(tx), tpx, H - padB + 8);
+    if (modo4Q) {
+      desenharRotuloTickComHalo(ctx, '0', originPxX - 7, originPxY + 7, 'right', 'top', '#475569');
+    } else {
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillText('0', originPxX - 7, originPxY + 6);
     }
 
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    for (var ty = stepY; ty <= maxY + 0.0001; ty += stepY) {
-      var tpy = toY(ty);
+    var startTx = modo4Q ? -5 : 1;
+    for (var tx = startTx; tx <= 5; tx++) {
+      if (tx === 0) continue;
+      var tpx = toX(tx);
       ctx.beginPath();
-      ctx.moveTo(padL - 4, tpy);
-      ctx.lineTo(padL + 3.5, tpy);
+      ctx.moveTo(tpx, originPxY - 3.5);
+      ctx.lineTo(tpx, originPxY + 4);
       ctx.stroke();
-      ctx.fillText(fmtBr(ty, 0), padL - 8, tpy);
+      if (modo4Q) {
+        desenharRotuloTickComHalo(ctx, sinalMatematico(String(tx)), tpx, originPxY + 8, 'center', 'top', '#0f172a');
+      } else {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(tx), tpx, originPxY + 8);
+      }
+    }
+
+    for (var ty = startMy; ty <= maxY + 0.0001; ty += stepY) {
+      if (Math.abs(ty) < 1e-6) continue;
+      var tpy = toY(ty);
+      if (tpy < padT - 2 || tpy > H - padB + 2) continue;
+      ctx.beginPath();
+      ctx.moveTo(originPxX - 4, tpy);
+      ctx.lineTo(originPxX + 3.5, tpy);
+      ctx.stroke();
+      if (modo4Q) {
+        desenharRotuloTickComHalo(ctx, fmtBr(ty, 0), originPxX - 8, tpy, 'right', 'middle', '#0f172a');
+      } else {
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fmtBr(ty, 0), originPxX - 8, tpy);
+      }
     }
 
     // Nomes dos eixos x e y
@@ -553,9 +808,9 @@
     ctx.fillStyle = '#0f172a';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('x', W - padR + 17, H - padB);
+    ctx.fillText('x', W - padR + 17, originPxY);
     ctx.textAlign = 'center';
-    ctx.fillText('y', padL - 15, padT - 12);
+    ctx.fillText('y', originPxX - 15, padT - 12);
 
     /* 5. Curva matemática precisa em azul (#2563eb, 2.8px) */
     ctx.save();
@@ -565,26 +820,7 @@
 
     ctx.strokeStyle = '#2563eb';
     ctx.lineWidth = 2.8;
-    ctx.beginPath();
-    var iniciou = false;
-    var xIni = (modeloAtivo === 'inversa' || modeloAtivo === 'invquad') ? 0.04 : 0;
-    for (var cx = xIni; cx <= maxX; cx += 0.02) {
-      var cy = calcularF(modeloAtivo, k, b, cx);
-      if (isFinite(cy)) {
-        var cpy = toY(cy);
-        if (cpy < padT - 300) {
-          iniciou = false;
-          continue;
-        }
-        if (!iniciou) {
-          ctx.moveTo(toX(cx), cpy);
-          iniciou = true;
-        } else {
-          ctx.lineTo(toX(cx), cpy);
-        }
-      }
-    }
-    ctx.stroke();
+    desenharCurvaModelo(ctx, modeloAtivo, k, b, minX, maxX, toX, toY, padT, padB, H);
 
     // Curva comparativa opcional (tracejada roxa)
     var selComp = byId('sel-var-comp');
@@ -594,37 +830,49 @@
       ctx.strokeStyle = '#7c3aed';
       ctx.lineWidth = 2.1;
       ctx.setLineDash([6, 4]);
-      ctx.beginPath();
-      var iniC = false;
-      var xIniC = (modComp === 'inversa' || modComp === 'invquad') ? 0.04 : 0;
-      for (var cx2 = xIniC; cx2 <= maxX; cx2 += 0.02) {
-        var cy2 = calcularF(modComp, k, b, cx2);
-        if (isFinite(cy2)) {
-          var cpy2 = toY(cy2);
-          if (cpy2 < padT - 300) { iniC = false; continue; }
-          if (!iniC) { ctx.moveTo(toX(cx2), cpy2); iniC = true; }
-          else { ctx.lineTo(toX(cx2), cpy2); }
-        }
-      }
-      ctx.stroke();
+      desenharCurvaModelo(ctx, modComp, k, b, minX, maxX, toX, toY, padT, padB, H);
       ctx.restore();
     }
 
     ctx.restore();
 
-    /* 6. Tabela de Valores Sincronizada (x = 1, 2, 3, 4, 5) + pontos na curva */
-    var xsInt = [1, 2, 3, 4, 5];
+    /* Aviso discreto caso k < 0 deixe a curva fora do 1º quadrante */
+    if (!modo4Q && k < 0 && !(modeloAtivo === 'linear' && b > 0)) {
+      ctx.save();
+      var msg = 'Para k < 0, a curva está fora do 1º quadrante. Use "4 Quadrantes" para visualizá-la.';
+      ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      var mw = ctx.measureText(msg).width + 24;
+      var mxBox = padL + (plotW - mw) / 2;
+      var myBox = padT + (plotH - 36) / 2;
+      ctx.fillStyle = '#fffbeb';
+      ctx.strokeStyle = '#fcd34d';
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(mxBox, myBox, mw, 36);
+      ctx.strokeRect(mxBox, myBox, mw, 36);
+      ctx.fillStyle = '#92400e';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(msg, padL + plotW / 2, myBox + 18);
+      ctx.restore();
+    }
+
+    /* 6. Tabela de Valores Sincronizada + pontos na curva */
+    var xsTab = modo4Q ? [-3, -2, -1, 0, 1, 2, 3] : [1, 2, 3, 4, 5];
     var htmlX = '<th><span class="m-var">x</span></th>';
     var htmlY = '<th><span class="m-var">y</span></th>';
 
-    xsInt.forEach(function (xi) {
+    xsTab.forEach(function (xi) {
       var yi = calcularF(modeloAtivo, k, b, xi);
       var coincide = (Math.abs(xi - x0) < 0.001);
       var cls = coincide ? ' class="col-destaque"' : '';
-      htmlX += '<th' + cls + '>' + xi + '</th>';
-      htmlY += '<td' + cls + ' style="font-family:var(--font-mono); font-weight:700; color:var(--blue);">' + fmtCoord(yi) + '</td>';
+      htmlX += '<th' + cls + '>' + sinalMatematico(String(xi)) + '</th>';
+      if (isFinite(yi)) {
+        htmlY += '<td' + cls + ' style="font-family:var(--font-mono); font-weight:700; color:var(--blue);">' + fmtCoord(yi) + '</td>';
+      } else {
+        htmlY += '<td' + cls + ' title="Indefinido (divisão por zero)" style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">∄</td>';
+      }
 
-      if (yi >= 0 && yi <= maxY) {
+      if (isFinite(yi) && yi >= minY && yi <= maxY) {
         ctx.fillStyle = '#2563eb';
         ctx.beginPath();
         ctx.arc(toX(xi), toY(yi), 3.8, 0, Math.PI * 2);
@@ -641,7 +889,7 @@
     if (tabY) tabY.innerHTML = htmlY;
 
     /* 7. Ponto de inspeção (x0, y0) em vermelho + projeções tracejadas SEMPRE ATIVAS */
-    if (y0 >= 0 && y0 <= maxY) {
+    if (isFinite(y0) && y0 >= minY && y0 <= maxY) {
       var px0 = toX(x0);
       var py0 = toY(y0);
 
@@ -650,9 +898,9 @@
       ctx.strokeStyle = '#dc2626';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(px0, H - padB);
+      ctx.moveTo(px0, originPxY);
       ctx.lineTo(px0, py0);
-      ctx.lineTo(padL, py0);
+      ctx.lineTo(originPxX, py0);
       ctx.stroke();
       ctx.restore();
 
@@ -669,8 +917,10 @@
       var tw = ctx.measureText(lbl).width + 12;
       var lx = px0 + 10;
       if (lx + tw > W - padR) lx = px0 - tw - 10;
+      if (lx < padL + 2) lx = padL + 2;
       var ly = py0 - 28;
       if (ly < padT + 2) ly = py0 + 10;
+      if (ly + 22 > H - padB) ly = H - padB - 24;
 
       ctx.fillStyle = '#fef2f2';
       ctx.strokeStyle = '#fecaca';
@@ -687,7 +937,7 @@
     }
 
     /* 8. Etiqueta matemática no topo interno do gráfico */
-    desenharFormulaCanvas(ctx, padL + plotW / 2, 10, modeloAtivo, kStr, bStr);
+    desenharFormulaCanvas(ctx, padL + plotW / 2, 10, modeloAtivo, kStr, bStr, b);
 
     /* 9. Marca d'água discreta obrigatória */
     ctx.save();
@@ -695,8 +945,29 @@
     ctx.fillStyle = 'rgba(71, 85, 105, 0.65)';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
-    ctx.fillText('Prof. Pedro Ivo Brasil', W - 12, H - 8);
+    ctx.fillText('Prof. Pedro Ivo Brasil', W - 12, H - 6);
     ctx.restore();
+  }
+
+  function definirQuadrantes(q, silenciarRedesenho) {
+    quadrantesAtivo = (q === 4) ? 4 : 1;
+    document.querySelectorAll('.btn-var-quad').forEach(function (b) {
+      var ativo = parseInt(b.getAttribute('data-quad'), 10) === quadrantesAtivo;
+      b.classList.toggle('ativo', ativo);
+      b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+
+    var rngX0 = byId('rng-x0');
+    if (rngX0) {
+      if (quadrantesAtivo === 4) {
+        rngX0.min = '-5';
+      } else {
+        rngX0.min = '0.5';
+        if (parseFloat(rngX0.value) < 0.5) rngX0.value = '2';
+      }
+    }
+
+    if (!silenciarRedesenho) desenharCanvasVariacoes();
   }
 
   function selecionarModelo(modelo) {
@@ -715,6 +986,7 @@
     if (rngK) rngK.value = String(cfg.k);
     if (rngB) rngB.value = String(cfg.b);
     if (rngX0) rngX0.value = String(cfg.x0);
+    ultimoK = cfg.k;
 
     desenharCanvasVariacoes();
   }
@@ -754,7 +1026,26 @@
       });
     });
 
-    ['rng-k', 'rng-b', 'rng-x0'].forEach(function (id) {
+    document.querySelectorAll('.btn-var-quad').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var q = parseInt(btn.getAttribute('data-quad'), 10);
+        definirQuadrantes(q);
+      });
+    });
+
+    var rngK = byId('rng-k');
+    if (rngK) {
+      rngK.addEventListener('input', function () {
+        var kVal = parseFloat(rngK.value);
+        if (ultimoK >= 0 && kVal < 0 && quadrantesAtivo === 1) {
+          definirQuadrantes(4, true);
+        }
+        ultimoK = kVal;
+        desenharCanvasVariacoes();
+      });
+    }
+
+    ['rng-b', 'rng-x0'].forEach(function (id) {
       var el = byId(id);
       if (el) el.addEventListener('input', desenharCanvasVariacoes);
     });

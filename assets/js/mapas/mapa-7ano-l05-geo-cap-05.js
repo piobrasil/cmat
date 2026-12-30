@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-5/revisao-geo-cap-05.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 5",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 18",
       "tituloHtml": "Adição e subtração de ângulos",
       "tituloTexto": "Adição e subtração de ângulos",
-      "resumoCurto": "Operações na base 60 (graus, minutos e…",
+      "resumoCurto": "Operações na base 60 (graus, minutos e segundos) com reagrupamento e empréstimo.",
       "descricaoHtml": "Operações na base 60 (graus, minutos e segundos) com reagrupamento e empréstimo.",
       "formulaHtml": "<span>60' → +1° • 1° → 60'</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 19",
       "tituloHtml": "Multiplicação e divisão de ângulos",
       "tituloTexto": "Multiplicação e divisão de ângulos",
-      "resumoCurto": "Produto por natural e divisão de ângulos em…",
+      "resumoCurto": "Produto por natural e divisão de ângulos em graus, minutos e segundos.",
       "descricaoHtml": "Produto por natural e divisão de ângulos em graus, minutos e segundos.",
       "formulaHtml": "<span>3 · (14° 25') = 42° 75' = 43° 15'</span>",
       "exemploHtml": "",

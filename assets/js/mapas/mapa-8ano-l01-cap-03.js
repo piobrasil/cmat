@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-1/revisao-cap-03.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 3",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 10",
       "tituloHtml": "Raiz quadrada",
       "tituloTexto": "Raiz quadrada",
-      "resumoCurto": "Cálculo de raízes por decomposição em…",
+      "resumoCurto": "Cálculo de raízes por decomposição em fatores primos",
       "descricaoHtml": "Para um número real não negativo <span class=\"m-var\">a</span>, sua raiz quadrada é o número não negativo <span class=\"m-var\">b</span> cujo quadrado é <span class=\"m-var\">a</span>:",
       "formulaHtml": "<span>√<span class=\"m-var\">a</span> = <span class=\"m-var\">b</span> ⇔ <span class=\"m-var\">b</span><sup>2</sup> = <span class=\"m-var\">a</span> (b ≥ 0)</span>",
       "exemploHtml": "",

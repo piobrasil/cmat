@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-5/revisao-cap-10.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 10",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 82",
       "tituloHtml": "Equação fracionária redutível ao 2º grau",
       "tituloTexto": "Equação fracionária redutível ao 2º grau",
-      "resumoCurto": "Condição de existência no denominador, MMC…",
+      "resumoCurto": "Condição de existência no denominador, MMC algébrico e redução",
       "descricaoHtml": "Como <strong>não existe divisão por zero</strong>, antes de eliminar os denominadores devemos listar os valores proibidos para <span class=\"m-var\">x</span>:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">A</span>(<span class=\"m-var\">x</span>)</span><span class=\"den\"><span class=\"m-var\">B</span>(<span class=\"m-var\">x</span>)</span></span> = <span class=\"m-var\">C</span>(<span class=\"m-var\">x</span>) ⇒ <strong><span class=\"m-var\">B</span>(<span class=\"m-var\">x</span>) ≠ 0</strong>",
       "exemploHtml": "em <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\"><span class=\"m-var\">x</span> − 2</span></span> + <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">x</span></span><span class=\"den\"><span class=\"m-var\">x</span> + 1</span></span> = 4</span>, a condição de existência é <strong><span class=\"m-var\">x</span> ≠ 2 e <span class=\"m-var\">x</span> ≠ −1</strong>.",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 83–84",
       "tituloHtml": "Equação biquadrada",
       "tituloTexto": "Equação biquadrada",
-      "resumoCurto": "Substituição y = x² e análise de 0 a 4…",
+      "resumoCurto": "Substituição y = x² e análise de 0 a 4 raízes reais",
       "descricaoHtml": "Uma equação biquadrada tem apenas potências pares de <span class=\"m-var\">x</span> (<span class=\"m-var\">x</span><sup>4</sup> e <span class=\"m-var\">x</span><sup>2</sup>). Fazendo <strong><span class=\"m-var\">y</span> = <span class=\"m-var\">x</span><sup>2</sup></strong> (logo <span class=\"m-var\">x</span><sup>4</sup> = <span class=\"m-var\">y</span><sup>2</sup>):",
       "formulaHtml": "<span class=\"m-var\">ax</span><sup>4</sup> + <span class=\"m-var\">bx</span><sup>2</sup> + <span class=\"m-var\">c</span> = 0 ⇒ <strong><span class=\"m-var\">ay</span><sup>2</sup> + <span class=\"m-var\">by</span> + <span class=\"m-var\">c</span> = 0</strong>",
       "exemploHtml": "<strong>Simetria perfeita:</strong> toda raiz não nula aparece em par oposto (+<span class=\"m-var\">r</span> e −<span class=\"m-var\">r</span>), portanto a soma das raízes de qualquer biquadrada é sempre <strong>0</strong>!",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 85–86",
       "tituloHtml": "Equação irracional",
       "tituloTexto": "Equação irracional",
-      "resumoCurto": "Isolamento do radical, elevação ao quadrado…",
+      "resumoCurto": "Isolamento do radical, elevação ao quadrado e eliminação de raízes estranhas",
       "descricaoHtml": "Equações irracionais têm a incógnita dentro de um radical. Para eliminá-lo sem criar contas gigantes:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Se houver dois radicais:</strong> isole um deles, eleve ao quadrado, isole o radical restante e eleve uma segunda vez.",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 87–88",
       "tituloHtml": "Sistema de equações do 2º grau",
       "tituloTexto": "Sistema de equações do 2º grau",
-      "resumoCurto": "Método da substituição e interpretação…",
+      "resumoCurto": "Método da substituição e interpretação geométrica (reta × curva)",
       "descricaoHtml": "Em um sistema com uma equação do 1º grau e outra do 2º grau, o caminho mais seguro é:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Atalho por fatoração:</strong> quando aparecer <span class=\"m-var\">x</span><sup>2</sup> − <span class=\"m-var\">y</span><sup>2</sup> = (<span class=\"m-var\">x</span> + <span class=\"m-var\">y</span>)(<span class=\"m-var\">x</span> − <span class=\"m-var\">y</span>), substitua o fator conhecido para reduzir o sistema ao 1º grau!",
@@ -215,7 +215,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 89–90",
       "tituloHtml": "Situações-problema",
       "tituloTexto": "Situações-problema",
-      "resumoCurto": "Modelagem algébrica e seleção de raízes…",
+      "resumoCurto": "Modelagem algébrica e seleção de raízes coerentes com o contexto",
       "descricaoHtml": "Modelagem algébrica e seleção de raízes coerentes com o contexto",
       "formulaHtml": "",
       "exemploHtml": "<strong>Modelos recorrentes:</strong><br/> • <strong>Áreas com moldura:</strong> (<span class=\"m-var\">L</span> + 2<span class=\"m-var\">x</span>)(<span class=\"m-var\">C</span> + 2<span class=\"m-var\">x</span>) = Área total.<br/> • <strong>Rateio de despesa:</strong> <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">Total</span><span class=\"den\"><span class=\"m-var\">n</span> − <span class=\"m-var\">k</span></span></span> − <span class=\"frac\"><span class=\"num\">Total</span><span class=\"den\"><span class=\"m-var\">n</span></span></span> = acréscimo</span>.",

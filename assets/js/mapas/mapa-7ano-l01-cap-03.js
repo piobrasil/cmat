@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-1/revisao-cap-03.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 3",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 11–12",
       "tituloHtml": "Divisão de números inteiros",
       "tituloTexto": "Divisão de números inteiros",
-      "resumoCurto": "Quociente exato, regra de sinais e…",
+      "resumoCurto": "Quociente exato, regra de sinais e impossibilidade da divisão por zero",
       "descricaoHtml": "Dividir a por b (com b ≠ 0) significa encontrar o inteiro q tal que q · b = a:",
       "formulaHtml": "<span>(−36) ÷ (+9) = −4 pois (−4)·(+9) = −36</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 13–14",
       "tituloHtml": "Potenciação de números inteiros",
       "tituloTexto": "Potenciação de números inteiros",
-      "resumoCurto": "Base negativa com expoente par/ímpar e…",
+      "resumoCurto": "Base negativa com expoente par/ímpar e propriedades das potências",
       "descricaoHtml": "Quando a base negativa está entre parênteses, o sinal também é repetido na multiplicação:",
       "formulaHtml": "<span>(−3)<sup>2</sup> = +9 • (−3)<sup>3</sup> = −27</span>",
       "exemploHtml": "<strong>Armadilha clássica:</strong> (−4)<sup>2</sup> = +16, mas −4<sup>2</sup> = −(4·4) = −16!",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 15",
       "tituloHtml": "Raiz quadrada de um número inteiro",
       "tituloTexto": "Raiz quadrada de um número inteiro",
-      "resumoCurto": "Quadrados perfeitos, raiz quadrada exata e…",
+      "resumoCurto": "Quadrados perfeitos, raiz quadrada exata e restrição em ℤ",
       "descricaoHtml": "A raiz quadrada de um inteiro não negativo a é o número não negativo b cujo quadrado vale a:",
       "formulaHtml": "<span>√a = b ⇔ b<sup>2</sup> = a (b ≥ 0)</span>",
       "exemploHtml": "",

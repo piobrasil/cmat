@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-2/revisao-cap-09.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 9",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 41–42",
       "tituloHtml": "Notação científica",
       "tituloTexto": "Notação científica",
-      "resumoCurto": "Escrita a · 10ⁿ para escalas astronômicas e…",
+      "resumoCurto": "Escrita a · 10ⁿ para escalas astronômicas e microscópicas",
       "descricaoHtml": "Um número está em notação científica quando escrito como produto de uma mantissa a por uma potência de 10:",
       "formulaHtml": "<span>N = a · 10<sup>n</sup> (1 ≤ a &lt; 10, n ∈ ℤ)</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 43–44",
       "tituloHtml": "Radiciação de números racionais",
       "tituloTexto": "Radiciação de números racionais",
-      "resumoCurto": "Raiz quadrada exata de frações e decimais…",
+      "resumoCurto": "Raiz quadrada exata de frações e decimais positivos",
       "descricaoHtml": "Para frações não negativas cujos termos são quadrados perfeitos:",
       "formulaHtml": "<span>√(<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span>) = <span class=\"frac\"><span class=\"num\">√a</span><span class=\"den\">√b</span></span></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 45",
       "tituloHtml": "Expressões numéricas com racionais",
       "tituloTexto": "Expressões numéricas com racionais",
-      "resumoCurto": "Hierarquia operacional completa envolvendo…",
+      "resumoCurto": "Hierarquia operacional completa envolvendo potências, raízes e frações",
       "descricaoHtml": "Mantenha disciplina absoluta na ordem de resolução:",
       "formulaHtml": "<span>1º Potências/Raízes → 2º × e ÷ → 3º + e − (com MMC)</span>",
       "exemploHtml": "",

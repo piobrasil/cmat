@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-1/revisao-cap-05.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 5",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 21–22",
       "tituloHtml": "Mínimo Múltiplo Comum (MMC)",
       "tituloTexto": "Mínimo Múltiplo Comum (MMC)",
-      "resumoCurto": "Cálculo por decomposição simultânea e ciclos…",
+      "resumoCurto": "Cálculo por decomposição simultânea e ciclos periódicos",
       "descricaoHtml": "O MMC de dois ou mais números naturais não nulos é o menor número positivo que é múltiplo de todos eles ao mesmo tempo:",
       "formulaHtml": "<span>MMC(12, 18) = 36</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 23–24",
       "tituloHtml": "Máximo Divisor Comum (MDC)",
       "tituloTexto": "Máximo Divisor Comum (MDC)",
-      "resumoCurto": "Divisores comuns, decomposição em primos e…",
+      "resumoCurto": "Divisores comuns, decomposição em primos e divisões sucessivas",
       "descricaoHtml": "O MDC de dois ou mais números naturais é o maior número que divide exatamente todos eles ao mesmo tempo:",
       "formulaHtml": "<span>MDC(24, 36) = 12</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 25",
       "tituloHtml": "Situações-problema com MMC e MDC",
       "tituloTexto": "Situações-problema com MMC e MDC",
-      "resumoCurto": "Identificação de encontros periódicos e…",
+      "resumoCurto": "Identificação de encontros periódicos e partilhas em grupos iguais",
       "descricaoHtml": "Palavras-chave: <em>'juntos novamente'</em>, <em>'de tanto em tanto tempo'</em>, <em>'menor quantidade que pode ser agrupada sem sobra'</em>:",
       "formulaHtml": "<span>Ciclos de 12 min e 18 min ⇒ MMC = 36 min</span>",
       "exemploHtml": "",

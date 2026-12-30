@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-8/revisao-cap-20.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 20",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 148–150",
       "tituloHtml": "Situações-problema envolvendo inequaões do 1º grau",
       "tituloTexto": "Situações-problema envolvendo inequaões do 1º grau",
-      "resumoCurto": "Situações-problema envolvendo inequações do…",
+      "resumoCurto": "Situações-problema envolvendo inequações do 1º grau",
       "descricaoHtml": "Cada expressão do cotidiano corresponde exatamente a um símbolo:",
       "formulaHtml": "<span>No máximo: ≤ • Pelo menos / no mínimo: ≥ • Acima de: &gt; • Abaixo de: &lt;</span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 154–156",
       "tituloHtml": "Situações-problema envolvendo sistema de inequações do 1º grau",
       "tituloTexto": "Situações-problema envolvendo sistema de inequações do 1º grau",
-      "resumoCurto": "Situações-problema envolvendo sistema de…",
+      "resumoCurto": "Situações-problema envolvendo sistema de inequações do 1º grau",
       "descricaoHtml": "Muitas situações reais exigem ficar <strong>acima de um mínimo</strong> e <strong>abaixo de um máximo</strong> simultaneamente:",
       "formulaHtml": "<span>Mínimo ≤ Expressão(x) ≤ Máximo</span>",
       "exemploHtml": "",

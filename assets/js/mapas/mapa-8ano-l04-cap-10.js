@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-4/revisao-cap-10.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 10",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 63–64",
       "tituloHtml": "Soma dos ângulos de um polígono",
       "tituloTexto": "Soma dos ângulos de um polígono",
-      "resumoCurto": "Soma das medidas dos ângulos internos; Soma…",
+      "resumoCurto": "Soma das medidas dos ângulos internos; Soma das medidas dos ângulos externos",
       "descricaoHtml": "Traçando todas as diagonais a partir de um vértice, dividimos o polígono de <span class=\"m-var\">n</span> lados em <strong>(n − 2) triângulos</strong>, cada um somando 180°:",
       "formulaHtml": "<span>S<sub>i</sub> = (n − 2) · 180°</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 65–67",
       "tituloHtml": "Ângulos internos e externos dos polígonos regulares",
       "tituloTexto": "Ângulos internos e externos dos polígonos regulares",
-      "resumoCurto": "Ângulo interno do polígono regular; Ângulo…",
+      "resumoCurto": "Ângulo interno do polígono regular • Ângulo externo do polígono regular • Construção de polígono regular",
       "descricaoHtml": "Em um polígono <strong>regular</strong>, todos os lados são congruentes e todos os ângulos internos têm a mesma medida:",
       "formulaHtml": "<span>a<sub>e</sub> = <span class=\"frac\"><span class=\"num\">360°</span><span class=\"den\">n</span></span> • a<sub>i</sub> = 180° − a<sub>e</sub> = <span class=\"frac\"><span class=\"num\">(n − 2) · 180°</span><span class=\"den\">n</span></span></span>",
       "exemploHtml": "",

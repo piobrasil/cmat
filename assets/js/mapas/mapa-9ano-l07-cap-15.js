@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-7/revisao-cap-15.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 15",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 121–123",
       "tituloHtml": "Inequações do 1º grau – Estudo do sinal de uma função polinomial do 1º grau",
       "tituloTexto": "Inequações do 1º grau – Estudo do sinal de uma função polinomial do 1º grau",
-      "resumoCurto": "Inequações do 1º grau; Estudo do sinal da…",
+      "resumoCurto": "Inequações do 1º grau; Estudo do sinal da função afim",
       "descricaoHtml": "Uma inequação do 1º grau reduz-se a uma das formas <span class=\"m-var\">ax</span> + <span class=\"m-var\">b</span> &gt; 0, ≥ 0, &lt; 0 ou ≤ 0 (<span class=\"m-var\">a</span> ≠ 0). Isolamos <span class=\"m-var\">x</span> como em uma equação, respeitando a <strong>regra fundamental da desigualdade</strong>:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 124–126",
       "tituloHtml": "Inequações do 2º grau – Estudo do sinal de uma função polinomial do 2º grau",
       "tituloTexto": "Inequações do 2º grau – Estudo do sinal de uma função polinomial do 2º grau",
-      "resumoCurto": "Estudo do sinal da parábola; Inequações do…",
+      "resumoCurto": "Estudo do sinal da parábola; Inequações do 2º grau",
       "descricaoHtml": "Para resolver <span class=\"m-var\">ax</span><sup>2</sup> + <span class=\"m-var\">bx</span> + <span class=\"m-var\">c</span> ≷ 0, nunca basta apenas isolar <span class=\"m-var\">x</span>! Seguimos 3 etapas: <strong>(1) achar os zeros</strong> via Bhaskara, <strong>(2) esboçar o eixo <span class=\"m-var\">x</span> e a concavidade</strong> (<span class=\"m-var\">a</span> &gt; 0 ou <span class=\"m-var\">a</span> &lt; 0) e <strong>(3) ler os sinais</strong>:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> <strong>ODA - Loteria das Inequações</strong> — pratique a escolha do conjunto solução correto a partir do gráfico.",

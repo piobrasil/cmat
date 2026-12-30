@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-1/revisao-geo-cap-01.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 1",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 1",
       "tituloHtml": "Eixos de simetria",
       "tituloTexto": "Eixos de simetria",
-      "resumoCurto": "Simetria axial em figuras planas e…",
+      "resumoCurto": "Simetria axial em figuras planas e identificação de eixos",
       "descricaoHtml": "Uma reta é eixo de simetria de uma figura quando, ao dobrá-la sobre essa reta, as duas metades coincidem exatamente:",
       "formulaHtml": "<span>d(P, eixo) = d(P', eixo) e PP' ⊥ eixo</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 2",
       "tituloHtml": "Plano cartesiano e simetria na origem",
       "tituloTexto": "Plano cartesiano e simetria na origem",
-      "resumoCurto": "Coordenadas (x, y) nos 4 quadrantes e…",
+      "resumoCurto": "Coordenadas (x, y) nos 4 quadrantes e simétrico (−x, −y)",
       "descricaoHtml": "Dois eixos perpendiculares (abscissas x e ordenadas y) dividem o plano em 4 quadrantes:",
       "formulaHtml": "<span>Q1(+,+) • Q2(−,+) • Q3(−,−) • Q4(+,−)</span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 4",
       "tituloHtml": "Ampliação e redução no plano",
       "tituloTexto": "Ampliação e redução no plano",
-      "resumoCurto": "Multiplicação das coordenadas por fator k e…",
+      "resumoCurto": "Multiplicação das coordenadas por fator k e proporcionalidade",
       "descricaoHtml": "Multiplicando cada coordenada (x, y) por um fator positivo k:",
       "formulaHtml": "<span>(x, y) → (k·x, k·y)</span>",
       "exemploHtml": "",
@@ -215,7 +215,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 5",
       "tituloHtml": "Combinação de simetrias",
       "tituloTexto": "Combinação de simetrias",
-      "resumoCurto": "Composição de reflexões e transformações de…",
+      "resumoCurto": "Composição de reflexões e transformações de polígonos no plano",
       "descricaoHtml": "Refletir uma figura no eixo x e em seguida no eixo y produz exatamente a simetria em relação à origem:",
       "formulaHtml": "<span>(x, y) → (x, −y) → (−x, −y)</span>",
       "exemploHtml": "",

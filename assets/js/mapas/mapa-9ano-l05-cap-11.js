@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-5/revisao-cap-11.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 11",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 91–92",
       "tituloHtml": "Teorema de Pitágoras",
       "tituloTexto": "Teorema de Pitágoras",
-      "resumoCurto": "Relação a² = b² + c², demonstração por áreas…",
+      "resumoCurto": "Relação a² = b² + c², demonstração por áreas e ternos pitagóricos",
       "descricaoHtml": "Em todo triângulo retângulo, o quadrado da medida da <strong>hipotenusa</strong> (<span class=\"m-var\">a</span>, oposta ao ângulo de 90°) é igual à soma dos quadrados das medidas dos <strong>catetos</strong> (<span class=\"m-var\">b</span> e <span class=\"m-var\">c</span>):",
       "formulaHtml": "<strong><span class=\"m-var\">a</span><sup>2</sup> = <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup></strong>",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> ODA - Teorema de Pitágoras",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 93–94",
       "tituloHtml": "Relações métricas no triângulo retângulo",
       "tituloTexto": "Relações métricas no triângulo retângulo",
-      "resumoCurto": "Semelhança pela altura relativa à hipotenusa…",
+      "resumoCurto": "Semelhança pela altura relativa à hipotenusa (h² = mn, b² = am, c² = an, ah = bc)",
       "descricaoHtml": "Ao traçar a altura <span class=\"m-var\">h</span> relativa à hipotenusa <span class=\"m-var\">a</span>, ela divide <span class=\"m-var\">a</span> em duas projeções ortogonais <strong><span class=\"m-var\">m</span></strong> e <strong><span class=\"m-var\">n</span></strong>, gerando 3 triângulos semelhantes:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 95",
       "tituloHtml": "Aplicações do teorema de Pitágoras e relações métricas",
       "tituloTexto": "Aplicações do teorema de Pitágoras e relações métricas",
-      "resumoCurto": "Diagonal do quadrado, altura do triângulo…",
+      "resumoCurto": "Diagonal do quadrado, altura do triângulo equilátero e figuras compostas",
       "descricaoHtml": "Traçando uma diagonal <span class=\"m-var\">d</span> em um quadrado de lado <span class=\"m-var\">ℓ</span>, formamos um triângulo retângulo de catetos <span class=\"m-var\">ℓ</span> e <span class=\"m-var\">ℓ</span>:",
       "formulaHtml": "<span class=\"m-var\">d</span><sup>2</sup> = <span class=\"m-var\">ℓ</span><sup>2</sup> + <span class=\"m-var\">ℓ</span><sup>2</sup> = 2<span class=\"m-var\">ℓ</span><sup>2</sup> ⇒ <strong><span class=\"m-var\">d</span> = <span class=\"m-var\">ℓ</span><span class=\"rad\"><span class=\"rad-val\">2</span></span></strong>",
       "exemploHtml": "",

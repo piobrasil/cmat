@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-4/revisao-cap-07.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 7",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 59",
       "tituloHtml": "Racionalização com produto notável",
       "tituloTexto": "Racionalização com produto notável",
-      "resumoCurto": "Produto notável aplicado na racionalização…",
+      "resumoCurto": "Produto notável aplicado na racionalização de denominadores",
       "descricaoHtml": "Quando o denominador é uma soma ou diferença com radicais quadráticos — como <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> + <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span> ou <span class=\"m-var\">a</span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span> —, multiplicamos numerador e denominador pelo <strong>fator conjugado</strong> (trocando o sinal entre os dois termos):",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">k</span></span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> + <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span></span></span> · <span class=\"frac\"><span class=\"num\"><span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span></span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span></span></span> = <strong><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">k</span>(<span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span>)</span><span class=\"den\"><span class=\"m-var\">a</span> − <span class=\"m-var\">b</span></span></span></strong>",
       "exemploHtml": "",

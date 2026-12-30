@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-8/revisao-cap-20.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 20",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 157–159",
       "tituloHtml": "Média aritmética e média ponderada",
       "tituloTexto": "Média aritmética e média ponderada",
-      "resumoCurto": "Média aritmética; Média ponderada por pesos…",
+      "resumoCurto": "Média aritmética; Média ponderada por pesos e frequências",
       "descricaoHtml": "É o quociente entre a soma de todos os valores e a quantidade total <span class=\"m-var\">n</span> de dados considerados:",
       "formulaHtml": "<strong><span class=\"m-var\">M</span><sub>a</sub></strong> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">x</span><sub>1</sub> + <span class=\"m-var\">x</span><sub>2</sub> + … + <span class=\"m-var\">x</span><sub>n</sub></span><span class=\"den\"><span class=\"m-var\">n</span></span></span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 160–162",
       "tituloHtml": "Mediana e moda",
       "tituloTexto": "Mediana e moda",
-      "resumoCurto": "Rol; Mediana (quantidade ímpar e par); Moda…",
+      "resumoCurto": "Rol; Mediana (quantidade ímpar e par); Moda (unimodal, bimodal, amodal)",
       "descricaoHtml": "Antes de procurar o centro, é obrigatório organizar os dados em ordem crescente ou decrescente (<strong>rol</strong>):",
       "formulaHtml": "<span class=\"m-expr m-expr-md\"><span class=\"m-var\">M</span><sub>d</sub> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">x</span><sub>centro 1</sub> + <span class=\"m-var\">x</span><sub>centro 2</sub></span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",

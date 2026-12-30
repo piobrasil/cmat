@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-3/revisao-cap-05.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 5",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -88,7 +88,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 49–50",
       "tituloHtml": "Teorema fundamental da semelhança – Triângulos semelhantes",
       "tituloTexto": "Teorema fundamental da semelhança – Triângulos semelhantes",
-      "resumoCurto": "Teorema fundamental da semelhança –…",
+      "resumoCurto": "Teorema fundamental da semelhança – Triângulos semelhantes",
       "descricaoHtml": "Se traçarmos um segmento interno <strong>MN</strong> paralelo a qualquer um dos lados de um triângulo ABC (por exemplo, <strong>MN // BC</strong>), o novo triângulo formado será semelhante ao original:",
       "formulaHtml": "<strong>MN // BC ⇒ ΔABC ∼ ΔAMN</strong>",
       "exemploHtml": "",

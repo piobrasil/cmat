@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-2/revisao-geo-cap-02.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 2",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 6",
       "tituloHtml": "Simetria de translação",
       "tituloTexto": "Simetria de translação",
-      "resumoCurto": "Deslocamento por vetor (Δx, Δy) preservando…",
+      "resumoCurto": "Deslocamento por vetor (Δx, Δy) preservando forma e orientação",
       "descricaoHtml": "Na translação, todos os pontos da figura se movem na mesma direção, mesmo sentido e mesma distância:",
       "formulaHtml": "<span>P(x, y) → P'(x + Δx, y + Δy)</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 8",
       "tituloHtml": "Simetria de reflexão",
       "tituloTexto": "Simetria de reflexão",
-      "resumoCurto": "Espelhamento em relação a retas horizontais…",
+      "resumoCurto": "Espelhamento em relação a retas horizontais, verticais e oblíquas",
       "descricaoHtml": "A reflexão inverte a orientação da figura (como olhar a mão direita no espelho e ver a mão esquerda):",
       "formulaHtml": "<span>Eixo y: (−x, y) • Eixo x: (x, −y) • Reta y = x: (y, x)</span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 9",
       "tituloHtml": "Combinação de transformações",
       "tituloTexto": "Combinação de transformações",
-      "resumoCurto": "Sequências de translação, rotação e reflexão…",
+      "resumoCurto": "Sequências de translação, rotação e reflexão em mosaicos",
       "descricaoHtml": "Ao combinar transformações diferentes (como reflexão + translação ou rotação + translação), trocar a ordem pode mudar o resultado final:",
       "formulaHtml": "<span>T<sub>2</sub>( T<sub>1</sub>(P) ) ≠ T<sub>1</sub>( T<sub>2</sub>(P) ) em geral</span>",
       "exemploHtml": "",

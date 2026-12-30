@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-1/revisao-cap-04.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 4",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 16–17",
       "tituloHtml": "Expressões numéricas em ℤ",
       "tituloTexto": "Expressões numéricas em ℤ",
-      "resumoCurto": "Ordem de operações e eliminação de…",
+      "resumoCurto": "Ordem de operações e eliminação de parênteses, colchetes e chaves",
       "descricaoHtml": "Respeite sempre a prioridade operacional, da esquerda para a direita em cada nível:",
       "formulaHtml": "<span>1º Potências e Raízes → 2º × e ÷ → 3º + e −</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 18–19",
       "tituloHtml": "Múltiplos e divisores",
       "tituloTexto": "Múltiplos e divisores",
-      "resumoCurto": "Critérios de divisibilidade, múltiplos e…",
+      "resumoCurto": "Critérios de divisibilidade, múltiplos e conjunto de divisores",
       "descricaoHtml": "Um número natural a é múltiplo de b quando existe k ∈ ℕ tal que a = b · k (resto zero na divisão):",
       "formulaHtml": "<span>M(6) = {0, 6, 12, 18, …} • D(12) = {1, 2, 3, 4, 6, 12}</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 20",
       "tituloHtml": "Números primos e decomposição",
       "tituloTexto": "Números primos e decomposição",
-      "resumoCurto": "Crivo de Eratóstenes e fatoração em fatores…",
+      "resumoCurto": "Crivo de Eratóstenes e fatoração em fatores primos",
       "descricaoHtml": "Um número natural maior que 1 é primo quando possui exatamente dois divisores naturais: 1 e ele mesmo:",
       "formulaHtml": "<span>Primos: {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …}</span>",
       "exemploHtml": "",

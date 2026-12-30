@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-8/revisao-cap-19.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 19",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 151",
       "tituloHtml": "Lucro e prejuízo",
       "tituloTexto": "Lucro e prejuízo",
-      "resumoCurto": "Lucro e prejuízo; Taxas sobre o preço de…",
+      "resumoCurto": "Lucro e prejuízo; Taxas sobre o preço de compra; Remarcações sucessivas",
       "descricaoHtml": "Sendo <strong><span class=\"m-var\">C</span></strong> o preço de compra (incluindo custos) e <strong><span class=\"m-var\">V</span></strong> o preço de venda:",
       "formulaHtml": "<span class=\"m-expr m-expr-md\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">L</span></span><span class=\"den\"><span class=\"m-var\">C</span></span></span></span>",
       "exemploHtml": "Blusa comprada por R$ 25,00 e vendida por R$ 30,00 gera lucro de R$ 5,00, ou seja, 5 ÷ 25 = 0,20 = <strong>20%</strong> sobre a compra.",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 152–153",
       "tituloHtml": "Juros simples",
       "tituloTexto": "Juros simples",
-      "resumoCurto": "Juros simples; Montante; Compatibilidade…",
+      "resumoCurto": "Juros simples; Montante; Compatibilidade entre taxa e tempo",
       "descricaoHtml": "Nos <strong>juros simples</strong>, a remuneração incide sempre apenas sobre o <strong>capital inicial (<span class=\"m-var\">C</span>)</strong>, produzindo um acréscimo constante a cada período:",
       "formulaHtml": "",
       "exemploHtml": "R$ 3.000,00 a 4% a.m. por 5 meses gera <span class=\"m-var\">j</span> = 3.000 · 0,04 · 5 = R$ 600,00 e <span class=\"m-var\">M</span> = R$ 3.600,00.",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 154–156",
       "tituloHtml": "Juros compostos",
       "tituloTexto": "Juros compostos",
-      "resumoCurto": "Juros compostos por multiplicações…",
+      "resumoCurto": "Juros compostos por multiplicações sucessivas; Taxas variáveis; Crédito",
       "descricaoHtml": "Nos <strong>juros compostos</strong>, os juros de cada período são incorporados ao saldo, passando a render juros no período seguinte. Sem precisar decorar fórmulas rígidas, multiplicamos pelo fator <strong>(1 + <span class=\"m-var\">i</span>)</strong> a cada etapa:",
       "formulaHtml": "<span class=\"m-var\">M</span> = <span class=\"m-var\">C</span> · 1,05 · 1,05 · 1,05",
       "exemploHtml": "<strong>Observação:</strong> Para prazos maiores que 1 período, os juros compostos sempre superam os juros simples de mesma taxa!",

@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-1/revisao-cap-01.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 1",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 1–2",
       "tituloHtml": "Razão",
       "tituloTexto": "Razão",
-      "resumoCurto": "Números racionais; Termos de uma razão…",
+      "resumoCurto": "Números racionais • Termos de uma razão • Razões equivalentes • Razão entre grandezas de mesma espécie • Escala • Razão entre grandezas de espécies diferentes",
       "descricaoHtml": "Todo número que pode ser escrito como razão (quociente) entre dois inteiros, com denominador diferente de zero, pertence ao conjunto dos racionais:",
       "formulaHtml": "<span>ℚ = {</span> <span class=\"frac\"><span class=\"num m-var\">a</span><span class=\"den m-var\">b</span></span> <span>| <span class=\"m-var\">a</span> ∈ ℤ , <span class=\"m-var\">b</span> ∈ ℤ* }</span>",
       "exemploHtml": "<span class=\"m-expr\"><span>5 =</span><span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">1</span></span><span>; 0,4 =</span><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span><span>; 0,333... =</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>",
@@ -102,7 +102,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 3–4",
       "tituloHtml": "Proporção",
       "tituloTexto": "Proporção",
-      "resumoCurto": "Termos de uma proporção; Propriedade…",
+      "resumoCurto": "Termos de uma proporção; Propriedade fundamental das proporções",
       "descricaoHtml": "Quando duas razões são equivalentes, a igualdade entre elas forma uma <strong>proporção</strong>:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num m-var\">a</span><span class=\"den m-var\">b</span></span> <span>=</span> <span class=\"frac\"><span class=\"num m-var\">c</span><span class=\"den m-var\">d</span></span> <span style=\"font-size:0.9rem; color:var(--text-sec); margin-left:0.45rem;\">(com <span class=\"m-var\">b</span> ≠ 0 e <span class=\"m-var\">d</span> ≠ 0)</span>",
       "exemploHtml": "<strong>Exemplo das avaliações:</strong> Acertar 32 de 40 testes ou 24 de 30 testes gera a mesma nota <strong>8,0</strong> na escala de 0 a 10, pois <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">32</span><span class=\"den\">40</span></span> = <span class=\"frac\"><span class=\"num\">24</span><span class=\"den\">30</span></span> = <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> = <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">10</span></span></span>.",
@@ -177,7 +177,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 5–7",
       "tituloHtml": "Regra de três",
       "tituloTexto": "Regra de três",
-      "resumoCurto": "Grandezas diretamente proporcionais…",
+      "resumoCurto": "Grandezas diretamente proporcionais • Grandezas inversamente proporcionais • Regra de três simples",
       "descricaoHtml": "<strong>Grandeza</strong> é tudo que pode ser medido, mensurado ou contado. Duas grandezas são <strong>diretamente proporcionais</strong> quando a razão entre valores da primeira é igual à razão entre os valores correspondentes da segunda:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Propriedade:</strong> duplicando o número de ovos, duplica-se o número de bolos; triplicando um, triplica-se o outro. A razão mantém-se constante (<span class=\"m-inline\">3 : 1</span>).",
@@ -313,7 +313,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 11–18",
       "tituloHtml": "Variações e Gráficos",
       "tituloTexto": "Variações e Gráficos",
-      "resumoCurto": "Constante de proporcionalidade…",
+      "resumoCurto": "Constante de proporcionalidade; Representação gráfica de proporção direta",
       "descricaoHtml": "Duas grandezas são diretamente proporcionais quando a razão entre seus valores correspondentes é constante:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num m-var\">y</span><span class=\"den m-var\">x</span></span> <span>=</span><span class=\"m-var\">k</span> <span style=\"margin:0 0.45rem; color:var(--text-muted);\">⇔</span> <span class=\"m-var\">y</span><span>=</span><span class=\"m-var\">k</span><span>·</span><span class=\"m-var\">x</span>",
       "exemploHtml": "Se 1 litro de combustível custa R$ 6,00 (<span class=\"m-inline\"><span class=\"m-var\">k</span> = 6</span>), então <span class=\"m-inline\"><span class=\"m-var\">y</span> = 6·<span class=\"m-var\">x</span></span>. Para 5 L paga-se R$ 30,00; dobrando para 10 L, o custo dobra para R$ 60,00.",

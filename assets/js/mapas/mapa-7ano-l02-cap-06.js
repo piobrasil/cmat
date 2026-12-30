@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-2/revisao-cap-06.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 6",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 26–27",
       "tituloHtml": "Introdução aos números racionais",
       "tituloTexto": "Introdução aos números racionais",
-      "resumoCurto": "Conjunto ℚ, frações, decimais e localização…",
+      "resumoCurto": "Conjunto ℚ, frações, decimais e localização na reta numérica",
       "descricaoHtml": "Todo número que pode ser escrito na forma de fração <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> (com a, b ∈ ℤ e b ≠ 0) é um número racional:",
       "formulaHtml": "<span>ℚ = { <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> | a ∈ ℤ, b ∈ ℤ* }</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 28–29",
       "tituloHtml": "Adição e subtração de números racionais",
       "tituloTexto": "Adição e subtração de números racionais",
-      "resumoCurto": "Denominadores iguais e diferentes via MMC e…",
+      "resumoCurto": "Denominadores iguais e diferentes via MMC e sinais em ℚ",
       "descricaoHtml": "Para somar ou subtrair frações de denominadores distintos, encontramos frações equivalentes pelo MMC:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> + <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">d</span></span> ⇒ MMC(b, d)</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 30",
       "tituloHtml": "Situações-problema com racionais (I)",
       "tituloTexto": "Situações-problema com racionais (I)",
-      "resumoCurto": "Resolução de problemas cotidianos com soma e…",
+      "resumoCurto": "Resolução de problemas cotidianos com soma e subtração em ℚ",
       "descricaoHtml": "Quando somamos frações que representam partes de um mesmo todo, o que falta para completar o inteiro é 1 − soma:",
       "formulaHtml": "<span>Restante = 1 − (parte<sub>1</sub> + parte<sub>2</sub>)</span>",
       "exemploHtml": "",

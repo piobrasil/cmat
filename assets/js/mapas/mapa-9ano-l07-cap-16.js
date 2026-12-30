@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-7/revisao-cap-16.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 16",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 127–128",
       "tituloHtml": "Lei dos cossenos",
       "tituloTexto": "Lei dos cossenos",
-      "resumoCurto": "Lei dos cossenos; Ângulos obtusos e…",
+      "resumoCurto": "Lei dos cossenos; Ângulos obtusos e suplementares",
       "descricaoHtml": "Em um triângulo qualquer podem surgir ângulos obtusos. Para α + β = 180° (suplementares):",
       "formulaHtml": "• <strong>sen (180° − θ) = + sen θ</strong> (sempre positivo) • <strong>cos (180° − θ) = − cos θ</strong> (negativo no obtuso!)",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 129–130",
       "tituloHtml": "Lei dos senos",
       "tituloTexto": "Lei dos senos",
-      "resumoCurto": "Lei dos senos e diâmetro 2R da…",
+      "resumoCurto": "Lei dos senos e diâmetro 2R da circunferência circunscrita",
       "descricaoHtml": "Em todo triângulo <span class=\"m-var\">ABC</span> inscrito em uma circunferência de raio <strong><span class=\"m-var\">R</span></strong>, as medidas dos lados são diretamente proporcionais aos senos dos ângulos opostos, e essa razão constante vale exatamente o <strong>diâmetro 2<span class=\"m-var\">R</span></strong>:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\">sen <span class=\"m-var\">Â</span></span></span> <span>=</span> <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span></span><span class=\"den\">sen <span class=\"m-var\">B̂</span></span></span> <span>=</span> <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\">sen <span class=\"m-var\">Ĉ</span></span></span> <span>= <strong>2<span class=\"m-var\">R</span></strong></span>",
       "exemploHtml": "<strong>Atalho de prova:</strong> se um triângulo está inscrito num círculo de raio <span class=\"m-var\">R</span> = 10, o lado oposto ao ângulo de 30° mede <span class=\"m-var\">a</span> = 2·10·sen 30° = 20·(1/2) = <strong>10</strong>!",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 131–132",
       "tituloHtml": "Revisão – Lei dos senos e lei dos cossenos",
       "tituloTexto": "Revisão – Lei dos senos e lei dos cossenos",
-      "resumoCurto": "Escolha entre as leis, área trigonométrica e…",
+      "resumoCurto": "Escolha entre as leis, área trigonométrica e aplicações",
       "descricaoHtml": "Escolha entre as leis, área trigonométrica e aplicações",
       "formulaHtml": "",
       "exemploHtml": "<strong>Área trigonométrica do triângulo:</strong> dados dois lados <span class=\"m-var\">b</span>, <span class=\"m-var\">c</span> e o ângulo <span class=\"m-var\">Â</span> entre eles, <span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>·<span class=\"m-var\">b</span>·<span class=\"m-var\">c</span>·sen <span class=\"m-var\">Â</span>.",

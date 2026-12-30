@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-5/revisao-cap-18.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 18",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 121–122",
       "tituloHtml": "Perímetro e área de um retângulo",
       "tituloTexto": "Perímetro e área de um retângulo",
-      "resumoCurto": "Contorno (perímetro em u) vs. superfície…",
+      "resumoCurto": "Contorno (perímetro em u) vs. superfície (área em u²) no retângulo e no quadrado.",
       "descricaoHtml": "Contorno (perímetro em u) vs. superfície (área em u²) no retângulo e no quadrado.",
       "formulaHtml": "<span>P = 2(b + h) • A = b · h</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 123–124",
       "tituloHtml": "Área do paralelogramo e do trapézio",
       "tituloTexto": "Área do paralelogramo e do trapézio",
-      "resumoCurto": "Decomposição em retângulos para obter A =…",
+      "resumoCurto": "Decomposição em retângulos para obter A = b·h (paralelogramo) e A = (B+b)·h/2 (trapézio).",
       "descricaoHtml": "Decomposição em retângulos para obter A = b·h (paralelogramo) e A = <span class=\"frac\"><span class=\"num\">(B + b) · h</span><span class=\"den\">2</span></span> (trapézio).",
       "formulaHtml": "<span>A<sub>paral</sub> = b·h • A<sub>trap</sub> = <span class=\"frac\"><span class=\"num\">(B + b) · h</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 125",
       "tituloHtml": "Área do triângulo e do losango",
       "tituloTexto": "Área do triângulo e do losango",
-      "resumoCurto": "Triângulo como metade do paralelogramo e…",
+      "resumoCurto": "Triângulo como metade do paralelogramo e losango pelas suas diagonais D e d.",
       "descricaoHtml": "Triângulo como metade do paralelogramo e losango pelas suas diagonais D e d.",
       "formulaHtml": "<span>A<sub>tri</sub> = <span class=\"frac\"><span class=\"num\">b · h</span><span class=\"den\">2</span></span> • A<sub>los</sub> = <span class=\"frac\"><span class=\"num\">D · d</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",

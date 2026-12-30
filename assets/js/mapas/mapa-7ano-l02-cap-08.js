@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-2/revisao-cap-08.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 8",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 36–37",
       "tituloHtml": "Fração de uma quantidade",
       "tituloTexto": "Fração de uma quantidade",
-      "resumoCurto": "Fração como operador multiplicativo e…",
+      "resumoCurto": "Fração como operador multiplicativo e recomposição do inteiro",
       "descricaoHtml": "Dividimos o total N em b partes iguais e tomamos a dessas partes:",
       "formulaHtml": "<span>(<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span>) de N = (N ÷ b) · a</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 38–39",
       "tituloHtml": "Potenciação de números racionais",
       "tituloTexto": "Potenciação de números racionais",
-      "resumoCurto": "Potência de frações e decimais com…",
+      "resumoCurto": "Potência de frações e decimais com propriedades operatórias",
       "descricaoHtml": "Para elevar uma fração a um expoente natural n, elevamos o numerador e o denominador a n:",
       "formulaHtml": "<span>(<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span>)<sup>n</sup> = <span class=\"frac\"><span class=\"num\">a<sup>n</sup></span><span class=\"den\">b<sup>n</sup></span></span></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 40",
       "tituloHtml": "Potência com expoente inteiro negativo",
       "tituloTexto": "Potência com expoente inteiro negativo",
-      "resumoCurto": "Inversão da base e relação com frações e…",
+      "resumoCurto": "Inversão da base e relação com frações e potências de 10",
       "descricaoHtml": "Para qualquer racional não nulo <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> e inteiro positivo n:",
       "formulaHtml": "<span>(<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span>)<sup>−n</sup> = (<span class=\"frac\"><span class=\"num\">b</span><span class=\"den\">a</span></span>)<sup>n</sup> • a<sup>−n</sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">a<sup>n</sup></span></span></span>",
       "exemploHtml": "",

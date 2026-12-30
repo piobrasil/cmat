@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-5/revisao-geo-cap-06.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 6",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 22",
       "tituloHtml": "Triângulos — introdução",
       "tituloTexto": "Triângulos — introdução",
-      "resumoCurto": "Elementos do triângulo e classificação…",
+      "resumoCurto": "Elementos do triângulo e classificação quanto aos lados (equilátero, isósceles, escaleno) e ângulos.",
       "descricaoHtml": "Elementos do triângulo e classificação quanto aos lados (equilátero, isósceles, escaleno) e ângulos.",
       "formulaHtml": "<span>Lados: Equilátero / Isósceles / Escaleno</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 23",
       "tituloHtml": "Unidades de medida de tempo",
       "tituloTexto": "Unidades de medida de tempo",
-      "resumoCurto": "Conversões entre horas, minutos e segundos…",
+      "resumoCurto": "Conversões entre horas, minutos e segundos na base sexagesimal e intervalos de tempo.",
       "descricaoHtml": "Conversões entre horas, minutos e segundos na base sexagesimal e intervalos de tempo.",
       "formulaHtml": "<span>1 h = 60 min • 1 min = 60 s • 1 h = 3 600 s</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 24",
       "tituloHtml": "Ângulos internos e condição de existência",
       "tituloTexto": "Ângulos internos e condição de existência",
-      "resumoCurto": "Soma dos ângulos internos = 180° e…",
+      "resumoCurto": "Soma dos ângulos internos = 180° e desigualdade triangular (cada lado < soma dos outros dois).",
       "descricaoHtml": "Soma dos ângulos internos = 180° e desigualdade triangular (cada lado &lt; soma dos outros dois).",
       "formulaHtml": "<span>α + β + γ = 180° • a &lt; b + c</span>",
       "exemploHtml": "",

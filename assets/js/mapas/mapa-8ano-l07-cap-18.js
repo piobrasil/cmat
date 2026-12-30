@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-7/revisao-cap-18.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 18",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 131",
       "tituloHtml": "Construções geométricas",
       "tituloTexto": "Construções geométricas",
-      "resumoCurto": "Traçado de perpendicular por um ponto…",
+      "resumoCurto": "Traçado de perpendicular por um ponto pertencente a uma reta • Construção de uma perpendicular por um ponto que não pertence à reta • Construção de um quadrado a partir de um lado dado • Construção de retas paralelas por um ponto dado",
       "descricaoHtml": "Com arcos de mesma abertura no compasso:",
       "formulaHtml": "<span>Mediatriz: 2 arcos das pontas A e B → ponto médio + 90°</span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 132",
       "tituloHtml": "Problemas e exercícios sobre triângulos",
       "tituloTexto": "Problemas e exercícios sobre triângulos",
-      "resumoCurto": "Classificação em relação às medidas dos…",
+      "resumoCurto": "Classificação em relação às medidas dos ângulos • Classificação em relação às medidas dos lados • Relações entre lados e ângulos • Condição de existência de um triângulo",
       "descricaoHtml": "Associe cada ponto à sua linha formadora e propriedade principal:",
       "formulaHtml": "<span>B: Medianas (2:1) • I: Bissetrizes (lados) • C: Mediatrizes (vértices) • O: Alturas (90°)</span>",
       "exemploHtml": "",

@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-4/revisao-cap-11.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 11",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 69",
       "tituloHtml": "Quadrado da soma de dois termos",
       "tituloTexto": "Quadrado da soma de dois termos",
-      "resumoCurto": "Desenvolvimento geométrico; Desenvolvimento…",
+      "resumoCurto": "Desenvolvimento geométrico; Desenvolvimento algébrico",
       "descricaoHtml": "O quadrado da soma de dois termos é igual ao <strong>quadrado do 1º</strong>, mais <strong>duas vezes o 1º pelo 2º</strong>, mais o <strong>quadrado do 2º</strong>:",
       "formulaHtml": "<span>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 70",
       "tituloHtml": "Quadrado da diferença de dois termos",
       "tituloTexto": "Quadrado da diferença de dois termos",
-      "resumoCurto": "Desenvolvimento geométrico; Desenvolvimento…",
+      "resumoCurto": "Desenvolvimento geométrico; Desenvolvimento algébrico",
       "descricaoHtml": "O quadrado da diferença é igual ao <strong>quadrado do 1º</strong>, <strong>menos duas vezes o 1º pelo 2º</strong>, <strong>mais o quadrado do 2º</strong>:",
       "formulaHtml": "<span>(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 71",
       "tituloHtml": "Produto da soma pela diferença de dois termos",
       "tituloTexto": "Produto da soma pela diferença de dois termos",
-      "resumoCurto": "Desenvolvimento algébrico; Desenvolvimento…",
+      "resumoCurto": "Desenvolvimento algébrico; Desenvolvimento geométrico",
       "descricaoHtml": "O produto da soma pela diferença de dois termos resulta na <strong>diferença entre o quadrado do 1º e o quadrado do 2º</strong>:",
       "formulaHtml": "<span>(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup></span>",
       "exemploHtml": "",

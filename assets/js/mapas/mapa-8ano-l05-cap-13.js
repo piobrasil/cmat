@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-5/revisao-cap-13.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 13",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 84–85",
       "tituloHtml": "Frações algébricas – Simplificação de fração algébrica",
       "tituloTexto": "Frações algébricas – Simplificação de fração algébrica",
-      "resumoCurto": "Frações algébricas – Simplificação de fração…",
+      "resumoCurto": "Frações algébricas – Simplificação de fração algébrica",
       "descricaoHtml": "Uma <strong>fração algébrica</strong> tem variável no denominador. Antes de simplificar, garantimos que o denominador não se anule:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">x + 3</span><span class=\"den\">x − 5</span></span> ⇒ C.E.: x ≠ 5</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 86–88",
       "tituloHtml": "Mínimo múltiplo comum de polinômios – Adição e subtração de frações algébricas",
       "tituloTexto": "Mínimo múltiplo comum de polinômios – Adição e subtração de frações algébricas",
-      "resumoCurto": "Mínimo múltiplo comum de polinômios; Adição…",
+      "resumoCurto": "Mínimo múltiplo comum de polinômios • Adição e subtração de frações algébricas com denominadores diferentes",
       "descricaoHtml": "Fatore cada polinômio e multiplique <strong>todos os fatores</strong> (comuns e não comuns), usando sempre o <strong>maior expoente</strong>:",
       "formulaHtml": "<span>MMC(4x<sup>2</sup>, 6xy) = 12x<sup>2</sup>y</span>",
       "exemploHtml": "",

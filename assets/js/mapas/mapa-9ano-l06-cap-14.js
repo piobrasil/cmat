@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-6/revisao-cap-14.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 14",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 110–113",
       "tituloHtml": "Função quadrática",
       "tituloTexto": "Função quadrática",
-      "resumoCurto": "Função quadrática • Gráfico da função…",
+      "resumoCurto": "Função quadrática • Gráfico da função polinomial do 2º grau",
       "descricaoHtml": "É toda função real que pode ser reduzida à forma:",
       "formulaHtml": "<strong><span class=\"m-var\">f</span>(<span class=\"m-var\">x</span>) = <span class=\"m-var\">ax</span><sup>2</sup> + <span class=\"m-var\">bx</span> + <span class=\"m-var\">c</span></strong> (com <span class=\"m-var\">a</span>, <span class=\"m-var\">b</span>, <span class=\"m-var\">c</span> ∈ ℝ e <strong><span class=\"m-var\">a</span> ≠ 0</strong>)",
       "exemploHtml": "",
@@ -149,7 +149,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 115",
       "tituloHtml": "Zeros da função quadrática",
       "tituloTexto": "Zeros da função quadrática",
-      "resumoCurto": "Zeros da função quadrática; Análise do…",
+      "resumoCurto": "Zeros da função quadrática; Análise do discriminante Δ",
       "descricaoHtml": "Os <strong>zeros</strong> (ou <em>raízes</em>) da função quadrática são os valores de <span class=\"m-var\">x</span> para os quais <span class=\"m-var\">y</span> = 0 — ou seja, onde a parábola encontra o <strong>eixo das abscissas (eixo <span class=\"m-var\">x</span>)</strong>:",
       "formulaHtml": "<span class=\"m-var\">ax</span><sup>2</sup> + <span class=\"m-var\">bx</span> + <span class=\"m-var\">c</span> = 0 ⇒ <span class=\"m-var\">x</span> = <span class=\"frac\"><span class=\"num\">−<span class=\"m-var\">b</span> ± <span class=\"rad\"><span class=\"rad-val\">Δ</span></span></span><span class=\"den\">2<span class=\"m-var\">a</span></span></span>",
       "exemploHtml": "para <span class=\"m-var\">y</span> = <span class=\"m-var\">x</span><sup>2</sup> − 5<span class=\"m-var\">x</span> + 6, temos <span class=\"m-var\">x</span><sub>1</sub> = 2 e <span class=\"m-var\">x</span><sub>2</sub> = 3; a parábola corta o eixo <span class=\"m-var\">x</span> em <strong>(2; 0)</strong> e <strong>(3; 0)</strong>.",
@@ -196,7 +196,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 116",
       "tituloHtml": "Vértice da parábola",
       "tituloTexto": "Vértice da parábola",
-      "resumoCurto": "Vértice da parábola; Eixo de simetria e 5…",
+      "resumoCurto": "Vértice da parábola; Eixo de simetria e 5 pontos",
       "descricaoHtml": "O vértice é o ponto de virada da parábola — exatamente sobre o seu <strong>eixo de simetria</strong> vertical:",
       "formulaHtml": "<span><span class=\"m-var\">x</span><sub>v</sub> = −<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span></span><span class=\"den\">2<span class=\"m-var\">a</span></span></span></span> <span style=\"color:var(--text-muted);\">e</span> <span><span class=\"m-var\">y</span><sub>v</sub> = −<span class=\"frac\"><span class=\"num\">Δ</span><span class=\"den\">4<span class=\"m-var\">a</span></span></span> = <span class=\"m-var\">f</span>(<span class=\"m-var\">x</span><sub>v</sub>)</span>",
       "exemploHtml": "<strong>Atalho pelos zeros:</strong> quando a parábola corta o eixo <span class=\"m-var\">x</span> em <span class=\"m-var\">x</span><sub>1</sub> e <span class=\"m-var\">x</span><sub>2</sub>, o vértice fica bem no meio: <strong><span class=\"m-var\">x</span><sub>v</sub> = (<span class=\"m-var\">x</span><sub>1</sub> + <span class=\"m-var\">x</span><sub>2</sub>) / 2</strong>!",
@@ -243,7 +243,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 117–118",
       "tituloHtml": "Ponto de máximo e ponto de mínimo da parábola",
       "tituloTexto": "Ponto de máximo e ponto de mínimo da parábola",
-      "resumoCurto": "Ponto de máximo e ponto de mínimo da…",
+      "resumoCurto": "Ponto de máximo e ponto de mínimo da parábola; Otimização",
       "descricaoHtml": "O vértice <strong>V(<span class=\"m-var\">x</span><sub>v</sub>; <span class=\"m-var\">y</span><sub>v</sub>)</strong> sempre marca o ponto extremo da parábola. Quem define se é mínimo ou máximo é o sinal de <strong><span class=\"m-var\">a</span></strong>:",
       "formulaHtml": "• <strong style=\"color:var(--green);\"><span class=\"m-var\">a</span> &gt; 0 (concavidade para cima):</strong> V é <strong>ponto de mínimo</strong>; o menor valor da função é <span class=\"m-var\">y</span><sub>v</sub>. • <strong style=\"color:var(--red);\"><span class=\"m-var\">a</span> &lt; 0 (concavidade para baixo):</strong> V é <strong>ponto de máximo</strong>; o maior valor da função é <span class=\"m-var\">y</span><sub>v</sub>.",
       "exemploHtml": "",
@@ -290,7 +290,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 119–120",
       "tituloHtml": "Revisão – Função polinomial do 2º grau",
       "tituloTexto": "Revisão – Função polinomial do 2º grau",
-      "resumoCurto": "Concavidade; Zeros da função; Vértice…",
+      "resumoCurto": "Concavidade; Zeros da função; Vértice; Máximo/mínimo; Corte em y",
       "descricaoHtml": "Concavidade; Zeros da função; Vértice; Máximo/mínimo; Corte em y",
       "formulaHtml": "",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> <strong>ODA - Ligando funções</strong> — pratique a associação direta entre leis de formação, tabelas e gráficos de funções do 1º e do 2º grau.",

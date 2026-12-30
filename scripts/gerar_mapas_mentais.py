@@ -382,7 +382,7 @@ def construir_ramos(cap: dict, serie: str) -> list[dict]:
                 "rotuloCurto": c["kicker"] or bl.get("trilha_modulos") or "Conceito",
                 "tituloHtml": c["titulo_html"],
                 "tituloTexto": c["titulo_txt"],
-                "resumoCurto": truncar_texto(c["formula_txt"] or re.sub(r"<[^>]+>", "", c["resumo_html"]), 48),
+                "resumoCurto": limpar_espacos(c["formula_txt"] or re.sub(r"<[^>]+>", "", c["resumo_html"])),
                 "descricaoHtml": c["resumo_html"],
                 "formulaHtml": c["formula_html"],
                 "exemploHtml": c["exemplo_html"],
@@ -416,7 +416,12 @@ def construir_ramos(cap: dict, serie: str) -> list[dict]:
         if len(grupo) == 1:
             rotulo_curto = bl0.get("trilha_modulos") or bl0.get("rotulo_modulos") or f"Parte {g_idx + 1}"
             titulo_ramo = bl0.get("titulo") or rotulo_curto
-            resumo_curto = truncar_texto(bl0.get("subtitulo_curto") or "", 46)
+            raw_sub = limpar_espacos(bl0.get("subtitulo_curto") or "")
+            if raw_sub.endswith(("...", "…")) and bl0.get("assuntos"):
+                full_ass = limpar_espacos(" • ".join(str(a) for a in bl0["assuntos"] if str(a).strip()))
+                if full_ass and not full_ass.endswith(("...", "…")):
+                    raw_sub = full_ass.replace("; ", " • ")
+            resumo_curto = raw_sub
         else:
             bl_fim = grupo[-1][0]
             nums_ini = bl0.get("modulos") or []
@@ -430,8 +435,8 @@ def construir_ramos(cap: dict, serie: str) -> list[dict]:
                 t2 = grupo[1][0]["titulo"]
                 if len(titulo_ramo) + len(t2) <= 38:
                     titulo_ramo = f"{titulo_ramo} e {t2}"
-            resumo_curto = truncar_texto(
-                " • ".join(p[0].get("titulo", "") for p in grupo if p[0].get("titulo")), 48
+            resumo_curto = limpar_espacos(
+                " • ".join(p[0].get("titulo", "") for p in grupo if p[0].get("titulo"))
             )
 
         # Coleta sub-nós (máximo 4 por ramo para manter o mapa limpo!)
@@ -483,6 +488,11 @@ def construir_ramos(cap: dict, serie: str) -> list[dict]:
         formula_ramo = primeiro_card["formula_html"] if primeiro_card else ""
         exemplo_ramo = primeiro_card["exemplo_html"] if primeiro_card else ""
         atencao_ramo = primeiro_card["atencao_html"] if primeiro_card else ""
+
+        if resumo_curto.endswith(("...", "…")) and candidatos_sub:
+            titulos_limpos = [c_s["titulo_txt"] for _, c_s in candidatos_sub if c_s.get("titulo_txt")]
+            if titulos_limpos:
+                resumo_curto = " • ".join(titulos_limpos)
 
         ramos.append({
             "id": f"ramo-{g_idx + 1}",

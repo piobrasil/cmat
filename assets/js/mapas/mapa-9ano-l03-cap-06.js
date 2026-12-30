@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-3/revisao-cap-06.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 6",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 54",
       "tituloHtml": "Feixe de paralelas – Aplicação no estudo de ângulos",
       "tituloTexto": "Feixe de paralelas – Aplicação no estudo de ângulos",
-      "resumoCurto": "Feixe de paralelas – Aplicação no estudo de…",
+      "resumoCurto": "Feixe de paralelas – Aplicação no estudo de ângulos",
       "descricaoHtml": "Quando retas paralelas (<span class=\"m-var\">r</span> // <span class=\"m-var\">s</span> // <span class=\"m-var\">t</span>) são cortadas por uma transversal, os ângulos formados obedecem a relações diretas:",
       "formulaHtml": "",
       "exemploHtml": "",

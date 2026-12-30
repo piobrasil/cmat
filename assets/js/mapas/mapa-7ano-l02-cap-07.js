@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-2/revisao-cap-07.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 7",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 31–32",
       "tituloHtml": "Multiplicação de números racionais",
       "tituloTexto": "Multiplicação de números racionais",
-      "resumoCurto": "Produto de frações, técnica do cancelamento…",
+      "resumoCurto": "Produto de frações, técnica do cancelamento e regra de sinais",
       "descricaoHtml": "Na multiplicação de frações NÃO é preciso tirar MMC:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> · <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">d</span></span> = <span class=\"frac\"><span class=\"num\">a · c</span><span class=\"den\">b · d</span></span></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 35",
       "tituloHtml": "Situações-problema com racionais (II)",
       "tituloTexto": "Situações-problema com racionais (II)",
-      "resumoCurto": "Aplicações práticas de multiplicação e…",
+      "resumoCurto": "Aplicações práticas de multiplicação e divisão de racionais",
       "descricaoHtml": "Quando calculamos uma parte de outra parte (ex.: <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> de <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> de um terreno), multiplicamos as frações:",
       "formulaHtml": "<span>(<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) de (<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) = (<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) · (<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",

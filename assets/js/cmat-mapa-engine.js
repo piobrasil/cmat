@@ -62,7 +62,7 @@
 
     var base = (document.body && document.body.getAttribute('data-base')) || '../../';
     var estado = {
-      layout: dados.layoutPadrao || 'radial',
+      layout: 'radial',
       expandidos: {},
       selecionado: { tipo: 'central', id: 'central' },
       autoTeste: false,
@@ -72,7 +72,7 @@
 
     var totalNosTeste = 0;
     (dados.ramos || []).forEach(function (r) {
-      estado.expandidos[r.id] = (r.expandidoInicial !== false);
+      estado.expandidos[r.id] = (r.expandidoInicial === true);
       totalNosTeste += (r.subnos || []).length;
     });
 
@@ -118,8 +118,8 @@
           '</div>' +
         '</div>' +
         '<div class="mapa-grupo-controles">' +
-          '<button type="button" class="mapa-btn-tool" id="mapa-btn-expandir">Expandir tudo</button>' +
           '<button type="button" class="mapa-btn-tool" id="mapa-btn-recolher">Recolher tudo</button>' +
+          '<button type="button" class="mapa-btn-tool" id="mapa-btn-expandir">Expandir tudo</button>' +
           '<button type="button" class="mapa-btn-tool" id="mapa-btn-autoteste" aria-pressed="false">Auto-teste</button>' +
           '<button type="button" class="mapa-btn-tool mapa-ctrl-desktop" id="mapa-btn-imprimir">Imprimir / PDF</button>' +
         '</div>' +
@@ -233,11 +233,11 @@
         else dir.push({ r: r, idx: idx });
       });
 
-      var wSub = 182;
-      var wRamo = 178;
-      var wCentro = 198;
-      var gapCol = 30;
-      var padX = 14;
+      var wSub = 178;
+      var wRamo = 212;
+      var wCentro = 192;
+      var gapCol = 24;
+      var padX = 12;
       var padY = 22;
       var subGap = 14;
       var ramoGap = 24;
@@ -247,8 +247,8 @@
 
       var xSubEsq = padX;
       var xRamoEsq = temSubEsq ? (xSubEsq + wSub + gapCol) : padX;
-      var xCentro = xRamoEsq + wRamo + gapCol + 4;
-      var xRamoDir = xCentro + wCentro + gapCol + 4;
+      var xCentro = xRamoEsq + wRamo + gapCol + 6;
+      var xRamoDir = xCentro + wCentro + gapCol + 6;
       var xSubDir = xRamoDir + wRamo + gapCol;
       var larguraTotal = temSubDir ? (xSubDir + wSub + padX) : (xRamoDir + wRamo + padX);
 

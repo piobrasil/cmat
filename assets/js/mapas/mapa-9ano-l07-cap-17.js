@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-7/revisao-cap-17.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 17",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 133–135",
       "tituloHtml": "Estudo da circunferência e do círculo",
       "tituloTexto": "Estudo da circunferência e do círculo",
-      "resumoCurto": "Estudo da circunferência e do círculo •…",
+      "resumoCurto": "Estudo da circunferência e do círculo • Polígonos regulares inscritos na circunferência e circunscritos à circunferência",
       "descricaoHtml": "Circunferência, círculo, elementos e posições relativas",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -102,7 +102,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 136–137",
       "tituloHtml": "Propriedades e relações métricas de polígonos regulares inscritos na circunferência",
       "tituloTexto": "Propriedades e relações métricas de polígonos regulares inscritos na circunferência",
-      "resumoCurto": "Triângulo equilátero, quadrado e hexágono…",
+      "resumoCurto": "Triângulo equilátero, quadrado e hexágono regular inscritos",
       "descricaoHtml": "Triângulo equilátero, quadrado e hexágono regular inscritos",
       "formulaHtml": "",
       "exemploHtml": "<strong>Curiosidade fundamental:</strong> no <strong>hexágono regular</strong> inscrito, os 6 triângulos centrais são equiláteros, por isso o lado é igual ao próprio raio (<strong><span class=\"m-var\">l</span><sub>6</sub> = <span class=\"m-var\">R</span></strong>)!",
@@ -149,7 +149,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 138–140",
       "tituloHtml": "Cálculo do perímetro da circunferência e da área do círculo",
       "tituloTexto": "Cálculo do perímetro da circunferência e da área do círculo",
-      "resumoCurto": "Perímetro da circunferência, área do…",
+      "resumoCurto": "Perímetro da circunferência, área do círculo, setor e coroa",
       "descricaoHtml": "Em qualquer circunferência, a razão entre o comprimento <span class=\"m-var\">C</span> e o diâmetro <span class=\"m-var\">d</span> = 2<span class=\"m-var\">r</span> é sempre a constante irracional <strong>π ≈ 3,14159...</strong>",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -196,7 +196,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 141",
       "tituloHtml": "Ângulos na circunferência",
       "tituloTexto": "Ângulos na circunferência",
-      "resumoCurto": "Ângulo central, inscrito e excêntricos…",
+      "resumoCurto": "Ângulo central, inscrito e excêntricos interior/exterior",
       "descricaoHtml": "Ângulo central, inscrito e excêntricos interior/exterior",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -290,7 +290,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 144",
       "tituloHtml": "Potência de um ponto em relação a uma circunferência",
       "tituloTexto": "Potência de um ponto em relação a uma circunferência",
-      "resumoCurto": "Potência de um ponto em relação a uma…",
+      "resumoCurto": "Potência de um ponto em relação a uma circunferência",
       "descricaoHtml": "Dada uma circunferência de centro <span class=\"m-var\">O</span> e raio <span class=\"m-var\">R</span> e um ponto <span class=\"m-var\">P</span> a distância <span class=\"m-var\">d</span> = <span class=\"m-var\">PO</span> do centro, qualquer reta por <span class=\"m-var\">P</span> que corte a circunferência em <span class=\"m-var\">A</span> e <span class=\"m-var\">B</span> produz sempre o mesmo produto <span class=\"m-var\">PA</span> · <span class=\"m-var\">PB</span>!",
       "formulaHtml": "<strong><span class=\"m-var\">Pot</span>(<span class=\"m-var\">P</span>) = <span class=\"m-var\">d</span><sup>2</sup> − <span class=\"m-var\">R</span><sup>2</sup></strong>",
       "exemploHtml": "<strong>Por que é d² − R²?</strong> Basta traçar a reta passando pelo diâmetro <span class=\"m-var\">PO</span>: para <span class=\"m-var\">P</span> externo, <span class=\"m-var\">PA</span> = <span class=\"m-var\">d</span> − <span class=\"m-var\">R</span> e <span class=\"m-var\">PB</span> = <span class=\"m-var\">d</span> + <span class=\"m-var\">R</span> ⇒ (<span class=\"m-var\">d</span> − <span class=\"m-var\">R</span>)(<span class=\"m-var\">d</span> + <span class=\"m-var\">R</span>) = <strong><span class=\"m-var\">d</span><sup>2</sup> − <span class=\"m-var\">R</span><sup>2</sup></strong>!",

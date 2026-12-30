@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-2/revisao-cap-03.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 3",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -102,7 +102,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 27–29",
       "tituloHtml": "Simplificação de radicais",
       "tituloTexto": "Simplificação de radicais",
-      "resumoCurto": "Simplificação de radicais • Aplicando…",
+      "resumoCurto": "Simplificação de radicais • Aplicando conhecimentos",
       "descricaoHtml": "Quando uma raiz não é exata, decompomos o radicando em <strong>fatores primos</strong> agrupando potências com expoente igual ao índice do radical (1ª e 2ª propriedades):",
       "formulaHtml": "<span><span class=\"rad\"><span class=\"rad-val\">50</span></span> = <span class=\"rad\"><span class=\"rad-val\">5<sup>2</sup> · 2</span></span> = <span class=\"rad\"><span class=\"rad-val\">5<sup>2</sup></span></span> · <span class=\"rad\"><span class=\"rad-val\">2</span></span> = 5 · <span class=\"rad\"><span class=\"rad-val\">2</span></span> =</span> <strong>5<span class=\"rad\"><span class=\"rad-val\">2</span></span></strong>",
       "exemploHtml": "<strong>Por que simplificar?</strong> Obter um radicando menor facilita comparações e é indispensável para somar e subtrair radicais nos próximos módulos.",
@@ -224,7 +224,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 32–33",
       "tituloHtml": "Multiplicação, divisão e potenciação de radicais",
       "tituloTexto": "Multiplicação, divisão e potenciação de radicais",
-      "resumoCurto": "Multiplicação de radicais; Divisão de…",
+      "resumoCurto": "Multiplicação de radicais; Divisão de radicais; Potenciação de radicais",
       "descricaoHtml": "Conservamos o índice comum e multiplicamos os radicandos (e, quando houver fatores externos, multiplicamos externo por externo):",
       "formulaHtml": "<strong><span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> · <span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span> = <span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">a</span> · <span class=\"m-var\">b</span></span></span></strong>",
       "exemploHtml": "<span class=\"rad\"><span class=\"rad-val\">5</span></span> · <span class=\"rad\"><span class=\"rad-val\">7</span></span> = <span class=\"rad\"><span class=\"rad-val\">35</span></span> | <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">2</span></span> · <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">3</span></span> · <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">5</span></span> = <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">30</span></span> | <span class=\"rad\"><span class=\"rad-val\">2</span></span> · (3 + <span class=\"rad\"><span class=\"rad-val\">2</span></span>) = 3<span class=\"rad\"><span class=\"rad-val\">2</span></span> + 2.",

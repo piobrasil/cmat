@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-4/revisao-geo-cap-04.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 4",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 14",
       "tituloHtml": "Ângulos complementares e suplementares",
       "tituloTexto": "Ângulos complementares e suplementares",
-      "resumoCurto": "Pares de ângulos cuja soma é 90°…",
+      "resumoCurto": "Pares de ângulos cuja soma é 90° (complementares) ou 180° (suplementares).",
       "descricaoHtml": "Pares de ângulos cuja soma é 90° (complementares) ou 180° (suplementares).",
       "formulaHtml": "<span>Comp: α + β = 90° • Sup: α + β = 180°</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 15",
       "tituloHtml": "Retas paralelas cortadas por transversal",
       "tituloTexto": "Retas paralelas cortadas por transversal",
-      "resumoCurto": "Ângulos correspondentes, alternos…",
+      "resumoCurto": "Ângulos correspondentes, alternos internos/externos (congruentes) e colaterais (suplementares).",
       "descricaoHtml": "Ângulos correspondentes, alternos internos/externos (congruentes) e colaterais (suplementares).",
       "formulaHtml": "<span>r // s ⇒ alternos iguais • colaterais somam 180°</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 16",
       "tituloHtml": "Situações-problema com ângulos",
       "tituloTexto": "Situações-problema com ângulos",
-      "resumoCurto": "Aplicação de paralelas, transversais e…",
+      "resumoCurto": "Aplicação de paralelas, transversais e equações do 1º grau em problemas geométricos.",
       "descricaoHtml": "Aplicação de paralelas, transversais e equações do 1º grau em problemas geométricos.",
       "formulaHtml": "<span>3x − 10° = x + 40° ⇒ x = 25°</span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 17",
       "tituloHtml": "Ângulo: mudança de base (Base 60)",
       "tituloTexto": "Ângulo: mudança de base (Base 60)",
-      "resumoCurto": "Conversão entre graus (°), minutos (') e…",
+      "resumoCurto": "Conversão entre graus (°), minutos (') e segundos (\") e forma decimal.",
       "descricaoHtml": "Conversão entre graus (°), minutos (') e segundos (\") e forma decimal.",
       "formulaHtml": "<span>1° = 60' • 1' = 60\" • 1° = 3 600\"</span>",
       "exemploHtml": "",

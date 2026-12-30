@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-5/revisao-cap-14.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 14",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 100–102",
       "tituloHtml": "Trapézios",
       "tituloTexto": "Trapézios",
-      "resumoCurto": "Trapézio isósceles; Trapézio escaleno…",
+      "resumoCurto": "Trapézio isósceles; Trapézio escaleno; Trapézio retângulo",
       "descricaoHtml": "Em todo trapézio, os ângulos adjacentes a um mesmo lado não paralelo somam <strong>180°</strong>. Classificamos em:",
       "formulaHtml": "<span>Isósceles (lados iguais) • Retângulo (dois de 90°) • Escaleno</span>",
       "exemploHtml": "",

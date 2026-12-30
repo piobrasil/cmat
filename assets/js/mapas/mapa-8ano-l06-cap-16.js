@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-6/revisao-cap-16.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 16",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 107–109",
       "tituloHtml": "Equações do 1º grau com duas incógnitas",
       "tituloTexto": "Equações do 1º grau com duas incógnitas",
-      "resumoCurto": "Equações do 1º grau com duas incógnitas •…",
+      "resumoCurto": "Equações do 1º grau com duas incógnitas • Sistema de equações – Método da adição",
       "descricaoHtml": "Uma equação como <span class=\"m-var\">x + y = 7</span> possui <strong>infinitos pares ordenados</strong> que a tornam verdadeira:",
       "formulaHtml": "<span>(1, 6) • (2, 5) • (3, 4) • (7, 0) • (−1, 8)...</span>",
       "exemploHtml": "",

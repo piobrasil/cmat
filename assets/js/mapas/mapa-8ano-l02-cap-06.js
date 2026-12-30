@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-2/revisao-cap-06.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 6",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -243,7 +243,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 33–34",
       "tituloHtml": "Divisão de polinômio por monômio",
       "tituloTexto": "Divisão de polinômio por monômio",
-      "resumoCurto": "Divisão de monômio por monômio; Divisão de…",
+      "resumoCurto": "Divisão de monômio por monômio; Divisão de polinômio por monômio",
       "descricaoHtml": "Para dividir dois monômios (com divisor diferente de zero), dividimos os coeficientes e <strong>subtraímos os expoentes</strong> das letras iguais:",
       "formulaHtml": "<span>(12x<sup>5</sup>) ÷ (3x<sup>2</sup>) = <strong>4x<sup>3</sup></strong> • x<sup>m</sup> ÷ x<sup>n</sup> = x<sup>m−n</sup></span>",
       "exemploHtml": "",

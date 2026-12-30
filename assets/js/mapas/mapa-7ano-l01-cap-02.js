@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-1/revisao-cap-02.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 2",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 6–7",
       "tituloHtml": "Adição de números inteiros",
       "tituloTexto": "Adição de números inteiros",
-      "resumoCurto": "Soma com sinais iguais e diferentes…",
+      "resumoCurto": "Soma com sinais iguais e diferentes, propriedades da adição",
       "descricaoHtml": "A soma de inteiros segue duas regras diretas ligadas ao ganho (+) e à perda (−):",
       "formulaHtml": "<span>(−4) + (−6) = −10 • (−9) + (+4) = −5</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 8–9",
       "tituloHtml": "Subtração de números inteiros",
       "tituloTexto": "Subtração de números inteiros",
-      "resumoCurto": "Diferença como adição do oposto e variação…",
+      "resumoCurto": "Diferença como adição do oposto e variação de grandezas",
       "descricaoHtml": "Para subtrair um número inteiro b de a, adicionamos a ao oposto de b:",
       "formulaHtml": "<span>a − b = a + (−b)</span>",
       "exemploHtml": "(+5) − (−8) = 5 + 8 = +13.",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 10",
       "tituloHtml": "Multiplicação de números inteiros",
       "tituloTexto": "Multiplicação de números inteiros",
-      "resumoCurto": "Regra de sinais no produto e propriedades…",
+      "resumoCurto": "Regra de sinais no produto e propriedades multiplicativas",
       "descricaoHtml": "Multiplicamos os módulos normalmente e definimos o sinal pela comparação dos sinais dos fatores:",
       "formulaHtml": "<span>(+)·(+) = + | (−)·(−) = + | (+)·(−) = −</span>",
       "exemploHtml": "(−7) · (−4) = +28; (+6) · (−5) = −30.",

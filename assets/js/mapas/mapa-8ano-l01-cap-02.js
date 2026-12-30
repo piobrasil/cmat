@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-1/revisao-cap-02.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 2",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -88,7 +88,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 4–5",
       "tituloHtml": "Geratriz da dízima",
       "tituloTexto": "Geratriz da dízima",
-      "resumoCurto": "Obtendo a geratriz de uma dízima; Método…",
+      "resumoCurto": "Obtendo a geratriz de uma dízima • Método alternativo para a obtenção da fração geratriz",
       "descricaoHtml": "Chamamos a dízima de <span class=\"m-var\">x</span> e deslocamos a vírgula para alinhar o início do período em duas equações, cancelando a parte infinita na subtração:",
       "formulaHtml": "<span>10<span class=\"m-var\">x</span> − <span class=\"m-var\">x</span> = 7 ⇒ 9<span class=\"m-var\">x</span> = 7 ⇒ <span class=\"m-var\">x</span> = </span><span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">9</span></span>",
       "exemploHtml": "",
@@ -135,7 +135,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 6",
       "tituloHtml": "Representação geométrica dos números racionais",
       "tituloTexto": "Representação geométrica dos números racionais",
-      "resumoCurto": "Módulo ou valor absoluto; Opostos ou…",
+      "resumoCurto": "Módulo ou valor absoluto; Opostos ou simétricos",
       "descricaoHtml": "O módulo de um número racional <span class=\"m-var\">x</span> é a distância geométrica do ponto <span class=\"m-var\">x</span> até o zero na reta numérica — portanto é sempre maior ou igual a zero:",
       "formulaHtml": "<span>|−2,5| = 2,5 • |+2,5| = 2,5 • |0| = 0</span>",
       "exemploHtml": "",

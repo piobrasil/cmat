@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-7/revisao-cap-19.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 19",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 137–139",
       "tituloHtml": "Tipos de média",
       "tituloTexto": "Tipos de média",
-      "resumoCurto": "Média aritmética simples; Média aritmética…",
+      "resumoCurto": "Média aritmética simples; Média aritmética ponderada; Média geométrica",
       "descricaoHtml": "Somamos todos os <span class=\"m-var\">n</span> valores e dividimos pela quantidade de dados:",
       "formulaHtml": "<span>M<sub>A</sub> = <span class=\"frac\"><span class=\"num\">x<sub>1</sub> + x<sub>2</sub> + ... + x<sub>n</sub></span><span class=\"den\">n</span></span></span>",
       "exemploHtml": "",

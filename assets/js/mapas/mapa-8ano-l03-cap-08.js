@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-3/revisao-cap-08.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 8",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 46–49",
       "tituloHtml": "Triângulos e propriedades",
       "tituloTexto": "Triângulos e propriedades",
-      "resumoCurto": "Propriedade 1; Propriedade 2; Propriedade 3…",
+      "resumoCurto": "Propriedade 1; Propriedade 2; Propriedade 3; Propriedade 4",
       "descricaoHtml": "Em qualquer triângulo ABC, a soma dos ângulos internos é 180° e a dos externos é 360°:",
       "formulaHtml": "<span>Â + B̂ + Ĉ = 180° • e<sub>A</sub> + e<sub>B</sub> + e<sub>C</sub> = 360°</span>",
       "exemploHtml": "",

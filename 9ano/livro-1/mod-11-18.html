@@ -259,7 +259,7 @@
           <div style="margin-bottom:1.1rem;">
             <span class="kicker">Laboratório Interativo • Livro 1 • Grupo 1 • Módulos 11 a 18</span>
             <h2 class="card-title" style="margin-bottom:0.2rem;">Laboratório de Variações e Gráficos</h2>
-            <p class="text-sec" style="font-size:0.87rem;">Selecione um dos 6 modelos, ajuste os parâmetros e mova o ponto de inspeção (<span class="m-inline"><span class="m-var">x</span><sub>0</sub></span>) para analisar a curva, a tabela e o Teste do Dobro.</p>
+            <p class="text-sec" style="font-size:0.87rem;">Selecione um dos 6 modelos, alterne entre 1º e 4 quadrantes, ajuste os parâmetros (incluindo <span class="m-inline"><span class="m-var">k</span> &lt; 0</span>) e mova <span class="m-inline"><span class="m-var">x</span><sub>0</sub></span> para analisar a curva, a tabela e o Teste do Dobro.</p>
           </div>
 
           <div class="lab-split">
@@ -281,9 +281,15 @@
                 <button type="button" class="model-btn" data-mod="invquad">Inverso do quadrado<span class="m-sub">y = k / x<sup>2</sup></span><span class="m-mod">Mód. 18</span></button>
               </div>
 
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Plano Cartesiano</div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-var-quad ativo" data-quad="1" aria-pressed="true">1º Quadrante</button>
+                <button type="button" class="btn btn-outline btn-sm btn-var-quad" data-quad="4" aria-pressed="false">4 Quadrantes</button>
+              </div>
+
               <div class="ctrl-group">
                 <div class="ctrl-header"><span>Constante (<span class="m-var">k</span>)</span><span class="ctrl-val" id="val-param-k">1,0</span></div>
-                <input type="range" id="rng-k" min="0.5" max="12" step="0.5" value="1" />
+                <input type="range" id="rng-k" min="-12" max="12" step="0.5" value="1" />
               </div>
 
               <div class="ctrl-group" id="wrap-param-b" style="display:none;">
@@ -336,7 +342,7 @@
             <div>
               <span class="kicker">1. Tabela de Valores Sincronizada</span>
               <div class="table-wrap">
-                <table class="cmat-table center" aria-label="Tabela de valores sincronizada para x de 1 a 5">
+                <table class="cmat-table center" aria-label="Tabela de valores sincronizada">
                   <thead><tr id="tab-var-x"></tr></thead>
                   <tbody><tr id="tab-var-y"></tr></tbody>
                 </table>

@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-5/revisao-cap-17.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 17",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 116–117",
       "tituloHtml": "Porcentagem e juros simples",
       "tituloTexto": "Porcentagem e juros simples",
-      "resumoCurto": "Capital (C), taxa (i), tempo (t), juros J =…",
+      "resumoCurto": "Capital (C), taxa (i), tempo (t), juros J = C·i·t e montante M = C + J.",
       "descricaoHtml": "Capital (C), taxa (i), tempo (t), juros J = C·i·t e montante M = C + J.",
       "formulaHtml": "<span>J = C · i · t • M = C + J</span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 118–119",
       "tituloHtml": "Juros compostos",
       "tituloTexto": "Juros compostos",
-      "resumoCurto": "Regime de juros sobre juros: crescimento…",
+      "resumoCurto": "Regime de juros sobre juros: crescimento exponencial M = C·(1 + i)ᵗ.",
       "descricaoHtml": "Regime de juros sobre juros: crescimento exponencial M = C·(1 + i)ᵗ.",
       "formulaHtml": "<span>M = C · (1 + i)<sup>t</sup></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 120",
       "tituloHtml": "Acréscimos e decréscimos percentuais",
       "tituloTexto": "Acréscimos e decréscimos percentuais",
-      "resumoCurto": "Fatores multiplicativos (1 + i) e (1 − i) e…",
+      "resumoCurto": "Fatores multiplicativos (1 + i) e (1 − i) e variações percentuais sucessivas.",
       "descricaoHtml": "Fatores multiplicativos (1 + i) e (1 − i) e variações percentuais sucessivas.",
       "formulaHtml": "<span>Aumento: ×(1 + i) • Desconto: ×(1 − i)</span>",
       "exemploHtml": "",

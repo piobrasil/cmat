@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-3/revisao-cap-07.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 7",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 37–38",
       "tituloHtml": "Construção de ângulos e polígonos",
       "tituloTexto": "Construção de ângulos e polígonos",
-      "resumoCurto": "Hexágono regular; Dodecágono regular…",
+      "resumoCurto": "Hexágono regular • Dodecágono regular • Triângulo equilátero • Quadrado • Octógono regular • Ângulo central e gráfico de setores",
       "descricaoHtml": "Um polígono regular de <span class=\"m-var\">n</span> lados divide a circunferência (360°) em <span class=\"m-var\">n</span> arcos congruentes:",
       "formulaHtml": "<span>a<sub>c</sub> =</span> <span class=\"frac\"><span class=\"num\">360°</span><span class=\"den m-var\">n</span></span>",
       "exemploHtml": "",
@@ -168,7 +168,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 43–45",
       "tituloHtml": "Retas paralelas interceptadas por uma transversal",
       "tituloTexto": "Retas paralelas interceptadas por uma transversal",
-      "resumoCurto": "Ângulos colaterais internos; Ângulos…",
+      "resumoCurto": "Ângulos colaterais internos; Ângulos colaterais externos",
       "descricaoHtml": "Quando <span class=\"m-var\">r</span> // <span class=\"m-var\">s</span> são cortadas por uma transversal <span class=\"m-var\">t</span>, os ângulos de mesma abertura são congruentes:",
       "formulaHtml": "<span>Correspondentes = Iguais • Alternos (int./ext.) = Iguais</span>",
       "exemploHtml": "",

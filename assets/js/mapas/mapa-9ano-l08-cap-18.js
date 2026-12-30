@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-8/revisao-cap-18.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 18",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 145–146",
       "tituloHtml": "Organização de dados em tabelas",
       "tituloTexto": "Organização de dados em tabelas",
-      "resumoCurto": "Organização de dados em tabelas; Frequência…",
+      "resumoCurto": "Organização de dados em tabelas • Frequência absoluta e relativa • Intervalos de classe",
       "descricaoHtml": "A <strong>Estatística</strong> coleta, organiza, representa e interpreta dados. Quando a <strong>população</strong> é muito grande, seleciona-se uma <strong>amostra</strong> representativa. Toda tabela completa traz <strong>título</strong>, organização em linhas e colunas e <strong>fonte</strong>.",
       "formulaHtml": "<span class=\"m-expr m-expr-md\"><span class=\"m-var\">f</span><sub>r</sub> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">f</span><sub>a</sub></span><span class=\"den\"><span class=\"m-var\">N</span></span></span> · 100%</span>",
       "exemploHtml": "Em um prédio de 50 apartamentos, 13 possuem 2 moradores. Logo, f<sub>a</sub> = 13 e f<sub>r</sub> = 13 ÷ 50 = 0,26 = <strong>26%</strong>.",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 147–150",
       "tituloHtml": "Estudo de gráficos",
       "tituloTexto": "Estudo de gráficos",
-      "resumoCurto": "Gráfico de segmentos; Gráfico de colunas…",
+      "resumoCurto": "Gráfico de segmentos • Gráfico de colunas • Gráfico de setores • Outros modelos de gráfico",
       "descricaoHtml": "Cada modelo gráfico destaca uma leitura específica dos dados:",
       "formulaHtml": "<span class=\"m-expr m-expr-md\">θ = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">p</span></span><span class=\"den\">100</span></span> · 360°</span>",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> ODA - Estatística",

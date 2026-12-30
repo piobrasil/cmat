@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "7ano/livro-6/revisao-cap-18.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 18",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 126–127",
       "tituloHtml": "Volume de blocos retangulares",
       "tituloTexto": "Volume de blocos retangulares",
-      "resumoCurto": "Medida do espaço ocupado em unidades cúbicas…",
+      "resumoCurto": "Medida do espaço ocupado em unidades cúbicas (m³, dm³, cm³) e volume do cubo e paralelepípedo.",
       "descricaoHtml": "Medida do espaço ocupado em unidades cúbicas (m³, dm³, cm³) e volume do cubo e paralelepípedo.",
       "formulaHtml": "<span>V = a · b · c • V<sub>cubo</sub> = a<sup>3</sup></span>",
       "exemploHtml": "",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 128–129",
       "tituloHtml": "Situações-problema envolvendo volume",
       "tituloTexto": "Situações-problema envolvendo volume",
-      "resumoCurto": "Cálculo de volumes compostos, empilhamento…",
+      "resumoCurto": "Cálculo de volumes compostos, empilhamento de caixas e alterações de escala.",
       "descricaoHtml": "Cálculo de volumes compostos, empilhamento de caixas e alterações de escala.",
       "formulaHtml": "<span>Dobrar arestas ⇒ Volume × 8 (2³)</span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 130",
       "tituloHtml": "Volume e capacidade",
       "tituloTexto": "Volume e capacidade",
-      "resumoCurto": "Equivalência fundamental entre volume (m³…",
+      "resumoCurto": "Equivalência fundamental entre volume (m³, dm³, cm³) e capacidade (L, mL).",
       "descricaoHtml": "Equivalência fundamental entre volume (m³, dm³, cm³) e capacidade (L, mL).",
       "formulaHtml": "<span>1 dm³ = 1 L • 1 m³ = 1 000 L • 1 cm³ = 1 mL</span>",
       "exemploHtml": "",

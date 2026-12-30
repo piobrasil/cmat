@@ -16,7 +16,7 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "8ano/livro-7/revisao-cap-17.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 17",
-    "descricao": "Agora teste o que revisou no mapa mental com a Arena CMAT, o Caderno de Estudo Guiado e a Jornada COC.",
+    "descricao": "Agora teste o que revisou no mapa mental com a Arena Kahoot!, o Caderno de Estudo Guiado e a Jornada COC.",
     "rotuloBotao": "Ir para Revisão & Desafios →"
   },
   "ramos": [
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 123–124",
       "tituloHtml": "Casos de congruência de triângulos",
       "tituloTexto": "Casos de congruência de triângulos",
-      "resumoCurto": "Caso LAL (lado – ângulo – lado); Caso ALA…",
+      "resumoCurto": "Caso LAL (lado – ângulo – lado) • Caso ALA (ângulo – lado – ângulo) • Caso LLL (lado – lado – lado) • Caso LAAo (lado – ângulo – ângulo oposto)",
       "descricaoHtml": "Não precisamos medir todos os 6 elementos (3 lados e 3 ângulos); bastam <strong>3 elementos convenientes</strong>:",
       "formulaHtml": "<span>LLL • LAL (ângulo entre os lados) • ALA • LAA<sub>o</sub></span>",
       "exemploHtml": "",
@@ -121,7 +121,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 125–126",
       "tituloHtml": "Cevianas e propriedades do triângulo isósceles",
       "tituloTexto": "Cevianas e propriedades do triângulo isósceles",
-      "resumoCurto": "Mediana; Bissetriz; Altura; Propriedades do…",
+      "resumoCurto": "Mediana • Bissetriz • Altura • Propriedades do triângulo isósceles • Sobre o triângulo equilátero",
       "descricaoHtml": "Toda ceviana parte de um vértice ao lado oposto (ou seu prolongamento):",
       "formulaHtml": "<span>Mediana → ponto médio • Bissetriz → meio do ângulo • Altura → 90°</span>",
       "exemploHtml": "",

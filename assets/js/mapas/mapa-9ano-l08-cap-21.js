@@ -16,8 +16,8 @@ window.CMAT_MAPA_DADOS = {
   "proximoPasso": {
     "arquivo": "9ano/livro-8/revisao-cap-21.html",
     "titulo": "Hora da Prática — Revisão & Desafios do Capítulo 21",
-    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena CMAT, o Estudo Guiado e a Jornada COC.",
-    "rotuloBotao": "Ir para Arena CMAT & Jogo →"
+    "descricao": "Agora coloque tudo em prática com o Jogo do Grupo, a Arena Kahoot!, o Estudo Guiado e a Jornada COC.",
+    "rotuloBotao": "Ir para Jogo, Kahoot & Revisão →"
   },
   "ramos": [
     {
@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 163–165",
       "tituloHtml": "Contagem",
       "tituloTexto": "Contagem",
-      "resumoCurto": "Princípio Fundamental da Contagem; Diagrama…",
+      "resumoCurto": "Princípio Fundamental da Contagem; Diagrama de árvore; Repetição e restrições",
       "descricaoHtml": "Se uma decisão ocorre em etapas independentes sucessivas com <strong><span class=\"m-var\">n</span><sub>1</sub>, <span class=\"m-var\">n</span><sub>2</sub>, …, <span class=\"m-var\">n</span><sub>k</sub></strong> opções em cada etapa, o total de possibilidades é o <strong>produto</strong>:",
       "formulaHtml": "<strong>Total</strong> = <span class=\"m-var\">n</span><sub>1</sub> · <span class=\"m-var\">n</span><sub>2</sub> · … · <span class=\"m-var\">n</span><sub>k</sub>",
       "exemploHtml": "<strong>Placas Mercosul (LLLNLNN):</strong> 26<sup>4</sup> · 10<sup>3</sup> = <strong>456.976.000</strong> combinações (contra 175.760.000 do padrão antigo LLL-NNNN).",
@@ -74,7 +74,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 166–168",
       "tituloHtml": "Probabilidade",
       "tituloTexto": "Probabilidade",
-      "resumoCurto": "Espaço amostral e evento; Eventos…",
+      "resumoCurto": "Espaço amostral e evento; Eventos dependentes e independentes",
       "descricaoHtml": "Em um experimento aleatório equiprovável (como um dado honesto), o <strong>espaço amostral <span class=\"m-var\">U</span></strong> reúne todos os resultados possíveis, e o <strong>evento <span class=\"m-var\">E</span></strong> é o subconjunto dos resultados favoráveis:",
       "formulaHtml": "<strong><span class=\"m-var\">P</span>(<span class=\"m-var\">E</span>)</strong> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span>(<span class=\"m-var\">E</span>)</span><span class=\"den\"><span class=\"m-var\">n</span>(<span class=\"m-var\">U</span>)</span></span>",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> ODA - Probabilidade",
