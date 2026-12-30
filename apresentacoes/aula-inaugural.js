@@ -33,7 +33,7 @@
   setHtml('ai-material-sub', DADOS.materialSub);
   setHtml('ai-nota-material', DADOS.notaMaterial);
   setTxt('ai-guia-titulo', '💻 Papel + Digital: CMAT ' + DADOS.serieLabel);
-  setHtml('ai-guia-desc', 'O <strong>livro físico e o caderno</strong> continuam no centro! A CMAT complementa com laboratórios, Mapas Mentais, Arena CMAT e a campanha <strong>' + esc(DADOS.campanha.nome) + '</strong>.');
+  setHtml('ai-guia-desc', 'O <strong>livro físico e o caderno</strong> continuam no centro! A CMAT complementa com laboratórios, <strong>Mesa Geométrica</strong> (régua, compasso, transferidor e 5 desafios por série), Mapas Mentais, Arena CMAT e a campanha <strong>' + esc(DADOS.campanha.nome) + '</strong>.');
   setAttr('ai-guia-link', 'href', DADOS.guiaUrl);
   setHtml('ai-crono-titulo', DADOS.cronoTitulo);
   setHtml('ai-crono-sub', DADOS.cronoSub);

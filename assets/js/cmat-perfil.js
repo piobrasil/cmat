@@ -1472,7 +1472,10 @@
       } else {
         chaves.forEach(function (k) {
           var item = p.progresso[k] || {};
-          var label = escHtmlPerfil(k.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }));
+          var mMesa = /^mesa-(\d)ano$/.exec(k);
+          var label = mMesa
+            ? ('Mesa Geométrica • ' + mMesa[1] + 'º Ano')
+            : escHtmlPerfil(k.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }));
           htmlAtiv +=
             '<div class="perfil-ativ-item">' +
               '<div><strong>' + label + '</strong><div style="font-size:0.74rem; color:var(--text-sec);">Melhor marca: ' + (item.melhorAcertos || 0) + '/' + (item.total || 8) + ' acertos • ' + (item.melhorPts || 0) + ' pts</div></div>' +

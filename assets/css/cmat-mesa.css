@@ -458,6 +458,340 @@ body.mesa-body {
   gap: 0.5rem;
 }
 
+.mesa-btn-ico {
+  width: 32px;
+  min-width: 32px;
+  padding: 0 !important;
+}
+
+.mesa-btn-ajuda {
+  color: var(--blue-hover);
+}
+
+.mesa-btn-ajuda:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+/* ---------------- Modal de Ajuda / Tutorial (2 abas) ---------------- */
+.mesa-ajuda-card {
+  max-width: 660px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem;
+}
+
+.mesa-ajuda-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.mesa-ajuda-tabs {
+  display: flex;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.45rem;
+}
+
+.mesa-ajuda-tab {
+  height: 34px;
+  padding: 0 0.9rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-sec);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mesa-ajuda-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.mesa-ajuda-tab.ativo {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue-hover);
+}
+
+.mesa-ajuda-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.mesa-ajuda-pane {
+  display: none;
+}
+
+.mesa-ajuda-pane.ativo {
+  display: block;
+}
+
+.mesa-ajuda-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.mesa-ajuda-bloco {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.72rem 0.78rem;
+}
+
+.mesa-ajuda-bloco.destaque {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.mesa-ajuda-bloco > strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-main);
+  margin-bottom: 0.24rem;
+}
+
+.mesa-ajuda-bloco p {
+  font-size: 0.78rem;
+  color: var(--text-sec);
+  line-height: 1.42;
+  margin: 0;
+}
+
+.mesa-ajuda-sub {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0.8rem 0 0.42rem;
+}
+
+.mesa-ajuda-lista {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+
+.mesa-ajuda-lista strong {
+  color: var(--text-main);
+}
+
+.mesa-ajuda-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.mesa-ajuda-atalhos span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-sec);
+  font-weight: 600;
+}
+
+.mesa-ajuda-atalhos kbd,
+.mesa-ajuda-inst kbd {
+  display: inline-block;
+  padding: 0.08rem 0.38rem;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mesa-ajuda-inst {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.72rem 0.88rem;
+  margin-bottom: 0.65rem;
+}
+
+.mesa-ajuda-inst h4 {
+  font-size: 0.88rem;
+  color: var(--blue-hover);
+  margin-bottom: 0.32rem;
+}
+
+.mesa-ajuda-inst ul {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+  font-size: 0.8rem;
+  color: var(--text-sec);
+  line-height: 1.42;
+}
+
+.mesa-ajuda-inst strong {
+  color: var(--text-main);
+}
+
+.mesa-ajuda-lista-ico {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.81rem;
+  color: var(--text-sec);
+  line-height: 1.4;
+}
+
+.mesa-ajuda-lista-ico li {
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+}
+
+.mesa-ajuda-lista-ico strong {
+  color: var(--text-main);
+}
+
+.mesa-ajuda-chip-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid var(--border-strong);
+  color: var(--text-sec);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mesa-ajuda-chip-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mesa-ajuda-chip-ico.azul {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue-hover);
+}
+
+.mesa-ajuda-chip-ico.ambar {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.mesa-ajuda-chip-ico.perigo {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+
+.mesa-ajuda-inst h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 0.42rem;
+}
+
+.mesa-ajuda-ex-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.mesa-ajuda-ex-card {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.mesa-ajuda-ex-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.mesa-ajuda-ex-corpo {
+  padding: 0.72rem 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.mesa-ajuda-ex-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue-hover);
+}
+
+.mesa-ajuda-ex-corpo h4 {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.mesa-ajuda-ex-corpo p {
+  font-size: 0.8rem;
+  color: var(--text-sec);
+  line-height: 1.42;
+  margin: 0;
+}
+
+.mesa-ajuda-ex-btn {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+  height: 32px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--blue-border);
+  background: var(--blue-soft);
+  color: var(--blue-hover);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mesa-ajuda-ex-btn:hover {
+  background: #dbeafe;
+}
+
+@media (max-width: 640px) {
+  .mesa-ajuda-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------------- Painel lateral de Construções & Desafios ---------------- */
 .mesa-desafios-painel {
   position: absolute;

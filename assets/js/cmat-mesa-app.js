@@ -1329,6 +1329,59 @@
       });
     });
 
+    // Tutorial / Ajuda (2 abas: Resumo rápido + Instrumentos & dicas)
+    var ajudaFundo = document.getElementById('mesa-ajuda-fundo');
+    function abrirAjuda() {
+      if (ajudaFundo) ajudaFundo.classList.add('aberto');
+    }
+    function fecharAjuda() {
+      if (ajudaFundo) ajudaFundo.classList.remove('aberto');
+    }
+    var btnAjuda = document.getElementById('mesa-btn-ajuda');
+    if (btnAjuda) btnAjuda.addEventListener('click', abrirAjuda);
+    var btnAjudaX = document.getElementById('mesa-ajuda-fechar-x');
+    if (btnAjudaX) btnAjudaX.addEventListener('click', fecharAjuda);
+    var btnAjudaOk = document.getElementById('mesa-ajuda-ok');
+    if (btnAjudaOk) btnAjudaOk.addEventListener('click', fecharAjuda);
+    if (ajudaFundo) {
+      ajudaFundo.addEventListener('click', function (e) {
+        if (e.target === ajudaFundo) fecharAjuda();
+      });
+      var ajudaTabs = ajudaFundo.querySelectorAll('[data-ajuda-tab]');
+      for (var t = 0; t < ajudaTabs.length; t++) {
+        ajudaTabs[t].addEventListener('click', function () {
+          var alvo = this.getAttribute('data-ajuda-tab');
+          for (var j = 0; j < ajudaTabs.length; j++) {
+            var ativo = ajudaTabs[j].getAttribute('data-ajuda-tab') === alvo;
+            ajudaTabs[j].classList.toggle('ativo', ativo);
+            ajudaTabs[j].setAttribute('aria-selected', ativo ? 'true' : 'false');
+          }
+          var panes = ajudaFundo.querySelectorAll('[data-ajuda-pane]');
+          for (var p = 0; p < panes.length; p++) {
+            panes[p].classList.toggle('ativo', panes[p].getAttribute('data-ajuda-pane') === alvo);
+          }
+        });
+      }
+      ajudaFundo.addEventListener('click', function (e) {
+        var btnEx = e.target.closest('[data-ajuda-exemplo]');
+        if (!btnEx) return;
+        var ex = btnEx.getAttribute('data-ajuda-exemplo');
+        fecharAjuda();
+        if (ex === 'mediatriz' && global.CMAT_MESA_DESAFIOS) {
+          global.CMAT_MESA_DESAFIOS.open();
+          global.CMAT_MESA_DESAFIOS.openChallenge('g8-mediatriz', 'guiado');
+        } else if (ex === 'instrumentos') {
+          state.paper = 'cartesiano';
+          atualizarUI();
+          renderAll();
+          instCtrl.setVisible('protractor', true);
+          instCtrl.setVisible('ruler', true);
+        } else if (ex === 'desafios' && global.CMAT_MESA_DESAFIOS) {
+          global.CMAT_MESA_DESAFIOS.open();
+        }
+      });
+    }
+
     // Modal
     document.getElementById('mesa-modal-cancel').addEventListener('click', fecharModal);
     document.getElementById('mesa-modal-fundo').addEventListener('click', function (e) {
@@ -1380,7 +1433,7 @@
       else if (k === 'r') { instCtrl.toggle('ruler'); }
       else if (k === 'c') { instCtrl.toggle('compass'); }
       else if (k === 't') { instCtrl.toggle('protractor'); }
-      else if (k === 'escape') { fecharModal(); }
+      else if (k === 'escape') { fecharModal(); fecharAjuda(); }
     });
 
     window.addEventListener('keyup', function (e) {

@@ -552,6 +552,17 @@
         ]
       },
       {
+        id: 'mesa-geometrica',
+        kicker: 'Desenho & Desafios',
+        titulo: 'Mesa de Desenho Geométrico (régua, compasso e transferidor)',
+        texto: 'Bancada 100% offline com <strong>régua</strong> (imã em 2 pontos e pivô), <strong>compasso</strong> (raio exato, trava e <code>360°</code>) e <strong>transferidor</strong> (carimbo de <code>90°</code>), além de 5 papéis, camadas <em>Final/Auxiliar</em>, salvar/abrir <code>.json</code> e exportar PNG. <strong>3 modos:</strong> <em>Folha livre</em>, <em>Passo a passo</em> (com guia pontilhado) e <em>Desafio</em> (<strong>5 por série</strong> valendo no Passaporte: <code>3/5 = 1 ★</code>, <code>4/5 = 2 ★</code>, <code>5/5 = 3 ★</code>, até <code>1.850 pts</code>).',
+        chaves: ['mesa', 'geometrica', 'desenho', 'regua', 'compasso', 'transferidor', 'construcao', 'construcoes', 'mediatriz', 'bissetriz', 'perpendicular', 'tangente', 'hexagono', 'circuncentro', 'circunferencia', 'isosceles', 'equilatero', 'simetria', 'reflexao', 'transporte', 'inscrito', 'json', 'png', 'papel', 'cartesiano', 'isometrico', 'pontilhado'],
+        frases: ['mesa geometrica', 'mesa de desenho', 'desenho geometrico', 'como usar a mesa', 'usar compasso', 'usar regua', 'usar transferidor', 'como pontua na mesa', 'desafios de geometria', 'construcao passo a passo', 'salvar desenho', 'exportar png'],
+        acoes: [
+          { tipo: 'link', label: 'Abrir Mesa Geométrica', href: 'mesa-geometrica.html?serie=' + serie }
+        ]
+      },
+      {
         id: 'mapa-mental',
         kicker: 'Síntese Visual',
         titulo: 'Mapas Mentais por capítulo',
@@ -822,6 +833,15 @@
 
     function coletarItens() {
       var lista = [];
+      var serieAtualBusca = getSerieAtual();
+      lista.push({
+        titulo: 'Mesa de Desenho Geométrico',
+        sub: 'Régua, compasso e transferidor • Folha livre, passo a passo e 5 desafios por série',
+        busca: normalizarBusca('mesa de desenho geometrico regua compasso transferidor construcoes geometricas mediatriz bissetriz perpendicular tangente hexagono quadrado triangulo equilatero isosceles circunferencia circuncentro simetria reflexao transporte de segmento angulo reto 60 90 120 inscrito papel quadriculado pontilhado isometrico plano cartesiano json png offline desafios'),
+        arquivo: base + 'mesa-geometrica.html?serie=' + serieAtualBusca,
+        liberado: true,
+        livroNumero: 0
+      });
       if (!estrutura || !Array.isArray(estrutura.livros)) return lista;
       var ordenados = ordenarLivros(estrutura.livros, livroInicialAtual);
       ordenados.forEach(function (livro) {
@@ -883,7 +903,7 @@
       var respostas = buscarRespostasAjuda(qRaw);
       var itens = coletarItens().filter(function (it) { return bateuBuscaTexto(it.busca, q, tokens); });
       if (!itens.length && !respostas.length) {
-        drop.innerHTML = '<div class="cmat-busca-vazio">Nenhum resultado para “' + qRaw.replace(/[<>&"]/g, '') + '”. Tente termos como <em>instalar</em>, <em>chave</em>, <em>arena</em>, <em>plano de estudos</em>, <em>tarefa</em> ou <em>mapa mental</em> — ou avise em <strong>Colaboradores</strong> no ☰ Índice.</div>';
+        drop.innerHTML = '<div class="cmat-busca-vazio">Nenhum resultado para “' + qRaw.replace(/[<>&"]/g, '') + '”. Tente termos como <em>mesa geométrica</em>, <em>compasso</em>, <em>arena</em>, <em>plano de estudos</em>, <em>tarefa</em> ou <em>mapa mental</em> — ou avise em <strong>Colaboradores</strong> no ☰ Índice.</div>';
         drop.style.display = 'block';
         input.setAttribute('aria-expanded', 'true');
         return;
@@ -1445,7 +1465,7 @@
               '<a class="conheca-card alunos" href="' + urlAlunos + '">' +
                 '<span class="conheca-card-kicker">🎒 Alunos</span>' +
                 '<strong class="conheca-card-tit">Primeiros Passos</strong>' +
-                '<span class="conheca-card-desc">Laboratórios, campanha, perfil, chave única, tarefas, <strong>Arena CMAT</strong>, instalação do app e checklist.</span>' +
+                '<span class="conheca-card-desc">Laboratórios, <strong>Mesa Geométrica</strong>, campanha, perfil, chave única, tarefas, <strong>Arena CMAT</strong>, instalação do app e checklist.</span>' +
                 '<span class="conheca-card-cta">Abrir guia dos Alunos →</span>' +
               '</a>' +
               '<a class="conheca-card pais" href="' + urlPais + '">' +
@@ -3007,6 +3027,7 @@
               '<div class="modal-busca-dicas-tit">Dicas rápidas de busca</div>' +
               '<div class="modal-busca-chips">' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="revisão">Revisão</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="mesa geométrica">Mesa Geométrica</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="arena cmat">Arena CMAT</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="mapa mental">Mapa mental</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="plano de estudos">Plano de Estudos</button>' +
@@ -3019,7 +3040,7 @@
             '</div>' +
             '<div id="modal-busca-ajuda" class="gaveta-ajuda-box" style="display:none;"></div>' +
             '<div id="modal-busca-resultados" class="modal-busca-resultados"></div>' +
-            '<div id="modal-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado. Tente <em>instalar</em>, <em>chave</em>, <em>arena</em>, <em>plano de estudos</em>, <em>tarefa</em> ou <em>mapa mental</em> — ou reporte em <strong>Colaboradores</strong> no ☰ Índice.</div>' +
+            '<div id="modal-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado. Tente <em>mesa geométrica</em>, <em>compasso</em>, <em>arena</em>, <em>plano de estudos</em>, <em>tarefa</em> ou <em>mapa mental</em> — ou reporte em <strong>Colaboradores</strong> no ☰ Índice.</div>' +
           '</div>' +
           '<div class="modal-busca-rodape">Pressione <strong>Esc</strong> ou clique fora para fechar</div>' +
         '</div>';

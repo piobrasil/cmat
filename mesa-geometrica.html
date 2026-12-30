@@ -159,28 +159,28 @@
 
       <div id="mesa-toast" class="mesa-toast" role="status" aria-live="polite"></div>
 
-      <!-- Ações de arquivo (canto superior direito) -->
+      <!-- Ações de arquivo e ajuda (canto superior direito) -->
       <div class="mesa-dock mesa-dock-dir-topo">
         <button type="button" id="mesa-btn-desafios" class="mesa-btn mesa-btn-desafios" title="Abrir construções guiadas e desafios">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          <span class="mesa-btn-lbl">Desafios</span>
+          <span>Desafios</span>
         </button>
         <span class="mesa-sep" style="height:20px;" aria-hidden="true"></span>
-        <button type="button" id="mesa-btn-salvar" class="mesa-btn" title="Salvar projeto (.json)">
+        <button type="button" id="mesa-btn-salvar" class="mesa-btn mesa-btn-ico" title="Salvar projeto (.json)" aria-label="Salvar projeto (.json)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-          <span class="mesa-btn-lbl">Salvar</span>
         </button>
-        <button type="button" id="mesa-btn-abrir" class="mesa-btn" title="Abrir projeto (.json)">
+        <button type="button" id="mesa-btn-abrir" class="mesa-btn mesa-btn-ico" title="Abrir projeto (.json)" aria-label="Abrir projeto (.json)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-          <span class="mesa-btn-lbl">Abrir</span>
         </button>
-        <button type="button" id="mesa-btn-png" class="mesa-btn" title="Exportar imagem PNG">
+        <button type="button" id="mesa-btn-png" class="mesa-btn mesa-btn-ico" title="Exportar imagem PNG" aria-label="Exportar imagem PNG">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span class="mesa-btn-lbl">PNG</span>
         </button>
-        <button type="button" id="mesa-btn-limpar" class="mesa-btn perigo" title="Limpar toda a folha">
+        <button type="button" id="mesa-btn-limpar" class="mesa-btn mesa-btn-ico perigo" title="Limpar toda a folha" aria-label="Limpar toda a folha">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
-          <span class="mesa-btn-lbl">Limpar</span>
+        </button>
+        <span class="mesa-sep" style="height:20px;" aria-hidden="true"></span>
+        <button type="button" id="mesa-btn-ajuda" class="mesa-btn mesa-btn-ico mesa-btn-ajuda" title="Como usar a Mesa Geométrica (Ajuda)" aria-label="Como usar a Mesa Geométrica">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
         </button>
         <input id="mesa-file-input" type="file" accept=".json,application/json" style="display:none;" />
       </div>
@@ -230,6 +230,154 @@
         <span class="mesa-status-assinatura">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</span>
       </span>
     </footer>
+  </div>
+
+  <!-- Tutorial / Como usar a Mesa Geométrica (2 abas: Resumo rápido + Guia detalhado) -->
+  <div id="mesa-ajuda-fundo" class="mesa-modal-fundo" role="dialog" aria-modal="true" aria-labelledby="mesa-ajuda-titulo">
+    <div class="mesa-modal-card mesa-ajuda-card">
+      <div class="mesa-ajuda-topo">
+        <div>
+          <span class="kicker">Mesa Geométrica • Guia Rápido</span>
+          <h3 id="mesa-ajuda-titulo" style="margin:0.12rem 0 0;">Como usar a Mesa de Desenho Geométrico</h3>
+        </div>
+        <button type="button" id="mesa-ajuda-fechar-x" class="btn-fechar" aria-label="Fechar ajuda">✕</button>
+      </div>
+
+      <div class="mesa-ajuda-tabs" role="tablist">
+        <button type="button" class="mesa-ajuda-tab ativo" data-ajuda-tab="resumo" role="tab" aria-selected="true">Resumo rápido</button>
+        <button type="button" class="mesa-ajuda-tab" data-ajuda-tab="detalhado" role="tab" aria-selected="false">Instrumentos &amp; dicas</button>
+        <button type="button" class="mesa-ajuda-tab" data-ajuda-tab="exemplos" role="tab" aria-selected="false">Exemplos de uso</button>
+      </div>
+
+      <div class="mesa-ajuda-corpo">
+        <!-- Aba 1: Resumo -->
+        <div class="mesa-ajuda-pane ativo" data-ajuda-pane="resumo">
+          <div class="mesa-ajuda-grid">
+            <div class="mesa-ajuda-bloco">
+              <strong>1. Folha livre</strong>
+              <p>Desenhe à vontade com <em>régua</em>, <em>compasso</em>, <em>transferidor</em>, ponto, segmento, semirreta, reta, lápis e texto. Tudo é salvo automaticamente neste navegador.</p>
+            </div>
+            <div class="mesa-ajuda-bloco">
+              <strong>2. Passo a passo</strong>
+              <p>Em <strong>Desafios</strong>, escolha uma construção e clique em <em>Passo a passo</em>: você recebe instruções numeradas e um guia pontilhado opcional para praticar sem pressão.</p>
+            </div>
+            <div class="mesa-ajuda-bloco destaque">
+              <strong>3. Modo Desafio (★)</strong>
+              <p>São <strong>5 desafios por série</strong> (20 no total). Só o modo <em>Desafio</em> (sem guia) pontua no Passaporte: <code>3/5 = 1 ★</code>, <code>4/5 = 2 ★</code> e <code>5/5 = 3 ★</code> (até <strong>1.850 pts</strong>).</p>
+            </div>
+          </div>
+
+          <h4 class="mesa-ajuda-sub">Barra superior direita</h4>
+          <ul class="mesa-ajuda-lista-ico">
+            <li><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><div><strong>Desafios:</strong> abre o painel lateral com as construções do 6º ao 9º Ano.</div></li>
+            <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></span><div><strong>Salvar (<code>.json</code>):</strong> baixa sua construção para continuar depois ou enviar ao professor.</div></li>
+            <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span><div><strong>Abrir (<code>.json</code>):</strong> reabre um projeto ou enunciado preparado em arquivo.</div></li>
+            <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><div><strong>PNG:</strong> exporta uma imagem limpa da folha (com a marca d'água discreta).</div></li>
+            <li><span class="mesa-ajuda-chip-ico perigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg></span><div><strong>Limpar:</strong> apaga os elementos (você pode desfazer logo em seguida com <code>Ctrl+Z</code>).</div></li>
+            <li><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span><div><strong>Ajuda:</strong> reabre este guia sempre que precisar.</div></li>
+          </ul>
+
+          <h4 class="mesa-ajuda-sub">Atalhos de teclado</h4>
+          <div class="mesa-ajuda-atalhos">
+            <span><kbd>R</kbd> Régua</span>
+            <span><kbd>C</kbd> Compasso</span>
+            <span><kbd>T</kbd> Transferidor</span>
+            <span><kbd>S</kbd> Segmento</span>
+            <span><kbd>L</kbd> Reta</span>
+            <span><kbd>D</kbd> Ponto</span>
+            <span><kbd>P</kbd> Lápis</span>
+            <span><kbd>E</kbd> Borracha</span>
+            <span><kbd>V</kbd> Mover</span>
+            <span><kbd>Espaço</kbd> Arrastar folha</span>
+            <span><kbd>Ctrl+Z</kbd> Desfazer</span>
+            <span><kbd>Ctrl+Y</kbd> Refazer</span>
+          </div>
+        </div>
+
+        <!-- Aba 2: Detalhado -->
+        <div class="mesa-ajuda-pane" data-ajuda-pane="detalhado">
+          <div class="mesa-ajuda-inst">
+            <h4><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"></rect><line x1="6" y1="8" x2="6" y2="12"></line><line x1="10" y1="8" x2="10" y2="11"></line><line x1="14" y1="8" x2="14" y2="12"></line><line x1="18" y1="8" x2="18" y2="11"></line></svg></span> Régua</h4>
+            <ul>
+              <li><strong>Mover:</strong> arraste o corpo da régua. Ao encostar em um ponto ou interseção, aparece um anel azul (imã).</li>
+              <li><strong>Alinhar em 2 pontos:</strong> encoste perto de dois pontos e a borda trava exatamente entre eles.</li>
+              <li><strong>Girar / pivô:</strong> use a bolinha azul (com 1 ponto travado, ela gira em torno desse ponto como pivô; segure <kbd>Shift</kbd> para ângulo livre).</li>
+              <li><strong>Traçar reto:</strong> arraste na faixa azul logo acima da borda superior — o comprimento aparece em tempo real.</li>
+              <li><strong>Tamanho:</strong> arraste a alça laranja na ponta direita (ou use <strong>− / +</strong> na barra escura) entre <code>5 cm</code> e <code>30 cm</code>.</li>
+            </ul>
+          </div>
+
+          <div class="mesa-ajuda-inst">
+            <h4><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path></svg></span> Compasso</h4>
+            <ul>
+              <li><strong>Ponta seca:</strong> arraste a perna metálica ou o topo dourado para encaixar em qualquer ponto, interseção ou malha.</li>
+              <li><strong>Raio exato:</strong> arraste a alça âmbar na ponta do lápis (pega a distância até outro ponto!) ou clique em <code>r = ...</code> para digitar em cm.</li>
+              <li><strong>Travar abertura (🔒):</strong> indispensável para transportar medidas, fazer triângulos, mediatriz, bissetriz e hexágono inscrito.</li>
+              <li><strong>Desenhar:</strong> arraste o botão azul ao lado do lápis para arcos parciais ou clique em <strong>◯ 360°</strong> para circunferência completa.</li>
+              <li><strong>Inverter lado (⇄):</strong> vira a haste para não cobrir seu desenho.</li>
+            </ul>
+          </div>
+
+          <div class="mesa-ajuda-inst">
+            <h4><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 0 1 18 0Z"></path><path d="M8 17a4 4 0 0 1 8 0"></path><line x1="12" y1="8" x2="12" y2="11"></line></svg></span> Transferidor</h4>
+            <ul>
+              <li><strong>Centro:</strong> arraste o corpo até a cruz vermelha travar exatamente no vértice.</li>
+              <li><strong>Base / rotação:</strong> use a bolinha azul na direita para alinhar a linha <code>0°–180°</code> com o lado do ângulo.</li>
+              <li><strong>Braço medidor verde:</strong> arraste até o ângulo desejado (leitura dupla automática). Use <strong>0° dir. / esq.</strong> se precisar trocar o zero.</li>
+              <li><strong>Ações rápidas:</strong> <strong>• Ponto</strong> marca um ponto exato na direção do braço; <strong>∠ Marcar</strong> carimba o arco com o valor (ou o quadradinho em <code>90°</code>).</li>
+            </ul>
+          </div>
+
+          <div class="mesa-ajuda-inst">
+            <h4><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg></span> Papel, camadas &amp; imã inteligente</h4>
+            <ul>
+              <li><strong>5 tipos de papel:</strong> Branco, Quadriculado, Pontilhado, Isométrico e Plano Cartesiano (eixos numerados).</li>
+              <li><strong>Camada Final vs. Auxiliar:</strong> use <em>Auxiliar</em> para arcos e linhas de construção, depois alterne entre <em>Visíveis</em>, <em>Suaves</em> e <em>Ocultas</em> para destacar o desenho final.</li>
+              <li><strong>Imã automático:</strong> detecta interseções reais entre retas, segmentos e arcos. O botão <strong>⊞</strong> liga/desliga o imã na malha.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Aba 3: Exemplos de uso (prints reais da Mesa) -->
+        <div class="mesa-ajuda-pane" data-ajuda-pane="exemplos">
+          <div class="mesa-ajuda-ex-lista">
+            <article class="mesa-ajuda-ex-card">
+              <img src="assets/img/mesa-exemplos/exemplo-mediatriz.jpg" alt="Exemplo: mediatriz de um segmento no modo Passo a passo com compasso e guia pontilhado" loading="lazy" />
+              <div class="mesa-ajuda-ex-corpo">
+                <span class="mesa-ajuda-ex-tag">Modo Passo a passo • 8º Ano</span>
+                <h4>Mediatriz com compasso e guia pontilhado</h4>
+                <p>O painel lateral mostra o passo atual e destaca suavemente os arcos e a reta guia na folha para praticar antes de tentar o Desafio.</p>
+                <button type="button" class="mesa-ajuda-ex-btn" data-ajuda-exemplo="mediatriz">Testar este exemplo na mesa →</button>
+              </div>
+            </article>
+
+            <article class="mesa-ajuda-ex-card">
+              <img src="assets/img/mesa-exemplos/exemplo-instrumentos.jpg" alt="Exemplo: régua, compasso e transferidor sobre o Plano Cartesiano" loading="lazy" />
+              <div class="mesa-ajuda-ex-corpo">
+                <span class="mesa-ajuda-ex-tag">Folha livre • Projetor</span>
+                <h4>Instrumentos combinados no Plano Cartesiano</h4>
+                <p>Use régua, compasso e transferidor juntos em sala: barra contextual escura no canto superior esquerdo e eixos numerados permanentes.</p>
+                <button type="button" class="mesa-ajuda-ex-btn" data-ajuda-exemplo="instrumentos">Abrir Plano Cartesiano →</button>
+              </div>
+            </article>
+
+            <article class="mesa-ajuda-ex-card">
+              <img src="assets/img/mesa-exemplos/exemplo-desafios.jpg" alt="Exemplo: painel Construções e Desafios com filtros por série e pontuação" loading="lazy" />
+              <div class="mesa-ajuda-ex-corpo">
+                <span class="mesa-ajuda-ex-tag">Modo Desafio • 6º ao 9º Ano</span>
+                <h4>5 desafios por série valendo ★ no Passaporte</h4>
+                <p>Filtre por série, acompanhe seu progresso (<code>3/5 = 1 ★</code>, <code>4/5 = 2 ★</code>, <code>5/5 = 3 ★</code>) e valide sua construção geometricamente.</p>
+                <button type="button" class="mesa-ajuda-ex-btn" data-ajuda-exemplo="desafios">Abrir painel de Desafios →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="mesa-modal-acoes" style="margin-top:0.9rem;">
+        <button type="button" id="mesa-ajuda-ok" class="btn btn-blue">Entendi, voltar à mesa</button>
+      </div>
+    </div>
   </div>
 
   <!-- Diálogo leve (texto / raio / confirmar limpeza) -->
