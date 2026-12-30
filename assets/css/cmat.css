@@ -3508,6 +3508,45 @@ body.modo-projetor .btn-lupa-topo {
   overflow-y: auto;
 }
 
+.perfil-modal-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.perfil-modal-topo-txt {
+  min-width: 0;
+}
+
+.perfil-btn-fechar-x {
+  width: 34px;
+  height: 34px;
+  margin: -0.25rem -0.35rem 0 0;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.perfil-btn-fechar-x:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.perfil-btn-fechar-x:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  color: var(--text-main);
+}
+
 .perfil-preview-box {
   display: flex;
   align-items: center;
@@ -5901,4 +5940,166 @@ body[data-serie="7ano"] .btn-lupa-topo:hover {
     height: 24px !important;
   }
 }
+
+/* ==================== MODAL SOBREPOSTO DE BUSCA RÁPIDA (LUPA) ==================== */
+.modal-busca-fundo {
+  align-items: flex-start !important;
+  padding-top: min(10vh, 72px) !important;
+}
+
+.modal-busca-caixa {
+  width: min(620px, 94vw) !important;
+  max-height: 82vh;
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px !important;
+}
+
+.modal-busca-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.modal-busca-ico {
+  color: var(--serie-cor, #2563eb);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.modal-busca-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: transparent;
+  font-family: inherit;
+}
+
+.modal-busca-fechar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-sec);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.modal-busca-fechar:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.modal-busca-corpo {
+  padding: 0.9rem 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 120px;
+}
+
+.modal-busca-dicas-tit,
+.modal-busca-sec-tit {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.modal-busca-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.modal-busca-chip {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 0.36rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.modal-busca-chip:hover {
+  border-color: var(--serie-cor, #2563eb);
+  color: var(--serie-cor, #2563eb);
+  background: #eff6ff;
+}
+
+body[data-serie="8ano"] .modal-busca-chip:hover { background: #ecfdf5; }
+body[data-serie="7ano"] .modal-busca-chip:hover { background: #f5f3ff; }
+
+.modal-busca-resultados {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.modal-busca-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.modal-busca-item:hover {
+  border-color: var(--serie-cor, #2563eb);
+  background: #ffffff;
+}
+
+.modal-busca-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--serie-cor, #2563eb);
+}
+
+.modal-busca-item-tit {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.modal-busca-item-sub {
+  font-size: 0.78rem;
+  color: var(--text-sec);
+}
+
+.modal-busca-rodape {
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 

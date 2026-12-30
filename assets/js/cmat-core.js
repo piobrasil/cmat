@@ -1162,11 +1162,10 @@
 
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
-      linkRotaRecomendada +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_CONHECA + '<span>Conheça a CMAT</span></span>' +
-        '<span class="nav-item-sub">Guias para Alunos e Pais</span>' +
       '</button>' +
+      linkRotaRecomendada +
       blocoCentralProfHtml +
       linkVilaBrisa +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
@@ -2830,6 +2829,172 @@
     var gavetaFundo = byId('gaveta-fundo');
     var btnProj = byId('btn-projetor');
 
+    // Modal sobreposto de busca rápida (lupa na barra superior)
+    function fecharModalBusca() {
+      var fundo = byId('modal-busca-fundo');
+      if (fundo) fundo.classList.remove('aberto');
+    }
+
+    function garantirModalBusca() {
+      var fundo = byId('modal-busca-fundo');
+      if (fundo) return fundo;
+      fundo = document.createElement('div');
+      fundo.id = 'modal-busca-fundo';
+      fundo.className = 'modal-fundo modal-busca-fundo';
+      fundo.innerHTML =
+        '<div id="modal-busca-caixa" class="modal-caixa modal-busca-caixa" role="dialog" aria-modal="true" aria-label="Busca rápida da CMAT">' +
+          '<div class="modal-busca-topo">' +
+            '<span class="modal-busca-ico" aria-hidden="true">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+            '</span>' +
+            '<label for="modal-busca-input" class="sr-only">Buscar módulo, tema ou dúvida</label>' +
+            '<input id="modal-busca-input" type="search" class="modal-busca-input" placeholder="Buscar módulo, tema ou dúvida..." autocomplete="off" />' +
+            '<button type="button" id="btn-fechar-busca" class="modal-busca-fechar" title="Fechar busca (Esc)" aria-label="Fechar busca">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
+            '</button>' +
+          '</div>' +
+          '<div class="modal-busca-corpo">' +
+            '<div id="modal-busca-dicas" class="modal-busca-dicas">' +
+              '<div class="modal-busca-dicas-tit">Dicas rápidas de busca</div>' +
+              '<div class="modal-busca-chips">' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="revisão">Revisão</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="mapa mental">Mapa mental</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="passaporte">Passaporte</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="tarefa">Tarefa / Forms</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="caderno de erros">Caderno de Erros</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="livro bloqueado">Livro bloqueado</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="modal-busca-ajuda" class="gaveta-ajuda-box" style="display:none;"></div>' +
+            '<div id="modal-busca-resultados" class="modal-busca-resultados"></div>' +
+            '<div id="modal-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado para essa busca.</div>' +
+          '</div>' +
+          '<div class="modal-busca-rodape">Pressione <strong>Esc</strong> ou clique fora para fechar</div>' +
+        '</div>';
+      document.body.appendChild(fundo);
+
+      var caixa = byId('modal-busca-caixa');
+      var inp = byId('modal-busca-input');
+      var btnFechar = byId('btn-fechar-busca');
+
+      fundo.addEventListener('click', fecharModalBusca);
+      if (caixa) caixa.addEventListener('click', function (e) { e.stopPropagation(); });
+      if (btnFechar) btnFechar.addEventListener('click', fecharModalBusca);
+
+      function renderizarResultadosBusca() {
+        var qRaw = (inp.value || '').trim();
+        var q = normalizarBusca(qRaw);
+        var base = (document.body && document.body.getAttribute('data-base')) || './';
+        var dicasEl = byId('modal-busca-dicas');
+        var ajudaEl = byId('modal-busca-ajuda');
+        var resEl = byId('modal-busca-resultados');
+        var vazioEl = byId('modal-busca-vazio');
+
+        if (!q) {
+          if (dicasEl) dicasEl.style.display = '';
+          if (ajudaEl) { ajudaEl.innerHTML = ''; ajudaEl.style.display = 'none'; }
+          if (resEl) resEl.innerHTML = '';
+          if (vazioEl) vazioEl.style.display = 'none';
+          return;
+        }
+        if (dicasEl) dicasEl.style.display = 'none';
+
+        // 1) Dicas / respostas rápidas (mesmo motor da barra lateral)
+        var respostas = buscarRespostasAjuda(qRaw);
+        if (ajudaEl) {
+          if (respostas.length) {
+            ajudaEl.innerHTML = renderizarCardsAjudaHtml(respostas, base, true);
+            vincularAcoesAjuda(ajudaEl, fecharModalBusca);
+            ajudaEl.style.display = 'flex';
+          } else {
+            ajudaEl.innerHTML = '';
+            ajudaEl.style.display = 'none';
+          }
+        }
+
+        // 2) Módulos, mapas mentais e revisões da gaveta carregada
+        var lista = byId('gaveta-lista');
+        var achados = [];
+        if (lista) {
+          var grupos = lista.querySelectorAll('details.gaveta-grupo');
+          grupos.forEach(function (det) {
+            var sumEl = det.querySelector('summary');
+            var livroNome = sumEl ? (sumEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+            var bateuLivro = normalizarBusca(livroNome).indexOf(q) !== -1;
+            var capAtual = '';
+            var corpo = det.querySelector('.gaveta-grupo-corpo');
+            if (!corpo) return;
+            Array.prototype.forEach.call(corpo.children, function (el) {
+              if (el.classList.contains('gaveta-cap-titulo')) {
+                capAtual = (el.textContent || '').replace(/\s+/g, ' ').trim();
+              } else if (el.classList.contains('nav-item') && el.tagName === 'A') {
+                var txt = normalizarBusca((el.textContent || '') + ' ' + livroNome + ' ' + capAtual);
+                if (bateuLivro || txt.indexOf(q) !== -1) {
+                  var topEl = el.querySelector('.nav-item-top');
+                  var subEl = el.querySelector('.nav-item-sub');
+                  achados.push({
+                    href: el.getAttribute('href') || '#',
+                    livro: livroNome,
+                    cap: capAtual,
+                    titulo: topEl ? (topEl.textContent || '').trim() : (el.textContent || '').trim(),
+                    sub: subEl ? (subEl.textContent || '').trim() : ''
+                  });
+                }
+              }
+            });
+          });
+        }
+
+        if (resEl) {
+          if (achados.length) {
+            var limite = achados.slice(0, 24);
+            resEl.innerHTML =
+              '<div class="modal-busca-sec-tit">Módulos e páginas (' + achados.length + ')</div>' +
+              limite.map(function (it) {
+                var meta = [it.livro, it.cap].filter(Boolean).join(' • ');
+                var esc = function (s) {
+                  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                };
+                return '<a class="modal-busca-item" href="' + esc(it.href) + '">' +
+                  (meta ? '<span class="modal-busca-meta">' + esc(meta) + '</span>' : '') +
+                  '<strong class="modal-busca-item-tit">' + esc(it.titulo) + '</strong>' +
+                  (it.sub ? '<span class="modal-busca-item-sub">' + esc(it.sub) + '</span>' : '') +
+                '</a>';
+              }).join('');
+            resEl.querySelectorAll('a.modal-busca-item').forEach(function (a) {
+              a.addEventListener('click', fecharModalBusca);
+            });
+          } else {
+            resEl.innerHTML = '';
+          }
+        }
+        if (vazioEl) vazioEl.style.display = (!achados.length && !respostas.length) ? 'block' : 'none';
+      }
+
+      if (inp) inp.addEventListener('input', renderizarResultadosBusca);
+      fundo.querySelectorAll('[data-busca-dica]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (!inp) return;
+          inp.value = chip.getAttribute('data-busca-dica') || '';
+          renderizarResultadosBusca();
+          inp.focus();
+        });
+      });
+
+      return fundo;
+    }
+
+    function abrirModalBusca() {
+      var fundo = garantirModalBusca();
+      fundo.classList.add('aberto');
+      var inp = byId('modal-busca-input');
+      if (inp) {
+        setTimeout(function () {
+          try { inp.focus(); inp.select(); } catch (e) {}
+        }, 30);
+      }
+    }
+
     // Botão fixo de lupa na barra superior (entre Ranking e Tela Cheia)
     var topbar = document.querySelector('.topbar');
     if (topbar && !byId('btn-lupa-topo')) {
@@ -2840,17 +3005,7 @@
       btnLupa.title = 'Buscar módulo, tema ou dúvida';
       btnLupa.setAttribute('aria-label', 'Buscar módulo, tema ou dúvida');
       btnLupa.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
-      btnLupa.addEventListener('click', function () {
-        abrirGaveta();
-        var focar = function () {
-          var inp = byId('gaveta-busca');
-          if (inp) {
-            try { inp.focus(); inp.select(); } catch (e) {}
-          }
-        };
-        focar();
-        setTimeout(focar, 60);
-      });
+      btnLupa.addEventListener('click', abrirModalBusca);
       if (btnProj && btnProj.parentNode === topbar) {
         topbar.insertBefore(btnLupa, btnProj);
       } else {
@@ -2876,6 +3031,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        fecharModalBusca();
         fecharGaveta();
         fecharModalSenha();
         fecharModalInfo();
