@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v28';
+var CACHE_NOME = 'cmat-pwa-v35';
 var PRECACHE = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ var PRECACHE = [
   './guia-professor.html',
   './rota-recomendada.html',
   './arena.html',
+  './mesa-geometrica.html',
   './manifest.webmanifest',
   './favicon.svg',
   './favicon-6ano.svg',
@@ -31,7 +32,13 @@ var PRECACHE = [
   './assets/css/cmat-jogos.css',
   './assets/css/cmat-mapa.css',
   './assets/css/cmat-arena.css',
+  './assets/css/cmat-mesa.css',
   './assets/js/cmat-core.js',
+  './assets/js/cmat-mesa-geom.js',
+  './assets/js/cmat-mesa-instrumentos.js',
+  './assets/js/cmat-mesa-app.js',
+  './assets/js/cmat-mesa-desafios.js',
+  './dados/mesa-desafios.js',
   './assets/js/cmat-perfil.js',
   './assets/js/cmat-desafio-engine.js',
   './assets/js/cmat-mapa-engine.js',

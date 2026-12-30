@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMAT — Aula Inaugural 2027</title>
+  <link rel="stylesheet" href="pitch-core.css" />
+  <link rel="stylesheet" href="aula-inaugural.css" />
+  <link id="ai-favicon" rel="icon" type="image/svg+xml" href="../favicon-7ano.svg?v=2" />
+  <link rel="icon" type="image/png" href="../favicon.png?v=2" />
+</head>
+<body data-timer-segundos="5400">
+  <canvas id="pitch-confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barra de progresso -->
+  <div class="pitch-progress-bar" aria-hidden="true">
+    <div id="pitch-progress-fill" class="pitch-progress-fill"></div>
+  </div>
+
+  <!-- Cabeçalho minimalista (padrão CMAT) -->
+  <header class="pitch-topbar">
+    <div class="pitch-brand">
+      <a class="pitch-btn-top" href="index.html" title="Voltar à Central de Apresentações">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Voltar</span>
+      </a>
+      <span class="pitch-brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle>
+          <path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path>
+          <path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path>
+        </svg>
+      </span>
+      <svg class="cmat-wordmark-pitch" viewBox="13 7 208 43" fill="none" role="img" aria-label="CMAT"><path d="M46 16 A16 16 0 1 0 46 40" stroke="var(--wm-ink, #0f172a)" stroke-width="5.3" stroke-linecap="round"/><path d="M68 44 V13 L86 32 L104 13 V44" stroke="var(--wm-ink, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="13.2" r="3.9" fill="var(--wm-acc, #2563eb)"/><path d="M135.2 20.9 L122 44 M144.8 20.9 L158 44" stroke="var(--wm-ink, #0f172a)" stroke-width="5.3" stroke-linecap="round"/><path d="M129.2 33.4 A17.5 17.5 0 0 0 150.8 33.4" stroke="var(--wm-acc, #2563eb)" stroke-width="4.0" stroke-linecap="round"/><path d="M174 13.5 H214 M194 13.5 V44" stroke="var(--wm-ink, #0f172a)" stroke-width="5.3" stroke-linecap="round"/></svg>
+      <span class="pitch-brand-sub" id="ai-brand-texto">— Aula Inaugural</span>
+      <span class="pitch-pill-publico" id="ai-header-pill">7º Ano • 2027</span>
+    </div>
+
+    <div class="pitch-top-actions">
+      <button type="button" id="btn-timer" class="pitch-btn-top" title="Cronômetro de 90 min (atalho: T • duplo clique reinicia)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 2h6"></path></svg>
+        <span id="timer-texto">90:00</span>
+      </button>
+      <button type="button" id="btn-roteiro" class="pitch-btn-top" title="Abrir roteiro do professor (atalho: N)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+        <span>Roteiro</span>
+      </button>
+      <button type="button" id="btn-tela-cheia" class="pitch-btn-icon" aria-label="Tela cheia / Projetor" title="Tela cheia / Projetor (atalho: F)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Deck principal -->
+  <main class="pitch-deck" id="pitch-deck">
+
+    <!-- SLIDE 1: ABERTURA -->
+    <section class="slide tema-escuro" id="slide-abertura" data-tempo="~2 min" data-confete="auto">
+      <div class="ai-wrap">
+        <div class="ai-capa">
+          <div>
+            <div class="ai-capa-logo">
+              <img src="../assets/img/logo-colegio-sao-benedito.png" alt="Colégio São Benedito" />
+              <span class="ai-badge">Colégio São Benedito • Limeira</span>
+            </div>
+            <h1 class="ai-capa-titulo">
+              AULA <span>INAUGURAL</span><br />Matemática • 2027
+            </h1>
+            <div class="ai-capa-meta">
+              <span class="ai-pill-dark" id="ai-capa-serie-pill">💜 7º Ano • Ensino Fundamental</span>
+              <span class="ai-pill-dark">⏱ Aula Dupla (90 min)</span>
+              <span class="ai-pill-dark">🏆 Com Gincana do Conhecimento</span>
+            </div>
+            <p class="ai-sub" style="margin-bottom:22px;">
+              Um novo ano, uma nova coleção, combinados claros e uma disputa divertida para começar 2027 com energia lá em cima.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="ai-btn primario" onclick="window.CMAT_PITCH.proximo()">Começar a Aula →</button>
+              <button type="button" class="ai-btn escuro" onclick="window.CMAT_PITCH.irPara(10)">Ir direto para a Gincana 🏆</button>
+            </div>
+          </div>
+
+          <div class="ai-capa-palco">
+            <img class="ai-capa-mapa-bg" id="ai-capa-mapa" src="../assets/img/jogo-7ano/mapa-sinal-fantasma.jpg" alt="" />
+            <div class="ai-capa-bonecos">
+              <img src="../assets/img/celebracoes/pedro_aura.png" alt="Prof. Pedro Ivo Brasil" />
+              <img class="lobo" src="../assets/img/celebracoes/lobo_festa.png" alt="Mascote Lobo CMAT" />
+            </div>
+            <div class="ai-capa-legenda" id="ai-capa-legenda">Prof. Pedro Ivo Brasil • CMAT 7º Ano</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Abertura (~2 min):</strong> dê as boas-vindas em alto astral! Apresente a ideia da aula dupla: metade para nos conhecermos, combinarmos o ano e vermos o material; metade para a <strong>Gincana do Conhecimento</strong>.</p>
+        <p>Dica: pressione <kbd>F</kbd> para modo Projetor/Tela Cheia e <kbd>T</kbd> para iniciar o cronômetro de 90 min.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 2: PROFESSOR (MODO MISTÉRIO) -->
+    <section class="slide tema-escuro" id="slide-professor" data-tempo="~4 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 1 • Quem sou eu</span>
+          <h2 class="ai-titulo">Professor <span class="ai-destaque">Pedro Ivo Brasil</span></h2>
+          <p class="ai-sub">Clique em cada carta para descobrir algumas pistas — mas cuidado: os melhores segredos ficam guardados para a Gincana!</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:center;" class="ai-prof-layout">
+          <div style="text-align:center;background:rgba(124,58,237,0.16);border:1.5px solid rgba(167,139,250,0.35);border-radius:22px;padding:18px 12px;">
+            <img src="../assets/img/celebracoes/pedro_pulo.png" alt="Prof. Pedro Ivo" style="max-height:220px;width:auto;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,0.5));" />
+            <div style="margin-top:8px;font-weight:900;color:#fde047;">Alguma dúvida?</div>
+          </div>
+
+          <div class="ai-flip-grid cols-2" id="ai-pistas-prof" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Sem spoilers (~4 min):</strong> abra espaço para perguntas rápidas dos alunos, mas <strong>não entregue</strong> as respostas da Gincana: Recife – PE, nome completo (de Oliveira Brasil), violão, Penélope e Celeste e os 45 min de Rio Claro!</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 3: SOBRE VOCÊS -->
+    <section class="slide" id="slide-sobre-voces" data-tempo="~8 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 2 • Quebra-gelo ao vivo</span>
+          <h2 class="ai-titulo">Agora é <span class="ai-destaque">sobre vocês</span>!</h2>
+          <p class="ai-sub">Quem são? De onde vêm? Do que gostam? Quem é aluno(a) novo(a)? Vamos mapear a turma juntos!</p>
+        </div>
+
+        <div class="ai-sobre-grid">
+          <div class="ai-panel">
+            <h3>📊 Mapa Rápido da Turma <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">(mãos para o alto!)</span></h3>
+            <div class="ai-contador-grid" id="ai-contadores-turma"></div>
+
+            <h3 style="margin-top:6px;">🌡️ Termômetro da Matemática <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">(clique no nível para somar votos)</span></h3>
+            <div class="ai-termo-row" id="ai-termometro"></div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" class="ai-btn mini" id="btn-zerar-enquete">Zerar contagem</button>
+            </div>
+          </div>
+
+          <div class="ai-panel" style="justify-content:space-between;">
+            <h3>🎲 Roleta de Apresentação</h3>
+            <div class="ai-roleta-display" id="ai-roleta-texto">
+              Clique em “Sortear Pergunta” para um(a) voluntário(a) ou aluno(a) novo(a)!
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="ai-btn primario" id="btn-sortear-roleta" style="flex:1;">🎰 Sortear Pergunta</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.4;">
+              Ninguém é obrigado a falar se não quiser — mas quem topar ajuda a turma inteira a se sentir em casa!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Quebra-gelo (~8 min):</strong> acolha especialmente os alunos novos! Peça mãos levantadas para cada interesse e registre rapidamente nos contadores.</p>
+        <p>No Termômetro (1 = "tô fugindo" até 5 = "amo!"), reforce que todo nível é bem-vindo e que a meta do ano é cada um subir pelo menos um degrau.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 4: HORÁRIO DA TURMA -->
+    <section class="slide" id="slide-horario" data-tempo="~5 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 3 • Note &amp; Anote</span>
+          <div class="ai-horario-tabs">
+            <div>
+              <h2 class="ai-titulo">Nosso <span class="ai-destaque">Horário Semanal</span></h2>
+              <p class="ai-sub">Clique em qualquer célula para alternar entre <strong>—</strong>, <strong>Matemática</strong> e <strong>Geometria</strong> (salvo automaticamente neste navegador).</p>
+            </div>
+            <div id="ai-turma-tabs" style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="ai-btn ativo" data-turma-btn="7º 1">7º 1</button>
+              <button type="button" class="ai-btn" data-turma-btn="7º 2">7º 2</button>
+              <button type="button" class="ai-btn mini" id="btn-limpar-horario" title="Limpar grade da turma atual">Limpar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-panel" style="padding:14px;">
+          <table class="ai-tabela-horario" id="ai-tabela-horario" aria-label="Grade horária semanal"></table>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:6px 10px 2px;font-size:0.86rem;">
+            <span id="ai-horario-resumo" style="font-weight:800;color:var(--text-sec);">Meta semanal: 5 aulas de Matemática + 1 de Geometria = 6 módulos/semana</span>
+            <span id="ai-horario-legenda" style="display:flex;gap:12px;font-weight:700;">
+              <span style="color:#5b21b6;">● Matemática</span>
+              <span style="color:#155e75;">● Geometria</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Organização (~5 min):</strong> peça para anotarem na agenda/caderno os dias exatos de <strong>Matemática</strong> e o dia de <strong>Geometria</strong>. Você pode preencher o 7º 1 e o 7º 2 uma única vez clicando nas células — fica salvo no navegador offline.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 5: NOSSO MATERIAL 2027 -->
+    <section class="slide" id="slide-material" data-tempo="~5 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge" id="ai-material-badge">Bloco 4 • Coleção Infinito 2027 (COC)</span>
+          <h2 class="ai-titulo">Nosso <span class="ai-destaque">Material Didático</span> — Já receberam?!</h2>
+          <p class="ai-sub" id="ai-material-sub">Em 2027, o 7º Ano estreia uma organização por <strong>Eixos Temáticos</strong>, separando claramente Matemática e Geometria.</p>
+        </div>
+
+        <div class="ai-stats-grid" id="ai-stats-material"></div>
+
+        <div class="ai-mat-split">
+          <div class="ai-panel">
+            <h3>⚖️ Divisão dos 180 Módulos no Ano</h3>
+            <div class="ai-barra-comp" id="ai-barra-wrap">
+              <div class="ai-barra-mat">Matemática • 150 mód. (20 cap.)</div>
+              <div class="ai-barra-geo">Geo • 30</div>
+            </div>
+            <p id="ai-nota-material" style="font-size:0.9rem;color:var(--text-sec);line-height:1.5;">
+              <strong>Nossa meta:</strong> <strong>5 módulos de Matemática + 1 módulo de Geometria</strong> por semana (6 módulos/semana).
+            </p>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+              <span style="font-size:0.86rem;font-weight:800;">Já estão com o Livro 1 em mãos?</span>
+              <button type="button" class="ai-btn mini" id="btn-mat-sim">✅ Sim (<span id="mat-sim-n">0</span>)</button>
+              <button type="button" class="ai-btn mini" id="btn-mat-nao">⏳ Ainda não (<span id="mat-nao-n">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="ai-panel" style="background:linear-gradient(155deg,#1e1b4b,#312e81);color:#fff;border-color:transparent;">
+            <h3 id="ai-guia-titulo" style="color:#fde047;">💻 Papel + Digital: CMAT 7º Ano</h3>
+            <p id="ai-guia-desc" style="font-size:0.9rem;color:#e0e7ff;line-height:1.5;">
+              O <strong>livro físico e o caderno</strong> continuam no centro! A CMAT complementa com laboratórios, Mapas Mentais, Arena CMAT e a campanha <strong>Sinal Fantasma</strong>.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+              <a class="ai-btn primario" id="ai-guia-link" href="pitch-primeiros-passos.html?serie=7ano" target="_blank" rel="noopener">Abrir Guia de 1º Acesso ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Material (~5 min):</strong> confira quem já recebeu o Livro 1 (se alguém ainda não recebeu, anote para avisar a coordenação).</p>
+        <p>Mostre a novidade de 2027: <strong>6 Livros por Eixos Temáticos</strong> (não mais 9 livros/12 grupos), totalizando os mesmos <strong>180 módulos</strong> (150 MAT + 30 GEO). Não aprofunde todos os detalhes da CMAT aqui — teremos o <em>Guia de 1º Acesso</em> em momento próprio.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 6: CRONOGRAMA INTERATIVO (6 EIXOS + SINAL FANTASMA) -->
+    <section class="slide" id="slide-cronograma" data-tempo="~6 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 5 • O que vamos estudar em 2027</span>
+          <h2 class="ai-titulo" id="ai-crono-titulo">Jornada pelos <span class="ai-destaque">6 Livros</span> &amp; Eixos</h2>
+          <p class="ai-sub" id="ai-crono-sub">Clique em cada livro para explorar os capítulos de <strong>Matemática</strong> e <strong>Geometria</strong> — e espiar a fase correspondente de <em>Sinal Fantasma</em>!</p>
+        </div>
+
+        <div class="ai-livros-tabs" id="ai-livros-tabs"></div>
+        <div class="ai-livro-detalhe" id="ai-livro-detalhe"></div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Visão do ano (~6 min):</strong> passe rapidamente pelos 6 Eixos sem ler cada módulo. Destaque os grandes saltos do 7º Ano: <strong>números negativos</strong> (Livro 1), <strong>racionais/frações</strong> (Livro 2), <strong>primeiras equações</strong> (Livros 3–4), <strong>proporção e porcentagem</strong> (Livro 5) e <strong>estatística + geometria</strong> (Livro 6).</p>
+        <p>Use o botão <em>Ver restaurado / Ver interditado</em> para gerar curiosidade sobre a campanha <strong>Sinal Fantasma</strong>!</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 7: SOBRE AS NOTAS (AT = ATITUDINAL) -->
+    <section class="slide" id="slide-notas" data-tempo="~5 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 6 • Avaliação Trimestral</span>
+          <h2 class="ai-titulo">Sobre as <span class="ai-destaque">Notas</span></h2>
+          <p class="ai-sub">Todo trimestre teremos <strong>4 notas</strong>: <strong>P1</strong>, <strong>P2</strong>, <strong>AN</strong> e <strong>Atitudinal (AT)</strong> — tarefas, trabalhos e conduta. Faça a simulação ao vivo!</p>
+        </div>
+
+        <div class="ai-notas-grid">
+          <div class="ai-panel" style="gap:10px;">
+            <div class="ai-nota-row">
+              <div class="ai-nota-topo"><span>📝 P1 — Prova 1</span><span class="ai-nota-val" id="val-p1">7,0</span></div>
+              <input class="ai-slider" type="range" min="0" max="10" step="0.5" value="7" id="sl-p1" />
+            </div>
+            <div class="ai-nota-row">
+              <div class="ai-nota-topo"><span>📝 P2 — Prova 2</span><span class="ai-nota-val" id="val-p2">7,0</span></div>
+              <input class="ai-slider" type="range" min="0" max="10" step="0.5" value="7" id="sl-p2" />
+            </div>
+            <div class="ai-nota-row">
+              <div class="ai-nota-topo"><span>🎯 AN — Avaliação / Nível</span><span class="ai-nota-val" id="val-an">7,5</span></div>
+              <input class="ai-slider" type="range" min="0" max="10" step="0.5" value="7.5" id="sl-an" />
+            </div>
+            <div class="ai-nota-row at">
+              <div class="ai-nota-topo">
+                <span>⭐ Atitudinal (AT) <small style="color:var(--ai-cor);font-weight:700;">Tarefas • Trabalhos • Conduta</small></span>
+                <span class="ai-nota-val" id="val-at">9,5</span>
+              </div>
+              <input class="ai-slider" type="range" min="0" max="10" step="0.5" value="9.5" id="sl-at" />
+            </div>
+          </div>
+
+          <div class="ai-media-painel">
+            <span style="font-size:0.82rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#c4b5fd;">Simulação da Média Trimestral</span>
+            <div class="ai-media-num" id="ai-media-val">7,8</div>
+            <div class="ai-media-status" id="ai-media-status" style="background:rgba(16,185,129,0.25);color:#6ee7b7;">✅ Ótimo desempenho!</div>
+            <p style="font-size:0.88rem;color:#e0e7ff;line-height:1.5;max-width:340px;">
+              Experimente baixar o <strong>AT</strong> de 9,5 para 3,0 no controle ao lado: mesmo com boas provas, deixar tarefas e conduta de lado derruba a média inteira!
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="ai-btn mini escuro" id="btn-sim-equilibrado">AT em dia (9,5)</button>
+              <button type="button" class="ai-btn mini escuro" id="btn-sim-sem-at">Sem tarefas (3,0)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Notas (~5 min):</strong> destaque a novidade de nomenclatura: o que antes chamávamos de Tarefas/Trabalhos/Conduta agora é <strong>Atitudinal (AT)</strong> — contemplando exatamente esses três pilares.</p>
+        <p>Clique nos botões de comparação rápida (<em>AT em dia × Sem tarefas</em>) para mostrar o impacto concreto na média (média ilustrativa simples de 4 notas). Lembre a turma de checar os pesos oficiais no calendário do colégio se houver diferença.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 8: CONDUTAS DO PROFESSOR -->
+    <section class="slide tema-escuro" id="slide-condutas-prof" data-tempo="~5 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 7 • Compromisso de mão dupla</span>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 class="ai-titulo">Condutas Esperadas do <span class="ai-destaque">Professor</span></h2>
+              <p class="ai-sub">Clique em cada carta para virar. Vocês também podem cobrar isso de mim!</p>
+            </div>
+            <button type="button" class="ai-btn mini escuro" id="btn-virar-prof">Virar todas</button>
+          </div>
+        </div>
+
+        <div class="ai-flip-grid cols-3" id="ai-grid-cond-prof"></div>
+
+        <div class="ai-add-bar">
+          <span style="font-weight:800;font-size:0.88rem;color:#c4b5fd;">➕ Mais alguma?</span>
+          <input type="text" class="ai-input" id="inp-cond-prof" placeholder="Digite uma sugestão da turma para o professor..." maxlength="90" />
+          <button type="button" class="ai-btn primario mini" id="btn-add-cond-prof">Adicionar carta</button>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Mão dupla (~5 min):</strong> vire as cartas uma a uma comentando brevemente. Sempre pergunte: <em>"Faltou alguma conduta que vocês esperam de mim?"</em> e adicione ao vivo no campo abaixo!</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 9: CONDUTAS DOS ESTUDANTES -->
+    <section class="slide" id="slide-condutas-alunos" data-tempo="~5 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 8 • Protagonismo na sala</span>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 class="ai-titulo">Condutas Esperadas dos <span class="ai-destaque">Estudantes</span></h2>
+              <p class="ai-sub">Clique nas cartas para revelar cada compromisso — o que adicionarem aqui entra direto no nosso Contrato!</p>
+            </div>
+            <button type="button" class="ai-btn mini" id="btn-virar-alunos">Virar todas</button>
+          </div>
+        </div>
+
+        <div class="ai-flip-grid cols-4" id="ai-grid-cond-alunos"></div>
+
+        <div class="ai-add-bar">
+          <span style="font-weight:800;font-size:0.88rem;color:var(--ai-cor);">➕ Mais alguma?</span>
+          <input type="text" class="ai-input" id="inp-cond-alunos" placeholder="Sugestão da turma (entra automaticamente no Contrato!)..." maxlength="110" />
+          <button type="button" class="ai-btn primario mini" id="btn-add-cond-alunos">Adicionar ao Contrato</button>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Condutas dos estudantes (~5 min):</strong> dê destaque especial ao card <strong>Responsabilidade</strong>: <em>"você representa, além de você mesmo, sua família e todos os que acreditam e colaboram para a sua educação!"</em></p>
+        <p>Qualquer item adicionado em <em>Mais alguma?</em> entra automaticamente como compromisso extra no slide do Contrato.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 10: CONTRATO PROFESSOR & ALUNOS -->
+    <section class="slide" id="slide-contrato" data-tempo="~6 min">
+      <div class="ai-wrap">
+        <div class="ai-cabecalho">
+          <span class="ai-badge">Bloco 9 • Note &amp; Anote (Lousa / Caderno)</span>
+          <h2 class="ai-titulo">Contrato <span class="ai-destaque">Professor &amp; Alunos</span></h2>
+          <p class="ai-sub">Vamos aprovar item por item juntos! Depois é só imprimir em A4 (ou copiar no caderno) para assinatura do responsável.</p>
+        </div>
+
+        <div class="ai-panel">
+          <div class="ai-contrato-grid" id="ai-contrato-lista"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+            <span id="ai-contrato-status" style="font-weight:800;color:var(--text-sec);font-size:0.9rem;">0 de 12 compromissos aprovados</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ai-btn mini" id="btn-marcar-todos-contrato">Marcar todos</button>
+              <button type="button" class="ai-btn mini" id="btn-imprimir-contrato">🖨️ Imprimir Contrato A4</button>
+              <button type="button" class="ai-btn verde" id="btn-fechar-pacto">🤝 Fechar Pacto 2027!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Contrato (~6 min):</strong> leia rapidamente os compromissos com a turma e vá marcando cada um aprovado. Ao final, clique em <strong>Fechar Pacto 2027!</strong> (confetes!) e combine se vão copiar no caderno ou levar a versão impressa A4 para assinatura do responsável.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 11: GINCANA DO CONHECIMENTO (2 MODOS COMPLETOS!) -->
+    <section class="slide tema-escuro" id="slide-gincana" data-tempo="~36 min">
+      <div class="ai-ginca-shell">
+        <div class="ai-ginca-topbar">
+          <div class="ai-ginca-modos">
+            <span class="ai-badge" style="padding:4px 10px;">🏆 Gincana do Conhecimento</span>
+            <button type="button" class="ai-btn mini escuro ativo" id="g-modo-arena">⚔️ Equipes ao Vivo</button>
+            <button type="button" class="ai-btn mini escuro" id="g-modo-folha">📄 Folha / Projetor</button>
+            <button type="button" class="ai-btn mini escuro" id="g-modo-gab">✅ Gabarito (1–50)</button>
+          </div>
+
+          <div class="ai-ginca-modos">
+            <select id="g-filtro" class="ai-ginca-select" aria-label="Filtrar rodada">
+              <option value="todas">Todas (50 questões)</option>
+              <option value="exp10">Rodada Express (10)</option>
+              <option value="exp15">Rodada Express (15)</option>
+              <option value="exp20">Rodada Express (20)</option>
+              <option value="cat:Matemática">Só Matemática</option>
+              <option value="cat:Lógica">Só Lógica</option>
+              <option value="cat:Prof. Pedro">Só Prof. Pedro</option>
+              <option value="cat:Limeira & CSB">Só Limeira &amp; CSB</option>
+              <option value="cat:Gerais">Só Gerais</option>
+            </select>
+            <select id="g-tempo-sel" class="ai-ginca-select" aria-label="Tempo por questão">
+              <option value="0">Tempo livre</option>
+              <option value="15">15s</option>
+              <option value="30" selected>30s</option>
+              <option value="60">60s</option>
+            </select>
+            <button type="button" class="ai-btn mini escuro" id="g-btn-som" title="Ligar/Desligar som do cronômetro">🔊 Som</button>
+          </div>
+        </div>
+
+        <!-- Visão Questão (Arena ou Folha) -->
+        <div class="ai-ginca-layout" id="g-area-questao">
+          <div class="ai-q-card">
+            <div class="ai-q-meta">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="ai-q-num" id="g-q-num">Questão 1 de 50</span>
+                <span class="ai-q-cat" id="g-q-cat">Matemática</span>
+              </div>
+              <div class="ai-q-timer-wrap">
+                <span class="ai-q-timer-val" id="g-timer-val">30s</span>
+                <button type="button" class="ai-btn mini escuro" id="g-timer-toggle">▶ Iniciar</button>
+                <button type="button" class="ai-btn mini escuro" id="g-timer-reset" title="Reiniciar tempo">↺</button>
+              </div>
+            </div>
+
+            <div class="ai-q-barra-trilha"><div class="ai-q-barra-fill" id="g-timer-fill"></div></div>
+
+            <div class="ai-q-texto" id="g-q-texto">Carregando pergunta...</div>
+
+            <div class="ai-ops-grid" id="g-ops-grid"></div>
+
+            <div class="ai-q-nota" id="g-q-nota" style="display:none;">
+              <div id="g-q-nota-texto"></div>
+              <div class="ai-dogs-reveal" id="g-q-nota-imgs" style="display:none;"></div>
+            </div>
+
+            <div class="ai-q-acoes">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="ai-btn mini escuro" id="g-btn-ant">← Anterior</button>
+                <button type="button" class="ai-btn mini escuro" id="g-btn-prox">Próxima →</button>
+                <button type="button" class="ai-btn mini escuro" id="g-btn-sortear">🎲 Sortear</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="ai-btn mini verde" id="g-btn-revelar">👁 Revelar Resposta (R)</button>
+              </div>
+            </div>
+
+            <div class="ai-mapa-q-strip" id="g-mapa-strip" aria-label="Ir para questão"></div>
+          </div>
+
+          <!-- Placar das equipes (visível apenas no modo Arena) -->
+          <aside class="ai-placar-box" id="g-placar-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.95rem;">🏆 Placar</strong>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="ai-btn mini escuro" id="g-eq-add" title="Adicionar equipe">+</button>
+                <button type="button" class="ai-btn mini escuro" id="g-eq-rem" title="Remover última equipe">−</button>
+              </div>
+            </div>
+            <div class="ai-placar-lista" id="g-placar-lista"></div>
+            <button type="button" class="ai-btn ouro mini" id="g-btn-podio">🥇 Ver Pódio Final</button>
+            <button type="button" class="ai-btn escuro mini" id="g-btn-zerar-placar">Zerar placar</button>
+            <div style="font-size:0.72rem;color:#94a3b8;text-align:center;line-height:1.35;">
+              Atalhos: <strong>Espaço</strong> próxima questão • <strong>R</strong> revelar • <strong>C</strong> tempo • <strong>S</strong> sortear
+            </div>
+          </aside>
+        </div>
+
+        <!-- Visão Gabarito em Bloco (1–50) -->
+        <div class="ai-q-card" id="g-area-gabarito" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h3 style="font-size:1.35rem;font-weight:900;">CORREÇÃO! Trocar gabaritos e corrigir com atenção!</h3>
+              <p style="font-size:0.9rem;color:#cbd5e1;margin-top:3px;">Clique em um número para abrir a questão e explicar a resolução para a turma.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ai-btn mini verde" id="g-gab-mostrar-tudo">Revelar todas as letras</button>
+              <button type="button" class="ai-btn mini escuro" id="g-gab-ocultar-tudo">Ocultar letras</button>
+            </div>
+          </div>
+          <div class="ai-gabarito-grid" id="g-gabarito-grid"></div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Gincana (~36 min):</strong> você tem os <strong>dois modos</strong> no topo:</p>
+        <p>• <strong>Equipes ao Vivo:</strong> placar editável para 2–6 equipes, cronômetro opcional com som, sorteio e revelação imediata (com foto surpresa da <strong>Penélope &amp; Celeste</strong> na questão 37!).</p>
+        <p>• <strong>Folha / Projetor + Gabarito (1–50):</strong> projeção limpa para fazerem em duplas no papel, trocarem folhas e corrigirem juntos no final.</p>
+        <p>Dica: se o tempo apertar, troque o filtro para <em>Rodada Express (15 ou 20)</em>!</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 12: ENCERRAMENTO 2027 -->
+    <section class="slide tema-escuro" id="slide-encerramento" data-tempo="~3 min" data-confete="auto">
+      <div class="ai-wrap">
+        <div class="ai-fim-grid">
+          <div>
+            <span class="ai-badge" style="margin-bottom:10px;">Até a próxima aula!</span>
+            <h2 class="ai-capa-titulo">
+              UM ÓTIMO<br /><span>2027</span><br />PARA NÓS!
+            </h2>
+            <p class="ai-sub" id="ai-fim-meta" style="margin:14px 0 18px;">
+              Prof. Pedro Ivo de Oliveira Brasil • Matemática &amp; Geometria • <strong>7º Ano</strong>
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="ai-btn primario" id="ai-fim-portal" href="../7ano/index.html">Abrir CMAT • 7º Ano →</a>
+              <a class="ai-btn escuro" id="ai-fim-guia" href="pitch-primeiros-passos.html?serie=7ano">Guia de 1º Acesso CMAT</a>
+              <button type="button" class="ai-btn ouro" id="btn-mais-confetes">🎉 Celebrar!</button>
+            </div>
+
+            <div class="ai-fim-dogs">
+              <img class="dog-1" src="../assets/img/aula-inaugural/penelope-celeste-1.jpg" alt="Penélope" />
+              <img class="dog-2" src="../assets/img/aula-inaugural/penelope-celeste-2.jpg" alt="Celeste" />
+              <div style="font-size:0.94rem;line-height:1.4;color:#e2e8f0;">
+                <strong>Um abraço da turma de casa!</strong><br />
+                <span style="color:#c4b5fd;">Penélope &amp; Celeste desejam um ótimo 2027!</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-capa-palco" style="min-height:300px;">
+            <img class="ai-capa-mapa-bg" id="ai-fim-bg" src="../assets/img/jogo-7ano/cenario-fase-06-restaurado.jpg" alt="" />
+            <div class="ai-capa-bonecos">
+              <img src="../assets/img/celebracoes/pedro_confetes.png" alt="Prof. Pedro comemorando" />
+              <img class="lobo" src="../assets/img/celebracoes/lobo_festa.png" alt="Lobo CMAT comemorando" />
+            </div>
+            <div class="ai-capa-legenda">CMAT — Central de Matemática • 2027</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="slide-notas">
+        <p><strong>Fechamento (~3 min):</strong> parabenize todas as equipes da Gincana, reforce os combinados do Contrato e avise que na próxima aula começamos o <strong>Livro 1 • O ser humano e o mundo • Módulo 1</strong>!</p>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Rodapé com navegação (padrão CMAT) -->
+  <footer class="pitch-footer">
+    <div class="pitch-assinatura">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></div>
+    <div class="pitch-nav-controles">
+      <button type="button" id="btn-slide-ant" class="btn-nav" aria-label="Slide anterior">← Anterior</button>
+      <div id="pitch-dots" class="pitch-dots" aria-label="Navegação por slides"></div>
+      <span id="pitch-contador" class="pitch-contador">1 / 12</span>
+      <button type="button" id="btn-slide-prox" class="btn-nav" aria-label="Próximo slide">Próximo →</button>
+    </div>
+  </footer>
+
+  <!-- Gaveta de Roteiro do Professor (N) -->
+  <aside id="roteiro-drawer" class="roteiro-drawer" aria-label="Roteiro do Professor">
+    <div class="roteiro-topo">
+      <strong>Roteiro do Professor</strong>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="roteiro-tempo" class="roteiro-tempo">Tempo sugerido: ~2 min</span>
+        <button type="button" class="pitch-btn-top" style="padding:3px 9px;font-size:0.76rem;" onclick="document.getElementById('roteiro-drawer').classList.remove('aberto')">Fechar</button>
+      </div>
+    </div>
+    <div id="roteiro-conteudo" class="roteiro-texto"></div>
+  </aside>
+
+  <!-- Modal Pódio Final -->
+  <div class="ai-modal-bg" id="ai-modal-podio" role="dialog" aria-modal="true" aria-labelledby="podio-tit">
+    <div class="ai-modal-card">
+      <div style="font-size:2.4rem;">🏆</div>
+      <h3 id="podio-tit" style="font-size:1.7rem;font-weight:900;">Pódio da Gincana 2027!</h3>
+      <div id="ai-podio-lista" style="display:flex;flex-direction:column;gap:9px;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
+        <button type="button" class="ai-btn ouro" id="btn-podio-confete">🎉 Confetes!</button>
+        <button type="button" class="ai-btn escuro" id="btn-podio-fechar">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folha exclusiva para impressão A4 do Contrato -->
+  <section class="ai-print-only" id="ai-print-contrato" aria-hidden="true">
+    <div class="ai-print-box">
+      <div class="ai-print-header">
+        <div>
+          <h1 style="font-size:18pt;margin:0;color:#4c1d95;">CONTRATO — PROFESSOR &amp; ALUNOS</h1>
+          <p id="ai-print-sub" style="margin:4px 0 0;font-size:10.5pt;color:#475569;">Matemática &amp; Geometria • 7º Ano • 2027 • Prof. Pedro Ivo Brasil</p>
+        </div>
+        <img src="../assets/img/logo-colegio-sao-benedito.png" alt="Colégio São Benedito" />
+      </div>
+      <p style="font-size:11pt;margin:0;">Nossos compromissos nas aulas e tarefas de Matemática em 2027 são:</p>
+      <ul class="ai-print-lista" id="ai-print-lista"></ul>
+      <p style="font-weight:800;font-size:11.5pt;text-align:center;margin:16px 0 8px;">ESTAMOS DE ACORDO E ASSINAMOS.</p>
+      <div class="ai-print-assinaturas">
+        <div><div class="ai-print-linha"></div><strong>Nome do(a) aluno(a)</strong> / Turma</div>
+        <div><div class="ai-print-linha"></div><strong>Nome e assinatura do responsável</strong></div>
+        <div><div class="ai-print-linha"></div><strong>Data:</strong> ____ / ____ / 2027</div>
+        <div><div class="ai-print-linha"></div><strong>Carimbo / Visto do professor</strong></div>
+      </div>
+      <div class="ai-print-rodape">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil • Colégio São Benedito — Limeira/SP</div>
+    </div>
+  </section>
+
+  <script src="pitch-core.js"></script>
+  <script src="aula-inaugural-dados.js"></script>
+  <script src="aula-inaugural.js"></script>
+</body>
+</html>

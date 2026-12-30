@@ -348,6 +348,9 @@
     slot.className = 'cmat-faixa-card cmat-faixa-continuar';
     slot.href = base + ult.arquivo;
     slot.innerHTML =
+      '<span class="cmat-faixa-ico continuar" aria-hidden="true">' +
+        '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
+      '</span>' +
       '<div class="cmat-faixa-continuar-corpo">' +
         '<span class="cmat-faixa-kicker">' + (ehRetomada ? 'Continuar de onde parei' : 'Comece por aqui') + '</span>' +
         '<strong class="cmat-faixa-titulo"></strong>' +
@@ -1207,9 +1210,6 @@
     var ICO_PLANO = icoNav('<circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>');
     var ICO_LOCK = icoNav('<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>');
     var ICO_UNLOCK = icoNav('<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path>');
-    var ICO_ZAP = icoNav('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>');
-    var ICO_SUN = icoNav('<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>');
-    var ICO_FOLDER = icoNav('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>');
     var ICO_USERS = icoNav('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>');
     var ICO_CHART = icoNav('<line x1="6" y1="20" x2="6" y2="14"></line><line x1="12" y1="20" x2="12" y2="6"></line><line x1="18" y1="20" x2="18" y2="10"></line>');
     var ICO_SEARCH = icoNav('<circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>');
@@ -1221,25 +1221,10 @@
     var ICO_SPARK = icoNav('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>');
     var ICO_BOOK = icoNav('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>');
     var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
+    var ICO_COMPASS = icoNav('<circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path>');
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
 
-    // Atalho fixo "Conheça a CMAT" (substitui o link redundante de Início já presente na barra superior)
-    var linkVilaBrisa = (serie === '8ano')
-      ? ('<a class="nav-item' + (paginaAtual === '8ano/vila-brisa.html' ? ' ativo' : '') + '" href="' + base + '8ano/vila-brisa.html">' +
-          '<span class="nav-item-top gaveta-linha-ico">' + ICO_SUN + '<span>Vila Brisa • Campanha (8º Ano)</span></span>' +
-          '<span class="nav-item-sub">Mapa Vivo, Enigmas Visuais e Duelos</span>' +
-        '</a>')
-      : (serie === '7ano'
-        ? ('<a class="nav-item' + (paginaAtual === '7ano/sinal-fantasma.html' ? ' ativo' : '') + '" href="' + base + '7ano/sinal-fantasma.html">' +
-            '<span class="nav-item-top gaveta-linha-ico">' + ICO_ZAP + '<span>Sinal Fantasma • Campanha (7º Ano)</span></span>' +
-            '<span class="nav-item-sub">Mapa das Fendas, Enigmas e Duelos</span>' +
-          '</a>')
-        : (serie === '9ano'
-          ? ('<a class="nav-item' + (paginaAtual === '9ano/arquivo-9.html' ? ' ativo' : '') + '" href="' + base + '9ano/arquivo-9.html">' +
-              '<span class="nav-item-top gaveta-linha-ico">' + ICO_FOLDER + '<span>Arquivo 9 • Campanha (9º Ano)</span></span>' +
-              '<span class="nav-item-sub">Mapa da Rede, Enigmas e Duelos</span>' +
-            '</a>')
-          : ''));
+    // Atalho fixo "Conheça a CMAT" (campanha fica acessível na página inicial e na Arena CMAT)
 
     // Itens da Central do Professor no menu lateral (ordem fácil de reorganizar aqui)
     var ITENS_CENTRAL_PROF = [
@@ -1249,7 +1234,7 @@
       { id: 'passaportes', ico: ICO_CARD, label: 'Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
       { id: 'pitches', ico: ICO_SLIDES, label: 'Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
       { id: 'diagnosticas', ico: ICO_PLANO, label: 'Avaliações Diagnósticas', href: base + 'avaliacoes-diagnosticas.html?serie=' + serie },
-      { id: 'inaugural', ico: ICO_SPARK, label: 'Aula Inaugural' + (serie === '7ano' ? ' (7º Ano)' : ''), href: base + 'apresentacoes/aula-inaugural.html?serie=' + serie },
+      { id: 'inaugural', ico: ICO_SPARK, label: 'Aula Inaugural (' + (serie === '7ano' ? '7º Ano' : (serie === '8ano' ? '8º Ano' : '9º Ano')) + ')', href: base + 'apresentacoes/aula-inaugural.html?serie=' + serie },
       { id: 'serie', ico: ICO_LAYERS, label: 'Trocar série (7º / 8º / 9º)', acao: 'serie' },
       { id: 'ordem', ico: ICO_ORDER, label: 'Reorganizar ordem dos livros', acao: 'ordem' },
       { id: 'guia', ico: ICO_BOOK, label: 'Guia de Uso da Central', href: base + 'guia-professor.html?serie=' + serie }
@@ -1297,13 +1282,19 @@
         '<span class="nav-item-sub">PIN liberado pelo professor</span>' +
       '</a>';
 
+    var linkMesaGeometrica =
+      '<a class="nav-item' + (paginaAtual === 'mesa-geometrica.html' ? ' ativo' : '') + '" href="' + base + 'mesa-geometrica.html?serie=' + serie + '">' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_COMPASS + '<span>Mesa Geométrica</span></span>' +
+        '<span class="nav-item-sub">Régua, compasso e transferidor</span>' +
+      '</a>';
+
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_CONHECA + '<span>Conheça a CMAT</span></span>' +
       '</button>' +
       linkRotaRecomendada +
-      linkVilaBrisa +
+      linkMesaGeometrica +
       linkJogarAoVivo +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_USERS + '<span>Colaboradores</span></span>' +

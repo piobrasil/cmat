@@ -74,18 +74,28 @@
   <main>
     <div class="container">
       <section class="hero-inicio">
-        <div class="hero-inicio-topo">
-          <span class="hero-logo-cmat" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle>
-              <path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path>
-              <path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path>
-            </svg>
-          </span>
-          <h1 class="tela-titulo">CMAT — Central de Matemática</h1>
+        <div class="hero-inicio-head">
+          <div class="hero-inicio-topo">
+            <span class="hero-logo-cmat" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle>
+                <path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path>
+                <path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path>
+              </svg>
+            </span>
+            <h1 class="tela-titulo">CMAT — Central de Matemática</h1>
+          </div>
+          <div id="cmat-slot-busca" class="hero-busca-wrap">
+            <label for="cmat-busca-inicio" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Busca rápida</label>
+            <div class="cmat-busca-input-wrap">
+              <svg class="cmat-busca-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+              <input id="cmat-busca-inicio" type="search" class="cmat-busca-inicio-input" placeholder="Buscar módulo, tema ou dúvida..." autocomplete="off" aria-expanded="false" aria-controls="cmat-busca-inicio-drop" />
+            </div>
+            <div id="cmat-busca-inicio-drop" class="cmat-busca-drop" role="listbox" style="display:none;"></div>
+          </div>
         </div>
         <p class="text-sec" style="margin-top:0.55rem; max-width:860px;">
-          Ambiente digital de estudo do <strong class="serie-destaque">8º Ano</strong>, idealizado e criado pelo <strong>Prof. Pedro Ivo Brasil</strong>. Reúne módulos com laboratórios interativos, <strong>Mapas Mentais</strong>, <strong>Arena CMAT</strong>, <strong>Meu Plano de Estudos</strong> com <em>Caderno de Erros</em> e a campanha <em>Vila Brisa</em> — com suporte a uso offline.
+          Ambiente digital de estudo do <strong class="serie-destaque">8º Ano</strong>, idealizado e criado pelo <strong>Prof. Pedro Ivo Brasil</strong>. Reúne módulos com laboratórios interativos, <strong>Mapas Mentais</strong>, <strong>Arena CMAT</strong>, <strong>Mesa Geométrica</strong>, <strong>Meu Plano de Estudos</strong> com <em>Caderno de Erros</em> e a campanha <em>Vila Brisa</em> — com suporte a uso offline.
         </p>
       </section>
 
@@ -99,14 +109,17 @@
           <span class="cmat-faixa-seta" aria-hidden="true">→</span>
         </a>
 
-        <div id="cmat-slot-busca" class="cmat-faixa-card cmat-faixa-busca">
-          <label for="cmat-busca-inicio" class="cmat-faixa-kicker">Busca rápida</label>
-          <div class="cmat-busca-input-wrap">
-            <svg class="cmat-busca-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
-            <input id="cmat-busca-inicio" type="search" class="cmat-busca-inicio-input" placeholder="Módulo, tema ou dúvida..." autocomplete="off" aria-expanded="false" aria-controls="cmat-busca-inicio-drop" />
+        <a class="cmat-faixa-card" href="../mesa-geometrica.html?serie=8ano" aria-label="Abrir Mesa de Desenho Geométrico">
+          <span class="cmat-faixa-ico mesa" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>
+          </span>
+          <div class="cmat-faixa-continuar-corpo">
+            <span class="cmat-faixa-kicker">Desenho &amp; Desafios</span>
+            <strong class="cmat-faixa-titulo">Mesa Geométrica</strong>
+            <span class="cmat-faixa-sub">Régua, compasso e transferidor</span>
           </div>
-          <div id="cmat-busca-inicio-drop" class="cmat-busca-drop" role="listbox" style="display:none;"></div>
-        </div>
+          <span class="cmat-faixa-seta" aria-hidden="true">→</span>
+        </a>
 
         <a class="cmat-faixa-card cmat-campanha-mini tema-8ano" href="vila-brisa.html" aria-label="Abrir campanha Vila Brisa do 8º Ano">
           <img class="cmat-campanha-mini-img" src="../assets/img/jogo-8ano/mapa-vila-brisa.jpg" alt="" loading="lazy" />

@@ -1,0 +1,547 @@
+/* =========================================================================
+   CMAT — Mesa de Desenho Geométrico (Motor Matemático & Snapping)
+   100% offline • JavaScript nativo • Zero dependências externas
+   - Coordenadas do mundo em unidades canônicas (PX_PER_CM = 40)
+   - Interseções analíticas (reta×reta, reta×círculo/arco, círculo×círculo)
+   - Prioridade de imã (snapping): ponto/vértice > interseção > ponto médio > malha > curva
+   - API pronta para futura camada de construções guiadas e desafios
+   ========================================================================= */
+(function (global) {
+  'use strict';
+
+  var PX_PER_CM = 40;
+  var EPS = 1e-6;
+  var LABEL_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+  var seqId = 1;
+  function gerarId(prefixo) {
+    return (prefixo || 'obj') + '_' + (seqId++) + '_' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function sincronizarSeqId(objetos) {
+    if (!Array.isArray(objetos)) return;
+    for (var i = 0; i < objetos.length; i++) {
+      var id = String(objetos[i].id || '');
+      var m = id.match(/_(\d+)_/);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n >= seqId) seqId = n + 1;
+      }
+    }
+  }
+
+  function dist(x1, y1, x2, y2) {
+    return Math.hypot(x2 - x1, y2 - y1);
+  }
+
+  function distSq(x1, y1, x2, y2) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    return dx * dx + dy * dy;
+  }
+
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function normAngle(a) {
+    var two = Math.PI * 2;
+    var r = a % two;
+    return r < 0 ? r + two : r;
+  }
+
+  function radToDeg(r) {
+    return (r * 180) / Math.PI;
+  }
+
+  function degToRad(d) {
+    return (d * Math.PI) / 180;
+  }
+
+  function pxToCm(px) {
+    return px / PX_PER_CM;
+  }
+
+  function cmToPx(cm) {
+    return cm * PX_PER_CM;
+  }
+
+  function formatCm(px, casas) {
+    var c = typeof casas === 'number' ? casas : 1;
+    return (px / PX_PER_CM).toFixed(c).replace('.', ',') + ' cm';
+  }
+
+  function formatDeg(deg, casas) {
+    var c = typeof casas === 'number' ? casas : 1;
+    var val = Math.round(deg * Math.pow(10, c)) / Math.pow(10, c);
+    var txt = (c === 0 || Math.abs(val - Math.round(val)) < 1e-9)
+      ? String(Math.round(val))
+      : val.toFixed(c).replace('.', ',');
+    return txt + '°';
+  }
+
+  /* Verifica se o ângulo `a` está coberto pelo arco { startAngle, sweepAngle, full } */
+  function angleInArc(a, arc, tol) {
+    if (!arc || arc.full || Math.abs(arc.sweepAngle) >= Math.PI * 2 - 1e-3) return true;
+    var epsA = typeof tol === 'number' ? tol : 0.025;
+    var sweep = arc.sweepAngle;
+    if (sweep >= 0) {
+      var rel = normAngle(a - arc.startAngle);
+      return rel <= sweep + epsA || rel >= Math.PI * 2 - epsA;
+    } else {
+      var relNeg = normAngle(arc.startAngle - a);
+      return relNeg <= Math.abs(sweep) + epsA || relNeg >= Math.PI * 2 - epsA;
+    }
+  }
+
+  /* Próximo rótulo alfabético disponível (A..Z, A1..Z1, ...) */
+  function proximoRotuloPonto(objetos) {
+    var usados = {};
+    for (var i = 0; i < objetos.length; i++) {
+      var o = objetos[i];
+      if (o.type === 'point' && o.label) usados[o.label] = true;
+    }
+    for (var k = 0; k < 20; k++) {
+      var sufixo = k === 0 ? '' : String(k);
+      for (var j = 0; j < LABEL_ALPHABET.length; j++) {
+        var nome = LABEL_ALPHABET[j] + sufixo;
+        if (!usados[nome]) return nome;
+      }
+    }
+    return 'P' + (objetos.length + 1);
+  }
+
+  /* ---------------- Projeção & distância até primitivas ---------------- */
+
+  /* Retorna projeção { x, y, t, dist } de (px, py) em reta/semirreta/segmento */
+  function projectOnLinear(px, py, obj) {
+    var dx = obj.x2 - obj.x1;
+    var dy = obj.y2 - obj.y1;
+    var lenSq = dx * dx + dy * dy;
+    if (lenSq < EPS) {
+      return { x: obj.x1, y: obj.y1, t: 0, dist: dist(px, py, obj.x1, obj.y1) };
+    }
+    var t = ((px - obj.x1) * dx + (py - obj.y1) * dy) / lenSq;
+    if (obj.type === 'segment') t = clamp(t, 0, 1);
+    else if (obj.type === 'ray') t = Math.max(0, t);
+    var qx = obj.x1 + t * dx;
+    var qy = obj.y1 + t * dy;
+    return { x: qx, y: qy, t: t, dist: dist(px, py, qx, qy) };
+  }
+
+  /* Retorna projeção { x, y, angle, dist } de (px, py) em arco/circunferência */
+  function projectOnArc(px, py, arc) {
+    var ang = Math.atan2(py - arc.cy, px - arc.cx);
+    var r = arc.r;
+    if (r < EPS) return null;
+    if (angleInArc(ang, arc, 0.01)) {
+      var qx = arc.cx + r * Math.cos(ang);
+      var qy = arc.cy + r * Math.sin(ang);
+      return { x: qx, y: qy, angle: ang, dist: dist(px, py, qx, qy) };
+    }
+    // Testa extremos do arco
+    var a1 = arc.startAngle;
+    var a2 = arc.startAngle + arc.sweepAngle;
+    var p1x = arc.cx + r * Math.cos(a1), p1y = arc.cy + r * Math.sin(a1);
+    var p2x = arc.cx + r * Math.cos(a2), p2y = arc.cy + r * Math.sin(a2);
+    var d1 = dist(px, py, p1x, p1y);
+    var d2 = dist(px, py, p2x, p2y);
+    return d1 <= d2
+      ? { x: p1x, y: p1y, angle: a1, dist: d1 }
+      : { x: p2x, y: p2y, angle: a2, dist: d2 };
+  }
+
+  function distToFreehand(px, py, obj) {
+    var pts = obj.points;
+    if (!pts || pts.length === 0) return Infinity;
+    if (pts.length === 1) return dist(px, py, pts[0].x, pts[0].y);
+    var best = Infinity;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p = projectOnLinear(px, py, {
+        type: 'segment',
+        x1: pts[i].x,
+        y1: pts[i].y,
+        x2: pts[i + 1].x,
+        y2: pts[i + 1].y
+      });
+      if (p.dist < best) best = p.dist;
+    }
+    return best;
+  }
+
+  /* ---------------- Solvers analíticos de interseção ---------------- */
+
+  function isLinear(obj) {
+    return obj.type === 'segment' || obj.type === 'line' || obj.type === 'ray';
+  }
+
+  function tValido(t, tipo) {
+    var tol = 1e-4;
+    if (tipo === 'line') return true;
+    if (tipo === 'ray') return t >= -tol;
+    return t >= -tol && t <= 1 + tol;
+  }
+
+  function intersectLinearLinear(a, b) {
+    var x1 = a.x1, y1 = a.y1, dx1 = a.x2 - a.x1, dy1 = a.y2 - a.y1;
+    var x2 = b.x1, y2 = b.y1, dx2 = b.x2 - b.x1, dy2 = b.y2 - b.y1;
+    var denom = dx1 * dy2 - dy1 * dx2;
+    if (Math.abs(denom) < 1e-5) return [];
+    var t = ((x2 - x1) * dy2 - (y2 - y1) * dx2) / denom;
+    var u = ((x2 - x1) * dy1 - (y2 - y1) * dx1) / denom;
+    if (!tValido(t, a.type) || !tValido(u, b.type)) return [];
+    return [{ x: x1 + t * dx1, y: y1 + t * dy1 }];
+  }
+
+  function intersectLinearArc(lin, arc) {
+    var dx = lin.x2 - lin.x1;
+    var dy = lin.y2 - lin.y1;
+    var fx = lin.x1 - arc.cx;
+    var fy = lin.y1 - arc.cy;
+    var A = dx * dx + dy * dy;
+    if (A < EPS || arc.r < EPS) return [];
+    var B = 2 * (fx * dx + fy * dy);
+    var C = fx * fx + fy * fy - arc.r * arc.r;
+    var disc = B * B - 4 * A * C;
+    if (disc < -1e-4) return [];
+    if (disc < 0) disc = 0;
+    var sqrtD = Math.sqrt(disc);
+    var ts = disc < 1e-4 ? [-B / (2 * A)] : [(-B - sqrtD) / (2 * A), (-B + sqrtD) / (2 * A)];
+    var out = [];
+    for (var i = 0; i < ts.length; i++) {
+      var t = ts[i];
+      if (!tValido(t, lin.type)) continue;
+      var ix = lin.x1 + t * dx;
+      var iy = lin.y1 + t * dy;
+      var ang = Math.atan2(iy - arc.cy, ix - arc.cx);
+      if (angleInArc(ang, arc, 0.03)) {
+        out.push({ x: ix, y: iy });
+      }
+    }
+    return out;
+  }
+
+  function intersectArcArc(a, b) {
+    var d = dist(a.cx, a.cy, b.cx, b.cy);
+    if (d < 1e-4 || d > a.r + b.r + 1e-3 || d < Math.abs(a.r - b.r) - 1e-3) return [];
+    var aa = (a.r * a.r - b.r * b.r + d * d) / (2 * d);
+    var hSq = a.r * a.r - aa * aa;
+    if (hSq < 0) hSq = 0;
+    var h = Math.sqrt(hSq);
+    var ux = (b.cx - a.cx) / d;
+    var uy = (b.cy - a.cy) / d;
+    var px = a.cx + aa * ux;
+    var py = a.cy + aa * uy;
+    var cand = h < 1e-3
+      ? [{ x: px, y: py }]
+      : [
+          { x: px + h * -uy, y: py + h * ux },
+          { x: px - h * -uy, y: py - h * ux }
+        ];
+    var out = [];
+    for (var i = 0; i < cand.length; i++) {
+      var p = cand[i];
+      var angA = Math.atan2(p.y - a.cy, p.x - a.cx);
+      var angB = Math.atan2(p.y - b.cy, p.x - b.cx);
+      if (angleInArc(angA, a, 0.03) && angleInArc(angB, b, 0.03)) {
+        out.push(p);
+      }
+    }
+    return out;
+  }
+
+  /* Calcula pontos notáveis da cena para o imã (snapping) */
+  function coletarPontosSnap(objetos, ocultarAux) {
+    var lista = [];
+    var geom = [];
+
+    function pushUnico(x, y, kind, refId, label) {
+      if (!isFinite(x) || !isFinite(y)) return;
+      // Evita duplicar exatamente o mesmo ponto no mesmo nível ou inferior
+      for (var i = 0; i < lista.length; i++) {
+        if (distSq(lista[i].x, lista[i].y, x, y) < 0.8) {
+          var prio = { point: 5, endpoint: 4, center: 4, intersection: 3, midpoint: 2 };
+          if ((prio[kind] || 1) > (prio[lista[i].kind] || 1)) {
+            lista[i].kind = kind;
+            if (label) lista[i].label = label;
+          }
+          return;
+        }
+      }
+      lista.push({ x: x, y: y, kind: kind, refId: refId || null, label: label || '' });
+    }
+
+    for (var i = 0; i < objetos.length; i++) {
+      var o = objetos[i];
+      if (ocultarAux && o.layer === 'aux') continue;
+      if (o.type === 'point') {
+        pushUnico(o.x, o.y, 'point', o.id, o.label || '');
+      } else if (o.type === 'segment') {
+        pushUnico(o.x1, o.y1, 'endpoint', o.id);
+        pushUnico(o.x2, o.y2, 'endpoint', o.id);
+        pushUnico((o.x1 + o.x2) / 2, (o.y1 + o.y2) / 2, 'midpoint', o.id);
+        geom.push(o);
+      } else if (o.type === 'ray') {
+        pushUnico(o.x1, o.y1, 'endpoint', o.id);
+        geom.push(o);
+      } else if (o.type === 'line') {
+        geom.push(o);
+      } else if (o.type === 'arc') {
+        pushUnico(o.cx, o.cy, 'center', o.id);
+        if (!o.full && Math.abs(o.sweepAngle) < Math.PI * 2 - 1e-2) {
+          pushUnico(o.cx + o.r * Math.cos(o.startAngle), o.cy + o.r * Math.sin(o.startAngle), 'endpoint', o.id);
+          var endA = o.startAngle + o.sweepAngle;
+          pushUnico(o.cx + o.r * Math.cos(endA), o.cy + o.r * Math.sin(endA), 'endpoint', o.id);
+        }
+        geom.push(o);
+      } else if (o.type === 'angleMark') {
+        pushUnico(o.vx, o.vy, 'endpoint', o.id);
+      }
+    }
+
+    // Interseções analíticas par-a-par
+    for (var a = 0; a < geom.length; a++) {
+      for (var b = a + 1; b < geom.length; b++) {
+        var oa = geom[a], ob = geom[b];
+        var pts = [];
+        if (isLinear(oa) && isLinear(ob)) {
+          pts = intersectLinearLinear(oa, ob);
+        } else if (isLinear(oa) && ob.type === 'arc') {
+          pts = intersectLinearArc(oa, ob);
+        } else if (oa.type === 'arc' && isLinear(ob)) {
+          pts = intersectLinearArc(ob, oa);
+        } else if (oa.type === 'arc' && ob.type === 'arc') {
+          pts = intersectArcArc(oa, ob);
+        }
+        for (var p = 0; p < pts.length; p++) {
+          pushUnico(pts[p].x, pts[p].y, 'intersection');
+        }
+      }
+    }
+
+    return lista;
+  }
+
+  /* Calcula passo de malha de acordo com o papel ativo */
+  function snapParaMalha(wx, wy, papel) {
+    if (papel === 'quadriculado' || papel === 'pontilhado' || papel === 'cartesiano') {
+      var step = PX_PER_CM * 0.5; // 0,5 cm (20 u)
+      return { x: Math.round(wx / step) * step, y: Math.round(wy / step) * step, step: step };
+    }
+    if (papel === 'isometrico') {
+      var s = PX_PER_CM * 0.75; // lado do triângulo equilátero = 30 u
+      var h = s * Math.sqrt(3) / 2;
+      var row = Math.round(wy / h);
+      var offset = (Math.abs(row) % 2 === 1) ? s / 2 : 0;
+      var gx = Math.round((wx - offset) / s) * s + offset;
+      var gy = row * h;
+      return { x: gx, y: gy, step: s };
+    }
+    return null;
+  }
+
+  /* Encontra o melhor ponto de snap dentro de `raioMundo` */
+  function findSnapPoint(wx, wy, cachePontos, objetos, opcoes) {
+    var opts = opcoes || {};
+    var raio = opts.radius || 14;
+    var best = null;
+    var bestScore = Infinity;
+
+    // Prioridade numérica (menor score vence)
+    var bonus = { point: 0, endpoint: 0.1, center: 0.1, intersection: 0.15, midpoint: 0.35 };
+
+    if (cachePontos) {
+      for (var i = 0; i < cachePontos.length; i++) {
+        var pt = cachePontos[i];
+        var d = dist(wx, wy, pt.x, pt.y);
+        if (d <= raio) {
+          var score = d + (bonus[pt.kind] || 0.4) * raio * 0.45;
+          if (score < bestScore) {
+            bestScore = score;
+            best = { x: pt.x, y: pt.y, kind: pt.kind, label: pt.label || '', dist: d };
+          }
+        }
+      }
+    }
+    if (best) return best;
+
+    // Snap na malha (se ativado)
+    if (opts.snapGrid && opts.paper && opts.paper !== 'branco') {
+      var g = snapParaMalha(wx, wy, opts.paper);
+      if (g) {
+        var dg = dist(wx, wy, g.x, g.y);
+        if (dg <= raio * 0.85) {
+          return { x: g.x, y: g.y, kind: 'grid', label: '', dist: dg };
+        }
+      }
+    }
+
+    // Projeção em arestas/arcos existentes (útil para marcar ponto sobre segmento/circunferência)
+    if (opts.allowCurve && objetos) {
+      var bestCurve = null;
+      var bestCd = raio * 0.72;
+      for (var j = 0; j < objetos.length; j++) {
+        var o = objetos[j];
+        if (opts.hideAux && o.layer === 'aux') continue;
+        var proj = null;
+        if (isLinear(o)) proj = projectOnLinear(wx, wy, o);
+        else if (o.type === 'arc') proj = projectOnArc(wx, wy, o);
+        if (proj && proj.dist < bestCd) {
+          bestCd = proj.dist;
+          bestCurve = { x: proj.x, y: proj.y, kind: 'curve', label: '', dist: proj.dist, refId: o.id };
+        }
+      }
+      if (bestCurve) return bestCurve;
+    }
+
+    return null;
+  }
+
+  /* Hit-test de objeto para Borracha / Selecionar */
+  function hitTestObject(wx, wy, objetos, tolMundo, ocultarAux) {
+    var tol = tolMundo || 10;
+    var best = null;
+    var bestD = tol;
+    // Varre de cima para baixo (últimos desenhados têm preferência)
+    for (var i = objetos.length - 1; i >= 0; i--) {
+      var o = objetos[i];
+      if (ocultarAux && o.layer === 'aux') continue;
+      var d = Infinity;
+      if (o.type === 'point') {
+        d = dist(wx, wy, o.x, o.y) - 4;
+      } else if (isLinear(o)) {
+        d = projectOnLinear(wx, wy, o).dist - (o.width || 2) * 0.5;
+      } else if (o.type === 'arc') {
+        var pa = projectOnArc(wx, wy, o);
+        d = pa ? pa.dist - (o.width || 2) * 0.5 : Infinity;
+      } else if (o.type === 'freehand') {
+        d = distToFreehand(wx, wy, o) - (o.width || 2) * 0.5;
+      } else if (o.type === 'angleMark') {
+        var da = dist(wx, wy, o.vx, o.vy);
+        var ang = Math.atan2(wy - o.vy, wx - o.vx);
+        if (angleInArc(ang, { startAngle: o.a1, sweepAngle: o.sweep, full: false }, 0.08)) {
+          d = Math.abs(da - o.r);
+        }
+        if (da < o.r * 0.65 && angleInArc(ang, { startAngle: o.a1, sweepAngle: o.sweep, full: false }, 0.08)) {
+          d = Math.min(d, 4);
+        }
+      } else if (o.type === 'text') {
+        var w = Math.max(24, String(o.text || '').length * (o.size || 15) * 0.6);
+        var h = (o.size || 15) * 1.25;
+        if (wx >= o.x - 6 && wx <= o.x + w + 6 && wy >= o.y - h - 4 && wy <= o.y + 8) {
+          d = 0;
+        }
+      }
+      if (d < bestD) {
+        bestD = d;
+        best = o;
+      }
+    }
+    return best;
+  }
+
+  /* Deslocamento de um objeto (usado pela ferramenta Selecionar/Mover) */
+  function translateObject(o, dx, dy) {
+    if (o.type === 'point') {
+      if (o.fixed) return;
+      o.x += dx;
+      o.y += dy;
+    } else if (isLinear(o)) {
+      o.x1 += dx; o.y1 += dy;
+      o.x2 += dx; o.y2 += dy;
+    } else if (o.type === 'arc') {
+      o.cx += dx; o.cy += dy;
+    } else if (o.type === 'freehand' && Array.isArray(o.points)) {
+      for (var i = 0; i < o.points.length; i++) {
+        o.points[i].x += dx;
+        o.points[i].y += dy;
+      }
+    } else if (o.type === 'angleMark') {
+      o.vx += dx; o.vy += dy;
+    } else if (o.type === 'text') {
+      o.x += dx; o.y += dy;
+    }
+  }
+
+  /* Distância de um ponto a uma reta infinita com ângulo `angle` passando por (ox, oy) */
+  function distPointToRayDir(px, py, ox, oy, angle) {
+    var nx = -Math.sin(angle);
+    var ny = Math.cos(angle);
+    return Math.abs((px - ox) * nx + (py - oy) * ny);
+  }
+
+  function projParamAlongDir(px, py, ox, oy, angle) {
+    return (px - ox) * Math.cos(angle) + (py - oy) * Math.sin(angle);
+  }
+
+  /* Limites de uma reta/semirreta dentro de um retângulo de mundo { minX, minY, maxX, maxY } */
+  function clipLinearToRect(obj, rect) {
+    var dx = obj.x2 - obj.x1;
+    var dy = obj.y2 - obj.y1;
+    var len = Math.hypot(dx, dy);
+    if (len < EPS) return null;
+    var ux = dx / len;
+    var uy = dy / len;
+    var tMin = obj.type === 'ray' ? 0 : -1e5;
+    var tMax = 1e5;
+
+    function clip(p, q) {
+      if (Math.abs(p) < EPS) return q >= 0;
+      var r = q / p;
+      if (p < 0) {
+        if (r > tMax) return false;
+        if (r > tMin) tMin = r;
+      } else {
+        if (r < tMin) return false;
+        if (r < tMax) tMax = r;
+      }
+      return true;
+    }
+
+    if (!clip(-ux, obj.x1 - rect.minX)) return null;
+    if (!clip(ux, rect.maxX - obj.x1)) return null;
+    if (!clip(-uy, obj.y1 - rect.minY)) return null;
+    if (!clip(uy, rect.maxY - obj.y1)) return null;
+    if (tMax < tMin) return null;
+
+    return {
+      x1: obj.x1 + tMin * ux,
+      y1: obj.y1 + tMin * uy,
+      x2: obj.x1 + tMax * ux,
+      y2: obj.y1 + tMax * uy
+    };
+  }
+
+  global.CMAT_MESA_GEOM = {
+    PX_PER_CM: PX_PER_CM,
+    EPS: EPS,
+    gerarId: gerarId,
+    sincronizarSeqId: sincronizarSeqId,
+    dist: dist,
+    distSq: distSq,
+    clamp: clamp,
+    normAngle: normAngle,
+    radToDeg: radToDeg,
+    degToRad: degToRad,
+    pxToCm: pxToCm,
+    cmToPx: cmToPx,
+    formatCm: formatCm,
+    formatDeg: formatDeg,
+    angleInArc: angleInArc,
+    proximoRotuloPonto: proximoRotuloPonto,
+    isLinear: isLinear,
+    projectOnLinear: projectOnLinear,
+    projectOnArc: projectOnArc,
+    intersectLinearLinear: intersectLinearLinear,
+    intersectLinearArc: intersectLinearArc,
+    intersectArcArc: intersectArcArc,
+    coletarPontosSnap: coletarPontosSnap,
+    snapParaMalha: snapParaMalha,
+    findSnapPoint: findSnapPoint,
+    hitTestObject: hitTestObject,
+    translateObject: translateObject,
+    distPointToRayDir: distPointToRayDir,
+    projParamAlongDir: projParamAlongDir,
+    clipLinearToRect: clipLinearToRect
+  };
+})(window);
