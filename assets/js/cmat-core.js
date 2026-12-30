@@ -1242,13 +1242,13 @@
     // Itens da Central do Professor no menu lateral (ordem fácil de reorganizar aqui)
     var ITENS_CENTRAL_PROF = [
       { id: 'turma', ico: ICO_CHART, label: 'Painel & Semáforo da Turma', href: base + 'painel-professor.html?serie=' + serie + '&aba=turma' },
-      { id: 'diagnosticas', ico: ICO_PLANO, label: 'Avaliações Diagnósticas', href: base + 'avaliacoes-diagnosticas.html?serie=' + serie },
+      { id: 'recursos', ico: ICO_LAYERS, label: 'Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
       { id: 'busca', ico: ICO_SEARCH, label: 'Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
       { id: 'passaportes', ico: ICO_CARD, label: 'Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
-      { id: 'ordem', ico: ICO_ORDER, label: 'Reorganizar ordem dos livros', acao: 'ordem' },
-      { id: 'serie', ico: ICO_LAYERS, label: 'Trocar série (7º / 8º / 9º)', acao: 'serie' },
       { id: 'pitches', ico: ICO_SLIDES, label: 'Apresentações & Pitches', href: base + 'apresentacoes/index.html' },
-      { id: 'recursos', ico: ICO_LAYERS, label: 'Diários & Recursos', href: base + 'painel-professor.html?serie=' + serie + '&aba=recursos' },
+      { id: 'diagnosticas', ico: ICO_PLANO, label: 'Avaliações Diagnósticas', href: base + 'avaliacoes-diagnosticas.html?serie=' + serie },
+      { id: 'serie', ico: ICO_LAYERS, label: 'Trocar série (7º / 8º / 9º)', acao: 'serie' },
+      { id: 'ordem', ico: ICO_ORDER, label: 'Reorganizar ordem dos livros', acao: 'ordem' },
       { id: 'guia', ico: ICO_BOOK, label: 'Guia de Uso da Central', href: base + 'guia-professor.html?serie=' + serie }
     ];
     var centralProfAberta = false;
