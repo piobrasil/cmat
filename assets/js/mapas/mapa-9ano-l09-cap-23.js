@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 176–177",
       "tituloHtml": "Volume dos prismas",
       "tituloTexto": "Volume dos prismas",
-      "resumoCurto": "Volume dos prismas",
+      "resumoCurto": "Volume de prismas: V = Abase· h (cubo: a3; bloco: a· b· c).",
       "descricaoHtml": "Em um prisma reto (arestas laterais perpendiculares às bases), imaginar o volume como camadas iguais empilhadas da base até a altura <span class=\"m-var\">h</span> leva à regra universal:",
       "formulaHtml": "<span><span class=\"m-var\">V</span><sub>prisma</sub> = <span class=\"m-var\">A</span><sub>base</sub> · <span class=\"m-var\">h</span></span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 176 e 177"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Volume de prismas: <span class=\"m-inline\"><span class=\"m-var\">V</span> = <span class=\"m-var\">A</span><sub><span class=\"m-text\">base</span></sub>· <span class=\"m-var\">h</span></span> (cubo: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>3</sup></span>; bloco: <span class=\"m-inline\"><span class=\"m-var\">a</span>· <span class=\"m-var\">b</span>· <span class=\"m-var\">c</span></span>)."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 178",
       "tituloHtml": "Volume do cilindro",
       "tituloTexto": "Volume do cilindro",
-      "resumoCurto": "Volume do cilindro",
+      "resumoCurto": "Cilindro circular: V = π r2 h; conversão-chave: 1 dm3 = 1 L.",
       "descricaoHtml": "Embora não seja um prisma (sua base é um círculo de raio <span class=\"m-var\">r</span>), o cilindro reto segue a mesma lógica de camadas empilhadas (<span class=\"m-var\">A</span><sub>base</sub> · <span class=\"m-var\">h</span>):",
       "formulaHtml": "<span><span class=\"m-var\">V</span><sub>cilindro</sub> = π · <span class=\"m-var\">r</span><sup>2</sup> · <span class=\"m-var\">h</span></span> <span style=\"color:var(--text-muted); font-size:0.9rem;\">|</span> <span><span class=\"m-var\">V</span><sub>semicilindro</sub> = <span class=\"frac\"><span class=\"num\">π · <span class=\"m-var\">r</span><sup>2</sup> · <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 178"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Cilindro circular: <span class=\"m-inline\"><span class=\"m-var\">V</span> = π <span class=\"m-var\">r</span><sup>2</sup> <span class=\"m-var\">h</span></span>; conversão-chave: <span class=\"m-inline\">1 <span class=\"m-text\">dm</span><sup>3</sup> = 1 <span class=\"m-text\">L</span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 179–180",
       "tituloHtml": "Projeções e perspectiva",
       "tituloTexto": "Projeções e perspectiva",
-      "resumoCurto": "Projeções e perspectiva",
+      "resumoCurto": "Interpreta vistas ortogonais (frontal, superior e lateral) e perspectivas de sólidos 3D.",
       "descricaoHtml": "Imagine uma lanterna muito distante lançando raios paralelos e <strong>perpendiculares</strong> a uma parede plana. A “sombra” desenhada mantém exatamente as mesmas medidas de contorno e forma do objeto visto daquela direção:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 179 e 180"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Interpreta vistas ortogonais (frontal, superior e lateral) e perspectivas de sólidos 3D."
     }
   ]
 };

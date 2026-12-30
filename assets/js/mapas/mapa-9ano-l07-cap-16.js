@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 127–128",
       "tituloHtml": "Lei dos cossenos",
       "tituloTexto": "Lei dos cossenos",
-      "resumoCurto": "Lei dos cossenos; Ângulos obtusos e suplementares",
+      "resumoCurto": "Generaliza Pitágoras: a2 = b2 + c2 − 2bc·cos A (ideal com 2 lados e o ângulo entre).",
       "descricaoHtml": "Em um triângulo qualquer podem surgir ângulos obtusos. Para α + β = 180° (suplementares):",
       "formulaHtml": "• <strong>sen (180° − θ) = + sen θ</strong> (sempre positivo) • <strong>cos (180° − θ) = − cos θ</strong> (negativo no obtuso!)",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 127 e 128"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Generaliza Pitágoras: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>2</sup> = <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup> − 2<span class=\"m-var\">b</span><span class=\"m-var\">c</span>·cos <span class=\"m-var\">A</span></span> (ideal com <span class=\"m-inline\">2</span> lados e o ângulo entre)."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 129–130",
       "tituloHtml": "Lei dos senos",
       "tituloTexto": "Lei dos senos",
-      "resumoCurto": "Lei dos senos e diâmetro 2R da circunferência circunscrita",
+      "resumoCurto": "Proporção geral: a/sen A = b/sen B = c/sen C = 2R.",
       "descricaoHtml": "Em todo triângulo <span class=\"m-var\">ABC</span> inscrito em uma circunferência de raio <strong><span class=\"m-var\">R</span></strong>, as medidas dos lados são diretamente proporcionais aos senos dos ângulos opostos, e essa razão constante vale exatamente o <strong>diâmetro 2<span class=\"m-var\">R</span></strong>:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\">sen <span class=\"m-var\">Â</span></span></span> <span>=</span> <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span></span><span class=\"den\">sen <span class=\"m-var\">B̂</span></span></span> <span>=</span> <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\">sen <span class=\"m-var\">Ĉ</span></span></span> <span>= <strong>2<span class=\"m-var\">R</span></strong></span>",
       "exemploHtml": "<strong>Atalho de prova:</strong> se um triângulo está inscrito num círculo de raio <span class=\"m-var\">R</span> = 10, o lado oposto ao ângulo de 30° mede <span class=\"m-var\">a</span> = 2·10·sen 30° = 20·(1/2) = <strong>10</strong>!",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 129 e 130"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Proporção geral: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\">sen <span class=\"m-var\">A</span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span></span><span class=\"den\">sen <span class=\"m-var\">B</span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\">sen <span class=\"m-var\">C</span></span></span> = 2<span class=\"m-var\">R</span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 131–132",
       "tituloHtml": "Revisão – Lei dos senos e lei dos cossenos",
       "tituloTexto": "Revisão – Lei dos senos e lei dos cossenos",
-      "resumoCurto": "Escolha entre as leis, área trigonométrica e aplicações",
+      "resumoCurto": "Escolhe Lei dos Senos ou dos Cossenos conforme os dados conhecidos no triângulo.",
       "descricaoHtml": "Escolha entre as leis, área trigonométrica e aplicações",
       "formulaHtml": "",
       "exemploHtml": "<strong>Área trigonométrica do triângulo:</strong> dados dois lados <span class=\"m-var\">b</span>, <span class=\"m-var\">c</span> e o ângulo <span class=\"m-var\">Â</span> entre eles, <span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>·<span class=\"m-var\">b</span>·<span class=\"m-var\">c</span>·sen <span class=\"m-var\">Â</span>.",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 131 e 132"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Escolhe Lei dos Senos ou dos Cossenos conforme os dados conhecidos no triângulo."
     }
   ]
 };

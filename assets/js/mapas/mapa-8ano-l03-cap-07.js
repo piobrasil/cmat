@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 37–38",
       "tituloHtml": "Construção de ângulos e polígonos",
       "tituloTexto": "Construção de ângulos e polígonos",
-      "resumoCurto": "Hexágono regular • Dodecágono regular • Triângulo equilátero • Quadrado • Octógono regular • Ângulo central e gráfico de setores",
+      "resumoCurto": "Divide 360° por n e usa régua e compasso para inscrever polígonos regulares.",
       "descricaoHtml": "Um polígono regular de <span class=\"m-var\">n</span> lados divide a circunferência (360°) em <span class=\"m-var\">n</span> arcos congruentes:",
       "formulaHtml": "<span>a<sub>c</sub> =</span> <span class=\"frac\"><span class=\"num\">360°</span><span class=\"den m-var\">n</span></span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 37 e 38"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Divide <span class=\"m-inline\">360<sup>°</sup></span> por <span class=\"m-inline\"><span class=\"m-var\">n</span></span> e usa régua e compasso para inscrever polígonos regulares."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 39–40",
       "tituloHtml": "Tempo e grau – A base 60",
       "tituloTexto": "Tempo e grau – A base 60",
-      "resumoCurto": "Tempo e grau – A base 60",
+      "resumoCurto": "Opera ângulos e tempo na base 60: 1° = 60' = 3 600'' e 1 h = 60 min.",
       "descricaoHtml": "Tanto as medidas de tempo quanto as de ângulos agrupam-se de <strong>60 em 60</strong>:",
       "formulaHtml": "<span>1° = 60' • 1' = 60\" • 1° = 3 600\"</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 39 e 40"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Opera ângulos e tempo na base <span class=\"m-inline\">60</span>: <span class=\"m-inline\">1<sup>°</sup> = 60' = 3 600''</span> e <span class=\"m-inline\">1 <span class=\"m-text\">h</span> = 60 <span class=\"m-text\">min</span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 41–42",
       "tituloHtml": "Ângulos formados pelo cruzamento de retas",
       "tituloTexto": "Ângulos formados pelo cruzamento de retas",
-      "resumoCurto": "Ângulos formados pelo cruzamento de retas",
+      "resumoCurto": "Retas concorrentes formam pares adjacentes de 180° e OPV sempre congruentes.",
       "descricaoHtml": "Quando duas retas se cruzam, os pares de ângulos opostos pelo vértice são sempre <strong>congruentes</strong>:",
       "formulaHtml": "<span>α = γ e β = δ</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 41 e 42"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Retas concorrentes formam pares adjacentes de <span class=\"m-inline\">180<sup>°</sup></span> e OPV sempre congruentes."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 43–45",
       "tituloHtml": "Retas paralelas interceptadas por uma transversal",
       "tituloTexto": "Retas paralelas interceptadas por uma transversal",
-      "resumoCurto": "Ângulos colaterais internos; Ângulos colaterais externos",
+      "resumoCurto": "Em r ∥ s: correspondentes e alternos são iguais; colaterais somam 180°.",
       "descricaoHtml": "Quando <span class=\"m-var\">r</span> // <span class=\"m-var\">s</span> são cortadas por uma transversal <span class=\"m-var\">t</span>, os ângulos de mesma abertura são congruentes:",
       "formulaHtml": "<span>Correspondentes = Iguais • Alternos (int./ext.) = Iguais</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 43 a 45"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Em <span class=\"m-inline\"><span class=\"m-var\">r</span> ∥ <span class=\"m-var\">s</span></span>: correspondentes e alternos são iguais; colaterais somam <span class=\"m-inline\">180<sup>°</sup></span>."
     }
   ]
 };

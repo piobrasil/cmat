@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 169–171",
       "tituloHtml": "Problemas de contagem",
       "tituloTexto": "Problemas de contagem",
-      "resumoCurto": "Princípio fundamental da contagem",
+      "resumoCurto": "Princípio Fundamental da Contagem: multiplique o número de opções de cada etapa independente.",
       "descricaoHtml": "Se uma decisão ocorre em etapas independentes com <span class=\"m-var\">m</span>, <span class=\"m-var\">n</span>, <span class=\"m-var\">p</span>... escolhas, o total de combinações é o <strong>produto</strong>:",
       "formulaHtml": "<span>Total = m · n · p ...</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 169 a 171"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Princípio Fundamental da Contagem: multiplique o número de opções de cada etapa independente."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 172–175",
       "tituloHtml": "Possibilidades e probabilidades",
       "tituloTexto": "Possibilidades e probabilidades",
-      "resumoCurto": "Probabilidades",
+      "resumoCurto": "Mapeia o espaço amostral Ω em árvore ou tabela e calcula P(E) = n(E)/n(Ω).",
       "descricaoHtml": "Em um experimento equiprovável (todas as opções com a mesma chance):",
       "formulaHtml": "<span>P(E) = <span class=\"frac\"><span class=\"num\">casos favoráveis n(E)</span><span class=\"den\">casos possíveis n(Ω)</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 172 a 175"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Mapeia o espaço amostral <span class=\"m-inline\">Ω</span> em árvore ou tabela e calcula <span class=\"m-inline\"><span class=\"m-var\">P</span>(<span class=\"m-var\">E</span>) = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span>(<span class=\"m-var\">E</span>)</span><span class=\"den\"><span class=\"m-var\">n</span>(Ω)</span></span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 176–177",
       "tituloHtml": "Amostras",
       "tituloTexto": "Amostras",
-      "resumoCurto": "Espaço amostral",
+      "resumoCurto": "Avalia representatividade e aleatoriedade para obter conclusões confiáveis sem viés.",
       "descricaoHtml": "Para evitar pesquisas tendenciosas (enviesadas), usamos técnicas rigorosas:",
       "formulaHtml": "<span>Aleatória (sorteio) • Sistemática (de k em k) • Estratificada (proporcional por grupo)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 176 e 177"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Avalia representatividade e aleatoriedade para obter conclusões confiáveis sem viés."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 178–180",
       "tituloHtml": "Resolução de problemas",
       "tituloTexto": "Resolução de problemas",
-      "resumoCurto": "Resolução de problemas",
+      "resumoCurto": "Combina raciocínio combinatório e probabilidade em sorteios, jogos e cenários reais.",
       "descricaoHtml": "Ao lançar dois dados comuns, pelo PFC existem <strong>6 · 6 = 36 resultados igualmente prováveis</strong>:",
       "formulaHtml": "<span>Soma 7 é a mais provável: 6/36 = 1/6 (≈ 16,7%)</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 178 a 180"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Combina raciocínio combinatório e probabilidade em sorteios, jogos e cenários reais."
     }
   ]
 };

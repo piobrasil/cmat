@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 22",
       "tituloHtml": "Triângulos — introdução",
       "tituloTexto": "Triângulos — introdução",
-      "resumoCurto": "Elementos do triângulo e classificação quanto aos lados (equilátero, isósceles, escaleno) e ângulos.",
+      "resumoCurto": "Classifica pelos lados (equilátero, isósceles ou escaleno) e pelos ângulos (acutângulo, retângulo ou obtusângulo).",
       "descricaoHtml": "Elementos do triângulo e classificação quanto aos lados (equilátero, isósceles, escaleno) e ângulos.",
       "formulaHtml": "<span>Lados: Equilátero / Isósceles / Escaleno</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 22"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Classifica pelos lados (equilátero, isósceles ou escaleno) e pelos ângulos (acutângulo, retângulo ou obtusângulo)."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 23",
       "tituloHtml": "Unidades de medida de tempo",
       "tituloTexto": "Unidades de medida de tempo",
-      "resumoCurto": "Conversões entre horas, minutos e segundos na base sexagesimal e intervalos de tempo.",
+      "resumoCurto": "Converte tempo na base 60: 1 h = 60 min = 3 600 s.",
       "descricaoHtml": "Conversões entre horas, minutos e segundos na base sexagesimal e intervalos de tempo.",
       "formulaHtml": "<span>1 h = 60 min • 1 min = 60 s • 1 h = 3 600 s</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 23"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Converte tempo na base <span class=\"m-inline\">60</span>: <span class=\"m-inline\">1 <span class=\"m-text\">h</span> = 60 <span class=\"m-text\">min</span> = 3 600 <span class=\"m-text\">s</span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 24",
       "tituloHtml": "Ângulos internos e condição de existência",
       "tituloTexto": "Ângulos internos e condição de existência",
-      "resumoCurto": "Soma dos ângulos internos = 180° e desigualdade triangular (cada lado < soma dos outros dois).",
+      "resumoCurto": "Internos somam 180° e cada lado é sempre menor que a soma dos outros dois.",
       "descricaoHtml": "Soma dos ângulos internos = 180° e desigualdade triangular (cada lado &lt; soma dos outros dois).",
       "formulaHtml": "<span>α + β + γ = 180° • a &lt; b + c</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 24"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Internos somam <span class=\"m-inline\">180<sup>°</sup></span> e cada lado é sempre menor que a soma dos outros dois."
     }
   ]
 };

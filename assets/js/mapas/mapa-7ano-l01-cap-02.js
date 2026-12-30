@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 6–7",
       "tituloHtml": "Adição de números inteiros",
       "tituloTexto": "Adição de números inteiros",
-      "resumoCurto": "Soma com sinais iguais e diferentes, propriedades da adição",
+      "resumoCurto": "Sinais iguais: soma e conserva. Sinais opostos: subtrai e mantém o sinal do maior módulo.",
       "descricaoHtml": "A soma de inteiros segue duas regras diretas ligadas ao ganho (+) e à perda (−):",
       "formulaHtml": "<span>(−4) + (−6) = −10 • (−9) + (+4) = −5</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 6 e 7"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Sinais iguais: soma e conserva. Sinais opostos: subtrai e mantém o sinal do maior módulo."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 8–9",
       "tituloHtml": "Subtração de números inteiros",
       "tituloTexto": "Subtração de números inteiros",
-      "resumoCurto": "Diferença como adição do oposto e variação de grandezas",
+      "resumoCurto": "Subtrair é somar o oposto — transforme toda diferença em adição: a − b = a + (−b).",
       "descricaoHtml": "Para subtrair um número inteiro b de a, adicionamos a ao oposto de b:",
       "formulaHtml": "<span>a − b = a + (−b)</span>",
       "exemploHtml": "(+5) − (−8) = 5 + 8 = +13.",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 8 e 9"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Subtrair é somar o oposto — transforme toda diferença em adição: <span class=\"m-inline\"><span class=\"m-var\">a</span> − <span class=\"m-var\">b</span> = <span class=\"m-var\">a</span> + (−<span class=\"m-var\">b</span>)</span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 10",
       "tituloHtml": "Multiplicação de números inteiros",
       "tituloTexto": "Multiplicação de números inteiros",
-      "resumoCurto": "Regra de sinais no produto e propriedades multiplicativas",
+      "resumoCurto": "Multiplique os módulos: sinais iguais geram positivo (+); sinais diferentes geram negativo (−).",
       "descricaoHtml": "Multiplicamos os módulos normalmente e definimos o sinal pela comparação dos sinais dos fatores:",
       "formulaHtml": "<span>(+)·(+) = + | (−)·(−) = + | (+)·(−) = −</span>",
       "exemploHtml": "(−7) · (−4) = +28; (+6) · (−5) = −30.",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 10"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplique os módulos: sinais iguais geram positivo (<span class=\"m-inline\">+</span>); sinais diferentes geram negativo (<span class=\"m-inline\">−</span>)."
     }
   ]
 };

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Avaliações Diagnósticas da CMAT — diagnóstico inicial por turma em 3 blocos com matriz aluno × questão, análise de distratores e mapa de habilidades (acesso restrito)." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>CMAT — Avaliações Diagnósticas</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="manifest.webmanifest?v=2" />
+  <link rel="stylesheet" href="assets/css/cmat.css" />
+  <link rel="stylesheet" href="assets/css/cmat-arena.css" />
+  <style>
+    .diag-wrap { max-width: 1120px; margin: 1.25rem auto 3rem; padding: 0 1rem; }
+    .diag-login { max-width: 460px; margin: 2.5rem auto; background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--serie-cor, var(--blue)); border-radius: 16px; padding: 1.4rem; }
+    .diag-turmas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; margin: 0.9rem 0 1.2rem; }
+    .diag-turma-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem;
+      padding: 0.9rem 1rem; border-radius: 14px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: #0f172a; cursor: pointer; text-align: left;
+      transition: border-color .15s, background .15s, transform .12s, box-shadow .15s;
+    }
+    .diag-turma-btn:hover { border-color: var(--serie-cor, var(--blue)); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,.06); }
+    .diag-turma-btn.ativo { background: #1d4ed8; border-color: #1d4ed8; color: #fff; box-shadow: 0 6px 16px rgba(29,78,216,.24); }
+    .diag-turma-btn strong { font-size: 1.22rem; line-height: 1.1; }
+    .diag-turma-btn span { font-size: 0.75rem; opacity: 0.85; font-weight: 600; }
+    .diag-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.15rem 1.25rem; margin-bottom: 1rem; }
+    .diag-blocos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .diag-bloco { border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 1rem; background: #f8fafc; display: flex; flex-direction: column; gap: 0.55rem; }
+    .diag-bloco.pronto { border-color: #2563eb; background: #eff6ff; }
+    .diag-bloco-topo { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .diag-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.18rem 0.5rem; border-radius: 999px; }
+    .diag-badge.piloto { background: #dbeafe; color: #1e40af; }
+    .diag-badge.cache { background: #dcfce7; color: #166534; }
+    .diag-badge.planejado { background: #e2e8f0; color: #475569; }
+    .diag-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; margin: 0.85rem 0 1rem; }
+    .diag-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0.85rem 1rem; }
+    .diag-kpi-num { font-size: 1.55rem; font-weight: 900; color: var(--blue); line-height: 1.1; }
+    .diag-kpi-lbl { font-size: 0.76rem; color: var(--text-sec); margin-top: 0.2rem; font-weight: 600; }
+    .diag-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.85rem; }
+    .diag-bar-row { display: flex; align-items: center; gap: 0.55rem; padding: 0.42rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.83rem; }
+    .diag-bar-row:last-child { border-bottom: none; }
+    .diag-bar-lbl { flex: 1.3; min-width: 120px; font-weight: 700; color: #1e293b; }
+    .diag-bar-track { flex: 1.4; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .diag-bar-fill { height: 100%; border-radius: 99px; }
+    .diag-bar-pct { width: 52px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .diag-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .diag-grupo { border-radius: 14px; padding: 0.85rem 1rem; border: 1px solid #e2e8f0; background: #fff; }
+    .diag-grupo.lacuna { border-left: 4px solid #dc2626; background: #fef2f2; }
+    .diag-grupo.meio { border-left: 4px solid #d97706; background: #fffbeb; }
+    .diag-grupo.destaque { border-left: 4px solid #16a34a; background: #f0fdf4; }
+    .diag-grupo ul { margin: 0.45rem 0 0; padding-left: 1.1rem; font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .diag-tabela-wrap { overflow-x: auto; }
+    .diag-tabela { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .diag-tabela th, .diag-tabela td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .diag-tabela th { background: #f8fafc; font-weight: 800; color: #334155; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .diag-depara { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; font-size: 0.8rem; }
+    .diag-modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.62); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .diag-modal-bg.aberto { display: flex; }
+    .diag-modal { background: #fff; border-radius: 16px; max-width: 900px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,.35); }
+    .diag-modal-topo { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.2rem; border-bottom: 1px solid #e2e8f0; gap: 0.75rem; }
+    .diag-modal-corpo { padding: 1rem 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem; }
+    .diag-q-prev { border: 1px solid #cbd5e1; border-radius: 12px; padding: 0.85rem 1rem; background: #f8fafc; }
+    .diag-q-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.45rem; }
+    .diag-chip { font-size: 0.7rem; font-weight: 800; padding: 0.14rem 0.46rem; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .diag-chip.ok { background: #dcfce7; color: #166534; }
+    .diag-chip.dim { background: #dbeafe; color: #1e40af; }
+    .diag-q-svg { margin: 0.55rem 0; max-width: 460px; }
+    .diag-q-svg svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .diag-alts-prev { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.82rem; }
+    .diag-alts-prev li { padding: 0.35rem 0.6rem; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; }
+    .diag-alts-prev li.correta { border-color: #16a34a; background: #f0fdf4; font-weight: 700; color: #166534; }
+    .diag-hook { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7; border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.84rem; color: #0c4a6e; }
+    .diag-print-cab { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .topbar, .no-print, #gaveta, #gaveta-fundo, footer, #diag-login-box { display: none !important; }
+      .diag-wrap { max-width: 100%; margin: 0; padding: 0; }
+      .diag-print-cab { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1d4ed8; padding-bottom: 0.45rem; margin-bottom: 0.75rem; }
+      .diag-card, .diag-grupo, .diag-kpi { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body data-base="./" data-pagina="avaliacoes-diagnosticas.html">
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || '');
+      var s = p.get('serie') || '7ano';
+      if (['7ano', '8ano', '9ano'].indexOf(s) === -1) s = '7ano';
+      document.body.setAttribute('data-serie', s);
+      window.__CMAT_SERIE_DIAG = s;
+    })();
+  </script>
+
+  <!-- ==================== BARRA SUPERIOR PADRÃO CMAT (FIXA) ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a id="diag-brand-home" href="index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19L12 5l8 14H4z"></path>
+              <circle cx="12" cy="14" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span id="diag-trilha-serie">7º Ano</span><span>›</span><strong>Avaliações Diagnósticas</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT">
+    <div class="gaveta-topo">
+      <div>
+        <strong id="diag-gaveta-titulo" style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 7º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Navegação rápida</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div id="diag-gaveta-secao" class="gaveta-secao">CMAT — Central de Matemática</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <main class="diag-wrap">
+    <div id="diag-login-box" class="diag-login">
+      <span class="kicker">Acesso Restrito • Central do Professor</span>
+      <h1 class="card-title" style="font-size:1.3rem; margin:0.15rem 0 0.4rem;">Avaliações Diagnósticas</h1>
+      <p style="font-size:0.86rem; color:var(--text-sec); margin-bottom:0.9rem;">
+        Informe a senha docente (<code>SENHA_PROF_ARENA</code>) para acessar os bancos privados, disparar os blocos na Arena CMAT e visualizar os relatórios por turma.
+      </p>
+      <form id="diag-login-form" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <input id="diag-senha" type="password" class="passaporte-campo" placeholder="Senha do professor" autocomplete="current-password" style="flex:1; min-width:170px;" required />
+        <button type="submit" class="btn btn-blue">Entrar</button>
+      </form>
+      <div id="diag-login-erro" style="font-size:0.8rem; color:#dc2626; margin-top:0.5rem; font-weight:700;" role="alert"></div>
+    </div>
+
+    <div id="diag-conteudo" style="display:none;">
+      <div class="diag-print-cab">
+        <div>
+          <h2 style="font-size:1.1rem; margin:0;">CMAT — Relatório de Avaliação Diagnóstica</h2>
+          <small id="diag-print-meta">Turma: —</small>
+        </div>
+        <small>Prof. Pedro Ivo Brasil • Anos Finais 2027</small>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:0.75rem;" class="no-print">
+        <div>
+          <span class="kicker">1ª Semana Letiva • 3 Blocos × 15 Questões</span>
+          <h1 class="card-title" style="font-size:1.42rem; margin:0;">Avaliações Diagnósticas</h1>
+          <p style="font-size:0.86rem; color:var(--text-sec); margin:0.2rem 0 0;">Escolha a turma abaixo para aplicar um bloco ao vivo (sem pódio, sem bônus de velocidade e sem gabarito durante a aplicação) ou consultar o diagnóstico consolidado.</p>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button id="diag-btn-atualizar" type="button" class="btn btn-outline btn-sm">Atualizar relatório</button>
+          <button id="diag-btn-imprimir" type="button" class="btn btn-outline btn-sm">Imprimir / PDF</button>
+          <button id="diag-btn-csv" type="button" class="btn btn-blue btn-sm">Exportar CSV</button>
+        </div>
+      </div>
+
+      <!-- SELETOR DE TURMAS -->
+      <section class="no-print" aria-label="Selecionar turma">
+        <div id="diag-turmas" class="diag-turmas"></div>
+      </section>
+
+      <!-- BLOCOS DA TURMA SELECIONADA -->
+      <section class="diag-card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.6rem;">
+          <div>
+            <span class="kicker" id="diag-turma-kicker">Turma selecionada</span>
+            <h2 class="card-title" id="diag-turma-titulo" style="font-size:1.15rem; margin:0;">Blocos Diagnósticos</h2>
+            <p id="diag-turma-escopo" style="font-size:0.82rem; color:var(--text-sec); margin:0.2rem 0 0;"></p>
+          </div>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;" title="Carrega um arquivo diagnostico-*.json privado direto no cache local deste navegador (ideal para teste ou contingência offline)">
+            <span>Carregar banco local (.json)</span>
+            <input id="diag-input-json" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+        <div id="diag-status-msg" style="display:none; margin-top:0.7rem; font-size:0.82rem; font-weight:700; padding:0.55rem 0.8rem; border-radius:10px;"></div>
+        <div id="diag-blocos" class="diag-blocos-grid"></div>
+      </section>
+
+      <!-- DE-PARA PRIVADO + FILTRO DE BLOCO -->
+      <div class="diag-depara no-print">
+        <div id="diag-depara-status"><strong>De-Para privado:</strong> não carregado (exibindo codinomes e chaves).</div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+          <label for="diag-filtro-bloco" style="font-weight:700;">Visão:</label>
+          <select id="diag-filtro-bloco" class="perfil-select" style="width:auto; min-width:165px;">
+            <option value="0">Consolidado (Blocos 1–3)</option>
+            <option value="1">Somente Bloco 1</option>
+            <option value="2">Somente Bloco 2</option>
+            <option value="3">Somente Bloco 3</option>
+          </select>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            <span>Carregar CSV De-Para</span>
+            <input id="diag-depara-csv" type="file" accept=".csv,text/csv" style="display:none;" />
+          </label>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            <span>Importar CSV de respostas</span>
+            <input id="diag-resp-csv" type="file" accept=".csv,text/csv" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <!-- RELATÓRIO CONSOLIDADO -->
+      <div id="diag-relatorio-vazio" class="diag-card" style="text-align:center; color:#64748b;">
+        <p style="margin:0.35rem 0;">Ainda não há respostas registradas para <strong id="diag-vazio-turma">esta turma</strong> nesta visão.</p>
+        <p style="margin:0; font-size:0.82rem;">Aplique um bloco na Arena ao vivo (acima) ou importe um CSV exportado ao final da sessão para ver o mapa de calor, as dimensões, os distratores e os grupos de alunos.</p>
+      </div>
+
+      <div id="diag-relatorio-box" style="display:none;">
+        <div class="diag-kpis" id="diag-kpis"></div>
+
+        <div class="diag-grid-2">
+          <section class="diag-card">
+            <span class="kicker">Por Dimensão Cognitiva</span>
+            <h2 class="card-title" style="font-size:1rem; margin:0 0 0.5rem;">Conceitual • Quali-quant • Problema</h2>
+            <div id="diag-por-dim"></div>
+          </section>
+          <section class="diag-card">
+            <span class="kicker">Por Ano de Origem</span>
+            <h2 class="card-title" style="font-size:1rem; margin:0 0 0.5rem;">Retenção de pré-requisitos</h2>
+            <div id="diag-por-ano"></div>
+          </section>
+        </div>
+
+        <section class="diag-card">
+          <span class="kicker">Mapa de Calor Curricular</span>
+          <h2 class="card-title" style="font-size:1.05rem; margin:0 0 0.55rem;">Desempenho por Eixo e Micro-habilidade</h2>
+          <div id="diag-por-hab"></div>
+        </section>
+
+        <section class="diag-card">
+          <span class="kicker">Ação Pedagógica Imediata</span>
+          <h2 class="card-title" style="font-size:1.05rem; margin:0 0 0.25rem;">Agrupamento da Turma</h2>
+          <p style="font-size:0.8rem; color:var(--text-sec); margin:0;">Identificação automática de quem precisa de reforço prioritário, quem está em consolidação e quem pode atuar como monitor.</p>
+          <div id="diag-grupos" class="diag-grupos"></div>
+        </section>
+
+        <section class="diag-card">
+          <span class="kicker">Análise de Erros Típicos</span>
+          <h2 class="card-title" style="font-size:1.05rem; margin:0 0 0.55rem;">Questões e Distratores mais Marcados</h2>
+          <div class="diag-tabela-wrap">
+            <table class="diag-tabela" id="diag-tab-questoes">
+              <thead>
+                <tr><th>Q</th><th>Habilidade / Origem</th><th>Dimensão</th><th>Acerto</th><th>Principal distrator marcado</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- GANCHO FUTURO: CADERNO DE ERROS + CADERNO DE ESTUDOS APÓS OS 3 BLOCOS -->
+      <section class="diag-hook no-print" style="margin-top:0.5rem;">
+        <strong>Próximo passo após os 3 blocos (planejado):</strong> quando a turma concluir os Blocos 1, 2 e 3, as questões erradas por cada aluno serão enviadas automaticamente para o <strong>Caderno de Erros</strong> e encaminhadas para o início personalizado do <strong>Meu Plano de Estudos</strong> (<a id="diag-link-plano" href="rota-recomendada.html?serie=7ano">abrir plano</a>), preservando o sigilo do gabarito durante a 1ª semana.
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL DE PRÉ-VISUALIZAÇÃO (DOCENTE) -->
+  <div id="diag-modal-bg" class="diag-modal-bg" role="dialog" aria-modal="true" aria-labelledby="diag-modal-tit">
+    <div class="diag-modal">
+      <div class="diag-modal-topo">
+        <div>
+          <strong id="diag-modal-tit" style="font-size:1rem;">Pré-visualização do Bloco</strong>
+          <div id="diag-modal-sub" style="font-size:0.78rem; color:#64748b;"></div>
+        </div>
+        <button type="button" id="diag-modal-fechar" class="btn btn-outline btn-sm">✕ Fechar</button>
+      </div>
+      <div id="diag-modal-corpo" class="diag-modal-corpo"></div>
+    </div>
+  </div>
+
+  <footer style="text-align:center; padding:1.2rem 1rem 2rem; font-size:0.78rem; color:#64748b;">
+    CMAT — Central de Matemática • Prof. Pedro Ivo Brasil
+  </footer>
+
+  <script src="dados/resultados-endpoints.js"></script>
+  <script src="dados/habilidades-cmat.js"></script>
+  <script src="assets/js/cmat-core.js"></script>
+  <script src="assets/js/cmat-qrcode.js"></script>
+  <script src="assets/js/cmat-arena.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var CACHE_BANCOS_KEY = 'cmat_diag_bancos_cache_v1';
+      var CACHE_RESPS_KEY = 'cmat_diag_respostas_local_v1';
+      var SENHA_SESSAO_KEY = 'cmat_diag_senha_v1';
+
+      var TURMAS_LISTA = (window.CMAT_TURMAS_ATIVAS && Array.isArray(window.CMAT_TURMAS_ATIVAS.todas))
+        ? window.CMAT_TURMAS_ATIVAS.todas.slice()
+        : ['7º 1', '7º 2', '8º 1', '8º 2', '9º 1'];
+
+      var CATALOGO_SERIES = {
+        '7ano': {
+          rotulo: '7º Ano',
+          escopo: 'Base 100% do 6º Ano (Infinito 2027) • 3 blocos × 15 questões (45 questões no total).',
+          blocos: [
+            { num: 1, chave: '7ano-b1', titulo: 'Números & Fundamentos', desc: 'Sistema indo-arábico, naturais e operações, potenciação, raiz quadrada exata, expressões e igualdade.', piloto: true },
+            { num: 2, chave: '7ano-b2', titulo: 'Divisibilidade, Racionais & Porcentagem', desc: 'Múltiplos, divisores, primos, MMC/MDC, frações, decimais e porcentagem.', piloto: false },
+            { num: 3, chave: '7ano-b3', titulo: 'Geometria, Medidas & Dados', desc: 'Ângulos, polígonos, vistas, perímetro/área/volume, médias, gráficos e probabilidade.', piloto: false }
+          ]
+        },
+        '8ano': {
+          rotulo: '8º Ano',
+          escopo: 'Base ~30% do 6º Ano + ~70% do 7º Ano • 3 blocos × 15 questões (a propagar após validação do piloto).',
+          blocos: [
+            { num: 1, chave: '8ano-b1', titulo: 'Números (Inteiros, MMC/MDC & Racionais)', desc: 'Operações com inteiros, múltiplos/MMC/MDC, racionais e decimais.', piloto: false },
+            { num: 2, chave: '8ano-b2', titulo: 'Álgebra & Proporcionalidade', desc: 'Linguagem algébrica, equações e inequações do 1º grau, razão, proporção, regra de três e juros simples.', piloto: false },
+            { num: 3, chave: '8ano-b3', titulo: 'Geometria, Medidas & Estatística', desc: 'Ângulos, simetria, triângulos, quadriláteros, perímetro/área/volume e estatística.', piloto: false }
+          ]
+        },
+        '9ano': {
+          rotulo: '9º Ano',
+          escopo: 'Base ~15% do 6º + ~25% do 7º + ~60% do 8º Ano • 3 blocos × 15 questões (a propagar após validação do piloto).',
+          blocos: [
+            { num: 1, chave: '9ano-b1', titulo: 'Números Reais & Estatística', desc: 'Base de frações/porcentagem + irracionais/reais, potências/raízes, estatística e probabilidade.', piloto: false },
+            { num: 2, chave: '9ano-b2', titulo: 'Álgebra', desc: 'Polinômios, produtos notáveis, fatoração, frações algébricas, sistemas e inequações.', piloto: false },
+            { num: 3, chave: '9ano-b3', titulo: 'Geometria', desc: 'Ângulos, polígonos, quadriláteros, congruência e pontos notáveis, circunferência e medidas.', piloto: false }
+          ]
+        }
+      };
+
+      var LABELS_DIM = {
+        conceitual: 'Conceitual / Qualitativa',
+        quali_quant: 'Quali-quantitativa',
+        procedural: 'Problema / Procedural'
+      };
+      var LABELS_ANO = { '6ano': '6º Ano', '7ano': '7º Ano', '8ano': '8º Ano', '9ano': '9º Ano' };
+
+      function seriePorTurma(turma) {
+        var t = String(turma || '').trim();
+        if (t.indexOf('7º') === 0) return '7ano';
+        if (t.indexOf('8º') === 0) return '8ano';
+        if (t.indexOf('9º') === 0) return '9ano';
+        return '7ano';
+      }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function csvSafe(v) {
+        var s = String(v == null ? '' : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      function nomeHabilidade(id) {
+        var h = window.CMAT_HABILIDADES && window.CMAT_HABILIDADES.mapa && window.CMAT_HABILIDADES.mapa[id];
+        return (h && h.nome) ? h.nome : (id || 'Geral');
+      }
+      function eixoHabilidade(id, fallback) {
+        var h = window.CMAT_HABILIDADES && window.CMAT_HABILIDADES.mapa && window.CMAT_HABILIDADES.mapa[id];
+        return (h && h.eixo) ? h.eixo : (fallback || 'Matemática');
+      }
+      function corPct(pct) {
+        if (pct >= 75) return '#16a34a';
+        if (pct >= 50) return '#d97706';
+        return '#dc2626';
+      }
+      function getEndpoint() {
+        return String(window.CMAT_RANKING_ENDPOINT || '').trim();
+      }
+      function lerJsonLS(k, def) {
+        try {
+          var raw = localStorage.getItem(k);
+          return raw ? JSON.parse(raw) : def;
+        } catch (e) { return def; }
+      }
+      function salvarJsonLS(k, val) {
+        try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+      }
+
+      var estado = {
+        senha: '',
+        turmaAtiva: '',
+        blocoFiltro: 0,
+        bancosCache: lerJsonLS(CACHE_BANCOS_KEY, {}),
+        respostasServidor: [],
+        respostasLocais: lerJsonLS(CACHE_RESPS_KEY, []),
+        depara: {}
+      };
+
+      // Seleciona 1ª turma compatível com ?serie=
+      var serieInit = window.__CMAT_SERIE_DIAG || '7ano';
+      estado.turmaAtiva = TURMAS_LISTA.filter(function (t) { return seriePorTurma(t) === serieInit; })[0] || TURMAS_LISTA[0] || '7º 1';
+
+      function atualizarCabecalhoSerie() {
+        var s = seriePorTurma(estado.turmaAtiva);
+        var info = CATALOGO_SERIES[s] || CATALOGO_SERIES['7ano'];
+        document.body.setAttribute('data-serie', s);
+        var homeHref = s === '9ano' ? 'index.html' : (s + '/index.html');
+        var bh = document.getElementById('diag-brand-home');
+        if (bh) bh.href = homeHref;
+        var ts = document.getElementById('diag-trilha-serie');
+        if (ts) ts.textContent = info.rotulo;
+        var gt = document.getElementById('diag-gaveta-titulo');
+        if (gt) gt.textContent = 'CMAT • ' + info.rotulo;
+        var lp = document.getElementById('diag-link-plano');
+        if (lp) lp.href = 'rota-recomendada.html?serie=' + s;
+      }
+
+      function mostrarMsg(txt, tipo) {
+        var el = document.getElementById('diag-status-msg');
+        if (!el) return;
+        if (!txt) { el.style.display = 'none'; return; }
+        el.style.display = 'block';
+        el.textContent = txt;
+        if (tipo === 'erro') {
+          el.style.background = '#fef2f2'; el.style.color = '#991b1b'; el.style.border = '1px solid #fca5a5';
+        } else if (tipo === 'ok') {
+          el.style.background = '#f0fdf4'; el.style.color = '#166534'; el.style.border = '1px solid #86efac';
+        } else {
+          el.style.background = '#eff6ff'; el.style.color = '#1e3a8a'; el.style.border = '1px solid #93c5fd';
+        }
+      }
+
+      function renderTurmas() {
+        var box = document.getElementById('diag-turmas');
+        if (!box) return;
+        box.innerHTML = TURMAS_LISTA.map(function (t) {
+          var s = seriePorTurma(t);
+          var ativo = t === estado.turmaAtiva;
+          var temPiloto = (s === '7ano');
+          return '<button type="button" class="diag-turma-btn' + (ativo ? ' ativo' : '') + '" data-turma="' + esc(t) + '">' +
+            '<strong>' + esc(t) + '</strong>' +
+            '<span>' + (temPiloto ? 'Bloco 1 (Piloto) pronto' : '3 blocos × 15q') + '</span>' +
+          '</button>';
+        }).join('');
+        box.querySelectorAll('[data-turma]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            estado.turmaAtiva = btn.getAttribute('data-turma');
+            atualizarCabecalhoSerie();
+            renderTurmas();
+            renderBlocos();
+            carregarRelatorio();
+          });
+        });
+      }
+
+      function renderBlocos() {
+        var s = seriePorTurma(estado.turmaAtiva);
+        var info = CATALOGO_SERIES[s] || CATALOGO_SERIES['7ano'];
+        document.getElementById('diag-turma-kicker').textContent = 'Turma ' + estado.turmaAtiva + ' • ' + info.rotulo;
+        document.getElementById('diag-turma-titulo').textContent = 'Blocos Diagnósticos — ' + estado.turmaAtiva;
+        document.getElementById('diag-turma-escopo').textContent = info.escopo;
+
+        var grid = document.getElementById('diag-blocos');
+        grid.innerHTML = info.blocos.map(function (b) {
+          var emCache = estado.bancosCache[b.chave] && Array.isArray(estado.bancosCache[b.chave].questoes);
+          var disponivel = b.piloto || emCache;
+          var badgeHtml = emCache
+            ? '<span class="diag-badge cache">Offline OK (' + estado.bancosCache[b.chave].questoes.length + 'q)</span>'
+            : (b.piloto
+              ? '<span class="diag-badge piloto">Piloto pronto</span>'
+              : '<span class="diag-badge planejado">A propagar</span>');
+          return '<div class="diag-bloco' + (disponivel ? ' pronto' : '') + '">' +
+            '<div class="diag-bloco-topo">' +
+              '<strong style="font-size:0.98rem;">Bloco ' + b.num + ' — ' + esc(b.titulo) + '</strong>' +
+              badgeHtml +
+            '</div>' +
+            '<p style="margin:0;font-size:0.81rem;color:#334155;line-height:1.42;flex:1;">' + esc(b.desc) + '</p>' +
+            '<div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.25rem;">' +
+              '<button type="button" class="btn btn-blue btn-sm" data-iniciar="' + esc(b.chave) + '"' + (disponivel ? '' : ' disabled') + '>Iniciar na Arena</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-preview="' + esc(b.chave) + '"' + (disponivel ? '' : ' disabled') + '>Pré-visualizar</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        grid.querySelectorAll('[data-iniciar]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            obterBlocoBanco(btn.getAttribute('data-iniciar')).then(function (banco) {
+              if (banco) abrirNaArena(banco);
+            });
+          });
+        });
+        grid.querySelectorAll('[data-preview]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            obterBlocoBanco(btn.getAttribute('data-preview')).then(function (banco) {
+              if (banco) abrirPreview(banco);
+            });
+          });
+        });
+      }
+
+      function obterBlocoBanco(chaveBloco) {
+        mostrarMsg('Buscando bloco privado "' + chaveBloco + '" no servidor…', 'info');
+        var url = getEndpoint();
+        if (!url) {
+          if (estado.bancosCache[chaveBloco]) {
+            mostrarMsg('Usando banco em cache offline (' + chaveBloco + ').', 'ok');
+            return Promise.resolve(estado.bancosCache[chaveBloco]);
+          }
+          mostrarMsg('Endpoint não configurado e nenhum banco local carregado.', 'erro');
+          return Promise.resolve(null);
+        }
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ acao: 'diag_buscar_bloco', senha: estado.senha, chaveBloco: chaveBloco })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.ok && Array.isArray(d.questoes) && d.questoes.length) {
+            estado.bancosCache[chaveBloco] = d;
+            salvarJsonLS(CACHE_BANCOS_KEY, estado.bancosCache);
+            renderBlocos();
+            mostrarMsg('Bloco "' + d.titulo + '" carregado do banco privado (' + d.questoes.length + ' questões) e salvo em cache offline.', 'ok');
+            return d;
+          }
+          if (estado.bancosCache[chaveBloco]) {
+            mostrarMsg('Servidor retornou "' + ((d && d.erro) || 'indisponível') + '" — usando banco em cache offline local.', 'info');
+            return estado.bancosCache[chaveBloco];
+          }
+          mostrarMsg((d && d.erro) || 'Não foi possível carregar este bloco. Importe a aba DiagnosticoBanco ou use "Carregar banco local (.json)".', 'erro');
+          return null;
+        }).catch(function () {
+          if (estado.bancosCache[chaveBloco]) {
+            mostrarMsg('Sem conexão — usando banco em cache offline local (' + chaveBloco + ').', 'info');
+            return estado.bancosCache[chaveBloco];
+          }
+          mostrarMsg('Sem conexão com o servidor. Carregue o arquivo .json local acima para testar/aplicar em contingência.', 'erro');
+          return null;
+        });
+      }
+
+      function abrirNaArena(banco) {
+        if (!window.CMAT_ARENA || typeof window.CMAT_ARENA.abrirComBanco !== 'function') {
+          mostrarMsg('Motor Arena CMAT não carregado nesta página.', 'erro');
+          return;
+        }
+        var s = seriePorTurma(estado.turmaAtiva);
+        var moduloId = 'diag-' + banco.chave + '-' + estado.turmaAtiva.replace(/\s+/g, '');
+        var bancoArena = {
+          titulo: banco.titulo + ' • ' + estado.turmaAtiva,
+          referencia: 'Avaliação Diagnóstica • ' + estado.turmaAtiva + ' • Bloco ' + banco.bloco,
+          serie: banco.serie || s,
+          bloco: banco.bloco || 1,
+          turma: estado.turmaAtiva,
+          questoes: banco.questoes,
+          fechamento: banco.questoes,
+          abertura: banco.questoes,
+          aoFinalizarDiag: function (res) {
+            if (res && Array.isArray(res.matrizRespostas) && res.matrizRespostas.length) {
+              var iso = new Date().toISOString();
+              var novos = res.matrizRespostas.map(function (m) {
+                return Object.assign({}, m, {
+                  dataHora: iso,
+                  sessaoId: (res.pin || 'local') + ':' + moduloId,
+                  pin: res.pin || 'local',
+                  turma: estado.turmaAtiva,
+                  serie: banco.serie || s,
+                  bloco: banco.bloco || 1
+                });
+              });
+              // Deduplica por sessaoId + chaveHash + qId
+              var ids = {};
+              estado.respostasLocais.forEach(function (x) { ids[x.sessaoId + '|' + x.chaveHash + '|' + x.qId] = true; });
+              novos.forEach(function (x) {
+                var k = x.sessaoId + '|' + x.chaveHash + '|' + x.qId;
+                if (!ids[k]) { estado.respostasLocais.push(x); ids[k] = true; }
+              });
+              salvarJsonLS(CACHE_RESPS_KEY, estado.respostasLocais);
+              renderRelatorio();
+              setTimeout(carregarRelatorio, 1500);
+            }
+          }
+        };
+        window.CMAT_ARENA.abrirComBanco(moduloId, 'diagnostico', bancoArena, estado.senha);
+      }
+
+      function abrirPreview(banco) {
+        document.getElementById('diag-modal-tit').textContent = banco.titulo;
+        document.getElementById('diag-modal-sub').textContent = (banco.descricao || '') + ' • ' + banco.questoes.length + ' questões (visão exclusiva do professor)';
+        var corpo = document.getElementById('diag-modal-corpo');
+        corpo.innerHTML = banco.questoes.map(function (q, i) {
+          var dimLbl = LABELS_DIM[q.dimensao] || q.dimensao;
+          var anoLbl = LABELS_ANO[q.anoOrigem] || q.anoOrigem;
+          return '<div class="diag-q-prev">' +
+            '<div class="diag-q-meta">' +
+              '<span class="diag-chip">Q' + (q.ordem || (i + 1)) + '</span>' +
+              '<span class="diag-chip dim">' + esc(dimLbl) + '</span>' +
+              '<span class="diag-chip">' + esc(anoLbl) + ' • ' + esc(q.eixo) + '</span>' +
+              '<span class="diag-chip">' + esc(nomeHabilidade(q.habilidade)) + '</span>' +
+              '<span class="diag-chip">' + (q.tempo || 60) + ' s</span>' +
+            '</div>' +
+            '<div style="font-size:0.9rem;font-weight:700;color:#0f172a;">' + q.q + '</div>' +
+            (q.svg ? '<div class="diag-q-svg">' + q.svg + '</div>' : '') +
+            '<ul class="diag-alts-prev">' +
+              q.alts.map(function (a, ai) {
+                var ok = ai === q.correta;
+                var d = (!ok && Array.isArray(q.distratores)) ? q.distratores[ai] : '';
+                return '<li class="' + (ok ? 'correta' : '') + '">' +
+                  '<strong>' + String.fromCharCode(65 + ai) + ')</strong> ' + a +
+                  (d ? '<div style="font-size:0.74rem;color:#64748b;font-weight:500;margin-top:0.15rem;">Distrator: ' + esc(d) + '</div>' : '') +
+                '</li>';
+              }).join('') +
+            '</ul>' +
+            (q.res ? '<div style="font-size:0.79rem;color:#334155;margin-top:0.45rem;"><strong>Comentário:</strong> ' + esc(q.res) + '</div>' : '') +
+          '</div>';
+        }).join('');
+        document.getElementById('diag-modal-bg').classList.add('aberto');
+      }
+
+      function carregarRelatorio() {
+        var url = getEndpoint();
+        if (!url) { renderRelatorio(); return; }
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            acao: 'diag_listar_relatorio',
+            senha: estado.senha,
+            turma: estado.turmaAtiva,
+            bloco: estado.blocoFiltro || 0
+          })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.ok && Array.isArray(d.registros)) {
+            estado.respostasServidor = d.registros;
+          }
+          renderRelatorio();
+        }).catch(function () {
+          renderRelatorio();
+        });
+      }
+
+      function registrosFiltrados() {
+        var mapa = {};
+        function add(r) {
+          if (!r) return;
+          if (estado.turmaAtiva && r.turma && r.turma !== estado.turmaAtiva) return;
+          if (estado.blocoFiltro > 0 && Number(r.bloco) !== Number(estado.blocoFiltro)) return;
+          var k = (r.sessaoId || '') + '|' + (r.chaveHash || r.chaveAluno || r.nome) + '|' + r.qId;
+          mapa[k] = r;
+        }
+        estado.respostasServidor.forEach(add);
+        estado.respostasLocais.forEach(add);
+        return Object.keys(mapa).map(function (k) { return mapa[k]; });
+      }
+
+      function rotuloAluno(r) {
+        var ch = String(r.chaveAluno || '').trim().toUpperCase();
+        if (ch && estado.depara[ch]) return estado.depara[ch];
+        if (r.chaveHash && estado.depara[r.chaveHash]) return estado.depara[r.chaveHash];
+        return r.nome || ch || r.chaveHash || 'Estudante';
+      }
+
+      function renderBarras(containerId, items) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        if (!items.length) { el.innerHTML = '<div style="font-size:0.82rem;color:#64748b;">Sem dados.</div>'; return; }
+        el.innerHTML = items.map(function (it) {
+          var cor = corPct(it.pct);
+          return '<div class="diag-bar-row">' +
+            '<div class="diag-bar-lbl">' + esc(it.label) + (it.sub ? '<div style="font-size:0.72rem;color:#64748b;font-weight:500;">' + esc(it.sub) + '</div>' : '') + '</div>' +
+            '<div class="diag-bar-track"><div class="diag-bar-fill" style="width:' + it.pct + '%;background:' + cor + ';"></div></div>' +
+            '<div class="diag-bar-pct" style="color:' + cor + ';">' + it.pct + '%</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderRelatorio() {
+        var regs = registrosFiltrados();
+        var vazio = document.getElementById('diag-relatorio-vazio');
+        var box = document.getElementById('diag-relatorio-box');
+        document.getElementById('diag-vazio-turma').textContent = estado.turmaAtiva;
+        document.getElementById('diag-print-meta').textContent = 'Turma: ' + estado.turmaAtiva + ' • ' + (estado.blocoFiltro > 0 ? ('Bloco ' + estado.blocoFiltro) : 'Consolidado (Blocos 1–3)');
+
+        if (!regs.length) {
+          vazio.style.display = 'block';
+          box.style.display = 'none';
+          return;
+        }
+        vazio.style.display = 'none';
+        box.style.display = 'block';
+
+        var alunosMap = {};
+        var habMap = {};
+        var dimMap = {};
+        var anoMap = {};
+        var qMap = {};
+        var totOk = 0;
+
+        regs.forEach(function (r) {
+          if (r.ok) totOk++;
+          var aid = r.chaveAluno || r.chaveHash || r.nome;
+          if (!alunosMap[aid]) alunosMap[aid] = { nome: rotuloAluno(r), ok: 0, tot: 0, errosHab: {} };
+          alunosMap[aid].ok += r.ok ? 1 : 0;
+          alunosMap[aid].tot += 1;
+          if (!r.ok && r.habilidade) alunosMap[aid].errosHab[r.habilidade] = (alunosMap[aid].errosHab[r.habilidade] || 0) + 1;
+
+          var hk = r.habilidade || 'geral';
+          if (!habMap[hk]) habMap[hk] = { label: nomeHabilidade(hk), sub: eixoHabilidade(hk, r.eixo), ok: 0, tot: 0 };
+          habMap[hk].ok += r.ok ? 1 : 0;
+          habMap[hk].tot += 1;
+
+          var dk = r.dimensao || 'conceitual';
+          if (!dimMap[dk]) dimMap[dk] = { label: LABELS_DIM[dk] || dk, ok: 0, tot: 0 };
+          dimMap[dk].ok += r.ok ? 1 : 0;
+          dimMap[dk].tot += 1;
+
+          var ak = r.anoOrigem || '6ano';
+          if (!anoMap[ak]) anoMap[ak] = { label: LABELS_ANO[ak] || ak, ok: 0, tot: 0 };
+          anoMap[ak].ok += r.ok ? 1 : 0;
+          anoMap[ak].tot += 1;
+
+          var qk = r.qId;
+          if (!qMap[qk]) qMap[qk] = { qId: qk, ordem: r.ordem || 0, bloco: r.bloco || 0, hab: nomeHabilidade(r.habilidade), ano: LABELS_ANO[r.anoOrigem] || r.anoOrigem, dim: LABELS_DIM[r.dimensao] || r.dimensao, ok: 0, tot: 0, errosDist: {} };
+          qMap[qk].ok += r.ok ? 1 : 0;
+          qMap[qk].tot += 1;
+          if (!r.ok && r.distrator) qMap[qk].errosDist[r.distrator] = (qMap[qk].errosDist[r.distrator] || 0) + 1;
+        });
+
+        var alunosArr = Object.keys(alunosMap).map(function (k) {
+          var a = alunosMap[k];
+          a.pct = a.tot > 0 ? Math.round((a.ok / a.tot) * 100) : 0;
+          return a;
+        }).sort(function (a, b) { return a.pct - b.pct; });
+
+        var habArr = Object.keys(habMap).map(function (k) {
+          var h = habMap[k];
+          h.pct = h.tot > 0 ? Math.round((h.ok / h.tot) * 100) : 0;
+          h.sub = h.sub + ' • ' + h.tot + ' resp.';
+          return h;
+        }).sort(function (a, b) { return a.pct - b.pct; });
+
+        var dimArr = ['conceitual', 'quali_quant', 'procedural'].filter(function (k) { return !!dimMap[k]; }).map(function (k) {
+          var d = dimMap[k];
+          return { label: d.label, sub: d.tot + ' resp.', pct: Math.round((d.ok / d.tot) * 100) };
+        });
+
+        var anoArr = ['6ano', '7ano', '8ano', '9ano'].filter(function (k) { return !!anoMap[k]; }).map(function (k) {
+          var a = anoMap[k];
+          return { label: a.label, sub: a.tot + ' resp.', pct: Math.round((a.ok / a.tot) * 100) };
+        });
+
+        var media = Math.round((totOk / regs.length) * 100);
+        var fortes = habArr.filter(function (h) { return h.pct >= 75; }).length;
+        var lacunasH = habArr.filter(function (h) { return h.pct < 50; }).length;
+
+        document.getElementById('diag-kpis').innerHTML =
+          '<div class="diag-kpi"><div class="diag-kpi-num">' + alunosArr.length + '</div><div class="diag-kpi-lbl">Alunos avaliados</div></div>' +
+          '<div class="diag-kpi"><div class="diag-kpi-num" style="color:' + corPct(media) + ';">' + media + '%</div><div class="diag-kpi-lbl">Média geral da turma</div></div>' +
+          '<div class="diag-kpi"><div class="diag-kpi-num" style="color:#16a34a;">' + fortes + '</div><div class="diag-kpi-lbl">Habilidades fortes (≥ 75%)</div></div>' +
+          '<div class="diag-kpi"><div class="diag-kpi-num" style="color:#dc2626;">' + lacunasH + '</div><div class="diag-kpi-lbl">Lacunas prioritárias (&lt; 50%)</div></div>';
+
+        renderBarras('diag-por-dim', dimArr);
+        renderBarras('diag-por-ano', anoArr);
+        renderBarras('diag-por-hab', habArr);
+
+        var gLac = alunosArr.filter(function (a) { return a.pct < 50; });
+        var gMei = alunosArr.filter(function (a) { return a.pct >= 50 && a.pct < 80; });
+        var gDes = alunosArr.filter(function (a) { return a.pct >= 80; }).sort(function (a, b) { return b.pct - a.pct; });
+
+        function listaAlunos(arr) {
+          if (!arr.length) return '<li><span style="color:#64748b;">Nenhum aluno nesta faixa.</span></li>';
+          return arr.map(function (a) {
+            return '<li><strong>' + esc(a.nome) + '</strong> — ' + a.ok + '/' + a.tot + ' (' + a.pct + '%)</li>';
+          }).join('');
+        }
+        document.getElementById('diag-grupos').innerHTML =
+          '<div class="diag-grupo lacuna"><strong>Lacunas prioritárias (&lt; 50%) • ' + gLac.length + '</strong><ul>' + listaAlunos(gLac) + '</ul></div>' +
+          '<div class="diag-grupo meio"><strong>Em consolidação (50%–79%) • ' + gMei.length + '</strong><ul>' + listaAlunos(gMei) + '</ul></div>' +
+          '<div class="diag-grupo destaque"><strong>Alta facilidade (≥ 80%) • ' + gDes.length + '</strong><ul>' + listaAlunos(gDes) + '</ul></div>';
+
+        var qsArr = Object.keys(qMap).map(function (k) { return qMap[k]; }).sort(function (a, b) {
+          return (a.bloco - b.bloco) || (a.ordem - b.ordem);
+        });
+        document.querySelector('#diag-tab-questoes tbody').innerHTML = qsArr.map(function (q) {
+          var pct = Math.round((q.ok / q.tot) * 100);
+          var topD = '—', topN = 0;
+          Object.keys(q.errosDist).forEach(function (d) {
+            if (q.errosDist[d] > topN) { topN = q.errosDist[d]; topD = d; }
+          });
+          return '<tr>' +
+            '<td><strong>B' + q.bloco + '•Q' + q.ordem + '</strong></td>' +
+            '<td><strong>' + esc(q.hab) + '</strong><br/><span style="font-size:0.74rem;color:#64748b;">Base: ' + esc(q.ano) + '</span></td>' +
+            '<td>' + esc(q.dim) + '</td>' +
+            '<td style="font-weight:800;color:' + corPct(pct) + ';">' + pct + '% <span style="font-weight:500;color:#64748b;">(' + q.ok + '/' + q.tot + ')</span></td>' +
+            '<td>' + (topN > 0 ? ('<strong>' + topN + '×</strong> ' + esc(topD)) : '<span style="color:#16a34a;">Sem erro recorrente</span>') + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function exportarCsv() {
+        var regs = registrosFiltrados();
+        if (!regs.length) { mostrarMsg('Não há respostas para exportar nesta visão.', 'info'); return; }
+        var cols = ['DataHora', 'SessaoId', 'Turma', 'Serie', 'Bloco', 'ChaveHash', 'ChaveAluno', 'NomeExibido', 'QuestaoId', 'Ordem', 'AnoOrigem', 'Eixo', 'Habilidade', 'Dimensao', 'AltIdx', 'CorretaIdx', 'Acertou', 'TempoMs', 'Distrator'];
+        var linhas = [cols.map(csvSafe).join(';')];
+        regs.forEach(function (r) {
+          linhas.push([
+            r.dataHora || '', r.sessaoId || '', r.turma || '', r.serie || '', r.bloco || '',
+            r.chaveHash || '', r.chaveAluno || '', rotuloAluno(r), r.qId || '', r.ordem || '',
+            r.anoOrigem || '', r.eixo || '', r.habilidade || '', r.dimensao || '',
+            r.altIdx, r.corretaIdx, r.ok ? 1 : 0, r.ms || 0, r.distrator || ''
+          ].map(csvSafe).join(';'));
+        });
+        var blob = new Blob(['\uFEFF' + linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'cmat-diagnostica-' + estado.turmaAtiva.replace(/\s+/g, '') + '.csv';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 400);
+      }
+
+      function parseCsvLinha(linha, sep) {
+        var out = [], cur = '', q = false;
+        for (var i = 0; i < linha.length; i++) {
+          var c = linha[i];
+          if (c === '"') {
+            if (q && linha[i + 1] === '"') { cur += '"'; i++; }
+            else q = !q;
+          } else if (c === sep && !q) {
+            out.push(cur); cur = '';
+          } else cur += c;
+        }
+        out.push(cur);
+        return out;
+      }
+
+      function ligarEventos() {
+        document.getElementById('diag-login-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var v = (document.getElementById('diag-senha').value || '').trim();
+          var errEl = document.getElementById('diag-login-erro');
+          if (!v) return;
+          var okLocal = (window.CMAT && typeof window.CMAT.validarSenhaProfessor === 'function')
+            ? window.CMAT.validarSenhaProfessor(v)
+            : true;
+          estado.senha = v;
+          if (!okLocal) {
+            // Valida remotamente caso SENHA_PROF_ARENA seja diferente da senha local
+            var url = getEndpoint();
+            if (!url) { errEl.textContent = 'Senha incorreta.'; return; }
+            fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ acao: 'diag_listar_relatorio', senha: v, turma: '7º 1' })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+              if (d && d.ok) entrarNoPainel(v);
+              else errEl.textContent = (d && d.erro) || 'Senha incorreta.';
+            }).catch(function () { errEl.textContent = 'Senha incorreta ou sem conexão.'; });
+            return;
+          }
+          entrarNoPainel(v);
+        });
+
+        document.getElementById('diag-btn-atualizar').addEventListener('click', carregarRelatorio);
+        document.getElementById('diag-btn-imprimir').addEventListener('click', function () { window.print(); });
+        document.getElementById('diag-btn-csv').addEventListener('click', exportarCsv);
+        document.getElementById('diag-filtro-bloco').addEventListener('change', function () {
+          estado.blocoFiltro = parseInt(this.value, 10) || 0;
+          carregarRelatorio();
+        });
+
+        document.getElementById('diag-input-json').addEventListener('change', function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          var rd = new FileReader();
+          rd.onload = function () {
+            try {
+              var obj = JSON.parse(String(rd.result || '{}'));
+              if (!obj || !obj.chave || !Array.isArray(obj.questoes) || !obj.questoes.length) {
+                throw new Error('Formato inválido');
+              }
+              estado.bancosCache[obj.chave] = obj;
+              salvarJsonLS(CACHE_BANCOS_KEY, estado.bancosCache);
+              renderBlocos();
+              mostrarMsg('Banco local "' + obj.titulo + '" (' + obj.questoes.length + 'q) salvo em cache offline com sucesso!', 'ok');
+            } catch (e) {
+              mostrarMsg('Arquivo JSON inválido. Use o formato diagnostico-7ano-b1.json.', 'erro');
+            }
+          };
+          rd.readAsText(f, 'UTF-8');
+          this.value = '';
+        });
+
+        document.getElementById('diag-depara-csv').addEventListener('change', function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          var rd = new FileReader();
+          rd.onload = function () {
+            var txt = String(rd.result || '').replace(/^\uFEFF/, '');
+            var lines = txt.split(/\r?\n/).filter(Boolean);
+            var sep = (lines[0] || '').indexOf(';') >= 0 ? ';' : ',';
+            var mapa = {};
+            var count = 0;
+            lines.forEach(function (ln, idx) {
+              var cols = parseCsvLinha(ln, sep).map(function (c) { return c.trim(); });
+              if (idx === 0 && /chave|cod/i.test(cols[0] || '')) return;
+              if (cols.length >= 2 && cols[0] && cols[1]) {
+                mapa[cols[0].toUpperCase()] = cols[1];
+                mapa[cols[0]] = cols[1];
+                count++;
+              }
+            });
+            estado.depara = mapa;
+            document.getElementById('diag-depara-status').innerHTML = '<strong>De-Para privado:</strong> ' + count + ' nomes carregados apenas na memória deste navegador.';
+            renderRelatorio();
+          };
+          rd.readAsText(f, 'UTF-8');
+          this.value = '';
+        });
+
+        document.getElementById('diag-resp-csv').addEventListener('change', function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          var rd = new FileReader();
+          rd.onload = function () {
+            var txt = String(rd.result || '').replace(/^\uFEFF/, '');
+            var lines = txt.split(/\r?\n/).filter(Boolean);
+            if (lines.length < 2) return;
+            var sep = lines[0].indexOf(';') >= 0 ? ';' : ',';
+            var head = parseCsvLinha(lines[0], sep).map(function (h) { return h.trim().toLowerCase(); });
+            function col(cols, nome) {
+              var i = head.indexOf(nome.toLowerCase());
+              return i >= 0 ? (cols[i] || '').trim() : '';
+            }
+            var imp = 0;
+            for (var i = 1; i < lines.length; i++) {
+              var cs = parseCsvLinha(lines[i], sep);
+              var qId = col(cs, 'questaoid');
+              if (!qId) continue;
+              estado.respostasLocais.push({
+                dataHora: col(cs, 'datahora') || new Date().toISOString(),
+                sessaoId: col(cs, 'sessaoid') || 'csv',
+                turma: col(cs, 'turma') || estado.turmaAtiva,
+                serie: col(cs, 'serie') || seriePorTurma(estado.turmaAtiva),
+                bloco: parseInt(col(cs, 'bloco'), 10) || 1,
+                chaveHash: col(cs, 'chavehash'),
+                chaveAluno: col(cs, 'chavealuno'),
+                nome: col(cs, 'codinome') || col(cs, 'nomeexibido'),
+                qId: qId,
+                ordem: parseInt(col(cs, 'ordem'), 10) || 0,
+                anoOrigem: col(cs, 'anoorigem'),
+                eixo: col(cs, 'eixo'),
+                habilidade: col(cs, 'habilidade'),
+                dimensao: col(cs, 'dimensao'),
+                altIdx: parseInt(col(cs, 'altidx'), 10) || 0,
+                corretaIdx: parseInt(col(cs, 'corretaidx'), 10) || 0,
+                ok: col(cs, 'acertou') === '1',
+                ms: parseInt(col(cs, 'tempoms'), 10) || 0,
+                distrator: col(cs, 'distrator')
+              });
+              imp++;
+            }
+            salvarJsonLS(CACHE_RESPS_KEY, estado.respostasLocais);
+            mostrarMsg(imp + ' linhas de respostas importadas localmente!', 'ok');
+            renderRelatorio();
+          };
+          rd.readAsText(f, 'UTF-8');
+          this.value = '';
+        });
+
+        document.getElementById('diag-modal-fechar').addEventListener('click', function () {
+          document.getElementById('diag-modal-bg').classList.remove('aberto');
+        });
+        document.getElementById('diag-modal-bg').addEventListener('click', function (ev) {
+          if (ev.target === this) this.classList.remove('aberto');
+        });
+      }
+
+      function entrarNoPainel(senha) {
+        estado.senha = senha;
+        try { sessionStorage.setItem(SENHA_SESSAO_KEY, senha); } catch (e) {}
+        document.getElementById('diag-login-box').style.display = 'none';
+        document.getElementById('diag-conteudo').style.display = 'block';
+        atualizarCabecalhoSerie();
+        renderTurmas();
+        renderBlocos();
+        carregarRelatorio();
+      }
+
+      ligarEventos();
+      try {
+        var sSalva = sessionStorage.getItem(SENHA_SESSAO_KEY);
+        if (sSalva) entrarNoPainel(sSalva);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

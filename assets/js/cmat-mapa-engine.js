@@ -201,7 +201,9 @@
               : '') +
           '</div>' +
           '<div class="mapa-ramo-titulo">' + r.tituloHtml + '</div>' +
-          (r.resumoCurto ? '<div class="mapa-ramo-resumo">' + esc(r.resumoCurto) + '</div>' : '') +
+          (r.resumoCurtoHtml
+            ? '<div class="mapa-ramo-resumo">' + r.resumoCurtoHtml + '</div>'
+            : (r.resumoCurto ? '<div class="mapa-ramo-resumo">' + esc(r.resumoCurto) + '</div>' : '')) +
         '</div>'
       );
     }
@@ -233,9 +235,8 @@
         else dir.push({ r: r, idx: idx });
       });
 
-      var wSub = 178;
-      var wRamo = 212;
-      var wCentro = 192;
+      var wSub = 172;
+      var wCentro = 186;
       var gapCol = 24;
       var padX = 12;
       var padY = 22;
@@ -245,28 +246,18 @@
       var temSubEsq = esq.some(function (o) { return estado.expandidos[o.r.id] && (o.r.subnos || []).length; });
       var temSubDir = dir.some(function (o) { return estado.expandidos[o.r.id] && (o.r.subnos || []).length; });
 
-      var xSubEsq = padX;
-      var xRamoEsq = temSubEsq ? (xSubEsq + wSub + gapCol) : padX;
-      var xCentro = xRamoEsq + wRamo + gapCol + 6;
-      var xRamoDir = xCentro + wCentro + gapCol + 6;
-      var xSubDir = xRamoDir + wRamo + gapCol;
-      var larguraTotal = temSubDir ? (xSubDir + wSub + padX) : (xRamoDir + wRamo + padX);
-
       var canvas = document.createElement('div');
       canvas.className = 'mapa-canvas';
-      canvas.style.width = larguraTotal + 'px';
+      canvas.style.width = '1200px';
       canvas.style.height = '400px';
 
-      var nosHtml = htmlNoCentral('left:' + xCentro + 'px;top:0px;');
+      var nosHtml = htmlNoCentral('left:0px;top:0px;');
       var allItems = esq.concat(dir);
       allItems.forEach(function (o) {
-        var ehEsq = esq.indexOf(o) !== -1;
-        var xRamo = ehEsq ? xRamoEsq : xRamoDir;
-        var xSub = ehEsq ? xSubEsq : xSubDir;
-        nosHtml += htmlNoRamo(o.r, o.idx, 'left:' + xRamo + 'px;top:0px;');
+        nosHtml += htmlNoRamo(o.r, o.idx, 'left:0px;top:0px;');
         if (estado.expandidos[o.r.id] && o.r.subnos) {
           o.r.subnos.forEach(function (s) {
-            nosHtml += htmlNoSub(o.r, s, 'left:' + xSub + 'px;top:0px;');
+            nosHtml += htmlNoSub(o.r, s, 'left:0px;top:0px;');
           });
         }
       });
@@ -275,14 +266,17 @@
       zoomWrap.innerHTML = '';
       zoomWrap.appendChild(canvas);
 
-      // Medir alturas reais (inclui frações verticais .frac e Modo Projetor)
+      // Medir alturas E larguras reais (permite box alargar para nenhuma fórmula quebrar!)
       var elCentro = canvas.querySelector('.mapa-no-central');
       var hCentro = elCentro ? elCentro.offsetHeight : 108;
 
       function medirLado(lista) {
+        var maxWRamo = 224;
         var blocos = lista.map(function (o) {
           var elRamo = canvas.querySelector('.mapa-no-ramo[data-sel-id="' + o.r.id + '"]');
           var hRamo = elRamo ? elRamo.offsetHeight : 90;
+          var wRamo = elRamo ? Math.ceil(elRamo.offsetWidth) : 224;
+          if (wRamo > maxWRamo) maxWRamo = wRamo;
           var subs = (estado.expandidos[o.r.id] && o.r.subnos) ? o.r.subnos : [];
           var subInfos = subs.map(function (s) {
             var elS = canvas.querySelector('.mapa-no-sub[data-sel-id="' + s.id + '"]');
@@ -290,19 +284,32 @@
           });
           var hSubs = 0;
           subInfos.forEach(function (si, i) { hSubs += si.h + (i > 0 ? subGap : 0); });
-          return { r: o.r, elRamo: elRamo, hRamo: hRamo, subInfos: subInfos, hSubs: hSubs, hBloco: Math.max(hRamo, hSubs) };
+          return { r: o.r, elRamo: elRamo, hRamo: hRamo, wRamo: wRamo, subInfos: subInfos, hSubs: hSubs, hBloco: Math.max(hRamo, hSubs) };
         });
         var totalH = 0;
         blocos.forEach(function (b, i) { totalH += b.hBloco + (i > 0 ? ramoGap : 0); });
-        return { blocos: blocos, totalH: totalH };
+        return { blocos: blocos, totalH: totalH, maxWRamo: maxWRamo };
       }
 
       var calcEsq = medirLado(esq);
       var calcDir = medirLado(dir);
+
+      // Recalcula colunas com larguras reais (mantendo centro simétrico e sem sobreposição)
+      var xSubEsq = padX;
+      var xRamoEsqEdge = temSubEsq ? (xSubEsq + wSub + gapCol + calcEsq.maxWRamo) : (padX + calcEsq.maxWRamo);
+      var xCentro = xRamoEsqEdge + gapCol + 6;
+      var xRamoDirStart = xCentro + wCentro + gapCol + 6;
+      var xSubDir = xRamoDirStart + calcDir.maxWRamo + gapCol;
+      var larguraTotal = temSubDir ? (xSubDir + wSub + padX) : (xRamoDirStart + calcDir.maxWRamo + padX);
+
       var alturaTotal = Math.max(calcEsq.totalH, calcDir.totalH, hCentro, 220) + padY * 2 + 24;
       var cyCentro = (alturaTotal - 20) / 2;
+      canvas.style.width = larguraTotal + 'px';
       canvas.style.height = alturaTotal + 'px';
-      if (elCentro) elCentro.style.top = (cyCentro - hCentro / 2) + 'px';
+      if (elCentro) {
+        elCentro.style.left = xCentro + 'px';
+        elCentro.style.top = (cyCentro - hCentro / 2) + 'px';
+      }
 
       var svg = criarSvg('svg', {
         'class': 'mapa-svg-linhas',
@@ -314,16 +321,21 @@
 
       function posicionarLado(calc, ehEsquerda) {
         var yCursor = (alturaTotal - 20 - calc.totalH) / 2;
-        var xRamo = ehEsquerda ? xRamoEsq : xRamoDir;
-        var xSub = ehEsquerda ? xSubEsq : xSubDir;
 
         calc.blocos.forEach(function (b) {
           var pal = paleta(b.r.cor);
           var cyRamo = yCursor + b.hBloco / 2;
-          if (b.elRamo) b.elRamo.style.top = (cyRamo - b.hRamo / 2) + 'px';
+          // Lado esquerdo: alinha borda direita próxima ao centro (alarga p/ fora se precisar)
+          // Lado direito: alinha borda esquerda próxima ao centro (alarga p/ direita se precisar)
+          var xRamoLeft = ehEsquerda ? (xRamoEsqEdge - b.wRamo) : xRamoDirStart;
+          var xRamoRight = xRamoLeft + b.wRamo;
+          if (b.elRamo) {
+            b.elRamo.style.left = xRamoLeft + 'px';
+            b.elRamo.style.top = (cyRamo - b.hRamo / 2) + 'px';
+          }
 
           var p0x = ehEsquerda ? xCentro : (xCentro + wCentro);
-          var p3x = ehEsquerda ? (xRamo + wRamo) : xRamo;
+          var p3x = ehEsquerda ? xRamoRight : xRamoLeft;
           var cpx = (p0x + p3x) / 2;
           svg.appendChild(criarSvg('path', {
             d: 'M ' + p0x + ' ' + cyCentro + ' C ' + cpx + ' ' + cyCentro + ', ' + cpx + ' ' + cyRamo + ', ' + p3x + ' ' + cyRamo,
@@ -335,12 +347,16 @@
 
           if (b.subInfos.length > 0) {
             var ySub = cyRamo - b.hSubs / 2;
+            var xSubLeft = ehEsquerda ? xSubEsq : xSubDir;
             b.subInfos.forEach(function (si) {
               var cySub = ySub + si.h / 2;
-              if (si.el) si.el.style.top = ySub + 'px';
+              if (si.el) {
+                si.el.style.left = xSubLeft + 'px';
+                si.el.style.top = ySub + 'px';
+              }
 
-              var s0x = ehEsquerda ? xRamo : (xRamo + wRamo);
-              var s3x = ehEsquerda ? (xSub + wSub) : xSub;
+              var s0x = ehEsquerda ? xRamoLeft : xRamoRight;
+              var s3x = ehEsquerda ? (xSubLeft + wSub) : xSubLeft;
               var scpx = (s0x + s3x) / 2;
               svg.appendChild(criarSvg('path', {
                 d: 'M ' + s0x + ' ' + cyRamo + ' C ' + scpx + ' ' + cyRamo + ', ' + scpx + ' ' + cySub + ', ' + s3x + ' ' + cySub,
@@ -374,29 +390,26 @@
       var padX = 24;
       var padY = 22;
       var wCentro = 210;
-      var wRamo = 214;
-      var wSub = 260;
-      var gapCol = 50;
+      var wSub = 250;
+      var gapCol = 46;
       var subGap = 14;
       var ramoGap = 22;
 
       var temSubs = ramos.some(function (r) { return estado.expandidos[r.id] && (r.subnos || []).length; });
       var xCentro = padX;
       var xRamo = xCentro + wCentro + gapCol;
-      var xSub = xRamo + wRamo + gapCol;
-      var larguraTotal = temSubs ? (xSub + wSub + padX) : (xRamo + wRamo + padX);
 
       var canvas = document.createElement('div');
       canvas.className = 'mapa-canvas';
-      canvas.style.width = larguraTotal + 'px';
+      canvas.style.width = '1100px';
       canvas.style.height = '400px';
 
       var nosHtml = htmlNoCentral('left:' + xCentro + 'px;top:0px;width:' + wCentro + 'px;');
       ramos.forEach(function (r, idx) {
-        nosHtml += htmlNoRamo(r, idx, 'left:' + xRamo + 'px;top:0px;width:' + wRamo + 'px;');
+        nosHtml += htmlNoRamo(r, idx, 'left:' + xRamo + 'px;top:0px;');
         if (estado.expandidos[r.id] && r.subnos) {
           r.subnos.forEach(function (s) {
-            nosHtml += htmlNoSub(r, s, 'left:' + xSub + 'px;top:0px;width:' + wSub + 'px;');
+            nosHtml += htmlNoSub(r, s, 'left:0px;top:0px;width:' + wSub + 'px;');
           });
         }
       });
@@ -408,9 +421,12 @@
       var elCentro = canvas.querySelector('.mapa-no-central');
       var hCentro = elCentro ? elCentro.offsetHeight : 108;
 
+      var maxWRamo = 224;
       var blocos = ramos.map(function (r) {
         var elRamo = canvas.querySelector('.mapa-no-ramo[data-sel-id="' + r.id + '"]');
         var hRamo = elRamo ? elRamo.offsetHeight : 90;
+        var wRamo = elRamo ? Math.ceil(elRamo.offsetWidth) : 224;
+        if (wRamo > maxWRamo) maxWRamo = wRamo;
         var subs = (estado.expandidos[r.id] && r.subnos) ? r.subnos : [];
         var subInfos = subs.map(function (s) {
           var elS = canvas.querySelector('.mapa-no-sub[data-sel-id="' + s.id + '"]');
@@ -418,13 +434,17 @@
         });
         var hSubs = 0;
         subInfos.forEach(function (si, i) { hSubs += si.h + (i > 0 ? subGap : 0); });
-        return { r: r, elRamo: elRamo, hRamo: hRamo, subInfos: subInfos, hSubs: hSubs, hBloco: Math.max(hRamo, hSubs) };
+        return { r: r, elRamo: elRamo, hRamo: hRamo, wRamo: wRamo, subInfos: subInfos, hSubs: hSubs, hBloco: Math.max(hRamo, hSubs) };
       });
+
+      var xSub = xRamo + maxWRamo + gapCol;
+      var larguraTotal = temSubs ? (xSub + wSub + padX) : (xRamo + maxWRamo + padX);
 
       var totalH = 0;
       blocos.forEach(function (b, i) { totalH += b.hBloco + (i > 0 ? ramoGap : 0); });
       var alturaTotal = Math.max(totalH, hCentro, 260) + padY * 2 + 24;
       var cyCentro = (alturaTotal - 20) / 2;
+      canvas.style.width = larguraTotal + 'px';
       canvas.style.height = alturaTotal + 'px';
       if (elCentro) elCentro.style.top = (cyCentro - hCentro / 2) + 'px';
 
@@ -457,9 +477,12 @@
           var ySub = cyRamo - b.hSubs / 2;
           b.subInfos.forEach(function (si) {
             var cySub = ySub + si.h / 2;
-            if (si.el) si.el.style.top = ySub + 'px';
+            if (si.el) {
+              si.el.style.left = xSub + 'px';
+              si.el.style.top = ySub + 'px';
+            }
 
-            var s0x = xRamo + wRamo;
+            var s0x = xRamo + b.wRamo;
             var s3x = xSub;
             var scpx = (s0x + s3x) / 2;
             svg.appendChild(criarSvg('path', {
@@ -520,7 +543,9 @@
               '</div>' +
               '<button type="button" class="mapa-ramo-toggle" data-toggle-ramo="' + esc(r.id) + '" aria-label="' + (exp ? 'Recolher' : 'Expandir') + '">' + (exp ? '−' : '+') + '</button>' +
             '</div>' +
-            (r.resumoCurto ? '<div class="mapa-ramo-resumo">' + esc(r.resumoCurto) + '</div>' : '') +
+            (r.resumoCurtoHtml
+              ? '<div class="mapa-ramo-resumo">' + r.resumoCurtoHtml + '</div>'
+              : (r.resumoCurto ? '<div class="mapa-ramo-resumo">' + esc(r.resumoCurto) + '</div>' : '')) +
             subsHtml +
           '</div>'
         );
@@ -556,7 +581,9 @@
               '<div>' +
                 '<span class="mapa-ramo-num">' + (idx + 1) + '. ' + esc(r.rotuloCurto || 'Conceito') + '</span>' +
                 '<div class="mapa-ramo-titulo">' + r.tituloHtml + '</div>' +
-                (r.resumoCurto ? '<div class="mapa-ramo-resumo">' + esc(r.resumoCurto) + '</div>' : '') +
+                (r.resumoCurtoHtml
+                  ? '<div class="mapa-ramo-resumo">' + r.resumoCurtoHtml + '</div>'
+                  : (r.resumoCurto ? '<div class="mapa-ramo-resumo">' + esc(r.resumoCurto) + '</div>' : '')) +
               '</div>' +
               '<button type="button" class="mapa-ramo-toggle" data-toggle-ramo="' + esc(r.id) + '" aria-label="' + (exp ? 'Recolher' : 'Expandir') + '">' + (exp ? '−' : '+') + '</button>' +
             '</div>' +

@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 126–127",
       "tituloHtml": "Volume de blocos retangulares",
       "tituloTexto": "Volume de blocos retangulares",
-      "resumoCurto": "Medida do espaço ocupado em unidades cúbicas (m³, dm³, cm³) e volume do cubo e paralelepípedo.",
+      "resumoCurto": "Mede a ocupação no espaço 3D multiplicando as três dimensões: V = c · l · h.",
       "descricaoHtml": "Medida do espaço ocupado em unidades cúbicas (m³, dm³, cm³) e volume do cubo e paralelepípedo.",
       "formulaHtml": "<span>V = a · b · c • V<sub>cubo</sub> = a<sup>3</sup></span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 126 e 127"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Mede a ocupação no espaço 3D multiplicando as três dimensões: <span class=\"m-inline\"><span class=\"m-var\">V</span> = <span class=\"m-var\">c</span> · <span class=\"m-var\">l</span> · <span class=\"m-var\">h</span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 128–129",
       "tituloHtml": "Situações-problema envolvendo volume",
       "tituloTexto": "Situações-problema envolvendo volume",
-      "resumoCurto": "Cálculo de volumes compostos, empilhamento de caixas e alterações de escala.",
+      "resumoCurto": "Antes de calcular o volume, converta todas as arestas para a mesma unidade linear.",
       "descricaoHtml": "Cálculo de volumes compostos, empilhamento de caixas e alterações de escala.",
       "formulaHtml": "<span>Dobrar arestas ⇒ Volume × 8 (2³)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 128 e 129"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Antes de calcular o volume, converta todas as arestas para a mesma unidade linear."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 130",
       "tituloHtml": "Volume e capacidade",
       "tituloTexto": "Volume e capacidade",
-      "resumoCurto": "Equivalência fundamental entre volume (m³, dm³, cm³) e capacidade (L, mL).",
+      "resumoCurto": "Relação essencial com litros: 1 dm3 = 1 L, 1 cm3 = 1 mL e 1 m3 = 1 000 L.",
       "descricaoHtml": "Equivalência fundamental entre volume (m³, dm³, cm³) e capacidade (L, mL).",
       "formulaHtml": "<span>1 dm³ = 1 L • 1 m³ = 1 000 L • 1 cm³ = 1 mL</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 130"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Relação essencial com litros: <span class=\"m-inline\">1 <span class=\"m-text\">dm</span><sup>3</sup> = 1 <span class=\"m-text\">L</span></span>, <span class=\"m-inline\">1 <span class=\"m-text\">cm</span><sup>3</sup> = 1 <span class=\"m-text\">mL</span></span> e <span class=\"m-inline\">1 <span class=\"m-text\">m</span><sup>3</sup> = 1 000 <span class=\"m-text\">L</span></span>."
     }
   ]
 };

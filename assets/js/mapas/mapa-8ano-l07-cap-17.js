@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 121–122",
       "tituloHtml": "Simetria – Reflexão, translação e rotação",
       "tituloTexto": "Simetria – Reflexão, translação e rotação",
-      "resumoCurto": "Reflexão; Translação; Rotação",
+      "resumoCurto": "Reflexão, translação e rotação preservam forma e medidas exatas (isometrias).",
       "descricaoHtml": "<strong>Isometrias</strong> movem uma figura sem alterar seus lados nem seus ângulos (geram figuras <strong>congruentes</strong>):",
       "formulaHtml": "<span>Reflexão (espelho) • Translação (deslizamento) • Rotação (giro)</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 121 e 122"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Reflexão, translação e rotação preservam forma e medidas exatas (isometrias)."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 123–124",
       "tituloHtml": "Casos de congruência de triângulos",
       "tituloTexto": "Casos de congruência de triângulos",
-      "resumoCurto": "Caso LAL (lado – ângulo – lado) • Caso ALA (ângulo – lado – ângulo) • Caso LLL (lado – lado – lado) • Caso LAAo (lado – ângulo – ângulo oposto)",
+      "resumoCurto": "Os casos LLL, LAL, ALA e LAAo garantem congruência total entre dois triângulos.",
       "descricaoHtml": "Não precisamos medir todos os 6 elementos (3 lados e 3 ângulos); bastam <strong>3 elementos convenientes</strong>:",
       "formulaHtml": "<span>LLL • LAL (ângulo entre os lados) • ALA • LAA<sub>o</sub></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 123 e 124"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Os casos LLL, LAL, ALA e LAA<span class=\"m-inline\"><sub><span class=\"m-var\">o</span></sub></span> garantem congruência total entre dois triângulos."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 125–126",
       "tituloHtml": "Cevianas e propriedades do triângulo isósceles",
       "tituloTexto": "Cevianas e propriedades do triângulo isósceles",
-      "resumoCurto": "Mediana • Bissetriz • Altura • Propriedades do triângulo isósceles • Sobre o triângulo equilátero",
+      "resumoCurto": "No isósceles, ângulos da base são iguais e altura, mediana e bissetriz coincidem.",
       "descricaoHtml": "Toda ceviana parte de um vértice ao lado oposto (ou seu prolongamento):",
       "formulaHtml": "<span>Mediana → ponto médio • Bissetriz → meio do ângulo • Altura → 90°</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 125 e 126"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "No isósceles, ângulos da base são iguais e altura, mediana e bissetriz coincidem."
     }
   ]
 };

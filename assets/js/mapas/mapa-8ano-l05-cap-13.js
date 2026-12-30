@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 84–85",
       "tituloHtml": "Frações algébricas – Simplificação de fração algébrica",
       "tituloTexto": "Frações algébricas – Simplificação de fração algébrica",
-      "resumoCurto": "Frações algébricas – Simplificação de fração algébrica",
+      "resumoCurto": "Fatora antes de cancelar — nunca corte parcelas somadas — e exige denominador ≠ 0.",
       "descricaoHtml": "Uma <strong>fração algébrica</strong> tem variável no denominador. Antes de simplificar, garantimos que o denominador não se anule:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">x + 3</span><span class=\"den\">x − 5</span></span> ⇒ C.E.: x ≠ 5</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 84 e 85"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Fatora antes de cancelar — nunca corte parcelas somadas — e exige denominador <span class=\"m-inline\">≠ 0</span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 86–88",
       "tituloHtml": "Mínimo múltiplo comum de polinômios – Adição e subtração de frações algébricas",
       "tituloTexto": "Mínimo múltiplo comum de polinômios – Adição e subtração de frações algébricas",
-      "resumoCurto": "Mínimo múltiplo comum de polinômios • Adição e subtração de frações algébricas com denominadores diferentes",
+      "resumoCurto": "Reduz os denominadores ao MMC dos polinômios para poder somar ou subtrair.",
       "descricaoHtml": "Fatore cada polinômio e multiplique <strong>todos os fatores</strong> (comuns e não comuns), usando sempre o <strong>maior expoente</strong>:",
       "formulaHtml": "<span>MMC(4x<sup>2</sup>, 6xy) = 12x<sup>2</sup>y</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 86 a 88"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Reduz os denominadores ao MMC dos polinômios para poder somar ou subtrair."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 89–90",
       "tituloHtml": "Multiplicação e divisão de frações algébricas",
       "tituloTexto": "Multiplicação e divisão de frações algébricas",
-      "resumoCurto": "Multiplicação; Divisão",
+      "resumoCurto": "Multiplica fatorando para simplificar; na divisão, multiplica pelo inverso da segunda.",
       "descricaoHtml": "Multiplica-se numerador por numerador e denominador por denominador. Fatorando antes, evitamos contas gigantes:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">B</span></span> · <span class=\"frac\"><span class=\"num\">C</span><span class=\"den\">D</span></span> = <span class=\"frac\"><span class=\"num\">A · C</span><span class=\"den\">B · D</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 89 e 90"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplica fatorando para simplificar; na divisão, multiplica pelo inverso da segunda."
     }
   ]
 };

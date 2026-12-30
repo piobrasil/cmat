@@ -242,7 +242,7 @@
     var paginaAtual = document.body ? (document.body.getAttribute('data-pagina') || '') : '';
     var serie = getSerieAtual();
     var paginaInicio = (serie && serie !== '9ano') ? (serie + '/index.html') : 'index.html';
-    if (!paginaAtual || paginaAtual === paginaInicio || paginaAtual === 'painel-professor.html') return;
+    if (!paginaAtual || paginaAtual === paginaInicio || paginaAtual === 'painel-professor.html' || paginaAtual === 'avaliacoes-diagnosticas.html') return;
 
     var encontrado = null;
     estrutura.livros.forEach(function (livro) {
@@ -367,18 +367,38 @@
   var STOPWORDS_AJUDA = {
     a: 1, o: 1, as: 1, os: 1, de: 1, do: 1, da: 1, dos: 1, das: 1,
     e: 1, em: 1, no: 1, na: 1, nos: 1, nas: 1, um: 1, uma: 1, uns: 1, umas: 1,
-    por: 1, para: 1, pra: 1, com: 1, sem: 1, que: 1, qual: 1, quais: 1,
-    como: 1, onde: 1, quando: 1, eu: 1, meu: 1, minha: 1, meus: 1, minhas: 1,
+    por: 1, para: 1, pra: 1, com: 1, sem: 1, que: 1, qual: 1, quais: 1, quem: 1,
+    como: 1, onde: 1, quando: 1, porque: 1, pq: 1, eu: 1, meu: 1, minha: 1, meus: 1, minhas: 1,
+    voce: 1, vcs: 1, seu: 1, sua: 1, seus: 1, suas: 1, nosso: 1, nossa: 1, dele: 1, dela: 1,
     se: 1, ou: 1, ao: 1, aos: 1, ja: 1, nao: 1, sim: 1, mais: 1, menos: 1,
-    fazer: 1, faz: 1, posso: 1, quero: 1, uso: 1, usar: 1, fica: 1, ver: 1,
-    tem: 1, tenho: 1, esta: 1, esse: 1, essa: 1, isso: 1, aqui: 1, la: 1,
-    cmat: 1, site: 1, pagina: 1, sobre: 1, funciona: 1, ajuda: 1, duvida: 1, duvidas: 1
+    fazer: 1, faz: 1, posso: 1, pode: 1, podem: 1, quero: 1, uso: 1, usar: 1, fica: 1, ficou: 1,
+    ver: 1, vejo: 1, tem: 1, tenho: 1, esta: 1, estou: 1, estao: 1, foi: 1, vai: 1, vou: 1, deu: 1,
+    esse: 1, essa: 1, isso: 1, isto: 1, aquilo: 1, aqui: 1, la: 1, ainda: 1, depois: 1, antes: 1,
+    mesmo: 1, muito: 1, muita: 1, todo: 1, toda: 1, todos: 1, todas: 1, outro: 1, outra: 1,
+    consigo: 1, conseguir: 1, preciso: 1, precisa: 1, devo: 1, tentei: 1, aparece: 1, apareceu: 1,
+    entendi: 1, entender: 1, significa: 1, saber: 1, serve: 1, explicar: 1, explica: 1,
+    achar: 1, achando: 1, encontro: 1, encontrar: 1, entrar: 1, acontece: 1, aconteceu: 1,
+    sera: 1, algum: 1, alguma: 1, tudo: 1, nada: 1, bem: 1, bom: 1, tipo: 1, coisa: 1,
+    ola: 1, oi: 1, favor: 1, obrigado: 1, cmat: 1, site: 1, pagina: 1, sobre: 1,
+    funciona: 1, funcionar: 1, ajuda: 1, duvida: 1, duvidas: 1
   };
 
   function tokenizarAjuda(txtNorm) {
     return txtNorm.split(/[^a-z0-9]+/).filter(function (t) {
       return t.length >= 2 && !STOPWORDS_AJUDA[t];
     });
+  }
+
+  function bateuBuscaTexto(textoNorm, qNorm, tokens) {
+    if (!qNorm) return true;
+    if (textoNorm.indexOf(qNorm) !== -1) return true;
+    if (tokens && tokens.length >= 2) {
+      for (var i = 0; i < tokens.length; i++) {
+        if (textoNorm.indexOf(tokens[i]) === -1) return false;
+      }
+      return true;
+    }
+    return false;
   }
 
   function montarGuiaAjuda() {
@@ -402,7 +422,7 @@
         frases: ['instalar no android', 'baixar no android', 'android chrome'],
         acoes: [
           { tipo: 'instalar', label: 'Instalar agora' },
-          { tipo: 'link', label: 'Ver guia visual', href: 'apresentacoes/pitch-primeiros-passos.html#instalar-app', sec: true }
+          { tipo: 'link', label: 'Ver guia visual', href: 'apresentacoes/pitch-primeiros-passos.html?serie=' + serie + '#instalar-app', sec: true }
         ]
       },
       {
@@ -413,7 +433,7 @@
         chaves: ['iphone', 'ipad', 'ios', 'safari celular', 'apple', 'app store', 'tela de inicio'],
         frases: ['instalar no iphone', 'baixar no iphone', 'instalar no ipad', 'adicionar a tela de inicio'],
         acoes: [
-          { tipo: 'link', label: 'Ver guia visual', href: 'apresentacoes/pitch-primeiros-passos.html#instalar-app' }
+          { tipo: 'link', label: 'Ver guia visual', href: 'apresentacoes/pitch-primeiros-passos.html?serie=' + serie + '#instalar-app' }
         ]
       },
       {
@@ -425,7 +445,7 @@
         frases: ['adicionar ao dock', 'instalar no mac', 'baixar no mac'],
         acoes: [
           { tipo: 'instalar', label: 'Instalar agora' },
-          { tipo: 'link', label: 'Ver guia visual', href: 'apresentacoes/pitch-primeiros-passos.html#instalar-app', sec: true }
+          { tipo: 'link', label: 'Ver guia visual', href: 'apresentacoes/pitch-primeiros-passos.html?serie=' + serie + '#instalar-app', sec: true }
         ]
       },
       {
@@ -433,20 +453,20 @@
         kicker: 'Instalar & Offline',
         titulo: 'Como baixar/instalar a CMAT e usar offline',
         texto: 'Não precisa de loja de apps: no <strong>Android</strong> use ⋮ → <em>Instalar aplicativo</em>; no <strong>iPhone/iPad</strong> use Safari → <em>Compartilhar (↑) → Adicionar à Tela de Início</em>; no <strong>PC/Edge/Chrome</strong> clique no ícone <em>Instalar</em> na barra de endereço; no <strong>Mac (Safari)</strong> use <em>Arquivo → Adicionar ao Dock</em>. Módulos abertos, labs, desafios, campanhas e Caderno de Erros funcionam offline.',
-        chaves: ['instalar', 'instalacao', 'baixar', 'download', 'aplicativo', 'app', 'pwa', 'offline', 'internet', 'sinal', 'wifi', 'atalho', 'favorito', 'favoritos', 'icone', 'windows', 'linux', 'edge', 'computador', 'notebook'],
-        frases: ['sem internet', 'como instalar', 'como baixar', 'tela inicial', 'salvar offline', 'nao tem na loja'],
+        chaves: ['instalar', 'instalacao', 'baixar', 'download', 'aplicativo', 'app', 'pwa', 'offline', 'internet', 'wifi', 'atalho', 'favorito', 'favoritos', 'favoritar', 'icone', 'windows', 'linux', 'edge', 'pc', 'computador', 'notebook'],
+        frases: ['sem internet', 'sem wifi', 'sem sinal', 'sinal fraco', 'modo offline', 'funciona sem internet', 'como instalar', 'como baixar', 'tela inicial', 'salvar offline', 'nao tem na loja'],
         acoes: [
           { tipo: 'instalar', label: 'Instalar agora' },
-          { tipo: 'link', label: 'Passo a passo por aparelho', href: 'apresentacoes/pitch-primeiros-passos.html#instalar-app', sec: true }
+          { tipo: 'link', label: 'Passo a passo por aparelho', href: 'apresentacoes/pitch-primeiros-passos.html?serie=' + serie + '#instalar-app', sec: true }
         ]
       },
       {
         id: 'chave',
         kicker: 'Passaporte • Chave Única',
         titulo: 'Salvar ou recuperar seu progresso (Chave)',
-        texto: 'Abra seu perfil no topo e entre na aba <strong>🔑 Chave</strong>. Copie sua chave <strong>CMAT-XXXX-XXXX</strong> uma única vez — ela recupera estrelas, Easter Eggs, perfil e campanhas se você trocar de aparelho ou limpar o navegador.',
-        chaves: ['chave', 'passaporte', 'backup', 'recuperar', 'perdi', 'salvar', 'progresso', 'zerou', 'apagou', 'trocar', 'aparelho', 'celular', 'anonima', 'sincronizar', 'nuvem', 'codigo'],
-        frases: ['perdi meu progresso', 'perdi minhas estrelas', 'trocar de aparelho', 'limpei o navegador', 'recuperar conta', 'salvar progresso', 'onde fica a chave'],
+        texto: 'Abra seu perfil no topo e entre na aba <strong>🔑 Chave</strong>. Copie sua chave <strong>CMAT-XXXX-XXXX</strong> uma única vez — ela recupera estrelas, Easter Eggs, perfil e campanhas se você trocar de aparelho ou limpar o navegador. Se esquecer a chave, peça ao Prof. Pedro Ivo em sala.',
+        chaves: ['chave', 'passaporte', 'backup', 'recuperar', 'reaver', 'perdi', 'salvar', 'progresso', 'zerou', 'apagou', 'trocar', 'troquei', 'aparelho', 'anonima', 'sincronizar', 'sincronizou', 'nuvem', 'convidado', 'formatar'],
+        frases: ['perdi meu progresso', 'perdi minhas estrelas', 'esqueci minha chave', 'trocar de aparelho', 'trocar de celular', 'mudar de celular', 'limpei o navegador', 'recuperar conta', 'salvar progresso', 'onde fica a chave', 'nao salvou', 'sem chave', 'codigo cmat', 'modo treino'],
         acoes: [
           { tipo: 'perfil', aba: 'chave', label: 'Abrir aba 🔑 Chave' }
         ]
@@ -456,10 +476,21 @@
         kicker: 'Perfil & Avatares',
         titulo: 'Codinome seguro, turma, avatar e skins',
         texto: 'No botão do seu perfil no topo, a 1ª aba é <strong>🎨 Perfil &amp; Skins</strong>: escolha codinome seguro, turma, cor e personagem. Skins especiais desbloqueiam com estrelas e rodadas <strong>8/8</strong>.',
-        chaves: ['perfil', 'skin', 'skins', 'avatar', 'avatares', 'personagem', 'codinome', 'nome', 'turma', 'cor', 'dragao', 'fenix', 'lince', 'coroa'],
-        frases: ['mudar nome', 'trocar avatar', 'trocar turma', 'como liberar skin', 'desbloquear avatar'],
+        chaves: ['perfil', 'skin', 'skins', 'avatar', 'avatares', 'personagem', 'codinome', 'apelido', 'nickname', 'foto', 'nome', 'turma', 'cor'],
+        frases: ['mudar nome', 'trocar nome', 'trocar cor', 'cor do perfil', 'trocar avatar', 'trocar personagem', 'trocar turma'],
         acoes: [
           { tipo: 'perfil', aba: 'perfil', label: 'Abrir 🎨 Perfil & Skins' }
+        ]
+      },
+      {
+        id: 'skins-desbloqueio',
+        kicker: 'Avatares Especiais',
+        titulo: 'Como desbloquear Lince, Dragão, Coroa e Fênix',
+        texto: 'Requisitos acumulativos: <strong>Lince Geométrico</strong> (12 ★ e 2× 8/8), <strong>Dragão Fractal</strong> (30 ★ e 6× 8/8), <strong>Coroa de Euler</strong> (60 ★ e 12× 8/8) e <strong>Fênix Quântica</strong> (90 ★ e 20× 8/8). Cada <strong>8/8</strong> conta uma única vez por desafio (mínimo de 8 questões).',
+        chaves: ['desbloquear', 'liberar', 'lince', 'dragao', 'fractal', 'coroa', 'euler', 'fenix', 'quantica', '8/8', 'gabaritar', 'perfeito', 'especial', 'especiais', 'skin', 'skins', 'avatar'],
+        frases: ['como liberar skin', 'desbloquear avatar', 'desbloquear skin', 'liberar lince', 'liberar dragao', 'liberar coroa', 'liberar fenix', 'quantas estrelas', 'como funciona 8/8'],
+        acoes: [
+          { tipo: 'perfil', aba: 'perfil', label: 'Ver skins no Perfil' }
         ]
       },
       {
@@ -468,7 +499,7 @@
         titulo: 'Easter Eggs (segredos ocultos) e insígnias',
         texto: 'Explore os laboratórios e fique atento a detalhes discretos nas páginas para descobrir relíquias e ganhar pontos de Explorador e insígnias. No <em>Modo Projetor</em> os segredos ficam ocultos.',
         chaves: ['egg', 'eggs', 'easter', 'segredo', 'segredos', 'reliquia', 'reliquias', 'insignia', 'insignias', 'medalha', 'medalhas', 'conquista', 'conquistas', 'explorador'],
-        frases: ['easter egg', 'onde estao os segredos', 'minhas conquistas'],
+        frases: ['easter egg', 'onde estao os segredos', 'minhas conquistas', 'sumiu easter egg', 'sumiram os segredos'],
         acoes: [
           { tipo: 'perfil', aba: 'conquistas', label: 'Ver 🏅 Conquistas' }
         ]
@@ -477,40 +508,80 @@
         id: 'ranking-estrelas',
         kicker: 'Desafios & Ranking',
         titulo: 'Estrelas, TOP 5 e Modo Treino Livre',
-        texto: 'Cada desafio vale até <strong>3 ★</strong> (sem soma entre repetições). Após <strong>3 rodadas valendo</strong> na mesma atividade em 30 min, o jogo segue em <strong>Modo Treino Livre</strong> sem alterar estrelas ou ranking.',
-        chaves: ['ranking', 'top', 'pontos', 'pontuacao', 'estrela', 'estrelas', 'placar', 'podio', 'treino', 'livre', 'limite', 'recorde', 'desafio'],
-        frases: ['treino livre', 'nao somou pontos', 'top 5', 'como ganhar estrelas'],
+        texto: 'Cada desafio vale até <strong>3 ★</strong> (sem soma entre repetições) — <strong>errar não tira estrelas nem pontos</strong>, pois o ranking guarda sempre sua melhor marca. Após <strong>3 rodadas valendo</strong> na mesma atividade em 30 min, o jogo segue em <strong>Modo Treino Livre</strong> sem alterar estrelas ou ranking.',
+        chaves: ['ranking', 'top', 'pontos', 'pontuacao', 'estrela', 'estrelas', 'placar', 'podio', 'treino', 'livre', 'limite', 'recorde', 'desafio', 'rodada', 'rodadas', 'minutos'],
+        frases: ['treino livre', 'nao somou pontos', 'nao atualizou', 'nao contou', 'perdi pontos', 'errar tira ponto', 'errar tira nota', '3 rodadas', '30 minutos', 'meia hora', 'melhor nota', 'top 5', 'como ganhar estrelas'],
         acoes: [
           { tipo: 'perfil', aba: 'atividades', label: 'Ver 🏆 Desafios & Pontos' }
+        ]
+      },
+      {
+        id: 'plano-estudos',
+        kicker: 'Estudo Personalizado',
+        titulo: 'Meu Plano de Estudos (o que revisar agora)',
+        texto: 'No <strong>☰ Índice</strong>, abra <strong>Meu Plano de Estudos</strong>. Ele organiza suas prioridades automaticamente: 1º) <em>Caderno de Erros</em>; 2º) temas <em>Em apoio</em> e pré-requisitos de base; 3º) conteúdos dominados há mais de <strong>21 dias</strong>; 4º) temas <em>Praticando</em> (50%–74%).',
+        chaves: ['plano', 'rota', 'recomendada', 'recomendado', 'recomendacoes', 'trilha', 'prioridade', 'revisao espacada', '21 dias', 'pre-requisito', 'prerequisito', 'prova', 'estudar'],
+        frases: ['plano de estudos', 'meu plano', 'o que estudar', 'o que revisar', 'como estudar para a prova', 'revisao espacada', 'pre requisito'],
+        acoes: [
+          { tipo: 'link', label: 'Abrir Meu Plano de Estudos', href: 'rota-recomendada.html?serie=' + serie }
+        ]
+      },
+      {
+        id: 'status-dominio',
+        kicker: 'Diagnóstico do Plano',
+        titulo: 'O que significam Dominado, Consolidado, Praticando, Revisar e Em apoio?',
+        texto: '<strong>Dominado:</strong> ≥ 87,5% já na 1ª tentativa (últimos 21 dias). <strong>Consolidado:</strong> ≥ 75% após praticar. <strong>Praticando:</strong> 50% a 74%. <strong>Revisar:</strong> dominado há mais de 21 dias (hora de reforçar). <strong>Em apoio:</strong> merece calma no passo a passo e nos pré-requisitos.',
+        chaves: ['dominado', 'consolidado', 'praticando', 'revisar', 'apoio', 'tentativa', 'primeira', 'status', 'cor', 'cores', 'semaforo', 'nivel'],
+        frases: ['em apoio', '1a tentativa', 'primeira tentativa', 'o que significa dominado', 'o que significa consolidado', 'por que apareceu revisar'],
+        acoes: [
+          { tipo: 'link', label: 'Ver Meu Plano & FAQ', href: 'rota-recomendada.html?serie=' + serie + '#faq' }
         ]
       },
       {
         id: 'caderno-erros',
         kicker: 'Estudo Direcionado',
         titulo: 'Caderno de Erros automático',
-        texto: 'Questões que você erra nos desafios ficam salvas no <strong>Caderno de Erros</strong> (também acessível pelo <strong>☰ Índice</strong>) para você revisar depois quando quiser.',
-        chaves: ['caderno', 'errei', 'erros', 'erradas', 'refazer', 'revisar'],
-        frases: ['caderno de erros', 'refazer erros', 'onde ficam meus erros'],
+        texto: 'Questões que você erra nos desafios ficam salvas no <strong>Caderno de Erros</strong> (também acessível pelo <strong>☰ Índice</strong>) para você revisar e refazer depois quando quiser.',
+        chaves: ['caderno', 'errei', 'erros', 'erradas', 'refazer', 'revisar', 'badge', 'contador'],
+        frases: ['caderno de erros', 'refazer erros', 'so as que errei', 'questoes erradas', 'onde ficam meus erros', 'onde ver o que errei'],
         acoes: [
           { tipo: 'caderno', label: 'Abrir Caderno de Erros' }
         ]
+      },
+      {
+        id: 'mapa-mental',
+        kicker: 'Síntese Visual',
+        titulo: 'Mapas Mentais por capítulo',
+        texto: 'Cada capítulo conta com um <strong>Mapa Mental</strong> visual reunindo conceitos-chave, fórmulas e exemplos. Ele aparece no <strong>☰ Índice</strong> dentro de cada capítulo e também alimenta o <em>Plano de Reforço</em> da Arena CMAT.',
+        chaves: ['mapa', 'mental', 'mentais', 'esquema', 'sintese', 'visual', 'resumo', 'formula', 'formulas', 'diagrama'],
+        frases: ['mapa mental', 'mapas mentais', 'onde fica o mapa mental', 'resumo visual', 'esquema do capitulo'],
+        acoes: []
+      },
+      {
+        id: 'continuar-progresso',
+        kicker: 'Navegação',
+        titulo: 'Continuar de onde parei e barra de progresso',
+        texto: 'Na capa da série, o cartão <strong>Continuar de onde parei</strong> leva direto ao último módulo, mapa ou revisão acessado. Cada cartão de livro também mostra uma barra discreta com seu progresso local.',
+        chaves: ['continuar', 'parei', 'ultimo', 'acesso', 'barra', 'progresso', 'porcentagem', 'historico', 'retomar'],
+        frases: ['onde parei', 'continuar de onde parei', 'barra de progresso', 'ultimo acesso', 'retomar aula'],
+        acoes: []
       },
       {
         id: 'tarefas',
         kicker: 'Em Sala & Tarefa',
         titulo: 'Tarefas, Formulário Google, nota e gabarito',
         texto: 'Resolva os <strong>Exercícios Propostos</strong> no livro físico e registre as respostas no <strong>Formulário Google</strong> pelo Google Sala de Aula. <strong>Nota e gabarito ficam ocultos</strong> até a correção coletiva na aula seguinte.',
-        chaves: ['tarefa', 'tarefas', 'casa', 'licao', 'dever', 'formulario', 'forms', 'google', 'classroom', 'gabarito', 'nota', 'correcao', 'prazo', 'propostos'],
-        frases: ['onde esta o gabarito', 'nao apareceu a nota', 'onde envio a tarefa', 'sala de aula'],
+        chaves: ['tarefa', 'tarefas', 'casa', 'licao', 'dever', 'formulario', 'forms', 'google', 'classroom', 'gabarito', 'nota', 'correcao', 'prazo', 'propostos', 'exercicios', 'atividades', 'entregar', 'enviar', 'enviei', 'mandar'],
+        frases: ['onde esta o gabarito', 'nao apareceu a nota', 'nao aparece nota', 'quando sai a nota', 'quando sai o gabarito', 'nao tem gabarito', 'onde envio a tarefa', 'onde entregar', 'sala de aula'],
         acoes: []
       },
       {
         id: 'arena-cmat',
         kicker: 'Arena CMAT',
         titulo: 'Como funciona a Arena CMAT',
-        texto: 'Fica na página de <strong>Revisão</strong> de cada capítulo. ' + arenaDesc,
-        chaves: ['arena', 'quiz', 'pin', 'sala', 'fase', 'kahoot'],
-        frases: ['como jogar arena', 'arena cmat', 'fase 1 arena', 'como jogar kahoot'],
+        texto: 'Fica na página de <strong>Revisão</strong> de cada capítulo. ' + arenaDesc + ' Nas estrelas da Arena não há fator velocidade: <strong>1 ★ participação</strong>, <strong>2 ★ ≥ 60%</strong> e <strong>3 ★ ≥ 80%</strong>. Em <em>Treino Individual</em> você recebe diagnóstico por módulo e <em>Plano de Reforço</em>.',
+        chaves: ['arena', 'quiz', 'pin', 'sala', 'fase', 'k1', 'k2', 'k3', 'velocidade', 'tempo', 'demorei', 'reforco', 'diagnostico', 'kahoot'],
+        frases: ['como jogar arena', 'arena cmat', 'fase 1 arena', 'treino individual', 'sala ao vivo', 'codigo da sala', 'codigo arena', 'pin da sala', 'como jogar kahoot', 'errei na arena'],
         acoes: []
       },
       {
@@ -518,17 +589,26 @@
         kicker: 'Caderno de Revisão',
         titulo: 'Estudo Guiado (resumo por capítulo)',
         texto: 'Na página de <strong>Revisão &amp; Desafios</strong> de cada capítulo há o botão para o <strong>Estudo Guiado</strong> (<em>Caderno de Revisão — Capítulo N</em>) para reforçar a teoria e exemplos.',
-        chaves: ['guiado', 'resumo', 'apostila', 'teoria', 'notebook', 'notebooklm', 'estudo'],
-        frases: ['estudo guiado', 'caderno de revisao'],
+        chaves: ['guiado', 'resumo', 'apostila', 'teoria', 'notebook', 'notebooklm', 'estudo', 'pdf', 'material', 'reler'],
+        frases: ['estudo guiado', 'caderno de revisao', 'material de apoio', 'estudar para prova'],
+        acoes: []
+      },
+      {
+        id: 'jornada-coc',
+        kicker: 'Material Externo',
+        titulo: 'Jornada COC',
+        texto: 'Nas páginas de <strong>Revisão &amp; Desafios</strong> de cada capítulo há o atalho direto para a <strong>Jornada COC</strong>, onde ficam os recursos oficiais complementares do sistema de ensino.',
+        chaves: ['jornada', 'coc', 'portal', 'externo', 'plataforma'],
+        frases: ['jornada coc', 'link da jornada', 'onde fica o jornada'],
         acoes: []
       },
       {
         id: 'colaboradores',
         kicker: 'Colaboradores CMAT',
         titulo: 'Encontrou um erro de conta, sinal ou botão?',
-        texto: 'Anote o <strong>Livro • Módulo • Questão</strong> (ou tire print) e avise pelo canal de <strong>Colaboradores</strong> no ☰ Índice ou ao Prof. Pedro Ivo em sala. Relatos aprovados rendem insígnia e <strong>+1.000 pts</strong>!',
-        chaves: ['erro', 'bug', 'quebrado', 'errado', 'digitacao', 'colaborador', 'colaboradores', 'reportar', 'avisar', 'contato', 'problema', 'nao abre', 'nao carrega'],
-        frases: ['achei um erro', 'encontrei um erro', 'reportar erro', 'botao quebrado', 'falar com professor'],
+        texto: 'Anote o <strong>Livro • Módulo • Questão</strong> (ou tire print) e avise pelo canal de <strong>Colaboradores</strong> no <strong>☰ Índice</strong> ou ao Prof. Pedro Ivo em sala. Relatos aprovados rendem insígnia e <strong>+1.000 pts</strong>!',
+        chaves: ['erro', 'bug', 'bugou', 'quebrado', 'errado', 'digitacao', 'colaborador', 'colaboradores', 'reportar', 'avisar', 'contato', 'problema', 'trava', 'travando', 'imagem', '1000'],
+        frases: ['achei um erro', 'encontrei um erro', 'reportar erro', 'botao quebrado', 'nao abre', 'nao carrega', 'nao funciona', 'sinal trocado', 'alternativa errada', 'gabarito errado', 'conta errada', 'imagem quebrada', 'falar com professor'],
         acoes: [
           { tipo: 'colaboradores', label: 'Reportar erro' }
         ]
@@ -538,8 +618,8 @@
         kicker: 'Acesso aos Livros',
         titulo: 'Por que um livro ou fase está com cadeado?',
         texto: 'Os livros abrem conforme o avanço da turma em sala. Quando o professor libera o livro, todos os módulos, revisões e fases da campanha ligadas a ele são destravados automaticamente.',
-        chaves: ['cadeado', 'bloqueado', 'fechado', 'trancado', 'senha', 'liberar', 'liberado', 'destravar', 'professor'],
-        frases: ['livro bloqueado', 'fase bloqueada', 'por que esta bloqueado', 'qual a senha'],
+        chaves: ['cadeado', 'bloqueado', 'fechado', 'trancado', 'travado', 'senha', 'liberar', 'liberado', 'destravar', 'professor', 'livro 2', 'livro 3', 'livro 4'],
+        frases: ['livro bloqueado', 'fase bloqueada', 'por que esta bloqueado', 'qual a senha', 'esqueci a senha', 'quando libera', 'proximo livro', 'outro livro', 'abrir livro', 'cadeado fechado'],
         acoes: []
       },
       {
@@ -547,8 +627,8 @@
         kicker: 'Apresentação em Sala',
         titulo: 'Modo Projetor',
         texto: 'O botão <strong>Modo Projetor</strong> no canto superior direito amplia a leitura para tela grande e oculta automaticamente os segredos (Easter Eggs) durante a aula.',
-        chaves: ['projetor', 'datashow', 'lousa', 'tela cheia', 'apresentar', 'zoom', 'aumentar letra'],
-        frases: ['modo projetor'],
+        chaves: ['projetor', 'datashow', 'lousa', 'projetar', 'apresentar', 'zoom'],
+        frases: ['modo projetor', 'tela cheia', 'aumentar letra', 'aumentar fonte', 'letra grande'],
         acoes: [
           { tipo: 'projetor', label: 'Alternar Modo Projetor' }
         ]
@@ -558,19 +638,51 @@
         kicker: 'Campanha da Série',
         titulo: 'Jogo de Campanha — ' + campanha.nome,
         texto: campanha.desc + ' Ao trocar de personagem, o nome sorteado já acompanha o gênero do desenho.',
-        chaves: ['campanha', 'historia', 'rpg', 'sinal', 'fantasma', 'vila', 'brisa', 'arquivo', 'vertice', 'vilao', 'heroi', 'mapa'],
-        frases: ['sinal fantasma', 'vila brisa', 'arquivo 9', 'jogo da serie', 'abrir jogo'],
+        chaves: ['campanha', 'historia', 'rpg', 'fantasma', 'vila', 'brisa', 'arquivo', 'vertice', 'vilao', 'heroi', 'boss', 'chefe', 'chefes', 'fase', 'fases', 'duelo', 'enigma', 'enigmas', 'jogo'],
+        frases: ['sinal fantasma', 'vila brisa', 'arquivo 9', 'jogo da serie', 'abrir jogo', 'jogo final', 'nome do personagem'],
         acoes: [
           { tipo: 'link', label: 'Abrir ' + campanha.nome, href: campanha.url }
         ]
       },
       {
+        id: 'privacidade-codinome',
+        kicker: 'Privacidade & Segurança',
+        titulo: 'Preciso criar conta ou colocar meu nome real?',
+        texto: '<strong>Não.</strong> Na CMAT não há cadastro com e-mail nem senha de aluno: você usa um <strong>codinome seguro</strong> (sem nome completo) e uma chave <strong>CMAT-XXXX-XXXX</strong> para salvar seu progresso. As tarefas oficiais são enviadas pelo Google Sala de Aula.',
+        chaves: ['privacidade', 'seguranca', 'lgpd', 'dados', 'conta', 'login', 'cadastro', 'email', 'e-mail', 'real', 'sobrenome', 'anonimo', 'pais', 'familia'],
+        frases: ['preciso criar conta', 'nome real', 'meus dados', 'fazer login', 'e seguro', 'usar email'],
+        acoes: [
+          { tipo: 'link', label: 'Ver guia para famílias', href: 'apresentacoes/pitch-pais.html?serie=' + serie }
+        ]
+      },
+      {
+        id: 'primeiros-passos',
+        kicker: 'Guia Rápido',
+        titulo: 'Primeiros passos na CMAT',
+        texto: 'Quer ver rapidamente como funcionam os módulos, laboratórios, desafios, campanhas e a instalação no seu aparelho? Abra o guia interativo de <strong>Primeiros Passos</strong>.',
+        chaves: ['comecar', 'inicio', 'iniciar', 'tutorial', 'manual', 'guia', 'apresentacao', 'novo', 'nova', 'novato', 'pais', 'responsaveis'],
+        frases: ['primeiros passos', 'como comecar', 'como usar', 'guia de uso', 'para pais'],
+        acoes: [
+          { tipo: 'link', label: 'Abrir Primeiros Passos', href: 'apresentacoes/pitch-primeiros-passos.html?serie=' + serie },
+          { tipo: 'link', label: 'Apresentação para famílias', href: 'apresentacoes/pitch-pais.html?serie=' + serie, sec: true }
+        ]
+      },
+      {
+        id: 'trocar-serie',
+        kicker: 'Séries (7º • 8º • 9º)',
+        titulo: 'Abri a série errada — como mudar?',
+        texto: 'Cada turma recebe o link direto da sua série (<strong>7º</strong>, <strong>8º</strong> ou <strong>9º Ano</strong>); o endereço principal abre o 9º Ano. Se você caiu em outra série, use o link da sua turma no Google Sala de Aula ou peça ao Prof. Pedro Ivo.',
+        chaves: ['serie', 'series', 'ano', '7ano', '8ano', '9ano', '6ano', 'errada', 'errado', 'mudar', 'trocar'],
+        frases: ['trocar de serie', 'mudar de serie', 'serie errada', 'outro ano', '7 ano', '8 ano', '9 ano', '6 ano'],
+        acoes: []
+      },
+      {
         id: 'melhor-tela',
         kicker: 'Dispositivos',
         titulo: 'Celular, tablet ou computador?',
-        texto: 'A CMAT funciona em todas as telas — mas em <strong>computador ou tablet</strong> os laboratórios interativos e os jogos ficam bem mais confortáveis para manipular e enxergar detalhes.',
-        chaves: ['tablet', 'tela', 'pequena', 'layout', 'mobile', 'celular'],
-        frases: ['funciona no celular', 'melhor tela', 'computador ou celular'],
+        texto: 'A CMAT funciona em todas as telas — mas em <strong>computador ou tablet</strong> os laboratórios interativos e os jogos ficam bem mais confortáveis para manipular e enxergar detalhes. No celular, girar a tela para a horizontal costuma ajudar.',
+        chaves: ['tablet', 'tela', 'pequena', 'layout', 'mobile', 'celular', 'horizontal', 'paisagem', 'girar', 'cortando'],
+        frases: ['funciona no celular', 'melhor tela', 'computador ou celular', 'tela cortando', 'deitar o celular'],
         acoes: []
       }
     ];
@@ -587,24 +699,35 @@
       var score = 0;
       (item.frases || []).forEach(function (fr) {
         var fNorm = normalizarBusca(fr);
-        if (q.indexOf(fNorm) !== -1) score += 8;
+        if (q.indexOf(fNorm) !== -1) score += 10;
         else if (q.length >= 4 && fNorm.indexOf(q) !== -1) score += 5;
       });
       var chavesNorm = (item.chaves || []).map(normalizarBusca);
+      chavesNorm.forEach(function (ch) {
+        if (ch.indexOf(' ') !== -1) {
+          if (q.indexOf(ch) !== -1) score += 6;
+          else {
+            var partes = ch.split(' ');
+            tokens.forEach(function (tok) {
+              if (tok.length >= 3 && partes.indexOf(tok) !== -1) score += 2;
+            });
+          }
+        }
+      });
       tokens.forEach(function (tok) {
         chavesNorm.forEach(function (ch) {
+          if (ch.indexOf(' ') !== -1) return;
           if (ch === tok) score += 5;
-          else if (tok.length >= 4 && (ch.indexOf(tok) === 0 || tok.indexOf(ch) === 0 && ch.length >= 4)) score += 3;
-          else if (ch.indexOf(' ') !== -1 && ch.split(' ').indexOf(tok) !== -1) score += 3;
+          else if (tok.length >= 4 && (ch.indexOf(tok) === 0 || (tok.indexOf(ch) === 0 && ch.length >= 4))) score += 3;
         });
       });
       // Fallback para consulta curta de 1 palavra direta
       if (!tokens.length && q.length >= 3) {
         chavesNorm.forEach(function (ch) {
-          if (ch === q || ch.indexOf(q) === 0) score += 4;
+          if (ch === q || ch.indexOf(q) === 0) score += 5;
         });
       }
-      if (score >= 4) {
+      if (score >= 5) {
         resultados.push({ item: item, score: score });
       }
     });
@@ -636,8 +759,9 @@
     '</div>';
   }
 
-  function vincularAcoesAjuda(container, aoExecutar) {
+  function vincularAcoesAjuda(container, aoExecutar, base) {
     if (!container) return;
+    var baseUrl = base || normalizarBase((document.body && document.body.getAttribute('data-base')) || './');
     container.querySelectorAll('[data-ajuda-acao]').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
         ev.preventDefault();
@@ -654,17 +778,17 @@
             window.CMAT_DESAFIO.abrirModalCadernoErros();
           } else {
             var scCad = document.createElement('script');
-            scCad.src = base + 'assets/js/cmat-desafio-engine.js';
+            scCad.src = baseUrl + 'assets/js/cmat-desafio-engine.js';
             scCad.async = false;
             scCad.onload = function () {
               if (window.CMAT_DESAFIO && typeof window.CMAT_DESAFIO.abrirModalCadernoErros === 'function') {
                 window.CMAT_DESAFIO.abrirModalCadernoErros();
               } else {
-                window.location.href = base + 'rota-recomendada.html?serie=' + getSerieAtual();
+                window.location.href = baseUrl + 'rota-recomendada.html?serie=' + getSerieAtual();
               }
             };
             scCad.onerror = function () {
-              window.location.href = base + 'rota-recomendada.html?serie=' + getSerieAtual();
+              window.location.href = baseUrl + 'rota-recomendada.html?serie=' + getSerieAtual();
             };
             document.body.appendChild(scCad);
           }
@@ -752,10 +876,11 @@
         drop.innerHTML = '';
         return;
       }
+      var tokens = tokenizarAjuda(q);
       var respostas = buscarRespostasAjuda(qRaw);
-      var itens = coletarItens().filter(function (it) { return it.busca.indexOf(q) !== -1; });
+      var itens = coletarItens().filter(function (it) { return bateuBuscaTexto(it.busca, q, tokens); });
       if (!itens.length && !respostas.length) {
-        drop.innerHTML = '<div class="cmat-busca-vazio">Nenhum resultado para “' + qRaw.replace(/[<>&"]/g, '') + '”. Tente termos como <em>instalar</em>, <em>chave</em>, <em>tarefa</em> ou o nome do capítulo.</div>';
+        drop.innerHTML = '<div class="cmat-busca-vazio">Nenhum resultado para “' + qRaw.replace(/[<>&"]/g, '') + '”. Tente termos como <em>instalar</em>, <em>chave</em>, <em>arena</em>, <em>plano de estudos</em>, <em>tarefa</em> ou <em>mapa mental</em> — ou avise em <strong>Colaboradores</strong> no ☰ Índice.</div>';
         drop.style.display = 'block';
         input.setAttribute('aria-expanded', 'true');
         return;
@@ -782,7 +907,7 @@
         html += '<div class="cmat-busca-mais">+ ' + (itens.length - maxExib) + ' resultado(s) — refine a busca ou use o ☰ Índice.</div>';
       }
       drop.innerHTML = html;
-      vincularAcoesAjuda(drop, fecharDrop);
+      vincularAcoesAjuda(drop, fecharDrop, base);
       drop.style.display = 'block';
       input.setAttribute('aria-expanded', 'true');
     }
@@ -1022,9 +1147,10 @@
     ico.className = 'gaveta-topo-ico';
     ico.setAttribute('aria-hidden', 'true');
     ico.innerHTML =
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M3 10.5L12 3l9 7.5"></path>' +
-        '<path d="M5 9.8V20a1 1 0 0 0 1 1h4.5v-5.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V21H18a1 1 0 0 0 1-1V9.8"></path>' +
+      '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle>' +
+        '<path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path>' +
+        '<path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path>' +
       '</svg>';
 
     var textos = document.createElement('span');
@@ -1092,6 +1218,7 @@
     var ICO_SLIDES = icoNav('<rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line>');
     var ICO_LAYERS = icoNav('<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline>');
     var ICO_BOOK = icoNav('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>');
+    var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
 
     // Atalho fixo "Conheça a CMAT" (substitui o link redundante de Início já presente na barra superior)
@@ -1115,6 +1242,7 @@
     // Itens da Central do Professor no menu lateral (ordem fácil de reorganizar aqui)
     var ITENS_CENTRAL_PROF = [
       { id: 'turma', ico: ICO_CHART, label: 'Painel & Semáforo da Turma', href: base + 'painel-professor.html?serie=' + serie + '&aba=turma' },
+      { id: 'diagnosticas', ico: ICO_PLANO, label: 'Avaliações Diagnósticas', href: base + 'avaliacoes-diagnosticas.html?serie=' + serie },
       { id: 'busca', ico: ICO_SEARCH, label: 'Buscar Aluno / Passaporte', href: base + 'painel-professor.html?serie=' + serie + '&aba=busca' },
       { id: 'passaportes', ico: ICO_CARD, label: 'Passaportes & Impressão', href: base + 'painel-professor.html?serie=' + serie + '&aba=passaportes' },
       { id: 'ordem', ico: ICO_ORDER, label: 'Reorganizar ordem dos livros', acao: 'ordem' },
@@ -1160,18 +1288,25 @@
         '<span class="nav-item-sub">Revisões, Caderno de Erros e FAQ</span>' +
       '</a>';
 
+    var linkJogarAoVivo =
+      '<a class="nav-item' + (paginaAtual === 'arena.html' ? ' ativo' : '') + '" href="' + base + 'arena.html">' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_PLAY_LIVE + '<span>Jogar ao Vivo</span></span>' +
+        '<span class="nav-item-sub">PIN liberado pelo professor</span>' +
+      '</a>';
+
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_CONHECA + '<span>Conheça a CMAT</span></span>' +
       '</button>' +
       linkRotaRecomendada +
-      blocoCentralProfHtml +
       linkVilaBrisa +
+      linkJogarAoVivo +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_USERS + '<span>Colaboradores</span></span>' +
         '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
       '</button>' +
+      blocoCentralProfHtml +
       '<div class="gaveta-separador"></div>' +
       '</div>';
 
@@ -1500,7 +1635,7 @@
         '<label for="gaveta-busca" class="sr-only">Buscar módulo, tema ou dúvida</label>' +
         '<input id="gaveta-busca" type="search" class="gaveta-busca-input" placeholder="Buscar módulo, tema ou dúvida..." autocomplete="off" />' +
         '<div id="gaveta-ajuda-box" class="gaveta-ajuda-box" style="display:none;"></div>' +
-        '<div id="gaveta-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo encontrado para essa busca.</div>';
+        '<div id="gaveta-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado. Tente <em>instalar</em>, <em>chave</em>, <em>arena</em>, <em>plano</em> ou o nome do capítulo.</div>';
       container.parentNode.insertBefore(wrapBusca, container);
 
       var inputBusca = byId('gaveta-busca');
@@ -1508,12 +1643,13 @@
         inputBusca.addEventListener('input', function () {
           var qRaw = inputBusca.value.trim();
           var q = normalizarBusca(qRaw);
+          var tokensGav = tokenizarAjuda(q);
           var respostasGav = buscarRespostasAjuda(qRaw);
           var ajudaBox = byId('gaveta-ajuda-box');
           if (ajudaBox) {
             if (respostasGav.length) {
               ajudaBox.innerHTML = renderizarCardsAjudaHtml(respostasGav, base, true);
-              vincularAcoesAjuda(ajudaBox, fecharGaveta);
+              vincularAcoesAjuda(ajudaBox, fecharGaveta, base);
               ajudaBox.style.display = 'flex';
             } else {
               ajudaBox.innerHTML = '';
@@ -1533,7 +1669,7 @@
               return;
             }
             var sumTxt = normalizarBusca((det.querySelector('summary') || {}).textContent || '');
-            var bateuLivro = sumTxt.indexOf(q) !== -1;
+            var bateuLivro = bateuBuscaTexto(sumTxt, q, tokensGav);
             var corpoGrupo = det.querySelector('.gaveta-grupo-corpo');
             var bateuGrupo = false;
 
@@ -1553,12 +1689,12 @@
                 if (el.classList.contains('gaveta-cap-titulo')) {
                   fecharCapAnterior();
                   capAtualEl = el;
-                  capAtualBateu = normalizarBusca(el.textContent || '').indexOf(q) !== -1;
+                  capAtualBateu = bateuBuscaTexto(normalizarBusca(el.textContent || ''), q, tokensGav);
                   capTeveItem = false;
                   el.style.display = 'none';
                 } else if (el.classList.contains('nav-item')) {
-                  var txt = normalizarBusca(el.textContent || '');
-                  var bateu = bateuLivro || capAtualBateu || txt.indexOf(q) !== -1;
+                  var txt = normalizarBusca((el.textContent || '') + ' ' + sumTxt + ' ' + (capAtualEl ? (capAtualEl.textContent || '') : ''));
+                  var bateu = bateuLivro || capAtualBateu || bateuBuscaTexto(txt, q, tokensGav);
                   el.style.display = bateu ? '' : 'none';
                   if (bateu) {
                     capTeveItem = true;
@@ -2094,7 +2230,25 @@
     }
   }
 
-  // Wordmark oficial CMAT — 1B Editorial Suíço (Arco + Seta), cor dinâmica por série
+  // Favicon SVG dinâmico na cor da série (compasso 60° F1)
+  function aplicarFaviconSerie() {
+    var serie = getSerieAtual();
+    var base = normalizarBase((document.body && document.body.getAttribute('data-base')) || './');
+    var arq = (serie === '7ano' || serie === '8ano' || serie === '6ano')
+      ? ('favicon-' + serie + '.svg?v=3')
+      : 'favicon.svg?v=3';
+    var cor = serie === '7ano' ? '#7c3aed' : (serie === '8ano' ? '#059669' : (serie === '6ano' ? '#d97706' : '#2563eb'));
+    var linkSvg = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+    if (linkSvg) {
+      linkSvg.setAttribute('href', base + arq);
+    }
+    var metaCor = document.querySelector('meta[name="theme-color"]');
+    if (metaCor) {
+      metaCor.setAttribute('content', cor);
+    }
+  }
+
+  // Wordmark oficial CMAT — B1 (Compasso + Pivô no A, T sólido escuro), cor dinâmica por série
   function aplicarWordmarkCMAT() {
     var links = document.querySelectorAll('.brand-link');
     if (!links || !links.length) return;
@@ -2102,14 +2256,14 @@
       '<svg class="cmat-wordmark-svg" viewBox="13 7 208 43" fill="none" role="img" aria-label="CMAT">' +
         '<path d="M46 16 A16 16 0 1 0 46 40" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
         '<path d="M68 44 V13 L86 32 L104 13 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M122 44 L140 12.5 L158 44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<line x1="129.5" y1="33" x2="150.5" y2="33" stroke="var(--serie-cor, #2563eb)" stroke-width="3.7" stroke-linecap="round"/>' +
-        '<path d="M174 13.5 H214" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
-        '<path d="M194 21.5 V44" stroke="var(--serie-cor, #2563eb)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<circle cx="140" cy="13.2" r="3.9" fill="var(--serie-cor, #2563eb)"/>' +
+        '<path d="M135.2 20.9 L122 44 M144.8 20.9 L158 44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<path d="M129.2 33.4 A17.5 17.5 0 0 0 150.8 33.4" stroke="var(--serie-cor, #2563eb)" stroke-width="4.0" stroke-linecap="round"/>' +
+        '<path d="M174 13.5 H214 M194 13.5 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
       '</svg>';
     links.forEach(function (a) {
-      if (a.getAttribute('data-wordmark') === '1b') return;
-      a.setAttribute('data-wordmark', '1b');
+      if (a.getAttribute('data-wordmark') === 'b1') return;
+      a.setAttribute('data-wordmark', 'b1');
       a.innerHTML = svg;
     });
   }
@@ -2811,6 +2965,7 @@
     ativarLinkTopoGaveta();
     carregarEstruturaMenu();
     aplicarWordmarkCMAT();
+    aplicarFaviconSerie();
     iniciarControleOrdemLivros();
     iniciarControleTrocaSerie();
     sincronizarOrdemRemota();
@@ -2858,16 +3013,19 @@
               '<div class="modal-busca-dicas-tit">Dicas rápidas de busca</div>' +
               '<div class="modal-busca-chips">' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="revisão">Revisão</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="arena cmat">Arena CMAT</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="mapa mental">Mapa mental</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="plano de estudos">Plano de Estudos</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="passaporte">Passaporte</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="tarefa">Tarefa / Forms</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="caderno de erros">Caderno de Erros</button>' +
                 '<button type="button" class="modal-busca-chip" data-busca-dica="livro bloqueado">Livro bloqueado</button>' +
+                '<button type="button" class="modal-busca-chip" data-busca-dica="instalar">Instalar / Offline</button>' +
               '</div>' +
             '</div>' +
             '<div id="modal-busca-ajuda" class="gaveta-ajuda-box" style="display:none;"></div>' +
             '<div id="modal-busca-resultados" class="modal-busca-resultados"></div>' +
-            '<div id="modal-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado para essa busca.</div>' +
+            '<div id="modal-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado. Tente <em>instalar</em>, <em>chave</em>, <em>arena</em>, <em>plano de estudos</em>, <em>tarefa</em> ou <em>mapa mental</em> — ou reporte em <strong>Colaboradores</strong> no ☰ Índice.</div>' +
           '</div>' +
           '<div class="modal-busca-rodape">Pressione <strong>Esc</strong> ou clique fora para fechar</div>' +
         '</div>';
@@ -2884,7 +3042,8 @@
       function renderizarResultadosBusca() {
         var qRaw = (inp.value || '').trim();
         var q = normalizarBusca(qRaw);
-        var base = (document.body && document.body.getAttribute('data-base')) || './';
+        var tokens = tokenizarAjuda(q);
+        var base = normalizarBase((document.body && document.body.getAttribute('data-base')) || './');
         var dicasEl = byId('modal-busca-dicas');
         var ajudaEl = byId('modal-busca-ajuda');
         var resEl = byId('modal-busca-resultados');
@@ -2904,7 +3063,7 @@
         if (ajudaEl) {
           if (respostas.length) {
             ajudaEl.innerHTML = renderizarCardsAjudaHtml(respostas, base, true);
-            vincularAcoesAjuda(ajudaEl, fecharModalBusca);
+            vincularAcoesAjuda(ajudaEl, fecharModalBusca, base);
             ajudaEl.style.display = 'flex';
           } else {
             ajudaEl.innerHTML = '';
@@ -2920,7 +3079,7 @@
           grupos.forEach(function (det) {
             var sumEl = det.querySelector('summary');
             var livroNome = sumEl ? (sumEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
-            var bateuLivro = normalizarBusca(livroNome).indexOf(q) !== -1;
+            var bateuLivro = bateuBuscaTexto(normalizarBusca(livroNome), q, tokens);
             var capAtual = '';
             var corpo = det.querySelector('.gaveta-grupo-corpo');
             if (!corpo) return;
@@ -2929,7 +3088,7 @@
                 capAtual = (el.textContent || '').replace(/\s+/g, ' ').trim();
               } else if (el.classList.contains('nav-item') && el.tagName === 'A') {
                 var txt = normalizarBusca((el.textContent || '') + ' ' + livroNome + ' ' + capAtual);
-                if (bateuLivro || txt.indexOf(q) !== -1) {
+                if (bateuLivro || bateuBuscaTexto(txt, q, tokens)) {
                   var topEl = el.querySelector('.nav-item-top');
                   var subEl = el.querySelector('.nav-item-sub');
                   achados.push({

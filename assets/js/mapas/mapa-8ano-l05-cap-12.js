@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 73–75",
       "tituloHtml": "Fatoração e Fatoração por agrupamento",
       "tituloTexto": "Fatoração e Fatoração por agrupamento",
-      "resumoCurto": "Fatoração • Fatoração por agrupamento",
+      "resumoCurto": "Coloca o fator comum em evidência ou agrupa em pares até revelar um fator repetido.",
       "descricaoHtml": "<strong>Fatorar</strong> é reescrever uma soma ou diferença como um <strong>produto de fatores</strong>. Quando todos os termos compartilham um fator, colocamo-lo em evidência:",
       "formulaHtml": "<span>ab + ac = a · (b + c)</span>",
       "exemploHtml": "",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 75"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Coloca o fator comum em evidência ou agrupa em pares até revelar um fator repetido."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 76",
       "tituloHtml": "Diferença entre dois quadrados",
       "tituloTexto": "Diferença entre dois quadrados",
-      "resumoCurto": "Diferença entre dois quadrados",
+      "resumoCurto": "Reescreve a diferença de quadrados como produto: a2 − b2 = (a + b)(a − b).",
       "descricaoHtml": "Todo binômio formado pela <strong>subtração de dois quadrados perfeitos</strong> fatora-se no produto da soma pela diferença das raízes quadradas:",
       "formulaHtml": "<span>a<sup>2</sup> − b<sup>2</sup> = (a + b)(a − b)</span>",
       "exemploHtml": "",
@@ -140,7 +141,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 76"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Reescreve a diferença de quadrados como produto: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">b</span><sup>2</sup> = (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>)</span>."
     },
     {
       "id": "ramo-3",
@@ -149,7 +151,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 77–78",
       "tituloHtml": "Trinômio quadrado perfeito",
       "tituloTexto": "Trinômio quadrado perfeito",
-      "resumoCurto": "Trinômio quadrado perfeito",
+      "resumoCurto": "Confere se o termo central vale ± 2ab para fatorar como (a ± b)2.",
       "descricaoHtml": "Um trinômio ordenado é <strong>Quadrado Perfeito (TQP)</strong> quando:",
       "formulaHtml": "<span>a<sup>2</sup> ± 2ab + b<sup>2</sup> = (a ± b)<sup>2</sup></span>",
       "exemploHtml": "",
@@ -187,7 +189,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 77 e 78"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Confere se o termo central vale <span class=\"m-inline\">± 2<span class=\"m-var\">a</span><span class=\"m-var\">b</span></span> para fatorar como <span class=\"m-inline\">(<span class=\"m-var\">a</span> ± <span class=\"m-var\">b</span>)<sup>2</sup></span>."
     },
     {
       "id": "ramo-4",
@@ -196,7 +199,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 79",
       "tituloHtml": "Trinômio do segundo grau",
       "tituloTexto": "Trinômio do segundo grau",
-      "resumoCurto": "Trinômio do segundo grau",
+      "resumoCurto": "Acha p e q com soma b e produto c: x2 + bx + c = (x + p)(x + q).",
       "descricaoHtml": "Para fatorar <span class=\"m-var\">x² + Sx + P</span>, procuramos dois números <span class=\"m-var\">a</span> e <span class=\"m-var\">b</span> que somem <strong>S</strong> e multipliquem <strong>P</strong>:",
       "formulaHtml": "<span>x<sup>2</sup> + (a + b)x + a · b = (x + a)(x + b)</span>",
       "exemploHtml": "",
@@ -234,7 +237,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 79"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Acha <span class=\"m-inline\"><span class=\"m-var\">p</span></span> e <span class=\"m-inline\"><span class=\"m-var\">q</span></span> com soma <span class=\"m-inline\"><span class=\"m-var\">b</span></span> e produto <span class=\"m-inline\"><span class=\"m-var\">c</span></span>: <span class=\"m-inline\"><span class=\"m-var\">x</span><sup>2</sup> + <span class=\"m-var\">b</span><span class=\"m-var\">x</span> + <span class=\"m-var\">c</span> = (<span class=\"m-var\">x</span> + <span class=\"m-var\">p</span>)(<span class=\"m-var\">x</span> + <span class=\"m-var\">q</span>)</span>."
     },
     {
       "id": "ramo-5",
@@ -243,7 +247,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 80–81",
       "tituloHtml": "Fatoração e equações",
       "tituloTexto": "Fatoração e equações",
-      "resumoCurto": "Fatoração e equações",
+      "resumoCurto": "Usa a lei do produto nulo: A· B = 0 ⇔ A = 0 ou B = 0.",
       "descricaoHtml": "Um produto de dois números reais só é zero quando <strong>pelo menos um dos fatores é zero</strong>:",
       "formulaHtml": "<span>A · B = 0 ⇔ A = 0 ou B = 0</span>",
       "exemploHtml": "",
@@ -281,7 +285,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 80 e 81"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Usa a lei do produto nulo: <span class=\"m-inline\"><span class=\"m-var\">A</span>· <span class=\"m-var\">B</span> = 0 ⇔ <span class=\"m-var\">A</span> = 0</span> ou <span class=\"m-inline\"><span class=\"m-var\">B</span> = 0</span>."
     },
     {
       "id": "ramo-6",
@@ -290,7 +295,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 82–83",
       "tituloHtml": "Fatoração combinada",
       "tituloTexto": "Fatoração combinada",
-      "resumoCurto": "Fatoração combinada",
+      "resumoCurto": "Combina fator comum com diferença de quadrados ou trinômio até a forma irredutível.",
       "descricaoHtml": "Na fatoração combinada, retirar o <strong>fator comum</strong> primeiro revela um produto notável escondido:",
       "formulaHtml": "<span>2x<sup>2</sup> − 18 = 2(x<sup>2</sup> − 9) = 2(x + 3)(x − 3)</span>",
       "exemploHtml": "",
@@ -328,7 +333,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 82 e 83"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Combina fator comum com diferença de quadrados ou trinômio até a forma irredutível."
     }
   ]
 };

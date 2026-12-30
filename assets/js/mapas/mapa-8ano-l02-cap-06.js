@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 23–26",
       "tituloHtml": "Polinômios e Adição de polinômios",
       "tituloTexto": "Polinômios e Adição de polinômios",
-      "resumoCurto": "Polinômios • Adição de polinômios",
+      "resumoCurto": "Soma apenas os coeficientes dos termos semelhantes (idêntica parte literal e expoentes).",
       "descricaoHtml": "Todo monômio tem <strong>coeficiente numérico</strong> e <strong>parte literal</strong>. Dois monômios são semelhantes quando têm exatamente a mesma parte literal:",
       "formulaHtml": "<span><strong>−7x<sup>2</sup>y<sup>3</sup></strong> → coef.: −7 • parte literal: x<sup>2</sup>y<sup>3</sup> • grau: 2 + 3 = <strong>5</strong></span>",
       "exemploHtml": "",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 25 e 26"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Soma apenas os coeficientes dos termos semelhantes (idêntica parte literal e expoentes)."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 27–28",
       "tituloHtml": "Subtração de polinômios",
       "tituloTexto": "Subtração de polinômios",
-      "resumoCurto": "Subtração de polinômios",
+      "resumoCurto": "Inverte o sinal de todo o segundo polinômio e, depois, reduz os termos semelhantes.",
       "descricaoHtml": "O sinal negativo antes dos parênteses troca o sinal de <strong>todos</strong> os termos do segundo polinômio:",
       "formulaHtml": "<span>P(x) − Q(x) = P(x) + [−Q(x)]</span>",
       "exemploHtml": "",
@@ -140,7 +141,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 27 e 28"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Inverte o sinal de todo o segundo polinômio e, depois, reduz os termos semelhantes."
     },
     {
       "id": "ramo-3",
@@ -149,7 +151,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 29–30",
       "tituloHtml": "Multiplicação de monômio por polinômio",
       "tituloTexto": "Multiplicação de monômio por polinômio",
-      "resumoCurto": "Multiplicação de monômio por polinômio",
+      "resumoCurto": "Distribui o monômio a cada termo do polinômio somando os expoentes de mesma base.",
       "descricaoHtml": "Multiplicamos o monômio por cada termo do polinômio: multiplicam-se os coeficientes (com regra de sinais) e <strong>somam-se os expoentes</strong> das letras iguais:",
       "formulaHtml": "<span>3x · (2x + 5) = 6x<sup>2</sup> + 15x • x<sup>m</sup> · x<sup>n</sup> = x<sup>m+n</sup></span>",
       "exemploHtml": "",
@@ -187,7 +189,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 29 e 30"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Distribui o monômio a cada termo do polinômio somando os expoentes de mesma base."
     },
     {
       "id": "ramo-4",
@@ -196,7 +199,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 31–32",
       "tituloHtml": "Multiplicação de polinômio por polinômio",
       "tituloTexto": "Multiplicação de polinômio por polinômio",
-      "resumoCurto": "Multiplicação de polinômio por polinômio",
+      "resumoCurto": "Multiplica cada termo do primeiro por todos do segundo e agrupa os termos semelhantes.",
       "descricaoHtml": "Multiplicamos <strong>cada termo</strong> do primeiro polinômio por <strong>cada termo</strong> do segundo e, ao final, reduzimos os termos semelhantes:",
       "formulaHtml": "<span>(a + b)(c + d) = ac + ad + bc + bd</span>",
       "exemploHtml": "",
@@ -234,7 +237,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 31 e 32"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplica cada termo do primeiro por todos do segundo e agrupa os termos semelhantes."
     },
     {
       "id": "ramo-5",
@@ -243,7 +247,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 33–34",
       "tituloHtml": "Divisão de polinômio por monômio",
       "tituloTexto": "Divisão de polinômio por monômio",
-      "resumoCurto": "Divisão de monômio por monômio; Divisão de polinômio por monômio",
+      "resumoCurto": "Divide cada termo pelo monômio subtraindo os expoentes das bases iguais.",
       "descricaoHtml": "Para dividir dois monômios (com divisor diferente de zero), dividimos os coeficientes e <strong>subtraímos os expoentes</strong> das letras iguais:",
       "formulaHtml": "<span>(12x<sup>5</sup>) ÷ (3x<sup>2</sup>) = <strong>4x<sup>3</sup></strong> • x<sup>m</sup> ÷ x<sup>n</sup> = x<sup>m−n</sup></span>",
       "exemploHtml": "",
@@ -281,7 +285,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 33 e 34"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Divide cada termo pelo monômio subtraindo os expoentes das bases iguais."
     },
     {
       "id": "ramo-6",
@@ -290,7 +295,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 35–36",
       "tituloHtml": "Divisão de polinômio por polinômio",
       "tituloTexto": "Divisão de polinômio por polinômio",
-      "resumoCurto": "Divisão de polinômio por polinômio",
+      "resumoCurto": "Aplica o método da chave até o resto ter grau menor que o polinômio divisor.",
       "descricaoHtml": "Assim como na divisão de inteiros, os quatro elementos da divisão polinomial obedecem à identidade:",
       "formulaHtml": "<span>D(x) = d(x) · Q(x) + R(x)</span>",
       "exemploHtml": "",
@@ -328,7 +333,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 35 e 36"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Aplica o método da chave até o resto ter grau menor que o polinômio divisor."
     }
   ]
 };

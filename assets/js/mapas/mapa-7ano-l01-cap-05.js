@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 21–22",
       "tituloHtml": "Mínimo Múltiplo Comum (MMC)",
       "tituloTexto": "Mínimo Múltiplo Comum (MMC)",
-      "resumoCurto": "Cálculo por decomposição simultânea e ciclos periódicos",
+      "resumoCurto": "Menor múltiplo comum positivo (sem o 0): multiplique todos os fatores da fatoração simultânea.",
       "descricaoHtml": "O MMC de dois ou mais números naturais não nulos é o menor número positivo que é múltiplo de todos eles ao mesmo tempo:",
       "formulaHtml": "<span>MMC(12, 18) = 36</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 21 e 22"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Menor múltiplo comum positivo (sem o <span class=\"m-inline\">0</span>): multiplique todos os fatores da fatoração simultânea."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 23–24",
       "tituloHtml": "Máximo Divisor Comum (MDC)",
       "tituloTexto": "Máximo Divisor Comum (MDC)",
-      "resumoCurto": "Divisores comuns, decomposição em primos e divisões sucessivas",
+      "resumoCurto": "Maior divisor comum: multiplique apenas os primos que dividem todos os números juntos.",
       "descricaoHtml": "O MDC de dois ou mais números naturais é o maior número que divide exatamente todos eles ao mesmo tempo:",
       "formulaHtml": "<span>MDC(24, 36) = 12</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 23 e 24"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Maior divisor comum: multiplique apenas os primos que dividem todos os números juntos."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 25",
       "tituloHtml": "Situações-problema com MMC e MDC",
       "tituloTexto": "Situações-problema com MMC e MDC",
-      "resumoCurto": "Identificação de encontros periódicos e partilhas em grupos iguais",
+      "resumoCurto": "Encontros periódicos pedem MMC; dividir em partes iguais máximas pede MDC.",
       "descricaoHtml": "Palavras-chave: <em>'juntos novamente'</em>, <em>'de tanto em tanto tempo'</em>, <em>'menor quantidade que pode ser agrupada sem sobra'</em>:",
       "formulaHtml": "<span>Ciclos de 12 min e 18 min ⇒ MMC = 36 min</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 25"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Encontros periódicos pedem MMC; dividir em partes iguais máximas pede MDC."
     }
   ]
 };

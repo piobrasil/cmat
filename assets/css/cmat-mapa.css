@@ -292,10 +292,10 @@ body[data-serie="6ano"] {
   color: #ffffff;
   border: 2.5px solid #1e40af;
   border-radius: 18px;
-  padding: 0.9rem 0.95rem;
+  padding: 0.9rem 0.9rem;
   box-shadow: 0 10px 26px rgba(29, 78, 216, 0.24);
   text-align: center;
-  width: 192px;
+  width: 186px;
 }
 
 .mapa-no-central:hover {
@@ -338,12 +338,14 @@ body[data-serie="6ano"] {
 .mapa-no-ramo {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
   background: var(--bg-card);
   border: 2px solid var(--cor-ramo, #2563eb);
   border-radius: 13px;
-  padding: 0.6rem 0.8rem;
-  width: 212px;
+  padding: 0.62rem 0.84rem;
+  width: fit-content;
+  min-width: 224px;
+  max-width: 340px;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
 }
 
@@ -402,9 +404,70 @@ body[data-serie="6ano"] {
 }
 
 .mapa-ramo-resumo {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--text-sec);
-  line-height: 1.36;
+  line-height: 1.48;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.mapa-ramo-resumo .m-inline {
+  font-family: var(--font-math);
+  color: var(--text-main);
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.mapa-ramo-resumo .m-var,
+.mapa-det-box .m-var {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.mapa-ramo-resumo .m-fn,
+.mapa-ramo-resumo .m-text,
+.mapa-ramo-resumo .m-bb {
+  font-style: normal;
+  font-family: var(--font-math);
+}
+
+.mapa-ramo-resumo .frac {
+  font-size: 0.88em;
+  line-height: 1.05;
+  margin: 0 0.14em;
+  vertical-align: middle;
+}
+
+.m-sqrt {
+  display: inline-flex;
+  align-items: flex-start;
+  vertical-align: middle;
+  line-height: 1.05;
+  margin: 0 0.08em;
+  font-family: var(--font-math);
+}
+
+.m-sqrt-idx {
+  font-size: 0.62em;
+  line-height: 1;
+  margin-right: -0.15em;
+  margin-top: -0.15em;
+  font-weight: 700;
+}
+
+.m-sqrt-sinal {
+  font-size: 1.08em;
+  line-height: 1;
+  margin-right: 0.04em;
+}
+
+.m-sqrt-corpo {
+  border-top: 1.2px solid currentColor;
+  padding: 0.06em 0.14em 0;
+  line-height: 1.08;
 }
 
 .mapa-no-sub {
@@ -415,8 +478,8 @@ body[data-serie="6ano"] {
   border: 1.5px solid var(--cor-borda, #cbd5e1);
   border-left: 4px solid var(--cor-ramo, #2563eb);
   border-radius: 10px;
-  padding: 0.44rem 0.6rem;
-  width: 178px;
+  padding: 0.44rem 0.58rem;
+  width: 172px;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
 }
 

@@ -79,7 +79,8 @@ const CHAVES_BACKUP_EXTRAS = [
   'cmat_caderno_erros_7ano_v1',
   'cmat_caderno_erros_8ano_v1',
   'cmat_caderno_erros_9ano_v1',
-  'cmat_arena_historico_v1'
+  'cmat_arena_historico_v1',
+  'cmat_diagnosticos_v1'
 ];
 
 function responderJson(obj) {
@@ -1079,6 +1080,9 @@ function doGet(e) {
   const acao = String(param.acao || '').trim();
   const props = PropertiesService.getScriptProperties();
 
+  if (acao.indexOf('diag_') === 0 || tipo.indexOf('diag_') === 0) {
+    return tratarDiagnosticoCMAT(acao || tipo, param);
+  }
   if (acao.indexOf('arena_') === 0 || tipo.indexOf('arena_') === 0) {
     return tratarArenaCMAT(acao || tipo, param);
   }
@@ -1249,6 +1253,9 @@ function doPost(e) {
   try {
     const corpo = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
     const acaoArena = String(corpo.acao || corpo.tipo || '').trim();
+    if (acaoArena.indexOf('diag_') === 0) {
+      return tratarDiagnosticoCMAT(acaoArena, corpo);
+    }
     if (acaoArena.indexOf('arena_') === 0) {
       return tratarArenaCMAT(acaoArena, corpo);
     }
@@ -1558,7 +1565,9 @@ function tratarArenaCMAT(acao, params) {
       return responderJson({ ok: false, erro: 'Nenhuma questão recebida para a Arena CMAT.' });
     }
 
-    const modo = params.modo === 'abertura' ? 'abertura' : 'fechamento';
+    const modo = params.modo === 'diagnostico'
+      ? 'diagnostico'
+      : (params.modo === 'abertura' ? 'abertura' : 'fechamento');
     const svgs = {};
     const limpas = qs.slice(0, 30).map((item, idx) => {
       const nivRaw = String(item.nivel || 'facil').toLowerCase();
@@ -1567,8 +1576,9 @@ function tratarArenaCMAT(acao, params) {
       const tempo = (isFinite(tempoP) && tempoP >= 10) ? Math.min(300, tempoP) : TEMPO_ARENA_POR_NIVEL[nivel];
       const temSvg = typeof item.svg === 'string' && item.svg.trim().length > 0 && item.svg.length <= 12000;
       if (temSvg) svgs[String(idx)] = item.svg;
-      return {
+      const baseQ = {
         id: String(item.id || ('q' + idx)).slice(0, 48),
+        ordem: parseInt(item.ordem, 10) || (idx + 1),
         nivel: nivel,
         tipo: String(item.tipo || 'conceitual').slice(0, 20),
         origemLabel: String(item.origemLabel || '').slice(0, 60),
@@ -1579,6 +1589,14 @@ function tratarArenaCMAT(acao, params) {
         correta: Math.max(0, Math.min(3, parseInt(item.correta, 10) || 0)),
         res: String(item.res || '').slice(0, 450)
       };
+      if (modo === 'diagnostico') {
+        baseQ.anoOrigem = String(item.anoOrigem || '').slice(0, 12);
+        baseQ.eixo = String(item.eixo || '').slice(0, 40);
+        baseQ.habilidade = String(item.habilidade || '').slice(0, 60);
+        baseQ.dimensao = String(item.dimensao || '').slice(0, 24);
+        baseQ.distratores = (Array.isArray(item.distratores) ? item.distratores : []).slice(0, 4).map(d => String(d || '').slice(0, 180));
+      }
+      return baseQ;
     });
 
     const pin = gerarPinArena_(cache);
@@ -1589,6 +1607,9 @@ function tratarArenaCMAT(acao, params) {
       modulo: String(params.modulo || '').slice(0, 48),
       titulo: String(params.titulo || 'Arena CMAT').slice(0, 120),
       modo: modo,
+      turma: String(params.turma || '').slice(0, 20),
+      serie: String(params.serie || '').slice(0, 12),
+      bloco: parseInt(params.bloco, 10) || 0,
       tempoLim: limpas[0].tempo,
       leituraMs: LEITURA_ARENA_MS,
       fase: 'lobby', // lobby | pergunta | revelado | ranking | fim
@@ -1661,6 +1682,7 @@ function tratarArenaCMAT(acao, params) {
       servidorMs: agora
     };
 
+    const ehDiag = (s.modo === 'diagnostico');
     if (qAtual) {
       let svgAtual = '';
       if (qAtual.temSvg) {
@@ -1677,7 +1699,7 @@ function tratarArenaCMAT(acao, params) {
         svg: svgAtual,
         alts: qAtual.alts
       };
-      if (ehHost || s.fase === 'revelado' || s.fase === 'ranking' || s.fase === 'fim') {
+      if (ehHost || (!ehDiag && (s.fase === 'revelado' || s.fase === 'ranking' || s.fase === 'fim'))) {
         saida.pergunta.correta = qAtual.correta;
         saida.pergunta.res = qAtual.res;
         saida.dist = dist;
@@ -1694,10 +1716,22 @@ function tratarArenaCMAT(acao, params) {
         saida.estatisticas = s.questoes.map((q, qi) => {
           const rq = (s.respostas && s.respostas[String(qi)]) || {};
           let tot = 0, ac = 0;
-          Object.keys(rq).forEach(tk => { tot++; if (rq[tk].ok) ac++; });
+          const distQ = [0, 0, 0, 0];
+          Object.keys(rq).forEach(tk => {
+            tot++;
+            if (rq[tk].ok) ac++;
+            if (rq[tk].idx >= 0 && rq[tk].idx < 4) distQ[rq[tk].idx]++;
+          });
           return {
             id: q.id,
+            ordem: q.ordem || (qi + 1),
             origemLabel: q.origemLabel,
+            anoOrigem: q.anoOrigem || '',
+            eixo: q.eixo || '',
+            habilidade: q.habilidade || '',
+            dimensao: q.dimensao || '',
+            distratores: q.distratores || [],
+            dist: distQ,
             q: q.q,
             correta: q.correta,
             res: q.res,
@@ -1707,6 +1741,38 @@ function tratarArenaCMAT(acao, params) {
             pctErros: tot > 0 ? (100 - Math.round((ac / tot) * 100)) : 0
           };
         });
+        if (ehDiag) {
+          const matriz = [];
+          s.questoes.forEach((q, qi) => {
+            const rq = (s.respostas && s.respostas[String(qi)]) || {};
+            Object.keys(rq).forEach(cidK => {
+              const r = rq[cidK];
+              const jogM = s.jogadores[cidK] || {};
+              const distTxt = (!r.ok && Array.isArray(q.distratores)) ? String(q.distratores[r.idx] || '') : '';
+              matriz.push({
+                chaveHash: cidK,
+                chaveAluno: jogM.chave || '',
+                nome: jogM.nome || '',
+                turma: s.turma || jogM.turma || '',
+                qId: q.id,
+                ordem: q.ordem || (qi + 1),
+                anoOrigem: q.anoOrigem || '',
+                eixo: q.eixo || '',
+                habilidade: q.habilidade || '',
+                dimensao: q.dimensao || '',
+                altIdx: r.idx,
+                corretaIdx: q.correta,
+                ok: !!r.ok,
+                ms: r.ms || 0,
+                distrator: distTxt
+              });
+            });
+          });
+          saida.matrizRespostas = matriz;
+          saida.turma = s.turma || '';
+          saida.serie = s.serie || '';
+          saida.bloco = s.bloco || 0;
+        }
       }
     } else {
       if (cidReq && s.jogadores && s.jogadores[cidReq]) {
@@ -1716,23 +1782,34 @@ function tratarArenaCMAT(acao, params) {
         }
         const me = s.jogadores[cidReq];
         const minhaR = respQ[cidReq] || null;
-        saida.eu = {
-          nome: me.nome,
-          tag: me.tag,
-          turma: me.turma,
-          skin: me.skin,
-          cor: me.cor,
-          pts: me.pts || 0,
-          streak: me.streak || 0,
-          acertos: me.acertos || 0,
-          pos: posEu,
-          jaRespondeu: !!minhaR,
-          minhaResp: minhaR ? minhaR.idx : null,
-          ultPts: minhaR ? minhaR.pts : (me.ultQ === s.qIdx ? me.ultPts : 0),
-          ultOk: minhaR ? minhaR.ok : null
-        };
+        saida.eu = ehDiag
+          ? {
+              nome: me.nome,
+              tag: me.tag,
+              turma: me.turma,
+              skin: me.skin,
+              cor: me.cor,
+              jaRespondeu: !!minhaR,
+              minhaResp: minhaR ? minhaR.idx : null,
+              diagnostico: true
+            }
+          : {
+              nome: me.nome,
+              tag: me.tag,
+              turma: me.turma,
+              skin: me.skin,
+              cor: me.cor,
+              pts: me.pts || 0,
+              streak: me.streak || 0,
+              acertos: me.acertos || 0,
+              pos: posEu,
+              jaRespondeu: !!minhaR,
+              minhaResp: minhaR ? minhaR.idx : null,
+              ultPts: minhaR ? minhaR.pts : (me.ultQ === s.qIdx ? me.ultPts : 0),
+              ultOk: minhaR ? minhaR.ok : null
+            };
       }
-      if (s.fase === 'ranking' || s.fase === 'fim') {
+      if (!ehDiag && (s.fase === 'ranking' || s.fase === 'fim')) {
         saida.top3 = rankingFull.slice(0, 3).map((j, pos) => ({
           nome: j.nome, tag: j.tag, skin: j.skin, cor: j.cor, pts: j.pts, acertos: j.acertos, pos: pos + 1
         }));
@@ -1833,7 +1910,9 @@ function tratarArenaCMAT(acao, params) {
       if (acertou) {
         jog.streak = (jog.streak || 0) + 1;
         jog.acertos = (jog.acertos || 0) + 1;
-        if (st.modo === 'abertura') {
+        if (st.modo === 'diagnostico') {
+          ganho = 0; // Avaliação Diagnóstica: zero pontos competitivos / zero fator velocidade
+        } else if (st.modo === 'abertura') {
           ganho = 1; // Abertura foca em % e gabaritar (sem corrida por pontos)
         } else {
           // 80% precisão (800 fixo) + 20% rapidez (até 200)
@@ -1906,6 +1985,78 @@ function tratarArenaCMAT(acao, params) {
       const abaP = obterAbaPassaportes(ss);
       const rankingFull = ordenarRankingArena_(st.jogadores);
       let salvos = 0;
+
+      // Fluxo exclusivo da Avaliação Diagnóstica: grava matriz completa aluno × questão
+      // em DiagnosticoRespostas e marca apenas participação neutra no Passaporte (sem estrelas/ranking)
+      if (st.modo === 'diagnostico') {
+        const sessaoId = st.pin + ':' + (st.modulo || '');
+        let linhasGravadas = 0;
+        try {
+          const abaDiag = obterAbaDiagnosticoRespostas_(ss);
+          if (abaDiag) {
+            let jaExiste = false;
+            const ultD = abaDiag.getLastRow();
+            if (ultD >= 2) {
+              const sIds = abaDiag.getRange(2, 2, ultD - 1, 1).getValues();
+              for (let di = 0; di < sIds.length; di++) {
+                if (String(sIds[di][0] || '') === sessaoId) { jaExiste = true; break; }
+              }
+            }
+            if (!jaExiste) {
+              const rowsBatch = [];
+              const isoNow = new Date(agora).toISOString();
+              st.questoes.forEach((q, qi) => {
+                const rq = (st.respostas && st.respostas[String(qi)]) || {};
+                Object.keys(rq).forEach(cidK => {
+                  const r = rq[cidK];
+                  const jogM = st.jogadores[cidK] || {};
+                  const distTxt = (!r.ok && Array.isArray(q.distratores)) ? String(q.distratores[r.idx] || '') : '';
+                  rowsBatch.push([
+                    isoNow, sessaoId, st.pin, st.turma || jogM.turma || '', st.serie || '',
+                    st.bloco || 0, cidK, jogM.chave || '', jogM.nome || '',
+                    q.id, q.ordem || (qi + 1), q.anoOrigem || '', q.eixo || '', q.habilidade || '', q.dimensao || '',
+                    r.idx, q.correta, r.ok ? 1 : 0, r.ms || 0, distTxt
+                  ]);
+                });
+              });
+              if (rowsBatch.length) {
+                abaDiag.getRange(abaDiag.getLastRow() + 1, 1, rowsBatch.length, 20).setValues(rowsBatch);
+                linhasGravadas = rowsBatch.length;
+              }
+            }
+          }
+        } catch (errDiag) {}
+
+        if (abaP && abaP.getLastRow() >= 2 && rankingFull.length) {
+          const valoresD = abaP.getRange(2, 1, abaP.getLastRow() - 1, 8).getValues();
+          const mapaLinhaD = {};
+          for (let i = 0; i < valoresD.length; i++) {
+            mapaLinhaD[String(valoresD[i][0] || '').trim().toUpperCase()] = { linha: i + 2, json: String(valoresD[i][7] || '{}') };
+          }
+          rankingFull.forEach(j => {
+            const reg = st.jogadores[j.cid];
+            const chaveAl = reg && reg.chave ? String(reg.chave).toUpperCase() : '';
+            const hit = mapaLinhaD[chaveAl];
+            if (!hit) return;
+            let pacote = {};
+            try { pacote = JSON.parse(hit.json); } catch (e) { pacote = {}; }
+            if (!pacote.e || typeof pacote.e !== 'object') pacote.e = {};
+            if (!pacote.e.cmat_diagnosticos_v1 || typeof pacote.e.cmat_diagnosticos_v1 !== 'object') {
+              pacote.e.cmat_diagnosticos_v1 = { blocos: {} };
+            }
+            const kBloco = String(st.serie && st.bloco ? (st.serie + '-b' + st.bloco) : st.modulo);
+            pacote.e.cmat_diagnosticos_v1.blocos[kBloco] = { concluido: true, ts: agora };
+            const novoJson = JSON.stringify(pacote);
+            if (novoJson.length <= 48000) {
+              abaP.getRange(hit.linha, 8).setValue(novoJson);
+              salvos++;
+            }
+          });
+        }
+        st.resumoSalvo = true;
+        cache.put(chaveCache, JSON.stringify(st), TTL);
+        return responderJson({ ok: true, diagnostico: true, linhasGravadas: linhasGravadas, salvos: salvos });
+      }
 
       if (abaP && abaP.getLastRow() >= 2 && rankingFull.length) {
         const valores = abaP.getRange(2, 1, abaP.getLastRow() - 1, 8).getValues();
@@ -2007,4 +2158,159 @@ function tratarArenaCMAT(acao, params) {
   } finally {
     try { lock.releaseLock(); } catch (e) {}
   }
+}
+
+/* =========================================================================
+   AVALIAÇÕES DIAGNÓSTICAS CMAT — Banco Privado & Matriz Aluno × Questão
+   Abas privadas: DiagnosticoBanco (21 cols) e DiagnosticoRespostas (20 cols)
+   ========================================================================= */
+function obterAbaDiagnosticoBanco_(ss) {
+  if (!ss) return null;
+  let aba = ss.getSheetByName('DiagnosticoBanco');
+  if (!aba) {
+    aba = ss.insertSheet('DiagnosticoBanco');
+    aba.appendRow([
+      'chave_bloco', 'serie', 'bloco', 'titulo_bloco',
+      'q_id', 'ordem', 'ano_origem', 'eixo', 'habilidade', 'dimensao', 'nivel', 'tempo',
+      'pergunta', 'svg', 'alt_a', 'alt_b', 'alt_c', 'alt_d', 'correta_idx', 'distratores_json', 'res'
+    ]);
+    aba.setFrozenRows(1);
+  }
+  return aba;
+}
+
+function obterAbaDiagnosticoRespostas_(ss) {
+  if (!ss) return null;
+  let aba = ss.getSheetByName('DiagnosticoRespostas');
+  if (!aba) {
+    aba = ss.insertSheet('DiagnosticoRespostas');
+    aba.appendRow([
+      'DataHora', 'SessaoId', 'Pin', 'Turma', 'Serie', 'Bloco',
+      'ChaveHash', 'ChaveAluno', 'Codinome',
+      'QuestaoId', 'Ordem', 'AnoOrigem', 'Eixo', 'Habilidade', 'Dimensao',
+      'AltIdx', 'CorretaIdx', 'Acertou', 'TempoMs', 'Distrator'
+    ]);
+    aba.setFrozenRows(1);
+  }
+  return aba;
+}
+
+function validarSenhaDiag_(senhaDigitada) {
+  const authA = validarSenhaArena_(senhaDigitada);
+  if (authA.ok) return authA;
+  if (validarSenhaPainel_(senhaDigitada)) return { ok: true };
+  return authA;
+}
+
+function tratarDiagnosticoCMAT(acao, params) {
+  const auth = validarSenhaDiag_(params.senha || params.token);
+  if (!auth.ok) return responderJson({ ok: false, authErro: true, erro: auth.erro });
+
+  const ss = obterPlanilha();
+
+  if (acao === 'diag_buscar_bloco') {
+    const chaveBloco = String(params.chaveBloco || params.chave || '').trim().toLowerCase();
+    if (!chaveBloco) return responderJson({ ok: false, erro: 'Informe chaveBloco (ex.: 7ano-b1).' });
+    const aba = obterAbaDiagnosticoBanco_(ss);
+    const ult = aba ? aba.getLastRow() : 0;
+    if (!aba || ult < 2) {
+      return responderJson({
+        ok: false,
+        vazia: true,
+        erro: 'A aba privada DiagnosticoBanco está vazia. Importe o arquivo diagnostico-importar-sheets.tsv.'
+      });
+    }
+    const rows = aba.getRange(2, 1, ult - 1, 21).getValues();
+    let titulo = '', serie = '', bloco = 0;
+    const questoes = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (String(r[0] || '').trim().toLowerCase() !== chaveBloco) continue;
+      if (!titulo) {
+        serie = String(r[1] || '').trim();
+        bloco = parseInt(r[2], 10) || 0;
+        titulo = String(r[3] || '').trim();
+      }
+      let dist = [];
+      try { dist = JSON.parse(String(r[19] || '[]')); } catch (e) { dist = []; }
+      const tempoP = parseInt(r[11], 10);
+      questoes.push({
+        id: String(r[4] || ('diag-q' + (questoes.length + 1))),
+        ordem: parseInt(r[5], 10) || (questoes.length + 1),
+        anoOrigem: String(r[6] || '').trim(),
+        eixo: String(r[7] || '').trim(),
+        habilidade: String(r[8] || '').trim(),
+        dimensao: String(r[9] || 'conceitual').trim(),
+        nivel: String(r[10] || 'media').toLowerCase(),
+        tempo: (isFinite(tempoP) && tempoP >= 10) ? Math.min(300, tempoP) : 60,
+        q: String(r[12] || ''),
+        svg: String(r[13] || ''),
+        alts: [String(r[14] || ''), String(r[15] || ''), String(r[16] || ''), String(r[17] || '')],
+        correta: Math.max(0, Math.min(3, parseInt(r[18], 10) || 0)),
+        distratores: Array.isArray(dist) ? dist.slice(0, 4) : [],
+        res: String(r[20] || ''),
+        origemLabel: 'Bloco ' + (bloco || 1)
+      });
+    }
+    questoes.sort((a, b) => a.ordem - b.ordem);
+    if (!questoes.length) {
+      return responderJson({ ok: false, erro: 'Bloco "' + chaveBloco + '" não encontrado em DiagnosticoBanco.' });
+    }
+    return responderJson({
+      ok: true,
+      chave: chaveBloco,
+      serie: serie,
+      bloco: bloco,
+      titulo: titulo || ('Avaliação Diagnóstica — ' + chaveBloco),
+      total: questoes.length,
+      questoes: questoes
+    });
+  }
+
+  if (acao === 'diag_listar_relatorio') {
+    const turmaF = String(params.turma || '').trim();
+    const serieF = String(params.serie || '').trim();
+    const blocoF = parseInt(params.bloco, 10) || 0;
+    const aba = obterAbaDiagnosticoRespostas_(ss);
+    const ult = aba ? aba.getLastRow() : 0;
+    if (!aba || ult < 2) {
+      return responderJson({ ok: true, registros: [], totalLinhas: 0 });
+    }
+    const rows = aba.getRange(2, 1, ult - 1, 20).getValues();
+    const out = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const turma = String(r[3] || '').trim();
+      const serie = String(r[4] || '').trim();
+      const bloco = parseInt(r[5], 10) || 0;
+      if (turmaF && turmaF !== 'TODAS' && turma !== turmaF) continue;
+      if (serieF && serie !== serieF) continue;
+      if (blocoF > 0 && bloco !== blocoF) continue;
+      out.push({
+        dataHora: r[0] ? new Date(r[0]).toISOString() : '',
+        sessaoId: String(r[1] || ''),
+        pin: String(r[2] || ''),
+        turma: turma,
+        serie: serie,
+        bloco: bloco,
+        chaveHash: String(r[6] || ''),
+        chaveAluno: String(r[7] || ''),
+        nome: String(r[8] || ''),
+        qId: String(r[9] || ''),
+        ordem: parseInt(r[10], 10) || 0,
+        anoOrigem: String(r[11] || ''),
+        eixo: String(r[12] || ''),
+        habilidade: String(r[13] || ''),
+        dimensao: String(r[14] || ''),
+        altIdx: parseInt(r[15], 10),
+        corretaIdx: parseInt(r[16], 10),
+        ok: Number(r[17]) === 1,
+        ms: parseInt(r[18], 10) || 0,
+        distrator: String(r[19] || '')
+      });
+    }
+    return responderJson({ ok: true, registros: out, totalLinhas: out.length });
+  }
+
+  return responderJson({ ok: false, erro: 'Ação diagnóstica inválida.' });
 }

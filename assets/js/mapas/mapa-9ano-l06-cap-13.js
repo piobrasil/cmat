@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 103–104",
       "tituloHtml": "Função – Noções elementares",
       "tituloTexto": "Função – Noções elementares",
-      "resumoCurto": "Variáveis da função; Domínio, contradomínio e imagem",
+      "resumoCurto": "Relação em que cada x do domínio se liga a um único y = f(x) no contradomínio.",
       "descricaoHtml": "Em diversas situações do cotidiano, uma grandeza varia em função de outra. Em uma <strong>função</strong>, cada valor de entrada (<strong><span class=\"m-var\">x</span></strong>, variável independente) produz <strong>exatamente um único</strong> valor de saída (<strong><span class=\"m-var\">y</span></strong> = <span class=\"m-var\">f</span>(<span class=\"m-var\">x</span>), variável dependente).",
       "formulaHtml": "<span class=\"m-var\">y</span> = <span class=\"m-var\">f</span>(<span class=\"m-var\">x</span>) • <strong><span class=\"m-var\">x</span></strong>: entrada (independente) | <strong><span class=\"m-var\">y</span></strong>: saída (dependente)",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 103 e 104"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Relação em que cada <span class=\"m-inline\"><span class=\"m-var\">x</span></span> do domínio se liga a um único <span class=\"m-inline\"><span class=\"m-var\">y</span> = <span class=\"m-var\">f</span>(<span class=\"m-var\">x</span>)</span> no contradomínio."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 105",
       "tituloHtml": "Sistema de coordenadas cartesianas",
       "tituloTexto": "Sistema de coordenadas cartesianas",
-      "resumoCurto": "Sistema de coordenadas cartesianas; Pares ordenados e quadrantes",
+      "resumoCurto": "Pares (x, y) nos 4 quadrantes sobre os eixos perpendiculares das abscissas e ordenadas.",
       "descricaoHtml": "Dois eixos perpendiculares cruzam-se no ponto <strong>O(0; 0)</strong>, chamado de <strong>origem</strong>. Cada ponto <strong>P(<span class=\"m-var\">x</span>; <span class=\"m-var\">y</span>)</strong> tem uma ordem fixa: primeiro a horizontal, depois a vertical.",
       "formulaHtml": "P(<strong><span class=\"m-var\">x</span></strong> ; <strong><span class=\"m-var\">y</span></strong>) → <strong><span class=\"m-var\">x</span></strong>: eixo das abscissas | <strong><span class=\"m-var\">y</span></strong>: eixo das ordenadas",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 105"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Pares <span class=\"m-inline\">(<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>)</span> nos <span class=\"m-inline\">4</span> quadrantes sobre os eixos perpendiculares das abscissas e ordenadas."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 106–107",
       "tituloHtml": "Função polinomial do 1º grau",
       "tituloTexto": "Função polinomial do 1º grau",
-      "resumoCurto": "Função afim (y = ax + b); Função linear e constante",
+      "resumoCurto": "Em f(x) = ax + b: a > 0 cresce, a < 0 decresce e b marca o corte no eixo y.",
       "descricaoHtml": "Chama-se <strong>função polinomial do 1º grau</strong> (ou <em>função afim</em>) toda função que pode ser escrita na forma:",
       "formulaHtml": "<strong><span class=\"m-var\">f</span>(<span class=\"m-var\">x</span>) = <span class=\"m-var\">ax</span> + <span class=\"m-var\">b</span></strong> (com <span class=\"m-var\">a</span>, <span class=\"m-var\">b</span> ∈ ℝ e <strong><span class=\"m-var\">a</span> ≠ 0</strong>)",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 106 e 107"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Em <span class=\"m-inline\"><span class=\"m-var\">f</span>(<span class=\"m-var\">x</span>) = <span class=\"m-var\">a</span><span class=\"m-var\">x</span> + <span class=\"m-var\">b</span></span>: <span class=\"m-inline\"><span class=\"m-var\">a</span> &gt; 0</span> cresce, <span class=\"m-inline\"><span class=\"m-var\">a</span> &lt; 0</span> decresce e <span class=\"m-inline\"><span class=\"m-var\">b</span></span> marca o corte no eixo <span class=\"m-inline\"><span class=\"m-var\">y</span></span>."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 108–109",
       "tituloHtml": "Gráfico da função polinomial do 1º grau",
       "tituloTexto": "Gráfico da função polinomial do 1º grau",
-      "resumoCurto": "Traçado da reta; Crescimento, decrescimento e zero da função",
+      "resumoCurto": "Gráfico em reta: bastam dois pontos, como (0, b) e a raiz x = −b/a.",
       "descricaoHtml": "Quando o domínio é ℝ, o gráfico de <span class=\"m-var\">y</span> = <span class=\"m-var\">ax</span> + <span class=\"m-var\">b</span> é uma <strong>reta</strong> (bastam <strong>2 pontos</strong> distintos para traçá-la!). O sinal de <strong><span class=\"m-var\">a</span></strong> decide sua inclinação:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 108 e 109"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Gráfico em reta: bastam dois pontos, como <span class=\"m-inline\">(0, <span class=\"m-var\">b</span>)</span> e a raiz <span class=\"m-inline\"><span class=\"m-var\">x</span> = −<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span></span><span class=\"den\"><span class=\"m-var\">a</span></span></span></span>."
     }
   ]
 };

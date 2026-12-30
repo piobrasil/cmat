@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Entes Primitivos",
       "tituloHtml": "Ponto, Reta, Plano e Subconjuntos",
       "tituloTexto": "Ponto, Reta, Plano e Subconjuntos",
-      "resumoCurto": "Ponto: A, B, P • Reta: r, s, t • Plano: α, β",
+      "resumoCurto": "Conceitos primitivos da Geometria: ponto (posição), reta (infinita) e plano (superfície).",
       "descricaoHtml": "A Geometria Euclidiana apoia-se em três noções primitivas (aceitas sem definição formal):",
       "formulaHtml": "<span>Ponto: <strong>A, B, P</strong> • Reta: <strong>r, s, t</strong> • Plano: <strong>α, β</strong></span>",
       "exemploHtml": "<strong>Notação:</strong> <span class=\"m-var\">AB</span> indica o segmento de extremidades A e B; <strong>M</strong> é ponto médio quando <span class=\"m-var\">AM</span> = <span class=\"m-var\">MB</span>.",
@@ -36,7 +36,8 @@ window.CMAT_MAPA_DADOS = {
         "arquivo": "8ano/livro-1/mod-01-02.html",
         "rotulo": "Abrir Módulos 1 e 2"
       },
-      "subnos": []
+      "subnos": [],
+      "resumoCurtoHtml": "Conceitos primitivos da Geometria: ponto (posição), reta (infinita) e plano (superfície)."
     },
     {
       "id": "ramo-2",
@@ -45,7 +46,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Retas no Mesmo Plano",
       "tituloHtml": "Posição Relativa de Duas Retas Coplanares",
       "tituloTexto": "Posição Relativa de Duas Retas Coplanares",
-      "resumoCurto": "Paralelas (r // s): r ∩ s = ∅",
+      "resumoCurto": "No mesmo plano: paralelas (r ∩ s = ∅), concorrentes (1 ponto) ou coincidentes.",
       "descricaoHtml": "Duas retas contidas em um mesmo plano podem assumir três posições relativas:",
       "formulaHtml": "<span><strong>Paralelas (r // s)</strong>: r ∩ s = ∅</span>",
       "exemploHtml": "",
@@ -54,7 +55,8 @@ window.CMAT_MAPA_DADOS = {
         "arquivo": "8ano/livro-1/mod-01-02.html",
         "rotulo": "Abrir Módulos 1 e 2"
       },
-      "subnos": []
+      "subnos": [],
+      "resumoCurtoHtml": "No mesmo plano: paralelas (<span class=\"m-inline\"><span class=\"m-var\">r</span> ∩ <span class=\"m-var\">s</span> = ∅</span>), concorrentes (<span class=\"m-inline\">1</span> ponto) ou coincidentes."
     },
     {
       "id": "ramo-3",
@@ -63,7 +65,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Construção Fundamental I",
       "tituloHtml": "Mediatriz de um Segmento",
       "tituloTexto": "Mediatriz de um Segmento",
-      "resumoCurto": "P ∈ mediatriz(AB) ⇔ PA = PB",
+      "resumoCurto": "Reta perpendicular ao segmento pelo ponto médio: todo ponto dela cumpre PA = PB.",
       "descricaoHtml": "A <strong>mediatriz</strong> de um segmento <span class=\"m-var\">AB</span> é a reta perpendicular a <span class=\"m-var\">AB</span> que passa pelo seu ponto médio <span class=\"m-var\">M</span>.",
       "formulaHtml": "<span>P ∈ mediatriz(AB) ⇔ PA = PB</span>",
       "exemploHtml": "",
@@ -72,7 +74,8 @@ window.CMAT_MAPA_DADOS = {
         "arquivo": "8ano/livro-1/mod-01-02.html",
         "rotulo": "Abrir Módulos 1 e 2"
       },
-      "subnos": []
+      "subnos": [],
+      "resumoCurtoHtml": "Reta perpendicular ao segmento pelo ponto médio: todo ponto dela cumpre <span class=\"m-inline\"><span class=\"m-fn\">PA</span> = <span class=\"m-fn\">PB</span></span>."
     },
     {
       "id": "ramo-4",
@@ -81,7 +84,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Construção Fundamental II",
       "tituloHtml": "Bissetriz de um Ângulo",
       "tituloTexto": "Bissetriz de um Ângulo",
-      "resumoCurto": "m(AÔP) = m(PÔB) = m(AÔB)/2",
+      "resumoCurto": "Semirreta que divide o ângulo exatamente em dois ângulos iguais de medida α/2.",
       "descricaoHtml": "A <strong>bissetriz</strong> de um ângulo AÔB é a semirreta de origem O que o divide em dois ângulos congruentes (de mesma medida).",
       "formulaHtml": "<span>m(AÔP) = m(PÔB) =</span> <span class=\"frac\"><span class=\"num\">m(AÔB)</span><span class=\"den\">2</span></span>",
       "exemploHtml": "",
@@ -90,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
         "arquivo": "8ano/livro-1/mod-01-02.html",
         "rotulo": "Abrir Módulos 1 e 2"
       },
-      "subnos": []
+      "subnos": [],
+      "resumoCurtoHtml": "Semirreta que divide o ângulo exatamente em dois ângulos iguais de medida <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">α</span><span class=\"den\">2</span></span></span>."
     }
   ]
 };

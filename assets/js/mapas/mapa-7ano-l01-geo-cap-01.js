@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 1",
       "tituloHtml": "Eixos de simetria",
       "tituloTexto": "Eixos de simetria",
-      "resumoCurto": "Simetria axial em figuras planas e identificação de eixos",
+      "resumoCurto": "O eixo funciona como espelho: dobrando a figura sobre ele, as duas metades coincidem.",
       "descricaoHtml": "Uma reta é eixo de simetria de uma figura quando, ao dobrá-la sobre essa reta, as duas metades coincidem exatamente:",
       "formulaHtml": "<span>d(P, eixo) = d(P', eixo) e PP' ⊥ eixo</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 1"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "O eixo funciona como espelho: dobrando a figura sobre ele, as duas metades coincidem."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 2",
       "tituloHtml": "Plano cartesiano e simetria na origem",
       "tituloTexto": "Plano cartesiano e simetria na origem",
-      "resumoCurto": "Coordenadas (x, y) nos 4 quadrantes e simétrico (−x, −y)",
+      "resumoCurto": "Reflexão na origem (0, 0) inverte ambos os sinais: (x, y) → (−x, −y).",
       "descricaoHtml": "Dois eixos perpendiculares (abscissas x e ordenadas y) dividem o plano em 4 quadrantes:",
       "formulaHtml": "<span>Q1(+,+) • Q2(−,+) • Q3(−,−) • Q4(+,−)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 2"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Reflexão na origem <span class=\"m-inline\">(0, 0)</span> inverte ambos os sinais: <span class=\"m-inline\">(<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>) → (−<span class=\"m-var\">x</span>, −<span class=\"m-var\">y</span>)</span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 3",
       "tituloHtml": "Simetria em relação aos eixos",
       "tituloTexto": "Simetria em relação aos eixos",
-      "resumoCurto": "Reflexão nos eixos Ox e Oy: (x, −y) e (−x, y)",
+      "resumoCurto": "Espelhar no eixo x troca y por −y; espelhar no eixo y troca x por −x.",
       "descricaoHtml": "Ao refletir um ponto em relação ao eixo x, a abscissa x permanece igual e a ordenada y troca de sinal:",
       "formulaHtml": "<span>P(x, y) → P'(x, −y)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 3"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Espelhar no eixo <span class=\"m-inline\"><span class=\"m-var\">x</span></span> troca <span class=\"m-inline\"><span class=\"m-var\">y</span></span> por <span class=\"m-inline\">−<span class=\"m-var\">y</span></span>; espelhar no eixo <span class=\"m-inline\"><span class=\"m-var\">y</span></span> troca <span class=\"m-inline\"><span class=\"m-var\">x</span></span> por <span class=\"m-inline\">−<span class=\"m-var\">x</span></span>."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 4",
       "tituloHtml": "Ampliação e redução no plano",
       "tituloTexto": "Ampliação e redução no plano",
-      "resumoCurto": "Multiplicação das coordenadas por fator k e proporcionalidade",
+      "resumoCurto": "Multiplicar (x, y) por k > 0 amplia (k > 1) ou reduz (0 < k < 1) mantendo o formato.",
       "descricaoHtml": "Multiplicando cada coordenada (x, y) por um fator positivo k:",
       "formulaHtml": "<span>(x, y) → (k·x, k·y)</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 4"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplicar <span class=\"m-inline\">(<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>)</span> por <span class=\"m-inline\"><span class=\"m-var\">k</span> &gt; 0</span> amplia (<span class=\"m-inline\"><span class=\"m-var\">k</span> &gt; 1</span>) ou reduz (<span class=\"m-inline\">0 &lt; <span class=\"m-var\">k</span> &lt; 1</span>) mantendo o formato."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 5",
       "tituloHtml": "Combinação de simetrias",
       "tituloTexto": "Combinação de simetrias",
-      "resumoCurto": "Composição de reflexões e transformações de polígonos no plano",
+      "resumoCurto": "Compor duas reflexões seguidas produz um movimento equivalente de translação ou rotação.",
       "descricaoHtml": "Refletir uma figura no eixo x e em seguida no eixo y produz exatamente a simetria em relação à origem:",
       "formulaHtml": "<span>(x, y) → (x, −y) → (−x, −y)</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 5"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compor duas reflexões seguidas produz um movimento equivalente de translação ou rotação."
     }
   ]
 };

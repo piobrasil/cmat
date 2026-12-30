@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 16",
       "tituloHtml": "Propriedades das operações ℝ",
       "tituloTexto": "Propriedades das operações ℝ",
-      "resumoCurto": "Propriedades das operações em ℝ",
+      "resumoCurto": "Os reais (ℝ = ℚ ∪ 𝕀) unem racionais e irracionais, mantendo as propriedades comutativa, associativa e distributiva.",
       "descricaoHtml": "Unindo os racionais (ℚ) aos irracionais (𝕀), preenchemos todos os pontos da reta numérica sem deixar lacunas:",
       "formulaHtml": "<span>ℝ = ℚ ∪ 𝕀 • ℚ ∩ 𝕀 = ∅ • ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 16"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Os reais (<span class=\"m-inline\"><span class=\"m-bb\">ℝ</span> = <span class=\"m-bb\">ℚ</span> ∪ <span class=\"m-bb\">𝕀</span></span>) unem racionais e irracionais, mantendo as propriedades comutativa, associativa e distributiva."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 17",
       "tituloHtml": "Potenciação: expoente negativo e fracionário",
       "tituloTexto": "Potenciação: expoente negativo e fracionário",
-      "resumoCurto": "Expoente negativo; Expoente fracionário",
+      "resumoCurto": "Expoente negativo inverte: a−n = 1/an; fracionário vira raiz: am/n = n√am.",
       "descricaoHtml": "Um expoente negativo <strong>não deixa a potência negativa</strong> — ele inverte a base e torna o expoente positivo:",
       "formulaHtml": "<span><span class=\"m-var\">a</span><sup>−n</sup> =</span> <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\"><span class=\"m-var\">a</span><sup>n</sup></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 17"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Expoente negativo inverte: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>−<span class=\"m-var\">n</span></sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\"><span class=\"m-var\">a</span><sup><span class=\"m-var\">n</span></sup></span></span></span>; fracionário vira raiz: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">m</span></span><span class=\"den\"><span class=\"m-var\">n</span></span></span></sup> = <span class=\"m-sqrt\"><sup class=\"m-sqrt-idx\"><span class=\"m-var\">n</span></sup><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span></sup></span></span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 18",
       "tituloHtml": "Notação científica",
       "tituloTexto": "Notação científica",
-      "resumoCurto": "Notação científica",
+      "resumoCurto": "Opera escalas micro ou macro usando a · 10n (1 ≤ |a| < 10) e leis de potência.",
       "descricaoHtml": "Todo número real diferente de zero pode ser escrito em notação científica como:",
       "formulaHtml": "<span><span class=\"m-var\">a</span> · 10<sup><span class=\"m-var\">n</span></sup> (com 1 ≤ |<span class=\"m-var\">a</span>| &lt; 10 e <span class=\"m-var\">n</span> ∈ ℤ)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 18"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Opera escalas micro ou macro usando <span class=\"m-inline\"><span class=\"m-var\">a</span> · 10<sup><span class=\"m-var\">n</span></sup></span> (<span class=\"m-inline\">1 ≤ |<span class=\"m-var\">a</span>| &lt; 10</span>) e leis de potência."
     }
   ]
 };

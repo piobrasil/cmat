@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 56–57",
       "tituloHtml": "Situações-problema com decimais",
       "tituloTexto": "Situações-problema com decimais",
-      "resumoCurto": "Integração das quatro operações em contextos reais",
+      "resumoCurto": "Organiza os dados do enunciado e escolhe a operação decimal adequada a cada etapa.",
       "descricaoHtml": "Em problemas com várias operações, liste cada etapa separadamente antes de efetuar os cálculos:",
       "formulaHtml": "<span>Total = (Qtd<sub>1</sub> · P<sub>1</sub>) + (Qtd<sub>2</sub> · P<sub>2</sub>) − Desconto</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 56 e 57"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Organiza os dados do enunciado e escolhe a operação decimal adequada a cada etapa."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 58–59",
       "tituloHtml": "Expressões com números decimais",
       "tituloTexto": "Expressões com números decimais",
-      "resumoCurto": "Prioridade de operações com números decimais positivos e negativos",
+      "resumoCurto": "Resolve expressões decimais na ordem: parênteses, potências, × ÷ e + −.",
       "descricaoHtml": "Respeite rigorosamente a prioridade: parênteses, potências, multiplicações/divisões e por fim somas/subtrações:",
       "formulaHtml": "<span>8,4 − 1,5 · (2,2 + 0,8) = 8,4 − 1,5 · 3 = 3,9</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 58 e 59"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Resolve expressões decimais na ordem: parênteses, potências, <span class=\"m-inline\">× ÷</span> e <span class=\"m-inline\">+ −</span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 60",
       "tituloHtml": "Revisão de números decimais",
       "tituloTexto": "Revisão de números decimais",
-      "resumoCurto": "Consolidação de cálculo mental, estimativa e operações decimais",
+      "resumoCurto": "Integra leitura, ordenação e as quatro operações com números na forma decimal.",
       "descricaoHtml": "Compare os quatro procedimentos de uma só vez:",
       "formulaHtml": "<span>+ e −: alinha vírgula • ×: soma casas • ÷: iguala casas</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 60"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Integra leitura, ordenação e as quatro operações com números na forma decimal."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 61–62",
       "tituloHtml": "A linguagem algébrica",
       "tituloTexto": "A linguagem algébrica",
-      "resumoCurto": "Tradução do português para expressões com letras (variáveis)",
+      "resumoCurto": "Troca palavras por letras (variáveis) para generalizar relações e valores desconhecidos.",
       "descricaoHtml": "Na Álgebra, usamos letras (x, y, n, a...) para generalizar padrões e representar quantidades desconhecidas:",
       "formulaHtml": "<span>Dobro: 2x • Triplo: 3x • Metade: <span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> • Sucessor: x + 1</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 61 e 62"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Troca palavras por letras (variáveis) para generalizar relações e valores desconhecidos."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 63–64",
       "tituloHtml": "A igualdade",
       "tituloTexto": "A igualdade",
-      "resumoCurto": "Propriedades da igualdade e princípio da balança em equilíbrio",
+      "resumoCurto": "O sinal = funciona como balança: toda operação feita de um lado repete-se do outro.",
       "descricaoHtml": "Uma igualdade funciona como uma balança de dois pratos em equilíbrio: o que fazemos de um lado, fazemos exatamente igual do outro:",
       "formulaHtml": "<span>a = b ⇒ a + c = b + c • a = b ⇒ a · c = b · c</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 63 e 64"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "O sinal <span class=\"m-inline\">=</span> funciona como balança: toda operação feita de um lado repete-se do outro."
     }
   ]
 };

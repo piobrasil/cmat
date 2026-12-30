@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 91–92",
       "tituloHtml": "Teorema de Pitágoras",
       "tituloTexto": "Teorema de Pitágoras",
-      "resumoCurto": "Relação a² = b² + c², demonstração por áreas e ternos pitagóricos",
+      "resumoCurto": "Teorema de Pitágoras no triângulo retângulo: a2 = b2 + c2.",
       "descricaoHtml": "Em todo triângulo retângulo, o quadrado da medida da <strong>hipotenusa</strong> (<span class=\"m-var\">a</span>, oposta ao ângulo de 90°) é igual à soma dos quadrados das medidas dos <strong>catetos</strong> (<span class=\"m-var\">b</span> e <span class=\"m-var\">c</span>):",
       "formulaHtml": "<strong><span class=\"m-var\">a</span><sup>2</sup> = <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup></strong>",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> ODA - Teorema de Pitágoras",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 91 e 92"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Teorema de Pitágoras no triângulo retângulo: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>2</sup> = <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 93–94",
       "tituloHtml": "Relações métricas no triângulo retângulo",
       "tituloTexto": "Relações métricas no triângulo retângulo",
-      "resumoCurto": "Semelhança pela altura relativa à hipotenusa (h² = mn, b² = am, c² = an, ah = bc)",
+      "resumoCurto": "Relações métricas: h2 = m· n, a· h = b· c, b2 = a· m e c2 = a· n.",
       "descricaoHtml": "Ao traçar a altura <span class=\"m-var\">h</span> relativa à hipotenusa <span class=\"m-var\">a</span>, ela divide <span class=\"m-var\">a</span> em duas projeções ortogonais <strong><span class=\"m-var\">m</span></strong> e <strong><span class=\"m-var\">n</span></strong>, gerando 3 triângulos semelhantes:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 93 e 94"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Relações métricas: <span class=\"m-inline\"><span class=\"m-var\">h</span><sup>2</sup> = <span class=\"m-var\">m</span>· <span class=\"m-var\">n</span></span>, <span class=\"m-inline\"><span class=\"m-var\">a</span>· <span class=\"m-var\">h</span> = <span class=\"m-var\">b</span>· <span class=\"m-var\">c</span></span>, <span class=\"m-inline\"><span class=\"m-var\">b</span><sup>2</sup> = <span class=\"m-var\">a</span>· <span class=\"m-var\">m</span></span> e <span class=\"m-inline\"><span class=\"m-var\">c</span><sup>2</sup> = <span class=\"m-var\">a</span>· <span class=\"m-var\">n</span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 95",
       "tituloHtml": "Aplicações do teorema de Pitágoras e relações métricas",
       "tituloTexto": "Aplicações do teorema de Pitágoras e relações métricas",
-      "resumoCurto": "Diagonal do quadrado, altura do triângulo equilátero e figuras compostas",
+      "resumoCurto": "Aplica em diagonal do quadrado (l√2), altura do equilátero (l√3/2) e distâncias.",
       "descricaoHtml": "Traçando uma diagonal <span class=\"m-var\">d</span> em um quadrado de lado <span class=\"m-var\">ℓ</span>, formamos um triângulo retângulo de catetos <span class=\"m-var\">ℓ</span> e <span class=\"m-var\">ℓ</span>:",
       "formulaHtml": "<span class=\"m-var\">d</span><sup>2</sup> = <span class=\"m-var\">ℓ</span><sup>2</sup> + <span class=\"m-var\">ℓ</span><sup>2</sup> = 2<span class=\"m-var\">ℓ</span><sup>2</sup> ⇒ <strong><span class=\"m-var\">d</span> = <span class=\"m-var\">ℓ</span><span class=\"rad\"><span class=\"rad-val\">2</span></span></strong>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 95"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Aplica em diagonal do quadrado (<span class=\"m-inline\"><span class=\"m-var\">l</span><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">2</span></span></span>), altura do equilátero (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">l</span><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">3</span></span></span><span class=\"den\">2</span></span></span>) e distâncias."
     }
   ]
 };

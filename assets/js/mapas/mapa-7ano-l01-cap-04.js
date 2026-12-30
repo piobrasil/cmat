@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 16–17",
       "tituloHtml": "Expressões numéricas em ℤ",
       "tituloTexto": "Expressões numéricas em ℤ",
-      "resumoCurto": "Ordem de operações e eliminação de parênteses, colchetes e chaves",
+      "resumoCurto": "Siga a hierarquia: ( ) → [ ] → { }; depois potências/raízes, × ÷ e + −.",
       "descricaoHtml": "Respeite sempre a prioridade operacional, da esquerda para a direita em cada nível:",
       "formulaHtml": "<span>1º Potências e Raízes → 2º × e ÷ → 3º + e −</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 16 e 17"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Siga a hierarquia: <span class=\"m-inline\">( )</span> → <span class=\"m-inline\">[ ]</span> → <span class=\"m-inline\">{ }</span>; depois potências/raízes, <span class=\"m-inline\">× ÷</span> e <span class=\"m-inline\">+ −</span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 18–19",
       "tituloHtml": "Múltiplos e divisores",
       "tituloTexto": "Múltiplos e divisores",
-      "resumoCurto": "Critérios de divisibilidade, múltiplos e conjunto de divisores",
+      "resumoCurto": "Múltiplo vem da tabuada inteira; divisor parte exatamente o número com resto igual a 0.",
       "descricaoHtml": "Um número natural a é múltiplo de b quando existe k ∈ ℕ tal que a = b · k (resto zero na divisão):",
       "formulaHtml": "<span>M(6) = {0, 6, 12, 18, …} • D(12) = {1, 2, 3, 4, 6, 12}</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 18 e 19"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Múltiplo vem da tabuada inteira; divisor parte exatamente o número com resto igual a <span class=\"m-inline\">0</span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 20",
       "tituloHtml": "Números primos e decomposição",
       "tituloTexto": "Números primos e decomposição",
-      "resumoCurto": "Crivo de Eratóstenes e fatoração em fatores primos",
+      "resumoCurto": "Todo inteiro > 1 se fatora de modo único como um produto de números primos.",
       "descricaoHtml": "Um número natural maior que 1 é primo quando possui exatamente dois divisores naturais: 1 e ele mesmo:",
       "formulaHtml": "<span>Primos: {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …}</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 20"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Todo inteiro <span class=\"m-inline\">&gt; 1</span> se fatora de modo único como um produto de números primos."
     }
   ]
 };

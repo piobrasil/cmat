@@ -7,17 +7,21 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v17';
+var CACHE_NOME = 'cmat-pwa-v21';
 var PRECACHE = [
   './',
   './index.html',
   './404.html',
   './painel-professor.html',
+  './avaliacoes-diagnosticas.html',
   './guia-professor.html',
   './rota-recomendada.html',
   './arena.html',
   './manifest.webmanifest',
   './favicon.svg',
+  './favicon-6ano.svg',
+  './favicon-7ano.svg',
+  './favicon-8ano.svg',
   './favicon.png',
   './apple-touch-icon.png',
   './icon-192.png',

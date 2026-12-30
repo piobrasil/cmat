@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 121–122",
       "tituloHtml": "Perímetro e área de um retângulo",
       "tituloTexto": "Perímetro e área de um retângulo",
-      "resumoCurto": "Contorno (perímetro em u) vs. superfície (área em u²) no retângulo e no quadrado.",
+      "resumoCurto": "Perímetro é o contorno (P = 2b + 2h); área mede a região interna (A = b· h).",
       "descricaoHtml": "Contorno (perímetro em u) vs. superfície (área em u²) no retângulo e no quadrado.",
       "formulaHtml": "<span>P = 2(b + h) • A = b · h</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 121 e 122"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Perímetro é o contorno (<span class=\"m-inline\"><span class=\"m-var\">P</span> = 2<span class=\"m-var\">b</span> + 2<span class=\"m-var\">h</span></span>); área mede a região interna (<span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"m-var\">b</span>· <span class=\"m-var\">h</span></span>)."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 123–124",
       "tituloHtml": "Área do paralelogramo e do trapézio",
       "tituloTexto": "Área do paralelogramo e do trapézio",
-      "resumoCurto": "Decomposição em retângulos para obter A = b·h (paralelogramo) e A = (B+b)·h/2 (trapézio).",
+      "resumoCurto": "Paralelogramo vale A = b· h; trapézio é a média das bases vezes a altura: A = (B + b)· h/2.",
       "descricaoHtml": "Decomposição em retângulos para obter A = b·h (paralelogramo) e A = <span class=\"frac\"><span class=\"num\">(B + b) · h</span><span class=\"den\">2</span></span> (trapézio).",
       "formulaHtml": "<span>A<sub>paral</sub> = b·h • A<sub>trap</sub> = <span class=\"frac\"><span class=\"num\">(B + b) · h</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 123 e 124"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Paralelogramo vale <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"m-var\">b</span>· <span class=\"m-var\">h</span></span>; trapézio é a média das bases vezes a altura: <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\">(<span class=\"m-var\">B</span> + <span class=\"m-var\">b</span>)· <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 125",
       "tituloHtml": "Área do triângulo e do losango",
       "tituloTexto": "Área do triângulo e do losango",
-      "resumoCurto": "Triângulo como metade do paralelogramo e losango pelas suas diagonais D e d.",
+      "resumoCurto": "Triângulo vale metade do paralelogramo (A = b· h/2) e losango metade das diagonais (A = D· d/2).",
       "descricaoHtml": "Triângulo como metade do paralelogramo e losango pelas suas diagonais D e d.",
       "formulaHtml": "<span>A<sub>tri</sub> = <span class=\"frac\"><span class=\"num\">b · h</span><span class=\"den\">2</span></span> • A<sub>los</sub> = <span class=\"frac\"><span class=\"num\">D · d</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 125"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Triângulo vale metade do paralelogramo (<span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span>· <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span>) e losango metade das diagonais (<span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">D</span>· <span class=\"m-var\">d</span></span><span class=\"den\">2</span></span></span>)."
     }
   ]
 };

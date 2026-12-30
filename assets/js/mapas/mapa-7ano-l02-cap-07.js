@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 31–32",
       "tituloHtml": "Multiplicação de números racionais",
       "tituloTexto": "Multiplicação de números racionais",
-      "resumoCurto": "Produto de frações, técnica do cancelamento e regra de sinais",
+      "resumoCurto": "Multiplique em linha (a/b·c/d=a· c/b· d); simplificar cruzado antes evita contas grandes.",
       "descricaoHtml": "Na multiplicação de frações NÃO é preciso tirar MMC:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> · <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">d</span></span> = <span class=\"frac\"><span class=\"num\">a · c</span><span class=\"den\">b · d</span></span></span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 31 e 32"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplique em linha (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span>·<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\"><span class=\"m-var\">d</span></span></span>=<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span>· <span class=\"m-var\">c</span></span><span class=\"den\"><span class=\"m-var\">b</span>· <span class=\"m-var\">d</span></span></span></span>); simplificar cruzado antes evita contas grandes."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 33–34",
       "tituloHtml": "Divisão de números racionais",
       "tituloTexto": "Divisão de números racionais",
-      "resumoCurto": "Número inverso e divisão de frações com sinais",
+      "resumoCurto": "Repita a primeira fração e multiplique pelo inverso da segunda: a/b÷c/d=a/b·d/c.",
       "descricaoHtml": "Dois números racionais não nulos são inversos quando seu produto é +1:",
       "formulaHtml": "<span>inverso(−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>) = −<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">3</span></span> pois (−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>)·(−<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">3</span></span>) = +1</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 33 e 34"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Repita a primeira fração e multiplique pelo inverso da segunda: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span>÷<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\"><span class=\"m-var\">d</span></span></span>=<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span>·<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">d</span></span><span class=\"den\"><span class=\"m-var\">c</span></span></span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 35",
       "tituloHtml": "Situações-problema com racionais (II)",
       "tituloTexto": "Situações-problema com racionais (II)",
-      "resumoCurto": "Aplicações práticas de multiplicação e divisão de racionais",
+      "resumoCurto": "Resolve partilhas, escalas e rendimentos usando multiplicação e divisão de racionais.",
       "descricaoHtml": "Quando calculamos uma parte de outra parte (ex.: <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> de <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> de um terreno), multiplicamos as frações:",
       "formulaHtml": "<span>(<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) de (<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) = (<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) · (<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 35"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Resolve partilhas, escalas e rendimentos usando multiplicação e divisão de racionais."
     }
   ]
 };

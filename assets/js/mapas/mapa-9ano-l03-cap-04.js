@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 37–39",
       "tituloHtml": "Segmentos proporcionais",
       "tituloTexto": "Segmentos proporcionais",
-      "resumoCurto": "Segmentos proporcionais",
+      "resumoCurto": "Segmentos proporcionais mantêm razão constante: AB/CD = EF/GH = k.",
       "descricaoHtml": "A razão entre dois segmentos é o quociente entre suas medidas expressas na <strong>mesma unidade de comprimento</strong>. Se o segmento AC está dividido em 7 partes iguais de medida <span class=\"m-var\">u</span> (com AB = 3<span class=\"m-var\">u</span> e BC = 4<span class=\"m-var\">u</span>):",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">AB</span><span class=\"den\">BC</span></span> = <span class=\"frac\"><span class=\"num\">3<span class=\"m-var\">u</span></span><span class=\"den\">4<span class=\"m-var\">u</span></span></span> = <strong><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span></strong></span> <span>|</span> <span><span class=\"frac\"><span class=\"num\">BC</span><span class=\"den\">AB</span></span> = <strong><span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">3</span></span></strong></span> <span>|</span> <span><span class=\"frac\"><span class=\"num\">AC</span><span class=\"den\">BC</span></span> = <strong><span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">4</span></span></strong></span>",
       "exemploHtml": "",
@@ -79,7 +79,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 37 a 39"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Segmentos proporcionais mantêm razão constante: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-fn\">AB</span></span><span class=\"den\"><span class=\"m-fn\">CD</span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-fn\">EF</span></span><span class=\"den\"><span class=\"m-fn\">GH</span></span></span> = <span class=\"m-var\">k</span></span>."
     },
     {
       "id": "ramo-2",
@@ -88,7 +89,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 40–41",
       "tituloHtml": "Reflexão, translação e rotação",
       "tituloTexto": "Reflexão, translação e rotação",
-      "resumoCurto": "Reflexão, translação e rotação",
+      "resumoCurto": "Isometrias preservam exatamente forma, ângulos e medidas de comprimento.",
       "descricaoHtml": "Dois segmentos com a mesma medida, mas em posições distintas do plano, são chamados <strong>congruentes</strong> (a razão entre suas medidas é <strong>1</strong>). Uma <strong>isometria</strong> é uma transformação geométrica que move a figura preservando todas as distâncias e ângulos.",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -126,7 +127,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 40 e 41"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Isometrias preservam exatamente forma, ângulos e medidas de comprimento."
     },
     {
       "id": "ramo-3",
@@ -135,7 +137,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 42–43",
       "tituloHtml": "Semelhança",
       "tituloTexto": "Semelhança",
-      "resumoCurto": "Semelhança",
+      "resumoCurto": "Semelhança mantém ângulos iguais e lados correspondentes proporcionais à razão k.",
       "descricaoHtml": "Dois polígonos são <strong>semelhantes</strong> quando satisfazem, <strong>simultaneamente</strong>, duas condições:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -187,7 +189,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 42 e 43"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Semelhança mantém ângulos iguais e lados correspondentes proporcionais à razão <span class=\"m-inline\"><span class=\"m-var\">k</span></span>."
     },
     {
       "id": "ramo-4",
@@ -196,7 +199,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 44–46",
       "tituloHtml": "Ampliar e reduzir: homotetia",
       "tituloTexto": "Ampliar e reduzir: homotetia",
-      "resumoCurto": "Construção da figura homotética",
+      "resumoCurto": "Homotetia de razão k: perímetros multiplicam por k e áreas por k2.",
       "descricaoHtml": "Duas figuras semelhantes são <strong>homotéticas</strong> quando estão dispostas de modo que seus <strong>lados correspondentes sejam paralelos</strong>. Dado um centro <strong><span class=\"m-var\">O</span></strong> e uma razão <strong><span class=\"m-var\">k</span> ≠ 0</strong>, cada ponto <span class=\"m-var\">P</span> é levado a um ponto <span class=\"m-var\">P</span>' sobre a reta OP tal que:",
       "formulaHtml": "<strong>OP' = <span class=\"m-var\">k</span> · OP</strong> <span style=\"margin:0 0.5rem; color:var(--text-muted);\">⇒</span> <span class=\"frac\"><span class=\"num\">OP'</span><span class=\"den\">OP</span></span> = |<span class=\"m-var\">k</span>|",
       "exemploHtml": "",
@@ -234,7 +237,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 44 a 46"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Homotetia de razão <span class=\"m-inline\"><span class=\"m-var\">k</span></span>: perímetros multiplicam por <span class=\"m-inline\"><span class=\"m-var\">k</span></span> e áreas por <span class=\"m-inline\"><span class=\"m-var\">k</span><sup>2</sup></span>."
     }
   ]
 };

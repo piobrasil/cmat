@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 11–12",
       "tituloHtml": "Divisão de números inteiros",
       "tituloTexto": "Divisão de números inteiros",
-      "resumoCurto": "Quociente exato, regra de sinais e impossibilidade da divisão por zero",
+      "resumoCurto": "Vale a mesma regra de sinais do produto; atenção absoluta: a divisão por 0 não existe.",
       "descricaoHtml": "Dividir a por b (com b ≠ 0) significa encontrar o inteiro q tal que q · b = a:",
       "formulaHtml": "<span>(−36) ÷ (+9) = −4 pois (−4)·(+9) = −36</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 11 e 12"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Vale a mesma regra de sinais do produto; atenção absoluta: a divisão por <span class=\"m-inline\">0</span> não existe."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 13–14",
       "tituloHtml": "Potenciação de números inteiros",
       "tituloTexto": "Potenciação de números inteiros",
-      "resumoCurto": "Base negativa com expoente par/ímpar e propriedades das potências",
+      "resumoCurto": "Expoente par dá + e ímpar mantém o sinal da base. Cuidado: (−a)2 ≠ −a2.",
       "descricaoHtml": "Quando a base negativa está entre parênteses, o sinal também é repetido na multiplicação:",
       "formulaHtml": "<span>(−3)<sup>2</sup> = +9 • (−3)<sup>3</sup> = −27</span>",
       "exemploHtml": "<strong>Armadilha clássica:</strong> (−4)<sup>2</sup> = +16, mas −4<sup>2</sup> = −(4·4) = −16!",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 13 e 14"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Expoente par dá <span class=\"m-inline\">+</span> e ímpar mantém o sinal da base. Cuidado: <span class=\"m-inline\">(−<span class=\"m-var\">a</span>)<sup>2</sup> ≠ −<span class=\"m-var\">a</span><sup>2</sup></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 15",
       "tituloHtml": "Raiz quadrada de um número inteiro",
       "tituloTexto": "Raiz quadrada de um número inteiro",
-      "resumoCurto": "Quadrados perfeitos, raiz quadrada exata e restrição em ℤ",
+      "resumoCurto": "Encontra o inteiro não negativo cujo quadrado é o radicando; raiz par de negativo não existe em ℤ (ex.: √−a, a > 0).",
       "descricaoHtml": "A raiz quadrada de um inteiro não negativo a é o número não negativo b cujo quadrado vale a:",
       "formulaHtml": "<span>√a = b ⇔ b<sup>2</sup> = a (b ≥ 0)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 15"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Encontra o inteiro não negativo cujo quadrado é o radicando; raiz par de negativo não existe em <span class=\"m-inline\"><span class=\"m-bb\">ℤ</span></span> (ex.: <span class=\"m-inline\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">−<span class=\"m-var\">a</span></span></span></span>, <span class=\"m-inline\"><span class=\"m-var\">a</span> &gt; 0</span>)."
     }
   ]
 };

@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 51–53",
       "tituloHtml": "Feixe paralelas –Teorema de Tales",
       "tituloTexto": "Feixe paralelas –Teorema de Tales",
-      "resumoCurto": "Feixe paralelas –Teorema de Tales",
+      "resumoCurto": "Feixe de paralelas (r ∥ s ∥ t) corta transversais em proporção: a/b = c/d.",
       "descricaoHtml": "Em um <strong>feixe de retas paralelas</strong> (<span class=\"m-var\">a</span> // <span class=\"m-var\">b</span> // <span class=\"m-var\">c</span>) cortadas por duas retas transversais (<span class=\"m-var\">t</span> e <span class=\"m-var\">u</span>), os segmentos determinados sobre a primeira transversal são <strong>proporcionais</strong> aos segmentos correspondentes sobre a segunda transversal:",
       "formulaHtml": "<strong><span class=\"frac\"><span class=\"num\">AB</span><span class=\"den\">BC</span></span> = <span class=\"frac\"><span class=\"num\">DE</span><span class=\"den\">EF</span></span></strong> <span style=\"color:var(--text-muted);\">e também</span> <strong><span class=\"frac\"><span class=\"num\">AB</span><span class=\"den\">AC</span></span> = <span class=\"frac\"><span class=\"num\">DE</span><span class=\"den\">DF</span></span></strong>",
       "exemploHtml": "<strong>Nota histórica:</strong> Tales de Mileto (século VI a.C.) sintetizou relações geométricas fundamentais aplicadas até hoje em loteamentos, plantas urbanas e medições indiretas.",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 51 a 53"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Feixe de paralelas (<span class=\"m-inline\"><span class=\"m-var\">r</span> ∥ <span class=\"m-var\">s</span> ∥ <span class=\"m-var\">t</span></span>) corta transversais em proporção: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\"><span class=\"m-var\">d</span></span></span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 54",
       "tituloHtml": "Feixe de paralelas – Aplicação no estudo de ângulos",
       "tituloTexto": "Feixe de paralelas – Aplicação no estudo de ângulos",
-      "resumoCurto": "Feixe de paralelas – Aplicação no estudo de ângulos",
+      "resumoCurto": "Usa ângulos em paralelas para calcular aberturas e justificar proporcionalidade.",
       "descricaoHtml": "Quando retas paralelas (<span class=\"m-var\">r</span> // <span class=\"m-var\">s</span> // <span class=\"m-var\">t</span>) são cortadas por uma transversal, os ângulos formados obedecem a relações diretas:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 54"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Usa ângulos em paralelas para calcular aberturas e justificar proporcionalidade."
     }
   ]
 };

@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 107–109",
       "tituloHtml": "Equações do 1º grau com duas incógnitas",
       "tituloTexto": "Equações do 1º grau com duas incógnitas",
-      "resumoCurto": "Equações do 1º grau com duas incógnitas • Sistema de equações – Método da adição",
+      "resumoCurto": "A equação ax + by = c representa geometricamente uma reta com infinitas soluções (x, y).",
       "descricaoHtml": "Uma equação como <span class=\"m-var\">x + y = 7</span> possui <strong>infinitos pares ordenados</strong> que a tornam verdadeira:",
       "formulaHtml": "<span>(1, 6) • (2, 5) • (3, 4) • (7, 0) • (−1, 8)...</span>",
       "exemploHtml": "",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 108 e 109"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "A equação <span class=\"m-inline\"><span class=\"m-var\">a</span><span class=\"m-var\">x</span> + <span class=\"m-var\">b</span><span class=\"m-var\">y</span> = <span class=\"m-var\">c</span></span> representa geometricamente uma reta com infinitas soluções <span class=\"m-inline\">(<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>)</span>."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 110–111",
       "tituloHtml": "Sistema de equações – Método da substituição",
       "tituloTexto": "Sistema de equações – Método da substituição",
-      "resumoCurto": "Sistema de equações – Método da substituição",
+      "resumoCurto": "Isola uma variável em uma equação e substitui na outra para encontrar o par comum.",
       "descricaoHtml": "Em { y = 2x ; x + y = 15 }, trocamos y por 2x na 2ª equação:",
       "formulaHtml": "<span>x + (2x) = 15 ⇒ 3x = 15 ⇒ x = 5 e y = 10</span>",
       "exemploHtml": "",
@@ -126,7 +127,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 110 e 111"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Isola uma variável em uma equação e substitui na outra para encontrar o par comum."
     },
     {
       "id": "ramo-3",
@@ -135,7 +137,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 112–113",
       "tituloHtml": "Problemas envolvendo sistema de equações do 1º grau",
       "tituloTexto": "Problemas envolvendo sistema de equações do 1º grau",
-      "resumoCurto": "Sistema impossível e sistema indeterminado",
+      "resumoCurto": "Modela duas grandezas desconhecidas em duas equações e valida o par no enunciado.",
       "descricaoHtml": "1) Defina claramente o que representam <strong>x</strong> e <strong>y</strong>; 2) Traduza cada frase em uma equação; 3) Resolva por adição ou substituição; 4) Responda à pergunta final:",
       "formulaHtml": "<span>Total de itens: x + y = N • Total de pontos/rodas/valor: ax + by = V</span>",
       "exemploHtml": "",
@@ -173,7 +175,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 112 e 113"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Modela duas grandezas desconhecidas em duas equações e valida o par no enunciado."
     },
     {
       "id": "ramo-4",
@@ -182,7 +185,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 114–115",
       "tituloHtml": "Equações e plano cartesiano",
       "tituloTexto": "Equações e plano cartesiano",
-      "resumoCurto": "Equações e plano cartesiano",
+      "resumoCurto": "Associa cada equação linear a uma reta plotada no plano cartesiano.",
       "descricaoHtml": "Cada par ordenado (x, y) que satisfaz <span class=\"m-var\">ax + by = c</span> corresponde a um ponto do plano cartesiano. Unindo todos eles, obtemos uma <strong>reta</strong>:",
       "formulaHtml": "<span>Bastam 2 pontos distintos para traçar toda a reta!</span>",
       "exemploHtml": "",
@@ -220,7 +223,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 114 e 115"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Associa cada equação linear a uma reta plotada no plano cartesiano."
     },
     {
       "id": "ramo-5",
@@ -229,7 +233,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 116–117",
       "tituloHtml": "Resolução gráfica de sistema de equações",
       "tituloTexto": "Resolução gráfica de sistema de equações",
-      "resumoCurto": "Resolução gráfica de sistema de equações",
+      "resumoCurto": "A solução é o ponto de cruzamento das retas (paralelas ⇒ sem solução).",
       "descricaoHtml": "Quando duas retas são <strong>concorrentes</strong>, elas se cruzam em um único ponto <strong>P(x, y)</strong>, que é exatamente a solução do sistema:",
       "formulaHtml": "<span>Retas concorrentes ⇒ 1 solução única (SPD)</span>",
       "exemploHtml": "",
@@ -267,7 +271,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 116 e 117"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "A solução é o ponto de cruzamento das retas (paralelas ⇒ sem solução)."
     },
     {
       "id": "ramo-6",
@@ -276,7 +281,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 118–120",
       "tituloHtml": "Sistema de equações fracionárias",
       "tituloTexto": "Sistema de equações fracionárias",
-      "resumoCurto": "Sistema de equações fracionárias",
+      "resumoCurto": "Combina restrições, MMC ou troca de variável para resolver sistemas fracionários.",
       "descricaoHtml": "Quando o sistema apresenta frações como <strong>1/x</strong> e <strong>1/y</strong> (com x ≠ 0, y ≠ 0), a troca de variáveis transforma tudo em um sistema linear comum:",
       "formulaHtml": "<span>u = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">x</span></span> e v = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">y</span></span> ⇒ resolva para (u, v) e inverta!</span>",
       "exemploHtml": "",
@@ -314,7 +319,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 118 a 120"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Combina restrições, MMC ou troca de variável para resolver sistemas fracionários."
     }
   ]
 };

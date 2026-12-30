@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 1–2",
       "tituloHtml": "Razão",
       "tituloTexto": "Razão",
-      "resumoCurto": "Números racionais • Termos de uma razão • Razões equivalentes • Razão entre grandezas de mesma espécie • Escala • Razão entre grandezas de espécies diferentes",
+      "resumoCurto": "Compara grandezas por divisão (a/b, b ≠ 0); na escala desenho/real, iguale antes as unidades.",
       "descricaoHtml": "Todo número que pode ser escrito como razão (quociente) entre dois inteiros, com denominador diferente de zero, pertence ao conjunto dos racionais:",
       "formulaHtml": "<span>ℚ = {</span> <span class=\"frac\"><span class=\"num m-var\">a</span><span class=\"den m-var\">b</span></span> <span>| <span class=\"m-var\">a</span> ∈ ℤ , <span class=\"m-var\">b</span> ∈ ℤ* }</span>",
       "exemploHtml": "<span class=\"m-expr\"><span>5 =</span><span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">1</span></span><span>; 0,4 =</span><span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span><span>; 0,333... =</span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span></span>",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 1 e 2"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compara grandezas por divisão (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span></span>, <span class=\"m-inline\"><span class=\"m-var\">b</span> ≠ 0</span>); na escala <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-text\">desenho</span></span><span class=\"den\"><span class=\"m-text\">real</span></span></span></span>, iguale antes as unidades."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 3–4",
       "tituloHtml": "Proporção",
       "tituloTexto": "Proporção",
-      "resumoCurto": "Termos de uma proporção; Propriedade fundamental das proporções",
+      "resumoCurto": "Igualdade entre duas razões equivalentes: o produto dos extremos iguala o dos meios (a/b = c/d ⇔ a· d = b· c).",
       "descricaoHtml": "Quando duas razões são equivalentes, a igualdade entre elas forma uma <strong>proporção</strong>:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num m-var\">a</span><span class=\"den m-var\">b</span></span> <span>=</span> <span class=\"frac\"><span class=\"num m-var\">c</span><span class=\"den m-var\">d</span></span> <span style=\"font-size:0.9rem; color:var(--text-sec); margin-left:0.45rem;\">(com <span class=\"m-var\">b</span> ≠ 0 e <span class=\"m-var\">d</span> ≠ 0)</span>",
       "exemploHtml": "<strong>Exemplo das avaliações:</strong> Acertar 32 de 40 testes ou 24 de 30 testes gera a mesma nota <strong>8,0</strong> na escala de 0 a 10, pois <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">32</span><span class=\"den\">40</span></span> = <span class=\"frac\"><span class=\"num\">24</span><span class=\"den\">30</span></span> = <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> = <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">10</span></span></span>.",
@@ -168,7 +169,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 3 e 4"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Igualdade entre duas razões equivalentes: o produto dos extremos iguala o dos meios (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\"><span class=\"m-var\">d</span></span></span> ⇔ <span class=\"m-var\">a</span>· <span class=\"m-var\">d</span> = <span class=\"m-var\">b</span>· <span class=\"m-var\">c</span></span>)."
     },
     {
       "id": "ramo-3",
@@ -177,7 +179,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 5–7",
       "tituloHtml": "Regra de três",
       "tituloTexto": "Regra de três",
-      "resumoCurto": "Grandezas diretamente proporcionais • Grandezas inversamente proporcionais • Regra de três simples",
+      "resumoCurto": "Acha a incógnita multiplicando cruzado na direta (↑↑) e em linha na inversa (↑↓).",
       "descricaoHtml": "<strong>Grandeza</strong> é tudo que pode ser medido, mensurado ou contado. Duas grandezas são <strong>diretamente proporcionais</strong> quando a razão entre valores da primeira é igual à razão entre os valores correspondentes da segunda:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Propriedade:</strong> duplicando o número de ovos, duplica-se o número de bolos; triplicando um, triplica-se o outro. A razão mantém-se constante (<span class=\"m-inline\">3 : 1</span>).",
@@ -229,7 +231,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 5 a 7"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Acha a incógnita multiplicando cruzado na direta (↑↑) e em linha na inversa (↑↓)."
     },
     {
       "id": "ramo-4",
@@ -238,7 +241,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 8–10",
       "tituloHtml": "Porcentagem",
       "tituloTexto": "Porcentagem",
-      "resumoCurto": "Razão centesimal; Fator multiplicativo",
+      "resumoCurto": "Razão sobre 100 (p% = p/100): aumento multiplica por (1 + i) e desconto por (1 − i).",
       "descricaoHtml": "Uma razão é <strong>centesimal</strong> quando seu consequente (denominador) é <strong>100</strong>. Ela pode ser expressa em fração, número decimal ou taxa percentual:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">100</span></span> <span>= 0,07 = 7%</span> <span style=\"margin:0 0.5rem; color:var(--text-muted);\">|</span> <span class=\"frac\"><span class=\"num\">115</span><span class=\"den\">100</span></span> <span>= 1,15 = 115%</span>",
       "exemploHtml": "<strong>Três formas de calcular 12% de R$ 50,00:</strong><br/> • Fração: <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">100</span></span> · 50 = 6</span> | • Decimal: <span class=\"m-inline\">0,12 · 50 = 6</span> | • Regra de três: <span class=\"m-inline\">100% → 50</span> e <span class=\"m-inline\">12% → 6</span>.",
@@ -304,7 +307,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 8 a 10"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Razão sobre <span class=\"m-inline\">100</span> (<span class=\"m-inline\"><span class=\"m-var\">p</span>% = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">p</span></span><span class=\"den\">100</span></span></span>): aumento multiplica por <span class=\"m-inline\">(1 + <span class=\"m-var\">i</span>)</span> e desconto por <span class=\"m-inline\">(1 − <span class=\"m-var\">i</span>)</span>."
     },
     {
       "id": "ramo-5",
@@ -313,7 +317,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 11–18",
       "tituloHtml": "Variações e Gráficos",
       "tituloTexto": "Variações e Gráficos",
-      "resumoCurto": "Constante de proporcionalidade; Representação gráfica de proporção direta",
+      "resumoCurto": "Proporção direta gera reta pela origem (y = kx); inversa gera hipérbole (x· y = k).",
       "descricaoHtml": "Duas grandezas são diretamente proporcionais quando a razão entre seus valores correspondentes é constante:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num m-var\">y</span><span class=\"den m-var\">x</span></span> <span>=</span><span class=\"m-var\">k</span> <span style=\"margin:0 0.45rem; color:var(--text-muted);\">⇔</span> <span class=\"m-var\">y</span><span>=</span><span class=\"m-var\">k</span><span>·</span><span class=\"m-var\">x</span>",
       "exemploHtml": "Se 1 litro de combustível custa R$ 6,00 (<span class=\"m-inline\"><span class=\"m-var\">k</span> = 6</span>), então <span class=\"m-inline\"><span class=\"m-var\">y</span> = 6·<span class=\"m-var\">x</span></span>. Para 5 L paga-se R$ 30,00; dobrando para 10 L, o custo dobra para R$ 60,00.",
@@ -379,7 +383,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 11 a 18"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Proporção direta gera reta pela origem (<span class=\"m-inline\"><span class=\"m-var\">y</span> = <span class=\"m-var\">k</span><span class=\"m-var\">x</span></span>); inversa gera hipérbole (<span class=\"m-inline\"><span class=\"m-var\">x</span>· <span class=\"m-var\">y</span> = <span class=\"m-var\">k</span></span>)."
     }
   ]
 };

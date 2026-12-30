@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 19–20",
       "tituloHtml": "Área de figuras planas",
       "tituloTexto": "Área de figuras planas",
-      "resumoCurto": "Área de figuras planas",
+      "resumoCurto": "Modela áreas de retângulos, triângulos, trapézios e losangos com dimensões algébricas.",
       "descricaoHtml": "Quando as dimensões dependem de letras (<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>, <span class=\"m-var\">b</span>, <span class=\"m-var\">h</span>), escrevemos a área como expressão algébrica:",
       "formulaHtml": "<span>Retângulo: A = b · h • Quadrado: A = ℓ<sup>2</sup></span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 19 e 20"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Modela áreas de retângulos, triângulos, trapézios e losangos com dimensões algébricas."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 21–22",
       "tituloHtml": "Volume e capacidade",
       "tituloTexto": "Volume e capacidade",
-      "resumoCurto": "Volume do bloco retangular; Capacidade",
+      "resumoCurto": "Calcula volumes 3D em função de variáveis e converte para litros (1 dm3 = 1 L).",
       "descricaoHtml": "O volume mede o espaço ocupado por um sólido e é obtido multiplicando suas três dimensões:",
       "formulaHtml": "<span>V<sub>bloco</sub> = a · b · c • V<sub>cubo</sub> = a<sup>3</sup></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 21 e 22"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Calcula volumes 3D em função de variáveis e converte para litros (<span class=\"m-inline\">1 <span class=\"m-text\">dm</span><sup>3</sup> = 1 <span class=\"m-text\">L</span></span>)."
     }
   ]
 };

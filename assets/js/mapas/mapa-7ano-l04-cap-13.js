@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 76–77",
       "tituloHtml": "Equações do 1º grau com duas incógnitas",
       "tituloTexto": "Equações do 1º grau com duas incógnitas",
-      "resumoCurto": "Pares ordenados (x, y) como soluções e representação gráfica em reta no plano cartesiano.",
+      "resumoCurto": "A equação ax + by = c admite infinitos pares ordenados (x, y) como solução.",
       "descricaoHtml": "Pares ordenados (x, y) como soluções e representação gráfica em reta no plano cartesiano.",
       "formulaHtml": "<span>x + y = 6 ⇒ (0,6), (2,4), (6,0)…</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 76 e 77"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "A equação <span class=\"m-inline\"><span class=\"m-var\">a</span><span class=\"m-var\">x</span> + <span class=\"m-var\">b</span><span class=\"m-var\">y</span> = <span class=\"m-var\">c</span></span> admite infinitos pares ordenados <span class=\"m-inline\">(<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>)</span> como solução."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 78–79",
       "tituloHtml": "Sistema de equações do 1º grau",
       "tituloTexto": "Sistema de equações do 1º grau",
-      "resumoCurto": "Resolução de sistemas 2×2 pelos métodos da substituição, adição e interpretação gráfica.",
+      "resumoCurto": "Determina o par (x, y) comum às duas equações pelos métodos da substituição ou adição.",
       "descricaoHtml": "Resolução de sistemas 2×2 pelos métodos da substituição, adição e interpretação gráfica.",
       "formulaHtml": "<span>{ x + y = 10 ; x − y = 4 } ⇒ (7, 3)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 78 e 79"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Determina o par <span class=\"m-inline\">(<span class=\"m-var\">x</span>, <span class=\"m-var\">y</span>)</span> comum às duas equações pelos métodos da substituição ou adição."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 80",
       "tituloHtml": "Problemas com sistemas de equações",
       "tituloTexto": "Problemas com sistemas de equações",
-      "resumoCurto": "Modelagem de situações com duas grandezas desconhecidas (preços, idades, veículos).",
+      "resumoCurto": "Traduz duas condições em um sistema e interpreta o par encontrado na situação real.",
       "descricaoHtml": "Modelagem de situações com duas grandezas desconhecidas (preços, idades, veículos).",
       "formulaHtml": "<span>2 incógnitas + 2 informações = Sistema 2×2</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 80"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Traduz duas condições em um sistema e interpreta o par encontrado na situação real."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 81–82",
       "tituloHtml": "Desigualdades",
       "tituloTexto": "Desigualdades",
-      "resumoCurto": "Sinais de desigualdade (<, >, ≤, ≥) e propriedades aditiva e multiplicativa.",
+      "resumoCurto": "Usa <, >, ≤, ≥; multiplicar ou dividir por número negativo inverte o sinal.",
       "descricaoHtml": "Sinais de desigualdade (&lt;, &gt;, ≤, ≥) e propriedades aditiva e multiplicativa.",
       "formulaHtml": "<span>a &lt; b ⇒ −a &gt; −b</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 81 e 82"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Usa <span class=\"m-inline\">&lt;, &gt;, ≤, ≥</span>; multiplicar ou dividir por número negativo inverte o sinal."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 83–84",
       "tituloHtml": "Inequações do 1º grau com uma incógnita",
       "tituloTexto": "Inequações do 1º grau com uma incógnita",
-      "resumoCurto": "Resolução de inequações e representação do conjunto-solução na reta real.",
+      "resumoCurto": "Encontra o conjunto de valores (intervalo) que torna a desigualdade verdadeira na reta.",
       "descricaoHtml": "Resolução de inequações e representação do conjunto-solução na reta real.",
       "formulaHtml": "<span>2x − 4 &gt; 6 ⇒ x &gt; 5</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 83 e 84"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Encontra o conjunto de valores (intervalo) que torna a desigualdade verdadeira na reta."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 85",
       "tituloHtml": "Situações-problema com inequações",
       "tituloTexto": "Situações-problema com inequações",
-      "resumoCurto": "Problemas de orçamento máximo, metas mínimas e faixas de valores admissíveis.",
+      "resumoCurto": "Converte “no máximo” (≤), “no mínimo” (≥), “menor” (<) e “maior” (>) em inequações.",
       "descricaoHtml": "Problemas de orçamento máximo, metas mínimas e faixas de valores admissíveis.",
       "formulaHtml": "<span>Gasto ≤ Orçamento • Lucro &gt; Meta</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 85"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Converte “no máximo” (<span class=\"m-inline\">≤</span>), “no mínimo” (<span class=\"m-inline\">≥</span>), “menor” (<span class=\"m-inline\">&lt;</span>) e “maior” (<span class=\"m-inline\">&gt;</span>) em inequações."
     }
   ]
 };

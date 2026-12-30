@@ -311,6 +311,29 @@
 
   /* ==================== SORTEIO INTELIGENTE POR REGRA ==================== */
   function sortearQuestoes(pool, modo, qtd) {
+    if (modo === 'diagnostico') {
+      // Diagnóstica: mantém todas as questões na ordem oficial com metadados pedagógicos
+      return (pool || []).slice(0, qtd || pool.length).map(function (q, idx) {
+        return {
+          id: q.id,
+          ordem: q.ordem || (idx + 1),
+          nivel: q.nivel || 'media',
+          tipo: q.tipo || q.dimensao || 'conceitual',
+          anoOrigem: q.anoOrigem || '',
+          eixo: q.eixo || '',
+          habilidade: q.habilidade || '',
+          dimensao: q.dimensao || '',
+          distratores: Array.isArray(q.distratores) ? q.distratores.slice(0, 4) : [],
+          origemLabel: q.origemLabel || '',
+          tempo: q.tempo || TEMPO_NIVEL[q.nivel] || 60,
+          q: q.q,
+          svg: q.svg || '',
+          alts: (q.alts || []).slice(0, 4),
+          correta: q.correta,
+          res: q.res || ''
+        };
+      });
+    }
     var faceis = shuffle(pool.filter(function (q) { return q.nivel === 'facil'; }));
     var medias = shuffle(pool.filter(function (q) { return q.nivel === 'media'; }));
     var dificeis = shuffle(pool.filter(function (q) { return q.nivel === 'dificil'; }));
@@ -518,7 +541,7 @@
     ov.innerHTML =
       '<div class="arena-topbar">' +
         '<div class="arena-topbar-brand">' +
-          '<span id="ar-top-tit">🎮 Arena CMAT</span>' +
+          '<span id="ar-top-tit" class="arena-brand-inline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg><span>Arena CMAT</span></span>' +
           '<span id="ar-top-pin" class="arena-pin-chip" style="display:none;"></span>' +
         '</div>' +
         '<div class="arena-topbar-actions">' +
@@ -601,9 +624,11 @@
     atualizarBotaoSom();
     atualizarBotaoFs();
     if (tit) {
-      tit.textContent = host.modo === 'abertura'
-        ? '⚡ Revisão da Aula Passada'
-        : '🏆 Revisão da Aula — ' + (host.dadosMod ? host.dadosMod.titulo : '');
+      tit.textContent = host.modo === 'diagnostico'
+        ? '🧭 Diagnóstica — ' + (host.dadosMod ? host.dadosMod.titulo : '')
+        : (host.modo === 'abertura'
+          ? '⚡ Revisão da Aula Passada'
+          : '🏆 Revisão da Aula — ' + (host.dadosMod ? host.dadosMod.titulo : ''));
     }
     if (pinEl) {
       if (host.modalidade === 'celular' && host.pin) {
@@ -731,18 +756,22 @@
   function renderConfigModalidade() {
     host.fase = 'config';
     atualizarTopbar();
-    var poolPadrao = (host.modo === 'abertura' ? host.dadosMod.abertura : host.dadosMod.fechamento) || [];
+    var ehDiag = host.modo === 'diagnostico';
+    var poolPadrao = (ehDiag ? (host.dadosMod.questoes || host.dadosMod.fechamento) : (host.modo === 'abertura' ? host.dadosMod.abertura : host.dadosMod.fechamento)) || [];
     var opcoesQtd = Array.isArray(host.dadosMod.opcoesQtd) && host.dadosMod.opcoesQtd.length
       ? host.dadosMod.opcoesQtd
       : null;
-    var qPadrao = opcoesQtd ? opcoesQtd[opcoesQtd.length - 1] : (host.modo === 'abertura' ? 5 : 8);
+    var qPadrao = ehDiag ? poolPadrao.length : (opcoesQtd ? opcoesQtd[opcoesQtd.length - 1] : (host.modo === 'abertura' ? 5 : 8));
     var qExp = host.modo === 'abertura' ? 8 : 12;
-    if (opcoesQtd && opcoesQtd.indexOf(host.qtd) === -1) host.qtd = qPadrao;
+    if (ehDiag) host.qtd = poolPadrao.length;
+    else if (opcoesQtd && opcoesQtd.indexOf(host.qtd) === -1) host.qtd = qPadrao;
     var subInfo = host.dadosMod.subtituloConfig
       ? esc(host.dadosMod.subtituloConfig)
-      : (host.modo === 'abertura'
-        ? 'Revisão rápida de ' + esc(host.dadosMod.moduloAnterior || 'aula passada') + ' + resgate conceitual • foco em % e quem gabaritar.'
-        : 'Questões baseadas nos Exercícios de Aplicação • celebração coletiva + pódio de corpo inteiro.');
+      : (ehDiag
+        ? 'Sem pódio, sem bônus de velocidade e sem gabarito durante a aplicação. As respostas vão para a matriz privada do professor.'
+        : (host.modo === 'abertura'
+          ? 'Revisão rápida de ' + esc(host.dadosMod.moduloAnterior || 'aula passada') + ' + resgate conceitual • foco em % e quem gabaritar.'
+          : 'Questões baseadas nos Exercícios de Aplicação • celebração coletiva + pódio de corpo inteiro.'));
     var botoesQtdHtml = opcoesQtd
       ? opcoesQtd.map(function (n, idx) {
           var lbl = idx === opcoesQtd.length - 1 ? (n + ' questões (completa)') : (n + ' questões (rápida)');
@@ -756,7 +785,7 @@
         '<div>' +
           '<span class="arena-pill-origem">' + esc(host.dadosMod.referencia || '') + '</span>' +
           '<h2 style="margin:0.55rem 0 0.25rem;font-size:1.4rem;">' +
-            (host.modo === 'abertura' ? '⚡ Revisão da Aula Passada' : '🏆 Revisão da Aula') +
+            (ehDiag ? '🧭 Avaliação Diagnóstica' : (host.modo === 'abertura' ? '⚡ Revisão da Aula Passada' : '🏆 Revisão da Aula')) +
           '</h2>' +
           '<p style="margin:0;color:#475569;font-size:0.9rem;">' + subInfo + '</p>' +
         '</div>' +
@@ -765,7 +794,7 @@
           '<button type="button" class="arena-mode-card" id="ar-pick-cel">' +
             '<strong style="color:#1D4ED8;">📱 Ao vivo no celular</strong>' +
             '<span>Sala com PIN + QR Code offline. Cada aluno entra com seu Passaporte (<code>CMAT-XXXX-XXXX</code>), sem opção de troca. ' +
-              (host.modo === 'abertura' ? 'Mostra % acertos/erros e quem gabaritar.' : 'Inclui pódio fiel ao Kahoot! e salva histórico separado das ★.') +
+              (ehDiag ? 'Oculta acerto/erro até o fim e salva matriz completa aluno × questão.' : (host.modo === 'abertura' ? 'Mostra % acertos/erros e quem gabaritar.' : 'Inclui pódio fiel ao Kahoot! e salva histórico separado das ★.')) +
             '</span>' +
           '</button>' +
           '<button type="button" class="arena-mode-card" id="ar-pick-mao">' +
@@ -774,11 +803,15 @@
           '</button>' +
         '</div>' +
 
-        '<details class="arena-details-expand">' +
-          '<summary>Aula dupla / Revisão (ajustar quantidade — padrão: ' + qPadrao + ' questões)</summary>' +
-          '<div class="arena-qty-row">' + botoesQtdHtml + '</div>' +
-          '<div style="font-size:0.78rem;color:#64748B;margin-top:0.5rem;">Tempo após 5 s de leitura: 30 s / 60 s / 90 s (sempre com botão <strong>+30 s</strong> disponível).</div>' +
-        '</details>' +
+        (ehDiag
+          ? '<div style="font-size:0.82rem;color:#475569;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:0.65rem 0.85rem;">' +
+              '<strong>Bloco completo:</strong> ' + poolPadrao.length + ' questões na ordem oficial (45 s / 75 s / 120 s após 5 s de leitura, com <strong>+30 s</strong> e <strong>Encerrar questão</strong> sempre disponíveis).' +
+            '</div>'
+          : '<details class="arena-details-expand">' +
+              '<summary>Aula dupla / Revisão (ajustar quantidade — padrão: ' + qPadrao + ' questões)</summary>' +
+              '<div class="arena-qty-row">' + botoesQtdHtml + '</div>' +
+              '<div style="font-size:0.78rem;color:#64748B;margin-top:0.5rem;">Tempo após 5 s de leitura: 30 s / 60 s / 90 s (sempre com botão <strong>+30 s</strong> disponível).</div>' +
+            '</details>') +
 
         '<div id="ar-cfg-erro" style="display:none;color:#B91C1C;font-weight:700;font-size:0.88rem;background:#FEF2F2;border:1px solid #FECACA;padding:0.65rem 0.85rem;border-radius:10px;"></div>' +
       '</div>';
@@ -795,7 +828,9 @@
 
   /* ==================== 3) MODO CELULAR (AO VIVO) ==================== */
   function iniciarOnlineCelular() {
-    var pool = host.modo === 'abertura' ? host.dadosMod.abertura : host.dadosMod.fechamento;
+    var pool = host.modo === 'diagnostico'
+      ? (host.dadosMod.questoes || host.dadosMod.fechamento || [])
+      : (host.modo === 'abertura' ? host.dadosMod.abertura : host.dadosMod.fechamento);
     host.modalidade = 'celular';
     host.questoes = sortearQuestoes(pool, host.modo, host.qtd);
     var errEl = host.stage.querySelector('#ar-cfg-erro');
@@ -808,6 +843,9 @@
       modulo: host.moduloId,
       titulo: host.dadosMod.titulo,
       modo: host.modo,
+      turma: host.dadosMod.turma || '',
+      serie: host.dadosMod.serie || '',
+      bloco: host.dadosMod.bloco || 0,
       questoes: host.questoes
     }).then(function (d) {
       if (!d || !d.ok) {
@@ -986,7 +1024,7 @@
           '<div class="arena-timer-wrap">' +
             '<button type="button" class="arena-btn-plus30" id="ar-btn-plus30">+30 s</button>' +
             '<div class="arena-timer-circle leitura" id="ar-timer-num">5</div>' +
-            '<button type="button" class="cmat-arena-btn-sec" id="ar-btn-encerrar-q">Revelar agora</button>' +
+            '<button type="button" class="cmat-arena-btn-sec" id="ar-btn-encerrar-q">' + (host.modo === 'diagnostico' ? 'Encerrar questão' : 'Revelar agora') + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="arena-leitura-banner" id="ar-leitura-ban">👀 Tempo de leitura — botões liberam em <strong id="ar-leit-s">5</strong> s</div>' +
@@ -1061,43 +1099,62 @@
     var pctAc = tot > 0 ? Math.round((ac / tot) * 100) : 0;
     var pctEr = tot > 0 ? (100 - pctAc) : 0;
     var ehUltima = (host.qIdx + 1 >= host.questoes.length);
+    var ehDiag = (host.modo === 'diagnostico');
 
-    somRevelar();
-    host.stage.innerHTML =
-      '<div class="arena-q-shell">' +
-        '<div class="arena-q-hud">' +
-          '<span class="arena-pill-count">Questão ' + (host.qIdx + 1) + ' de ' + host.questoes.length + ' • Gabarito</span>' +
-          '<button type="button" class="cmat-arena-btn-blue" id="ar-btn-next-q">' +
-            (ehUltima ? 'Ver resultado final →' : (host.modo === 'fechamento' ? 'Próxima (ou Placar) →' : 'Próxima questão →')) +
-          '</button>' +
-        '</div>' +
-        '<div class="arena-stat-banner">' +
-          '<div class="arena-stat-nums">' +
-            '<span style="color:#15803D;">✓ ' + pctAc + '% acertos (' + ac + ')</span>' +
-            '<span style="color:#475569;">' + tot + ' de ' + host.totalJog + ' responderam</span>' +
-            '<span style="color:#B91C1C;">✕ ' + pctEr + '% erros (' + er + ')</span>' +
+    if (ehDiag) {
+      somLiberar();
+      host.stage.innerHTML =
+        '<div class="arena-q-shell">' +
+          '<div class="arena-q-hud">' +
+            '<span class="arena-pill-count">Questão ' + (host.qIdx + 1) + ' de ' + host.questoes.length + ' • Registrada</span>' +
+            '<button type="button" class="cmat-arena-btn-blue" id="ar-btn-next-q">' +
+              (ehUltima ? 'Encerrar e ver diagnóstico →' : 'Próxima questão →') +
+            '</button>' +
           '</div>' +
-          '<div class="arena-stat-track">' +
-            '<div class="arena-stat-ok" style="width:' + pctAc + '%;"></div>' +
-            '<div class="arena-stat-err" style="width:' + pctEr + '%;"></div>' +
+          '<div class="arena-panel-card" style="text-align:center;max-width:720px;margin:0 auto;">' +
+            '<div style="font-size:2.4rem;">✅</div>' +
+            '<h2 style="margin:0;">Respostas registradas!</h2>' +
+            '<p style="margin:0;color:#475569;"><strong>' + tot + ' de ' + host.totalJog + '</strong> alunos responderam. O gabarito permanece oculto durante a Avaliação Diagnóstica para não influenciar as próximas rodadas.</p>' +
           '</div>' +
-        '</div>' +
-        '<div class="arena-q-card">' +
-          '<div class="arena-q-text">' + q.q + '</div>' +
-          (q.svg ? '<div class="arena-q-svg">' + q.svg + '</div>' : '') +
-        '</div>' +
-        '<div class="arena-alts-grid">' +
-          q.alts.map(function (a, i) {
-            var cls = i === q.correta ? 'vencedora' : 'esmaecida';
-            return '<div class="arena-alt-tile c' + i + ' ' + cls + '">' +
-              '<span class="arena-alt-shape">' + SHAPES[i] + '</span>' +
-              '<span>' + a + '</span>' +
-              '<span class="arena-alt-count">' + (host.dist[i] || 0) + '</span>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-        (q.res ? '<div class="arena-feedback-box">💡 <strong>Por quê?</strong> ' + q.res + '</div>' : '') +
-      '</div>';
+        '</div>';
+    } else {
+      somRevelar();
+      host.stage.innerHTML =
+        '<div class="arena-q-shell">' +
+          '<div class="arena-q-hud">' +
+            '<span class="arena-pill-count">Questão ' + (host.qIdx + 1) + ' de ' + host.questoes.length + ' • Gabarito</span>' +
+            '<button type="button" class="cmat-arena-btn-blue" id="ar-btn-next-q">' +
+              (ehUltima ? 'Ver resultado final →' : (host.modo === 'fechamento' ? 'Próxima (ou Placar) →' : 'Próxima questão →')) +
+            '</button>' +
+          '</div>' +
+          '<div class="arena-stat-banner">' +
+            '<div class="arena-stat-nums">' +
+              '<span style="color:#15803D;">✓ ' + pctAc + '% acertos (' + ac + ')</span>' +
+              '<span style="color:#475569;">' + tot + ' de ' + host.totalJog + ' responderam</span>' +
+              '<span style="color:#B91C1C;">✕ ' + pctEr + '% erros (' + er + ')</span>' +
+            '</div>' +
+            '<div class="arena-stat-track">' +
+              '<div class="arena-stat-ok" style="width:' + pctAc + '%;"></div>' +
+              '<div class="arena-stat-err" style="width:' + pctEr + '%;"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="arena-q-card">' +
+            '<div class="arena-q-text">' + q.q + '</div>' +
+            (q.svg ? '<div class="arena-q-svg">' + q.svg + '</div>' : '') +
+          '</div>' +
+          '<div class="arena-alts-grid">' +
+            q.alts.map(function (a, i) {
+              var cls = i === q.correta ? 'vencedora' : 'esmaecida';
+              return '<div class="arena-alt-tile c' + i + ' ' + cls + '">' +
+                '<span class="arena-alt-shape">' + SHAPES[i] + '</span>' +
+                '<span>' + a + '</span>' +
+                '<span class="arena-alt-count">' + (host.dist[i] || 0) + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+          (q.res ? '<div class="arena-feedback-box">💡 <strong>Por quê?</strong> ' + q.res + '</div>' : '') +
+        '</div>';
+    }
 
     if (host.modo === 'fechamento' && host.todosAcertaram) {
       mostrarParabensTurma();
@@ -1113,10 +1170,12 @@
           if (d && d.ok) {
             host.jogadores = d.jogadores || host.jogadores;
             host.estatisticas = d.estatisticas || [];
+            if (Array.isArray(d.matrizRespostas)) host.matrizRespostas = d.matrizRespostas;
           }
           host.fase = 'fim';
           salvarResumoNoServidor();
-          if (host.modo === 'abertura') renderResumoAbertura();
+          if (ehDiag) renderResumoDiagnostico();
+          else if (host.modo === 'abertura') renderResumoAbertura();
           else renderPodioKahoot();
         }).catch(function () {
           btnNextQ.disabled = false;
@@ -1213,6 +1272,55 @@
       baixarCsv('cmat-revisao-' + host.moduloId + '.csv', rows);
     });
     host.stage.querySelector('#ar-ab-erradas').addEventListener('click', function () { renderModalErradas(maisErradas); });
+  }
+
+  /* ==================== 4B) RESUMO DA AVALIAÇÃO DIAGNÓSTICA ==================== */
+  function renderResumoDiagnostico() {
+    atualizarTopbar();
+    var totAlunos = (host.jogadores || []).length;
+    var totalQ = host.questoes.length || 1;
+    var somaPct = 0;
+    (host.jogadores || []).forEach(function (j) { somaPct += ((j.acertos || 0) / totalQ) * 100; });
+    var mediaTurma = totAlunos > 0 ? Math.round(somaPct / totAlunos) : 0;
+
+    // Dispara callback opcional para a página Avaliações Diagnósticas persistir/exibir imediatamente
+    if (host.dadosMod && typeof host.dadosMod.aoFinalizarDiag === 'function') {
+      try {
+        host.dadosMod.aoFinalizarDiag({
+          pin: host.pin,
+          turma: host.dadosMod.turma || '',
+          serie: host.dadosMod.serie || '',
+          bloco: host.dadosMod.bloco || 0,
+          estatisticas: host.estatisticas || [],
+          jogadores: host.jogadores || [],
+          matrizRespostas: host.matrizRespostas || []
+        });
+      } catch (e) {}
+    }
+
+    host.stage.innerHTML =
+      '<div class="arena-panel-card" style="max-width:860px;text-align:center;">' +
+        '<div style="font-size:2.4rem;">🧭</div>' +
+        '<h2 style="margin:0;">Bloco Diagnóstico Concluído!</h2>' +
+        '<p style="margin:0;color:#475569;"><strong>' + totAlunos + '</strong> alunos registrados • Média da turma neste bloco: <strong>' + mediaTurma + '%</strong> (sem exibir notas individuais nem pódio no projetor).</p>' +
+        '<div style="font-size:0.84rem;color:#334155;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:0.75rem 0.9rem;text-align:left;">' +
+          '<strong>Matriz aluno × questão gravada:</strong> as respostas individuais, habilidades, dimensões e distratores foram enviados para a aba privada <code>DiagnosticoRespostas</code> no Google Sheets.' +
+          '<br/>Para visualizar o diagnóstico completo (mapa de calor, lacunas e destaques) com segurança, feche esta projeção e abra o relatório na página <strong>Avaliações Diagnósticas</strong>.' +
+        '</div>' +
+        '<div style="display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;margin-top:0.35rem;">' +
+          '<button type="button" class="cmat-arena-btn-sec" id="ar-diag-csv">Exportar CSV (docente)</button>' +
+          '<button type="button" class="cmat-arena-btn-blue" id="ar-diag-fechar">Concluir e ver relatório →</button>' +
+        '</div>' +
+      '</div>';
+
+    host.stage.querySelector('#ar-diag-csv').addEventListener('click', function () {
+      var rows = [['Turma', 'Serie', 'Bloco', 'ChaveHash', 'Codinome', 'QuestaoId', 'Ordem', 'AnoOrigem', 'Eixo', 'Habilidade', 'Dimensao', 'AltIdx', 'CorretaIdx', 'Acertou', 'TempoMs', 'Distrator']];
+      (host.matrizRespostas || []).forEach(function (m) {
+        rows.push([m.turma, host.dadosMod.serie || '', host.dadosMod.bloco || '', m.chaveHash, m.nome, m.qId, m.ordem, m.anoOrigem, m.eixo, m.habilidade, m.dimensao, m.altIdx, m.corretaIdx, m.ok ? 1 : 0, m.ms, m.distrator]);
+      });
+      baixarCsv('cmat-diagnostico-' + host.moduloId + '-' + (host.pin || 'sessao') + '.csv', rows);
+    });
+    host.stage.querySelector('#ar-diag-fechar').addEventListener('click', fecharArena);
   }
 
   /* ==================== 5) PÓDIO FIEL AO KAHOOT! ==================== */
@@ -1714,11 +1822,14 @@
     }
     host.moduloId = moduloId;
     host.dadosMod = bancoObj;
-    host.modo = modo === 'abertura' ? 'abertura' : 'fechamento';
-    host.qtd = (Array.isArray(bancoObj.opcoesQtd) && bancoObj.opcoesQtd.length)
-      ? bancoObj.opcoesQtd[bancoObj.opcoesQtd.length - 1]
-      : ((bancoObj.fechamento || []).length || 10);
+    host.modo = modo === 'diagnostico' ? 'diagnostico' : (modo === 'abertura' ? 'abertura' : 'fechamento');
+    host.qtd = host.modo === 'diagnostico'
+      ? ((bancoObj.questoes || bancoObj.fechamento || []).length || 15)
+      : ((Array.isArray(bancoObj.opcoesQtd) && bancoObj.opcoesQtd.length)
+        ? bancoObj.opcoesQtd[bancoObj.opcoesQtd.length - 1]
+        : ((bancoObj.fechamento || []).length || 10));
     host.senhaProf = senhaPreAut;
+    host.matrizRespostas = [];
     host.votosMao = {};
     host.reveladoMao = {};
     host.podiumSkip = false;

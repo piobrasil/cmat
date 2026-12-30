@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 55–56",
       "tituloHtml": "Quadrado da soma e da diferença de dois termos",
       "tituloTexto": "Quadrado da soma e da diferença de dois termos",
-      "resumoCurto": "Quadrado da soma e da diferença de dois termos",
+      "resumoCurto": "Expansão imediata: (a ± b)2 = a2 ± 2ab + b2 — nunca esqueça o termo 2ab.",
       "descricaoHtml": "Ao multiplicar (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>) por ele mesmo aplicando a propriedade distributiva, obtemos sempre um trinômio:",
       "formulaHtml": "(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<sup>2</sup> = <strong><span class=\"m-var\">a</span><sup>2</sup> + 2<span class=\"m-var\">ab</span> + <span class=\"m-var\">b</span><sup>2</sup></strong>",
       "exemploHtml": "(2<span class=\"m-var\">x</span> + 5)<sup>2</sup> = (2<span class=\"m-var\">x</span>)<sup>2</sup> + 2 · (2<span class=\"m-var\">x</span>) · 5 + 5<sup>2</sup> = <strong>4<span class=\"m-var\">x</span><sup>2</sup> + 20<span class=\"m-var\">x</span> + 25</strong>.",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 55 e 56"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Expansão imediata: <span class=\"m-inline\">(<span class=\"m-var\">a</span> ± <span class=\"m-var\">b</span>)<sup>2</sup> = <span class=\"m-var\">a</span><sup>2</sup> ± 2<span class=\"m-var\">a</span><span class=\"m-var\">b</span> + <span class=\"m-var\">b</span><sup>2</sup></span> — nunca esqueça o termo <span class=\"m-inline\">2<span class=\"m-var\">a</span><span class=\"m-var\">b</span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 57–58",
       "tituloHtml": "Produto da soma pela diferença de dois termos",
       "tituloTexto": "Produto da soma pela diferença de dois termos",
-      "resumoCurto": "Produto da soma pela diferença de dois termos",
+      "resumoCurto": "O termo do meio se anula deixando apenas a diferença dos quadrados: (a + b)(a − b) = a2 − b2.",
       "descricaoHtml": "Ao aplicar a distributiva em (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>), os termos −<span class=\"m-var\">ab</span> e +<span class=\"m-var\">ab</span> são opostos e se anulam:",
       "formulaHtml": "(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>) = <strong><span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">b</span><sup>2</sup></strong>",
       "exemploHtml": "<strong>Exemplo algébrico:</strong> (5<span class=\"m-var\">x</span> + 3<span class=\"m-var\">y</span>)(5<span class=\"m-var\">x</span> − 3<span class=\"m-var\">y</span>) = (5<span class=\"m-var\">x</span>)<sup>2</sup> − (3<span class=\"m-var\">y</span>)<sup>2</sup> = <strong>25<span class=\"m-var\">x</span><sup>2</sup> − 9<span class=\"m-var\">y</span><sup>2</sup></strong>.",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 57 e 58"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "O termo do meio se anula deixando apenas a diferença dos quadrados: <span class=\"m-inline\">(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>) = <span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">b</span><sup>2</sup></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 59",
       "tituloHtml": "Racionalização com produto notável",
       "tituloTexto": "Racionalização com produto notável",
-      "resumoCurto": "Produto notável aplicado na racionalização de denominadores",
+      "resumoCurto": "Multiplica pelo conjugado (√a ∓ √b) para racionalizar somas ou diferenças no denominador.",
       "descricaoHtml": "Quando o denominador é uma soma ou diferença com radicais quadráticos — como <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> + <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span> ou <span class=\"m-var\">a</span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span> —, multiplicamos numerador e denominador pelo <strong>fator conjugado</strong> (trocando o sinal entre os dois termos):",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">k</span></span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> + <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span></span></span> · <span class=\"frac\"><span class=\"num\"><span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span></span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span></span></span> = <strong><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">k</span>(<span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> − <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span>)</span><span class=\"den\"><span class=\"m-var\">a</span> − <span class=\"m-var\">b</span></span></span></strong>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 59"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplica pelo conjugado <span class=\"m-inline\">(<span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"m-var\">a</span></span></span> ∓ <span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"m-var\">b</span></span></span>)</span> para racionalizar somas ou diferenças no denominador."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 60–61",
       "tituloHtml": "Cubo da soma e da diferença de dois termos",
       "tituloTexto": "Cubo da soma e da diferença de dois termos",
-      "resumoCurto": "Cubo da soma e da diferença de dois termos",
+      "resumoCurto": "Expande potências cúbicas sem distributiva: (a ± b)3 = a3 ± 3a2b + 3ab2 ± b3.",
       "descricaoHtml": "Escrevendo (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<sup>3</sup> = (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<sup>2</sup> · (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>) e aplicando a distributiva, obtemos quatro termos:",
       "formulaHtml": "(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<sup>3</sup> = <strong><span class=\"m-var\">a</span><sup>3</sup> + 3<span class=\"m-var\">a</span><sup>2</sup><span class=\"m-var\">b</span> + 3<span class=\"m-var\">ab</span><sup>2</sup> + <span class=\"m-var\">b</span><sup>3</sup></strong>",
       "exemploHtml": "(<span class=\"m-var\">x</span> + 2)<sup>3</sup> = <span class=\"m-var\">x</span><sup>3</sup> + 3<span class=\"m-var\">x</span><sup>2</sup>(2) + 3<span class=\"m-var\">x</span>(2<sup>2</sup>) + 2<sup>3</sup> = <strong><span class=\"m-var\">x</span><sup>3</sup> + 6<span class=\"m-var\">x</span><sup>2</sup> + 12<span class=\"m-var\">x</span> + 8</strong>.",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 60 e 61"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Expande potências cúbicas sem distributiva: <span class=\"m-inline\">(<span class=\"m-var\">a</span> ± <span class=\"m-var\">b</span>)<sup>3</sup> = <span class=\"m-var\">a</span><sup>3</sup> ± 3<span class=\"m-var\">a</span><sup>2</sup><span class=\"m-var\">b</span> + 3<span class=\"m-var\">a</span><span class=\"m-var\">b</span><sup>2</sup> ± <span class=\"m-var\">b</span><sup>3</sup></span>."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 62",
       "tituloHtml": "Quadrado da soma de três termos",
       "tituloTexto": "Quadrado da soma de três termos",
-      "resumoCurto": "Quadrado da soma de três termos",
+      "resumoCurto": "Soma os três quadrados e todos os duplos produtos: (a + b + c)2 = a2 + b2 + c2 + 2ab + 2ac + 2bc.",
       "descricaoHtml": "Agrupando [(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>) + <span class=\"m-var\">c</span>]<sup>2</sup> e expandindo, obtemos sempre <strong>6 termos</strong>:",
       "formulaHtml": "(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span> + <span class=\"m-var\">c</span>)<sup>2</sup> = <strong><span class=\"m-var\">a</span><sup>2</sup> + <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup> + 2<span class=\"m-var\">ab</span> + 2<span class=\"m-var\">ac</span> + 2<span class=\"m-var\">bc</span></strong>",
       "exemploHtml": "<strong>Com termos negativos:</strong> trate cada sinal como parte do termo! Em (<span class=\"m-var\">x</span> − <span class=\"m-var\">y</span> + 3)<sup>2</sup>, faça <span class=\"m-var\">a</span> = <span class=\"m-var\">x</span>, <span class=\"m-var\">b</span> = <strong>−<span class=\"m-var\">y</span></strong> e <span class=\"m-var\">c</span> = 3.",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 62"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Soma os três quadrados e todos os duplos produtos: <span class=\"m-inline\">(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span> + <span class=\"m-var\">c</span>)<sup>2</sup> = <span class=\"m-var\">a</span><sup>2</sup> + <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup> + 2<span class=\"m-var\">a</span><span class=\"m-var\">b</span> + 2<span class=\"m-var\">a</span><span class=\"m-var\">c</span> + 2<span class=\"m-var\">b</span><span class=\"m-var\">c</span></span>."
     }
   ]
 };

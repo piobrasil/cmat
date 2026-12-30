@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 96",
       "tituloHtml": "Razão trigonométrica tangente",
       "tituloTexto": "Razão trigonométrica tangente",
-      "resumoCurto": "Razão cateto oposto / cateto adjacente, inclinação e invariância por semelhança",
+      "resumoCurto": "Razão tgα = CO/CA depende só do ângulo agudo α, nunca do tamanho.",
       "descricaoHtml": "Em qualquer triângulo retângulo que possua um ângulo agudo α, a razão entre o <strong>cateto oposto</strong> a α e o <strong>cateto adjacente</strong> a α é constante:",
       "formulaHtml": "<strong>tg(α) = <span class=\"frac\"><span class=\"num\">Cateto Oposto a α</span><span class=\"den\">Cateto Adjacente a α</span></span></strong>",
       "exemploHtml": "<strong>No cotidiano:</strong> uma rampa que sobe 2 m em 10 m horizontais tem inclinação tg(α) = 2/10 = 0,20 (ou <strong>20%</strong>).",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 96"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Razão <span class=\"m-inline\">tgα = <span class=\"frac\"><span class=\"num\"><span class=\"m-text\">CO</span></span><span class=\"den\"><span class=\"m-text\">CA</span></span></span></span> depende só do ângulo agudo <span class=\"m-inline\">α</span>, nunca do tamanho."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 97",
       "tituloHtml": "Outras razões trigonométricas: seno e cosseno",
       "tituloTexto": "Outras razões trigonométricas: seno e cosseno",
-      "resumoCurto": "Seno, cosseno, tangente, ângulos complementares e identidade fundamental",
+      "resumoCurto": "No triângulo retângulo: senα = CO/Hip e cosα = CA/Hip.",
       "descricaoHtml": "Seno, cosseno, tangente, ângulos complementares e identidade fundamental",
       "formulaHtml": "<span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">Cateto Oposto</span><span class=\"den\">Hipotenusa</span></span></span>",
       "exemploHtml": "<strong>Limites naturais:</strong> como a hipotenusa é sempre o maior lado, para qualquer ângulo agudo α vale <strong>0 &lt; sen(α) &lt; 1</strong> e <strong>0 &lt; cos(α) &lt; 1</strong>.",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 97"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "No triângulo retângulo: <span class=\"m-inline\">senα = <span class=\"frac\"><span class=\"num\"><span class=\"m-text\">CO</span></span><span class=\"den\"><span class=\"m-text\">Hip</span></span></span></span> e <span class=\"m-inline\">cosα = <span class=\"frac\"><span class=\"num\"><span class=\"m-text\">CA</span></span><span class=\"den\"><span class=\"m-text\">Hip</span></span></span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 98–99",
       "tituloHtml": "Problemas utilizando a tabela trigonométrica",
       "tituloTexto": "Problemas utilizando a tabela trigonométrica",
-      "resumoCurto": "Leitura da tabela trigonométrica (1° a 89°) e medições indiretas",
+      "resumoCurto": "Usa a tabela trigonométrica para determinar lados ou ângulos desconhecidos.",
       "descricaoHtml": "Quando o ângulo não é notável (ex.: 23°, 38°, 52°), consultamos a tabela trigonométrica (4 casas decimais) e seguimos 3 passos:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Comportamento na tabela:</strong> de 1° a 89°, <strong>sen</strong> e <strong>tg crescem</strong> enquanto <strong>cos decresce</strong>; em 45°, sen(45°) = cos(45°) e tg(45°) = 1.",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 98 e 99"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Usa a tabela trigonométrica para determinar lados ou ângulos desconhecidos."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 100–101",
       "tituloHtml": "Razões trigonométricas de 30°, 45° e 60°",
       "tituloTexto": "Razões trigonométricas de 30°, 45° e 60°",
-      "resumoCurto": "Dedução geométrica e tabela exata dos ângulos notáveis com radicais",
+      "resumoCurto": "Ângulos notáveis (30°, 45°, 60°): valores exatos com 1/2, √2/2, √3/2.",
       "descricaoHtml": "Obtidos exatamente por Pitágoras no quadrado (45°) e no triângulo equilátero (30° e 60°):",
       "formulaHtml": "",
       "exemploHtml": "<strong>Padrão fácil de memorizar:</strong> nos senos de 30°, 45° e 60°, os numeradores são √1, √2, √3 (tudo sobre 2). Os cossenos vêm na ordem inversa: √3, √2, √1 (sobre 2)!",
@@ -192,7 +195,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 100 e 101"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Ângulos notáveis (<span class=\"m-inline\">30<sup>°</sup>, 45<sup>°</sup>, 60<sup>°</sup></span>): valores exatos com <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span></span>, <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">2</span></span></span><span class=\"den\">2</span></span></span>, <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">3</span></span></span><span class=\"den\">2</span></span></span>."
     },
     {
       "id": "ramo-5",
@@ -201,7 +205,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 102",
       "tituloHtml": "Situações-problema",
       "tituloTexto": "Situações-problema",
-      "resumoCurto": "Ângulos de elevação, depressão e problemas integrados de trigonometria",
+      "resumoCurto": "Calcula alturas inacessíveis, rampas e sombras com ângulos de elevação e depressão.",
       "descricaoHtml": "Ambos são medidos sempre a partir da <strong>linha horizontal</strong> do observador (nunca a partir da parede ou da vertical!):",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -239,7 +243,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 102"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Calcula alturas inacessíveis, rampas e sombras com ângulos de elevação e depressão."
     }
   ]
 };

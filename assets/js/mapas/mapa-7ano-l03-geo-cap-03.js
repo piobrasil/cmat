@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 10",
       "tituloHtml": "Ângulo: conceito e medida",
       "tituloTexto": "Ângulo: conceito e medida",
-      "resumoCurto": "Elementos do ângulo, transferidor e classificação (agudo, reto, obtuso)",
+      "resumoCurto": "Mede a abertura entre semirretas em graus: agudo (< 90°), reto (90°), obtuso ou raso (180°).",
       "descricaoHtml": "Um ângulo é formado por duas semirretas de mesma origem (vértice O). Medimos sua abertura em graus (°):",
       "formulaHtml": "<span>1 volta = 360° • Meia volta = 180° • <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> volta = 90°</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 10"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Mede a abertura entre semirretas em graus: agudo (<span class=\"m-inline\">&lt; 90<sup>°</sup></span>), reto (<span class=\"m-inline\">90<sup>°</sup></span>), obtuso ou raso (<span class=\"m-inline\">180<sup>°</sup></span>)."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 11",
       "tituloHtml": "Bissetriz de um ângulo",
       "tituloTexto": "Bissetriz de um ângulo",
-      "resumoCurto": "Semirreta que divide o ângulo em duas partes congruentes",
+      "resumoCurto": "Semirreta que parte do vértice e divide o ângulo em duas partes congruentes (α/2).",
       "descricaoHtml": "A bissetriz de AÔB é a semirreta interna de origem O que divide o ângulo em duas partes congruentes:",
       "formulaHtml": "<span>m(AÔP) = m(PÔB) = <span class=\"frac\"><span class=\"num\">m(AÔB)</span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 11"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Semirreta que parte do vértice e divide o ângulo em duas partes congruentes (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">α</span><span class=\"den\">2</span></span></span>)."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 12",
       "tituloHtml": "Ângulos congruentes com compasso",
       "tituloTexto": "Ângulos congruentes com compasso",
-      "resumoCurto": "Transporte e construção geométrica de ângulos congruentes",
+      "resumoCurto": "Copia a abertura exata de um ângulo usando apenas arcos de compasso e régua sem escala.",
       "descricaoHtml": "Dois ângulos são congruentes (AÔB ≅ CÔ'D) quando possuem exatamente a mesma medida em graus:",
       "formulaHtml": "<span>AÔB ≅ CÔ'D ⇔ m(AÔB) = m(CÔ'D)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 12"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Copia a abertura exata de um ângulo usando apenas arcos de compasso e régua sem escala."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 13",
       "tituloHtml": "Ângulos adjacentes, consecutivos e OPV",
       "tituloTexto": "Ângulos adjacentes, consecutivos e OPV",
-      "resumoCurto": "Relações entre ângulos que compartilham vértice e lados",
+      "resumoCurto": "Adjacentes dividem um lado sem sobrepor; opostos pelo vértice são sempre congruentes.",
       "descricaoHtml": "Ângulos consecutivos têm mesmo vértice e um lado comum. São adjacentes quando, além disso, NÃO têm pontos internos em comum:",
       "formulaHtml": "<span>Adjacentes sobre uma reta ⇒ α + β = 180°</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 13"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Adjacentes dividem um lado sem sobrepor; opostos pelo vértice são sempre congruentes."
     }
   ]
 };

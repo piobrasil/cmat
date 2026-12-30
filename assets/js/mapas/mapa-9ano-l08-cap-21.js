@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 163–165",
       "tituloHtml": "Contagem",
       "tituloTexto": "Contagem",
-      "resumoCurto": "Princípio Fundamental da Contagem; Diagrama de árvore; Repetição e restrições",
+      "resumoCurto": "Ordem importa: arranjo/permutação (n!); ordem não importa: combinação Cn,p.",
       "descricaoHtml": "Se uma decisão ocorre em etapas independentes sucessivas com <strong><span class=\"m-var\">n</span><sub>1</sub>, <span class=\"m-var\">n</span><sub>2</sub>, …, <span class=\"m-var\">n</span><sub>k</sub></strong> opções em cada etapa, o total de possibilidades é o <strong>produto</strong>:",
       "formulaHtml": "<strong>Total</strong> = <span class=\"m-var\">n</span><sub>1</sub> · <span class=\"m-var\">n</span><sub>2</sub> · … · <span class=\"m-var\">n</span><sub>k</sub>",
       "exemploHtml": "<strong>Placas Mercosul (LLLNLNN):</strong> 26<sup>4</sup> · 10<sup>3</sup> = <strong>456.976.000</strong> combinações (contra 175.760.000 do padrão antigo LLL-NNNN).",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 163 a 165"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Ordem importa: arranjo/permutação (<span class=\"m-inline\"><span class=\"m-var\">n</span>!</span>); ordem não importa: combinação <span class=\"m-inline\"><span class=\"m-var\">C</span><sub><span class=\"m-var\">n</span>,<span class=\"m-var\">p</span></sub></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 166–168",
       "tituloHtml": "Probabilidade",
       "tituloTexto": "Probabilidade",
-      "resumoCurto": "Espaço amostral e evento; Eventos dependentes e independentes",
+      "resumoCurto": "Probabilidade é favoráveis sobre possíveis (P(E) = n(E)/n(Ω)); eventos independentes multiplicam: P(A e B) = P(A)· P(B).",
       "descricaoHtml": "Em um experimento aleatório equiprovável (como um dado honesto), o <strong>espaço amostral <span class=\"m-var\">U</span></strong> reúne todos os resultados possíveis, e o <strong>evento <span class=\"m-var\">E</span></strong> é o subconjunto dos resultados favoráveis:",
       "formulaHtml": "<strong><span class=\"m-var\">P</span>(<span class=\"m-var\">E</span>)</strong> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span>(<span class=\"m-var\">E</span>)</span><span class=\"den\"><span class=\"m-var\">n</span>(<span class=\"m-var\">U</span>)</span></span>",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> ODA - Probabilidade",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 166 a 168"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Probabilidade é favoráveis sobre possíveis (<span class=\"m-inline\"><span class=\"m-var\">P</span>(<span class=\"m-var\">E</span>) = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span>(<span class=\"m-var\">E</span>)</span><span class=\"den\"><span class=\"m-var\">n</span>(Ω)</span></span></span>); eventos independentes multiplicam: <span class=\"m-inline\"><span class=\"m-var\">P</span>(<span class=\"m-var\">A</span> <span class=\"m-text\"> e </span> <span class=\"m-var\">B</span>) = <span class=\"m-var\">P</span>(<span class=\"m-var\">A</span>)· <span class=\"m-var\">P</span>(<span class=\"m-var\">B</span>)</span>."
     }
   ]
 };

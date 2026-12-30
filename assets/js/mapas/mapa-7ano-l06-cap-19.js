@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 131–132",
       "tituloHtml": "Probabilidade — introdução",
       "tituloTexto": "Probabilidade — introdução",
-      "resumoCurto": "Experimentos aleatórios, espaço amostral (Ω), evento e fórmula de Laplace.",
+      "resumoCurto": "Chances entre 0 (impossível) e 1 (certo): P(E) = n(E)/n(Ω).",
       "descricaoHtml": "Experimentos aleatórios, espaço amostral (Ω), evento e fórmula de Laplace.",
       "formulaHtml": "<span>P(E) = Casos favoráveis / Casos possíveis</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 131 e 132"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Chances entre <span class=\"m-inline\">0</span> (impossível) e <span class=\"m-inline\">1</span> (certo): <span class=\"m-inline\"><span class=\"m-var\">P</span>(<span class=\"m-var\">E</span>) = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span>(<span class=\"m-var\">E</span>)</span><span class=\"den\"><span class=\"m-var\">n</span>(Ω)</span></span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 133–134",
       "tituloHtml": "Experimentos envolvendo probabilidade",
       "tituloTexto": "Experimentos envolvendo probabilidade",
-      "resumoCurto": "Frequência relativa experimental vs. probabilidade teórica em dados, moedas e urnas.",
+      "resumoCurto": "Compara a probabilidade teórica com a frequência relativa obtida em repetições.",
       "descricaoHtml": "Frequência relativa experimental vs. probabilidade teórica em dados, moedas e urnas.",
       "formulaHtml": "<span>Quanto mais repetições, mais f<sub>rel</sub> → P<sub>teórica</sub></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 133 e 134"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compara a probabilidade teórica com a frequência relativa obtida em repetições."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 135",
       "tituloHtml": "Situações-problema de probabilidade",
       "tituloTexto": "Situações-problema de probabilidade",
-      "resumoCurto": "Análise de jogos justos, sorteios em urnas e representação fracionária/percentual.",
+      "resumoCurto": "Calcula probabilidades em moedas, dados e urnas em fração, decimal ou porcentagem.",
       "descricaoHtml": "Análise de jogos justos, sorteios em urnas e representação fracionária/percentual.",
       "formulaHtml": "<span>P(E) em fração irredutível, decimal ou %</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 135"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Calcula probabilidades em moedas, dados e urnas em fração, decimal ou porcentagem."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 136–137",
       "tituloHtml": "Estatística: população e amostras",
       "tituloTexto": "Estatística: população e amostras",
-      "resumoCurto": "Diferença entre pesquisa censitária e amostral, variáveis qualitativas e quantitativas.",
+      "resumoCurto": "População é o universo estudado; amostra é o subconjunto representativo analisado.",
       "descricaoHtml": "Diferença entre pesquisa censitária e amostral, variáveis qualitativas e quantitativas.",
       "formulaHtml": "<span>Censo = toda a população • Amostra = subconjunto representativo</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 136 e 137"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "População é o universo estudado; amostra é o subconjunto representativo analisado."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 138–139",
       "tituloHtml": "Gráfico de setores",
       "tituloTexto": "Gráfico de setores",
-      "resumoCurto": "Construção e leitura de gráficos de pizza relacionando porcentagem e ângulo central (360°).",
+      "resumoCurto": "Cada setor traduz uma fração proporcional do círculo completo: 100% = 360°.",
       "descricaoHtml": "Construção e leitura de gráficos de pizza relacionando porcentagem e ângulo central (360°).",
       "formulaHtml": "<span>Ângulo = (<span class=\"frac\"><span class=\"num\">p</span><span class=\"den\">100</span></span>) · 360°</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 138 e 139"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Cada setor traduz uma fração proporcional do círculo completo: <span class=\"m-inline\">100% = 360<sup>°</sup></span>."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 140",
       "tituloHtml": "Aplicação de pesquisa estatística",
       "tituloTexto": "Aplicação de pesquisa estatística",
-      "resumoCurto": "Etapas da pesquisa: coleta, tabulação de frequências absoluta e relativa e comunicação.",
+      "resumoCurto": "Conduz coleta, organização tabular e interpretação crítica de dados estatísticos.",
       "descricaoHtml": "Etapas da pesquisa: coleta, tabulação de frequências absoluta e relativa e comunicação.",
       "formulaHtml": "<span>f<sub>relativa</sub> = (f<sub>absoluta</sub> / Total) × 100%</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 140"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Conduz coleta, organização tabular e interpretação crítica de dados estatísticos."
     }
   ]
 };

@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 133–135",
       "tituloHtml": "Estudo da circunferência e do círculo",
       "tituloTexto": "Estudo da circunferência e do círculo",
-      "resumoCurto": "Estudo da circunferência e do círculo • Polígonos regulares inscritos na circunferência e circunscritos à circunferência",
+      "resumoCurto": "Organiza raio, diâmetro, corda, arco, setor circular, coroa e segmento circular.",
       "descricaoHtml": "Circunferência, círculo, elementos e posições relativas",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 134 e 135"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Organiza raio, diâmetro, corda, arco, setor circular, coroa e segmento circular."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 136–137",
       "tituloHtml": "Propriedades e relações métricas de polígonos regulares inscritos na circunferência",
       "tituloTexto": "Propriedades e relações métricas de polígonos regulares inscritos na circunferência",
-      "resumoCurto": "Triângulo equilátero, quadrado e hexágono regular inscritos",
+      "resumoCurto": "Relaciona lado e apótema de triângulo, quadrado e hexágono regulares inscritos ao raio R.",
       "descricaoHtml": "Triângulo equilátero, quadrado e hexágono regular inscritos",
       "formulaHtml": "",
       "exemploHtml": "<strong>Curiosidade fundamental:</strong> no <strong>hexágono regular</strong> inscrito, os 6 triângulos centrais são equiláteros, por isso o lado é igual ao próprio raio (<strong><span class=\"m-var\">l</span><sub>6</sub> = <span class=\"m-var\">R</span></strong>)!",
@@ -140,7 +141,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 136 e 137"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Relaciona lado e apótema de triângulo, quadrado e hexágono regulares inscritos ao raio <span class=\"m-inline\"><span class=\"m-var\">R</span></span>."
     },
     {
       "id": "ramo-3",
@@ -149,7 +151,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 138–140",
       "tituloHtml": "Cálculo do perímetro da circunferência e da área do círculo",
       "tituloTexto": "Cálculo do perímetro da circunferência e da área do círculo",
-      "resumoCurto": "Perímetro da circunferência, área do círculo, setor e coroa",
+      "resumoCurto": "Comprimento C = 2π r e área A = π r2; arcos e setores seguem proporção de 360°.",
       "descricaoHtml": "Em qualquer circunferência, a razão entre o comprimento <span class=\"m-var\">C</span> e o diâmetro <span class=\"m-var\">d</span> = 2<span class=\"m-var\">r</span> é sempre a constante irracional <strong>π ≈ 3,14159...</strong>",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -187,7 +189,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 138 a 140"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Comprimento <span class=\"m-inline\"><span class=\"m-var\">C</span> = 2π <span class=\"m-var\">r</span></span> e área <span class=\"m-inline\"><span class=\"m-var\">A</span> = π <span class=\"m-var\">r</span><sup>2</sup></span>; arcos e setores seguem proporção de <span class=\"m-inline\">360<sup>°</sup></span>."
     },
     {
       "id": "ramo-4",
@@ -196,7 +199,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 141",
       "tituloHtml": "Ângulos na circunferência",
       "tituloTexto": "Ângulos na circunferência",
-      "resumoCurto": "Ângulo central, inscrito e excêntricos interior/exterior",
+      "resumoCurto": "Ângulo inscrito vale α/2 (metade do central); inscrito no semicírculo mede 90°.",
       "descricaoHtml": "Ângulo central, inscrito e excêntricos interior/exterior",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -234,7 +237,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 141"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Ângulo inscrito vale <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">α</span><span class=\"den\">2</span></span></span> (metade do central); inscrito no semicírculo mede <span class=\"m-inline\">90<sup>°</sup></span>."
     },
     {
       "id": "ramo-5",
@@ -243,7 +247,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 142–143",
       "tituloHtml": "Três relações métricas na circunferência",
       "tituloTexto": "Três relações métricas na circunferência",
-      "resumoCurto": "Cordas, secantes e relação secante-tangente",
+      "resumoCurto": "Relações métricas entre cordas, secantes e tangentes traçadas de um ponto P.",
       "descricaoHtml": "Cordas, secantes e relação secante-tangente",
       "formulaHtml": "",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> <strong>ODA - Geometrizando</strong> — explore construções e propriedades métricas diretamente na plataforma.",
@@ -281,7 +285,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 142 e 143"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Relações métricas entre cordas, secantes e tangentes traçadas de um ponto <span class=\"m-inline\"><span class=\"m-var\">P</span></span>."
     },
     {
       "id": "ramo-6",
@@ -290,7 +295,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 144",
       "tituloHtml": "Potência de um ponto em relação a uma circunferência",
       "tituloTexto": "Potência de um ponto em relação a uma circunferência",
-      "resumoCurto": "Potência de um ponto em relação a uma circunferência",
+      "resumoCurto": "Potência do ponto P: o produto PA· PB é constante para toda secante por P.",
       "descricaoHtml": "Dada uma circunferência de centro <span class=\"m-var\">O</span> e raio <span class=\"m-var\">R</span> e um ponto <span class=\"m-var\">P</span> a distância <span class=\"m-var\">d</span> = <span class=\"m-var\">PO</span> do centro, qualquer reta por <span class=\"m-var\">P</span> que corte a circunferência em <span class=\"m-var\">A</span> e <span class=\"m-var\">B</span> produz sempre o mesmo produto <span class=\"m-var\">PA</span> · <span class=\"m-var\">PB</span>!",
       "formulaHtml": "<strong><span class=\"m-var\">Pot</span>(<span class=\"m-var\">P</span>) = <span class=\"m-var\">d</span><sup>2</sup> − <span class=\"m-var\">R</span><sup>2</sup></strong>",
       "exemploHtml": "<strong>Por que é d² − R²?</strong> Basta traçar a reta passando pelo diâmetro <span class=\"m-var\">PO</span>: para <span class=\"m-var\">P</span> externo, <span class=\"m-var\">PA</span> = <span class=\"m-var\">d</span> − <span class=\"m-var\">R</span> e <span class=\"m-var\">PB</span> = <span class=\"m-var\">d</span> + <span class=\"m-var\">R</span> ⇒ (<span class=\"m-var\">d</span> − <span class=\"m-var\">R</span>)(<span class=\"m-var\">d</span> + <span class=\"m-var\">R</span>) = <strong><span class=\"m-var\">d</span><sup>2</sup> − <span class=\"m-var\">R</span><sup>2</sup></strong>!",
@@ -328,7 +333,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 144"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Potência do ponto <span class=\"m-inline\"><span class=\"m-var\">P</span></span>: o produto <span class=\"m-inline\"><span class=\"m-fn\">PA</span>· <span class=\"m-fn\">PB</span></span> é constante para toda secante por <span class=\"m-inline\"><span class=\"m-var\">P</span></span>."
     }
   ]
 };

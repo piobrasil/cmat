@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 145–147",
       "tituloHtml": "Inequações do 1º grau",
       "tituloTexto": "Inequações do 1º grau",
-      "resumoCurto": "Inequações do 1º grau",
+      "resumoCurto": "Atenção ao sinal: multiplicar ou dividir por número negativo inverte <, >, ≤, ≥.",
       "descricaoHtml": "Resolvemos inequações como equações, com <strong>uma regra inegociável</strong>: ao multiplicar ou dividir ambos os membros por um <strong>número negativo</strong>, o sentido da desigualdade <strong>inverte</strong>:",
       "formulaHtml": "<span>−2x &gt; 8 ÷(−2)⇒ x &lt; −4</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 145 a 147"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Atenção ao sinal: multiplicar ou dividir por número negativo inverte <span class=\"m-inline\">&lt;, &gt;, ≤, ≥</span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 148–150",
       "tituloHtml": "Situações-problema envolvendo inequaões do 1º grau",
       "tituloTexto": "Situações-problema envolvendo inequaões do 1º grau",
-      "resumoCurto": "Situações-problema envolvendo inequações do 1º grau",
+      "resumoCurto": "Traduz limites (“ao menos”, “no máximo”) em inequações resolvidas na reta real.",
       "descricaoHtml": "Cada expressão do cotidiano corresponde exatamente a um símbolo:",
       "formulaHtml": "<span>No máximo: ≤ • Pelo menos / no mínimo: ≥ • Acima de: &gt; • Abaixo de: &lt;</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 148 a 150"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Traduz limites (“ao menos”, “no máximo”) em inequações resolvidas na reta real."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 151–153",
       "tituloHtml": "Sistema de inequações do 1º grau",
       "tituloTexto": "Sistema de inequações do 1º grau",
-      "resumoCurto": "Sistema de inequações do 1º grau",
+      "resumoCurto": "Resolve cada inequação à parte e toma a interseção (∩) dos intervalos solução.",
       "descricaoHtml": "Um valor de <span class=\"m-var\">x</span> só resolve um sistema de inequações se satisfizer <strong>todas as inequações ao mesmo tempo</strong>:",
       "formulaHtml": "<span>x &gt; 2 e x ≤ 7 ⇒ 2 &lt; x ≤ 7</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 151 a 153"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Resolve cada inequação à parte e toma a interseção (<span class=\"m-inline\">∩</span>) dos intervalos solução."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 154–156",
       "tituloHtml": "Situações-problema envolvendo sistema de inequações do 1º grau",
       "tituloTexto": "Situações-problema envolvendo sistema de inequações do 1º grau",
-      "resumoCurto": "Situações-problema envolvendo sistema de inequações do 1º grau",
+      "resumoCurto": "Determina a faixa comum de valores que atende a duas condições simultâneas.",
       "descricaoHtml": "Muitas situações reais exigem ficar <strong>acima de um mínimo</strong> e <strong>abaixo de um máximo</strong> simultaneamente:",
       "formulaHtml": "<span>Mínimo ≤ Expressão(x) ≤ Máximo</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 154 a 156"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Determina a faixa comum de valores que atende a duas condições simultâneas."
     }
   ]
 };

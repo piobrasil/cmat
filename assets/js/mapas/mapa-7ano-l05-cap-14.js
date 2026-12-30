@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 86–87",
       "tituloHtml": "Razão entre dois números",
       "tituloTexto": "Razão entre dois números",
-      "resumoCurto": "Conceito de razão a/b (b ≠ 0), leitura, termos (antecedente e consequente) e simplificação.",
+      "resumoCurto": "Compara duas quantidades por quociente: a/b (b ≠ 0), escrita na forma irredutível.",
       "descricaoHtml": "Conceito de razão <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> (b ≠ 0), leitura, termos (antecedente e consequente) e simplificação.",
       "formulaHtml": "<span>Razão de a para b = <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> = a : b</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 86 e 87"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compara duas quantidades por quociente: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span></span> (<span class=\"m-inline\"><span class=\"m-var\">b</span> ≠ 0</span>), escrita na forma irredutível."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 88–89",
       "tituloHtml": "Razão entre grandezas de mesma espécie",
       "tituloTexto": "Razão entre grandezas de mesma espécie",
-      "resumoCurto": "Escalas cartográficas, plantas baixas e comparação de medidas na mesma unidade.",
+      "resumoCurto": "Na mesma espécie (como em escalas), ambas as medidas devem estar na mesma unidade.",
       "descricaoHtml": "Escalas cartográficas, plantas baixas e comparação de medidas na mesma unidade.",
       "formulaHtml": "<span>Escala = Medida no desenho / Medida real</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 88 e 89"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Na mesma espécie (como em escalas), ambas as medidas devem estar na mesma unidade."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 90",
       "tituloHtml": "Razão entre grandezas de espécies diferentes",
       "tituloTexto": "Razão entre grandezas de espécies diferentes",
-      "resumoCurto": "Velocidade média (km/h), densidade demográfica (hab/km²) e consumo (km/L).",
+      "resumoCurto": "Cria grandezas compostas, como velocidade média (km/h) e densidade.",
       "descricaoHtml": "Velocidade média (km/h), densidade demográfica (hab/km²) e consumo (km/L).",
       "formulaHtml": "<span>v = Distância / Tempo • d = População / Área</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 90"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Cria grandezas compostas, como velocidade média (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-text\">km</span></span><span class=\"den\"><span class=\"m-text\">h</span></span></span></span>) e densidade."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 91–92",
       "tituloHtml": "Razão na forma percentual",
       "tituloTexto": "Razão na forma percentual",
-      "resumoCurto": "Conversão entre fração, decimal e porcentagem (razão de denominador 100).",
+      "resumoCurto": "Representa a razão de denominador 100: p% = p/100.",
       "descricaoHtml": "Conversão entre fração, decimal e porcentagem (razão de denominador 100).",
       "formulaHtml": "<span>p% = <span class=\"frac\"><span class=\"num\">p</span><span class=\"den\">100</span></span> • <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> = 0,75 = 75%</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 91 e 92"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Representa a razão de denominador <span class=\"m-inline\">100</span>: <span class=\"m-inline\"><span class=\"m-var\">p</span>% = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">p</span></span><span class=\"den\">100</span></span></span>."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 93–94",
       "tituloHtml": "Cálculo de porcentagem",
       "tituloTexto": "Cálculo de porcentagem",
-      "resumoCurto": "Cálculo de p% de um valor, fator multiplicativo e determinação da taxa percentual.",
+      "resumoCurto": "Calcula p% de um total multiplicando por p/100 ou pelo fator decimal equivalente.",
       "descricaoHtml": "Cálculo de p% de um valor, fator multiplicativo e determinação da taxa percentual.",
       "formulaHtml": "<span>p% de V = (<span class=\"frac\"><span class=\"num\">p</span><span class=\"den\">100</span></span>) · V</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 93 e 94"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Calcula <span class=\"m-inline\"><span class=\"m-var\">p</span>%</span> de um total multiplicando por <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">p</span></span><span class=\"den\">100</span></span></span> ou pelo fator decimal equivalente."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 95",
       "tituloHtml": "Exercícios sobre razão",
       "tituloTexto": "Exercícios sobre razão",
-      "resumoCurto": "Consolidação de razões, escalas, velocidades e porcentagens em problemas variados.",
+      "resumoCurto": "Integra razão, escala e porcentagem na resolução de problemas do cotidiano.",
       "descricaoHtml": "Consolidação de razões, escalas, velocidades e porcentagens em problemas variados.",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> = k (constante de razão)</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 95"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Integra razão, escala e porcentagem na resolução de problemas do cotidiano."
     }
   ]
 };

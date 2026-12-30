@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 145–146",
       "tituloHtml": "Organização de dados em tabelas",
       "tituloTexto": "Organização de dados em tabelas",
-      "resumoCurto": "Organização de dados em tabelas • Frequência absoluta e relativa • Intervalos de classe",
+      "resumoCurto": "Organiza dados brutos com frequência absoluta, relativa (%), acumulada e classes.",
       "descricaoHtml": "A <strong>Estatística</strong> coleta, organiza, representa e interpreta dados. Quando a <strong>população</strong> é muito grande, seleciona-se uma <strong>amostra</strong> representativa. Toda tabela completa traz <strong>título</strong>, organização em linhas e colunas e <strong>fonte</strong>.",
       "formulaHtml": "<span class=\"m-expr m-expr-md\"><span class=\"m-var\">f</span><sub>r</sub> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">f</span><sub>a</sub></span><span class=\"den\"><span class=\"m-var\">N</span></span></span> · 100%</span>",
       "exemploHtml": "Em um prédio de 50 apartamentos, 13 possuem 2 moradores. Logo, f<sub>a</sub> = 13 e f<sub>r</sub> = 13 ÷ 50 = 0,26 = <strong>26%</strong>.",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 145 e 146"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Organiza dados brutos com frequência absoluta, relativa (<span class=\"m-inline\">%</span>), acumulada e classes."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 147–150",
       "tituloHtml": "Estudo de gráficos",
       "tituloTexto": "Estudo de gráficos",
-      "resumoCurto": "Gráfico de segmentos • Gráfico de colunas • Gráfico de setores • Outros modelos de gráfico",
+      "resumoCurto": "Apresenta dados em colunas, linhas, histogramas ou setores (100% = 360°).",
       "descricaoHtml": "Cada modelo gráfico destaca uma leitura específica dos dados:",
       "formulaHtml": "<span class=\"m-expr m-expr-md\">θ = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">p</span></span><span class=\"den\">100</span></span> · 360°</span>",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> ODA - Estatística",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 147 a 150"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Apresenta dados em colunas, linhas, histogramas ou setores (<span class=\"m-inline\">100% = 360<sup>°</sup></span>)."
     }
   ]
 };

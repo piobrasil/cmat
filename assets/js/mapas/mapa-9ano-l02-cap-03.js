@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 24–26",
       "tituloHtml": "Radiciação e Propriedades da radiciação",
       "tituloTexto": "Radiciação e Propriedades da radiciação",
-      "resumoCurto": "Radiciação • Propriedades da radiciação",
+      "resumoCurto": "Une radiciação e potenciação: n√am = am/n (a > 0), com leis de produto e quociente.",
       "descricaoHtml": "A radiciação busca a “origem” (<em>radix</em>) de uma potência. Quando o índice não aparece no radical, trata-se de uma raiz quadrada (índice 2):",
       "formulaHtml": "<span><span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> = <span class=\"m-var\">b</span></span> <span style=\"margin:0 0.45rem; color:var(--text-muted);\">⇔</span> <span><span class=\"m-var\">b</span><sup><span class=\"m-var\">n</span></sup> = <span class=\"m-var\">a</span></span>",
       "exemploHtml": "<span class=\"rad\"><span class=\"rad-val\">9</span></span> = 3 (pois 3<sup>2</sup> = 9) | <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">8</span></span> = 2 (pois 2<sup>3</sup> = 8) | <span class=\"rad\"><sup class=\"rad-idx\">5</sup><span class=\"rad-val\">−32</span></span> = −2 (pois (−2)<sup>5</sup> = −32).",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 24"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Une radiciação e potenciação: <span class=\"m-inline\"><span class=\"m-sqrt\"><sup class=\"m-sqrt-idx\"><span class=\"m-var\">n</span></sup><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span></sup></span></span> = <span class=\"m-var\">a</span><sup><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">m</span></span><span class=\"den\"><span class=\"m-var\">n</span></span></span></sup></span> (<span class=\"m-inline\"><span class=\"m-var\">a</span> &gt; 0</span>), com leis de produto e quociente."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 27–29",
       "tituloHtml": "Simplificação de radicais",
       "tituloTexto": "Simplificação de radicais",
-      "resumoCurto": "Simplificação de radicais • Aplicando conhecimentos",
+      "resumoCurto": "Fatora o radicando e extrai todo fator cuja potência iguala o índice da raiz.",
       "descricaoHtml": "Quando uma raiz não é exata, decompomos o radicando em <strong>fatores primos</strong> agrupando potências com expoente igual ao índice do radical (1ª e 2ª propriedades):",
       "formulaHtml": "<span><span class=\"rad\"><span class=\"rad-val\">50</span></span> = <span class=\"rad\"><span class=\"rad-val\">5<sup>2</sup> · 2</span></span> = <span class=\"rad\"><span class=\"rad-val\">5<sup>2</sup></span></span> · <span class=\"rad\"><span class=\"rad-val\">2</span></span> = 5 · <span class=\"rad\"><span class=\"rad-val\">2</span></span> =</span> <strong>5<span class=\"rad\"><span class=\"rad-val\">2</span></span></strong>",
       "exemploHtml": "<strong>Por que simplificar?</strong> Obter um radicando menor facilita comparações e é indispensável para somar e subtrair radicais nos próximos módulos.",
@@ -168,7 +169,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 28 e 29"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Fatora o radicando e extrai todo fator cuja potência iguala o índice da raiz."
     },
     {
       "id": "ramo-3",
@@ -177,7 +179,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 30–31",
       "tituloHtml": "Adição e subtração de radicais",
       "tituloTexto": "Adição e subtração de radicais",
-      "resumoCurto": "Adição e subtração de radicais",
+      "resumoCurto": "Soma ou subtrai apenas radicais semelhantes (mesmo índice e radicando após simplificar).",
       "descricaoHtml": "Dois ou mais radicais são <strong>semelhantes</strong> quando possuem exatamente o <strong>mesmo índice</strong> e o <strong>mesmo radicando</strong>:",
       "formulaHtml": "<strong>Semelhantes:</strong> <span class=\"m-inline\"><span class=\"rad\"><span class=\"rad-val\">5</span></span></span> e <span class=\"m-inline\">2<span class=\"rad\"><span class=\"rad-val\">5</span></span></span> | <span class=\"m-inline\">4<span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">7</span></span></span> e <span class=\"m-inline\">−6<span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">7</span></span></span> <strong>Não semelhantes:</strong> <span class=\"m-inline\">3<span class=\"rad\"><span class=\"rad-val\">5</span></span></span> e <span class=\"m-inline\">4<span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">5</span></span></span> (índices diferentes)",
       "exemploHtml": "",
@@ -215,7 +217,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 30 e 31"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Soma ou subtrai apenas radicais semelhantes (mesmo índice e radicando após simplificar)."
     },
     {
       "id": "ramo-4",
@@ -224,7 +227,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 32–33",
       "tituloHtml": "Multiplicação, divisão e potenciação de radicais",
       "tituloTexto": "Multiplicação, divisão e potenciação de radicais",
-      "resumoCurto": "Multiplicação de radicais; Divisão de radicais; Potenciação de radicais",
+      "resumoCurto": "Sob mesmo índice, reúne os radicandos para multiplicar, dividir ou elevar.",
       "descricaoHtml": "Conservamos o índice comum e multiplicamos os radicandos (e, quando houver fatores externos, multiplicamos externo por externo):",
       "formulaHtml": "<strong><span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> · <span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">b</span></span></span> = <span class=\"rad\"><sup class=\"rad-idx\"><span class=\"m-var\">n</span></sup><span class=\"rad-val\"><span class=\"m-var\">a</span> · <span class=\"m-var\">b</span></span></span></strong>",
       "exemploHtml": "<span class=\"rad\"><span class=\"rad-val\">5</span></span> · <span class=\"rad\"><span class=\"rad-val\">7</span></span> = <span class=\"rad\"><span class=\"rad-val\">35</span></span> | <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">2</span></span> · <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">3</span></span> · <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">5</span></span> = <span class=\"rad\"><sup class=\"rad-idx\">3</sup><span class=\"rad-val\">30</span></span> | <span class=\"rad\"><span class=\"rad-val\">2</span></span> · (3 + <span class=\"rad\"><span class=\"rad-val\">2</span></span>) = 3<span class=\"rad\"><span class=\"rad-val\">2</span></span> + 2.",
@@ -290,7 +293,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 32 e 33"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Sob mesmo índice, reúne os radicandos para multiplicar, dividir ou elevar."
     },
     {
       "id": "ramo-5",
@@ -299,7 +303,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 34–35",
       "tituloHtml": "Expressões com radicais",
       "tituloTexto": "Expressões com radicais",
-      "resumoCurto": "Expressões com radicais",
+      "resumoCurto": "Aplica simplificação, distributiva e produtos notáveis em expressões com radicais.",
       "descricaoHtml": "Todo radical representa um <strong>número real exato</strong>. Por isso, respeitamos rigorosamente a ordem das expressões numéricas:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -337,7 +341,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 34 e 35"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Aplica simplificação, distributiva e produtos notáveis em expressões com radicais."
     },
     {
       "id": "ramo-6",
@@ -346,7 +351,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 36",
       "tituloHtml": "Racionalização de denominador",
       "tituloTexto": "Racionalização de denominador",
-      "resumoCurto": "Racionalização de denominador",
+      "resumoCurto": "Remove a raiz do denominador multiplicando cima e baixo por um fator equivalente (ex.: 1/√2 = √2/2).",
       "descricaoHtml": "Quando o denominador contém apenas uma raiz quadrada, multiplicamos numerador e denominador por essa mesma raiz (pois <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> · <span class=\"rad\"><span class=\"rad-val\"><span class=\"m-var\">a</span></span></span> = <span class=\"m-var\">a</span>):",
       "formulaHtml": "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\">2</span></span></span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">2 · <span class=\"rad\"><span class=\"rad-val\">2</span></span></span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\">2</span></span> · <span class=\"rad\"><span class=\"rad-val\">2</span></span></span></span> <span>=</span> <span class=\"frac\"><span class=\"num\">2<span class=\"rad\"><span class=\"rad-val\">2</span></span></span><span class=\"den\">2</span></span> <span>=</span> <strong><span class=\"rad\"><span class=\"rad-val\">2</span></span></strong>",
       "exemploHtml": "<strong>Outros exemplos:</strong> <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\">3</span></span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"rad\"><span class=\"rad-val\">3</span></span></span><span class=\"den\">3</span></span></span> | <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\"><span class=\"rad\"><span class=\"rad-val\">5</span></span></span><span class=\"den\"><span class=\"rad\"><span class=\"rad-val\">2</span></span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"rad\"><span class=\"rad-val\">10</span></span></span><span class=\"den\">2</span></span></span>.",
@@ -384,7 +389,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 36"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Remove a raiz do denominador multiplicando cima e baixo por um fator equivalente (ex.: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">2</span></span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">2</span></span></span><span class=\"den\">2</span></span></span>)."
     }
   ]
 };

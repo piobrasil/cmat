@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 6",
       "tituloHtml": "Simetria de translação",
       "tituloTexto": "Simetria de translação",
-      "resumoCurto": "Deslocamento por vetor (Δx, Δy) preservando forma e orientação",
+      "resumoCurto": "Desliza toda a figura na mesma direção e distância, preservando lados e ângulos.",
       "descricaoHtml": "Na translação, todos os pontos da figura se movem na mesma direção, mesmo sentido e mesma distância:",
       "formulaHtml": "<span>P(x, y) → P'(x + Δx, y + Δy)</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 6"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Desliza toda a figura na mesma direção e distância, preservando lados e ângulos."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 7",
       "tituloHtml": "Simetria de rotação",
       "tituloTexto": "Simetria de rotação",
-      "resumoCurto": "Giro em torno de um centro em 90°, 180° e 270°",
+      "resumoCurto": "Gira a figura por um ângulo α em torno de um centro fixo, sem deformar suas medidas.",
       "descricaoHtml": "Toda rotação fica definida por um centro O, um ângulo α e o sentido (anti-horário + ou horário −):",
       "formulaHtml": "<span>90° anti-horário: (x, y) → (−y, x)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 7"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Gira a figura por um ângulo <span class=\"m-inline\">α</span> em torno de um centro fixo, sem deformar suas medidas."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 8",
       "tituloHtml": "Simetria de reflexão",
       "tituloTexto": "Simetria de reflexão",
-      "resumoCurto": "Espelhamento em relação a retas horizontais, verticais e oblíquas",
+      "resumoCurto": "Espelha cada ponto P em P' mantendo a mesma distância perpendicular até o eixo.",
       "descricaoHtml": "A reflexão inverte a orientação da figura (como olhar a mão direita no espelho e ver a mão esquerda):",
       "formulaHtml": "<span>Eixo y: (−x, y) • Eixo x: (x, −y) • Reta y = x: (y, x)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 8"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Espelha cada ponto <span class=\"m-inline\"><span class=\"m-var\">P</span></span> em <span class=\"m-inline\"><span class=\"m-var\">P</span>'</span> mantendo a mesma distância perpendicular até o eixo."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 9",
       "tituloHtml": "Combinação de transformações",
       "tituloTexto": "Combinação de transformações",
-      "resumoCurto": "Sequências de translação, rotação e reflexão em mosaicos",
+      "resumoCurto": "Combina translações, rotações e reflexões na construção de frisos, mandalas e mosaicos.",
       "descricaoHtml": "Ao combinar transformações diferentes (como reflexão + translação ou rotação + translação), trocar a ordem pode mudar o resultado final:",
       "formulaHtml": "<span>T<sub>2</sub>( T<sub>1</sub>(P) ) ≠ T<sub>1</sub>( T<sub>2</sub>(P) ) em geral</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 9"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Combina translações, rotações e reflexões na construção de frisos, mandalas e mosaicos."
     }
   ]
 };

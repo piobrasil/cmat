@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from diagramas_mapas_svg import obter_diagrama_svg
+from essencias_mapas import obter_essencia_html_e_texto
 
 ROOT = Path(__file__).resolve().parent.parent  # CMAT_2027/
 DADOS_DIR = ROOT / "dados"
@@ -722,6 +723,11 @@ def main() -> None:
                 )
 
                 mapa_id = f"{serie}-l{livro_num:02d}-{prefixo_geo}cap-{cap_num:02d}"
+                for r in ramos:
+                    ess_html, ess_txt = obter_essencia_html_e_texto(mapa_id, r["id"])
+                    if ess_html:
+                        r["resumoCurtoHtml"] = ess_html
+                        r["resumoCurto"] = ess_txt
                 svg_central = obter_diagrama_svg(mapa_id)
 
                 payload = {

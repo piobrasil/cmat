@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 26–27",
       "tituloHtml": "Introdução aos números racionais",
       "tituloTexto": "Introdução aos números racionais",
-      "resumoCurto": "Conjunto ℚ, frações, decimais e localização na reta numérica",
+      "resumoCurto": "Reúne todo número da forma a/b (a ∈ ℤ, b ∈ ℤ*): frações, decimais e dízimas.",
       "descricaoHtml": "Todo número que pode ser escrito na forma de fração <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> (com a, b ∈ ℤ e b ≠ 0) é um número racional:",
       "formulaHtml": "<span>ℚ = { <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> | a ∈ ℤ, b ∈ ℤ* }</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 26 e 27"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Reúne todo número da forma <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span></span> (<span class=\"m-inline\"><span class=\"m-var\">a</span> ∈ <span class=\"m-bb\">ℤ</span>,  <span class=\"m-var\">b</span> ∈ <span class=\"m-bb\">ℤ</span><sup>*</sup></span>): frações, decimais e dízimas."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 28–29",
       "tituloHtml": "Adição e subtração de números racionais",
       "tituloTexto": "Adição e subtração de números racionais",
-      "resumoCurto": "Denominadores iguais e diferentes via MMC e sinais em ℚ",
+      "resumoCurto": "Com denominadores diferentes, reduza antes ao mesmo denominador usando o MMC.",
       "descricaoHtml": "Para somar ou subtrair frações de denominadores distintos, encontramos frações equivalentes pelo MMC:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> + <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">d</span></span> ⇒ MMC(b, d)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 28 e 29"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Com denominadores diferentes, reduza antes ao mesmo denominador usando o MMC."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 30",
       "tituloHtml": "Situações-problema com racionais (I)",
       "tituloTexto": "Situações-problema com racionais (I)",
-      "resumoCurto": "Resolução de problemas cotidianos com soma e subtração em ℚ",
+      "resumoCurto": "Modela saldos, receitas e medidas somando ou subtraindo racionais com atenção ao sinal.",
       "descricaoHtml": "Quando somamos frações que representam partes de um mesmo todo, o que falta para completar o inteiro é 1 − soma:",
       "formulaHtml": "<span>Restante = 1 − (parte<sub>1</sub> + parte<sub>2</sub>)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 30"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Modela saldos, receitas e medidas somando ou subtraindo racionais com atenção ao sinal."
     }
   ]
 };

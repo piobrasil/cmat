@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 3",
       "tituloHtml": "Introdução aos números racionais",
       "tituloTexto": "Introdução aos números racionais",
-      "resumoCurto": "Decimal exato; Dízima periódica",
+      "resumoCurto": "Todo número da forma a/b (a ∈ ℤ, b ∈ ℤ*): inteiros, decimais exatos e dízimas.",
       "descricaoHtml": "Todo número que pode ser escrito na forma de fração entre dois inteiros, com denominador diferente de zero, pertence a <strong>ℚ</strong>:",
       "formulaHtml": "<span>ℚ = {</span> <span class=\"frac\"><span class=\"num m-var\">a</span><span class=\"den m-var\">b</span></span> <span>| <span class=\"m-var\">a</span> ∈ ℤ, <span class=\"m-var\">b</span> ∈ ℤ* }</span>",
       "exemploHtml": "",
@@ -79,7 +79,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 3"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Todo número da forma <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span></span> (<span class=\"m-inline\"><span class=\"m-var\">a</span> ∈ <span class=\"m-bb\">ℤ</span>,  <span class=\"m-var\">b</span> ∈ <span class=\"m-bb\">ℤ</span><sup>*</sup></span>): inteiros, decimais exatos e dízimas."
     },
     {
       "id": "ramo-2",
@@ -88,7 +89,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 4–5",
       "tituloHtml": "Geratriz da dízima",
       "tituloTexto": "Geratriz da dízima",
-      "resumoCurto": "Obtendo a geratriz de uma dízima • Método alternativo para a obtenção da fração geratriz",
+      "resumoCurto": "Desloca a vírgula multiplicando por potências de 10 e subtrai para cancelar o período.",
       "descricaoHtml": "Chamamos a dízima de <span class=\"m-var\">x</span> e deslocamos a vírgula para alinhar o início do período em duas equações, cancelando a parte infinita na subtração:",
       "formulaHtml": "<span>10<span class=\"m-var\">x</span> − <span class=\"m-var\">x</span> = 7 ⇒ 9<span class=\"m-var\">x</span> = 7 ⇒ <span class=\"m-var\">x</span> = </span><span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">9</span></span>",
       "exemploHtml": "",
@@ -126,7 +127,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 4 e 5"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Desloca a vírgula multiplicando por potências de <span class=\"m-inline\">10</span> e subtrai para cancelar o período."
     },
     {
       "id": "ramo-3",
@@ -135,7 +137,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 6",
       "tituloHtml": "Representação geométrica dos números racionais",
       "tituloTexto": "Representação geométrica dos números racionais",
-      "resumoCurto": "Módulo ou valor absoluto; Opostos ou simétricos",
+      "resumoCurto": "Módulo |x| é a distância ao zero (≥ 0); opostos são simétricos na reta.",
       "descricaoHtml": "O módulo de um número racional <span class=\"m-var\">x</span> é a distância geométrica do ponto <span class=\"m-var\">x</span> até o zero na reta numérica — portanto é sempre maior ou igual a zero:",
       "formulaHtml": "<span>|−2,5| = 2,5 • |+2,5| = 2,5 • |0| = 0</span>",
       "exemploHtml": "",
@@ -173,7 +175,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 6"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Módulo <span class=\"m-inline\">|<span class=\"m-var\">x</span>|</span> é a distância ao zero (<span class=\"m-inline\">≥ 0</span>); opostos são simétricos na reta."
     },
     {
       "id": "ramo-4",
@@ -182,7 +185,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 7",
       "tituloHtml": "Sequências numéricas ou de figuras",
       "tituloTexto": "Sequências numéricas ou de figuras",
-      "resumoCurto": "Sequências numéricas ou de figuras",
+      "resumoCurto": "Descobre a lei de formação que liga cada posição n ao termo correspondente da sequência.",
       "descricaoHtml": "Em uma sequência <strong>recursiva</strong>, definimos o primeiro termo (ou os primeiros) e uma regra que usa o termo anterior para gerar o próximo:",
       "formulaHtml": "<span>a<sub>1</sub> = 4 e a<sub>n</sub> = a<sub>n−1</sub> + 3</span>",
       "exemploHtml": "",
@@ -220,7 +223,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 7"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Descobre a lei de formação que liga cada posição <span class=\"m-inline\"><span class=\"m-var\">n</span></span> ao termo correspondente da sequência."
     }
   ]
 };

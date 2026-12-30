@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 47–48",
       "tituloHtml": "Triângulos semelhantes",
       "tituloTexto": "Triângulos semelhantes",
-      "resumoCurto": "Triângulos semelhantes",
+      "resumoCurto": "Casos AA, LAL e LLL confirmam semelhança e liberam a proporção entre lados homólogos.",
       "descricaoHtml": "Diferente dos quadriláteros, em triângulos a soma dos ângulos internos é sempre <strong>180°</strong>. Por isso, se dois triângulos tiverem <strong>dois ângulos correspondentes congruentes</strong>, o terceiro também será congruente — e a semelhança já está garantida!",
       "formulaHtml": "<strong>ΔABC ∼ ΔDEF</strong>",
       "exemploHtml": "",
@@ -79,7 +79,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 47 e 48"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Casos AA, LAL e LLL confirmam semelhança e liberam a proporção entre lados homólogos."
     },
     {
       "id": "ramo-2",
@@ -88,7 +89,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 49–50",
       "tituloHtml": "Teorema fundamental da semelhança – Triângulos semelhantes",
       "tituloTexto": "Teorema fundamental da semelhança – Triângulos semelhantes",
-      "resumoCurto": "Teorema fundamental da semelhança – Triângulos semelhantes",
+      "resumoCurto": "Uma paralela a um lado do triângulo recorta outro triângulo semelhante ao original.",
       "descricaoHtml": "Se traçarmos um segmento interno <strong>MN</strong> paralelo a qualquer um dos lados de um triângulo ABC (por exemplo, <strong>MN // BC</strong>), o novo triângulo formado será semelhante ao original:",
       "formulaHtml": "<strong>MN // BC ⇒ ΔABC ∼ ΔAMN</strong>",
       "exemploHtml": "",
@@ -126,7 +127,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 49 e 50"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Uma paralela a um lado do triângulo recorta outro triângulo semelhante ao original."
     }
   ]
 };

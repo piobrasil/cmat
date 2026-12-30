@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 41–42",
       "tituloHtml": "Notação científica",
       "tituloTexto": "Notação científica",
-      "resumoCurto": "Escrita a · 10ⁿ para escalas astronômicas e microscópicas",
+      "resumoCurto": "Compacta números extremos no formato a · 10n, com 1 ≤ |a| < 10 e n ∈ ℤ.",
       "descricaoHtml": "Um número está em notação científica quando escrito como produto de uma mantissa a por uma potência de 10:",
       "formulaHtml": "<span>N = a · 10<sup>n</sup> (1 ≤ a &lt; 10, n ∈ ℤ)</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 41 e 42"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compacta números extremos no formato <span class=\"m-inline\"><span class=\"m-var\">a</span> · 10<sup><span class=\"m-var\">n</span></sup></span>, com <span class=\"m-inline\">1 ≤ |<span class=\"m-var\">a</span>| &lt; 10</span> e <span class=\"m-inline\"><span class=\"m-var\">n</span> ∈ <span class=\"m-bb\">ℤ</span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 43–44",
       "tituloHtml": "Radiciação de números racionais",
       "tituloTexto": "Radiciação de números racionais",
-      "resumoCurto": "Raiz quadrada exata de frações e decimais positivos",
+      "resumoCurto": "Extrai a raiz em cima e embaixo: √a/b = √a/√b (a ≥ 0, b > 0).",
       "descricaoHtml": "Para frações não negativas cujos termos são quadrados perfeitos:",
       "formulaHtml": "<span>√(<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span>) = <span class=\"frac\"><span class=\"num\">√a</span><span class=\"den\">√b</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 43 e 44"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Extrai a raiz em cima e embaixo: <span class=\"m-inline\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"m-var\">a</span></span></span></span><span class=\"den\"><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\"><span class=\"m-var\">b</span></span></span></span></span></span> (<span class=\"m-inline\"><span class=\"m-var\">a</span> ≥ 0,  <span class=\"m-var\">b</span> &gt; 0</span>)."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 45",
       "tituloHtml": "Expressões numéricas com racionais",
       "tituloTexto": "Expressões numéricas com racionais",
-      "resumoCurto": "Hierarquia operacional completa envolvendo potências, raízes e frações",
+      "resumoCurto": "Resolve expressões mistas com frações, decimais, potências e raízes respeitando prioridades.",
       "descricaoHtml": "Mantenha disciplina absoluta na ordem de resolução:",
       "formulaHtml": "<span>1º Potências/Raízes → 2º × e ÷ → 3º + e − (com MMC)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 45"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Resolve expressões mistas com frações, decimais, potências e raízes respeitando prioridades."
     }
   ]
 };

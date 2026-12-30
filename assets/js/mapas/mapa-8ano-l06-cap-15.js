@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 103–104",
       "tituloHtml": "Equações fracionárias",
       "tituloTexto": "Equações fracionárias",
-      "resumoCurto": "Equação impossível; Equação identidade",
+      "resumoCurto": "Fixa restrições (denominador ≠ 0), aplica o MMC, resolve e descarta raízes proibidas.",
       "descricaoHtml": "Uma equação é <strong>fracionária</strong> quando a incógnita aparece no denominador. Antes de resolver, excluímos valores que zeram qualquer denominador:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">x − 2</span></span> = 4 ⇒ C.E.: x ≠ 2</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 103 e 104"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Fixa restrições (denominador <span class=\"m-inline\">≠ 0</span>), aplica o MMC, resolve e descarta raízes proibidas."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 105–106",
       "tituloHtml": "Problemas envolvendo equações fracionárias",
       "tituloTexto": "Problemas envolvendo equações fracionárias",
-      "resumoCurto": "Problemas envolvendo equações fracionárias",
+      "resumoCurto": "Traduz problemas de taxas, tempo e divisão em equações com incógnita no denominador.",
       "descricaoHtml": "Se uma torneira enche um tanque em <span class=\"m-var\">a</span> horas e outra em <span class=\"m-var\">b</span> horas, juntas enchem em <span class=\"m-var\">t</span> horas seguindo a soma das frações por hora:",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">a</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">b</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">t</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 105 e 106"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Traduz problemas de taxas, tempo e divisão em equações com incógnita no denominador."
     }
   ]
 };

@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 68",
       "tituloHtml": "Cálculo algébrico",
       "tituloTexto": "Cálculo algébrico",
-      "resumoCurto": "Cálculo algébrico",
+      "resumoCurto": "Avalia expressões algébricas substituindo valores e simplificando operações com rigor.",
       "descricaoHtml": "Multiplicar dois binômios equivale a multiplicar <strong>cada termo do primeiro</strong> por <strong>cada termo do segundo</strong> e reduzir os termos semelhantes:",
       "formulaHtml": "<span>(a + b)(c + d) = ac + ad + bc + bd</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 68"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Avalia expressões algébricas substituindo valores e simplificando operações com rigor."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 69",
       "tituloHtml": "Quadrado da soma de dois termos",
       "tituloTexto": "Quadrado da soma de dois termos",
-      "resumoCurto": "Desenvolvimento geométrico; Desenvolvimento algébrico",
+      "resumoCurto": "Quadrado do 1º + 2 vezes o 1º pelo 2º + quadrado do 2º: (a + b)2 = a2 + 2ab + b2.",
       "descricaoHtml": "O quadrado da soma de dois termos é igual ao <strong>quadrado do 1º</strong>, mais <strong>duas vezes o 1º pelo 2º</strong>, mais o <strong>quadrado do 2º</strong>:",
       "formulaHtml": "<span>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 69"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Quadrado do 1º + <span class=\"m-inline\">2</span> vezes o 1º pelo 2º + quadrado do 2º: <span class=\"m-inline\">(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<sup>2</sup> = <span class=\"m-var\">a</span><sup>2</sup> + 2<span class=\"m-var\">a</span><span class=\"m-var\">b</span> + <span class=\"m-var\">b</span><sup>2</sup></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 70",
       "tituloHtml": "Quadrado da diferença de dois termos",
       "tituloTexto": "Quadrado da diferença de dois termos",
-      "resumoCurto": "Desenvolvimento geométrico; Desenvolvimento algébrico",
+      "resumoCurto": "Quadrado do 1º − 2 vezes o 1º pelo 2º + quadrado do 2º: (a − b)2 = a2 − 2ab + b2.",
       "descricaoHtml": "O quadrado da diferença é igual ao <strong>quadrado do 1º</strong>, <strong>menos duas vezes o 1º pelo 2º</strong>, <strong>mais o quadrado do 2º</strong>:",
       "formulaHtml": "<span>(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 70"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Quadrado do 1º − <span class=\"m-inline\">2</span> vezes o 1º pelo 2º + quadrado do 2º: <span class=\"m-inline\">(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>)<sup>2</sup> = <span class=\"m-var\">a</span><sup>2</sup> − 2<span class=\"m-var\">a</span><span class=\"m-var\">b</span> + <span class=\"m-var\">b</span><sup>2</sup></span>."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 71",
       "tituloHtml": "Produto da soma pela diferença de dois termos",
       "tituloTexto": "Produto da soma pela diferença de dois termos",
-      "resumoCurto": "Desenvolvimento algébrico; Desenvolvimento geométrico",
+      "resumoCurto": "Elimina os termos do meio deixando apenas a diferença de quadrados: (a + b)(a − b) = a2 − b2.",
       "descricaoHtml": "O produto da soma pela diferença de dois termos resulta na <strong>diferença entre o quadrado do 1º e o quadrado do 2º</strong>:",
       "formulaHtml": "<span>(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup></span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 71"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Elimina os termos do meio deixando apenas a diferença de quadrados: <span class=\"m-inline\">(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>) = <span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">b</span><sup>2</sup></span>."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 72",
       "tituloHtml": "Produto da forma (x + a)·(x + b)",
       "tituloTexto": "Produto da forma (x + a)·(x + b)",
-      "resumoCurto": "Produto da forma (x + a)·(x + b)",
+      "resumoCurto": "Soma e produto rápidos: (x + a)(x + b) = x2 + (a + b)x + ab.",
       "descricaoHtml": "Ao multiplicar dois binômios com o mesmo termo inicial <span class=\"m-var\">x</span>:",
       "formulaHtml": "<span>(x + a)(x + b) = x<sup>2</sup> + (a + b)x + a · b</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 72"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Soma e produto rápidos: <span class=\"m-inline\">(<span class=\"m-var\">x</span> + <span class=\"m-var\">a</span>)(<span class=\"m-var\">x</span> + <span class=\"m-var\">b</span>) = <span class=\"m-var\">x</span><sup>2</sup> + (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<span class=\"m-var\">x</span> + <span class=\"m-var\">a</span><span class=\"m-var\">b</span></span>."
     }
   ]
 };

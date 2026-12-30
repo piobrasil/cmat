@@ -1532,8 +1532,18 @@
 
     fundo.innerHTML =
       '<div id="modal-perfil-caixa" class="modal-caixa perfil-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-perfil">' +
-        '<span class="kicker">Passaporte do Aluno • CMAT</span>' +
-        '<h3 id="titulo-modal-perfil" class="card-title" style="font-size:1.15rem;">Conquistas, Relíquias &amp; Perfil</h3>' +
+        '<div class="perfil-modal-topo">' +
+          '<div class="perfil-modal-topo-txt">' +
+            '<span class="kicker">Passaporte do Aluno • CMAT</span>' +
+            '<h3 id="titulo-modal-perfil" class="card-title" style="font-size:1.15rem;">Conquistas, Relíquias &amp; Perfil</h3>' +
+          '</div>' +
+          '<button id="btn-fechar-perfil-x" type="button" class="perfil-btn-fechar-x" aria-label="Fechar" title="Fechar (Esc)">' +
+            '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
+              '<line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line>' +
+              '<line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line>' +
+            '</svg>' +
+          '</button>' +
+        '</div>' +
         '<div class="perfil-preview-box">' +
           '<div id="cmat-perfil-preview-av" class="perfil-preview-avatar" role="button" tabindex="0" title="Toque para ver seu avatar comemorando!" style="cursor:pointer;"></div>' +
           '<div style="flex:1;min-width:0;">' +
@@ -1645,6 +1655,7 @@
     fundo.addEventListener('click', fecharModalPerfil);
     document.getElementById('modal-perfil-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
     document.getElementById('btn-fechar-perfil').addEventListener('click', fecharModalPerfil);
+    document.getElementById('btn-fechar-perfil-x').addEventListener('click', fecharModalPerfil);
     var btnLoboMasc = document.getElementById('btn-lobo-mascote');
     if (btnLoboMasc) {
       btnLoboMasc.addEventListener('click', function () {
@@ -2070,6 +2081,8 @@
     fundo.id = 'modal-ranking-serie-fundo';
     fundo.className = 'modal-fundo';
 
+    var baseArena = (document.body && document.body.getAttribute('data-base')) || './';
+    if (!baseArena.endsWith('/')) baseArena += '/';
     fundo.innerHTML =
       '<div id="modal-ranking-serie-caixa" class="modal-caixa ranking-serie-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ranking-serie">' +
         '<div class="ranking-serie-cab">' +
@@ -2082,6 +2095,10 @@
           '</button>' +
         '</div>' +
         '<p class="ranking-serie-criterio">Critério: <strong>Estrelas (★)</strong> → desempate por <strong>soma de recordes (pts)</strong> → <strong>gabaritos 8/8</strong>.</p>' +
+        '<a href="' + baseArena + 'arena.html" style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;padding:0.6rem 0.9rem;margin:0.2rem 0 0.75rem;border-radius:11px;background:#eff6ff;border:1.5px solid #93c5fd;color:#1d4ed8;text-decoration:none;font-size:0.86rem;font-weight:800;">' +
+          '<span style="display:inline-flex;align-items:center;gap:0.45rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg><span>Jogar ao Vivo (Entrar com PIN)</span></span>' +
+          '<span style="font-size:0.75rem;font-weight:600;color:#475569;">PIN liberado pelo professor →</span>' +
+        '</a>' +
         '<div id="ranking-serie-tabs" class="perfil-tabs" role="tablist" aria-label="Filtrar ranking por turma" style="display:none;"></div>' +
         '<div id="ranking-serie-meta" class="ranking-serie-meta" aria-live="polite"></div>' +
         '<div id="ranking-serie-lista" class="ranking-serie-lista"></div>' +

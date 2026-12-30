@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 55–56",
       "tituloHtml": "Generalizações – A variável",
       "tituloTexto": "Generalizações – A variável",
-      "resumoCurto": "Generalizações – A variável",
+      "resumoCurto": "Uma única variável sintetiza leis válidas para infinitos valores numéricos.",
       "descricaoHtml": "Uma <strong>variável</strong> é uma letra que pode assumir diferentes valores numéricos em uma mesma expressão, permitindo escrever regras válidas para infinitos casos.",
       "formulaHtml": "<span>Dobro: 2n • Par: 2n • Ímpar: 2n − 1</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 55 e 56"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Uma única variável sintetiza leis válidas para infinitos valores numéricos."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 57–58",
       "tituloHtml": "Deduzindo fórmulas",
       "tituloTexto": "Deduzindo fórmulas",
-      "resumoCurto": "Situação 1; Situação 2",
+      "resumoCurto": "Extrai regularidades de tabelas e figuras para deduzir a expressão geral em n.",
       "descricaoHtml": "Uma <strong>fórmula</strong> relaciona duas ou mais grandezas por meio de uma igualdade algébrica. Ela sintetiza um procedimento de cálculo para qualquer dado de entrada.",
       "formulaHtml": "<span>P = 2b + 2h • A = b · h</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 57 e 58"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Extrai regularidades de tabelas e figuras para deduzir a expressão geral em <span class=\"m-inline\"><span class=\"m-var\">n</span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 59–60",
       "tituloHtml": "Propriedades e regularidades, grandezas e medidas",
       "tituloTexto": "Propriedades e regularidades, grandezas e medidas",
-      "resumoCurto": "Situação 1; Situação 2; Situação 3",
+      "resumoCurto": "Emprega álgebra para justificar propriedades gerais entre grandezas e medidas.",
       "descricaoHtml": "Com variáveis, podemos <strong>provar</strong> propriedades para todos os números de uma só vez, sem precisar testar um por um:",
       "formulaHtml": "<span>n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 59 e 60"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Emprega álgebra para justificar propriedades gerais entre grandezas e medidas."
     }
   ]
 };

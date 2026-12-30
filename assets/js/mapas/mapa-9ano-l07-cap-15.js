@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 121–123",
       "tituloHtml": "Inequações do 1º grau – Estudo do sinal de uma função polinomial do 1º grau",
       "tituloTexto": "Inequações do 1º grau – Estudo do sinal de uma função polinomial do 1º grau",
-      "resumoCurto": "Inequações do 1º grau; Estudo do sinal da função afim",
+      "resumoCurto": "Analisa onde a reta ax + b é positiva (+) ou negativa (−) a partir da raiz −b/a.",
       "descricaoHtml": "Uma inequação do 1º grau reduz-se a uma das formas <span class=\"m-var\">ax</span> + <span class=\"m-var\">b</span> &gt; 0, ≥ 0, &lt; 0 ou ≤ 0 (<span class=\"m-var\">a</span> ≠ 0). Isolamos <span class=\"m-var\">x</span> como em uma equação, respeitando a <strong>regra fundamental da desigualdade</strong>:",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 121 a 123"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Analisa onde a reta <span class=\"m-inline\"><span class=\"m-var\">a</span><span class=\"m-var\">x</span> + <span class=\"m-var\">b</span></span> é positiva (<span class=\"m-inline\">+</span>) ou negativa (<span class=\"m-inline\">−</span>) a partir da raiz <span class=\"m-inline\">−<span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span></span><span class=\"den\"><span class=\"m-var\">a</span></span></span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 124–126",
       "tituloHtml": "Inequações do 2º grau – Estudo do sinal de uma função polinomial do 2º grau",
       "tituloTexto": "Inequações do 2º grau – Estudo do sinal de uma função polinomial do 2º grau",
-      "resumoCurto": "Estudo do sinal da parábola; Inequações do 2º grau",
+      "resumoCurto": "Entre as raízes, sinal oposto ao de a; fora das raízes, mesmo sinal de a.",
       "descricaoHtml": "Para resolver <span class=\"m-var\">ax</span><sup>2</sup> + <span class=\"m-var\">bx</span> + <span class=\"m-var\">c</span> ≷ 0, nunca basta apenas isolar <span class=\"m-var\">x</span>! Seguimos 3 etapas: <strong>(1) achar os zeros</strong> via Bhaskara, <strong>(2) esboçar o eixo <span class=\"m-var\">x</span> e a concavidade</strong> (<span class=\"m-var\">a</span> &gt; 0 ou <span class=\"m-var\">a</span> &lt; 0) e <strong>(3) ler os sinais</strong>:",
       "formulaHtml": "",
       "exemploHtml": "<strong>Conteúdo Digital (Jornada COC):</strong> <strong>ODA - Loteria das Inequações</strong> — pratique a escolha do conjunto solução correto a partir do gráfico.",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 124 a 126"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Entre as raízes, sinal oposto ao de <span class=\"m-inline\"><span class=\"m-var\">a</span></span>; fora das raízes, mesmo sinal de <span class=\"m-inline\"><span class=\"m-var\">a</span></span>."
     }
   ]
 };

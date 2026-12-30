@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 157–158",
       "tituloHtml": "Distância entre dois pontos",
       "tituloTexto": "Distância entre dois pontos",
-      "resumoCurto": "Distância entre dois pontos • Circunferência, corda e diâmetro",
+      "resumoCurto": "Distância entre pontos no plano via Pitágoras: d = √(x2 − x1)2 + (y2 − y1)2.",
       "descricaoHtml": "A <strong>distância d(A, B)</strong> é o menor caminho entre os pontos A e B — o comprimento do segmento reto AB. No plano cartesiano, aplicamos Pitágoras:",
       "formulaHtml": "<span>d(A, B) = √[(x<sub>B</sub> − x<sub>A</sub>)<sup>2</sup> + (y<sub>B</sub> − y<sub>A</sub>)<sup>2</sup>]</span>",
       "exemploHtml": "",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 158"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Distância entre pontos no plano via Pitágoras: <span class=\"m-inline\"><span class=\"m-var\">d</span> = <span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">(<span class=\"m-var\">x</span><sub>2</sub> − <span class=\"m-var\">x</span><sub>1</sub>)<sup>2</sup> + (<span class=\"m-var\">y</span><sub>2</sub> − <span class=\"m-var\">y</span><sub>1</sub>)<sup>2</sup></span></span></span>."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 159–160",
       "tituloHtml": "Partes do círculo",
       "tituloTexto": "Partes do círculo",
-      "resumoCurto": "Partes do círculo • Posição relativa de reta e circunferência",
+      "resumoCurto": "Identifica raio, diâmetro (2r), corda, arco, setor, coroa e segmento circular.",
       "descricaoHtml": "Conhecemos três recortes notáveis do círculo:",
       "formulaHtml": "<span>Setor (2 raios + arco) • Segmento (corda + arco) • Coroa (anel)</span>",
       "exemploHtml": "",
@@ -168,7 +169,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 160"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Identifica raio, diâmetro (<span class=\"m-inline\">2<span class=\"m-var\">r</span></span>), corda, arco, setor, coroa e segmento circular."
     },
     {
       "id": "ramo-3",
@@ -177,7 +179,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 161–162",
       "tituloHtml": "Posição relativa de duas circunferências",
       "tituloTexto": "Posição relativa de duas circunferências",
-      "resumoCurto": "Posição relativa de duas circunferências • Segmentos tangentes",
+      "resumoCurto": "Classifica a posição comparando a distância d entre centros com R + r e |R − r|.",
       "descricaoHtml": "Sendo <span class=\"m-var\">d</span> a distância entre os centros O₁ e O₂ (com R ≥ r):",
       "formulaHtml": "<span>d &gt; R+r: Externas • d = R+r: Tang. externas • R−r &lt; d &lt; R+r: Secantes</span>",
       "exemploHtml": "",
@@ -243,7 +245,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 162"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Classifica a posição comparando a distância <span class=\"m-inline\"><span class=\"m-var\">d</span></span> entre centros com <span class=\"m-inline\"><span class=\"m-var\">R</span> + <span class=\"m-var\">r</span></span> e <span class=\"m-inline\">|<span class=\"m-var\">R</span> − <span class=\"m-var\">r</span>|</span>."
     },
     {
       "id": "ramo-4",
@@ -252,7 +255,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 163–164",
       "tituloHtml": "Quadriláteros circunscritíveis",
       "tituloTexto": "Quadriláteros circunscritíveis",
-      "resumoCurto": "Quadriláteros circunscritíveis • Arcos e circunferências",
+      "resumoCurto": "Teorema de Pitot: nos lados tangentes à circunferência, AB + CD = BC + AD.",
       "descricaoHtml": "Quando os 4 lados de um quadrilátero ABCD são <strong>tangentes</strong> a uma mesma circunferência (quadrilátero circunscrito):",
       "formulaHtml": "<span>AB + CD = BC + AD</span>",
       "exemploHtml": "",
@@ -318,7 +321,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 164"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Teorema de Pitot: nos lados tangentes à circunferência, <span class=\"m-inline\"><span class=\"m-fn\">AB</span> + <span class=\"m-fn\">CD</span> = <span class=\"m-fn\">BC</span> + <span class=\"m-fn\">AD</span></span>."
     },
     {
       "id": "ramo-5",
@@ -327,7 +331,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 165–167",
       "tituloHtml": "Ângulos inscritos na circunferência e ângulo de segmento",
       "tituloTexto": "Ângulos inscritos na circunferência e ângulo de segmento",
-      "resumoCurto": "Ângulos inscritos na circunferência e ângulo de segmento • Ângulos inscritos na semicircunferência e excêntricos",
+      "resumoCurto": "Ângulo inscrito e ângulo de segmento medem metade do ângulo central correspondente (α/2).",
       "descricaoHtml": "Um <strong>ângulo inscrito</strong> tem vértice sobre a circunferência e lados sendo cordas. Sua medida é sempre a <strong>metade do arco correspondente</strong>:",
       "formulaHtml": "<span>β = <span class=\"frac\"><span class=\"num\">arco AB</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">α<sub>central</sub></span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -393,7 +397,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 167"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Ângulo inscrito e ângulo de segmento medem metade do ângulo central correspondente (<span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">α</span><span class=\"den\">2</span></span></span>)."
     },
     {
       "id": "ramo-6",
@@ -402,7 +407,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 168",
       "tituloHtml": "Quadriláteros inscritíveis",
       "tituloTexto": "Quadriláteros inscritíveis",
-      "resumoCurto": "Quadriláteros inscritíveis",
+      "resumoCurto": "No quadrilátero inscrito em uma circunferência, ângulos opostos são suplementares (180°).",
       "descricaoHtml": "Um quadrilátero convexo ABCD pode ser <strong>inscrito</strong> em uma circunferência (4 vértices sobre ela) se, e somente se:",
       "formulaHtml": "<span>Â + Ĉ = 180° e B̂ + D̂ = 180°</span>",
       "exemploHtml": "",
@@ -440,7 +445,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 168"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "No quadrilátero inscrito em uma circunferência, ângulos opostos são suplementares (<span class=\"m-inline\">180<sup>°</sup></span>)."
     }
   ]
 };

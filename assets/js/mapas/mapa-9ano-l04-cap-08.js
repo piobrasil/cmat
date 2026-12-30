@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 63–64",
       "tituloHtml": "Fator comum e agrupamento",
       "tituloTexto": "Fator comum e agrupamento",
-      "resumoCurto": "Fator comum e agrupamento",
+      "resumoCurto": "Evidencia o fator comum ou agrupa termos em pares para fazer surgir um fator repetido.",
       "descricaoHtml": "<strong>Fatorar</strong> é reescrever uma soma ou diferença algébrica como um <strong>produto</strong>. Quando todos os termos possuem um fator repetido, colocamos em evidência o <strong>MDC dos coeficientes</strong> e as <strong>letras comuns com menor expoente</strong>:",
       "formulaHtml": "<span class=\"m-var\">ax</span> + <span class=\"m-var\">ay</span> = <strong><span class=\"m-var\">a</span>(<span class=\"m-var\">x</span> + <span class=\"m-var\">y</span>)</strong>",
       "exemploHtml": "12<span class=\"m-var\">x</span><sup>3</sup> + 18<span class=\"m-var\">x</span><sup>2</sup> = <strong>6<span class=\"m-var\">x</span><sup>2</sup>(2<span class=\"m-var\">x</span> + 3)</strong> (MDC de 12 e 18 é 6; menor expoente de <span class=\"m-var\">x</span> é 2).",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 63 e 64"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Evidencia o fator comum ou agrupa termos em pares para fazer surgir um fator repetido."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 65–66",
       "tituloHtml": "Diferença de dois quadrados",
       "tituloTexto": "Diferença de dois quadrados",
-      "resumoCurto": "Diferença de dois quadrados",
+      "resumoCurto": "Converte a diferença de quadrados em produto: a2 − b2 = (a + b)(a − b).",
       "descricaoHtml": "Sempre que temos uma <strong>subtração entre dois termos que são quadrados perfeitos</strong>, extraímos a raiz quadrada de cada termo e escrevemos o produto da soma pela diferença:",
       "formulaHtml": "<span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">b</span><sup>2</sup> = <strong>(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>)</strong>",
       "exemploHtml": "49<span class=\"m-var\">x</span><sup>2</sup> − 25<span class=\"m-var\">y</span><sup>2</sup> = (7<span class=\"m-var\">x</span>)<sup>2</sup> − (5<span class=\"m-var\">y</span>)<sup>2</sup> = <strong>(7<span class=\"m-var\">x</span> + 5<span class=\"m-var\">y</span>)(7<span class=\"m-var\">x</span> − 5<span class=\"m-var\">y</span>)</strong>.",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 65 e 66"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Converte a diferença de quadrados em produto: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">b</span><sup>2</sup> = (<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>)</span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 67–68",
       "tituloHtml": "Trinômio quadrado perfeito",
       "tituloTexto": "Trinômio quadrado perfeito",
-      "resumoCurto": "Trinômio quadrado perfeito",
+      "resumoCurto": "Reconhece dois quadrados e o termo central ± 2ab para escrever (a ± b)2.",
       "descricaoHtml": "Um trinômio ordenado é um <strong>Trinômio Quadrado Perfeito (TQP)</strong> quando origina-se do quadrado de uma soma ou diferença:",
       "formulaHtml": "<span class=\"m-var\">a</span><sup>2</sup> + 2<span class=\"m-var\">ab</span> + <span class=\"m-var\">b</span><sup>2</sup> = <strong>(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)<sup>2</sup></strong> <span class=\"m-var\">a</span><sup>2</sup> − 2<span class=\"m-var\">ab</span> + <span class=\"m-var\">b</span><sup>2</sup> = <strong>(<span class=\"m-var\">a</span> − <span class=\"m-var\">b</span>)<sup>2</sup></strong>",
       "exemploHtml": "9<span class=\"m-var\">x</span><sup>2</sup> − 24<span class=\"m-var\">x</span> + 16 → raízes 3<span class=\"m-var\">x</span> e 4 → teste: 2 · (3<span class=\"m-var\">x</span>) · 4 = 24<span class=\"m-var\">x</span> ✓ ⇒ <strong>(3<span class=\"m-var\">x</span> − 4)<sup>2</sup></strong>.",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 67 e 68"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Reconhece dois quadrados e o termo central <span class=\"m-inline\">± 2<span class=\"m-var\">a</span><span class=\"m-var\">b</span></span> para escrever <span class=\"m-inline\">(<span class=\"m-var\">a</span> ± <span class=\"m-var\">b</span>)<sup>2</sup></span>."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 69–70",
       "tituloHtml": "Trinômio do 2º grau",
       "tituloTexto": "Trinômio do 2º grau",
-      "resumoCurto": "Trinômio do 2º grau",
+      "resumoCurto": "Acha soma b e produto c para fatorar x2 + bx + c = (x + p)(x + q).",
       "descricaoHtml": "Expandindo o produto (<span class=\"m-var\">x</span> + <span class=\"m-var\">m</span>)(<span class=\"m-var\">x</span> + <span class=\"m-var\">n</span>), obtemos <span class=\"m-var\">x</span><sup>2</sup> + (<span class=\"m-var\">m</span> + <span class=\"m-var\">n</span>)<span class=\"m-var\">x</span> + <span class=\"m-var\">m</span>·<span class=\"m-var\">n</span>. Logo, para fatorar <span class=\"m-var\">x</span><sup>2</sup> + <span class=\"m-var\">Sx</span> + <span class=\"m-var\">P</span>, procuramos dois números <strong><span class=\"m-var\">m</span></strong> e <strong><span class=\"m-var\">n</span></strong> tais que:",
       "formulaHtml": "<span class=\"m-var\">m</span> + <span class=\"m-var\">n</span> = <strong><span class=\"m-var\">S</span></strong> e <span class=\"m-var\">m</span> · <span class=\"m-var\">n</span> = <strong><span class=\"m-var\">P</span></strong>",
       "exemploHtml": "<span class=\"m-var\">x</span><sup>2</sup> + 7<span class=\"m-var\">x</span> + 12 → buscamos soma <strong>+7</strong> e produto <strong>+12</strong> → 3 e 4 ⇒ <strong>(<span class=\"m-var\">x</span> + 3)(<span class=\"m-var\">x</span> + 4)</strong>.",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 69 e 70"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Acha soma <span class=\"m-inline\"><span class=\"m-var\">b</span></span> e produto <span class=\"m-inline\"><span class=\"m-var\">c</span></span> para fatorar <span class=\"m-inline\"><span class=\"m-var\">x</span><sup>2</sup> + <span class=\"m-var\">b</span><span class=\"m-var\">x</span> + <span class=\"m-var\">c</span> = (<span class=\"m-var\">x</span> + <span class=\"m-var\">p</span>)(<span class=\"m-var\">x</span> + <span class=\"m-var\">q</span>)</span>."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 71–72",
       "tituloHtml": "Soma e diferença de dois cubos",
       "tituloTexto": "Soma e diferença de dois cubos",
-      "resumoCurto": "Soma e diferença de dois cubos",
+      "resumoCurto": "Soma e diferença de cubos: a3 ± b3 = (a ± b)(a2 ∓ ab + b2).",
       "descricaoHtml": "Ao contrário da soma de dois quadrados, a <strong>soma de dois cubos sempre se fatora</strong> nos números reais:",
       "formulaHtml": "<span class=\"m-var\">a</span><sup>3</sup> + <span class=\"m-var\">b</span><sup>3</sup> = <strong>(<span class=\"m-var\">a</span> + <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span><sup>2</sup> − <span class=\"m-var\">ab</span> + <span class=\"m-var\">b</span><sup>2</sup>)</strong>",
       "exemploHtml": "<span class=\"m-var\">x</span><sup>3</sup> + 27 = <span class=\"m-var\">x</span><sup>3</sup> + 3<sup>3</sup> = <strong>(<span class=\"m-var\">x</span> + 3)(<span class=\"m-var\">x</span><sup>2</sup> − 3<span class=\"m-var\">x</span> + 9)</strong>.",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 71 e 72"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Soma e diferença de cubos: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>3</sup> ± <span class=\"m-var\">b</span><sup>3</sup> = (<span class=\"m-var\">a</span> ± <span class=\"m-var\">b</span>)(<span class=\"m-var\">a</span><sup>2</sup> ∓ <span class=\"m-var\">a</span><span class=\"m-var\">b</span> + <span class=\"m-var\">b</span><sup>2</sup>)</span>."
     }
   ]
 };

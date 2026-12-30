@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 8–9",
       "tituloHtml": "π e o perímetro da circunferência",
       "tituloTexto": "π e o perímetro da circunferência",
-      "resumoCurto": "π e o perímetro da circunferência",
+      "resumoCurto": "Número irracional π ≈ 3{,}14159… relaciona contorno e diâmetro: C = 2π r.",
       "descricaoHtml": "Em qualquer circunferência — de uma moeda até a linha do Equador — a divisão do comprimento <span class=\"m-var\">C</span> pelo diâmetro <span class=\"m-var\">d</span> resulta sempre na mesma constante irracional:",
       "formulaHtml": "<span class=\"frac\"><span class=\"num m-var\">C</span><span class=\"den m-var\">d</span></span> <span>= π ≈ 3,14159265...</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 8 e 9"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Número irracional <span class=\"m-inline\">π ≈ 3{,}14159…</span> relaciona contorno e diâmetro: <span class=\"m-inline\"><span class=\"m-var\">C</span> = 2π <span class=\"m-var\">r</span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 10",
       "tituloHtml": "Raiz quadrada",
       "tituloTexto": "Raiz quadrada",
-      "resumoCurto": "Cálculo de raízes por decomposição em fatores primos",
+      "resumoCurto": "Quadrados perfeitos têm raiz em ℚ; os demais geram decimais infinitos sem período.",
       "descricaoHtml": "Para um número real não negativo <span class=\"m-var\">a</span>, sua raiz quadrada é o número não negativo <span class=\"m-var\">b</span> cujo quadrado é <span class=\"m-var\">a</span>:",
       "formulaHtml": "<span>√<span class=\"m-var\">a</span> = <span class=\"m-var\">b</span> ⇔ <span class=\"m-var\">b</span><sup>2</sup> = <span class=\"m-var\">a</span> (b ≥ 0)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 10"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Quadrados perfeitos têm raiz em <span class=\"m-inline\"><span class=\"m-bb\">ℚ</span></span>; os demais geram decimais infinitos sem período."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 11–12",
       "tituloHtml": "Extraindo raízes",
       "tituloTexto": "Extraindo raízes",
-      "resumoCurto": "Extraindo raízes",
+      "resumoCurto": "Estima raízes não exatas enquadrando o radicando entre dois quadrados perfeitos vizinhos.",
       "descricaoHtml": "Quando <span class=\"m-var\">N</span> não é quadrado perfeito, localizamos os dois quadrados perfeitos vizinhos:",
       "formulaHtml": "<span>25 &lt; 30 &lt; 36 ⇒ 5 &lt; √30 &lt; 6</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 11 e 12"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Estima raízes não exatas enquadrando o radicando entre dois quadrados perfeitos vizinhos."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 13–15",
       "tituloHtml": "Teorema de Pitágoras",
       "tituloTexto": "Teorema de Pitágoras",
-      "resumoCurto": "Teorema de Pitágoras",
+      "resumoCurto": "No triângulo retângulo, a hipotenusa e os catetos obedecem a a2 = b2 + c2.",
       "descricaoHtml": "Em todo triângulo retângulo, o quadrado da medida da <strong>hipotenusa</strong> (<span class=\"m-var\">a</span>, oposta ao ângulo de 90°) é igual à soma dos quadrados das medidas dos <strong>catetos</strong> (<span class=\"m-var\">b</span> e <span class=\"m-var\">c</span>):",
       "formulaHtml": "<span><span class=\"m-var\">a</span><sup>2</sup> = <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup></span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 13 a 15"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "No triângulo retângulo, a hipotenusa e os catetos obedecem a <span class=\"m-inline\"><span class=\"m-var\">a</span><sup>2</sup> = <span class=\"m-var\">b</span><sup>2</sup> + <span class=\"m-var\">c</span><sup>2</sup></span>."
     }
   ]
 };

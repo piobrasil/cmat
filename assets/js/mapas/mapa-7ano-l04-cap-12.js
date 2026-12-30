@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 65",
       "tituloHtml": "Igualdades, fórmulas e termos algébricos",
       "tituloTexto": "Igualdades, fórmulas e termos algébricos",
-      "resumoCurto": "Fórmulas matemáticas, coeficientes numéricos, parte literal e termos semelhantes.",
+      "resumoCurto": "Só se somam ou subtraem termos semelhantes (mesma parte literal), operando seus coeficientes.",
       "descricaoHtml": "Fórmulas matemáticas, coeficientes numéricos, parte literal e termos semelhantes.",
       "formulaHtml": "<span>ax + b = c</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 65"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Só se somam ou subtraem termos semelhantes (mesma parte literal), operando seus coeficientes."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 68–69",
       "tituloHtml": "Igualdade e equação",
       "tituloTexto": "Igualdade e equação",
-      "resumoCurto": "Diferença entre identidade, igualdade numérica e equação com incógnita.",
+      "resumoCurto": "Equação é uma igualdade com incógnita satisfeita apenas por valores específicos (raízes).",
       "descricaoHtml": "Diferença entre identidade, igualdade numérica e equação com incógnita.",
       "formulaHtml": "<span>1º membro = 2º membro</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 68 e 69"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Equação é uma igualdade com incógnita satisfeita apenas por valores específicos (raízes)."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 70",
       "tituloHtml": "Álgebra em área e volume",
       "tituloTexto": "Álgebra em área e volume",
-      "resumoCurto": "Expressões algébricas para perímetro, área e volume de figuras com lados variáveis.",
+      "resumoCurto": "Escreve perímetro, área e volume de figuras com medidas variáveis em linguagem algébrica.",
       "descricaoHtml": "Expressões algébricas para perímetro, área e volume de figuras com lados variáveis.",
       "formulaHtml": "<span>A = b · h • P = 2(b + h)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 70"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Escreve perímetro, área e volume de figuras com medidas variáveis em linguagem algébrica."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 71–72",
       "tituloHtml": "Equação do 1º grau com uma incógnita",
       "tituloTexto": "Equação do 1º grau com uma incógnita",
-      "resumoCurto": "Resolução completa de equações do 1º grau ax + b = c usando operações inversas.",
+      "resumoCurto": "Isola x em ax + b = 0 usando operações inversas para preservar o equilíbrio da igualdade.",
       "descricaoHtml": "Resolução completa de equações do 1º grau ax + b = c usando operações inversas.",
       "formulaHtml": "<span>ax + b = c ⇒ x = <span class=\"frac\"><span class=\"num\">c − b</span><span class=\"den\">a</span></span></span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 71 e 72"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Isola <span class=\"m-inline\"><span class=\"m-var\">x</span></span> em <span class=\"m-inline\"><span class=\"m-var\">a</span><span class=\"m-var\">x</span> + <span class=\"m-var\">b</span> = 0</span> usando operações inversas para preservar o equilíbrio da igualdade."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 73–74",
       "tituloHtml": "Equações com frações",
       "tituloTexto": "Equações com frações",
-      "resumoCurto": "Eliminação de denominadores usando MMC para resolver equações do 1º grau fracionárias.",
+      "resumoCurto": "Iguala os denominadores pelo MMC e elimina as frações antes de isolar a incógnita.",
       "descricaoHtml": "Eliminação de denominadores usando MMC para resolver equações do 1º grau fracionárias.",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">3</span></span> = 10 ⇒ 5x = 60 ⇒ x = 12</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 73 e 74"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Iguala os denominadores pelo MMC e elimina as frações antes de isolar a incógnita."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 75",
       "tituloHtml": "Situações-problema com equações",
       "tituloTexto": "Situações-problema com equações",
-      "resumoCurto": "Tradução de enunciados cotidianos em equações do 1º grau e validação da raiz.",
+      "resumoCurto": "Modela o problema em equação, calcula a raiz e valida se ela faz sentido no contexto.",
       "descricaoHtml": "Tradução de enunciados cotidianos em equações do 1º grau e validação da raiz.",
       "formulaHtml": "<span>Texto → Equação → Raiz → Conferência</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 75"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Modela o problema em equação, calcula a raiz e valida se ela faz sentido no contexto."
     }
   ]
 };

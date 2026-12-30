@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 61–62",
       "tituloHtml": "Diagonais dos polígonos",
       "tituloTexto": "Diagonais dos polígonos",
-      "resumoCurto": "Diagonais dos polígonos",
+      "resumoCurto": "Número total de diagonais de um polígono convexo de n lados: d = n(n − 3)/2.",
       "descricaoHtml": "Uma <strong>diagonal</strong> liga dois vértices não consecutivos. De cada vértice de um polígono de <span class=\"m-var\">n</span> lados, não ligamos ao próprio vértice nem aos 2 vizinhos:",
       "formulaHtml": "<span>d<sub>1</sub> = n − 3</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 61 e 62"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Número total de diagonais de um polígono convexo de <span class=\"m-inline\"><span class=\"m-var\">n</span></span> lados: <span class=\"m-inline\"><span class=\"m-var\">d</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span>(<span class=\"m-var\">n</span> − 3)</span><span class=\"den\">2</span></span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 63–64",
       "tituloHtml": "Soma dos ângulos de um polígono",
       "tituloTexto": "Soma dos ângulos de um polígono",
-      "resumoCurto": "Soma das medidas dos ângulos internos; Soma das medidas dos ângulos externos",
+      "resumoCurto": "Soma interna Si = (n − 2)· 180° e soma externa constante Se = 360°.",
       "descricaoHtml": "Traçando todas as diagonais a partir de um vértice, dividimos o polígono de <span class=\"m-var\">n</span> lados em <strong>(n − 2) triângulos</strong>, cada um somando 180°:",
       "formulaHtml": "<span>S<sub>i</sub> = (n − 2) · 180°</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 63 e 64"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Soma interna <span class=\"m-inline\"><span class=\"m-var\">S</span><sub><span class=\"m-var\">i</span></sub> = (<span class=\"m-var\">n</span> − 2)· 180<sup>°</sup></span> e soma externa constante <span class=\"m-inline\"><span class=\"m-var\">S</span><sub><span class=\"m-var\">e</span></sub> = 360<sup>°</sup></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 65–67",
       "tituloHtml": "Ângulos internos e externos dos polígonos regulares",
       "tituloTexto": "Ângulos internos e externos dos polígonos regulares",
-      "resumoCurto": "Ângulo interno do polígono regular • Ângulo externo do polígono regular • Construção de polígono regular",
+      "resumoCurto": "Nos regulares, cada ângulo vale ai = Si/n e ae = 360°/n (ai + ae = 180°).",
       "descricaoHtml": "Em um polígono <strong>regular</strong>, todos os lados são congruentes e todos os ângulos internos têm a mesma medida:",
       "formulaHtml": "<span>a<sub>e</sub> = <span class=\"frac\"><span class=\"num\">360°</span><span class=\"den\">n</span></span> • a<sub>i</sub> = 180° − a<sub>e</sub> = <span class=\"frac\"><span class=\"num\">(n − 2) · 180°</span><span class=\"den\">n</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 65 a 67"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Nos regulares, cada ângulo vale <span class=\"m-inline\"><span class=\"m-var\">a</span><sub><span class=\"m-var\">i</span></sub> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">S</span><sub><span class=\"m-var\">i</span></sub></span><span class=\"den\"><span class=\"m-var\">n</span></span></span></span> e <span class=\"m-inline\"><span class=\"m-var\">a</span><sub><span class=\"m-var\">e</span></sub> = <span class=\"frac\"><span class=\"num\">360<sup>°</sup></span><span class=\"den\"><span class=\"m-var\">n</span></span></span></span> (<span class=\"m-inline\"><span class=\"m-var\">a</span><sub><span class=\"m-var\">i</span></sub> + <span class=\"m-var\">a</span><sub><span class=\"m-var\">e</span></sub> = 180<sup>°</sup></span>)."
     }
   ]
 };

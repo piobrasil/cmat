@@ -1242,7 +1242,40 @@ body.arena-mobile-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   font-weight: 900;
+}
+.arena-mob-top-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.arena-mob-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.arena-mob-back:hover { background: rgba(255, 255, 255, 0.28); }
+.arena-brand-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  line-height: 1;
+}
+.arena-brand-inline svg {
+  flex-shrink: 0;
+  display: block;
 }
 
 .arena-mob-shell {

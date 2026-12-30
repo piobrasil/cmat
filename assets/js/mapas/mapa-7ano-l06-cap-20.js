@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 141–142",
       "tituloHtml": "Gráfico de barras e colunas",
       "tituloTexto": "Gráfico de barras e colunas",
-      "resumoCurto": "Comparação de categorias discretas, leitura de escalas e atenção a eixos truncados.",
+      "resumoCurto": "Compara categorias distintas com clareza usando barras de comprimento proporcional.",
       "descricaoHtml": "Comparação de categorias discretas, leitura de escalas e atenção a eixos truncados.",
       "formulaHtml": "<span>Altura/comprimento proporcional à frequência</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 141 e 142"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compara categorias distintas com clareza usando barras de comprimento proporcional."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 143–144",
       "tituloHtml": "Gráfico de linhas",
       "tituloTexto": "Gráfico de linhas",
-      "resumoCurto": "Análise de tendências, crescimento, queda e variação ao longo do tempo.",
+      "resumoCurto": "Evidencia tendências, altas e quedas de uma grandeza ao longo do tempo.",
       "descricaoHtml": "Análise de tendências, crescimento, queda e variação ao longo do tempo.",
       "formulaHtml": "<span>Inclinação maior = variação mais rápida</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 143 e 144"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Evidencia tendências, altas e quedas de uma grandeza ao longo do tempo."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 145",
       "tituloHtml": "Comparações de gráficos",
       "tituloTexto": "Comparações de gráficos",
-      "resumoCurto": "Escolha do gráfico mais adequado para cada tipo de dado e leitura crítica na mídia.",
+      "resumoCurto": "Seleciona o gráfico ideal para cada dado e identifica escalas enganosas.",
       "descricaoHtml": "Escolha do gráfico mais adequado para cada tipo de dado e leitura crítica na mídia.",
       "formulaHtml": "<span>Partes de 100% → Setores • Tempo → Linhas • Categorias → Colunas</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 145"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Seleciona o gráfico ideal para cada dado e identifica escalas enganosas."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 146–147",
       "tituloHtml": "Média aritmética e média ponderada",
       "tituloTexto": "Média aritmética e média ponderada",
-      "resumoCurto": "Cálculo do ponto de equilíbrio (média simples) e média com pesos distintos.",
+      "resumoCurto": "Média simples divide a soma pelo total; ponderada multiplica cada dado pelo seu peso.",
       "descricaoHtml": "Cálculo do ponto de equilíbrio (média simples) e média com pesos distintos.",
       "formulaHtml": "<span>M = (Σx<sub>i</sub>)/n • M<sub>p</sub> = (Σ p<sub>i</sub>·x<sub>i</sub>) / (Σ p<sub>i</sub>)</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 146 e 147"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Média simples divide a soma pelo total; ponderada multiplica cada dado pelo seu peso."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 148–149",
       "tituloHtml": "Mediana e moda",
       "tituloTexto": "Mediana e moda",
-      "resumoCurto": "Mediana (valor central da lista ordenada) e moda (valor mais frequente).",
+      "resumoCurto": "Com os dados ordenados, mediana ocupa o centro e moda é o valor de maior frequência.",
       "descricaoHtml": "Mediana (valor central da lista ordenada) e moda (valor mais frequente).",
       "formulaHtml": "<span>Ordene os dados! Par: média dos 2 centrais</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 148 e 149"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Com os dados ordenados, mediana ocupa o centro e moda é o valor de maior frequência."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 150",
       "tituloHtml": "Amplitude de dados",
       "tituloTexto": "Amplitude de dados",
-      "resumoCurto": "Medida de dispersão que indica o espalhamento do conjunto: Máximo − Mínimo.",
+      "resumoCurto": "Avalia a dispersão total pela diferença entre os extremos: xmáx − xmín.",
       "descricaoHtml": "Medida de dispersão que indica o espalhamento do conjunto: Máximo − Mínimo.",
       "formulaHtml": "<span>Amplitude = x<sub>máx</sub> − x<sub>mín</sub></span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 150"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Avalia a dispersão total pela diferença entre os extremos: <span class=\"m-inline\"><span class=\"m-var\">x</span><sub>máx</sub> − <span class=\"m-var\">x</span><sub>mín</sub></span>."
     }
   ]
 };

@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 116–117",
       "tituloHtml": "Porcentagem e juros simples",
       "tituloTexto": "Porcentagem e juros simples",
-      "resumoCurto": "Capital (C), taxa (i), tempo (t), juros J = C·i·t e montante M = C + J.",
+      "resumoCurto": "Incidem sempre sobre o capital inicial C: J = C· i· t e M = C + J.",
       "descricaoHtml": "Capital (C), taxa (i), tempo (t), juros J = C·i·t e montante M = C + J.",
       "formulaHtml": "<span>J = C · i · t • M = C + J</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 116 e 117"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Incidem sempre sobre o capital inicial <span class=\"m-inline\"><span class=\"m-var\">C</span></span>: <span class=\"m-inline\"><span class=\"m-var\">J</span> = <span class=\"m-var\">C</span>· <span class=\"m-var\">i</span>· <span class=\"m-var\">t</span></span> e <span class=\"m-inline\"><span class=\"m-var\">M</span> = <span class=\"m-var\">C</span> + <span class=\"m-var\">J</span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 118–119",
       "tituloHtml": "Juros compostos",
       "tituloTexto": "Juros compostos",
-      "resumoCurto": "Regime de juros sobre juros: crescimento exponencial M = C·(1 + i)ᵗ.",
+      "resumoCurto": "Juros sobre juros: o montante cresce exponencialmente segundo M = C(1 + i)t.",
       "descricaoHtml": "Regime de juros sobre juros: crescimento exponencial M = C·(1 + i)ᵗ.",
       "formulaHtml": "<span>M = C · (1 + i)<sup>t</sup></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 118 e 119"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Juros sobre juros: o montante cresce exponencialmente segundo <span class=\"m-inline\"><span class=\"m-var\">M</span> = <span class=\"m-var\">C</span>(1 + <span class=\"m-var\">i</span>)<sup><span class=\"m-var\">t</span></sup></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 120",
       "tituloHtml": "Acréscimos e decréscimos percentuais",
       "tituloTexto": "Acréscimos e decréscimos percentuais",
-      "resumoCurto": "Fatores multiplicativos (1 + i) e (1 − i) e variações percentuais sucessivas.",
+      "resumoCurto": "Use fatores (1 + i) e (1 − i); descontos ou aumentos sucessivos nunca se somam direto.",
       "descricaoHtml": "Fatores multiplicativos (1 + i) e (1 − i) e variações percentuais sucessivas.",
       "formulaHtml": "<span>Aumento: ×(1 + i) • Desconto: ×(1 − i)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 120"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Use fatores <span class=\"m-inline\">(1 + <span class=\"m-var\">i</span>)</span> e <span class=\"m-inline\">(1 − <span class=\"m-var\">i</span>)</span>; descontos ou aumentos sucessivos nunca se somam direto."
     }
   ]
 };

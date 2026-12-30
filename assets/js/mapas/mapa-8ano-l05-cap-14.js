@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 91–93",
       "tituloHtml": "Quadriláteros e seus elementos",
       "tituloTexto": "Quadriláteros e seus elementos",
-      "resumoCurto": "Quadriláteros – Definição e elementos",
+      "resumoCurto": "Figura plana de 4 lados, 2 diagonais e soma interna fixa de 360°.",
       "descricaoHtml": "Todo quadrilátero convexo possui <strong>4 lados</strong>, <strong>4 vértices</strong> e <strong>2 diagonais</strong>. Uma diagonal o divide em 2 triângulos, logo:",
       "formulaHtml": "<span>Â + B̂ + Ĉ + D̂ = 360°</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 91 a 93"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Figura plana de <span class=\"m-inline\">4</span> lados, <span class=\"m-inline\">2</span> diagonais e soma interna fixa de <span class=\"m-inline\">360<sup>°</sup></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 94–96",
       "tituloHtml": "Paralelogramos",
       "tituloTexto": "Paralelogramos",
-      "resumoCurto": "Paralelogramos",
+      "resumoCurto": "Lados e ângulos opostos congruentes; diagonais se interceptam no ponto médio.",
       "descricaoHtml": "Em todo paralelogramo (dois pares de lados paralelos):",
       "formulaHtml": "<span>Lados opostos iguais • Ângulos opostos iguais • Consecutivos = 180°</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 94 a 96"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Lados e ângulos opostos congruentes; diagonais se interceptam no ponto médio."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 97–99",
       "tituloHtml": "Retângulo, losango e quadrado",
       "tituloTexto": "Retângulo, losango e quadrado",
-      "resumoCurto": "Retângulo; Losango; Quadrado",
+      "resumoCurto": "Retângulo (diagonais iguais), losango (perpendiculares) e quadrado (reúne tudo).",
       "descricaoHtml": "Ambos herdam tudo do paralelogramo, mas cada um adiciona uma assinatura própria:",
       "formulaHtml": "<span>Retângulo: 4 ângulos de 90° • Diagonais congruentes (iguais)</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 97 a 99"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Retângulo (diagonais iguais), losango (perpendiculares) e quadrado (reúne tudo)."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 100–102",
       "tituloHtml": "Trapézios",
       "tituloTexto": "Trapézios",
-      "resumoCurto": "Trapézio isósceles; Trapézio escaleno; Trapézio retângulo",
+      "resumoCurto": "Possui exatamente um par de lados paralelos (bases maior B e menor b).",
       "descricaoHtml": "Em todo trapézio, os ângulos adjacentes a um mesmo lado não paralelo somam <strong>180°</strong>. Classificamos em:",
       "formulaHtml": "<span>Isósceles (lados iguais) • Retângulo (dois de 90°) • Escaleno</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 100 a 102"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Possui exatamente um par de lados paralelos (bases maior <span class=\"m-inline\"><span class=\"m-var\">B</span></span> e menor <span class=\"m-inline\"><span class=\"m-var\">b</span></span>)."
     }
   ]
 };

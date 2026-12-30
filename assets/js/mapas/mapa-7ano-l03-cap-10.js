@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 46–47",
       "tituloHtml": "Adição com números decimais",
       "tituloTexto": "Adição com números decimais",
-      "resumoCurto": "Alinhamento de vírgulas, ordens decimais e estimativas",
+      "resumoCurto": "Alinhe vírgula sob vírgula, complete zeros se precisar e some normalmente cada coluna.",
       "descricaoHtml": "Para somar números decimais, alinhamos décimos com décimos, centésimos com centésimos e completamos casas vazias com zero:",
       "formulaHtml": "<span>3,45 + 1,8 = 3,45 + 1,80 = 5,25</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 46 e 47"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Alinhe vírgula sob vírgula, complete zeros se precisar e some normalmente cada coluna."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 48–49",
       "tituloHtml": "Subtração com números decimais",
       "tituloTexto": "Subtração com números decimais",
-      "resumoCurto": "Alinhamento posicional, zeros equivalentes e troco/variação",
+      "resumoCurto": "Alinhe as vírgulas, iguale as casas com zeros e subtraia preservando a posição da vírgula.",
       "descricaoHtml": "Quando o número de cima tem menos casas decimais que o de baixo, completar com zeros é indispensável para os reagrupamentos:",
       "formulaHtml": "<span>10 − 3,45 = 10,00 − 3,45 = 6,55</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 48 e 49"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Alinhe as vírgulas, iguale as casas com zeros e subtraia preservando a posição da vírgula."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 50",
       "tituloHtml": "Problemas de adição e subtração decimal",
       "tituloTexto": "Problemas de adição e subtração decimal",
-      "resumoCurto": "Orçamentos, medidas e saldos com números decimais",
+      "resumoCurto": "Aplica adição e subtração decimal em compras, troco, medições e variações de saldo.",
       "descricaoHtml": "Em problemas financeiros e de variação, organize primeiro todos os ganhos (+) e todos os gastos (−):",
       "formulaHtml": "<span>Saldo final = Saldo inicial + Entradas − Saídas</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 50"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Aplica adição e subtração decimal em compras, troco, medições e variações de saldo."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 51–52",
       "tituloHtml": "Multiplicação com números decimais",
       "tituloTexto": "Multiplicação com números decimais",
-      "resumoCurto": "Contagem de casas decimais e multiplicação por potências de 10",
+      "resumoCurto": "Multiplique como inteiros e, ao final, some a quantidade de casas decimais dos fatores.",
       "descricaoHtml": "Multiplique ignorando as vírgulas; no resultado, conte da direita para a esquerda o total de casas decimais dos dois fatores:",
       "formulaHtml": "<span>1,25 (2 casas) · 0,4 (1 casa) = 0,500 = 0,5</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 51 e 52"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Multiplique como inteiros e, ao final, some a quantidade de casas decimais dos fatores."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 53–54",
       "tituloHtml": "Divisão com números decimais",
       "tituloTexto": "Divisão com números decimais",
-      "resumoCurto": "Igualação de casas decimais e quocientes exatos/aproximados",
+      "resumoCurto": "Iguale as casas decimais do dividendo e do divisor, elimine as vírgulas e divida normalmente.",
       "descricaoHtml": "Multiplicando dividendo e divisor por 10, 100 ou 1 000, o quociente NÃO muda e a conta vira divisão de inteiros:",
       "formulaHtml": "<span>4,8 ÷ 0,12 = 4,80 ÷ 0,12 = 480 ÷ 12 = 40</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 53 e 54"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Iguale as casas decimais do dividendo e do divisor, elimine as vírgulas e divida normalmente."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 55",
       "tituloHtml": "Problemas de multiplicação e divisão decimal",
       "tituloTexto": "Problemas de multiplicação e divisão decimal",
-      "resumoCurto": "Consumo, escalas, preços unitários e partilhas decimais",
+      "resumoCurto": "Resolve situações de preço unitário, consumo e repartição usando × e ÷ decimal.",
       "descricaoHtml": "Para saber qual embalagem é mais vantajosa, divida o preço pela massa ou volume:",
       "formulaHtml": "<span>Preço unitário = Preço total ÷ Quantidade</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 55"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Resolve situações de preço unitário, consumo e repartição usando <span class=\"m-inline\">×</span> e <span class=\"m-inline\">÷</span> decimal."
     }
   ]
 };

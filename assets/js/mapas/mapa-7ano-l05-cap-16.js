@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 106–107",
       "tituloHtml": "Grandezas diretamente proporcionais",
       "tituloTexto": "Grandezas diretamente proporcionais",
-      "resumoCurto": "Identificação, tabela e gráfico linear pela origem (y = kx).",
+      "resumoCurto": "Grandezas no mesmo sentido (↑↑): dobrando uma medida, a outra também dobra.",
       "descricaoHtml": "Identificação, tabela e gráfico linear pela origem (y = kx).",
       "formulaHtml": "<span>y = k · x (reta passando por (0,0))</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 106 e 107"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Grandezas no mesmo sentido (↑↑): dobrando uma medida, a outra também dobra."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 108–109",
       "tituloHtml": "Grandezas inversamente proporcionais",
       "tituloTexto": "Grandezas inversamente proporcionais",
-      "resumoCurto": "Identificação, tabela e gráfico em curva hipérbole (x · y = k).",
+      "resumoCurto": "Grandezas em sentidos opostos (↑↓): dobrando uma medida, a outra cai pela metade.",
       "descricaoHtml": "Identificação, tabela e gráfico em curva hipérbole (x · y = k).",
       "formulaHtml": "<span>x · y = k (produto constante)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 108 e 109"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Grandezas em sentidos opostos (↑↓): dobrando uma medida, a outra cai pela metade."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 110",
       "tituloHtml": "Situações-problema sobre proporção",
       "tituloTexto": "Situações-problema sobre proporção",
-      "resumoCurto": "Diagnóstico rápido: grandezas diretas, inversas ou não proporcionais.",
+      "resumoCurto": "Analisa primeiro se a relação é direta ou inversa antes de armar a proporção.",
       "descricaoHtml": "Diagnóstico rápido: grandezas diretas, inversas ou não proporcionais.",
       "formulaHtml": "<span>Direta: setas iguais • Inversa: setas opostas</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 110"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Analisa primeiro se a relação é direta ou inversa antes de armar a proporção."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 111–112",
       "tituloHtml": "Regra de três simples",
       "tituloTexto": "Regra de três simples",
-      "resumoCurto": "Resolução organizada com duas grandezas direta ou inversamente proporcionais.",
+      "resumoCurto": "Descobre o quarto termo: multiplica cruzado na direta e reto (em linha) na inversa.",
       "descricaoHtml": "Resolução organizada com duas grandezas direta ou inversamente proporcionais.",
       "formulaHtml": "<span>Monte a tabela → cheque setas → resolva a proporção</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 111 e 112"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Descobre o quarto termo: multiplica cruzado na direta e reto (em linha) na inversa."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 113–114",
       "tituloHtml": "Regra de três composta",
       "tituloTexto": "Regra de três composta",
-      "resumoCurto": "Relação simultânea de três ou mais grandezas comparadas individualmente com a incógnita.",
+      "resumoCurto": "Compara cada grandeza à incógnita separadamente e inverte apenas as razões inversas.",
       "descricaoHtml": "Relação simultânea de três ou mais grandezas comparadas individualmente com a incógnita.",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">x</span></span>₀ = produto das razões (invertendo as inversas)</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 113 e 114"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compara cada grandeza à incógnita separadamente e inverte apenas as razões inversas."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 115",
       "tituloHtml": "Problemas envolvendo proporções",
       "tituloTexto": "Problemas envolvendo proporções",
-      "resumoCurto": "Aplicações integradas de regra de três simples e composta no cotidiano.",
+      "resumoCurto": "Aplica proporções e regras de três em cenários de produtividade, tempo e consumo.",
       "descricaoHtml": "Aplicações integradas de regra de três simples e composta no cotidiano.",
       "formulaHtml": "<span>Produção, tempo, equipes e rendimento</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 115"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Aplica proporções e regras de três em cenários de produtividade, tempo e consumo."
     }
   ]
 };

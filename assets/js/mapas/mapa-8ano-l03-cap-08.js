@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 46–49",
       "tituloHtml": "Triângulos e propriedades",
       "tituloTexto": "Triângulos e propriedades",
-      "resumoCurto": "Propriedade 1; Propriedade 2; Propriedade 3; Propriedade 4",
+      "resumoCurto": "Internos somam 180° e cada ângulo externo iguala a soma dos dois internos não adjacentes.",
       "descricaoHtml": "Em qualquer triângulo ABC, a soma dos ângulos internos é 180° e a dos externos é 360°:",
       "formulaHtml": "<span>Â + B̂ + Ĉ = 180° • e<sub>A</sub> + e<sub>B</sub> + e<sub>C</sub> = 360°</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 46 a 49"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Internos somam <span class=\"m-inline\">180<sup>°</sup></span> e cada ângulo externo iguala a soma dos dois internos não adjacentes."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 50–52",
       "tituloHtml": "Construção de triângulos",
       "tituloTexto": "Construção de triângulos",
-      "resumoCurto": "Construção de triângulos",
+      "resumoCurto": "Constrói triângulos com compasso verificando quando lados ou ângulos determinam peça única.",
       "descricaoHtml": "Traçamos a base <span class=\"m-var\">AB</span> e cruzamos dois arcos centrados em <span class=\"m-var\">A</span> e <span class=\"m-var\">B</span> com aberturas iguais aos outros dois lados:",
       "formulaHtml": "<span>Interseção dos arcos → único vértice C (triângulo rígido!)</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 50 a 52"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Constrói triângulos com compasso verificando quando lados ou ângulos determinam peça única."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 53–54",
       "tituloHtml": "Existência de um triângulo",
       "tituloTexto": "Existência de um triângulo",
-      "resumoCurto": "Existência de um triângulo",
+      "resumoCurto": "Condição de existência: cada lado deve ser menor que a soma dos outros dois (a < b + c).",
       "descricaoHtml": "Em todo triângulo, a medida de qualquer lado deve ser <strong>estritamente menor</strong> que a soma das medidas dos outros dois:",
       "formulaHtml": "<span>a &lt; b + c • b &lt; a + c • c &lt; a + b</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 53 e 54"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Condição de existência: cada lado deve ser menor que a soma dos outros dois (<span class=\"m-inline\"><span class=\"m-var\">a</span> &lt; <span class=\"m-var\">b</span> + <span class=\"m-var\">c</span></span>)."
     }
   ]
 };

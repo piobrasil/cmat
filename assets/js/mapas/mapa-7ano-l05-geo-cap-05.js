@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 18",
       "tituloHtml": "Adição e subtração de ângulos",
       "tituloTexto": "Adição e subtração de ângulos",
-      "resumoCurto": "Operações na base 60 (graus, minutos e segundos) com reagrupamento e empréstimo.",
+      "resumoCurto": "Opera graus, minutos e segundos por coluna; a cada 60 sobem 1' ou 1°.",
       "descricaoHtml": "Operações na base 60 (graus, minutos e segundos) com reagrupamento e empréstimo.",
       "formulaHtml": "<span>60' → +1° • 1° → 60'</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 18"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Opera graus, minutos e segundos por coluna; a cada <span class=\"m-inline\">60</span> sobem <span class=\"m-inline\">1'</span> ou <span class=\"m-inline\">1<sup>°</sup></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 19",
       "tituloHtml": "Multiplicação e divisão de ângulos",
       "tituloTexto": "Multiplicação e divisão de ângulos",
-      "resumoCurto": "Produto por natural e divisão de ângulos em graus, minutos e segundos.",
+      "resumoCurto": "Na multiplicação e divisão, converta cada sobra de unidade multiplicando por 60.",
       "descricaoHtml": "Produto por natural e divisão de ângulos em graus, minutos e segundos.",
       "formulaHtml": "<span>3 · (14° 25') = 42° 75' = 43° 15'</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 19"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Na multiplicação e divisão, converta cada sobra de unidade multiplicando por <span class=\"m-inline\">60</span>."
     }
   ]
 };

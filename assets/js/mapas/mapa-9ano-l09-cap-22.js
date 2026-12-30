@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 169–170",
       "tituloHtml": "Área dos paralelogramos",
       "tituloTexto": "Área dos paralelogramos",
-      "resumoCurto": "Retângulo; Quadrado; Paralelogramo; Losango",
+      "resumoCurto": "Paralelogramo e retângulo valem A = b· h; quadrado vale A = l2; losango vale A = D· d/2.",
       "descricaoHtml": "Calcular a <strong>área</strong> de uma região plana significa determinar quantas unidades quadradas (como 1 cm<sup>2</sup> ou 1 m<sup>2</sup>) cabem em sua superfície.",
       "formulaHtml": "",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 169 e 170"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Paralelogramo e retângulo valem <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"m-var\">b</span>· <span class=\"m-var\">h</span></span>; quadrado vale <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"m-var\">l</span><sup>2</sup></span>; losango vale <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">D</span>· <span class=\"m-var\">d</span></span><span class=\"den\">2</span></span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 171",
       "tituloHtml": "Área do trapézio",
       "tituloTexto": "Área do trapézio",
-      "resumoCurto": "Área do trapézio",
+      "resumoCurto": "Média das duas bases multiplicada pela altura: A = (B + b)· h/2.",
       "descricaoHtml": "Todo trapézio possui dois lados paralelos — chamados de <strong>base maior (<span class=\"m-var\">B</span>)</strong> e <strong>base menor (<span class=\"m-var\">b</span>)</strong> — separados por uma altura perpendicular <strong><span class=\"m-var\">h</span></strong>:",
       "formulaHtml": "<span><span class=\"m-var\">A</span><sub>trapézio</sub> = <span class=\"frac\"><span class=\"num\">(<span class=\"m-var\">B</span> + <span class=\"m-var\">b</span>) · <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 171"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Média das duas bases multiplicada pela altura: <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\">(<span class=\"m-var\">B</span> + <span class=\"m-var\">b</span>)· <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 172",
       "tituloHtml": "Área do triângulo",
       "tituloTexto": "Área do triângulo",
-      "resumoCurto": "Área do triângulo",
+      "resumoCurto": "Área geral A = b· h/2; no triângulo equilátero, A = l2√3/4.",
       "descricaoHtml": "Todo triângulo equivale à metade de um paralelogramo de mesma base <span class=\"m-var\">b</span> e mesma altura <span class=\"m-var\">h</span>. Quando todos os três lados são iguais (<span class=\"m-var\">ℓ</span>), a altura vale <span class=\"m-var\">h</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">ℓ</span><span class=\"rad\"><span class=\"rad-val\">3</span></span></span><span class=\"den\">2</span></span>:",
       "formulaHtml": "<span><span class=\"m-var\">A</span><sub>triângulo</sub> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span> · <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span> <span style=\"color:var(--text-muted); font-size:0.95rem;\">|</span> <span><span class=\"m-var\">A</span><sub>equilátero</sub> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">ℓ</span><sup>2</sup><span class=\"rad\"><span class=\"rad-val\">3</span></span></span><span class=\"den\">4</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 172"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Área geral <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">b</span>· <span class=\"m-var\">h</span></span><span class=\"den\">2</span></span></span>; no triângulo equilátero, <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">l</span><sup>2</sup><span class=\"m-sqrt\"><span class=\"m-sqrt-sinal\">√</span><span class=\"m-sqrt-corpo\">3</span></span></span><span class=\"den\">4</span></span></span>."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 173",
       "tituloHtml": "Área dos polígonos regulares",
       "tituloTexto": "Área dos polígonos regulares",
-      "resumoCurto": "Área dos polígonos regulares",
+      "resumoCurto": "Semiperímetro vezes apótema: A = p· a (soma de n triângulos congruentes).",
       "descricaoHtml": "Todo polígono regular de <span class=\"m-var\">n</span> lados de medida <span class=\"m-var\">ℓ</span> pode ser dividido do centro em <span class=\"m-var\">n</span> triângulos isósceles idênticos, cada um com base <span class=\"m-var\">ℓ</span> e altura igual ao <strong>apótema <span class=\"m-var\">a</span></strong>:",
       "formulaHtml": "<span><span class=\"m-var\">A</span> = <span class=\"m-var\">n</span> · <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">ℓ</span> · <span class=\"m-var\">a</span></span><span class=\"den\">2</span></span> = <span class=\"m-var\">p</span> · <span class=\"m-var\">a</span></span> <span style=\"color:var(--text-muted); font-size:0.9rem;\">com</span> <span><span class=\"m-var\">p</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">n</span> · <span class=\"m-var\">ℓ</span></span><span class=\"den\">2</span></span></span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 173"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Semiperímetro vezes apótema: <span class=\"m-inline\"><span class=\"m-var\">A</span> = <span class=\"m-var\">p</span>· <span class=\"m-var\">a</span></span> (soma de <span class=\"m-inline\"><span class=\"m-var\">n</span></span> triângulos congruentes)."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 174–175",
       "tituloHtml": "Área das regiões circulares",
       "tituloTexto": "Área das regiões circulares",
-      "resumoCurto": "Área da coroa circular; Área do setor circular",
+      "resumoCurto": "Círculo: π r2; coroa: π(R2 − r2); setor: fração α/360° da área total.",
       "descricaoHtml": "A <strong>coroa circular</strong> é a região entre dois círculos concêntricos (mesmo centro) de raio maior <span class=\"m-var\">R</span> e raio menor <span class=\"m-var\">r</span>. Subtraindo as áreas e colocando π em evidência:",
       "formulaHtml": "<span><span class=\"m-var\">A</span><sub>círculo</sub> = π · <span class=\"m-var\">r</span><sup>2</sup> <span style=\"font-size:0.86rem; color:var(--text-sec);\">(π ≈ 3,14)</span></span> <span><span class=\"m-var\">A</span><sub>coroa</sub> = π · (<span class=\"m-var\">R</span><sup>2</sup> − <span class=\"m-var\">r</span><sup>2</sup>) = π(<span class=\"m-var\">R</span> + <span class=\"m-var\">r</span>)(<span class=\"m-var\">R</span> − <span class=\"m-var\">r</span>)</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 174 e 175"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Círculo: <span class=\"m-inline\">π <span class=\"m-var\">r</span><sup>2</sup></span>; coroa: <span class=\"m-inline\">π(<span class=\"m-var\">R</span><sup>2</sup> − <span class=\"m-var\">r</span><sup>2</sup>)</span>; setor: fração <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\">α</span><span class=\"den\">360<sup>°</sup></span></span></span> da área total."
     }
   ]
 };

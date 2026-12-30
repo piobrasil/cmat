@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 25",
       "tituloHtml": "Ângulos em polígonos (I)",
       "tituloTexto": "Ângulos em polígonos (I)",
-      "resumoCurto": "Decomposição em (n − 2) triângulos e fórmula da soma dos ângulos internos Sᵢ.",
+      "resumoCurto": "A soma dos ângulos internos depende do número de lados: Si = (n − 2)· 180°.",
       "descricaoHtml": "Decomposição em (n − 2) triângulos e fórmula da soma dos ângulos internos Sᵢ.",
       "formulaHtml": "<span>S<sub>i</sub> = (n − 2) · 180°</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 25"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "A soma dos ângulos internos depende do número de lados: <span class=\"m-inline\"><span class=\"m-var\">S</span><sub><span class=\"m-var\">i</span></sub> = (<span class=\"m-var\">n</span> − 2)· 180<sup>°</sup></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 26",
       "tituloHtml": "Ângulos em polígonos (II)",
       "tituloTexto": "Ângulos em polígonos (II)",
-      "resumoCurto": "Ângulos internos e externos em polígonos regulares e soma Sₑ = 360°.",
+      "resumoCurto": "Externos somam sempre 360°; no polígono regular, todos os lados e ângulos são iguais.",
       "descricaoHtml": "Ângulos internos e externos em polígonos regulares e soma Sₑ = 360°.",
       "formulaHtml": "<span>a<sub>i</sub> = S<sub>i</sub> / n • a<sub>e</sub> = 360° / n</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 26"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Externos somam sempre <span class=\"m-inline\">360<sup>°</sup></span>; no polígono regular, todos os lados e ângulos são iguais."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 27",
       "tituloHtml": "Quadriláteros especiais (I)",
       "tituloTexto": "Quadriláteros especiais (I)",
-      "resumoCurto": "Paralelogramos: retângulo, losango e quadrado — propriedades de lados, ângulos e diagonais.",
+      "resumoCurto": "Paralelogramos possuem dois pares de lados paralelos e ângulos opostos congruentes.",
       "descricaoHtml": "Paralelogramos: retângulo, losango e quadrado — propriedades de lados, ângulos e diagonais.",
       "formulaHtml": "<span>Todo quadrado é retângulo e losango ao mesmo tempo!</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 27"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Paralelogramos possuem dois pares de lados paralelos e ângulos opostos congruentes."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 28",
       "tituloHtml": "Quadriláteros especiais (II)",
       "tituloTexto": "Quadriláteros especiais (II)",
-      "resumoCurto": "Trapézios (retângulo, isósceles e escaleno) e soma dos ângulos internos = 360°.",
+      "resumoCurto": "Retângulo (4 ângulos de 90°), losango (4 lados iguais) e quadrado (ambos).",
       "descricaoHtml": "Trapézios (retângulo, isósceles e escaleno) e soma dos ângulos internos = 360°.",
       "formulaHtml": "<span>Trapézio: exatamente 1 par de lados paralelos (bases)</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 28"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Retângulo (<span class=\"m-inline\">4</span> ângulos de <span class=\"m-inline\">90<sup>°</sup></span>), losango (<span class=\"m-inline\">4</span> lados iguais) e quadrado (ambos)."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 29",
       "tituloHtml": "Circunferência e seu perímetro",
       "tituloTexto": "Circunferência e seu perímetro",
-      "resumoCurto": "Raio, diâmetro, número π ≈ 3,14 e comprimento C = 2πr = πd.",
+      "resumoCurto": "A razão contorno/diâmetro vale sempre π ≈ 3{,}14, resultando em C = 2π r.",
       "descricaoHtml": "Raio, diâmetro, número π ≈ 3,14 e comprimento C = 2πr = πd.",
       "formulaHtml": "<span>C = 2 · π · r = π · d (π ≈ 3,14)</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 29"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "A razão contorno/diâmetro vale sempre <span class=\"m-inline\">π ≈ 3{,}14</span>, resultando em <span class=\"m-inline\"><span class=\"m-var\">C</span> = 2π <span class=\"m-var\">r</span></span>."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 30",
       "tituloHtml": "Construção de circunferências e arte",
       "tituloTexto": "Construção de circunferências e arte",
-      "resumoCurto": "Composições artísticas, rosáceas e arcos com compasso preservando o raio.",
+      "resumoCurto": "Traça arcos e circunferências com compasso de raio fixo em construções geométricas.",
       "descricaoHtml": "Composições artísticas, rosáceas e arcos com compasso preservando o raio.",
       "formulaHtml": "<span>d(P, O) = r para todo ponto P da circunferência</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 30"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Traça arcos e circunferências com compasso de raio fixo em construções geométricas."
     }
   ]
 };

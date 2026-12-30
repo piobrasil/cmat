@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 14",
       "tituloHtml": "Ângulos complementares e suplementares",
       "tituloTexto": "Ângulos complementares e suplementares",
-      "resumoCurto": "Pares de ângulos cuja soma é 90° (complementares) ou 180° (suplementares).",
+      "resumoCurto": "Complementares somam 90° (α + β = 90°); suplementares somam 180°.",
       "descricaoHtml": "Pares de ângulos cuja soma é 90° (complementares) ou 180° (suplementares).",
       "formulaHtml": "<span>Comp: α + β = 90° • Sup: α + β = 180°</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 14"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Complementares somam <span class=\"m-inline\">90<sup>°</sup></span> (<span class=\"m-inline\">α + β = 90<sup>°</sup></span>); suplementares somam <span class=\"m-inline\">180<sup>°</sup></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 15",
       "tituloHtml": "Retas paralelas cortadas por transversal",
       "tituloTexto": "Retas paralelas cortadas por transversal",
-      "resumoCurto": "Ângulos correspondentes, alternos internos/externos (congruentes) e colaterais (suplementares).",
+      "resumoCurto": "Em r ∥ s com transversal: correspondentes e alternos são iguais; colaterais somam 180°.",
       "descricaoHtml": "Ângulos correspondentes, alternos internos/externos (congruentes) e colaterais (suplementares).",
       "formulaHtml": "<span>r // s ⇒ alternos iguais • colaterais somam 180°</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 15"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Em <span class=\"m-inline\"><span class=\"m-var\">r</span> ∥ <span class=\"m-var\">s</span></span> com transversal: correspondentes e alternos são iguais; colaterais somam <span class=\"m-inline\">180<sup>°</sup></span>."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 16",
       "tituloHtml": "Situações-problema com ângulos",
       "tituloTexto": "Situações-problema com ângulos",
-      "resumoCurto": "Aplicação de paralelas, transversais e equações do 1º grau em problemas geométricos.",
+      "resumoCurto": "Combina OPV, suplementares e paralelas para montar equações e descobrir ângulos.",
       "descricaoHtml": "Aplicação de paralelas, transversais e equações do 1º grau em problemas geométricos.",
       "formulaHtml": "<span>3x − 10° = x + 40° ⇒ x = 25°</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 16"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Combina OPV, suplementares e paralelas para montar equações e descobrir ângulos."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 17",
       "tituloHtml": "Ângulo: mudança de base (Base 60)",
       "tituloTexto": "Ângulo: mudança de base (Base 60)",
-      "resumoCurto": "Conversão entre graus (°), minutos (') e segundos (\") e forma decimal.",
+      "resumoCurto": "No sistema sexagesimal (base 60), valem as trocas 1° = 60' e 1' = 60''.",
       "descricaoHtml": "Conversão entre graus (°), minutos (') e segundos (\") e forma decimal.",
       "formulaHtml": "<span>1° = 60' • 1' = 60\" • 1° = 3 600\"</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 17"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "No sistema sexagesimal (base <span class=\"m-inline\">60</span>), valem as trocas <span class=\"m-inline\">1<sup>°</sup> = 60'</span> e <span class=\"m-inline\">1' = 60''</span>."
     }
   ]
 };

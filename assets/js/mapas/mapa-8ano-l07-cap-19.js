@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 133",
       "tituloHtml": "Iniciação à Estatística",
       "tituloTexto": "Iniciação à Estatística",
-      "resumoCurto": "Variável quantitativa; Variável qualitativa",
+      "resumoCurto": "Distingue população, amostra e tipos de variáveis na organização de pesquisas.",
       "descricaoHtml": "<strong>População</strong> é o conjunto completo de elementos estudados (censo). <strong>Amostra</strong> é um subconjunto representativo escolhido para pesquisa rápida:",
       "formulaHtml": "<span>Censo = 100% da população • Amostral = parte representativa</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 133"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Distingue população, amostra e tipos de variáveis na organização de pesquisas."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 134–136",
       "tituloHtml": "Tabelas, gráficos e porcentagens",
       "tituloTexto": "Tabelas, gráficos e porcentagens",
-      "resumoCurto": "Tabelas; Gráficos; Porcentagem",
+      "resumoCurto": "Converte frequência absoluta em relativa (%) e ângulo de setor (360°).",
       "descricaoHtml": "A frequência relativa mostra a participação percentual de cada categoria no total <span class=\"m-var\">N</span>:",
       "formulaHtml": "<span>f<sub>r</sub>(%) = <span class=\"frac\"><span class=\"num\">f<sub>a</sub></span><span class=\"den\">N</span></span> · 100%</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 134 a 136"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Converte frequência absoluta em relativa (<span class=\"m-inline\">%</span>) e ângulo de setor (<span class=\"m-inline\">360<sup>°</sup></span>)."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 137–139",
       "tituloHtml": "Tipos de média",
       "tituloTexto": "Tipos de média",
-      "resumoCurto": "Média aritmética simples; Média aritmética ponderada; Média geométrica",
+      "resumoCurto": "Compara média aritmética simples e ponderada conforme o peso de cada dado.",
       "descricaoHtml": "Somamos todos os <span class=\"m-var\">n</span> valores e dividimos pela quantidade de dados:",
       "formulaHtml": "<span>M<sub>A</sub> = <span class=\"frac\"><span class=\"num\">x<sub>1</sub> + x<sub>2</sub> + ... + x<sub>n</sub></span><span class=\"den\">n</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 137 a 139"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Compara média aritmética simples e ponderada conforme o peso de cada dado."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 140–141",
       "tituloHtml": "Calculando média em uma tabela de frequência",
       "tituloTexto": "Calculando média em uma tabela de frequência",
-      "resumoCurto": "Calculando média em uma tabela de frequência",
+      "resumoCurto": "Calcula a média ponderada pela soma de xi · fi dividida pelo total de dados.",
       "descricaoHtml": "Em uma tabela, cada valor <span class=\"m-var\">x<sub>i</sub></span> se repete <span class=\"m-var\">f<sub>i</sub></span> vezes. Logo, a média é ponderada pelas frequências:",
       "formulaHtml": "<span>M = <span class=\"frac\"><span class=\"num\">x<sub>1</sub>f<sub>1</sub> + x<sub>2</sub>f<sub>2</sub> + ... + x<sub>k</sub>f<sub>k</sub></span><span class=\"den\">f<sub>1</sub> + f<sub>2</sub> + ... + f<sub>k</sub></span></span></span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 140 e 141"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Calcula a média ponderada pela soma de <span class=\"m-inline\"><span class=\"m-var\">x</span><sub><span class=\"m-var\">i</span></sub> · <span class=\"m-var\">f</span><sub><span class=\"m-var\">i</span></sub></span> dividida pelo total de dados."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 142",
       "tituloHtml": "Moda e mediana",
       "tituloTexto": "Moda e mediana",
-      "resumoCurto": "Mediana",
+      "resumoCurto": "Com os dados ordenados, a mediana está no centro e a moda é o valor mais frequente.",
       "descricaoHtml": "É o valor que aparece com <strong>maior frequência</strong> no conjunto de dados:",
       "formulaHtml": "<span>Amodal (nenhum repete) • Unimodal (1) • Bimodal (2)</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 142"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Com os dados ordenados, a mediana está no centro e a moda é o valor mais frequente."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 143–144",
       "tituloHtml": "Problemas de Estatística",
       "tituloTexto": "Problemas de Estatística",
-      "resumoCurto": "Problemas de Estatística",
+      "resumoCurto": "Interpreta tabelas e medidas resumo para tirar conclusões consistentes.",
       "descricaoHtml": "Para descobrir uma nota faltante que atinge determinada média, multiplique a média desejada pela quantidade total de provas:",
       "formulaHtml": "<span>Soma = M<sub>A</sub> · n</span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 143 e 144"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Interpreta tabelas e medidas resumo para tirar conclusões consistentes."
     }
   ]
 };

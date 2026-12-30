@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 127–128",
       "tituloHtml": "Baricentro e incentro",
       "tituloTexto": "Baricentro e incentro",
-      "resumoCurto": "Baricentro; Incentro",
+      "resumoCurto": "Baricentro (G, medianas) equilibra a figura; incentro (I, bissetrizes) é o centro inscrito.",
       "descricaoHtml": "As 3 medianas se cruzam no <strong>baricentro (G)</strong>, sempre interno ao triângulo, dividindo cada mediana na proporção <strong>2 : 1</strong>:",
       "formulaHtml": "<span>AG = 2 · GM (2/3 do vértice, 1/3 do lado)</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 127 e 128"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Baricentro (<span class=\"m-inline\"><span class=\"m-var\">G</span></span>, medianas) equilibra a figura; incentro (<span class=\"m-inline\"><span class=\"m-var\">I</span></span>, bissetrizes) é o centro inscrito."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 129–130",
       "tituloHtml": "Circuncentro e ortocentro",
       "tituloTexto": "Circuncentro e ortocentro",
-      "resumoCurto": "Circuncentro; Ortocentro",
+      "resumoCurto": "Circuncentro (O, mediatrizes) é o centro circunscrito; ortocentro (H) cruza as alturas.",
       "descricaoHtml": "As 3 mediatrizes dos lados se cruzam no <strong>circuncentro (O)</strong>, que está à <strong>mesma distância dos 3 vértices</strong> (OA = OB = OC = R):",
       "formulaHtml": "<span>Acutângulo → interno • Retângulo → meio da hipotenusa • Obtusângulo → externo</span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 129 e 130"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Circuncentro (<span class=\"m-inline\"><span class=\"m-var\">O</span></span>, mediatrizes) é o centro circunscrito; ortocentro (<span class=\"m-inline\"><span class=\"m-var\">H</span></span>) cruza as alturas."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 131",
       "tituloHtml": "Construções geométricas",
       "tituloTexto": "Construções geométricas",
-      "resumoCurto": "Traçado de perpendicular por um ponto pertencente a uma reta • Construção de uma perpendicular por um ponto que não pertence à reta • Construção de um quadrado a partir de um lado dado • Construção de retas paralelas por um ponto dado",
+      "resumoCurto": "Executa construções rigorosas de perpendiculares, mediatrizes e bissetrizes com compasso.",
       "descricaoHtml": "Com arcos de mesma abertura no compasso:",
       "formulaHtml": "<span>Mediatriz: 2 arcos das pontas A e B → ponto médio + 90°</span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 131"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Executa construções rigorosas de perpendiculares, mediatrizes e bissetrizes com compasso."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 132",
       "tituloHtml": "Problemas e exercícios sobre triângulos",
       "tituloTexto": "Problemas e exercícios sobre triângulos",
-      "resumoCurto": "Classificação em relação às medidas dos ângulos • Classificação em relação às medidas dos lados • Relações entre lados e ângulos • Condição de existência de um triângulo",
+      "resumoCurto": "Integra ângulos, cevianas, congruência e pontos notáveis em problemas completos.",
       "descricaoHtml": "Associe cada ponto à sua linha formadora e propriedade principal:",
       "formulaHtml": "<span>B: Medianas (2:1) • I: Bissetrizes (lados) • C: Mediatrizes (vértices) • O: Alturas (90°)</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 132"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Integra ângulos, cevianas, congruência e pontos notáveis em problemas completos."
     }
   ]
 };

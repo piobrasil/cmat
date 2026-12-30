@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 96–97",
       "tituloHtml": "Proporção",
       "tituloTexto": "Proporção",
-      "resumoCurto": "Igualdade entre duas razões e Propriedade Fundamental (produto dos meios = extremos).",
+      "resumoCurto": "Igualdade entre duas razões equivalentes: a/b = c/d ⇔ a· d = b· c.",
       "descricaoHtml": "Igualdade entre duas razões e Propriedade Fundamental (produto dos meios = extremos).",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> = <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">d</span></span> ⇔ a · d = b · c</span>",
       "exemploHtml": "",
@@ -65,7 +65,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 96 e 97"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Igualdade entre duas razões equivalentes: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span> = <span class=\"frac\"><span class=\"num\"><span class=\"m-var\">c</span></span><span class=\"den\"><span class=\"m-var\">d</span></span></span> ⇔ <span class=\"m-var\">a</span>· <span class=\"m-var\">d</span> = <span class=\"m-var\">b</span>· <span class=\"m-var\">c</span></span>."
     },
     {
       "id": "ramo-2",
@@ -74,7 +75,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 98–99",
       "tituloHtml": "Propriedades das proporções (I)",
       "tituloTexto": "Propriedades das proporções (I)",
-      "resumoCurto": "Soma e diferença dos termos em uma proporção: (a+b)/b = (c+d)/d.",
+      "resumoCurto": "Somar ou subtrair o denominador ao numerador nos dois lados preserva a proporção.",
       "descricaoHtml": "Soma e diferença dos termos em uma proporção: <span class=\"frac\"><span class=\"num\">a+b</span><span class=\"den\">b</span></span> = <span class=\"frac\"><span class=\"num\">c+d</span><span class=\"den\">d</span></span>.",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span> = <span class=\"frac\"><span class=\"num\">c</span><span class=\"den\">d</span></span> ⇒ (a + c)/(b + d) = <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">b</span></span></span>",
       "exemploHtml": "",
@@ -112,7 +113,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 98 e 99"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Somar ou subtrair o denominador ao numerador nos dois lados preserva a proporção."
     },
     {
       "id": "ramo-3",
@@ -121,7 +123,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 100",
       "tituloHtml": "Propriedades das proporções (II)",
       "tituloTexto": "Propriedades das proporções (II)",
-      "resumoCurto": "Aplicação avançada das propriedades em partilhas proporcionais.",
+      "resumoCurto": "A soma dos antecedentes está para a soma dos consequentes na mesma razão constante k.",
       "descricaoHtml": "Aplicação avançada das propriedades em partilhas proporcionais.",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">3</span></span> = <span class=\"frac\"><span class=\"num\">x + y</span><span class=\"den\">5</span></span></span>",
       "exemploHtml": "",
@@ -159,7 +161,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 100"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "A soma dos antecedentes está para a soma dos consequentes na mesma razão constante <span class=\"m-inline\"><span class=\"m-var\">k</span></span>."
     },
     {
       "id": "ramo-4",
@@ -168,7 +171,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 101–102",
       "tituloHtml": "Proporção nos retângulos",
       "tituloTexto": "Proporção nos retângulos",
-      "resumoCurto": "Retângulos semelhantes, razão entre lados homólogos e proporção de telas (16:9, 4:3).",
+      "resumoCurto": "Retângulos semelhantes preservam a razão base/altura (mesma forma).",
       "descricaoHtml": "Retângulos semelhantes, razão entre lados homólogos e proporção de telas (16:9, 4:3).",
       "formulaHtml": "<span>b₁/h₁ = b₂/h₂ (mesma razão de aspecto)</span>",
       "exemploHtml": "",
@@ -206,7 +209,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 101 e 102"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Retângulos semelhantes preservam a razão <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-text\">base</span></span><span class=\"den\"><span class=\"m-text\">altura</span></span></span></span> (mesma forma)."
     },
     {
       "id": "ramo-5",
@@ -215,7 +219,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 103–104",
       "tituloHtml": "Números diretamente proporcionais",
       "tituloTexto": "Números diretamente proporcionais",
-      "resumoCurto": "Sequências proporcionais com quociente constante k e divisão em partes diretamente proporcionais.",
+      "resumoCurto": "Crescem na mesma razão: a/b = k (constante de proporcionalidade direta).",
       "descricaoHtml": "Sequências proporcionais com quociente constante k e divisão em partes diretamente proporcionais.",
       "formulaHtml": "<span><span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">a</span></span> = <span class=\"frac\"><span class=\"num\">y</span><span class=\"den\">b</span></span> = k ⇒ x = ak, y = bk</span>",
       "exemploHtml": "",
@@ -253,7 +257,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 103 e 104"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Crescem na mesma razão: <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span></span><span class=\"den\"><span class=\"m-var\">b</span></span></span> = <span class=\"m-var\">k</span></span> (constante de proporcionalidade direta)."
     },
     {
       "id": "ramo-6",
@@ -262,7 +267,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 105",
       "tituloHtml": "Números inversamente proporcionais",
       "tituloTexto": "Números inversamente proporcionais",
-      "resumoCurto": "Sequências com produto constante k e divisão em partes inversamente proporcionais.",
+      "resumoCurto": "Variam ao contrário mantendo o produto constante: a · b = k.",
       "descricaoHtml": "Sequências com produto constante k e divisão em partes inversamente proporcionais.",
       "formulaHtml": "<span>a·x = b·y = k ⇒ x = <span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">a</span></span>, y = <span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">b</span></span></span>",
       "exemploHtml": "",
@@ -300,7 +305,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 105"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Variam ao contrário mantendo o produto constante: <span class=\"m-inline\"><span class=\"m-var\">a</span> · <span class=\"m-var\">b</span> = <span class=\"m-var\">k</span></span>."
     }
   ]
 };

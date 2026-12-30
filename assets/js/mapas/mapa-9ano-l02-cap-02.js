@@ -27,7 +27,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulo 19",
       "tituloHtml": "Números reais",
       "tituloTexto": "Números reais",
-      "resumoCurto": "Conjunto dos números naturais (ℕ) • Conjunto dos números inteiros (ℤ) • Conjunto dos números racionais (ℚ) • Conjuntos dos números irracionais (𝕀) • Representação na reta",
+      "resumoCurto": "Os reais (ℝ = ℚ ∪ 𝕀) unem racionais e irracionais e preenchem toda a reta numérica sem lacunas.",
       "descricaoHtml": "Os conjuntos numéricos foram organizados conforme novas necessidades de contagem, medição e cálculo surgiram no cotidiano e na ciência:",
       "formulaHtml": "<strong>ℕ</strong> = { 0, 1, 2, 3, 4, 5, ... } <strong>ℤ</strong> = { ..., −3, −2, −1, 0, +1, +2, +3, ... } <strong>ℚ</strong> <span>= {</span> <span class=\"frac\"><span class=\"num m-var\">a</span><span class=\"den m-var\">b</span></span> <span>| <span class=\"m-var\">a</span> ∈ ℤ , <span class=\"m-var\">b</span> ∈ ℤ* }</span>",
       "exemploHtml": "<strong>Exemplos em ℚ:</strong> inteiros (−5 e +20), decimais exatos (−0,5 = <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">−1</span><span class=\"den\">2</span></span></span>) e dízimas periódicas (0,777... = <span class=\"m-expr\"><span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">9</span></span></span>).",
@@ -93,7 +93,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulo 19"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Os reais (<span class=\"m-inline\"><span class=\"m-bb\">ℝ</span> = <span class=\"m-bb\">ℚ</span> ∪ <span class=\"m-bb\">𝕀</span></span>) unem racionais e irracionais e preenchem toda a reta numérica sem lacunas."
     },
     {
       "id": "ramo-2",
@@ -102,7 +103,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 20–21",
       "tituloHtml": "Potenciação",
       "tituloTexto": "Potenciação",
-      "resumoCurto": "Propriedades da potenciação no conjunto dos números reais • Expoente zero • Expoente inteiro negativo",
+      "resumoCurto": "Mesma base: am· an = am+n, am/an = am−n e (am)n = am· n.",
       "descricaoHtml": "Para uma base real <span class=\"m-var\">a</span> ∈ ℝ e um expoente natural <span class=\"m-var\">n</span> &gt; 1, a potenciação representa o produto de <span class=\"m-var\">n</span> fatores iguais a <span class=\"m-var\">a</span>:",
       "formulaHtml": "<span><span class=\"m-var\">a</span><sup><span class=\"m-var\">n</span></sup> = <span class=\"m-var\">a</span> · <span class=\"m-var\">a</span> · ... · <span class=\"m-var\">a</span></span> <span style=\"font-size:0.86rem; color:var(--text-sec); margin-left:0.45rem;\">(<span class=\"m-var\">n</span> fatores)</span>",
       "exemploHtml": "2<sup>5</sup> = 2 · 2 · 2 · 2 · 2 = <strong>32</strong> (base = 2, expoente = 5, potência = 32).",
@@ -168,7 +169,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 20 e 21"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Mesma base: <span class=\"m-inline\"><span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span></sup>· <span class=\"m-var\">a</span><sup><span class=\"m-var\">n</span></sup> = <span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span>+<span class=\"m-var\">n</span></sup></span>, <span class=\"m-inline\"><span class=\"frac\"><span class=\"num\"><span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span></sup></span><span class=\"den\"><span class=\"m-var\">a</span><sup><span class=\"m-var\">n</span></sup></span></span> = <span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span>−<span class=\"m-var\">n</span></sup></span> e <span class=\"m-inline\">(<span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span></sup>)<sup><span class=\"m-var\">n</span></sup> = <span class=\"m-var\">a</span><sup><span class=\"m-var\">m</span>· <span class=\"m-var\">n</span></sup></span>."
     },
     {
       "id": "ramo-3",
@@ -177,7 +179,7 @@ window.CMAT_MAPA_DADOS = {
       "rotuloCurto": "Módulos 22–23",
       "tituloHtml": "Notação científica",
       "tituloTexto": "Notação científica",
-      "resumoCurto": "Potências de base 10 com expoente inteiro positivo • Potências de base 10 com expoente inteiro negativo • Operações com notação científica",
+      "resumoCurto": "Notação a · 10n (1 ≤ |a| < 10, n ∈ ℤ) simplifica contas astronômicas e atômicas.",
       "descricaoHtml": "Baseada na estrutura de base 10 do sistema de numeração decimal (ex.: 2 345 = 2 · 10<sup>3</sup> + 3 · 10<sup>2</sup> + 4 · 10<sup>1</sup> + 5 · 10<sup>0</sup>), a <strong>notação científica</strong> expressa qualquer número positivo como:",
       "formulaHtml": "<strong><span class=\"m-var\">a</span> · 10<sup><span class=\"m-var\">n</span></sup></strong> <span style=\"font-size:0.88rem; color:var(--text-sec); margin-left:0.55rem;\">com <strong>1 ≤ <span class=\"m-var\">a</span> &lt; 10</strong> e <strong><span class=\"m-var\">n</span> ∈ ℤ</strong></span>",
       "exemploHtml": "<strong>Exemplos válidos:</strong> 4 · 10<sup>5</sup> | 5,6 · 10<sup>7</sup> | 3,05 · 10<sup>−8</sup> | 1,1 · 10<sup>−6</sup>.",
@@ -243,7 +245,8 @@ window.CMAT_MAPA_DADOS = {
             "rotulo": "Abrir Módulos 22 e 23"
           }
         }
-      ]
+      ],
+      "resumoCurtoHtml": "Notação <span class=\"m-inline\"><span class=\"m-var\">a</span> · 10<sup><span class=\"m-var\">n</span></sup></span> (<span class=\"m-inline\">1 ≤ |<span class=\"m-var\">a</span>| &lt; 10,  <span class=\"m-var\">n</span> ∈ <span class=\"m-bb\">ℤ</span></span>) simplifica contas astronômicas e atômicas."
     }
   ]
 };
