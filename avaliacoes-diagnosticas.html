@@ -275,9 +275,13 @@
         </section>
       </div>
 
-      <!-- GANCHO FUTURO: CADERNO DE ERROS + CADERNO DE ESTUDOS APÓS OS 3 BLOCOS -->
-      <section class="diag-hook no-print" style="margin-top:0.5rem;">
-        <strong>Próximo passo após os 3 blocos (planejado):</strong> quando a turma concluir os Blocos 1, 2 e 3, as questões erradas por cada aluno serão enviadas automaticamente para o <strong>Caderno de Erros</strong> e encaminhadas para o início personalizado do <strong>Meu Plano de Estudos</strong> (<a id="diag-link-plano" href="rota-recomendada.html?serie=7ano">abrir plano</a>), preservando o sigilo do gabarito durante a 1ª semana.
+      <!-- DEVOLUTIVA PÓS-3 BLOCOS: CADERNO DE ERROS + PLANO DE ESTUDOS -->
+      <section class="diag-hook no-print" style="margin-top:0.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div style="flex:1; min-width:260px;">
+          <strong>Devolutiva após os 3 blocos:</strong> envia automaticamente as questões erradas de cada aluno (na turma selecionada) para o <strong>Caderno de Erros</strong> e grava suas habilidades prioritárias (&lt; 50%) para iniciar o <strong>Meu Plano de Estudos</strong> (<a id="diag-link-plano" href="rota-recomendada.html?serie=7ano">abrir plano</a>).
+          <div id="diag-devolutiva-msg" style="margin-top:0.35rem; font-weight:700;"></div>
+        </div>
+        <button id="diag-btn-devolutiva" type="button" class="btn btn-blue btn-sm">Liberar devolutiva da turma</button>
       </section>
     </div>
   </main>
@@ -322,27 +326,27 @@
           rotulo: '7º Ano',
           escopo: 'Base 100% do 6º Ano (Infinito 2027) • 3 blocos × 15 questões (45 questões no total).',
           blocos: [
-            { num: 1, chave: '7ano-b1', titulo: 'Números & Fundamentos', desc: 'Sistema indo-arábico, naturais e operações, potenciação, raiz quadrada exata, expressões e igualdade.', piloto: true },
-            { num: 2, chave: '7ano-b2', titulo: 'Divisibilidade, Racionais & Porcentagem', desc: 'Múltiplos, divisores, primos, MMC/MDC, frações, decimais e porcentagem.', piloto: false },
-            { num: 3, chave: '7ano-b3', titulo: 'Geometria, Medidas & Dados', desc: 'Ângulos, polígonos, vistas, perímetro/área/volume, médias, gráficos e probabilidade.', piloto: false }
+            { num: 1, chave: '7ano-b1', titulo: 'Números & Fundamentos', desc: 'Sistema indo-arábico, naturais e operações, potenciação, raiz quadrada exata, expressões e igualdade.', pronto: true },
+            { num: 2, chave: '7ano-b2', titulo: 'Divisibilidade, Racionais & Porcentagem', desc: 'Múltiplos, divisores, primos, MMC/MDC, frações, decimais e porcentagem.', pronto: true },
+            { num: 3, chave: '7ano-b3', titulo: 'Geometria, Medidas & Dados', desc: 'Ângulos, polígonos, circunferência, perímetro/área/volume, médias, gráficos e probabilidade.', pronto: true }
           ]
         },
         '8ano': {
           rotulo: '8º Ano',
-          escopo: 'Base ~30% do 6º Ano + ~70% do 7º Ano • 3 blocos × 15 questões (a propagar após validação do piloto).',
+          escopo: 'Base ~30% do 6º Ano + ~70% do 7º Ano • 3 blocos × 15 questões (45 questões no total).',
           blocos: [
-            { num: 1, chave: '8ano-b1', titulo: 'Números (Inteiros, MMC/MDC & Racionais)', desc: 'Operações com inteiros, múltiplos/MMC/MDC, racionais e decimais.', piloto: false },
-            { num: 2, chave: '8ano-b2', titulo: 'Álgebra & Proporcionalidade', desc: 'Linguagem algébrica, equações e inequações do 1º grau, razão, proporção, regra de três e juros simples.', piloto: false },
-            { num: 3, chave: '8ano-b3', titulo: 'Geometria, Medidas & Estatística', desc: 'Ângulos, simetria, triângulos, quadriláteros, perímetro/área/volume e estatística.', piloto: false }
+            { num: 1, chave: '8ano-b1', titulo: 'Números (Inteiros, MMC/MDC & Racionais)', desc: 'Operações com inteiros, múltiplos/MMC/MDC, racionais e decimais.', pronto: true },
+            { num: 2, chave: '8ano-b2', titulo: 'Álgebra & Proporcionalidade', desc: 'Linguagem algébrica, equações e inequações do 1º grau, razão, proporção, regra de três e juros simples.', pronto: true },
+            { num: 3, chave: '8ano-b3', titulo: 'Geometria, Medidas & Estatística', desc: 'Ângulos, simetria, triângulos, quadriláteros, perímetro/área/volume e estatística.', pronto: true }
           ]
         },
         '9ano': {
           rotulo: '9º Ano',
-          escopo: 'Base ~15% do 6º + ~25% do 7º + ~60% do 8º Ano • 3 blocos × 15 questões (a propagar após validação do piloto).',
+          escopo: 'Base ~15% do 6º + ~25% do 7º + ~60% do 8º Ano • 3 blocos × 15 questões (45 questões no total).',
           blocos: [
-            { num: 1, chave: '9ano-b1', titulo: 'Números Reais & Estatística', desc: 'Base de frações/porcentagem + irracionais/reais, potências/raízes, estatística e probabilidade.', piloto: false },
-            { num: 2, chave: '9ano-b2', titulo: 'Álgebra', desc: 'Polinômios, produtos notáveis, fatoração, frações algébricas, sistemas e inequações.', piloto: false },
-            { num: 3, chave: '9ano-b3', titulo: 'Geometria', desc: 'Ângulos, polígonos, quadriláteros, congruência e pontos notáveis, circunferência e medidas.', piloto: false }
+            { num: 1, chave: '9ano-b1', titulo: 'Números Reais & Estatística', desc: 'Base de frações/porcentagem + irracionais/reais, potências/raízes, estatística e probabilidade.', pronto: true },
+            { num: 2, chave: '9ano-b2', titulo: 'Álgebra', desc: 'Polinômios, produtos notáveis, fatoração, frações algébricas, sistemas e inequações.', pronto: true },
+            { num: 3, chave: '9ano-b3', titulo: 'Geometria', desc: 'Ângulos, polígonos, quadriláteros, congruência e pontos notáveis, circunferência e medidas.', pronto: true }
           ]
         }
       };
@@ -443,12 +447,10 @@
         var box = document.getElementById('diag-turmas');
         if (!box) return;
         box.innerHTML = TURMAS_LISTA.map(function (t) {
-          var s = seriePorTurma(t);
           var ativo = t === estado.turmaAtiva;
-          var temPiloto = (s === '7ano');
           return '<button type="button" class="diag-turma-btn' + (ativo ? ' ativo' : '') + '" data-turma="' + esc(t) + '">' +
             '<strong>' + esc(t) + '</strong>' +
-            '<span>' + (temPiloto ? 'Bloco 1 (Piloto) pronto' : '3 blocos × 15q') + '</span>' +
+            '<span>3 blocos × 15q prontos</span>' +
           '</button>';
         }).join('');
         box.querySelectorAll('[data-turma]').forEach(function (btn) {
@@ -472,11 +474,11 @@
         var grid = document.getElementById('diag-blocos');
         grid.innerHTML = info.blocos.map(function (b) {
           var emCache = estado.bancosCache[b.chave] && Array.isArray(estado.bancosCache[b.chave].questoes);
-          var disponivel = b.piloto || emCache;
+          var disponivel = b.pronto || emCache;
           var badgeHtml = emCache
             ? '<span class="diag-badge cache">Offline OK (' + estado.bancosCache[b.chave].questoes.length + 'q)</span>'
-            : (b.piloto
-              ? '<span class="diag-badge piloto">Piloto pronto</span>'
+            : (b.pronto
+              ? '<span class="diag-badge piloto">Pronto (15q)</span>'
               : '<span class="diag-badge planejado">A propagar</span>');
           return '<div class="diag-bloco' + (disponivel ? ' pronto' : '') + '">' +
             '<div class="diag-bloco-topo">' +
@@ -870,6 +872,34 @@
         document.getElementById('diag-btn-atualizar').addEventListener('click', carregarRelatorio);
         document.getElementById('diag-btn-imprimir').addEventListener('click', function () { window.print(); });
         document.getElementById('diag-btn-csv').addEventListener('click', exportarCsv);
+        document.getElementById('diag-btn-devolutiva').addEventListener('click', function () {
+          var msg = document.getElementById('diag-devolutiva-msg');
+          var btn = this;
+          var s = seriePorTurma(estado.turmaAtiva);
+          if (!confirm('Liberar devolutiva da turma ' + estado.turmaAtiva + ' agora?\n\nAs questões erradas serão enviadas ao Caderno de Erros de cada aluno no Passaporte e as habilidades < 50% ficarão marcadas como prioritárias.\n\nRecomenda-se executar somente após concluir os 3 blocos!')) return;
+          var url = getEndpoint();
+          if (!url) { if (msg) msg.textContent = 'Endpoint não configurado.'; return; }
+          btn.disabled = true;
+          if (msg) { msg.style.color = '#0c4a6e'; msg.textContent = 'Enviando devolutiva para os Passaportes…'; }
+          fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ acao: 'diag_liberar_devolutiva', senha: estado.senha, turma: estado.turmaAtiva, serie: s })
+          }).then(function (r) { return r.json(); }).then(function (d) {
+            btn.disabled = false;
+            if (d && d.ok) {
+              msg.style.color = '#166534';
+              msg.textContent = '✓ Devolutiva liberada para ' + d.alunosAtualizados + ' alunos (' + d.questoesEnviadas + ' questões adicionadas ao Caderno de Erros).';
+            } else {
+              msg.style.color = '#991b1b';
+              msg.textContent = (d && d.erro) || 'Não foi possível liberar a devolutiva.';
+            }
+          }).catch(function () {
+            btn.disabled = false;
+            msg.style.color = '#991b1b';
+            msg.textContent = 'Falha de conexão ao liberar a devolutiva.';
+          });
+        });
         document.getElementById('diag-filtro-bloco').addEventListener('change', function () {
           estado.blocoFiltro = parseInt(this.value, 10) || 0;
           carregarRelatorio();

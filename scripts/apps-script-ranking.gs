@@ -2312,5 +2312,146 @@ function tratarDiagnosticoCMAT(acao, params) {
     return responderJson({ ok: true, registros: out, totalLinhas: out.length });
   }
 
+  if (acao === 'diag_liberar_devolutiva') {
+    const turmaT = String(params.turma || '').trim();
+    const serieT = String(params.serie || '').trim();
+    if (!turmaT || !serieT) {
+      return responderJson({ ok: false, erro: 'Informe turma e serie para liberar a devolutiva.' });
+    }
+    if (['7ano', '8ano', '9ano'].indexOf(serieT) === -1) {
+      return responderJson({ ok: false, erro: 'Série inválida.' });
+    }
+    const abaBanco = obterAbaDiagnosticoBanco_(ss);
+    const abaResp = obterAbaDiagnosticoRespostas_(ss);
+    const abaP = obterAbaPassaportes(ss);
+    if (!abaBanco || abaBanco.getLastRow() < 2 || !abaResp || abaResp.getLastRow() < 2 || !abaP || abaP.getLastRow() < 2) {
+      return responderJson({ ok: false, erro: 'Dados insuficientes em DiagnosticoBanco, DiagnosticoRespostas ou Passaportes.' });
+    }
+
+    const qMapa = {};
+    const bRows = abaBanco.getRange(2, 1, abaBanco.getLastRow() - 1, 21).getValues();
+    for (let i = 0; i < bRows.length; i++) {
+      const r = bRows[i];
+      if (String(r[1] || '').trim() !== serieT) continue;
+      const qid = String(r[4] || '').trim();
+      if (!qid) continue;
+      const nivRaw = String(r[10] || 'media').toLowerCase();
+      qMapa[qid] = {
+        id: qid,
+        bloco: parseInt(r[2], 10) || 1,
+        tituloBloco: String(r[3] || '').trim(),
+        habilidade: String(r[8] || '').trim(),
+        nivel: nivRaw === 'dificil' ? 3 : (nivRaw === 'facil' ? 1 : 2),
+        enunciado: String(r[12] || ''),
+        opcoes: [String(r[14] || ''), String(r[15] || ''), String(r[16] || ''), String(r[17] || '')],
+        correta: Math.max(0, Math.min(3, parseInt(r[18], 10) || 0)),
+        explicacao: String(r[20] || '')
+      };
+    }
+
+    const porAluno = {};
+    const rRows = abaResp.getRange(2, 1, abaResp.getLastRow() - 1, 20).getValues();
+    for (let i = 0; i < rRows.length; i++) {
+      const r = rRows[i];
+      if (String(r[3] || '').trim() !== turmaT) continue;
+      const chAl = String(r[7] || '').trim().toUpperCase();
+      const qid = String(r[9] || '').trim();
+      const hab = String(r[13] || '').trim();
+      const ok = Number(r[17]) === 1;
+      if (!chAl || !qid) continue;
+      if (!porAluno[chAl]) porAluno[chAl] = { erros: {}, habStats: {}, blocos: {} };
+      const stA = porAluno[chAl];
+      stA.blocos[String(parseInt(r[5], 10) || 0)] = true;
+      if (hab) {
+        if (!stA.habStats[hab]) stA.habStats[hab] = { ok: 0, tot: 0 };
+        stA.habStats[hab].tot += 1;
+        if (ok) stA.habStats[hab].ok += 1;
+      }
+      if (!ok && qMapa[qid]) stA.erros[qid] = qMapa[qid];
+    }
+
+    const chavesAl = Object.keys(porAluno);
+    if (!chavesAl.length) {
+      return responderJson({ ok: false, erro: 'Nenhuma resposta encontrada para a turma ' + turmaT + '.' });
+    }
+
+    const lock = LockService.getScriptLock();
+    let alunosAtualizados = 0;
+    let questoesEnviadas = 0;
+    try {
+      lock.waitLock(12000);
+      const pVals = abaP.getRange(2, 1, abaP.getLastRow() - 1, 8).getValues();
+      const mapaLinhaP = {};
+      for (let i = 0; i < pVals.length; i++) {
+        mapaLinhaP[String(pVals[i][0] || '').trim().toUpperCase()] = { linha: i + 2, json: String(pVals[i][7] || '{}') };
+      }
+      const chaveCaderno = 'cmat_caderno_erros_' + serieT + '_v1';
+      const agoraMs = Date.now();
+
+      chavesAl.forEach(chAl => {
+        const hit = mapaLinhaP[chAl];
+        if (!hit) return;
+        let pacote = {};
+        try { pacote = JSON.parse(hit.json); } catch (e) { pacote = {}; }
+        if (!pacote.e || typeof pacote.e !== 'object') pacote.e = {};
+        const listaAtual = Array.isArray(pacote.e[chaveCaderno]) ? pacote.e[chaveCaderno].slice() : [];
+        const porChave = {};
+        listaAtual.forEach(it => { if (it && it.chave) porChave[it.chave] = true; });
+
+        const infoA = porAluno[chAl];
+        Object.keys(infoA.erros).forEach(qid => {
+          const q = infoA.erros[qid];
+          const chaveItem = String(q.enunciado).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 180);
+          if (!chaveItem || porChave[chaveItem]) return;
+          listaAtual.unshift({
+            chave: chaveItem,
+            atividadeId: 'diag-' + serieT + '-b' + q.bloco,
+            titulo: 'Diagnóstica • Bloco ' + q.bloco,
+            nivel: q.nivel,
+            enunciado: q.enunciado,
+            opcoes: q.opcoes.slice(),
+            correta: q.correta,
+            explicacao: q.explicacao,
+            habilidade: q.habilidade,
+            origem: 'diagnostica',
+            erros: 1,
+            ts: agoraMs
+          });
+          porChave[chaveItem] = true;
+          questoesEnviadas++;
+        });
+        pacote.e[chaveCaderno] = listaAtual.slice(0, 45);
+
+        const prio = [];
+        Object.keys(infoA.habStats).forEach(h => {
+          const stH = infoA.habStats[h];
+          if (stH.tot > 0 && (stH.ok / stH.tot) < 0.5) prio.push(h);
+        });
+        if (!pacote.e.cmat_diagnosticos_v1 || typeof pacote.e.cmat_diagnosticos_v1 !== 'object') {
+          pacote.e.cmat_diagnosticos_v1 = { blocos: {} };
+        }
+        pacote.e.cmat_diagnosticos_v1.devolutivaLiberada = true;
+        pacote.e.cmat_diagnosticos_v1.tsDevolutiva = agoraMs;
+        pacote.e.cmat_diagnosticos_v1.habilidadesPrioritarias = prio;
+
+        const novoJson = JSON.stringify(pacote);
+        if (novoJson.length <= 48000) {
+          abaP.getRange(hit.linha, 8).setValue(novoJson);
+          alunosAtualizados++;
+        }
+      });
+    } finally {
+      try { lock.releaseLock(); } catch (e) {}
+    }
+
+    return responderJson({
+      ok: true,
+      turma: turmaT,
+      serie: serieT,
+      alunosAtualizados: alunosAtualizados,
+      questoesEnviadas: questoesEnviadas
+    });
+  }
+
   return responderJson({ ok: false, erro: 'Ação diagnóstica inválida.' });
 }
