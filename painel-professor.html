@@ -51,11 +51,38 @@
     .tag-dom.nao_iniciado { background: #f1f5f9; color: #475569; }
     .depara-bar { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; padding: 0.65rem 0.85rem; margin-bottom: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; font-size: 0.8rem; }
     .alerta-senha { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 0.65rem 0.85rem; font-size: 0.82rem; margin-bottom: 0.85rem; }
-    .recursos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; }
-    .recurso-link { display: block; text-decoration: none; color: #0f172a; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.85rem 0.95rem; transition: border-color .15s, background .15s; }
-    .recurso-link:hover { border-color: var(--serie-cor, var(--blue)); background: #fff; }
-    .recurso-link strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
-    .recurso-link small { color: #64748b; font-size: 0.76rem; }
+    .recursos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 0.78rem; }
+    .recursos-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.72rem; flex-wrap: wrap; }
+    .recursos-sec-head h2 { margin: 0.1rem 0 0; font-size: 1.08rem; }
+    .recurso-link {
+      display: flex; align-items: flex-start; gap: 0.75rem; text-decoration: none; color: #0f172a;
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 0.9rem 1rem;
+      transition: border-color .16s, background .16s, transform .14s, box-shadow .16s;
+    }
+    .recurso-link:hover { border-color: var(--rc-cor, var(--serie-cor, var(--blue))); background: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,.06); }
+    .recurso-link.destaque { background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); border-color: #93c5fd; }
+    .recurso-ico {
+      width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--rc-bg, #dbeafe); color: var(--rc-cor, #1d4ed8);
+    }
+    .recurso-ico svg { width: 19px; height: 19px; }
+    .recurso-body { flex: 1; min-width: 0; }
+    .recurso-link strong { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; font-size: 0.92rem; margin-bottom: 0.18rem; color: #0f172a; }
+    .recurso-link strong::after { content: '→'; font-size: 0.85rem; color: #94a3b8; transition: transform .15s, color .15s; }
+    .recurso-link:hover strong::after { transform: translateX(3px); color: var(--rc-cor, #1d4ed8); }
+    .recurso-link small { display: block; color: #475569; font-size: 0.77rem; line-height: 1.38; }
+    .recurso-tag { display: inline-block; margin-top: 0.38rem; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.12rem 0.45rem; border-radius: 999px; background: var(--rc-bg, #e2e8f0); color: var(--rc-cor, #334155); }
+    .ep-lista { display: grid; gap: 0.55rem; margin-top: 0.5rem; }
+    .ep-row { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.68rem 0.85rem; font-size: 0.82rem; }
+    .ep-row-info { min-width: 210px; flex: 1; }
+    .ep-row-info strong { display: block; color: #0f172a; }
+    .ep-row-info code { font-size: 0.71rem; color: #64748b; word-break: break-all; }
+    .ep-pill { font-size: 0.68rem; font-weight: 800; padding: 0.14rem 0.5rem; border-radius: 999px; background: #dcfce7; color: #166534; white-space: nowrap; }
+    .ep-pill.off { background: #fee2e2; color: #991b1b; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; margin-top: 0.5rem; }
+    .check-item { display: flex; gap: 0.55rem; align-items: flex-start; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.72rem 0.85rem; font-size: 0.81rem; color: #334155; line-height: 1.45; }
+    .check-dot { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-weight: 900; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; margin-top: 0.08rem; }
     .cartoes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 0.85rem; }
     .cartao-pass { border: 1.5px dashed #64748b; border-radius: 12px; padding: 0.75rem 0.9rem; background: #fff; break-inside: avoid; page-break-inside: avoid; }
     .cartao-pass-topo { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: #475569; text-transform: uppercase; }
@@ -208,7 +235,7 @@
         <button type="button" class="painel-tab" data-aba="busca"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg><span>Buscar Aluno / Passaporte</span></span></button>
         <button type="button" class="painel-tab" data-aba="passaportes"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="7" y1="10" x2="11" y2="10"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg><span>Passaportes &amp; Impressão</span></span></button>
         <button type="button" class="painel-tab" data-aba="forms"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg><span>Forms × CMAT</span></span></button>
-        <button type="button" class="painel-tab" data-aba="recursos"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span>Pitches &amp; Recursos</span></span></button>
+        <button type="button" class="painel-tab" data-aba="recursos"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span>Diários &amp; Recursos</span></span></button>
       </div>
 
       <!-- ABA 1: TURMA & SEMÁFORO -->
@@ -316,33 +343,137 @@
         </div>
       </section>
 
-      <!-- ABA 5: PITCHES & RECURSOS -->
+      <!-- ABA 5: DIÁRIOS & RECURSOS -->
       <section id="aba-recursos" class="painel-aba">
+        <!-- 1. Diagnóstico & Gestão Docente -->
         <div class="painel-card">
-          <span class="kicker">Sala de Aula &amp; Apresentações</span>
-          <h2 class="card-title" style="font-size:1.08rem; margin-bottom:0.65rem;">Pitches e Atalhos Rápidos</h2>
+          <div class="recursos-sec-head">
+            <div>
+              <span class="kicker">Apoio Docente &amp; Semana 1</span>
+              <h2 class="card-title">Diagnóstico, Guia &amp; Planejamento</h2>
+            </div>
+            <span class="diag-chip-rec" style="font-size:0.72rem;font-weight:800;padding:0.2rem 0.6rem;border-radius:999px;background:#eff6ff;color:#1d4ed8;">CMAT 2027</span>
+          </div>
           <div class="recursos-grid">
-            <a class="recurso-link" href="guia-professor.html" id="link-guia-prof" style="border-color:var(--serie-cor, var(--blue));"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Guia Completo da Central</span></span></strong><small>Manual detalhado: antes, durante e após as aulas, exemplos e FAQ.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-primeiros-passos.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line></svg><span>Primeiros Passos (Alunos)</span></span></strong><small>Guia de uso, perfil, chave e instalação.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-alunos.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line></svg><span>Pitch Alunos</span></span></strong><small>Apresentação dinâmica para 1ª aula.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-pais.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Pitch Pais &amp; Famílias</span></span></strong><small>Método, tarefas e privacidade.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-coordenacao.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"></path></svg><span>Pitch Coordenação</span></span></strong><small>Visão institucional e LGPD.</small></a>
-            <a class="recurso-link" href="apresentacoes/pitch-colegas.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg><span>Pitch Colegas</span></span></strong><small>Troca pedagógica e bastidores.</small></a>
-            <a class="recurso-link" href="apresentacoes/index.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg><span>Central de Apresentações</span></span></strong><small>Todos os materiais e misturador.</small></a>
-            <a class="recurso-link" href="7ano/index.html"><strong><span class="dot-sem violeta"></span>CMAT 7º Ano</strong><small>Coleção Infinito 2027.</small></a>
-            <a class="recurso-link" href="8ano/index.html"><strong><span class="dot-sem verde"></span>CMAT 8º Ano</strong><small>Livros 1–9 • 22 capítulos.</small></a>
-            <a class="recurso-link" href="index.html"><strong><span class="dot-sem azul"></span>CMAT 9º Ano</strong><small>Livros 1–9 • 23 capítulos.</small></a>
-            <a class="recurso-link" href="arena.html"><strong><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span>Arena ao Vivo</span></span></strong><small>Quiz síncrono em sala de aula.</small></a>
+            <a class="recurso-link destaque" href="avaliacoes-diagnosticas.html" id="link-diag-prof" style="--rc-cor:#1d4ed8;--rc-bg:#dbeafe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></span>
+              <span class="recurso-body"><strong>Avaliações Diagnósticas</strong><small>3 blocos × 15q por série (7º, 8º e 9º), mapa de habilidades, distratores e devolutiva.</small><span class="recurso-tag">9 blocos prontos</span></span>
+            </a>
+            <a class="recurso-link destaque" href="guia-professor.html" id="link-guia-prof" style="--rc-cor:#0f766e;--rc-bg:#ccfbf1;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+              <span class="recurso-body"><strong>Guia Completo da Central</strong><small>Manual prático de antes, durante e após a aula, Diagnósticas, Arena e FAQ pesquisável.</small><span class="recurso-tag">Atualizado</span></span>
+            </a>
+            <a class="recurso-link" href="rota-recomendada.html" id="link-plano-prof" style="--rc-cor:#7c3aed;--rc-bg:#ede9fe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+              <span class="recurso-body"><strong>Meu Plano de Estudos</strong><small>Visão do aluno com revisão espaçada (21 dias), pré-requisitos e Caderno de Erros.</small><span class="recurso-tag">Visão aluno</span></span>
+            </a>
+            <a class="recurso-link" href="arena.html" style="--rc-cor:#b45309;--rc-bg:#fef3c7;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+              <span class="recurso-body"><strong>Arena CMAT ao Vivo</strong><small>Tela de entrada do aluno (PIN de 6 dígitos + Passaporte CMAT).</small><span class="recurso-tag">Sala ao vivo</span></span>
+            </a>
           </div>
         </div>
+
+        <!-- 2. Séries & Campanhas 2027 -->
         <div class="painel-card">
-          <span class="kicker">Checklist de Segurança • 24/01/2027</span>
-          <ul style="font-size:0.84rem; color:#334155; margin:0.35rem 0 0; padding-left:1.2rem; line-height:1.65;">
-            <li>Definir <code>SENHA_PAINEL</code> forte em <em>Apps Script → Propriedades do script</em> (diferente de <code>CMAT-PROF-1987</code>).</li>
-            <li>Manter <code>MODO_WHITELIST = true</code> para impedir passaportes fantasmas na nuvem.</li>
-            <li>Guardar o De-Para (<code>Chave ↔ Nome Real</code>) em uma <strong>planilha privada separada</strong> com <em>Quem tem acesso: Somente eu</em> (template em <code>scripts/apps-script-depara-privado.gs</code>).</li>
-            <li>Ao testar nos seus dispositivos, vincular a chave especial do professor — ela salva tudo e fica automaticamente fora dos rankings e KPIs.</li>
-          </ul>
+          <div class="recursos-sec-head">
+            <div>
+              <span class="kicker">Acesso Rápido</span>
+              <h2 class="card-title">Capas das Séries &amp; Campanhas Gamificadas</h2>
+            </div>
+          </div>
+          <div class="recursos-grid">
+            <a class="recurso-link" href="7ano/index.html" style="--rc-cor:#7c3aed;--rc-bg:#ede9fe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+              <span class="recurso-body"><strong>CMAT 7º Ano</strong><small>Coleção Infinito 2027 • Livros 1–6 • Matemática + Geometria (7º 1 e 7º 2).</small><span class="recurso-tag">Infinito 2027</span></span>
+            </a>
+            <a class="recurso-link" href="8ano/index.html" style="--rc-cor:#15803d;--rc-bg:#dcfce7;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+              <span class="recurso-body"><strong>CMAT 8º Ano</strong><small>Livros 1–9 • 22 capítulos • Matemática Unificada (8º 1 e 8º 2).</small><span class="recurso-tag">180 módulos</span></span>
+            </a>
+            <a class="recurso-link" href="index.html" style="--rc-cor:#1d4ed8;--rc-bg:#dbeafe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+              <span class="recurso-body"><strong>CMAT 9º Ano</strong><small>Livros 1–9 • 23 capítulos • Matemática Unificada (9º 1).</small><span class="recurso-tag">180 módulos</span></span>
+            </a>
+            <a class="recurso-link" href="7ano/sinal-fantasma.html" style="--rc-cor:#6d28d9;--rc-bg:#f3e8ff;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+              <span class="recurso-body"><strong>Sinal Fantasma (7º)</strong><small>Campanha narrativa com 6 fases, enigmas e duelos.</small></span>
+            </a>
+            <a class="recurso-link" href="8ano/vila-brisa.html" style="--rc-cor:#047857;--rc-bg:#d1fae5;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path></svg></span>
+              <span class="recurso-body"><strong>Vila Brisa (8º)</strong><small>Campanha narrativa com 12 fases e artes originais.</small></span>
+            </a>
+            <a class="recurso-link" href="9ano/arquivo-9.html" style="--rc-cor:#1e40af;--rc-bg:#dbeafe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+              <span class="recurso-body"><strong>Arquivo 9 (9º)</strong><small>Campanha narrativa com 22 artes e dossiês.</small></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Apresentações & Pitches -->
+        <div class="painel-card">
+          <div class="recursos-sec-head">
+            <div>
+              <span class="kicker">Reuniões &amp; 1ª Aula</span>
+              <h2 class="card-title">Apresentações &amp; Pitches</h2>
+            </div>
+          </div>
+          <div class="recursos-grid">
+            <a class="recurso-link" href="apresentacoes/pitch-primeiros-passos.html" style="--rc-cor:#0284c7;--rc-bg:#e0f2fe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line></svg></span>
+              <span class="recurso-body"><strong>Primeiros Passos (Alunos)</strong><small>Uso, perfil, chave permanente e instalação PWA.</small></span>
+            </a>
+            <a class="recurso-link" href="apresentacoes/pitch-alunos.html" style="--rc-cor:#2563eb;--rc-bg:#dbeafe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><polygon points="10 8 15 10 10 12 10 8"></polygon><line x1="8" y1="20" x2="16" y2="20"></line></svg></span>
+              <span class="recurso-body"><strong>Pitch Alunos</strong><small>Apresentação dinâmica de boas-vindas para a 1ª aula.</small></span>
+            </a>
+            <a class="recurso-link" href="apresentacoes/pitch-pais.html" style="--rc-cor:#0f766e;--rc-bg:#ccfbf1;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+              <span class="recurso-body"><strong>Pitch Pais &amp; Famílias</strong><small>Método, tarefas, estudo guiado e privacidade.</small></span>
+            </a>
+            <a class="recurso-link" href="apresentacoes/pitch-coordenacao.html" style="--rc-cor:#334155;--rc-bg:#e2e8f0;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"></path></svg></span>
+              <span class="recurso-body"><strong>Pitch Coordenação</strong><small>Visão institucional, indicadores e conformidade LGPD.</small></span>
+            </a>
+            <a class="recurso-link" href="apresentacoes/pitch-colegas.html" style="--rc-cor:#7c3aed;--rc-bg:#ede9fe;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></span>
+              <span class="recurso-body"><strong>Pitch Colegas</strong><small>Troca pedagógica e bastidores técnicos do projeto.</small></span>
+            </a>
+            <a class="recurso-link" href="apresentacoes/index.html" style="--rc-cor:#475569;--rc-bg:#f1f5f9;">
+              <span class="recurso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg></span>
+              <span class="recurso-body"><strong>Central de Apresentações</strong><small>Todos os materiais e o laboratório misturador.</small></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Diários de Tarefas & Endpoints (dinâmicos de resultados-endpoints.js) -->
+        <div class="painel-card">
+          <div class="recursos-sec-head">
+            <div>
+              <span class="kicker">Infraestrutura • Fonte Única</span>
+              <h2 class="card-title">Diários de Tarefas &amp; Endpoints Ativos</h2>
+            </div>
+            <small style="color:#64748b;font-size:0.76rem;">Lidos diretamente de <code>dados/resultados-endpoints.js</code></small>
+          </div>
+          <div id="painel-endpoints-lista" class="ep-lista"></div>
+        </div>
+
+        <!-- 5. Checklist de Segurança -->
+        <div class="painel-card">
+          <div class="recursos-sec-head">
+            <div>
+              <span class="kicker">Checklist de Segurança • Início de Ano</span>
+              <h2 class="card-title">Conferência Rápida (24/01/2027)</h2>
+            </div>
+          </div>
+          <div class="check-grid">
+            <div class="check-item"><span class="check-dot">1</span><span>Definir <code>SENHA_PAINEL</code> e <code>SENHA_PROF_ARENA</code> fortes em <em>Apps Script → Propriedades do script</em>.</span></div>
+            <div class="check-item"><span class="check-dot">2</span><span>Manter <code>MODO_WHITELIST = true</code> para bloquear passaportes fantasmas na nuvem.</span></div>
+            <div class="check-item"><span class="check-dot">3</span><span>Conferir abas privadas <code>ArenaK1</code> e <code>DiagnosticoBanco</code> (135q) — nunca copiar para <code>CMAT_2027/</code>.</span></div>
+            <div class="check-item"><span class="check-dot">4</span><span>Guardar o De-Para (<code>Chave ↔ Nome Real</code>) separado em <em>Somente eu</em> (<code>scripts/apps-script-depara-privado.gs</code>).</span></div>
+            <div class="check-item"><span class="check-dot">5</span><span>Usar sua chave de professor nos testes em sala — salva tudo e fica fora dos rankings e KPIs.</span></div>
+            <div class="check-item"><span class="check-dot">6</span><span>Receber listas de chamada (<code>7º 1, 7º 2, 8º 1, 8º 2, 9º 1</code>) e emitir os cartões A4 na aba <em>Passaportes</em>.</span></div>
+          </div>
         </div>
       </section>
     </div>
@@ -389,6 +520,47 @@
       if (gavSec) gavSec.textContent = 'CMAT — Central de Matemática • ' + rotSerie;
       var linkGuia = el('link-guia-prof');
       if (linkGuia) linkGuia.href = 'guia-professor.html?serie=' + serieParam;
+      var linkDiag = el('link-diag-prof');
+      if (linkDiag) linkDiag.href = 'avaliacoes-diagnosticas.html?serie=' + serieParam;
+      var linkPlano = el('link-plano-prof');
+      if (linkPlano) linkPlano.href = 'rota-recomendada.html?serie=' + serieParam;
+
+      (function renderEndpoints() {
+        var box = el('painel-endpoints-lista');
+        if (!box) return;
+        var itens = [
+          { nome: 'Diário de Tarefas • 7º Ano', url: window.CMAT_RESULTADOS_ENDPOINT_7ANO || '' },
+          { nome: 'Diário de Tarefas • 8º Ano', url: window.CMAT_RESULTADOS_ENDPOINT_8ANO || '' },
+          { nome: 'Diário de Tarefas • 9º Ano', url: window.CMAT_RESULTADOS_ENDPOINT_CENTRAL || '' },
+          { nome: 'Ranking, Passaportes, Arena & Diagnósticas', url: window.CMAT_RANKING_ENDPOINT || '' },
+          { nome: 'Ordem & Trava Remota de Livros (multi-série)', url: window.CMAT_ORDEM_LIVROS_ENDPOINT || '' }
+        ];
+        box.innerHTML = itens.map(function (it, idx) {
+          var ok = /^https?:\/\//.test(it.url);
+          var resumoUrl = ok ? it.url.replace(/^https:\/\//, '').slice(0, 62) + '…' : 'Não configurado';
+          return '<div class="ep-row">' +
+            '<div class="ep-row-info"><strong>' + it.nome + '</strong><code>' + resumoUrl + '</code></div>' +
+            '<span class="ep-pill' + (ok ? '' : ' off') + '">' + (ok ? 'Ativo' : 'Pendente') + '</span>' +
+            (ok ? '<button type="button" class="btn btn-outline btn-sm" data-copiar-ep="' + idx + '">Copiar URL</button>' : '') +
+          '</div>';
+        }).join('');
+        box.querySelectorAll('[data-copiar-ep]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var it = itens[parseInt(btn.getAttribute('data-copiar-ep'), 10)];
+            if (!it || !it.url) return;
+            var done = function () {
+              var old = btn.textContent;
+              btn.textContent = '✓ Copiada';
+              setTimeout(function () { btn.textContent = old; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(it.url).then(done).catch(function () {});
+            } else {
+              window.prompt('Copie a URL do endpoint:', it.url);
+            }
+          });
+        });
+      })();
       var homeLink = el('painel-brand-home');
       if (homeLink) homeLink.href = (serieParam === '9ano' ? 'index.html' : (serieParam + '/index.html'));
       var abaInicial = paramsUrl.get('aba') || 'turma';

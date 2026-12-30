@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Guia completo da Central do Professor da CMAT: como usar antes, durante e após as aulas, exemplos reais, atalhos, privacidade e solução de problemas." />
+  <meta name="description" content="Guia completo da Central do Professor da CMAT 2027: Avaliações Diagnósticas, Arena CMAT, rotina antes/durante/após as aulas, privacidade, atalhos e FAQ pesquisável." />
   <meta name="theme-color" content="#1d4ed8" />
   <meta name="robots" content="noindex,nofollow" />
   <title>CMAT — Guia da Central do Professor</title>
@@ -13,33 +13,82 @@
   <link rel="manifest" href="manifest.webmanifest?v=2" />
   <link rel="stylesheet" href="assets/css/cmat.css" />
   <style>
-    .guia-wrap { max-width: 980px; margin: 1.25rem auto 3.5rem; padding: 0 1rem; }
-    .guia-hero { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid var(--serie-cor, var(--blue)); border-radius: 16px; padding: 1.3rem 1.4rem; margin-bottom: 1rem; }
-    .guia-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.55rem; margin-top: 0.9rem; }
-    .guia-toc a { display: block; text-decoration: none; color: #0f172a; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.82rem; font-weight: 700; }
-    .guia-toc a:hover { border-color: var(--serie-cor, var(--blue)); background: #fff; }
-    .guia-sec { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.2rem 1.35rem; margin-bottom: 1rem; scroll-margin-top: 74px; }
-    .guia-sec h2 { font-size: 1.18rem; margin: 0.15rem 0 0.65rem; color: #0f172a; }
-    .guia-sec h3 { font-size: 0.96rem; margin: 1rem 0 0.35rem; color: #1e293b; }
-    .guia-sec p, .guia-sec li { font-size: 0.88rem; line-height: 1.6; color: #334155; }
+    .guia-wrap { max-width: 1020px; margin: 1.25rem auto 3.5rem; padding: 0 1rem; }
+    .guia-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #cbd5e1; border-top: 4px solid var(--serie-cor, var(--blue));
+      border-radius: 18px; padding: 1.45rem 1.55rem; margin-bottom: 1rem;
+      box-shadow: 0 4px 18px rgba(15,23,42,.04);
+    }
+    .guia-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.65rem 0 0.85rem; }
+    .guia-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.62rem; border-radius: 999px;
+      background: #fff; border: 1px solid #cbd5e1; color: #334155;
+    }
+    .guia-pill.dest { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; }
+    .guia-atalhos { display: flex; flex-wrap: wrap; gap: 0.48rem; margin-top: 0.4rem; }
+    .guia-busca-wrap { position: relative; margin-top: 0.95rem; }
+    .guia-busca {
+      width: 100%; padding: 0.66rem 0.9rem 0.66rem 2.35rem; border-radius: 12px;
+      border: 1.5px solid #cbd5e1; background: #fff; font-size: 0.88rem; color: #0f172a;
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .guia-busca:focus { border-color: var(--serie-cor, var(--blue)); box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+    .guia-busca-ico { position: absolute; left: 0.78rem; top: 50%; transform: translateY(-50%); color: #64748b; pointer-events: none; }
+    .guia-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 0.55rem; margin-top: 0.9rem; }
+    .guia-toc a {
+      display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: #0f172a;
+      background: #fff; border: 1px solid #dbe4ef; border-radius: 12px; padding: 0.6rem 0.75rem;
+      font-size: 0.81rem; font-weight: 800; transition: border-color .15s, transform .12s, box-shadow .15s;
+    }
+    .guia-toc a:hover { border-color: var(--serie-cor, var(--blue)); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,.05); }
+    .guia-toc-num {
+      width: 24px; height: 24px; flex: 0 0 24px; border-radius: 8px;
+      background: #eff6ff; color: var(--serie-cor, var(--blue));
+      display: flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 900;
+    }
+    .guia-toc small { display: block; font-size: 0.7rem; color: #64748b; font-weight: 600; margin-top: 0.08rem; }
+    .guia-sec {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 1.25rem 1.4rem; margin-bottom: 1rem; scroll-margin-top: 76px;
+      box-shadow: 0 1px 4px rgba(15,23,42,.03);
+    }
+    .guia-sec-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.6rem; }
+    .guia-sec-badge {
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px;
+      background: #eff6ff; color: var(--serie-cor, var(--blue));
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem;
+    }
+    .guia-sec h2 { font-size: 1.18rem; margin: 0.08rem 0 0; color: #0f172a; }
+    .guia-sec h3 { font-size: 0.95rem; margin: 1.05rem 0 0.35rem; color: #1e293b; }
+    .guia-sec p, .guia-sec li { font-size: 0.88rem; line-height: 1.62; color: #334155; }
     .guia-sec ul, .guia-sec ol { padding-left: 1.25rem; margin: 0.35rem 0 0.7rem; }
-    .guia-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin: 0.7rem 0; }
+    .guia-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 0.75rem; margin: 0.7rem 0; }
+    .guia-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.68rem; margin: 0.75rem 0; }
     .guia-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.85rem 1rem; }
     .guia-box.alerta { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
     .guia-box.perigo { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
     .guia-box.ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     .guia-box.exemplo { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
-    .guia-box p { color: inherit; margin: 0.2rem 0 0; }
+    .guia-box p { color: inherit; margin: 0.25rem 0 0; }
+    .guia-step { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid var(--st-cor, #2563eb); border-radius: 12px; padding: 0.8rem 0.92rem; }
+    .guia-step strong { display: block; font-size: 0.88rem; color: #0f172a; margin-bottom: 0.2rem; }
+    .guia-step span { font-size: 0.79rem; color: #475569; line-height: 1.45; display: block; }
     .guia-tab-wrap { overflow-x: auto; margin: 0.6rem 0; }
     .guia-tab { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .guia-tab th, .guia-tab td { padding: 0.5rem 0.65rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
-    .guia-tab th { background: #f8fafc; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; }
-    .guia-atalhos { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+    .guia-tab th, .guia-tab td { padding: 0.54rem 0.65rem; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .guia-tab th { background: #f8fafc; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; }
+    .guia-vazio { display: none; text-align: center; padding: 1.5rem; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px; font-size: 0.88rem; }
+    .tag-dom { display: inline-block; padding: 0.14rem 0.48rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .tag-dom.dominado { background: #dcfce7; color: #166534; }
+    .tag-dom.consolidado { background: #dbeafe; color: #1e40af; }
+    .tag-dom.revisar { background: #f3e8ff; color: #6b21a8; }
+    .tag-dom.apoio { background: #fee2e2; color: #991b1b; }
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
-      .topbar, .guia-toc, .guia-atalhos, footer, .no-print { display: none !important; }
+      @page { size: A4 portrait; margin: 11mm; }
+      .topbar, .guia-toc, .guia-atalhos, .guia-busca-wrap, footer, .no-print { display: none !important; }
       .guia-wrap { max-width: 100%; margin: 0; padding: 0; }
-      .guia-sec, .guia-hero { border: 1px solid #cbd5e1; break-inside: avoid; box-shadow: none; }
+      .guia-sec, .guia-hero { border: 1px solid #cbd5e1; break-inside: avoid; box-shadow: none; display: block !important; }
     }
   </style>
 </head>
@@ -106,212 +155,275 @@
 
   <main class="guia-wrap">
     <section class="guia-hero">
-      <span class="kicker">Manual Docente • CMAT 2027</span>
-      <h1 class="card-title" style="font-size:1.48rem; margin:0.15rem 0 0.4rem;">Guia Completo da Central do Professor</h1>
-      <p style="font-size:0.9rem; color:#475569; margin:0; max-width:780px;">
-        Manual prático de todas as funcionalidades, rotinas de <strong>antes, durante e após</strong> as aulas, exemplos reais de intervenção pedagógica, privacidade, atalhos e solução rápida de problemas.
+      <span class="kicker">Manual Docente Oficial • CMAT 2027</span>
+      <h1 class="card-title" style="font-size:1.56rem; margin:0.15rem 0 0.35rem;">Guia de Uso da Central do Professor</h1>
+      <p style="font-size:0.9rem; color:#475569; margin:0; max-width:800px; line-height:1.55;">
+        Tudo o que você precisa para conduzir a <strong>1ª semana diagnóstica</strong>, a <strong>Arena CMAT</strong>, os <strong>Passaportes</strong> e o acompanhamento formativo — com exemplos práticos, privacidade e solução rápida de problemas.
       </p>
 
+      <div class="guia-pills">
+        <span class="guia-pill dest">5 turmas: 7º 1, 7º 2, 8º 1, 8º 2, 9º 1</span>
+        <span class="guia-pill">9 blocos diagnósticos (135q)</span>
+        <span class="guia-pill">Arena CMAT nativa</span>
+        <span class="guia-pill">73 Mapas Mentais</span>
+      </div>
+
       <div class="guia-atalhos no-print">
-        <a id="guia-btn-painel" class="btn btn-blue btn-sm" href="painel-professor.html">Abrir Painel do Professor →</a>
+        <a id="guia-btn-painel" class="btn btn-blue btn-sm" href="painel-professor.html">Painel &amp; Semáforo →</a>
+        <a id="guia-btn-diag" class="btn btn-outline btn-sm" href="avaliacoes-diagnosticas.html">Avaliações Diagnósticas</a>
         <a id="guia-btn-pass" class="btn btn-outline btn-sm" href="painel-professor.html?aba=passaportes">Passaportes &amp; Impressão</a>
-        <button type="button" id="btn-imprimir-guia" class="btn btn-outline btn-sm"><span class="ico-ui-row"><svg class="ico-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Imprimir este Guia (PDF)</span></span></button>
+        <a id="guia-btn-rec" class="btn btn-outline btn-sm" href="painel-professor.html?aba=recursos">Diários &amp; Recursos</a>
+        <button type="button" id="btn-imprimir-guia" class="btn btn-outline btn-sm">Imprimir Guia (PDF)</button>
+      </div>
+
+      <div class="guia-busca-wrap no-print">
+        <svg class="guia-busca-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        <input id="guia-busca" type="search" class="guia-busca" placeholder="Filtrar este guia (ex.: diagnóstica, De-Para, senha, K1, Caderno de Erros, CORS)…" aria-label="Filtrar seções do guia" />
       </div>
 
       <nav class="guia-toc" aria-label="Sumário do guia">
-        <a href="#arquitetura">1. Arquitetura &amp; Segurança</a>
-        <a href="#antes">2. Antes da Aula</a>
-        <a href="#durante">3. Durante a Aula</a>
-        <a href="#apos">4. Após a Aula &amp; Diagnóstico</a>
-        <a href="#referencia">5. Mapa de Funções &amp; Atalhos</a>
-        <a href="#faq">6. Problemas Comuns (FAQ)</a>
+        <a href="#arquitetura"><span class="guia-toc-num">1</span><span>Arquitetura &amp; Segurança<small>Público × privado e senhas</small></span></a>
+        <a href="#diagnosticas"><span class="guia-toc-num">2</span><span>Avaliações Diagnósticas<small>Semana 1, 3 blocos e devolutiva</small></span></a>
+        <a href="#antes"><span class="guia-toc-num">3</span><span>Antes da Aula<small>Passaportes e rotina de 5 min</small></span></a>
+        <a href="#durante"><span class="guia-toc-num">4</span><span>Durante a Aula<small>Projetor, Arena CMAT e laboratório</small></span></a>
+        <a href="#apos"><span class="guia-toc-num">5</span><span>Após a Aula &amp; Diagnóstico<small>N1/N2/N3, semáforo e bloqueios</small></span></a>
+        <a href="#referencia"><span class="guia-toc-num">6</span><span>Mapa Técnico &amp; Atalhos<small>Abas, Sheets e propriedades</small></span></a>
+        <a href="#faq"><span class="guia-toc-num">7</span><span>Problemas Comuns (FAQ)<small>Solução rápida em segundos</small></span></a>
       </nav>
     </section>
 
+    <div id="guia-vazio" class="guia-vazio">Nenhuma seção corresponde à sua busca. Limpe o filtro para ver o guia completo.</div>
+
     <!-- 1. ARQUITETURA & SEGURANÇA -->
     <section id="arquitetura" class="guia-sec">
-      <span class="kicker">Seção 1</span>
-      <h2>Como a Central funciona (e onde ficam os dados)</h2>
-      <p>A CMAT separa rigorosamente o que é <strong>público</strong> (codinomes e aprendizado) do que é <strong>privado do professor</strong> (nomes reais da chamada):</p>
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge">1</span>
+        <div>
+          <span class="kicker">Base &amp; LGPD</span>
+          <h2>Arquitetura &amp; Segurança (onde ficam os dados)</h2>
+        </div>
+      </div>
+      <p>A CMAT separa rigorosamente o que é <strong>público</strong> (codinomes e aprendizado) do que é <strong>privado do professor</strong> (nomes reais, gabaritos K1 e bancos diagnósticos):</p>
 
       <div class="guia-grid-2">
         <div class="guia-box ok">
           <strong>Planilha Pública (<code>Passaportes</code>)</strong>
-          <p>Guarda somente <code>Chave | Codinome | Turma | Avatar | Cor | Estrelas | AtualizadoEm | DadosJSON | Papel | Status</code>. <strong>Zero nome real, e-mail ou RA.</strong> Protegida por whitelist: chaves não emitidas são rejeitadas automaticamente.</p>
+          <p>Guarda somente <code>Chave | Codinome | Turma | Avatar | Cor | Estrelas | AtualizadoEm | DadosJSON | Papel | Status</code>. <strong>Zero nome real, e-mail ou RA.</strong> Protegida por whitelist: chaves não emitidas são rejeitadas.</p>
         </div>
         <div class="guia-box exemplo">
           <strong>Planilha Privada De-Para</strong>
-          <p>Arquivo separado no seu Google Drive com <code>Chave | Nome | Turma | Status | Observacoes</code>. O Apps Script dela roda com <strong>Quem tem acesso: Somente eu</strong> (login Google oficial). Nenhum aluno consegue acessar.</p>
+          <p>Arquivo separado no seu Drive com <code>Chave | Nome | Turma | Status | Observacoes</code>. Roda com <strong>Quem tem acesso: Somente eu</strong> (login Google oficial) ou por CSV carregado apenas na memória do navegador.</p>
         </div>
       </div>
 
-      <h3>Os 3 níveis de acesso (não confunda as senhas!)</h3>
+      <h3>Os 4 níveis de acesso (não confunda as senhas)</h3>
       <div class="guia-tab-wrap">
         <table class="guia-tab">
-          <thead><tr><th>Recurso</th><th>Chave / Senha</th><th>Para que serve</th><th>Nível de proteção</th></tr></thead>
+          <thead><tr><th>Recurso</th><th>Chave / Senha</th><th>Para que serve</th><th>Proteção</th></tr></thead>
           <tbody>
-            <tr><td><strong>Menu lateral — Central do Professor</strong></td><td>Senha local (padrão offline)</td><td>Esconder atalhos docentes e <em>Reorganizar ordem dos livros</em> dos cliques casuais</td><td>Cortina visual (sessionStorage; fecha ao sair da aba)</td></tr>
-            <tr><td><strong>Passaporte de Teste do Professor</strong></td><td><code>CMAT-PROF-1987</code></td><td>Demonstrar desafios no projetor e testar tudo salvando na nuvem <strong>fora do ranking e KPIs</strong></td><td>Validada no servidor (em 2027, recomenda-se trocar por chave própria em <code>CHAVES_PROFESSOR</code>)</td></tr>
-            <tr><td><strong>Painel do Professor (<code>painel-professor.html</code>)</strong></td><td><code>SENHA_PAINEL</code> forte</td><td>Ler engajamento, ficha individual, emitir lotes de chaves e bloquear/reativar</td><td>Servidor (Propriedades do Script no Apps Script)</td></tr>
-            <tr><td><strong>De-Para Privado (<code>Chave ↔ Nome</code>)</strong></td><td>Login da sua conta Google</td><td>Exibir nomes reais ao lado dos codinomes na sua tela</td><td>OAuth Google (<em>Somente eu</em>) ou CSV local em memória</td></tr>
+            <tr><td><strong>Gaveta lateral — Central do Professor</strong></td><td>Senha local (cortina visual)</td><td>Esconder atalhos docentes e <em>Reorganizar ordem dos livros</em> de cliques casuais</td><td>Cliente (<code>sessionStorage</code>)</td></tr>
+            <tr><td><strong>Passaporte de Teste do Professor</strong></td><td><code>CMAT-PROF-1987</code></td><td>Demonstrar desafios no projetor salvando na nuvem <strong>fora do ranking e KPIs</strong></td><td>Servidor (<code>CHAVES_PROFESSOR</code>)</td></tr>
+            <tr><td><strong>Painel do Professor</strong></td><td><code>SENHA_PAINEL</code></td><td>Ler engajamento, emitir lotes, bloquear chaves e exportar relatórios</td><td>Servidor (Propriedades do Script)</td></tr>
+            <tr><td><strong>Arena K1 &amp; Avaliações Diagnósticas</strong></td><td><code>SENHA_PROF_ARENA</code></td><td>Abrir salas ao vivo, ler questões blindadas (<code>ArenaK1</code> / <code>DiagnosticoBanco</code>) e liberar devolutiva</td><td>Servidor (Propriedades do Script)</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 2. ANTES DA AULA -->
-    <section id="antes" class="guia-sec">
-      <span class="kicker">Seção 2 • Planejamento</span>
-      <h2>ANTES da aula (rotina de preparo)</h2>
+    <!-- 2. AVALIAÇÕES DIAGNÓSTICAS -->
+    <section id="diagnosticas" class="guia-sec">
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge" style="background:#dbeafe;color:#1d4ed8;">2</span>
+        <div>
+          <span class="kicker">Novidade 2027 • 1ª Semana Letiva</span>
+          <h2>Avaliações Diagnósticas (3 blocos × 15 questões)</h2>
+        </div>
+      </div>
+      <p>Localizada em <strong>Central do Professor → Avaliações Diagnósticas</strong>, cada turma possui <strong>3 blocos independentes de 15 questões</strong> (5 conceituais 45 s + 5 quali-quantitativas 75 s + 5 problemas 120 s) com base nos anos anteriores:</p>
 
-      <h3>A. Início de ano ou entrada de aluno novo (Passaporte Único)</h3>
+      <div class="guia-grid-3">
+        <div class="guia-step" style="--st-cor:#7c3aed;">
+          <strong>7º Ano (7º 1 e 7º 2)</strong>
+          <span><strong>100% 6º Ano</strong> (Infinito 2027). B1 Números • B2 Divisibilidade, Racionais &amp; % • B3 Geometria, Medidas &amp; Dados.</span>
+        </div>
+        <div class="guia-step" style="--st-cor:#15803d;">
+          <strong>8º Ano (8º 1 e 8º 2)</strong>
+          <span><strong>~30% 6º + ~70% 7º Ano.</strong> B1 Números • B2 Álgebra &amp; Proporcionalidade • B3 Geometria, Medidas &amp; Estatística.</span>
+        </div>
+        <div class="guia-step" style="--st-cor:#1d4ed8;">
+          <strong>9º Ano (9º 1)</strong>
+          <span><strong>~15% 6º + ~25% 7º + ~60% 8º Ano.</strong> B1 Reais &amp; Estatística • B2 Álgebra • B3 Geometria.</span>
+        </div>
+      </div>
+
+      <h3>Como aplicar com calma (sem pressão competitiva)</h3>
       <ol>
-        <li>Abra <strong>Central do Professor → Passaportes &amp; Impressão</strong>.</li>
-        <li>Cole a lista oficial no formato <code>Nome completo;Turma</code> (aceita <code>7º 1</code>, <code>7º1</code>, <code>8°2</code>, <code>9º1</code>, com <code>;</code>, <code>,</code> ou Tab — pode até misturar).</li>
-        <li>Clique em <strong>Gerar chaves únicas</strong>. Confira se não apareceu nenhum alerta de turma inválida.</li>
-        <li>Clique em <strong>⬇ Baixar CSV De-Para (Privado)</strong> e importe na sua planilha <code>CMAT 2027 — De-Para PRIVADO</code> (no Google Drive, <em>Arquivo → Importar</em>).</li>
-        <li>Clique em <strong>Enviar só chaves p/ nuvem</strong> — <em>apenas os pares Chave + Turma saem do seu navegador; zero nomes vão para a planilha pública!</em></li>
-        <li>Clique em <strong>Imprimir Cartões A4</strong>, recorte e entregue na 1ª aula para colarem na capa da apostila/caderno.</li>
+        <li>Selecione a turma (<strong>7º 1, 7º 2, 8º 1, 8º 2 ou 9º 1</strong>) e clique em <strong>Pré-visualizar</strong> (para conferir SVGs, gabarito e distratores) ou <strong>Iniciar na Arena</strong>.</li>
+        <li>No modo <strong>Diagnóstico</strong>, não há pódio, bônus de velocidade, estrelas nem gabarito visível ao aluno durante a aplicação. A resposta cai direto na aba privada <code>DiagnosticoRespostas</code> (matriz completa <em>aluno × questão × alternativa</em>).</li>
+        <li>Acompanhe o relatório consolidado (KPIs, dimensões, ano de origem, mapa de calor por habilidade, grupos <em>&lt; 50% / 50–79% / ≥ 80%</em> e análise de distratores). Carregue seu <strong>CSV De-Para</strong> para ver nomes reais localmente.</li>
+        <li><strong>Apenas após concluir os 3 blocos</strong>, clique em <strong>Liberar devolutiva da turma</strong>: as questões erradas entram automaticamente no <strong>Caderno de Erros</strong> de cada aluno e as habilidades <code>&lt; 50%</code> são marcadas para iniciar o <strong>Meu Plano de Estudos</strong>.</li>
+      </ol>
+
+      <div class="guia-box exemplo">
+        <strong>Contingência offline (sem Wi-Fi em sala)</strong>
+        <p>Use o botão <strong>Carregar banco local (.json)</strong> com os arquivos de <code>diagnostico-privado-apps-script/</code> (sempre mantidos <em>fora</em> de <code>CMAT_2027/</code>) e aplique pelo modo <strong>Mão levantada (projetor)</strong> — ou importe o CSV exportado depois.</p>
+      </div>
+    </section>
+
+    <!-- 3. ANTES DA AULA -->
+    <section id="antes" class="guia-sec">
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge">3</span>
+        <div>
+          <span class="kicker">Planejamento</span>
+          <h2>ANTES da aula (rotina de preparo)</h2>
+        </div>
+      </div>
+
+      <h3>A. Início de ano ou aluno novo (Passaporte Único)</h3>
+      <ol>
+        <li>Abra <strong>Central do Professor → Passaportes &amp; Impressão</strong> e cole a lista <code>Nome completo;Turma</code>.</li>
+        <li>Clique em <strong>Gerar chaves únicas</strong> e confira se não há alerta de turma inválida.</li>
+        <li>Clique em <strong>Baixar CSV De-Para (Privado)</strong> e importe na sua planilha <code>CMAT 2027 — De-Para PRIVADO</code>.</li>
+        <li>Clique em <strong>Enviar só chaves p/ nuvem</strong> (<em>zero nomes reais saem do navegador</em>) e depois em <strong>Imprimir Cartões A4</strong>.</li>
       </ol>
 
       <h3>B. Rotina semanal de 5 minutos antes da aula</h3>
       <ol>
-        <li>Entre em <strong>Turma &amp; Semáforo</strong> e selecione a turma específica (ex.: <code>8º 1</code>). A tabela de <em>Atividades com menor acerto</em> agora filtra <strong>só essa turma</strong>.</li>
-        <li>Se quiser ver os nomes reais, clique em <strong>Carregar CSV De-Para</strong> (instantâneo e 100% local) ou <strong>Online (Somente eu)</strong>.</li>
-        <li>Olhe primeiro o <strong>Semáforo Pedagógico</strong> e depois as <strong>3 piores atividades pela 1ª tentativa</strong>.</li>
+        <li>Em <strong>Turma &amp; Semáforo</strong>, filtre a turma específica (ex.: <code>8º 1</code>).</li>
+        <li>Carregue o De-Para (CSV local ou Online) se precisar identificar nomes fora do projetor.</li>
+        <li>Observe os <strong>3 baldes do Semáforo</strong> e as <strong>3 atividades com menor acerto na 1ª tentativa</strong>.</li>
       </ol>
 
       <div class="guia-box exemplo">
-        <strong>Exemplo real de planejamento (5 min antes de entrar no 8º 1)</strong>
-        <p>Você abre <code>8º 1</code> e nota: <code>lab-8ano-potenciacao</code> está com <strong>41% na 1ª tentativa</strong> e <strong>82% na última</strong>, e 5 alunos aparecem no balde vermelho (<code>tentativas ≥ 4</code>). Diagnóstico: eles não dominaram de primeira — decoraram alternativas na repetição! Plano de aula: começar os primeiros 8 minutos resolvendo 2 itens de expoente negativo no quadro, sem citar nomes, usando sua chave <code>CMAT-PROF-1987</code> no projetor.</p>
+        <strong>Exemplo real (5 min antes de entrar no 8º 1)</strong>
+        <p><code>lab-8ano-potenciacao</code> está com <strong>41% na 1ª tentativa</strong> e <strong>82% na última</strong>, com 5 alunos em <code>tentativas ≥ 4</code>. Leitura: houve memorização na repetição. Ação: abrir a aula resolvendo 2 itens de expoente negativo no quadro, sem expor nomes, com sua chave <code>CMAT-PROF-1987</code>.</p>
       </div>
-
-      <h3>C. Reorganizar ordem dos livros &amp; preparar apresentações</h3>
-      <ul>
-        <li>No menu lateral (<strong>Central do Professor → Reorganizar ordem dos livros</strong>), defina qual livro aparece primeiro na capa daquela série (sem alterar a numeração oficial).</li>
-        <li>Para 1ª aula ou reunião de pais, use <strong>Apresentações &amp; Pitches</strong> (atalho direto para <em>Primeiros Passos</em>, <em>Alunos</em>, <em>Pais</em>, <em>Coordenação</em> e <em>Colegas</em>).</li>
-      </ul>
     </section>
 
-    <!-- 3. DURANTE A AULA -->
+    <!-- 4. DURANTE A AULA -->
     <section id="durante" class="guia-sec">
-      <span class="kicker">Seção 3 • Sala de Aula</span>
-      <h2>DURANTE a aula (projetor, dúvidas e laboratório)</h2>
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge">4</span>
+        <div>
+          <span class="kicker">Sala de Aula</span>
+          <h2>DURANTE a aula (projetor, Arena CMAT e laboratório)</h2>
+        </div>
+      </div>
 
       <div class="guia-box perigo">
         <strong>Regra de ouro com o projetor ligado</strong>
-        <p><strong>Nunca</strong> abra a aba <em>Buscar Aluno / Passaporte</em> com o De-Para carregado enquanto a tela estiver espelhada para a turma. Ao ligar o <strong>Modo Projetor</strong> no topo, a CMAT já esconde automaticamente os itens expandidos da Central no menu lateral e os Easter Eggs.</p>
+        <p><strong>Nunca</strong> abra <em>Buscar Aluno</em>, <em>Avaliações Diagnósticas (relatório)</em> ou o <em>De-Para</em> com a tela espelhada. Ao ativar o <strong>Modo Projetor</strong>, os itens expandidos da Central e os Easter Eggs são ocultados automaticamente.</p>
       </div>
 
-      <h3>Cenários rápidos durante a aula</h3>
       <div class="guia-tab-wrap">
         <table class="guia-tab">
-          <thead><tr><th>Situação em sala</th><th>O que fazer na hora (segundos)</th></tr></thead>
+          <thead><tr><th>Situação em sala</th><th>O que fazer na hora</th></tr></thead>
           <tbody>
-            <tr><td><strong>"Professor, esqueci meu cartão / perdi minha chave!"</strong></td><td>Fora do projetor, abra <em>Buscar Aluno</em>, digite o nome dele, clique em <strong>Copiar chave</strong> (ou leia discretamente para ele). Ele digita no pop-up do Modo Treino após o prefixo fixo <code>CMAT-</code>.</td></tr>
-            <tr><td><strong>"Fiz 20 minutos em casa sem chave, perdi tudo?"</strong></td><td>Não! Quando ele vincular a chave oficial no mesmo navegador, o sistema pergunta automaticamente: <em>"Só carregar minha chave"</em> ou <strong>"Aproveitar sessão atual"</strong> (mescla tudo na nuvem!).</td></tr>
-            <tr><td><strong>Aula no laboratório / computador compartilhado</strong></td><td>Oriente a clicar em <strong>Sair desta chave</strong> (aba <code>🔑 Chave</code>) ao final da aula para o próximo colega não jogar no passaporte anterior.</td></tr>
-            <tr><td><strong>Demonstrar um desafio ao vivo no projetor</strong></td><td>Vincule <code>CMAT-PROF-1987</code> no seu computador. O selo vira <strong>PROF</strong>: você pode errar/acertar à vontade sem sujar o Top 5 nem as médias da turma.</td></tr>
-            <tr><td><strong>Fechamento rápido com a turma</strong></td><td>Use a <strong>Arena CMAT</strong> (K1 protegido no servidor com senha docente — rende selos + <strong>1–3 ★</strong> fixas sem fator velocidade) ou K2/K3 em modo <strong>Sala ao Vivo</strong>.</td></tr>
-            <tr><td><strong>Terminou de usar a Central no PC da sala</strong></td><td>Clique em <strong>Bloquear Central</strong> no menu lateral e feche a aba do <code>painel-professor.html</code>.</td></tr>
+            <tr><td><strong>"Esqueci / perdi minha chave!"</strong></td><td>Fora do projetor, localize em <em>Buscar Aluno</em> e clique em <strong>Copiar chave</strong> (ou leia discretamente).</td></tr>
+            <tr><td><strong>"Fiz atividades sem chave, perdi?"</strong></td><td>Não! Ao vincular a chave no mesmo navegador, basta escolher <strong>Aproveitar sessão atual</strong> para mesclar na nuvem.</td></tr>
+            <tr><td><strong>Computador compartilhado (laboratório)</strong></td><td>Oriente a clicar em <strong>Sair desta chave</strong> (aba <em>Chave</em>) no fim da aula.</td></tr>
+            <tr><td><strong>Arena CMAT — K1 (Em Sala)</strong></td><td>Questões blindadas na aba <code>ArenaK1</code> com senha docente. Rende selos + <strong>1–3 ★ fixas</strong> (60% / 80%, sem fator velocidade).</td></tr>
+            <tr><td><strong>Arena CMAT — K2/K3 (Revisão)</strong></td><td>Abertas no modo <strong>Treino Individual</strong> (com <em>Plano de Reforço</em> ligado aos <strong>73 Mapas Mentais</strong>) + opção <strong>Sala ao Vivo</strong>.</td></tr>
+            <tr><td><strong>Terminou no PC da sala</strong></td><td>Clique em <strong>Bloquear Central</strong> na gaveta lateral e feche as abas docentes.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 4. APÓS A AULA -->
+    <!-- 5. APÓS A AULA -->
     <section id="apos" class="guia-sec">
-      <span class="kicker">Seção 4 • Intervenção &amp; Avaliação</span>
-      <h2>APÓS a aula (ler os dados com olhar pedagógico)</h2>
-
-      <div class="guia-box alerta">
-        <strong>Atenção à Lei de Goodhart (não mate a curiosidade!)</strong>
-        <p>A CMAT funciona porque <strong>errar é seguro</strong>. Trate o Passaporte como <strong>academia formativa</strong> (pista pedagógica para ajudar), nunca como nota punitiva. Se o aluno sentir que cada erro no Nível 3 vira bronca, ele evita desafios difíceis ou copia resposta de colega/internet.</p>
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge">5</span>
+        <div>
+          <span class="kicker">Intervenção Formativa</span>
+          <h2>APÓS a aula (ler os dados com olhar pedagógico)</h2>
+        </div>
       </div>
 
-      <h3>Os 4 perfis reais na Ficha Individual</h3>
+      <div class="guia-box alerta">
+        <strong>Atenção à Lei de Goodhart</strong>
+        <p>Trate o Passaporte e as Diagnósticas como <strong>bússola formativa</strong> (errar é seguro!), nunca como punição. O objetivo é detectar pré-requisitos frágeis cedo e personalizar a retomada.</p>
+      </div>
+
       <div class="guia-tab-wrap">
         <table class="guia-tab">
           <thead><tr><th>O que aparece na Ficha</th><th>Leitura pedagógica</th><th>Ação sugerida</th></tr></thead>
           <tbody>
-            <tr><td><strong>1ª Tent. 88% • Últ. 88% • Tent. 1</strong><br/><span class="tag-dom dominado">Dominado</span></td><td>Domínio genuíno de primeira (sem decorar alternativa).</td><td>Elogiar em particular, propor desafio N3 extra ou convidar como monitor(a) de dupla.</td></tr>
-            <tr><td><strong>1ª Tent. 38% • Últ. 100% • Tent. 4</strong><br/><span class="tag-dom consolidado">Consolidado</span></td><td>Alta persistência! Pode ter aprendido de verdade <em>ou</em> memorizado o banco.</td><td>Checar rapidamente com 1 exercício similar no caderno/Forms (prova real de transferência).</td></tr>
-            <tr><td><strong>1ª Tent. 25% • Últ. 38% • Tent. 3</strong><br/><span class="tag-dom apoio">Em apoio</span></td><td><strong>O aluno mais valioso do painel!</strong> Está tentando muito e travando.</td><td>Atendimento individual de 3 min olhando qual tier quebrou (<code>N1</code> = base; <code>N2</code> = aplicação; <code>N3</code> = interpretação).</td></tr>
-            <tr><td><strong>Estava Dominado • Data &gt; 21 dias</strong><br/><span class="tag-dom revisar">Revisar</span></td><td>Risco natural de esquecimento antes da prova.</td><td>Sugerir uma rodada rápida de revisão espaçada 1 semana antes da avaliação.</td></tr>
+            <tr><td><strong>1ª Tent. 88% • Tent. 1</strong><br/><span class="tag-dom dominado">Dominado</span></td><td>Domínio genuíno de primeira.</td><td>Elogiar em particular e propor desafio extra ou monitoria de dupla.</td></tr>
+            <tr><td><strong>1ª Tent. 38% • Últ. 100% • Tent. 4</strong><br/><span class="tag-dom consolidado">Consolidado</span></td><td>Persistência alta (ou memorização).</td><td>Checar transferência com 1 exercício similar no caderno/Forms.</td></tr>
+            <tr><td><strong>1ª Tent. 25% • Últ. 38% • Tent. 3</strong><br/><span class="tag-dom apoio">Em apoio</span></td><td>Tentando muito e travando.</td><td>Atendimento curto olhando qual bloco travou (base, aplicação ou modelagem).</td></tr>
+            <tr><td><strong>Dominado há &gt; 21 dias</strong><br/><span class="tag-dom revisar">Revisar</span></td><td>Risco natural de esquecimento.</td><td>Sugerir rodada rápida de revisão espaçada antes da avaliação.</td></tr>
           </tbody>
         </table>
       </div>
-
-      <h3>Como ler <code>N1 / N2 / N3</code> (ex.: <code>3/3 • 2/3 • 0/2</code>)</h3>
-      <ul>
-        <li><strong>N1 (3 questões):</strong> reconhecimento e procedimento direto. Erro aqui indica lacuna de pré-requisito (retomar exemplo básico).</li>
-        <li><strong>N2 (3 questões):</strong> aplicação em contexto padrão da apostila. Erro aqui indica confusão de regra/sinal (ex.: expoente negativo, jogo de sinais).</li>
-        <li><strong>N3 (2 questões):</strong> transferência, modelagem ou problema em 2 passos. Erro aqui é esperado no começo — ótimo gancho para debate coletivo!</li>
-      </ul>
-
-      <h3>Segurança de chave, conselho de classe e pais</h3>
-      <ul>
-        <li><strong>Aluno suspeita que colega descobriu a chave:</strong> na ficha individual, clique em <strong>Bloquear chave</strong>. O bloqueio é imediato no servidor (impede salvar ou entrar no ranking).</li>
-        <li><strong>Reunião de pais / conselho de classe:</strong> use <strong>Imprimir / PDF</strong> (layout limpo A4 sem barras laterais) ou <strong>Exportar CSV</strong> para cruzar com as notas do Diário de Tarefas (Google Forms).</li>
-      </ul>
     </section>
 
-    <!-- 5. REFERÊNCIA RÁPIDA -->
+    <!-- 6. MAPA TÉCNICO & ATALHOS -->
     <section id="referencia" class="guia-sec">
-      <span class="kicker">Seção 5 • Consulta Rápida</span>
-      <h2>Mapa de Funcionalidades, Atalhos &amp; Variáveis</h2>
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge">6</span>
+        <div>
+          <span class="kicker">Consulta Rápida</span>
+          <h2>Mapa Técnico, Abas do Sheets &amp; Atalhos</h2>
+        </div>
+      </div>
 
       <div class="guia-grid-2">
         <div class="guia-box">
-          <strong>Abas de <code>painel-professor.html</code></strong>
+          <strong>Abas da planilha do Apps Script de Ranking</strong>
           <ul>
-            <li><strong>Turma &amp; Semáforo:</strong> KPIs, 3 baldes acionáveis, atividades <em>por turma</em> e tabela clicável.</li>
-            <li><strong>Buscar Aluno / Passaporte:</strong> busca por nome real, codinome, chave ou turma + ficha N1/N2/N3 + bloqueio.</li>
-            <li><strong>Passaportes &amp; Impressão:</strong> gerador de chaves em lote, CSV privado, envio só de chaves e cartões A4.</li>
-            <li><strong>Forms × CMAT:</strong> cruzamento local do Diário de Tarefas (CSV do Forms) com as 1ª tentativas da CMAT.</li>
-            <li><strong>Pitches &amp; Recursos:</strong> todos os pitches, capas 7º/8º/9º, Arena e este Guia.</li>
+            <li><code>Passaportes</code>: dados anônimos, estrelas e progresso (<code>p</code>/<code>e</code>).</li>
+            <li><code>ArenaK1</code>: 730 questões K1 blindadas por senha docente.</li>
+            <li><code>ArenaAlertas</code>: registro de questões com acerto <code>&lt; 50%</code>.</li>
+            <li><code>DiagnosticoBanco</code>: 135 questões diagnósticas (9 blocos × 15q).</li>
+            <li><code>DiagnosticoRespostas</code>: matriz <em>aluno × questão × alternativa</em>.</li>
           </ul>
         </div>
         <div class="guia-box">
-          <strong>Atalhos &amp; Dicas</strong>
+          <strong>Atalhos &amp; Parâmetros de URL</strong>
           <ul>
-            <li><code>Enter</code> — envia senha do painel, senha da gaveta ou chave no pop-up do Modo Treino.</li>
-            <li><code>Esc</code> — fecha qualquer modal (pop-up de treino, perfil, ranking, reorganizar livros).</li>
-            <li><code>Cmd+Shift+R</code> (Mac) / <code>Ctrl+Shift+R</code> (Win) — força recarregamento limpo após atualização.</li>
-            <li><code>?serie=7ano</code> / <code>8ano</code> / <code>9ano</code> — abre o painel ou este guia já na cor da série.</li>
-            <li><code>&amp;aba=busca</code> / <code>turma</code> / <code>passaportes</code> / <code>recursos</code> — pula direto para uma aba.</li>
+            <li><code>Enter</code> — confirma login/chave • <code>Esc</code> — fecha modais.</li>
+            <li><code>Cmd+Shift+R</code> / <code>Ctrl+Shift+R</code> — força recarregamento pós-atualização.</li>
+            <li><code>?serie=7ano|8ano|9ano</code> — abre já na cor da série.</li>
+            <li><code>&amp;aba=turma|busca|passaportes|forms|recursos</code> — pula direto para a aba.</li>
           </ul>
         </div>
       </div>
 
-      <h3>Propriedades do Script (Apps Script de Ranking)</h3>
+      <h3>Propriedades do Script (Google Apps Script)</h3>
       <div class="guia-tab-wrap">
         <table class="guia-tab">
-          <thead><tr><th>Nome</th><th>Valor / Padrão</th><th>Efeito</th></tr></thead>
+          <thead><tr><th>Nome</th><th>Padrão</th><th>Efeito</th></tr></thead>
           <tbody>
             <tr><td><code>SENHA_PAINEL</code></td><td>Sua senha forte</td><td>Protege <code>painel-professor.html</code>, emissão de lotes e bloqueio de chaves.</td></tr>
-            <tr><td><code>MODO_WHITELIST</code></td><td><code>true</code> (padrão)</td><td>Impede passaportes não emitidos de gravar na nuvem ou entrar no ranking.</td></tr>
-            <tr><td><code>CHAVES_PROFESSOR</code></td><td><code>CMAT-PROF-1987</code> (+ extras por vírgula)</td><td>Chaves que ignoram whitelist e ficam fora dos rankings e KPIs.</td></tr>
-            <tr><td><code>SENHA_PROF_ARENA</code></td><td>Configurada à parte</td><td>Protege a criação de salas na Arena ao Vivo.</td></tr>
+            <tr><td><code>SENHA_PROF_ARENA</code></td><td>Sua senha forte</td><td>Protege <code>ArenaK1</code>, salas ao vivo, <code>DiagnosticoBanco</code>, relatórios e devolutiva.</td></tr>
+            <tr><td><code>MODO_WHITELIST</code></td><td><code>true</code></td><td>Impede passaportes não emitidos de gravar ou entrar no ranking.</td></tr>
+            <tr><td><code>CHAVES_PROFESSOR</code></td><td><code>CMAT-PROF-1987</code></td><td>Chaves que ignoram whitelist e ficam fora dos rankings/KPIs.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 6. FAQ / TROUBLESHOOTING -->
+    <!-- 7. FAQ -->
     <section id="faq" class="guia-sec">
-      <span class="kicker">Seção 6 • Solução Rápida</span>
-      <h2>Problemas comuns (FAQ)</h2>
+      <div class="guia-sec-head">
+        <span class="guia-sec-badge">7</span>
+        <div>
+          <span class="kicker">Solução Rápida</span>
+          <h2>Problemas comuns (FAQ)</h2>
+        </div>
+      </div>
       <div class="guia-tab-wrap">
         <table class="guia-tab">
-          <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Como resolver em segundos</th></tr></thead>
+          <thead><tr><th>Sintoma</th><th>Causa provável</th><th>Como resolver</th></tr></thead>
           <tbody>
-            <tr><td><strong>"Chave não encontrada na lista oficial"</strong></td><td>Erro de digitação (ex.: <code>O</code> em vez de <code>0</code>) ou lote ainda não enviado à nuvem</td><td>No cartão oficial só existem letras/números sem <code>0/O/1/I</code>. Confira se clicou em <em>Enviar só chaves p/ nuvem</em>.</td></tr>
-            <tr><td><strong>Aviso <code>⚠</code> ao gerar lote de chaves</strong></td><td>Linha com turma ausente ou fora de <code>7º 1, 7º 2, 8º 1, 8º 2, 9º 1</code></td><td>Corrija a turma daquela linha antes de enviar para a nuvem ou imprimir.</td></tr>
-            <tr><td><strong>Botão "Online (Somente eu)" bloqueado no navegador</strong></td><td>Bloqueio normal de CORS/cookies de 3ºs no navegador</td><td>Baixe o CSV da sua planilha privada (<em>Arquivo → Fazer download → CSV</em>) e carregue em <strong>📂 Carregar CSV De-Para</strong>.</td></tr>
-            <tr><td><strong>Pop-up do Modo Treino não reapareceu</strong></td><td>Ele aparece 1× por sessão após clicar em <em>Continuar sem minha chave</em></td><td>Normal! Basta abrir nova aba/sessão ou clicar no selo <strong>TREINO</strong> no topo → aba <code>🔑 Chave</code>.</td></tr>
-            <tr><td><strong><code>zerarTudoCmat()</code> vai apagar minhas chaves?</strong></td><td>Não — ele foi ajustado!</td><td>Ele apaga somente rankings/relíquias/passaportes ativos de testes, preservando chaves com <code>Papel = professor</code> ou <code>Status = emitida</code>.</td></tr>
-            <tr><td><strong>Mudança no site não apareceu</strong></td><td>Cache local do PWA / navegador</td><td>Use <code>Cmd+Shift+R</code> (ou feche e reabra o app instalado).</td></tr>
+            <tr><td><strong>"Chave não encontrada na lista oficial"</strong></td><td>Digitação errada ou lote não enviado</td><td>Cartões oficiais não usam <code>0/O/1/I</code>. Confira se clicou em <em>Enviar só chaves p/ nuvem</em>.</td></tr>
+            <tr><td><strong>Menu lateral vazio em alguma página docente</strong></td><td>Falta de <code>estrutura-&lt;serie&gt;.js</code> ou cache antigo</td><td>Use <code>Cmd+Shift+R</code> (a página de Diagnósticas foi corrigida no <code>cmat-pwa-v23</code>).</td></tr>
+            <tr><td><strong>"Online (Somente eu)" bloqueado no navegador</strong></td><td>Bloqueio normal de CORS/cookies</td><td>Exporte o CSV da planilha privada e carregue em <em>Carregar CSV De-Para</em>.</td></tr>
+            <tr><td><strong>Devolutiva diagnóstica não atualizou o aluno</strong></td><td>Aluno ainda não sincronizou a chave</td><td>Peça para ele abrir a CMAT online com a chave vinculada — o <em>Caderno de Erros</em> puxa da nuvem automaticamente.</td></tr>
+            <tr><td><strong><code>zerarTudoCmat()</code> apaga minhas chaves?</strong></td><td>Não</td><td>Apaga apenas registros de teste, preservando <code>Papel = professor</code> e <code>Status = emitida</code>.</td></tr>
+            <tr><td><strong>Atualização do site não apareceu</strong></td><td>Cache do Service Worker (PWA)</td><td>Force recarregamento com <code>Cmd+Shift+R</code> ou feche e reabra o app instalado.</td></tr>
           </tbody>
         </table>
       </div>
@@ -323,9 +435,8 @@
   <script>
     (function () {
       var s = window.__CMAT_SERIE_GUIA || '9ano';
-      if (s === '7ano') document.write('<script src="dados/estrutura-7ano.js"><\/script>');
-      else if (s === '8ano') document.write('<script src="dados/estrutura-8ano.js"><\/script>');
-      else document.write('<script src="dados/estrutura-9ano.js"><\/script>');
+      var arqEst = 'dados/estrutura-' + s + '.js';
+      document.write('<script src="' + arqEst + '"><\/script>');
     })();
   </script>
   <script src="assets/js/cmat-core.js"></script>
@@ -339,9 +450,31 @@
       if (el('guia-gaveta-secao')) el('guia-gaveta-secao').textContent = 'CMAT — Central de Matemática • ' + rot;
       if (el('guia-brand-home')) el('guia-brand-home').href = s === '9ano' ? 'index.html' : (s + '/index.html');
       if (el('guia-btn-painel')) el('guia-btn-painel').href = 'painel-professor.html?serie=' + s;
+      if (el('guia-btn-diag')) el('guia-btn-diag').href = 'avaliacoes-diagnosticas.html?serie=' + s;
       if (el('guia-btn-pass')) el('guia-btn-pass').href = 'painel-professor.html?serie=' + s + '&aba=passaportes';
+      if (el('guia-btn-rec')) el('guia-btn-rec').href = 'painel-professor.html?serie=' + s + '&aba=recursos';
       var btnP = el('btn-imprimir-guia');
       if (btnP) btnP.addEventListener('click', function () { window.print(); });
+
+      // Filtro instantâneo nas seções do guia
+      var inp = el('guia-busca');
+      var secs = Array.prototype.slice.call(document.querySelectorAll('.guia-sec'));
+      var vazio = el('guia-vazio');
+      function norm(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+      if (inp) {
+        inp.addEventListener('input', function () {
+          var q = norm(inp.value.trim());
+          var vis = 0;
+          secs.forEach(function (sec) {
+            var ok = !q || norm(sec.textContent).indexOf(q) !== -1;
+            sec.style.display = ok ? '' : 'none';
+            if (ok) vis++;
+          });
+          if (vazio) vazio.style.display = (vis === 0 && q) ? 'block' : 'none';
+        });
+      }
     })();
   </script>
 </body>
