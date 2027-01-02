@@ -1581,6 +1581,9 @@ body.modo-projetor .mesa-status {
   flex: 1;
   min-width: 0;
   height: 32px;
+  line-height: 30px;
+  padding: 0 0.45rem;
+  box-sizing: border-box;
 }
 
 .mesa-pop-camada {
