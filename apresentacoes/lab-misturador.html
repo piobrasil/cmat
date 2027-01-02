@@ -230,6 +230,50 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') voltar();
       });
+      var svg = document.querySelector('.cmat-wordmark-pitch');
+      if (svg && svg.getAttribute('data-giro-init') !== '1') {
+        svg.setAttribute('data-giro-init', '1');
+        svg.style.overflow = 'visible';
+        var paths = svg.querySelectorAll('path'), legPath = null, arcPath = null, circleEl = svg.querySelector('circle');
+        for (var i = 0; i < paths.length; i++) {
+          var d = paths[i].getAttribute('d') || '';
+          if (d.indexOf('M127.2 20.9') === 0) legPath = paths[i];
+          else if (d.indexOf('M121.2 33.4') === 0) arcPath = paths[i];
+        }
+        if (legPath && arcPath && circleEl) {
+          var ink = legPath.getAttribute('stroke') || '#0f172a', ns = 'http://www.w3.org/2000/svg';
+          var legL = document.createElementNS(ns, 'path'), legR = document.createElementNS(ns, 'path');
+          legL.setAttribute('d', 'M127.2 20.9 L114 44'); legL.setAttribute('stroke', ink); legL.setAttribute('stroke-width', '5.3'); legL.setAttribute('stroke-linecap', 'round');
+          legR.setAttribute('d', 'M136.8 20.9 L150 44'); legR.setAttribute('stroke', ink); legR.setAttribute('stroke-width', '5.3'); legR.setAttribute('stroke-linecap', 'round');
+          svg.insertBefore(legL, legPath); svg.insertBefore(legR, legPath); svg.removeChild(legPath); svg.insertBefore(circleEl, arcPath.nextSibling);
+          var CX = 132, CY = 13.2, CAM_D = 115, DUR_MS = 1000, GRAUS = 180;
+          var L1 = { x: 127.2, y: 20.9 }, L2 = { x: 114, y: 44 }, R1 = { x: 136.8, y: 20.9 }, R2 = { x: 150, y: 44 };
+          var AL = { x: 121.2, y: 33.4 }, AR = { x: 142.8, y: 33.4 }, AM = { x: 132, y: 37.13 }, animando = false;
+          var projY = function (pt, rad) { var dx = pt.x - CX, dy = pt.y - CY, rz = dx * Math.sin(rad), s = CAM_D / (CAM_D - rz); return { x: CX + dx * Math.cos(rad) * s, y: CY + dy * s, z: rz }; };
+          var render = function (deg) {
+            var rad = deg * Math.PI / 180, pL1 = projY(L1, rad), pL2 = projY(L2, rad), pR1 = projY(R1, rad), pR2 = projY(R2, rad), pAL = projY(AL, rad), pAR = projY(AR, rad), pAM = projY(AM, rad);
+            legL.setAttribute('d', 'M' + pL1.x.toFixed(2) + ' ' + pL1.y.toFixed(2) + ' L' + pL2.x.toFixed(2) + ' ' + pL2.y.toFixed(2));
+            legR.setAttribute('d', 'M' + pR1.x.toFixed(2) + ' ' + pR1.y.toFixed(2) + ' L' + pR2.x.toFixed(2) + ' ' + pR2.y.toFixed(2));
+            arcPath.setAttribute('d', 'M' + pAL.x.toFixed(2) + ' ' + pAL.y.toFixed(2) + ' Q' + pAM.x.toFixed(2) + ' ' + (2 * pAM.y - 0.5 * (pAL.y + pAR.y)).toFixed(2) + ' ' + pAR.x.toFixed(2) + ' ' + pAR.y.toFixed(2));
+            legL.setAttribute('stroke-width', (5.3 * (0.88 + 0.12 * (CAM_D / (CAM_D - pL2.z)))).toFixed(2));
+            legR.setAttribute('stroke-width', (5.3 * (0.88 + 0.12 * (CAM_D / (CAM_D - pR2.z)))).toFixed(2));
+          };
+          var restaurar = function () { legL.setAttribute('d', 'M127.2 20.9 L114 44'); legR.setAttribute('d', 'M136.8 20.9 L150 44'); arcPath.setAttribute('d', 'M121.2 33.4 A17.5 17.5 0 0 0 142.8 33.4'); legL.setAttribute('stroke-width', '5.3'); legR.setAttribute('stroke-width', '5.3'); };
+          var disparar = function () {
+            if (animando || !window.requestAnimationFrame || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+            animando = true; var t0 = null;
+            requestAnimationFrame(function step(now) { if (t0 === null) t0 = now; var t = Math.max(0, Math.min(1, (now - t0) / DUR_MS)); render(GRAUS * (0.5 - 0.5 * Math.cos(Math.PI * t))); if (t < 1) requestAnimationFrame(step); else { restaurar(); animando = false; } });
+          };
+          var alvo = svg.closest('a, .lab-solo-brand') || svg;
+          alvo.style.cursor = 'pointer';
+          if (window.PointerEvent) alvo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') disparar(); });
+          else alvo.addEventListener('mouseenter', disparar);
+          alvo.addEventListener('touchstart', disparar, { passive: true });
+          alvo.addEventListener('click', disparar);
+          var disparado = false, agendar = function () { if (disparado) return; disparado = true; setTimeout(function () { if (document.visibilityState !== 'hidden') disparar(); }, 350); };
+          if (document.readyState === 'complete') agendar(); else { window.addEventListener('load', agendar, { once: true }); setTimeout(agendar, 1200); }
+        }
+      }
     })();
   </script>
 </body>

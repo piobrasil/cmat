@@ -449,7 +449,130 @@
     fecharLab: fecharLabCompleto
   };
 
+  /* ==================== ANIMAÇÃO AXIAL DO WORDMARK CMAT (OPÇÃO A) ==================== */
+  function iniciarAnimacaoWordmarkPitch() {
+    var svg = document.querySelector('.cmat-wordmark-pitch');
+    if (!svg || svg.getAttribute('data-giro-init') === '1') return;
+    svg.setAttribute('data-giro-init', '1');
+    svg.style.overflow = 'visible';
+
+    var ink = 'var(--wm-ink, #0f172a)';
+    var acc = 'var(--wm-acc, #2563eb)';
+    var paths = svg.querySelectorAll('path');
+    var legPath = null, arcPath = null, circleEl = svg.querySelector('circle');
+    for (var i = 0; i < paths.length; i++) {
+      var d = paths[i].getAttribute('d') || '';
+      if (d.indexOf('M127.2 20.9') === 0) legPath = paths[i];
+      else if (d.indexOf('M121.2 33.4') === 0) arcPath = paths[i];
+    }
+    if (!legPath || !arcPath || !circleEl) return;
+    ink = legPath.getAttribute('stroke') || ink;
+    acc = arcPath.getAttribute('stroke') || acc;
+
+    var ns = 'http://www.w3.org/2000/svg';
+    var legL = document.createElementNS(ns, 'path');
+    legL.setAttribute('d', 'M127.2 20.9 L114 44');
+    legL.setAttribute('stroke', ink);
+    legL.setAttribute('stroke-width', '5.3');
+    legL.setAttribute('stroke-linecap', 'round');
+
+    var legR = document.createElementNS(ns, 'path');
+    legR.setAttribute('d', 'M136.8 20.9 L150 44');
+    legR.setAttribute('stroke', ink);
+    legR.setAttribute('stroke-width', '5.3');
+    legR.setAttribute('stroke-linecap', 'round');
+
+    svg.insertBefore(legL, legPath);
+    svg.insertBefore(legR, legPath);
+    svg.removeChild(legPath);
+    // Garante o pivô circular sempre por cima das hastes
+    svg.insertBefore(circleEl, arcPath.nextSibling);
+
+    var CX = 132, CY = 13.2, CAM_D = 115, DUR_MS = 1000, GRAUS = 180;
+    var L1 = { x: 127.2, y: 20.9 }, L2 = { x: 114, y: 44 };
+    var R1 = { x: 136.8, y: 20.9 }, R2 = { x: 150, y: 44 };
+    var AL = { x: 121.2, y: 33.4 }, AR = { x: 142.8, y: 33.4 }, AM = { x: 132, y: 37.13 };
+    var animando = false;
+
+    function projY(pt, rad) {
+      var dx = pt.x - CX, dy = pt.y - CY;
+      var rx = dx * Math.cos(rad), rz = dx * Math.sin(rad);
+      var s = CAM_D / (CAM_D - rz);
+      return { x: CX + rx * s, y: CY + dy * s, z: rz };
+    }
+    function render(deg) {
+      var rad = deg * Math.PI / 180;
+      var pL1 = projY(L1, rad), pL2 = projY(L2, rad);
+      var pR1 = projY(R1, rad), pR2 = projY(R2, rad);
+      var pAL = projY(AL, rad), pAR = projY(AR, rad), pAM = projY(AM, rad);
+      legL.setAttribute('d', 'M' + pL1.x.toFixed(2) + ' ' + pL1.y.toFixed(2) + ' L' + pL2.x.toFixed(2) + ' ' + pL2.y.toFixed(2));
+      legR.setAttribute('d', 'M' + pR1.x.toFixed(2) + ' ' + pR1.y.toFixed(2) + ' L' + pR2.x.toFixed(2) + ' ' + pR2.y.toFixed(2));
+      var ctrlY = 2 * pAM.y - 0.5 * (pAL.y + pAR.y);
+      arcPath.setAttribute('d', 'M' + pAL.x.toFixed(2) + ' ' + pAL.y.toFixed(2) + ' Q' + pAM.x.toFixed(2) + ' ' + ctrlY.toFixed(2) + ' ' + pAR.x.toFixed(2) + ' ' + pAR.y.toFixed(2));
+      var sL = CAM_D / (CAM_D - pL2.z), sR = CAM_D / (CAM_D - pR2.z);
+      legL.setAttribute('stroke-width', (5.3 * (0.88 + 0.12 * sL)).toFixed(2));
+      legR.setAttribute('stroke-width', (5.3 * (0.88 + 0.12 * sR)).toFixed(2));
+    }
+    function restaurar() {
+      legL.setAttribute('d', 'M127.2 20.9 L114 44');
+      legR.setAttribute('d', 'M136.8 20.9 L150 44');
+      arcPath.setAttribute('d', 'M121.2 33.4 A17.5 17.5 0 0 0 142.8 33.4');
+      legL.setAttribute('stroke-width', '5.3');
+      legR.setAttribute('stroke-width', '5.3');
+    }
+    function disparar() {
+      if (animando) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.requestAnimationFrame) return;
+      animando = true;
+      var t0 = null;
+      function step(now) {
+        if (t0 === null) t0 = now;
+        var t = Math.max(0, Math.min(1, (now - t0) / DUR_MS));
+        render(GRAUS * (0.5 - 0.5 * Math.cos(Math.PI * t)));
+        if (t < 1) requestAnimationFrame(step);
+        else { restaurar(); animando = false; }
+      }
+      requestAnimationFrame(step);
+    }
+
+    var alvoHover = svg.closest('a, .pitch-brand-link, .pitch-brand') || svg;
+    if (alvoHover.tagName !== 'A') alvoHover.style.cursor = 'pointer';
+    if (window.PointerEvent) {
+      alvoHover.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse') disparar();
+      });
+    } else {
+      alvoHover.addEventListener('mouseenter', disparar);
+    }
+    alvoHover.addEventListener('touchstart', function () {
+      disparar();
+    }, { passive: true });
+    alvoHover.addEventListener('click', function () {
+      if (alvoHover.tagName === 'A') {
+        try { sessionStorage.setItem('cmat_logo_giro_proximo_v1', '1'); } catch (err) {}
+      }
+      disparar();
+    });
+
+    var disparado = false;
+    function agendar() {
+      if (disparado) return;
+      disparado = true;
+      setTimeout(function () {
+        if (document.visibilityState === 'hidden') return;
+        disparar();
+      }, 350);
+    }
+    if (document.readyState === 'complete') agendar();
+    else {
+      window.addEventListener('load', agendar, { once: true });
+      setTimeout(agendar, 1200);
+    }
+  }
+
   iniciarPWA();
+  iniciarAnimacaoWordmarkPitch();
 
   if (slides.length > 0) {
     var inicioIdx = 0;

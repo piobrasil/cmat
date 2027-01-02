@@ -860,6 +860,14 @@
         livroNumero: 0
       });
       lista.push({
+        titulo: 'Área Olímpica (OBMEP & Desafios)',
+        sub: 'Problemas Níveis 1 e 2, técnicas visuais, simulações interativas e videoteca',
+        busca: normalizarBusca('area olimpica obmep obm canguru olimpíada desafios pombos paridade combinatoria contagem aritmetica modular restos videoteca pic poti'),
+        arquivo: base + 'area-olimpica.html?serie=' + serieAtualBusca,
+        liberado: true,
+        livroNumero: 0
+      });
+      lista.push({
         titulo: 'Mesa de Desenho Geométrico',
         sub: 'Régua, esquadro, compasso e transferidor • Folha livre, passo a passo e 7 desafios por série',
         busca: normalizarBusca('mesa de desenho geometrico regua esquadro esquadros 45 30 60 compasso transferidor construcoes geometricas mediatriz bissetriz perpendicular paralela tales trapezio retangulo tangente hexagono quadrado triangulo equilatero isosceles circunferencia circuncentro simetria reflexao transporte de segmento angulo reto 60 90 120 inscrito papel quadriculado pontilhado isometrico plano cartesiano json png offline desafios'),
@@ -1268,6 +1276,7 @@
     var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
     var ICO_COMPASS = icoNav('<circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path>');
     var ICO_STAR = icoNav('<polygon points="12 3.2 14.7 8.8 20.8 9.6 16.3 13.8 17.4 19.9 12 16.9 6.6 19.9 7.7 13.8 3.2 9.6 9.3 8.8 12 3.2"></polygon>');
+    var ICO_TROPHY = icoNav('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>');
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
 
     // Atalho fixo "Conheça a CMAT" (campanha fica acessível na página inicial e na Arena CMAT)
@@ -1340,6 +1349,12 @@
         '<span class="nav-item-sub">Régua, compasso e transferidor</span>' +
       '</a>';
 
+    var linkAreaOlimpica =
+      '<a class="nav-item' + (paginaAtual === 'area-olimpica.html' ? ' ativo' : '') + '" href="' + base + 'area-olimpica.html?serie=' + serie + '">' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_TROPHY + '<span>Área Olímpica</span></span>' +
+        '<span class="nav-item-sub">OBMEP, simulações e videoteca</span>' +
+      '</a>';
+
     html +=
       '<div id="gaveta-fixos" class="gaveta-fixos">' +
       '<button type="button" id="btn-gaveta-conheca" class="nav-item">' +
@@ -1348,6 +1363,7 @@
       linkRotaRecomendada +
       linkConquistePontos +
       linkMesaGeometrica +
+      linkAreaOlimpica +
       linkJogarAoVivo +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_USERS + '<span>Colaboradores CMAT</span></span>' +
@@ -2355,14 +2371,15 @@
       if (!window.requestAnimationFrame) return;
 
       animando = true;
-      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+      var t0 = null;
       function step(now) {
         if (document.body && document.body.classList.contains('modo-projetor')) {
           restaurar();
           animando = false;
           return;
         }
-        var t = Math.min(1, (now - t0) / DUR_MS);
+        if (t0 === null) t0 = now;
+        var t = Math.max(0, Math.min(1, (now - t0) / DUR_MS));
         var ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
         render(GRAUS * ease);
         if (t < 1) {
@@ -2375,28 +2392,94 @@
       requestAnimationFrame(step);
     }
 
-    // Hover intencional no wordmark: completa o giro mesmo se o cursor sair antes
-    if (brandLink && !brandLink.getAttribute('data-giro-bind')) {
-      brandLink.setAttribute('data-giro-bind', '1');
-      brandLink.addEventListener('mouseenter', disparar);
+    function agendarEntrada() {
+      var disparado = false;
+      function ir() {
+        if (disparado) return;
+        disparado = true;
+        setTimeout(function () {
+          if (document.visibilityState === 'hidden') return;
+          disparar();
+        }, 350);
+      }
+      if (document.readyState === 'complete') {
+        ir();
+      } else {
+        window.addEventListener('load', ir, { once: true });
+        setTimeout(ir, 1200);
+      }
     }
 
-    // Entrada: uma vez por sessão ou ao trocar de série
+    function normPathLogo(p) {
+      return (p || '').replace(/\/index\.html$/i, '/').replace(/\/+$/, '/');
+    }
+
+    function ehMesmaPaginaLogo(el) {
+      if (!el || el.tagName !== 'A' || !el.getAttribute('href')) return false;
+      try {
+        var dest = new URL(el.getAttribute('href'), window.location.href);
+        return dest.protocol === window.location.protocol &&
+          dest.host === window.location.host &&
+          normPathLogo(dest.pathname) === normPathLogo(window.location.pathname) &&
+          dest.search === window.location.search;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Hover (desktop) e clique/toque (celular e desktop)
+    if (brandLink && !brandLink.getAttribute('data-giro-bind')) {
+      brandLink.setAttribute('data-giro-bind', '1');
+      if (window.PointerEvent) {
+        brandLink.addEventListener('pointerenter', function (e) {
+          if (e.pointerType === 'mouse') disparar();
+        });
+      } else {
+        brandLink.addEventListener('mouseenter', disparar);
+      }
+      brandLink.addEventListener('touchstart', function () {
+        disparar();
+      }, { passive: true });
+      brandLink.addEventListener('click', function (e) {
+        if (ehMesmaPaginaLogo(brandLink)) {
+          e.preventDefault();
+          disparar();
+        } else {
+          try { sessionStorage.setItem('cmat_logo_giro_proximo_v1', '1'); } catch (err) {}
+          disparar();
+        }
+      });
+    }
+
+    // Entrada: 1ª visita na sessão, troca de série, recarga manual ou clique no logo vindo de outra página
     var chaveSessao = 'cmat_logo_giro_serie_v1';
+    var chaveProximo = 'cmat_logo_giro_proximo_v1';
     var serieAtual = getSerieAtual();
     var deveAnimarEntrada = false;
+    var ehReload = false;
     try {
+      var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (navEntries && navEntries.length && navEntries[0].type === 'reload') {
+        ehReload = true;
+      } else if (window.performance && performance.navigation && performance.navigation.type === 1) {
+        ehReload = true;
+      }
+    } catch (err) {}
+
+    try {
+      var pedidoAnterior = sessionStorage.getItem(chaveProximo) === '1';
+      if (pedidoAnterior) sessionStorage.removeItem(chaveProximo);
       var ultimaSerie = sessionStorage.getItem(chaveSessao);
-      if (ultimaSerie !== serieAtual) {
+      if (ultimaSerie !== serieAtual || ehReload || pedidoAnterior) {
         sessionStorage.setItem(chaveSessao, serieAtual);
         deveAnimarEntrada = true;
       }
     } catch (err) {
-      deveAnimarEntrada = false;
+      deveAnimarEntrada = true;
     }
 
     if (deveAnimarEntrada) {
-      setTimeout(disparar, 220);
+      agendarEntrada();
     }
   }
 

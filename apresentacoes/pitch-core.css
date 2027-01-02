@@ -123,6 +123,7 @@ body.slide-dark .pitch-topbar {
   height: 20px;
   width: auto;
   flex-shrink: 0;
+  overflow: visible;
   --wm-ink: #0f172a;
   --wm-acc: #2563eb;
 }
