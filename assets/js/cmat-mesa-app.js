@@ -22,7 +22,8 @@
     ray: 'Clique no início e arraste na direção da semirreta',
     point: 'Toque ou clique para marcar um ponto nomeado (com imã em interseções)',
     text: 'Clique na folha para escrever uma legenda ou medida',
-    eraser: 'Toque ou arraste para apagar • Use "Aparar trecho" na barra escura para apagar só entre interseções'
+    eraser: 'Toque ou arraste para apagar • Use "Aparar trecho" na barra escura para apagar só entre interseções',
+    style: 'Clique ou arraste nos traços existentes para aplicar a cor, espessura e camada atuais • Ou use "Aplicar a todos"'
   };
 
   /* ---------------- Estado ---------------- */
@@ -847,6 +848,10 @@
       var fundoBorracha = state.eraserMode === 'trecho' ? '%23dbeafe' : '%23fee2e2';
       var svgCursor = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='" + fundoBorracha + "' stroke='" + corBorracha + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20'/%3E%3Cpath d='M8.5 8.5l7 7'/%3E%3C/svg%3E";
       canvas.style.cursor = 'url("' + svgCursor + '") 4 20, cell';
+    } else if (state.tool === 'style') {
+      var corPincel = encodeURIComponent(state.color || '#0f172a');
+      var svgPincel = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='" + corPincel + "' fill-opacity='0.22' stroke='" + corPincel + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08'/%3E%3Cpath d='M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z'/%3E%3C/svg%3E";
+      canvas.style.cursor = 'url("' + svgPincel + '") 4 20, pointer';
     } else if (state.tool === 'text') {
       canvas.style.cursor = 'text';
     } else {
@@ -912,6 +917,19 @@
         skipIds: {}
       };
       apagarEm(wt.x, wt.y);
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
+
+    if (tool === 'style') {
+      var wst = s2w(pt.sx, pt.sy);
+      activeStroke = {
+        type: 'style',
+        pointerId: e.pointerId,
+        changedAny: false,
+        paintedIds: {}
+      };
+      aplicarEstiloEm(wst.x, wst.y);
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       return;
     }
@@ -998,6 +1016,11 @@
         apagarEm(we.x, we.y);
         return;
       }
+      if (activeStroke.type === 'style') {
+        var wps = s2w(pt.sx, pt.sy);
+        aplicarEstiloEm(wps.x, wps.y);
+        return;
+      }
       if (activeStroke.type === 'move') {
         var wm = s2w(pt.sx, pt.sy);
         var dx = wm.x - activeStroke.lastW.x;
@@ -1073,6 +1096,8 @@
 
     if (a.type === 'eraser') {
       if (a.removedAny) pushHistory();
+    } else if (a.type === 'style') {
+      if (a.changedAny) pushHistory();
     } else if (a.type === 'move') {
       if (a.moved) pushHistory();
     } else if (a.type === 'pencil') {
@@ -1270,6 +1295,68 @@
     renderAll();
   }
 
+  function ehObjetoDeTraco(o) {
+    return o && (o.type === 'segment' || o.type === 'line' || o.type === 'ray' || o.type === 'arc' || o.type === 'freehand');
+  }
+
+  function aplicarEstiloNoObjeto(o, cfg, incluirNaoTraco) {
+    if (!o) return { changed: false, layerChanged: false };
+    var changed = false;
+    var layerChanged = false;
+    var ehTraco = ehObjetoDeTraco(o);
+    if (!ehTraco && !incluirNaoTraco) return { changed: false, layerChanged: false };
+
+    if (o.color !== state.color) { o.color = state.color; changed = true; }
+    if (o.layer !== state.layer) { o.layer = state.layer; changed = true; layerChanged = true; }
+    if (ehTraco) {
+      if (o.width !== cfg.width) { o.width = cfg.width; changed = true; }
+      if (!!o.dash !== !!cfg.dash) { o.dash = !!cfg.dash; changed = true; }
+    }
+    return { changed: changed, layerChanged: layerChanged };
+  }
+
+  function aplicarEstiloEm(wx, wy) {
+    var tol = 13 / state.view.zoom;
+    var hit = G.hitTestObject(wx, wy, state.objects, tol, state.hideAux);
+    if (!hit) return;
+    if (activeStroke && activeStroke.paintedIds && activeStroke.paintedIds[hit.id]) return;
+
+    var cfg = getStrokeConfig();
+    var r = aplicarEstiloNoObjeto(hit, cfg, true);
+    if (activeStroke && activeStroke.paintedIds && hit.id) {
+      activeStroke.paintedIds[hit.id] = true;
+    }
+    if (r.changed) {
+      if (r.layerChanged) recomputarSnaps();
+      if (activeStroke) activeStroke.changedAny = true;
+      renderAll();
+    }
+  }
+
+  function aplicarEstiloATodos() {
+    var cfg = getStrokeConfig();
+    var alterados = 0;
+    var mudouCamada = false;
+    for (var i = 0; i < state.objects.length; i++) {
+      var o = state.objects[i];
+      if (state.hideAux && o.layer === 'aux') continue;
+      if (!ehObjetoDeTraco(o)) continue;
+      var r = aplicarEstiloNoObjeto(o, cfg, false);
+      if (r.changed) {
+        alterados++;
+        if (r.layerChanged) mudouCamada = true;
+      }
+    }
+    if (alterados > 0) {
+      if (mudouCamada) recomputarSnaps();
+      pushHistory();
+      renderAll();
+      toast(alterados === 1 ? '1 traço atualizado • Ctrl+Z desfaz' : alterados + ' traços atualizados • Ctrl+Z desfaz');
+    } else {
+      toast('Nenhum traço visível precisou ser alterado.');
+    }
+  }
+
   /* ---------------- Barra contextual do instrumento ativo ---------------- */
   function atualizarBarraInstrumento() {
     var bar = document.getElementById('mesa-ctx-bar');
@@ -1292,6 +1379,33 @@
         '<span class="mesa-ctx-tag">Borracha</span>' +
         '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'inteiro' ? ' ativo' : '') + '" data-ctx="eraser-inteiro" title="Apagar o objeto inteiro">Item inteiro</button>' +
         '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'trecho' ? ' ativo' : '') + '" data-ctx="eraser-trecho" title="Apagar apenas o trecho entre duas interseções ou pontos">Aparar trecho</button>';
+      return;
+    }
+
+    // No celular, Texto (T) abre barra contextual com Texto (digitado) e Lápis (mão livre)
+    var ehMobile = !!(mqMobile && mqMobile.matches);
+    if (ehMobile && (state.tool === 'text' || state.tool === 'pencil') && !state.toolMuted) {
+      bar.hidden = false;
+      bar.innerHTML =
+        '<span class="mesa-ctx-tag">Anotação</span>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.tool === 'text' ? ' ativo' : '') + '" data-ctx="note-text" title="Inserir legenda digitada">T Texto</button>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.tool === 'pencil' ? ' ativo' : '') + '" data-ctx="note-pencil" title="Escrever ou rabiscar à mão livre">✎ Lápis</button>';
+      return;
+    }
+
+    // Se o Pincel de estilo está ativo, exibe resumo do estilo atual + ação em lote
+    if (state.tool === 'style' && !state.toolMuted) {
+      var tracoNome = { fino: 'Fino', medio: 'Médio', forte: 'Forte', tracejado: 'Tracejado' }[state.strokePreset] || 'Médio';
+      var camadaNome = state.layer === 'aux' ? 'Auxiliar' : 'Final';
+      bar.hidden = false;
+      bar.innerHTML =
+        '<span class="mesa-ctx-tag">Estilo</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.76rem;font-weight:700;padding:0 0.25rem;white-space:nowrap;">' +
+          '<span style="width:10px;height:10px;border-radius:999px;background:' + state.color + ';border:1px solid rgba(255,255,255,0.55);display:inline-block;"></span>' +
+          tracoNome + ' • ' + camadaNome +
+        '</span>' +
+        '<button type="button" class="mesa-ctx-btn destaque" data-ctx="style-all" title="Aplicar este estilo a todos os traços visíveis (preserva pontos e textos)">Aplicar a todos</button>' +
+        '<button type="button" class="mesa-ctx-btn fechar" data-ctx="style-done" title="Sair do pincel de estilo">Concluir</button>';
       return;
     }
 
@@ -1352,8 +1466,10 @@
   /* ---------------- Sincronização da Interface ---------------- */
   function atualizarUI() {
     var toolBtns = document.querySelectorAll('[data-tool]');
+    var ehMob = !!(mqMobile && mqMobile.matches);
     for (var i = 0; i < toolBtns.length; i++) {
-      var ehAtiva = !state.toolMuted && toolBtns[i].getAttribute('data-tool') === state.tool;
+      var tName = toolBtns[i].getAttribute('data-tool');
+      var ehAtiva = !state.toolMuted && (tName === state.tool || (ehMob && tName === 'text' && state.tool === 'pencil'));
       toolBtns[i].classList.toggle('ativo', ehAtiva);
       toolBtns[i].classList.toggle('mutada', state.toolMuted);
     }
@@ -1432,7 +1548,7 @@
     }
 
     // Sincroniza a cor ativa nos ícones das ferramentas de traço (feedback sutil da tinta)
-    var inkTools = ['point', 'segment', 'ray', 'line', 'pencil', 'text'];
+    var inkTools = ['point', 'segment', 'ray', 'line', 'pencil', 'text', 'style'];
     for (var ti = 0; ti < inkTools.length; ti++) {
       var btnInk = document.querySelector('[data-tool="' + inkTools[ti] + '"] svg');
       if (btnInk) btnInk.style.color = state.color;
@@ -1443,13 +1559,13 @@
     if (estiloDot) estiloDot.style.background = state.color;
     var btnEstilo = document.getElementById('mesa-btn-estilo');
     if (btnEstilo) {
-      btnEstilo.classList.toggle('ativo', state.tool === 'pencil' && !state.toolMuted);
+      btnEstilo.classList.toggle('ativo', state.tool === 'style' && !state.toolMuted);
     }
-    var popPencil = document.getElementById('mesa-pop-pencil');
-    if (popPencil) {
-      popPencil.classList.toggle('ativo', state.tool === 'pencil' && !state.toolMuted);
-      var popPencilSvg = popPencil.querySelector('svg');
-      if (popPencilSvg) popPencilSvg.style.color = state.color;
+    var popStyle = document.getElementById('mesa-pop-style');
+    if (popStyle) {
+      popStyle.classList.toggle('ativo', state.tool === 'style' && !state.toolMuted);
+      var popStyleSvg = popStyle.querySelector('svg');
+      if (popStyleSvg) popStyleSvg.style.color = state.color;
     }
     var popTraco = document.getElementById('mesa-pop-traco');
     if (popTraco) popTraco.value = state.strokePreset;
@@ -1594,6 +1710,19 @@
         state.eraserMode = 'trecho';
         atualizarUI();
         toast('Borracha: apara o trecho entre interseções');
+      } else if (act === 'style-all') {
+        aplicarEstiloATodos();
+      } else if (act === 'style-done') {
+        state.tool = 'segment';
+        atualizarUI();
+      } else if (act === 'note-text') {
+        state.tool = 'text';
+        state.toolMuted = false;
+        atualizarUI();
+      } else if (act === 'note-pencil') {
+        state.tool = 'pencil';
+        state.toolMuted = false;
+        atualizarUI();
       }
       else if (act === 'ruler-minus') instCtrl.rulerChangeLength(-1);
       else if (act === 'ruler-plus') instCtrl.rulerChangeLength(1);
@@ -1706,15 +1835,6 @@
           fecharEstiloPop();
         }
       });
-      var elPopPencil = document.getElementById('mesa-pop-pencil');
-      if (elPopPencil) {
-        elPopPencil.addEventListener('click', function () {
-          state.tool = 'pencil';
-          state.toolMuted = false;
-          fecharEstiloPop();
-          atualizarUI();
-        });
-      }
       var elPopTraco = document.getElementById('mesa-pop-traco');
       if (elPopTraco) {
         elPopTraco.addEventListener('change', function () {
@@ -1734,6 +1854,22 @@
       if (elPopOlho) {
         elPopOlho.addEventListener('click', function () {
           document.getElementById('mesa-btn-vis-aux').click();
+        });
+      }
+      var elPopStyle = document.getElementById('mesa-pop-style');
+      if (elPopStyle) {
+        elPopStyle.addEventListener('click', function () {
+          state.tool = 'style';
+          state.toolMuted = false;
+          fecharEstiloPop();
+          atualizarUI();
+        });
+      }
+      var elPopStyleAll = document.getElementById('mesa-pop-style-all');
+      if (elPopStyleAll) {
+        elPopStyleAll.addEventListener('click', function () {
+          aplicarEstiloATodos();
+          fecharEstiloPop();
         });
       }
     }
@@ -1883,6 +2019,7 @@
       else if (k === 'l') { state.tool = 'line'; state.toolMuted = false; atualizarUI(); }
       else if (k === 'd') { state.tool = 'point'; state.toolMuted = false; atualizarUI(); }
       else if (k === 'e') { state.tool = 'eraser'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'b') { state.tool = 'style'; state.toolMuted = false; atualizarUI(); }
       else if (k === 'r') { instCtrl.toggle('ruler'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
       else if (k === 'q') { instCtrl.toggle('setSquare'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
       else if (k === 'c') { instCtrl.toggle('compass'); state.toolMuted = !!instCtrl.active; atualizarUI(); }

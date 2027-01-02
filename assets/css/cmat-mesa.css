@@ -1553,17 +1553,20 @@ body.modo-projetor .mesa-status {
   color: var(--blue-hover);
 }
 
-/* Em tablets (>= 721px), o Lápis já está na barra principal */
-@media (min-width: 721px) {
-  .mesa-pop-pencil-sep,
-  #mesa-pop-pencil {
-    display: none;
-  }
-}
-
 .mesa-pop-sep {
   height: 1px;
   background: var(--border);
+}
+
+.mesa-pop-style-row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 0.35rem;
+}
+
+.mesa-pop-style-row .mesa-pop-tool {
+  height: 32px;
+  font-size: 0.74rem;
 }
 
 .mesa-pop-row {
