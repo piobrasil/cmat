@@ -1496,6 +1496,659 @@
     }
   }
 
+  /* =========================================================================
+     CAS v2: Inequações (1º/2º + Varal de Sinais), Exp/Log (com CE),
+             Matrizes/Determinantes (2×2 e 3×3 Sarrus) e Frações Algébricas
+     ========================================================================= */
+  function opLatex(op) {
+    if (op === '<=') return '\\le';
+    if (op === '>=') return '\\ge';
+    return op;
+  }
+
+  function intervalTex(lo, hi, incLo, incHi) {
+    var lBr = incLo ? '[' : ']';
+    var rBr = incHi ? ']' : '[';
+    var lStr = lo === -Infinity ? '-\\infty' : lo;
+    var rStr = hi === Infinity ? '+\\infty' : hi;
+    if (lo === -Infinity) lBr = ']';
+    if (hi === Infinity) rBr = '[';
+    return lBr + '\\,' + lStr + ';\\,' + rStr + '\\,' + rBr;
+  }
+
+  function testSign(val, op) {
+    if (op === '>') return val > 0;
+    if (op === '>=') return val >= 0;
+    if (op === '<') return val < 0;
+    if (op === '<=') return val <= 0;
+    return false;
+  }
+
+  function solveInequality(rawInput) {
+    var s = String(rawInput || '').trim()
+      .replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/−/g, '-');
+    var m = s.match(/^([\s\S]+?)(<=|>=|<|>)([\s\S]+)$/);
+    if (!m) {
+      return { ok: false, error: 'Use um sinal de desigualdade (<, >, <= ou >=). Ex.: x^2 - 5x + 6 <= 0' };
+    }
+    var lhsRaw = m[1].trim(), op = m[2], rhsRaw = m[3].trim();
+    try {
+      var pL = astToPoly(P.parseExpression(lhsRaw), 'x');
+      var pR = astToPoly(P.parseExpression(rhsRaw), 'x');
+      if (!pL || !pR) {
+        return { ok: false, error: 'Informe uma inequação polinomial em x (1º ou 2º grau).' };
+      }
+      var p = polyAdd(pL, pR, -1);
+      var deg = p.length - 1;
+      var strict = (op === '<' || op === '>');
+      var wantPos = (op === '>' || op === '>=');
+      var steps = [];
+      var opT = opLatex(op);
+
+      steps.push({ label: 'Inequação original', tex: polyToLatex(pL, 'x') + ' ' + opT + ' ' + polyToLatex(pR, 'x') });
+      steps.push({ label: 'Forma padrão (tudo à esquerda)', tex: polyToLatex(p, 'x') + ' ' + opT + ' 0' });
+
+      if (deg === 0) {
+        var truth = testSign(p[0], op);
+        steps.push({
+          label: 'Análise numérica',
+          tex: toExactLatex(p[0]) + ' ' + opT + ' 0 \\implies ' + (truth ? '\\text{Verdadeiro}' : '\\text{Falso}')
+        });
+        steps.push({
+          label: 'Conjunto solução',
+          tex: truth ? 'S = \\mathbb{R}' : 'S = \\varnothing',
+          final: true
+        });
+        return {
+          ok: true,
+          steps: steps.map(function (st) { return st.tex; }),
+          stepDetails: steps,
+          note: truth ? 'Identidade sempre verdadeira (S = ℝ)' : 'Sem solução real (S = ∅)',
+          plotExpr: 'y = ' + polyToLatex(p, 'x').replace(/\{,\}/g, '.').replace(/\\cdot/g, '*')
+        };
+      }
+
+      if (deg === 1) {
+        var b = p[0], a = p[1];
+        var rVal = -b / a;
+        var rTex = fmtExactRoot(rVal);
+        var inv = a < 0;
+        var finalOp = inv ? (op === '<' ? '>' : op === '<=' ? '>=' : op === '>' ? '<' : '<=') : op;
+        steps.push({
+          label: 'Isolando o termo com x',
+          tex: toExactLatex(a) + 'x ' + opT + ' ' + toExactLatex(-b)
+        });
+        steps.push({
+          label: inv ? 'Dividindo por a < 0 (inverte o sinal!)' : 'Dividindo por a > 0 (mantém o sinal)',
+          tex: 'x ' + opLatex(finalOp) + ' ' + rTex
+        });
+        var signL = a > 0 ? '-' : '+';
+        var signR = a > 0 ? '+' : '-';
+        steps.push({
+          label: 'Estudo do sinal (varal)',
+          tex: '\\begin{array}{c|ccc} x & (-\\infty) & ' + rTex + ' & (+\\infty) \\\\ \\hline P(x) & ' + signL + ' & 0 & ' + signR + ' \\end{array}'
+        });
+        var intStr = (finalOp === '<' || finalOp === '<=')
+          ? intervalTex(-Infinity, rTex, false, !strict)
+          : intervalTex(rTex, Infinity, !strict, false);
+        steps.push({
+          label: 'Conjunto solução',
+          tex: 'S = \\{x \\in \\mathbb{R} \\mid x ' + opLatex(finalOp) + ' ' + rTex + '\\} = ' + intStr,
+          final: true
+        });
+        return {
+          ok: true,
+          steps: steps.map(function (st) { return st.tex; }),
+          stepDetails: steps,
+          note: inv ? 'Inequação do 1º grau (sinal invertido ao dividir por negativo)' : 'Inequação do 1º grau resolvida com estudo do sinal',
+          plotExpr: rawInput.replace(/≤/g, '<=').replace(/≥/g, '>=')
+        };
+      }
+
+      if (deg === 2) {
+        var c2 = p[0], b2 = p[1], a2 = p[2];
+        var delta = b2 * b2 - 4 * a2 * c2;
+        if (Math.abs(delta) < 1e-9) delta = 0;
+        steps.push({
+          label: 'Coeficientes e discriminante',
+          tex: 'a = ' + toExactLatex(a2) + ',\\; b = ' + toExactLatex(b2) + ',\\; c = ' + toExactLatex(c2) + ' \\implies \\Delta = ' + toExactLatex(delta)
+        });
+        steps.push({
+          label: 'Concavidade da parábola',
+          tex: a2 > 0 ? 'a > 0 \\implies \\text{concavidade para cima } (\\cup)' : 'a < 0 \\implies \\text{concavidade para baixo } (\\cap)'
+        });
+
+        var solTex = '';
+        var note = '';
+        if (delta < 0) {
+          var sgn = a2 > 0 ? '+' : '-';
+          var okAll = wantPos ? (a2 > 0) : (a2 < 0);
+          steps.push({
+            label: 'Estudo do sinal (sem raízes reais)',
+            tex: '\\Delta < 0 \\implies P(x) \\text{ tem sempre o sinal de } a\\;(' + sgn + ')\\text{ para todo } x \\in \\mathbb{R}'
+          });
+          solTex = okAll ? 'S = \\mathbb{R}' : 'S = \\varnothing';
+          note = okAll ? 'Verdadeiro para todo real (S = ℝ)' : 'Sem solução real (S = ∅)';
+        } else if (delta === 0) {
+          var x0 = -b2 / (2 * a2);
+          var x0Tex = fmtExactRoot(x0);
+          var sgn0 = a2 > 0 ? '+' : '-';
+          steps.push({
+            label: 'Raiz real dupla',
+            tex: 'x_1 = x_2 = ' + x0Tex
+          });
+          steps.push({
+            label: 'Varal de sinais',
+            tex: '\\begin{array}{c|ccc} x & (-\\infty) & ' + x0Tex + ' & (+\\infty) \\\\ \\hline P(x) & ' + sgn0 + ' & 0 & ' + sgn0 + ' \\end{array}'
+          });
+          var sameSign = wantPos ? (a2 > 0) : (a2 < 0);
+          if (sameSign && !strict) { solTex = 'S = \\mathbb{R}'; note = 'Verdadeiro para todo real'; }
+          else if (sameSign && strict) { solTex = 'S = \\mathbb{R} - \\{' + x0Tex + '\\}'; note = 'Todos os reais, exceto a raiz dupla'; }
+          else if (!sameSign && !strict) { solTex = 'S = \\{' + x0Tex + '\\}'; note = 'Apenas a raiz dupla satisfaz'; }
+          else { solTex = 'S = \\varnothing'; note = 'Sem solução real'; }
+        } else {
+          var sd = Math.sqrt(delta);
+          var r1 = (-b2 - sd) / (2 * a2);
+          var r2 = (-b2 + sd) / (2 * a2);
+          var x1 = Math.min(r1, r2), x2 = Math.max(r1, r2);
+          var x1T = fmtExactRoot(x1), x2T = fmtExactRoot(x2);
+          steps.push({
+            label: 'Raízes reais ordenadas',
+            tex: 'x_1 = ' + x1T + ',\\qquad x_2 = ' + x2T
+          });
+          var sOut = a2 > 0 ? '+' : '-';
+          var sIn = a2 > 0 ? '-' : '+';
+          steps.push({
+            label: 'Varal de sinais (fator: sinal de a fora, oposto entre as raízes)',
+            tex: '\\begin{array}{c|ccccc} x & (-\\infty) & ' + x1T + ' & & ' + x2T + ' & (+\\infty) \\\\ \\hline P(x) & ' + sOut + ' & 0 & ' + sIn + ' & 0 & ' + sOut + ' \\end{array}'
+          });
+          var wantOut = wantPos ? (a2 > 0) : (a2 < 0);
+          if (wantOut) {
+            solTex = 'S = ' + intervalTex(-Infinity, x1T, false, !strict) + ' \\cup ' + intervalTex(x2T, Infinity, !strict, false);
+            note = 'União de dois intervalos externos às raízes';
+          } else {
+            solTex = 'S = ' + intervalTex(x1T, x2T, !strict, !strict);
+            note = 'Intervalo entre as raízes reais';
+          }
+        }
+        steps.push({ label: 'Conjunto solução', tex: solTex, final: true });
+        return {
+          ok: true,
+          steps: steps.map(function (st) { return st.tex; }),
+          stepDetails: steps,
+          note: note,
+          plotExpr: rawInput.replace(/≤/g, '<=').replace(/≥/g, '>=')
+        };
+      }
+
+      return { ok: false, error: 'Grau ' + deg + ' ainda não suportado em inequações passo a passo (use 1º ou 2º grau).' };
+    } catch (err) {
+      return { ok: false, error: err.message || 'Inequação inválida.' };
+    }
+  }
+
+  function matchSmallPower(base, target) {
+    if (!isFinite(base) || !isFinite(target) || base <= 0 || base === 1 || target <= 0) return null;
+    var exp = Math.log(target) / Math.log(base);
+    var fr = toRational(exp, 12, 1e-6);
+    if (fr && Math.abs(Math.pow(base, fr.n / fr.d) - target) < 1e-6) return fr;
+    return null;
+  }
+
+  function findCommonBase(a, b) {
+    var bases = [2, 3, 5, 6, 7, 10];
+    for (var i = 0; i < bases.length; i++) {
+      var B = bases[i];
+      var ea = matchSmallPower(B, a);
+      var eb = matchSmallPower(B, b);
+      if (ea && eb) return { base: B, expA: ea, expB: eb };
+    }
+    return null;
+  }
+
+  function solveLinEqForStep(lhsPoly, rhsPoly, steps) {
+    var diff = polyAdd(lhsPoly, rhsPoly, -1);
+    if (diff.length === 2) {
+      var xVal = -diff[0] / diff[1];
+      steps.push({ label: 'Resolvendo a equação linear', tex: polyToLatex(diff, 'x') + ' = 0 \\implies x = ' + fmtExactRoot(xVal) });
+      return [xVal];
+    }
+    if (diff.length === 3) {
+      var c = diff[0], b = diff[1], a = diff[2];
+      var delta = b * b - 4 * a * c;
+      steps.push({ label: 'Equação do 2º grau', tex: polyToLatex(diff, 'x') + ' = 0 \\implies \\Delta = ' + toExactLatex(delta) });
+      if (delta < 0) return [];
+      if (Math.abs(delta) < 1e-9) return [-b / (2 * a)];
+      var sd = Math.sqrt(delta);
+      return [(-b - sd) / (2 * a), (-b + sd) / (2 * a)].sort(function (u, v) { return u - v; });
+    }
+    return null;
+  }
+
+  function solveExpLog(rawInput) {
+    var s = String(rawInput || '').trim().replace(/−/g, '-');
+    var eqParts = s.split('=');
+    if (eqParts.length !== 2) {
+      return { ok: false, error: 'Use "=" na equação. Ex.: 2^(x-1) = 8  ou  log_2(x - 1) = 3' };
+    }
+    var L = eqParts[0].trim(), R = eqParts[1].trim();
+    var steps = [];
+
+    // Caso 1: log_b(arg) = log_b(arg2)
+    var logRe = /^(log(?:_([0-9.]+))?|ln)\s*\(([^()]+)\)$/i;
+    var mL = L.match(logRe), mR = R.match(logRe);
+    if (mL) {
+      var getBase = function (m) {
+        if (/^ln$/i.test(m[1])) return { val: Math.E, tex: 'e' };
+        if (m[2]) return { val: Number(m[2]), tex: m[2] };
+        return { val: 10, tex: '10' };
+      };
+      var bL = getBase(mL);
+      if (!isFinite(bL.val) || bL.val <= 0 || Math.abs(bL.val - 1) < 1e-9) {
+        return { ok: false, error: 'Base do logaritmo deve ser positiva e diferente de 1.' };
+      }
+      var argL = astToPoly(P.parseExpression(mL[3]), 'x');
+      if (!argL) return { ok: false, error: 'Argumento do logaritmo deve ser polinômio em x.' };
+      steps.push({ label: 'Equação logarítmica', tex: (bL.tex === 'e' ? '\\ln' : '\\log_{' + bL.tex + '}') + '\\left(' + polyToLatex(argL, 'x') + '\\right) = ' + R.replace(/log_([0-9.]+)/g, '\\log_{$1}').replace(/ln/g, '\\ln') });
+      steps.push({ label: 'Condição de existência (CE)', tex: polyToLatex(argL, 'x') + ' > 0' });
+
+      var targetPoly = null;
+      var argR = null;
+      if (mR) {
+        var bR = getBase(mR);
+        if (Math.abs(bL.val - bR.val) > 1e-6) {
+          return { ok: false, error: 'Para igualar dois logaritmos, use a mesma base.' };
+        }
+        argR = astToPoly(P.parseExpression(mR[3]), 'x');
+        if (!argR) return { ok: false, error: 'Argumento direito inválido.' };
+        steps.push({ label: 'Condição de existência (lado direito)', tex: polyToLatex(argR, 'x') + ' > 0' });
+        steps.push({ label: 'Igualando os logaritmandos (mesma base)', tex: polyToLatex(argL, 'x') + ' = ' + polyToLatex(argR, 'x') });
+        targetPoly = argR;
+      } else {
+        var kVal;
+        try {
+          kVal = P.evalAst(P.parseExpression(R), {}, {});
+        } catch (_) {
+          return { ok: false, error: 'O lado direito precisa ser numérico ou outro logaritmo de mesma base.' };
+        }
+        if (!isFinite(kVal)) return { ok: false, error: 'Valor numérico inválido à direita.' };
+        var rhsVal = Math.pow(bL.val, kVal);
+        steps.push({ label: 'Definição de logaritmo', tex: polyToLatex(argL, 'x') + ' = ' + bL.tex + '^{' + toExactLatex(kVal) + '} = ' + toExactLatex(rhsVal) });
+        targetPoly = [rhsVal];
+      }
+
+      var cand = solveLinEqForStep(argL, targetPoly, steps);
+      if (cand === null) return { ok: false, error: 'Equação resultante deve ser de 1º ou 2º grau.' };
+      var valid = cand.filter(function (rv) {
+        var okL = evalPolyAt(argL, rv) > 1e-9;
+        var okR = argR ? (evalPolyAt(argR, rv) > 1e-9) : true;
+        return okL && okR;
+      });
+      var rejected = cand.filter(function (rv) { return valid.indexOf(rv) === -1; });
+      if (rejected.length) {
+        steps.push({ label: 'Verificação da CE (descartadas)', tex: rejected.map(fmtExactRoot).join(',\\;') + ' \\text{ violam a CE}' });
+      }
+      var solTex = valid.length
+        ? 'S = \\{' + valid.map(fmtExactRoot).join(';\\;') + '\\}'
+        : 'S = \\varnothing';
+      steps.push({ label: 'Conjunto solução', tex: solTex, final: true });
+      return {
+        ok: true,
+        steps: steps.map(function (st) { return st.tex; }),
+        stepDetails: steps,
+        note: valid.length ? 'Verificação de CE concluída!' : 'Nenhuma raiz satisfaz a Condição de Existência.'
+      };
+    }
+
+    // Caso 2: Exponencial a^(f(x)) = k  ou  a^(f(x)) = b^(g(x))
+    var expRe = /^([0-9.]+|\([^()]+\))\s*\^\s*(?:\(([^()]+)\)|([a-zA-Z0-9+\-*.]+))$/;
+    var eL = L.match(expRe), eR = R.match(expRe);
+    if (eL) {
+      var aVal;
+      try { aVal = P.evalAst(P.parseExpression(eL[1]), {}, {}); } catch (_) { aVal = NaN; }
+      var fPoly = astToPoly(P.parseExpression(eL[2] || eL[3]), 'x');
+      if (!isFinite(aVal) || aVal <= 0 || Math.abs(aVal - 1) < 1e-9 || !fPoly) {
+        return { ok: false, error: 'Use uma base numérica positiva ≠ 1 e expoente polinomial em x.' };
+      }
+
+      if (eR) {
+        var bVal;
+        try { bVal = P.evalAst(P.parseExpression(eR[1]), {}, {}); } catch (_) { bVal = NaN; }
+        var gPoly = astToPoly(P.parseExpression(eR[2] || eR[3]), 'x');
+        if (!isFinite(bVal) || bVal <= 0 || Math.abs(bVal - 1) < 1e-9 || !gPoly) {
+          return { ok: false, error: 'Lado direito exponencial inválido.' };
+        }
+        steps.push({ label: 'Equação exponencial', tex: toExactLatex(aVal) + '^{' + polyToLatex(fPoly, 'x') + '} = ' + toExactLatex(bVal) + '^{' + polyToLatex(gPoly, 'x') + '}' });
+        var cb = findCommonBase(aVal, bVal);
+        var expL, expR;
+        if (cb) {
+          var ea = cb.expA.n / cb.expA.d, eb = cb.expB.n / cb.expB.d;
+          expL = fPoly.map(function (c) { return c * ea; });
+          expR = gPoly.map(function (c) { return c * eb; });
+          steps.push({ label: 'Reduzindo à mesma base ' + cb.base, tex: cb.base + '^{' + polyToLatex(expL, 'x') + '} = ' + cb.base + '^{' + polyToLatex(expR, 'x') + '}' });
+          steps.push({ label: 'Igualando os expoentes', tex: polyToLatex(expL, 'x') + ' = ' + polyToLatex(expR, 'x') });
+        } else {
+          var la = Math.log(aVal), lb = Math.log(bVal);
+          expL = fPoly.map(function (c) { return c * la; });
+          expR = gPoly.map(function (c) { return c * lb; });
+          steps.push({ label: 'Aplicando ln nos dois lados', tex: '(' + polyToLatex(fPoly, 'x') + ')\\ln(' + toExactLatex(aVal) + ') = (' + polyToLatex(gPoly, 'x') + ')\\ln(' + toExactLatex(bVal) + ')' });
+        }
+        var roots2 = solveLinEqForStep(expL, expR, steps);
+        if (!roots2 || !roots2.length) {
+          steps.push({ label: 'Conjunto solução', tex: 'S = \\varnothing', final: true });
+          return { ok: true, steps: steps.map(function (st) { return st.tex; }), stepDetails: steps, note: 'Sem solução real.' };
+        }
+        steps.push({ label: 'Conjunto solução', tex: 'S = \\{' + roots2.map(fmtExactRoot).join(';\\;') + '\\}', final: true });
+        return { ok: true, steps: steps.map(function (st) { return st.tex; }), stepDetails: steps, note: cb ? 'Resolvida por base comum!' : 'Resolvida via logaritmo natural!' };
+      }
+
+      var rhsN;
+      try { rhsN = P.evalAst(P.parseExpression(R), {}, {}); } catch (_) { rhsN = NaN; }
+      if (!isFinite(rhsN)) return { ok: false, error: 'Lado direito deve ser um número.' };
+      steps.push({ label: 'Equação exponencial', tex: toExactLatex(aVal) + '^{' + polyToLatex(fPoly, 'x') + '} = ' + toExactLatex(rhsN) });
+      if (rhsN <= 0) {
+        steps.push({ label: 'Análise da imagem', tex: toExactLatex(aVal) + '^{u} > 0 \\text{ para todo } u \\in \\mathbb{R} \\implies \\text{impossível}' });
+        steps.push({ label: 'Conjunto solução', tex: 'S = \\varnothing', final: true });
+        return { ok: true, steps: steps.map(function (st) { return st.tex; }), stepDetails: steps, note: 'Potência de base positiva nunca é ≤ 0.' };
+      }
+      var exactExp = matchSmallPower(aVal, rhsN);
+      var rhsExpVal = exactExp ? (exactExp.n / exactExp.d) : (Math.log(rhsN) / Math.log(aVal));
+      if (exactExp) {
+        steps.push({ label: 'Reduzindo à mesma base ' + toExactLatex(aVal), tex: toExactLatex(aVal) + '^{' + polyToLatex(fPoly, 'x') + '} = ' + toExactLatex(aVal) + '^{' + formatFracLatex(exactExp.n, exactExp.d) + '}' });
+        steps.push({ label: 'Igualando os expoentes', tex: polyToLatex(fPoly, 'x') + ' = ' + formatFracLatex(exactExp.n, exactExp.d) });
+      } else {
+        steps.push({ label: 'Aplicando log na base ' + toExactLatex(aVal), tex: polyToLatex(fPoly, 'x') + ' = \\log_{' + toExactLatex(aVal) + '}(' + toExactLatex(rhsN) + ') \\approx ' + P.fmtNumLatex(rhsExpVal, 4) });
+      }
+      var rootsE = solveLinEqForStep(fPoly, [rhsExpVal], steps);
+      if (!rootsE || !rootsE.length) {
+        steps.push({ label: 'Conjunto solução', tex: 'S = \\varnothing', final: true });
+        return { ok: true, steps: steps.map(function (st) { return st.tex; }), stepDetails: steps, note: 'Sem solução real.' };
+      }
+      steps.push({ label: 'Conjunto solução', tex: 'S = \\{' + rootsE.map(fmtExactRoot).join(';\\;') + '\\}', final: true });
+      return { ok: true, steps: steps.map(function (st) { return st.tex; }), stepDetails: steps, note: exactExp ? 'Base comum exata!' : 'Logaritmo aplicado nos dois lados!' };
+    }
+
+    return { ok: false, error: 'Use formato exponencial (ex.: 2^(x-1) = 8) ou logarítmico (ex.: log_2(x-1) = 3).' };
+  }
+
+  function parseMatrixInput(rawInput) {
+    var s = String(rawInput || '').trim().replace(/−/g, '-');
+    // Remove colchetes externos estilo [[1,2],[3,4]]
+    if (s.indexOf('[[') === 0) {
+      s = s.replace(/^\[\[/, '').replace(/\]\]$/, '').replace(/\]\s*,\s*\[/g, ';');
+    }
+    var rowStrs = s.split(/[;\n]+/).map(function (r) { return r.replace(/[\[\]]/g, '').trim(); }).filter(Boolean);
+    var mat = [];
+    for (var i = 0; i < rowStrs.length; i++) {
+      var parts = rowStrs[i].split(/[,\s]+/).filter(Boolean);
+      var row = [];
+      for (var j = 0; j < parts.length; j++) {
+        var val = NaN;
+        if (parts[j].indexOf('/') !== -1) {
+          var fp = parts[j].split('/');
+          if (fp.length === 2) val = Number(fp[0]) / Number(fp[1]);
+        } else {
+          val = Number(parts[j]);
+        }
+        if (!isFinite(val)) return null;
+        row.push(val);
+      }
+      mat.push(row);
+    }
+    var n = mat.length;
+    if (n !== 2 && n !== 3) return null;
+    for (var r = 0; r < n; r++) {
+      if (mat[r].length !== n) return null;
+    }
+    return mat;
+  }
+
+  function matToLatex(M) {
+    return '\\begin{pmatrix} ' + M.map(function (row) {
+      return row.map(toExactLatex).join(' & ');
+    }).join(' \\\\ ') + ' \\end{pmatrix}';
+  }
+
+  function invertMatrix(M) {
+    var n = M.length;
+    var A = M.map(function (row, i) {
+      var id = new Array(n).fill(0);
+      id[i] = 1;
+      return row.concat(id);
+    });
+    for (var col = 0; col < n; col++) {
+      var pivot = col;
+      for (var r = col + 1; r < n; r++) {
+        if (Math.abs(A[r][col]) > Math.abs(A[pivot][col])) pivot = r;
+      }
+      if (Math.abs(A[pivot][col]) < 1e-10) return null;
+      var tmp = A[col]; A[col] = A[pivot]; A[pivot] = tmp;
+      var div = A[col][col];
+      for (var j = 0; j < 2 * n; j++) A[col][j] /= div;
+      for (var r2 = 0; r2 < n; r2++) {
+        if (r2 === col) continue;
+        var f = A[r2][col];
+        for (var j2 = 0; j2 < 2 * n; j2++) A[r2][j2] -= f * A[col][j2];
+      }
+    }
+    return A.map(function (row) { return row.slice(n); });
+  }
+
+  function solveMatrix(rawInput) {
+    var M = parseMatrixInput(rawInput);
+    if (!M) {
+      return { ok: false, error: 'Informe uma matriz quadrada 2×2 ou 3×3 (1 linha por linha ou ";"). Ex.: 1 2; 3 4' };
+    }
+    var n = M.length;
+    var steps = [{ label: 'Matriz A (' + n + '×' + n + ')', tex: 'A = ' + matToLatex(M) }];
+    var det = 0;
+    if (n === 2) {
+      var dp = M[0][0] * M[1][1];
+      var ds = M[0][1] * M[1][0];
+      det = dp - ds;
+      steps.push({
+        label: 'Determinante 2×2 (diagonal principal − secundária)',
+        tex: '\\det(A) = (' + toExactLatex(M[0][0]) + ')\\cdot(' + toExactLatex(M[1][1]) + ') - (' + toExactLatex(M[0][1]) + ')\\cdot(' + toExactLatex(M[1][0]) + ') = ' + toExactLatex(dp) + ' - ' + fmtParen(ds) + ' = ' + toExactLatex(det),
+        final: true
+      });
+    } else {
+      var p1 = M[0][0] * M[1][1] * M[2][2];
+      var p2 = M[0][1] * M[1][2] * M[2][0];
+      var p3 = M[0][2] * M[1][0] * M[2][1];
+      var s1 = M[0][2] * M[1][1] * M[2][0];
+      var s2 = M[0][0] * M[1][2] * M[2][1];
+      var s3 = M[0][1] * M[1][0] * M[2][2];
+      var sumP = p1 + p2 + p3;
+      var sumS = s1 + s2 + s3;
+      det = sumP - sumS;
+      steps.push({
+        label: 'Regra de Sarrus — diagonais positivas',
+        tex: 'P = ' + fmtParen(p1) + ' + ' + fmtParen(p2) + ' + ' + fmtParen(p3) + ' = ' + toExactLatex(sumP)
+      });
+      steps.push({
+        label: 'Regra de Sarrus — diagonais negativas',
+        tex: 'S = ' + fmtParen(s1) + ' + ' + fmtParen(s2) + ' + ' + fmtParen(s3) + ' = ' + toExactLatex(sumS)
+      });
+      steps.push({
+        label: 'Determinante 3×3 (P − S)',
+        tex: '\\det(A) = ' + toExactLatex(sumP) + ' - ' + fmtParen(sumS) + ' = ' + toExactLatex(det),
+        final: true
+      });
+    }
+
+    var trace = 0;
+    var T = [];
+    for (var i = 0; i < n; i++) {
+      trace += M[i][i];
+      var trow = [];
+      for (var j = 0; j < n; j++) trow.push(M[j][i]);
+      T.push(trow);
+    }
+    steps.push({
+      label: 'Traço e transposta',
+      tex: '\\operatorname{tr}(A) = ' + toExactLatex(trace) + ', \\qquad A^{T} = ' + matToLatex(T)
+    });
+
+    if (Math.abs(det) > 1e-10) {
+      var inv = invertMatrix(M);
+      if (inv) {
+        steps.push({ label: 'Matriz inversa A⁻¹ (det ≠ 0)', tex: 'A^{-1} = ' + matToLatex(inv) });
+      }
+    } else {
+      steps.push({ label: 'Classificação', tex: '\\det(A) = 0 \\implies \\text{matriz singular (não invertível)}' });
+    }
+
+    return {
+      ok: true,
+      steps: steps.map(function (st) { return st.tex; }),
+      stepDetails: steps,
+      note: Math.abs(det) > 1e-10 ? 'Matriz invertível • det(A) = ' + toExactLatex(det).replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1/$2') : 'Matriz singular (det = 0)'
+    };
+  }
+
+  function factorPolyComplete(p) {
+    var cur = polyClean(p);
+    var roots = [];
+    var lead = cur[cur.length - 1];
+    var guard = 0;
+    while (cur.length > 2 && guard++ < 6) {
+      var r = findRationalRoot(cur);
+      if (r === null) break;
+      roots.push(r);
+      var br = briotRuffini(cur, r);
+      cur = polyClean(br.q);
+    }
+    if (cur.length === 2 && Math.abs(cur[1]) > 1e-9) {
+      roots.push(-cur[0] / cur[1]);
+      cur = [1];
+    }
+    if (cur.length === 3 && Math.abs(cur[2]) > 1e-9) {
+      var a = cur[2], b = cur[1], c = cur[0];
+      var d = b * b - 4 * a * c;
+      if (d >= -1e-9) {
+        var sd = Math.sqrt(Math.max(0, d));
+        var r1 = (-b - sd) / (2 * a);
+        var r2 = (-b + sd) / (2 * a);
+        if (toRational(r1, 24, 1e-6) && toRational(r2, 24, 1e-6)) {
+          roots.push(r1, r2);
+          cur = [1];
+        }
+      }
+    }
+    return { lead: lead, roots: roots, leftover: polyClean(cur) };
+  }
+
+  function splitTopLevelFrac(str) {
+    var depth = 0;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i];
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      else if (ch === '/' && depth === 0) {
+        return { num: str.slice(0, i).trim(), den: str.slice(i + 1).trim() };
+      }
+    }
+    return null;
+  }
+
+  function simplifyAlgFraction(rawInput) {
+    var s = String(rawInput || '').trim().replace(/−/g, '-');
+    var sp = splitTopLevelFrac(s);
+    if (!sp || !sp.num || !sp.den) {
+      return { ok: false, error: 'Use o formato (numerador)/(denominador). Ex.: (x^2 - 9)/(x - 3)' };
+    }
+    try {
+      var pN = astToPoly(P.parseExpression(sp.num), 'x');
+      var pD = astToPoly(P.parseExpression(sp.den), 'x');
+      if (!pN || !pD) {
+        return { ok: false, error: 'Numerador e denominador devem ser polinômios em x.' };
+      }
+      if (pD.length === 1 && Math.abs(pD[0]) < 1e-9) {
+        return { ok: false, error: 'Divisão por zero não permitida no denominador.' };
+      }
+
+      var steps = [];
+      steps.push({ label: 'Fração algébrica', tex: '\\frac{' + polyToLatex(pN, 'x') + '}{' + polyToLatex(pD, 'x') + '}' });
+
+      var fN = factorPolyComplete(pN);
+      var fD = factorPolyComplete(pD);
+
+      var restr = fD.roots.filter(function (v, idx, arr) {
+        return arr.findIndex(function (u) { return Math.abs(u - v) < 1e-6; }) === idx;
+      });
+      if (restr.length) {
+        steps.push({
+          label: 'Condição de existência (denominador ≠ 0)',
+          tex: 'x \\ne ' + restr.map(fmtExactRoot).join(',\\; x \\ne ')
+        });
+      }
+
+      var numTexF = formatFactoredProduct(fN.lead, fN.roots, fN.leftover);
+      var denTexF = formatFactoredProduct(fD.lead, fD.roots, fD.leftover);
+      steps.push({ label: 'Fatoração de numerador e denominador', tex: '\\frac{' + numTexF + '}{' + denTexF + '}' });
+
+      var remN = fN.roots.slice();
+      var remD = fD.roots.slice();
+      var common = [];
+      for (var i = remN.length - 1; i >= 0; i--) {
+        var idxD = remD.findIndex(function (r) { return Math.abs(r - remN[i]) < 1e-6; });
+        if (idxD !== -1) {
+          common.push(remN[i]);
+          remN.splice(i, 1);
+          remD.splice(idxD, 1);
+        }
+      }
+
+      var gLead = 1;
+      var rLeadN = toRational(fN.lead, 24, 1e-6);
+      var rLeadD = toRational(fD.lead, 24, 1e-6);
+      var leadN = fN.lead, leadD = fD.lead;
+      if (rLeadN && rLeadD && rLeadN.d === 1 && rLeadD.d === 1) {
+        gLead = gcd(rLeadN.n, rLeadD.n);
+        leadN = rLeadN.n / gLead;
+        leadD = rLeadD.n / gLead;
+        if (leadD < 0) { leadN = -leadN; leadD = -leadD; }
+      }
+
+      if (common.length) {
+        steps.push({
+          label: 'Fatores comuns cancelados',
+          tex: common.map(factorLinearFactorLatex).join(' \\cdot ')
+        });
+      } else {
+        steps.push({
+          label: 'Simplificação',
+          tex: gLead > 1 ? '\\text{MDC numérico simplificado por } ' + gLead : '\\text{Não há fatores polinomiais comuns}'
+        });
+      }
+
+      // Reconstrói polinômios simplificados
+      var outN = fN.leftover.map(function (c) { return c * (leadN / (fN.leftover[fN.leftover.length - 1] || 1)); });
+      for (var a = 0; a < remN.length; a++) outN = polyMul(outN, [-remN[a], 1]);
+      var outD = fD.leftover.map(function (c) { return c * (leadD / (fD.leftover[fD.leftover.length - 1] || 1)); });
+      for (var b = 0; b < remD.length; b++) outD = polyMul(outD, [-remD[b], 1]);
+
+      var finalTex;
+      if (outD.length === 1 && Math.abs(outD[0] - 1) < 1e-9) {
+        finalTex = polyToLatex(outN, 'x');
+      } else {
+        finalTex = '\\frac{' + polyToLatex(outN, 'x') + '}{' + polyToLatex(outD, 'x') + '}';
+      }
+      if (restr.length) finalTex += '\\quad (x \\ne ' + restr.map(fmtExactRoot).join(',\\;') + ')';
+      steps.push({ label: 'Forma simplificada', tex: finalTex, final: true });
+
+      return {
+        ok: true,
+        steps: steps.map(function (st) { return st.tex; }),
+        stepDetails: steps,
+        note: common.length ? (common.length + ' fator(es) comum(ns) cancelado(s)!') : 'Fração já está na forma irredutível.',
+        plotExpr: 'y = (' + sp.num + ')/(' + sp.den + ')'
+      };
+    } catch (err) {
+      return { ok: false, error: err.message || 'Fração algébrica inválida.' };
+    }
+  }
+
   global.CMAT_LAB_CAS = {
     toExactLatex: toExactLatex,
     toRational: toRational,
@@ -1504,6 +2157,10 @@
     solveEquation: solveEquation,
     solveSystem2x2: solveSystem2x2,
     solveSystemN: solveSystemN,
+    solveInequality: solveInequality,
+    solveExpLog: solveExpLog,
+    solveMatrix: solveMatrix,
+    simplifyAlgFraction: simplifyAlgFraction,
     symbolicDerivative: symbolicDerivative
   };
 })(window);

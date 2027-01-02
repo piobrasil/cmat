@@ -14,6 +14,8 @@
   var CALC = global.CMAT_LAB_CALC;
   var CAS_UI = global.CMAT_LAB_CAS_UI;
   var POLY_BUILDER = global.CMAT_LAB_POLYBUILDER;
+  var IO = global.CMAT_LAB_IO;
+  var TOUCH = global.CMAT_LAB_TOUCH;
 
   var STORAGE_KEY = 'cmat_lab_grafico_v1';
   var PALETTE = ['#2563eb', '#dc2626', '#059669', '#7c3aed', '#ea580c', '#0891b2', '#be185d', '#334155'];
@@ -416,7 +418,8 @@
           lineStyle: e.lineStyle || null, lineWidth: e.lineWidth || null, opacity: typeof e.opacity === 'number' ? e.opacity : 1,
           tMin: e.tMin, tMax: e.tMax,
           tangent: e.tangent || null, integral: e.integral || null,
-          rows: e.rows || null, regression: e.regression || 'none'
+          rows: e.rows || null, regression: e.regression || 'none',
+          showHistogram: !!e.showHistogram, showBoxplot: !!e.showBoxplot
         };
       }),
       sliderMeta: state.sliderMeta,
@@ -443,6 +446,7 @@
       vp.snapGrid = !!state.settings.snapGrid;
       vp.piAxis = !!state.settings.piAxis;
       vp.lockAspect = !!state.settings.lockAspect;
+      vp.angleMode = state.settings.angleMode || 'rad';
       vp.gridSettings = {
         showGrid: state.settings.showGrid !== false,
         showMinorGrid: state.settings.showMinorGrid !== false,
@@ -568,6 +572,7 @@
     state.expressions.forEach(function (item, idx) {
       var card = document.createElement('div');
       card.className = 'lg-item';
+      card.dataset.cardId = item.id;
       if (item.type === 'note') card.classList.add('lg-note-card');
       if (item.id === ui.selectedCurveId) card.classList.add('selected');
       if (item.id === ui.activeInputId) card.classList.add('focused');
@@ -690,6 +695,7 @@
           inp.addEventListener('focus', function () {
             ui.activeInputId = item.id;
             card.classList.add('focused');
+            if (window.innerWidth <= 780) scrollExprCardToTop(item.id);
           });
           inp.addEventListener('blur', function () {
             card.classList.remove('focused');
@@ -752,7 +758,17 @@
             renderExpressions();
             setTimeout(function () {
               var ed = exprListEl.querySelector('input[data-expr-id="' + item.id + '"]');
-              if (ed) { ed.focus(); ed.setSelectionRange(ed.value.length, ed.value.length); }
+              if (ed) {
+                var kbdOpen = document.body.classList.contains('lg-kbd-open');
+                if (kbdOpen && window.innerWidth <= 780) {
+                  ed.setAttribute('inputmode', 'none');
+                  ui._kbdCaret = { id: item.id, pos: ed.value.length };
+                } else {
+                  ed.focus();
+                  try { ed.setSelectionRange(ed.value.length, ed.value.length); } catch (_) {}
+                }
+              }
+              if (window.innerWidth <= 780) scrollExprCardToTop(item.id);
             }, 0);
           });
           main.appendChild(kDisp);
@@ -920,17 +936,77 @@
           }
           var stt = P.tableStats ? P.tableStats(item.rows) : null;
           if (stt) {
+            var modeTxt = (stt.modeY && stt.modeY.length) ? stt.modeY.map(function (v) { return P.fmtNum(v, 2); }).join(', ') : 'amodal';
+            var outTxt = (stt.outliersY && stt.outliersY.length) ? stt.outliersY.map(function (v) { return P.fmtNum(v, 2); }).join(', ') : 'nenhum';
             statsBadge.style.display = 'block';
             statsBadge.innerHTML =
-              '<strong>Estatística (n=' + stt.n + '):</strong> ' +
-              'x̄ = ' + P.fmtNum(stt.meanX, 2) + ' • ȳ = ' + P.fmtNum(stt.meanY, 2) + '<br />' +
-              'Med(y) = ' + P.fmtNum(stt.medY, 2) + ' • s(y) = ' + P.fmtNum(stt.sdY, 2) +
-              ' • [' + P.fmtNum(stt.minY, 2) + '; ' + P.fmtNum(stt.maxY, 2) + ']';
+              '<strong>Estatística Y (n=' + stt.n + '):</strong> ' +
+              'x̄ = ' + P.fmtNum(stt.meanX, 2) + ' • ȳ = ' + P.fmtNum(stt.meanY, 2) + ' • Moda = ' + modeTxt + '<br />' +
+              'Q1 = ' + P.fmtNum(stt.q1Y, 2) + ' • Med = ' + P.fmtNum(stt.medY, 2) + ' • Q3 = ' + P.fmtNum(stt.q3Y, 2) + ' • IQR = ' + P.fmtNum(stt.iqrY, 2) + '<br />' +
+              'Var(a) = ' + P.fmtNum(stt.varSamY, 2) + ' • s = ' + P.fmtNum(stt.sdSamY, 2) + ' • σ = ' + P.fmtNum(stt.sdPopY, 2) + ' • Amp = ' + P.fmtNum(stt.rangeY, 2) + '<br />' +
+              'Outliers: ' + outTxt;
           } else {
             statsBadge.style.display = 'none';
           }
         };
         updateRegBadge();
+
+        var vizRow = document.createElement('div');
+        vizRow.className = 'lg-extra-row';
+        var histChip = document.createElement('button');
+        histChip.type = 'button';
+        histChip.className = 'lg-extra-chip' + (item.showHistogram ? ' ativo' : '');
+        histChip.textContent = 'Histograma (Y)';
+        histChip.addEventListener('click', function () {
+          item.showHistogram = !item.showHistogram;
+          renderExpressions(); vp.requestRender(); pushHistory();
+        });
+        var boxChip = document.createElement('button');
+        boxChip.type = 'button';
+        boxChip.className = 'lg-extra-chip' + (item.showBoxplot ? ' ativo' : '');
+        boxChip.textContent = 'Boxplot (Y)';
+        boxChip.addEventListener('click', function () {
+          item.showBoxplot = !item.showBoxplot;
+          renderExpressions(); vp.requestRender(); pushHistory();
+        });
+        var fitChip = document.createElement('button');
+        fitChip.type = 'button';
+        fitChip.className = 'lg-extra-chip';
+        fitChip.textContent = 'Ajustar vista';
+        fitChip.addEventListener('click', function () {
+          var stFit = P.tableStats ? P.tableStats(item.rows) : null;
+          if (!stFit) return;
+          var midX, midY;
+          if (item.showHistogram || item.showBoxplot) {
+            var loX = stFit.minY - Math.max(1, stFit.rangeY * 0.22);
+            var hiX = stFit.maxY + Math.max(1, stFit.rangeY * 0.22);
+            var maxCnt = stFit.bins.reduce(function (m, b) { return Math.max(m, b.count); }, 2);
+            midX = 0.5 * (loX + hiX);
+            midY = item.showHistogram ? maxCnt * 0.45 : 0;
+            vp.scaleX = Math.max(4, Math.min(200, (vp.width * 0.78) / Math.max(1, hiX - loX)));
+            vp.scaleY = item.showHistogram ? Math.max(16, Math.min(180, (vp.height * 0.58) / maxCnt)) : vp.scaleX;
+            if (vp.lockAspect) vp.lockAspect = false;
+          } else {
+            var lx = stFit.minX - Math.max(1, stFit.rangeX * 0.2);
+            var hx = stFit.maxX + Math.max(1, stFit.rangeX * 0.2);
+            var ly = stFit.minY - Math.max(1, stFit.rangeY * 0.2);
+            var hy = stFit.maxY + Math.max(1, stFit.rangeY * 0.2);
+            midX = 0.5 * (lx + hx);
+            midY = 0.5 * (ly + hy);
+            vp.scaleX = Math.max(4, Math.min(200, (vp.width * 0.75) / Math.max(1, hx - lx)));
+            vp.scaleY = Math.max(4, Math.min(200, (vp.height * 0.75) / Math.max(1, hy - ly)));
+            if (vp.lockAspect) vp.lockAspect = false;
+          }
+          vp.cx = vp.width * 0.5 - midX * vp.scaleX;
+          vp.cy = vp.height * 0.5 + midY * vp.scaleY;
+          state.settings.lockAspect = !!vp.lockAspect;
+          syncSettingButtons();
+          vp.requestRender();
+        });
+        vizRow.appendChild(histChip);
+        vizRow.appendChild(boxChip);
+        vizRow.appendChild(fitChip);
+        edBox.appendChild(vizRow);
         edBox.appendChild(regBadge);
         edBox.appendChild(statsBadge);
         card.appendChild(edBox);
@@ -1288,6 +1364,33 @@
     }
   }
 
+  /* ---------------- Rolagem da expressão ativa no celular ---------------- */
+  function scrollExprCardToTop(exprId) {
+    if (window.innerWidth > 780) return;
+    var scrollEl = document.getElementById('lg-sidebar-scroll');
+    if (!scrollEl) return;
+    var targetId = exprId || ui.activeInputId;
+    if (!targetId) {
+      for (var i = state.expressions.length - 1; i >= 0; i--) {
+        var it = state.expressions[i];
+        if (it.type === 'expr' && (it.editing || !String(it.raw || '').trim())) {
+          targetId = it.id;
+          break;
+        }
+      }
+    }
+    if (!targetId) return;
+    var card = exprListEl.querySelector('.lg-item[data-card-id="' + targetId + '"]');
+    if (!card) return;
+    var deltaTop = card.getBoundingClientRect().top - scrollEl.getBoundingClientRect().top;
+    var top = Math.max(0, scrollEl.scrollTop + deltaTop - 8);
+    try {
+      scrollEl.scrollTo({ top: top, behavior: 'smooth' });
+    } catch (_) {
+      scrollEl.scrollTop = top;
+    }
+  }
+
   /* ---------------- Ações de Expressões e Notas ---------------- */
   function addExpression(raw, color) {
     var item = {
@@ -1306,16 +1409,21 @@
     vp.requestRender();
     setTimeout(function () {
       var inp = exprListEl.querySelector('input[data-expr-id="' + item.id + '"]');
+      var kbdOpen = document.body.classList.contains('lg-kbd-open');
       if (inp) {
-        if (document.body.classList.contains('lg-kbd-open')) {
+        if (kbdOpen) {
           inp.setAttribute('inputmode', 'none');
+          ui._kbdCaret = { id: item.id, pos: inp.value.length };
           // Em telas pequenas, evita disparar o teclado nativo do sistema quando o teclado matemático está aberto!
           if (window.innerWidth > 780) inp.focus();
         } else {
           inp.focus();
         }
       }
-    }, 0);
+      if (window.innerWidth <= 780 && (kbdOpen || state.expressions.length >= 2)) {
+        scrollExprCardToTop(item.id);
+      }
+    }, 10);
   }
 
   function addNote(text) {
@@ -1648,225 +1756,28 @@
     }
   }
 
-  /* ---------------- Interações de Ponteiro (Mouse + Toque + Pinch) ---------------- */
-  var activePointers = {};
-  var dragState = null;
+  /* ---------------- Interações de Ponteiro (módulo cmat-lab-touch.js) ---------------- */
   var spaceDown = false;
 
-  function stagePos(ev) {
-    var r = stage.getBoundingClientRect();
-    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
-  }
-
   function setupPointerEvents() {
-    stage.addEventListener('pointerdown', function (ev) {
-      if (ev.target.closest('.lg-zoom-dock,.lg-axis-pills,.lg-sidebar-toggle,.lg-kbd-fab,.lg-desmos-kbd,.lg-alg-view,.lg-canvas-3d,.lg-active-tool-pill,.lg-grid-popover')) return;
-      ui.openColorId = null;
-      stage.setPointerCapture(ev.pointerId);
-      var pos = stagePos(ev);
-      activePointers[ev.pointerId] = pos;
-
-      var ids = Object.keys(activePointers);
-      if (ids.length === 2) {
-        var a = activePointers[ids[0]], b = activePointers[ids[1]];
-        dragState = {
-          kind: 'pinch',
-          dist: Math.max(10, Math.hypot(b.x - a.x, b.y - a.y)),
-          midX: (a.x + b.x) * 0.5,
-          midY: (a.y + b.y) * 0.5
-        };
-        return;
-      }
-
-      var w = vp.s2w(pos.x, pos.y);
-      var panMode = spaceDown || ev.button === 1;
-
-      if (panMode) {
-        dragState = { kind: 'pan', lastX: pos.x, lastY: pos.y, moved: false };
-        stage.style.cursor = 'grabbing';
-        return;
-      }
-
-      if (ui.tool === 'move') {
-        var isTouchDown = ev.pointerType === 'touch';
-        var hitNot = vp.hitTestNotable(pos.x, pos.y, isTouchDown ? 26 : 16);
-        if (hitNot) {
-          vp.data.selectedNotable = hitNot;
-          vp.requestRender();
-          return;
-        }
-        var hitPt = vp.hitTestPoint(pos.x, pos.y, isTouchDown ? 22 : undefined);
-        if (hitPt && (hitPt.type === 'point' || hitPt.type === 'point_on_object')) {
-          dragState = { kind: 'point', point: hitPt, moved: false };
-          stage.style.cursor = 'grabbing';
-          return;
-        }
-        dragState = {
-          kind: 'pan',
-          lastX: pos.x,
-          lastY: pos.y,
-          moved: false,
-          downPos: pos,
-          tapTol: isTouchDown ? 10 : 4,
-          pointerType: ev.pointerType || 'mouse'
-        };
-        stage.style.cursor = 'grabbing';
-      } else {
-        handleToolClick(pos.x, pos.y, w.x, w.y);
-      }
-    });
-
-    stage.addEventListener('pointermove', function (ev) {
-      var pos = stagePos(ev);
-      var w = vp.s2w(pos.x, pos.y);
-      document.getElementById('lg-cursor-coords').textContent =
-        '(' + P.fmtNum(w.x, 2) + '; ' + P.fmtNum(w.y, 2) + ')';
-
-      if (activePointers[ev.pointerId]) activePointers[ev.pointerId] = pos;
-
-      if (dragState && dragState.kind === 'pinch') {
-        var ids = Object.keys(activePointers);
-        if (ids.length === 2) {
-          var a = activePointers[ids[0]], b = activePointers[ids[1]];
-          var nd = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
-          var mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
-          var rawRatio = nd / dragState.dist;
-          var smoothRatio = Math.max(0.84, Math.min(1.18, Math.pow(rawRatio, 0.85)));
-          vp.zoomAt(mx, my, smoothRatio, 'both');
-          vp.panBy(mx - dragState.midX, my - dragState.midY);
-          dragState.dist = nd;
-          dragState.midX = mx;
-          dragState.midY = my;
-        }
-        return;
-      }
-
-      if (dragState && dragState.kind === 'point') {
-        if (dragState.point.type === 'point_on_object') {
-          var host = state.geometry.find(function (x) { return x.id === dragState.point.target; });
-          if (host && host.computed) {
-            if (host.type === 'circle' || host.type === 'circle3') {
-              dragState.point.t = Math.atan2(w.y - host.computed.cy, w.x - host.computed.cx);
-            } else {
-              var hdx = host.computed.x2 - host.computed.x1, hdy = host.computed.y2 - host.computed.y1;
-              var hl2 = hdx * hdx + hdy * hdy;
-              var nt = hl2 > 1e-6 ? ((w.x - host.computed.x1) * hdx + (w.y - host.computed.y1) * hdy) / hl2 : 0.5;
-              if (host.type === 'segment') nt = Math.max(0, Math.min(1, nt));
-              dragState.point.t = nt;
-            }
-          }
-        } else {
-          var sn = vp.snapCoord(w.x, w.y, false);
-          dragState.point.x = sn.x;
-          dragState.point.y = sn.y;
-        }
-        dragState.moved = true;
-        G.recompute(state.geometry);
-        refreshGeomLatexFast();
-        vp.requestRender();
-        return;
-      }
-
-      if (dragState && dragState.kind === 'pan') {
-        var dx = pos.x - dragState.lastX;
-        var dy = pos.y - dragState.lastY;
-        var totalMove = dragState.downPos ? Math.hypot(pos.x - dragState.downPos.x, pos.y - dragState.downPos.y) : Math.hypot(dx, dy);
-        if (totalMove > (dragState.tapTol || 4)) dragState.moved = true;
-        if (dragState.moved) {
-          dragState.lastX = pos.x;
-          dragState.lastY = pos.y;
-          vp.panBy(dx, dy);
-        }
-        return;
-      }
-
-      // Hover feedback (desktop)
-      var hp = vp.hitTestPoint(pos.x, pos.y);
-      vp.data.hoverPointId = hp ? hp.id : null;
-      var hn = vp.hitTestNotable(pos.x, pos.y, 15);
-      vp.data.hoveredNotable = hn || null;
-      if (ui.tool === 'move') {
-        var hcHover = hn || hp || vp.hitTestCurve(pos.x, pos.y, 12);
-        stage.style.cursor = hcHover ? 'pointer' : 'grab';
-      }
-      if (ui.tool !== 'move' && ui.pendingIds.length) {
-        vp.data.previewWorld = vp.snapCoord(w.x, w.y, false);
-      } else {
-        vp.data.previewWorld = null;
-      }
-      var hg = (ui.tool === 'intersection' || ui.tool === 'measure' || ui.tool === 'parallel' || ui.tool === 'perpendicular')
-        ? vp.hitTestGeom(pos.x, pos.y, 14) : null;
-      vp.data.hoverGeomId = hg ? hg.id : null;
-      vp.requestRender();
-    });
-
-    var endPointer = function (ev) {
-      delete activePointers[ev.pointerId];
-      if (dragState) {
-        if (dragState.kind === 'point' && dragState.moved) {
-          renderGeometryList();
-          pushHistory();
-        } else if (dragState.kind === 'pan' && !dragState.moved && dragState.downPos) {
-          // Clique/toque simples no palco: prioriza ponto notável, depois curva!
-          var p = dragState.downPos;
-          var isTouchTap = dragState.pointerType === 'touch';
-          var hitNotTap = vp.hitTestNotable(p.x, p.y, isTouchTap ? 28 : 16);
-          if (hitNotTap) {
-            vp.data.selectedNotable = hitNotTap;
-            vp.requestRender();
-          } else {
-            var hitCurve = vp.hitTestCurve(p.x, p.y, isTouchTap ? 24 : 15);
-            ui.selectedCurveId = hitCurve ? hitCurve.id : null;
-            vp.data.selectedCurveId = ui.selectedCurveId;
-            vp.data.selectedNotable = null;
-            recomputeNotablePoints();
-            renderExpressions();
-            vp.requestRender();
-          }
-        } else if (dragState.kind === 'pan' && dragState.moved) {
-          recomputeNotablePoints();
-          vp.requestRender();
-        }
-      }
-      dragState = null;
-      stage.style.cursor = ui.tool === 'move' ? 'grab' : 'crosshair';
-    };
-
-    stage.addEventListener('pointerup', endPointer);
-    stage.addEventListener('pointercancel', endPointer);
-
-    stage.addEventListener('wheel', function (ev) {
-      if (state.mode === 'alg' || (ev.target && ev.target.closest('.lg-alg-view'))) return;
-      ev.preventDefault();
-      var pos = stagePos(ev);
-
-      // Pinça no trackpad (Mac/Windows) ou Ctrl/Cmd+roda => Zoom proporcional e suave!
-      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) {
-        var clampedDelta = Math.max(-60, Math.min(60, ev.deltaY));
-        var zFactor = ev.deltaMode === 0
-          ? Math.exp(-clampedDelta * 0.0095)
-          : (ev.deltaY < 0 ? 1.08 : 1 / 1.08);
-        var mode = ev.shiftKey ? 'x' : (ev.altKey ? 'y' : 'both');
-        if (mode !== 'both' && state.settings.lockAspect) {
-          state.settings.lockAspect = false;
-          vp.lockAspect = false;
-          syncSettingButtons();
-        }
-        vp.zoomAt(pos.x, pos.y, zFactor, mode);
-        return;
-      }
-
-      // Gesto de 2 dedos no trackpad (deltaX != 0 ou deltas contínuos pequenos) => Pan suave!
-      var looksLikeTrackpad = ev.deltaMode === 0 && (Math.abs(ev.deltaX) > 0 || Math.abs(ev.deltaY) < 40);
-      if (looksLikeTrackpad) {
-        vp.panBy(-ev.deltaX, -ev.deltaY);
-        return;
-      }
-
-      // Roda discreta de mouse tradicional => Zoom
-      var factor = ev.deltaY < 0 ? 1.08 : 1 / 1.08;
-      vp.zoomAt(pos.x, pos.y, factor, 'both');
-    }, { passive: false });
+    if (TOUCH && typeof TOUCH.mount === 'function') {
+      TOUCH.mount({
+        stage: stage,
+        P: P,
+        G: G,
+        getVp: function () { return vp; },
+        getUi: function () { return ui; },
+        getState: function () { return state; },
+        isSpaceDown: function () { return spaceDown; },
+        handleToolClick: handleToolClick,
+        refreshGeomLatexFast: refreshGeomLatexFast,
+        renderGeometryList: renderGeometryList,
+        renderExpressions: renderExpressions,
+        recomputeNotablePoints: recomputeNotablePoints,
+        pushHistory: pushHistory,
+        syncSettingButtons: syncSettingButtons
+      });
+    }
   }
 
   /* ---------------- Teclado Matemático, Calculadora & CAS (módulos externos) ---------------- */
@@ -1890,7 +1801,12 @@
         pushHistory: pushHistory,
         setMode: setMode,
         renderTex: renderTex,
-        toast: toast
+        toast: toast,
+        onKeypadToggle: function (show) {
+          if (show && window.innerWidth <= 780) {
+            setTimeout(function () { scrollExprCardToTop(); }, 30);
+          }
+        }
       });
     }
     if (CAS_UI && typeof CAS_UI.mount === 'function') {
@@ -2274,32 +2190,12 @@
     if (typeof ui.update3DSliceInfo === 'function') ui.update3DSliceInfo();
   }
 
-  /* ---------------- Compartilhar via Link / QR Code ---------------- */
+  /* ---------------- Compartilhar via Link Comprimido / QR Code ---------------- */
   function openShareModal() {
     var payload = JSON.stringify(JSON.parse(snapshot()));
-    var encoded = '';
-    try {
-      encoded = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    } catch (_) {}
-    var base = window.location.href.split('#')[0];
-    var url = base + '#aula=' + encoded;
-    document.getElementById('lg-share-url').value = url;
-    var qrBox = document.getElementById('lg-qr-box');
-    qrBox.innerHTML = '';
-    if (global.CFIS_QR && typeof global.CFIS_QR.renderCanvas === 'function' && url.length <= 260) {
-      var qCanvas = document.createElement('canvas');
-      try {
-        global.CFIS_QR.renderCanvas(qCanvas, url, 200);
-        qCanvas.style.borderRadius = '8px';
-        qCanvas.style.border = '1px solid #e2e8f0';
-        qrBox.appendChild(qCanvas);
-      } catch (_) {
-        qrBox.innerHTML = '<div class="lg-empty-hint">Cena longa para QR Code — copie o link abaixo ou salve em <strong>.json</strong>.</div>';
-      }
-    } else {
-      qrBox.innerHTML = '<div class="lg-empty-hint">Cena longa para QR Code — copie o link abaixo ou salve em <strong>.json</strong>.</div>';
+    if (IO && typeof IO.openShareModal === 'function') {
+      IO.openShareModal(payload);
     }
-    document.getElementById('lg-share-modal').classList.add('open');
   }
 
   function loadPreset(preset) {
@@ -2437,38 +2333,29 @@
   function saveJSON() {
     var payload = JSON.parse(snapshot());
     payload.app = 'CMAT-Lab-Grafico';
-    payload.version = 1;
+    payload.version = 2;
     payload.savedAt = new Date().toISOString();
     payload.view = { cx: vp.cx, cy: vp.cy, scaleX: vp.scaleX, scaleY: vp.scaleY };
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'aula-lab-grafico-cmat.json';
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+    if (IO && typeof IO.saveJSON === 'function') IO.saveJSON(payload, 'aula-lab-grafico-cmat.json');
     toast('Aula salva (.json)');
   }
 
   function loadJSONFile(file) {
-    var reader = new FileReader();
-    reader.onload = function () {
-      try {
-        var d = JSON.parse(reader.result);
-        applySnapshot(JSON.stringify(d));
-        if (d.view) {
-          vp.cx = d.view.cx;
-          vp.cy = d.view.cy;
-          vp.scaleX = d.view.scaleX;
-          vp.scaleY = d.view.scaleY;
-          vp.requestRender();
-        }
-        pushHistory();
-        toast('Aula carregada com sucesso');
-      } catch (_) {
-        toast('Arquivo .json inválido');
+    if (!IO || typeof IO.loadJSONFile !== 'function') return;
+    IO.loadJSONFile(file, function (d) {
+      applySnapshot(JSON.stringify(d));
+      if (d.view) {
+        vp.cx = d.view.cx;
+        vp.cy = d.view.cy;
+        vp.scaleX = d.view.scaleX;
+        vp.scaleY = d.view.scaleY;
+        vp.requestRender();
       }
-    };
-    reader.readAsText(file);
+      pushHistory();
+      toast('Aula carregada com sucesso');
+    }, function () {
+      toast('Arquivo .json inválido');
+    });
   }
 
   function askConfirm(title, desc, cb) {
@@ -2490,6 +2377,7 @@
         recomputeNotablePoints();
       }
     });
+    vp.angleMode = state.settings.angleMode || 'rad';
     if (L3D) vp3d = new L3D.Viewport(canvas3d);
 
     // Sincroniza Modo Projetor do CMAT
@@ -2918,6 +2806,7 @@
 
     document.getElementById('lg-btn-angle').addEventListener('click', function () {
       state.settings.angleMode = state.settings.angleMode === 'rad' ? 'deg' : 'rad';
+      vp.angleMode = state.settings.angleMode;
       syncSettingButtons();
       recompileExpressions();
       vp.requestRender();
@@ -2947,11 +2836,48 @@
       if (ev.target.files && ev.target.files[0]) loadJSONFile(ev.target.files[0]);
       ev.target.value = '';
     });
-    document.getElementById('lg-btn-png').addEventListener('click', function () {
-      if (state.mode === '3d' && vp3d) vp3d.exportPNG('lab-grafico-3d-cmat.png');
-      else vp.exportPNG('lab-grafico-cmat.png');
-      toast('PNG exportado!');
+    var doExportPng = function (scale) {
+      var sc = scale || 2;
+      if (IO && typeof IO.exportPNGHiRes === 'function') {
+        IO.exportPNGHiRes(vp, vp3d, state.mode, sc, state.mode === '3d' ? 'lab-grafico-3d-cmat.png' : 'lab-grafico-cmat.png');
+      } else if (state.mode === '3d' && vp3d) {
+        vp3d.exportPNG('lab-grafico-3d-cmat.png', sc);
+      } else {
+        vp.exportPNG('lab-grafico-cmat.png', sc);
+      }
+      toast(sc >= 3 ? 'PNG alta resolução (3×) exportado!' : 'PNG exportado!');
+    };
+    var exportMenu = document.getElementById('lg-export-menu');
+    document.getElementById('lg-btn-png').addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (!exportMenu) { doExportPng(2); return; }
+      exportMenu.hidden = !exportMenu.hidden;
     });
+    if (exportMenu) {
+      exportMenu.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-export]');
+        if (!btn) return;
+        ev.stopPropagation();
+        exportMenu.hidden = true;
+        var modeEx = btn.dataset.export;
+        if (modeEx === 'svg') {
+          if (state.mode === '3d') {
+            doExportPng(3);
+            toast('No 3D, exportado em PNG alta resolução (3×)!');
+          } else if (IO && typeof IO.exportSVG === 'function') {
+            vp.angleMode = state.settings.angleMode;
+            IO.exportSVG(vp, P, 'lab-grafico-cmat.svg');
+            toast('SVG vetorial exportado!');
+          }
+        } else if (modeEx === 'png3') {
+          doExportPng(3);
+        } else {
+          doExportPng(2);
+        }
+      });
+    }
+    var quickPngBtn = document.getElementById('lg-quick-png');
+    if (quickPngBtn) quickPngBtn.addEventListener('click', function () { doExportPng(2); });
     document.getElementById('lg-btn-share').addEventListener('click', openShareModal);
     document.getElementById('lg-share-close').addEventListener('click', function () {
       document.getElementById('lg-share-modal').classList.remove('open');
@@ -2999,6 +2925,8 @@
       if (ui.openGeomStyleId) { ui.openGeomStyleId = null; renderGeometryList(); changed = true; }
       var pg = document.getElementById('lg-grid-popover');
       if (pg && !pg.hidden) pg.hidden = true;
+      var exm = document.getElementById('lg-export-menu');
+      if (exm && !exm.hidden) exm.hidden = true;
       void changed;
     });
 
@@ -3012,20 +2940,28 @@
       if (vp3d) vp3d.resize();
     });
 
-    // Restaura cena via #aula=... (link/QR), ou ?preset=..., ou rascunho salvo
-    var hashAula = (window.location.hash || '').match(/#aula=([A-Za-z0-9\-_]+)/);
+    // Restaura cena via #aula=... (comprimido ou legado), ou ?preset=..., ou rascunho salvo
+    var hashAula = (window.location.hash || '').match(/#(?:aula|state)=([A-Za-z0-9\-_.]+)/);
     var urlPreset = new URLSearchParams(window.location.search || '').get('preset');
     var foundPreset = urlPreset ? PRESETS.find(function (p) { return p.id === urlPreset; }) : null;
 
     var restoredHash = false;
-    if (hashAula) {
-      try {
-        var b64 = hashAula[1].replace(/-/g, '+').replace(/_/g, '/');
-        var decoded = decodeURIComponent(escape(atob(b64)));
-        applySnapshot(decoded);
-        pushHistory();
+    if (hashAula && IO && typeof IO.decodeSharePayloadSync === 'function') {
+      var syncDecoded = IO.decodeSharePayloadSync(hashAula[1]);
+      if (syncDecoded) {
+        try {
+          applySnapshot(syncDecoded);
+          pushHistory();
+          restoredHash = true;
+        } catch (_) {}
+      } else if (hashAula[1].indexOf('z.') === 0 && typeof IO.decodeSharePayload === 'function') {
         restoredHash = true;
-      } catch (_) {}
+        IO.decodeSharePayload(hashAula[1]).then(function (dec) {
+          if (dec) {
+            try { applySnapshot(dec); pushHistory(); toast('Cena carregada pelo link comprimido!'); } catch (_) {}
+          }
+        });
+      }
     }
 
     if (restoredHash) {

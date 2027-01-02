@@ -1038,7 +1038,11 @@
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
         ctx.fillStyle = ax.color;
         ctx.font = 'italic 700 ' + (this.projectorMode ? 16 : 13.5) + 'px Georgia, serif';
-        ctx.fillText(ax.lbl, p2.x + 6, p2.y - 4);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        var lx = Math.max(12, Math.min(w - 18, p2.x + 6));
+        var ly = Math.max(42, Math.min(h - 18, p2.y - 4));
+        ctx.fillText(ax.lbl, lx, ly);
       }, this);
     }
 
@@ -1230,18 +1234,19 @@
     }
   };
 
-  Lab3DViewport.prototype.exportPNG = function (filename) {
+  Lab3DViewport.prototype.exportPNG = function (filename, scaleOverride) {
+    var scale = Math.max(1, Math.min(4, Number(scaleOverride) || this.dpr || 2));
     var out = document.createElement('canvas');
-    out.width = this.canvas.width;
-    out.height = this.canvas.height;
+    out.width = Math.round(this.width * scale);
+    out.height = Math.round(this.height * scale);
     var octx = out.getContext('2d');
-    octx.drawImage(this.canvas, 0, 0);
-    octx.scale(this.dpr, this.dpr);
+    octx.drawImage(this.canvas, 0, 0, out.width, out.height);
+    octx.scale(scale, scale);
     octx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     octx.fillStyle = 'rgba(71, 85, 105, 0.72)';
     octx.textAlign = 'right';
     octx.textBaseline = 'bottom';
-    octx.fillText('Lab Gráfico CMAT • Geometria 3D • Prof. Pedro Ivo Brasil', this.width - 12, this.height - 10);
+    octx.fillText('CMAT - Prof. Pedro Ivo Brasil', this.width - 12, this.height - 10);
     var a = document.createElement('a');
     a.download = filename || 'lab-grafico-3d-cmat.png';
     a.href = out.toDataURL('image/png');

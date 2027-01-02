@@ -15,7 +15,7 @@
     { lbl: '7', ins: '7', cls: 'num' }, { lbl: '8', ins: '8', cls: 'num' }, { lbl: '9', ins: '9', cls: 'num' },
     { lbl: '4', ins: '4', cls: 'num' }, { lbl: '5', ins: '5', cls: 'num' }, { lbl: '6', ins: '6', cls: 'num' },
     { lbl: '1', ins: '1', cls: 'num' }, { lbl: '2', ins: '2', cls: 'num' }, { lbl: '3', ins: '3', cls: 'num' },
-    { lbl: '0', ins: '0', cls: 'num' }, { lbl: '.', ins: '.', cls: 'num' }, { lbl: '=', ins: ' = ', cls: 'op' }
+    { lbl: '0', ins: '0', cls: 'num' }, { lbl: '.', ins: '.', cls: 'num' }, { lbl: '=', ins: ' = ', cls: 'op eq-key' }
   ];
   var DK_OPS = [
     { lbl: '÷', ins: '/', cls: 'op' }, { lbl: '×', ins: '*', cls: 'op' },
@@ -65,6 +65,8 @@
     }
   }
 
+  var _onKeypadToggle = null;
+
   function setKeypadVisible(show) {
     var kbd = document.getElementById('lg-desmos-kbd');
     var fab = document.getElementById('lg-kbd-fab');
@@ -80,12 +82,14 @@
     }
     fab.classList.toggle('ativo', show);
     fab.style.display = show ? 'none' : 'inline-flex';
+    if (typeof _onKeypadToggle === 'function') _onKeypadToggle(!!show);
   }
 
   function mount(api) {
     var P = api.P;
     var CAS = api.CAS;
     var exprListEl = api.exprListEl;
+    _onKeypadToggle = api.onKeypadToggle || null;
 
     var fill = function (containerId, list) {
       var el = document.getElementById(containerId);

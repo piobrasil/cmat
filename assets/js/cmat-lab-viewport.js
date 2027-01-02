@@ -743,6 +743,97 @@
   LabViewport.prototype._drawScatterTable = function (ctx, item, b) {
     var rows = item.rows || [];
     var color = item.color || '#7c3aed';
+    var stt = P.tableStats ? P.tableStats(rows) : null;
+
+    // 1) Histograma de frequências (valores de Y)
+    if (item.showHistogram && stt && stt.bins && stt.bins.length) {
+      ctx.save();
+      ctx.font = (this.projectorMode ? '700 12px' : '700 10.5px') + ' -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      for (var bi = 0; bi < stt.bins.length; bi++) {
+        var bn = stt.bins[bi];
+        var pBL = this.w2s(bn.x0, 0);
+        var pTR = this.w2s(bn.x1, bn.count);
+        var rx = Math.min(pBL.x, pTR.x), ry = Math.min(pBL.y, pTR.y);
+        var rw = Math.max(1, Math.abs(pTR.x - pBL.x)), rh = Math.abs(pTR.y - pBL.y);
+        ctx.globalAlpha = 0.32;
+        ctx.fillStyle = color;
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.globalAlpha = 0.92;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(rx, ry, rw, rh);
+        if (bn.count > 0 && rw >= 16) {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(String(bn.count), rx + rw * 0.5, ry - 3);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 2) Boxplot (Diagrama de Caixa dos valores de Y, exibido horizontalmente)
+    if (item.showBoxplot && stt) {
+      ctx.save();
+      var boxCy = Math.max(46, Math.min(this.height - 52, this.w2s(0, 0).y - 26));
+      var bh = this.projectorMode ? 30 : 24;
+      var xMinW = this.w2s(stt.whiskerLowY, 0).x;
+      var xQ1 = this.w2s(stt.q1Y, 0).x;
+      var xQ2 = this.w2s(stt.q2Y, 0).x;
+      var xQ3 = this.w2s(stt.q3Y, 0).x;
+      var xMaxW = this.w2s(stt.whiskerHighY, 0).x;
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = this.projectorMode ? 2.6 : 2;
+      // Bigodes
+      ctx.beginPath();
+      ctx.moveTo(xMinW, boxCy); ctx.lineTo(xQ1, boxCy);
+      ctx.moveTo(xQ3, boxCy); ctx.lineTo(xMaxW, boxCy);
+      ctx.moveTo(xMinW, boxCy - bh * 0.35); ctx.lineTo(xMinW, boxCy + bh * 0.35);
+      ctx.moveTo(xMaxW, boxCy - bh * 0.35); ctx.lineTo(xMaxW, boxCy + bh * 0.35);
+      ctx.stroke();
+      // Caixa Q1–Q3
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = color;
+      ctx.fillRect(xQ1, boxCy - bh * 0.5, Math.max(1, xQ3 - xQ1), bh);
+      ctx.globalAlpha = 1;
+      ctx.strokeRect(xQ1, boxCy - bh * 0.5, Math.max(1, xQ3 - xQ1), bh);
+      // Mediana Q2
+      ctx.beginPath();
+      ctx.lineWidth = this.projectorMode ? 3.2 : 2.6;
+      ctx.moveTo(xQ2, boxCy - bh * 0.5); ctx.lineTo(xQ2, boxCy + bh * 0.5);
+      ctx.stroke();
+      // Outliers
+      if (stt.outliersY && stt.outliersY.length) {
+        for (var oi = 0; oi < stt.outliersY.length; oi++) {
+          var ox = this.w2s(stt.outliersY[oi], 0).x;
+          ctx.beginPath();
+          ctx.arc(ox, boxCy, this.projectorMode ? 5 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#dc2626';
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+      // Rótulos compactos (sem sobreposição quando Q1 e Q3 estão próximos)
+      ctx.fillStyle = '#1e293b';
+      ctx.font = (this.projectorMode ? '700 11.5px' : '700 10px') + ' -apple-system, sans-serif';
+      var tightBox = Math.abs(xQ3 - xQ1) < 58;
+      ctx.textBaseline = 'bottom';
+      ctx.textAlign = tightBox ? 'right' : 'center';
+      ctx.fillText('Q1=' + P.fmtNum(stt.q1Y, 1), tightBox ? xQ1 - 4 : xQ1, boxCy - bh * 0.5 - 3);
+      ctx.textAlign = tightBox ? 'left' : 'center';
+      ctx.fillText('Q3=' + P.fmtNum(stt.q3Y, 1), tightBox ? xQ3 + 4 : xQ3, boxCy - bh * 0.5 - 3);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('Med=' + P.fmtNum(stt.q2Y, 1), xQ2, boxCy + bh * 0.5 + 4);
+      ctx.restore();
+    }
+
     var reg = null;
     if (item.regression === 'linear') reg = P.linearRegression(rows);
     else if (item.regression === 'quadratic') reg = P.quadraticRegression(rows);
@@ -767,21 +858,23 @@
       ctx.restore();
     }
 
-    ctx.save();
-    var r = this.projectorMode ? 6.5 : 5;
-    for (var j = 0; j < rows.length; j++) {
-      var pt = rows[j];
-      if (!isFinite(pt.x) || !isFinite(pt.y)) continue;
-      var s = this.w2s(pt.x, pt.y);
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
+    if (item.showPoints !== false) {
+      ctx.save();
+      var r = this.projectorMode ? 6.5 : 5;
+      for (var j = 0; j < rows.length; j++) {
+        var pt = rows[j];
+        if (!isFinite(pt.x) || !isFinite(pt.y)) continue;
+        var s = this.w2s(pt.x, pt.y);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+      }
+      ctx.restore();
     }
-    ctx.restore();
   };
 
   LabViewport.prototype._drawExplicitY = function (ctx, item, w, h, b, lw, dashArr, alpha) {
@@ -1725,12 +1818,12 @@
   };
 
   /* ---------------- Exportação PNG Composta (Canvas + SVG) ---------------- */
-  LabViewport.prototype.exportPNG = function (filename) {
+  LabViewport.prototype.exportPNG = function (filename, scaleOverride) {
     var self = this;
     var out = document.createElement('canvas');
-    var scale = 2;
-    out.width = this.width * scale;
-    out.height = this.height * scale;
+    var scale = Math.max(1, Math.min(4, Number(scaleOverride) || Math.max(2, this.dpr || 2)));
+    out.width = Math.round(this.width * scale);
+    out.height = Math.round(this.height * scale);
     var octx = out.getContext('2d');
     octx.scale(scale, scale);
 
@@ -1754,7 +1847,7 @@
       octx.fillStyle = 'rgba(71, 85, 105, 0.72)';
       octx.textAlign = 'right';
       octx.textBaseline = 'bottom';
-      octx.fillText('Lab Gráfico CMAT • Prof. Pedro Ivo Brasil', self.width - 12, self.height - 10);
+      octx.fillText('CMAT - Prof. Pedro Ivo Brasil', self.width - 12, self.height - 10);
 
       var a = document.createElement('a');
       a.download = filename || 'lab-grafico-cmat.png';
@@ -1763,6 +1856,11 @@
     };
     img.onerror = function () {
       URL.revokeObjectURL(url);
+      octx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      octx.fillStyle = 'rgba(71, 85, 105, 0.72)';
+      octx.textAlign = 'right';
+      octx.textBaseline = 'bottom';
+      octx.fillText('CMAT - Prof. Pedro Ivo Brasil', self.width - 12, self.height - 10);
       var a = document.createElement('a');
       a.download = filename || 'lab-grafico-cmat.png';
       a.href = out.toDataURL('image/png');

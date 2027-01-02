@@ -11,11 +11,19 @@
     sysn: 'Sistema linear 3×3+',
     expand: 'Expansão / Simplificação',
     factor: 'Fatoração',
+    ineq: 'Inequação (varal de sinais)',
+    explog: 'Exponencial / Logaritmo',
+    matrix: 'Matriz & Determinante',
+    algfrac: 'Fração Algébrica',
     deriv: 'Derivada simbólica'
   };
 
   var TEMPLATE_SYS2 = '2x + y = 7\nx - y = 2';
   var TEMPLATE_SYS3 = 'x + y + z = 6\n2x - y + z = 3\nx + 2y - z = 2';
+  var TEMPLATE_INEQ = 'x^2 - 5x + 6 <= 0';
+  var TEMPLATE_EXPLOG = 'log_2(x - 1) = 3';
+  var TEMPLATE_MATRIX = '1 2 3\n0 1 4\n5 6 0';
+  var TEMPLATE_ALGFRAC = '(x^2 - 9)/(x - 3)';
 
   function copyTextSafe(txt, toast) {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -334,12 +342,21 @@
       if (!CAS) return;
       if (api.getState().mode !== 'alg') api.setMode('alg');
 
-      // Se clicar em Sistema 2x2 / 3x3+ com campo vazio, expande e preenche modelo editável!
-      if (!raw && (op === 'sys2' || op === 'sysn')) {
-        casInp.value = op === 'sys2' ? TEMPLATE_SYS2 : TEMPLATE_SYS3;
-        autoResizeInp(op === 'sys2' ? 2 : 3);
+      // Se clicar em Sistema 2x2 / 3x3+ / novos recursos com campo vazio, expande e preenche modelo editável!
+      if (!raw && (op === 'sys2' || op === 'sysn' || op === 'ineq' || op === 'explog' || op === 'matrix' || op === 'algfrac')) {
+        var tplMap = {
+          sys2: { txt: TEMPLATE_SYS2, rows: 2 },
+          sysn: { txt: TEMPLATE_SYS3, rows: 3 },
+          ineq: { txt: TEMPLATE_INEQ, rows: 1 },
+          explog: { txt: TEMPLATE_EXPLOG, rows: 1 },
+          matrix: { txt: TEMPLATE_MATRIX, rows: 3 },
+          algfrac: { txt: TEMPLATE_ALGFRAC, rows: 1 }
+        };
+        var tpl = tplMap[op];
+        casInp.value = tpl.txt;
+        autoResizeInp(tpl.rows);
         casInp.focus();
-        api.toast('Modelo inserido (1 equação por linha) — edite e clique novamente!');
+        api.toast('Modelo inserido — edite e clique novamente!');
         return;
       }
       if (!raw) return;
@@ -362,6 +379,10 @@
       else if (effOp === 'solve') res = CAS.solveEquation(raw);
       else if (effOp === 'sys2') res = CAS.solveSystem2x2(raw, 'auto');
       else if (effOp === 'sysn') res = CAS.solveSystemN(raw);
+      else if (effOp === 'ineq') res = CAS.solveInequality(raw);
+      else if (effOp === 'explog') res = CAS.solveExpLog(raw);
+      else if (effOp === 'matrix') res = CAS.solveMatrix(raw);
+      else if (effOp === 'algfrac') res = CAS.simplifyAlgFraction(raw);
       else if (effOp === 'deriv') res = CAS.symbolicDerivative(raw);
       if (!res) return;
 

@@ -1463,18 +1463,82 @@
       var m = Math.floor(arr.length / 2);
       return arr.length % 2 === 1 ? arr[m] : 0.5 * (arr[m - 1] + arr[m]);
     };
-    var stddev = function (arr, mu) {
-      if (arr.length < 2) return 0;
-      var ss = arr.reduce(function (s, v) { return s + (v - mu) * (v - mu); }, 0);
-      return Math.sqrt(ss / (arr.length - 1));
+    var quartiles = function (arr) {
+      var q2 = median(arr);
+      if (arr.length < 2) return { q1: q2, q2: q2, q3: q2, iqr: 0 };
+      var mid = Math.floor(arr.length / 2);
+      var low = arr.slice(0, mid);
+      var high = arr.length % 2 === 0 ? arr.slice(mid) : arr.slice(mid + 1);
+      var q1 = low.length ? median(low) : q2;
+      var q3 = high.length ? median(high) : q2;
+      return { q1: q1, q2: q2, q3: q3, iqr: q3 - q1 };
     };
+    var varPop = function (arr, mu) {
+      if (!arr.length) return 0;
+      return arr.reduce(function (s, v) { return s + (v - mu) * (v - mu); }, 0) / arr.length;
+    };
+    var varSam = function (arr, mu) {
+      if (arr.length < 2) return 0;
+      return arr.reduce(function (s, v) { return s + (v - mu) * (v - mu); }, 0) / (arr.length - 1);
+    };
+    var modes = function (arr) {
+      var freq = {};
+      var maxF = 0;
+      var order = [];
+      for (var i = 0; i < arr.length; i++) {
+        var key = String(Number(arr[i].toFixed(6)));
+        if (!freq[key]) { freq[key] = { val: arr[i], cnt: 0 }; order.push(key); }
+        freq[key].cnt++;
+        if (freq[key].cnt > maxF) maxF = freq[key].cnt;
+      }
+      if (maxF <= 1) return [];
+      return order.filter(function (k) { return freq[k].cnt === maxF; }).map(function (k) { return freq[k].val; });
+    };
+    var buildBins = function (arr) {
+      if (!arr.length) return [];
+      var lo = arr[0], hi = arr[arr.length - 1];
+      if (Math.abs(hi - lo) < 1e-9) {
+        return [{ x0: lo - 0.5, x1: lo + 0.5, count: arr.length }];
+      }
+      var k = Math.max(2, Math.min(10, Math.ceil(1 + 3.322 * Math.log10(arr.length))));
+      var bw = (hi - lo) / k;
+      var bins = [];
+      for (var bi = 0; bi < k; bi++) {
+        bins.push({ x0: lo + bi * bw, x1: lo + (bi + 1) * bw, count: 0 });
+      }
+      for (var j = 0; j < arr.length; j++) {
+        var idx = Math.min(k - 1, Math.floor((arr[j] - lo) / bw));
+        bins[idx].count++;
+      }
+      return bins;
+    };
+
     var mx = mean(xs), my = mean(ys);
+    var vpx = varPop(xs, mx), vsx = varSam(xs, mx);
+    var vpy = varPop(ys, my), vsy = varSam(ys, my);
+    var qx = quartiles(xs), qy = quartiles(ys);
+    var lowFenceY = qy.q1 - 1.5 * qy.iqr;
+    var highFenceY = qy.q3 + 1.5 * qy.iqr;
+    var outliersY = ys.filter(function (v) { return v < lowFenceY - 1e-9 || v > highFenceY + 1e-9; });
+    var inliersY = ys.filter(function (v) { return v >= lowFenceY - 1e-9 && v <= highFenceY + 1e-9; });
     return {
       n: n,
       meanX: mx, meanY: my,
-      medX: median(xs), medY: median(ys),
-      sdX: stddev(xs, mx), sdY: stddev(ys, my),
-      minY: ys[0], maxY: ys[n - 1]
+      medX: qx.q2, medY: qy.q2,
+      modeY: modes(ys),
+      varPopX: vpx, varSamX: vsx,
+      varPopY: vpy, varSamY: vsy,
+      sdPopY: Math.sqrt(vpy), sdSamY: Math.sqrt(vsy),
+      sdX: Math.sqrt(vsx), sdY: Math.sqrt(vsy),
+      minX: xs[0], maxX: xs[n - 1], rangeX: xs[n - 1] - xs[0],
+      minY: ys[0], maxY: ys[n - 1], rangeY: ys[n - 1] - ys[0],
+      q1X: qx.q1, q2X: qx.q2, q3X: qx.q3,
+      q1Y: qy.q1, q2Y: qy.q2, q3Y: qy.q3, iqrY: qy.iqr,
+      lowFenceY: lowFenceY, highFenceY: highFenceY,
+      whiskerLowY: inliersY.length ? inliersY[0] : ys[0],
+      whiskerHighY: inliersY.length ? inliersY[inliersY.length - 1] : ys[n - 1],
+      outliersY: outliersY,
+      bins: buildBins(ys)
     };
   }
 

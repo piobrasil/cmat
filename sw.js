@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v97';
+var CACHE_NOME = 'cmat-pwa-v98';
 var PRECACHE = [
   './',
   './index.html',
@@ -55,6 +55,8 @@ var PRECACHE = [
   './assets/js/cmat-lab-calc.js',
   './assets/js/cmat-lab-cas-ui.js',
   './assets/js/cmat-lab-polybuilder.js',
+  './assets/js/cmat-lab-io.js',
+  './assets/js/cmat-lab-touch.js',
   './assets/js/cmat-lab-app.js',
   './assets/js/cmat-mesa-geom.js',
   './assets/js/cmat-mesa-instrumentos.js',

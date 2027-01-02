@@ -987,6 +987,65 @@
       ],
       params: {},
       geometry: []
+    },
+    {
+      id: 'em-alg-inequacao-2grau',
+      etapa: 'em',
+      categoria: 'alg',
+      grupo: '1ª Série • Inequações (CAS)',
+      titulo: 'Inequação 2º grau + varal de sinais',
+      desc: 'Resolve x² − 5x + 6 ≤ 0 com estudo de sinal da parábola e notação de intervalo.',
+      casOp: 'ineq',
+      casInput: 'x^2 - 5x + 6 <= 0',
+      settings: { piAxis: false, lockAspect: true, angleMode: 'rad', scaleX: 52, scaleY: 48 },
+      expressions: [
+        { type: 'expr', raw: 'y = x^2 - 5x + 6', color: '#2563eb' },
+        { type: 'note', text: 'Solução onde a parábola fica abaixo ou sobre o eixo x: [2; 3].' }
+      ],
+      params: {},
+      geometry: []
+    },
+    {
+      id: 'em-alg-log-ce',
+      etapa: 'em',
+      categoria: 'alg',
+      grupo: '1ª Série • Logaritmos (CAS)',
+      titulo: 'Equação logarítmica com CE',
+      desc: 'Resolve log₂(x − 1) = 3 verificando a Condição de Existência (x − 1 > 0).',
+      casOp: 'explog',
+      casInput: 'log_2(x - 1) = 3',
+      settings: { piAxis: false, lockAspect: true, angleMode: 'rad', scaleX: 48, scaleY: 48 },
+      expressions: [],
+      params: {},
+      geometry: []
+    },
+    {
+      id: 'em-alg-matriz-sarrus',
+      etapa: 'em',
+      categoria: 'alg',
+      grupo: '2ª Série • Matrizes (CAS)',
+      titulo: 'Determinante 3×3 (Regra de Sarrus)',
+      desc: 'Calcula det(A) por Sarrus, traço, transposta e inversa exata A⁻¹.',
+      casOp: 'matrix',
+      casInput: '1 2 3\n0 1 4\n5 6 0',
+      settings: { piAxis: false, lockAspect: true, angleMode: 'rad', scaleX: 48, scaleY: 48 },
+      expressions: [],
+      params: {},
+      geometry: []
+    },
+    {
+      id: 'em-alg-fracao-algebrica',
+      etapa: 'em',
+      categoria: 'alg',
+      grupo: '8º/9º Ano • Frações Algébricas (CAS)',
+      titulo: 'Simplificação de fração algébrica',
+      desc: 'Fatora (x² − 9)/(x − 3), cancela o fator comum e destaca a restrição x ≠ 3.',
+      casOp: 'algfrac',
+      casInput: '(x^2 - 9)/(x - 3)',
+      settings: { piAxis: false, lockAspect: true, angleMode: 'rad', scaleX: 48, scaleY: 48 },
+      expressions: [],
+      params: {},
+      geometry: []
     }
   ];
 })(window);
