@@ -1524,25 +1524,26 @@ body.modo-projetor .mesa-status {
 }
 
 .mesa-pop-tool {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.4rem;
   width: 100%;
-  height: 36px;
-  padding: 0 0.7rem;
-  border-radius: 9px;
+  height: 30px;
+  padding: 0 0.55rem;
+  border-radius: 8px;
   border: 1px solid var(--border);
-  background: #f8fafc;
-  color: var(--text-main);
+  background: transparent;
+  color: var(--text-sec);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .mesa-pop-tool svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
@@ -1550,6 +1551,14 @@ body.modo-projetor .mesa-status {
   background: var(--blue-soft);
   border-color: var(--blue-border);
   color: var(--blue-hover);
+}
+
+/* Em tablets (>= 721px), o Lápis já está na barra principal */
+@media (min-width: 721px) {
+  .mesa-pop-pencil-sep,
+  #mesa-pop-pencil {
+    display: none;
+  }
 }
 
 .mesa-pop-sep {
@@ -1609,54 +1618,9 @@ body.mesa-body .cmat-treino-banner {
   bottom: 84px;
 }
 
-@media (max-width: 720px) {
-  body.mesa-body .cmat-treino-banner {
-    bottom: 78px;
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-topbar-row::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 24px;
-    pointer-events: none;
-    background: linear-gradient(to left, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-toolbar {
-    justify-content: flex-start;
-    padding: 0.3rem 0.9rem 0.3rem 0.4rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-toolbar::-webkit-scrollbar {
-    display: none;
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-toolbar-inner {
-    margin: 0;
-    gap: 0.14rem;
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-grupo {
-    gap: 0.12rem;
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-sep {
-    margin: 0 0.08rem;
-  }
-  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-btn {
-    height: 34px;
-    min-width: 32px;
-    padding: 0 0.24rem;
-  }
-  /* Desfazer/Refazer já ficam acessíveis no dock inferior no celular */
-  .mesa-shell:not(.layout-lateral) #mesa-undo-top,
-  .mesa-shell:not(.layout-lateral) #mesa-redo-top {
-    display: none;
-  }
-  /* No celular, suprime Mover (coberto pelos gestos), Semirreta, Reta e Lápis (no popover) */
-  .mesa-toolbar [data-tool="select"],
-  .mesa-toolbar [data-tool="ray"],
-  .mesa-toolbar [data-tool="line"],
-  .mesa-toolbar [data-tool="pencil"],
+/* Tablets em retrato e janelas estreitas (<= 900px): ativa o popover compacto de estilo,
+   mantendo Mover, Semirreta, Reta e Lápis diretos na barra principal */
+@media (max-width: 900px) {
   .mesa-toolbar #mesa-grupo-estilo {
     display: none !important;
   }
@@ -1667,6 +1631,74 @@ body.mesa-body .cmat-treino-banner {
     width: 38px;
     min-width: 38px;
     height: 36px;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .mesa-shell:not(.layout-lateral) .mesa-estilo-pop {
+    top: 0.55rem;
+    right: 0.65rem;
+  }
+  /* Desfazer/Refazer já ficam no dock inferior, liberando espaço para caber tudo sem scroll em 768px */
+  .mesa-shell:not(.layout-lateral) #mesa-undo-top,
+  .mesa-shell:not(.layout-lateral) #mesa-redo-top {
+    display: none;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar {
+    padding: 0.3rem 0.35rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar-inner {
+    gap: 0.12rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-btn {
+    min-width: 32px;
+    padding: 0 0.28rem;
+  }
+}
+
+@media (max-width: 720px) {
+  body.mesa-body .cmat-treino-banner {
+    bottom: 78px;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar {
+    justify-content: flex-start;
+    padding: 0.28rem 0.45rem 0.28rem 0.35rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar-inner {
+    margin: 0 auto;
+    gap: 0.08rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-grupo {
+    gap: 0.06rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-sep {
+    margin: 0 0.08rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-btn {
+    height: 33px;
+    min-width: 29px;
+    padding: 0 0.14rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-estilo-dot {
+    top: 3px;
+    right: 2px;
+  }
+  /* Desfazer/Refazer já ficam acessíveis no dock inferior no celular */
+  .mesa-shell:not(.layout-lateral) #mesa-undo-top,
+  .mesa-shell:not(.layout-lateral) #mesa-redo-top {
+    display: none;
+  }
+  /* No celular, suprime Mover (coberto pelos gestos), Semirreta, Reta e Lápis (no popover) */
+  .mesa-toolbar [data-tool="select"],
+  .mesa-toolbar [data-tool="ray"],
+  .mesa-toolbar [data-tool="line"],
+  .mesa-toolbar [data-tool="pencil"] {
+    display: none !important;
   }
   .mesa-acoes-topo.flutuante {
     top: 0.45rem;

@@ -247,13 +247,8 @@
       <!-- Barra contextual do instrumento ativo -->
       <div id="mesa-ctx-bar" class="mesa-dock mesa-dock-centro" hidden></div>
 
-      <!-- Popover compacto de estilo e lápis (celular) -->
-      <div id="mesa-estilo-pop" class="mesa-estilo-pop" role="dialog" aria-label="Lápis, cores, traço e camada" hidden>
-        <button type="button" id="mesa-pop-pencil" class="mesa-pop-tool">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-          <span>Lápis livre</span>
-        </button>
-        <div class="mesa-pop-sep"></div>
+      <!-- Popover compacto de estilo e lápis (celular e tablet retrato) -->
+      <div id="mesa-estilo-pop" class="mesa-estilo-pop" role="dialog" aria-label="Cores, traço, camada e lápis" hidden>
         <div class="mesa-pop-row">
           <span class="mesa-pop-lbl">Cor</span>
           <div class="mesa-pop-cores">
@@ -280,6 +275,11 @@
             <button type="button" id="mesa-pop-olho" class="mesa-camada-pill mesa-pop-olho" aria-label="Visibilidade dos traços auxiliares">Visíveis</button>
           </div>
         </div>
+        <div class="mesa-pop-sep mesa-pop-pencil-sep"></div>
+        <button type="button" id="mesa-pop-pencil" class="mesa-pop-tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+          <span>Lápis</span>
+        </button>
       </div>
 
       <!-- Painel retrátil de Construções Guiadas & Desafios (Etapa 4) -->

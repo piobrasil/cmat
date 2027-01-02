@@ -1431,7 +1431,14 @@
       }
     }
 
-    // Sincroniza o botão compacto e o popover de estilo/lápis (celular)
+    // Sincroniza a cor ativa nos ícones das ferramentas de traço (feedback sutil da tinta)
+    var inkTools = ['point', 'segment', 'ray', 'line', 'pencil', 'text'];
+    for (var ti = 0; ti < inkTools.length; ti++) {
+      var btnInk = document.querySelector('[data-tool="' + inkTools[ti] + '"] svg');
+      if (btnInk) btnInk.style.color = state.color;
+    }
+
+    // Sincroniza o botão compacto e o popover de estilo/lápis (celular e tablet retrato)
     var estiloDot = document.getElementById('mesa-estilo-dot');
     if (estiloDot) estiloDot.style.background = state.color;
     var btnEstilo = document.getElementById('mesa-btn-estilo');
@@ -1441,6 +1448,8 @@
     var popPencil = document.getElementById('mesa-pop-pencil');
     if (popPencil) {
       popPencil.classList.toggle('ativo', state.tool === 'pencil' && !state.toolMuted);
+      var popPencilSvg = popPencil.querySelector('svg');
+      if (popPencilSvg) popPencilSvg.style.color = state.color;
     }
     var popTraco = document.getElementById('mesa-pop-traco');
     if (popTraco) popTraco.value = state.strokePreset;
