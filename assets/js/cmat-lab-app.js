@@ -673,6 +673,9 @@
           inp.placeholder = 'Ex.: y = a*x^2 + b*x + c, x^2+y^2<=9, P=(2,3)';
           inp.setAttribute('autocomplete', 'off');
           inp.setAttribute('spellcheck', 'false');
+          if (document.body.classList.contains('lg-kbd-open')) {
+            inp.setAttribute('inputmode', 'none');
+          }
 
           var prev = document.createElement('div');
           prev.className = 'lg-katex-preview';
@@ -1303,7 +1306,15 @@
     vp.requestRender();
     setTimeout(function () {
       var inp = exprListEl.querySelector('input[data-expr-id="' + item.id + '"]');
-      if (inp) inp.focus();
+      if (inp) {
+        if (document.body.classList.contains('lg-kbd-open')) {
+          inp.setAttribute('inputmode', 'none');
+          // Em telas pequenas, evita disparar o teclado nativo do sistema quando o teclado matemático está aberto!
+          if (window.innerWidth > 780) inp.focus();
+        } else {
+          inp.focus();
+        }
+      }
     }, 0);
   }
 

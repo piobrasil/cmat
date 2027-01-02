@@ -57,11 +57,27 @@
     { lbl: '0', ins: '0' }, { lbl: '.', ins: '.' }, { lbl: '=', action: 'eq', cls: 'eq' }, { lbl: '+', ins: '+', cls: 'op' }
   ];
 
+  function syncInputModes(kbdOpen) {
+    var mode = kbdOpen ? 'none' : 'text';
+    var inputs = document.querySelectorAll('.lg-expr-input, #lg-sc-inp');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].setAttribute('inputmode', mode);
+    }
+  }
+
   function setKeypadVisible(show) {
     var kbd = document.getElementById('lg-desmos-kbd');
     var fab = document.getElementById('lg-kbd-fab');
     if (!kbd || !fab) return;
     kbd.hidden = !show;
+    document.body.classList.toggle('lg-kbd-open', !!show);
+    syncInputModes(!!show);
+    if (show && window.innerWidth <= 780 && document.activeElement) {
+      var tag = document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') {
+        document.activeElement.blur();
+      }
+    }
     fab.classList.toggle('ativo', show);
     fab.style.display = show ? 'none' : 'inline-flex';
   }
@@ -99,38 +115,43 @@
             if (k.ins) {
               api.addExpression(k.ins);
               setTimeout(function () {
-                var ni = exprListEl.querySelector('input[data-expr-id="' + api.getUi().activeInputId + '"]');
-                if (ni && k.move) {
-                  var np = Math.max(0, ni.value.length + k.move);
-                  ni.setSelectionRange(np, np);
+                var u2 = api.getUi();
+                var ni = exprListEl.querySelector('input[data-expr-id="' + u2.activeInputId + '"]');
+                if (ni) {
+                  if (document.body.classList.contains('lg-kbd-open')) {
+                    ni.setAttribute('inputmode', 'none');
+                  }
+                  var np = Math.max(0, ni.value.length + (k.move || 0));
+                  u2._kbdCaret = { id: u2.activeInputId, pos: np };
+                  try { ni.setSelectionRange(np, np); } catch (_) {}
                 }
               }, 10);
             }
             return;
           }
 
-          var s = inp.selectionStart || 0;
-          var e = inp.selectionEnd || 0;
+          var isFocused = document.activeElement === inp;
+          var s = isFocused
+            ? (inp.selectionStart || 0)
+            : ((ui._kbdCaret && ui._kbdCaret.id === ui.activeInputId) ? ui._kbdCaret.pos : inp.value.length);
+          var e = isFocused ? (inp.selectionEnd || 0) : s;
+          var nextPos = s;
           if (k.action === 'left') {
-            var lp = Math.max(0, s - 1);
-            inp.setSelectionRange(lp, lp);
-            return;
-          }
-          if (k.action === 'right') {
-            var rp = Math.min(inp.value.length, e + 1);
-            inp.setSelectionRange(rp, rp);
-            return;
-          }
-          if (k.action === 'bksp') {
+            nextPos = Math.max(0, s - 1);
+          } else if (k.action === 'right') {
+            nextPos = Math.min(inp.value.length, e + 1);
+          } else if (k.action === 'bksp') {
             if (s === e && s > 0) inp.value = inp.value.slice(0, s - 1) + inp.value.slice(e);
             else inp.value = inp.value.slice(0, s) + inp.value.slice(e);
-            var np2 = s === e ? Math.max(0, s - 1) : s;
-            inp.setSelectionRange(np2, np2);
+            nextPos = s === e ? Math.max(0, s - 1) : s;
           } else {
             inp.value = inp.value.slice(0, s) + k.ins + inp.value.slice(e);
-            var pos = s + k.ins.length + (k.move || 0);
-            inp.setSelectionRange(pos, pos);
+            nextPos = s + k.ins.length + (k.move || 0);
           }
+          nextPos = Math.max(0, Math.min(inp.value.length, nextPos));
+          ui._kbdCaret = { id: ui.activeInputId, pos: nextPos };
+          try { inp.setSelectionRange(nextPos, nextPos); } catch (_) {}
+          if (k.action === 'left' || k.action === 'right') return;
           inp.dispatchEvent(new Event('input', { bubbles: true }));
         });
         el.appendChild(b);
@@ -150,7 +171,11 @@
         document.getElementById('lg-dk-funcs').classList.toggle('ativo', target === 'funcs');
         document.getElementById('lg-dk-calc').classList.toggle('ativo', target === 'calc');
         if (target === 'calc') {
-          setTimeout(function () { document.getElementById('lg-sc-inp').focus(); }, 0);
+          var sci = document.getElementById('lg-sc-inp');
+          if (sci) {
+            sci.setAttribute('inputmode', 'none');
+            if (window.innerWidth > 780) setTimeout(function () { sci.focus(); }, 0);
+          }
         }
       });
     });

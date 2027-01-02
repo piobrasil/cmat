@@ -1848,6 +1848,17 @@ body.lg-body {
   color: #ffffff;
 }
 
+body.lg-body.lg-kbd-open .cmat-treino-banner,
+body.lg-body:has(#lg-desmos-kbd:not([hidden])) .cmat-treino-banner {
+  display: none !important;
+}
+
+@media (max-width: 780px) {
+  body.lg-body .cmat-treino-banner {
+    bottom: 62px;
+  }
+}
+
 .lg-desmos-kbd {
   position: absolute;
   left: 50%;
