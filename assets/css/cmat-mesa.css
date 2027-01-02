@@ -80,33 +80,49 @@ body.mesa-body {
 .mesa-shell.layout-lateral {
   flex-direction: row;
   flex-wrap: nowrap;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .mesa-shell.layout-lateral .mesa-topbar-row {
   flex-direction: column;
   width: 54px;
   height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
   border-bottom: none;
   border-right: 1px solid var(--border-strong);
   box-shadow: 2px 0 8px rgba(15, 23, 42, 0.04);
 }
 
 .mesa-shell.layout-lateral .mesa-toolbar {
-  flex-direction: column;
+  display: block;
   width: 54px;
-  height: 100%;
+  height: auto;
+  flex: 1 1 0%;
+  min-height: 0;
   padding: 0.45rem 0.25rem;
   border-bottom: none;
   border-right: none;
   overflow-x: hidden;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar button {
+  touch-action: pan-y;
 }
 
 .mesa-shell.layout-lateral .mesa-toolbar-inner {
   flex-direction: column;
+  align-items: center;
   gap: 0.28rem;
   margin: 0;
   width: 100%;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
 }
 
 .mesa-shell.layout-lateral .mesa-grupo {
@@ -114,6 +130,7 @@ body.mesa-body {
   gap: 0.2rem;
   width: 100%;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .mesa-shell.layout-lateral .mesa-toolbar .mesa-sep {
@@ -127,12 +144,20 @@ body.mesa-body {
   min-width: 38px;
   height: 36px;
   padding: 0;
+  flex-shrink: 0;
 }
 
 .mesa-shell.layout-lateral .mesa-toolbar .mesa-btn-lbl,
 .mesa-shell.layout-lateral .mesa-toolbar .mesa-traco-select,
-.mesa-shell.layout-lateral .mesa-toolbar .mesa-camada-pill {
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-camada-pill:not(.mesa-btn-olho) {
   display: none;
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-btn-olho {
+  width: 34px;
+  height: 32px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
 }
 
 .mesa-shell.layout-lateral .mesa-palco {
@@ -1452,18 +1477,104 @@ body.modo-projetor .mesa-status {
   }
 }
 
+/* Evita que o banner não bloqueante do Modo Treino cubra a barra inferior da Mesa */
+body.mesa-body .cmat-treino-banner {
+  bottom: 84px;
+}
+
 @media (max-width: 720px) {
-  .mesa-toolbar {
+  body.mesa-body .cmat-treino-banner {
+    bottom: 78px;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-topbar-row::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    pointer-events: none;
+    background: linear-gradient(to left, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar {
     justify-content: flex-start;
-    padding: 0.34rem 0.45rem;
-    gap: 0.25rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.4rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar-inner {
+    margin: 0;
+    gap: 0.14rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-grupo {
+    gap: 0.12rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-sep {
+    margin: 0 0.08rem;
+  }
+  .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-btn {
+    height: 34px;
+    min-width: 32px;
+    padding: 0 0.24rem;
+  }
+  /* Desfazer/Refazer já ficam acessíveis no dock inferior no celular */
+  .mesa-shell:not(.layout-lateral) #mesa-undo-top,
+  .mesa-shell:not(.layout-lateral) #mesa-redo-top {
+    display: none;
+  }
+  .mesa-acoes-topo.flutuante {
+    top: 0.45rem;
+    right: 0.45rem;
+    padding: 0.24rem 0.32rem;
+    gap: 0.2rem;
+  }
+  .mesa-acoes-topo.flutuante .mesa-btn {
+    height: 32px;
+    min-width: 32px;
+  }
+  .mesa-acoes-topo.flutuante .mesa-btn-desafios {
+    padding: 0 0.48rem;
+    font-size: 0.74rem;
   }
   .mesa-dock-esq {
-    left: 0.45rem;
-    bottom: 0.45rem;
-    right: 0.45rem;
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    padding: 0.26rem 0.34rem;
+    gap: 0.14rem;
     justify-content: center;
+    max-width: none;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mesa-dock-esq::-webkit-scrollbar {
+    display: none;
+  }
+  .mesa-dock-esq .mesa-btn {
+    height: 32px;
+    min-width: 28px;
+    padding: 0 0.22rem;
+  }
+  .mesa-dock-esq .mesa-sep {
+    margin: 0 0.06rem;
+  }
+  .mesa-dock-esq .mesa-zoom-lbl {
+    font-size: 0.7rem;
+    min-width: 34px;
+    padding: 0;
+    text-align: center;
+  }
+  .mesa-dock-esq .mesa-papel-select {
+    max-width: 102px;
+    height: 30px;
+    line-height: 28px;
+    font-size: 0.72rem;
+    padding: 0 0.35rem;
+    box-sizing: border-box;
+    vertical-align: middle;
   }
   .mesa-dock-dir-topo {
     right: 0.45rem;
@@ -1478,7 +1589,18 @@ body.modo-projetor .mesa-status {
   .mesa-status-dica {
     display: none;
   }
+  #mesa-status-count {
+    display: none;
+  }
   .mesa-status {
     justify-content: center;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.61rem;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .mesa-status > span {
+    gap: 0.35rem !important;
+    min-width: 0;
   }
 }

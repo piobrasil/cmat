@@ -52,8 +52,11 @@
   var histIdx = -1;
   var snapCache = [];
   var hoverSnap = null;
+  var mqMobile = global.matchMedia ? global.matchMedia('(max-width: 720px)') : null;
   var activeStroke = null; // desenho em andamento
   var panState = null;
+  var touchPinch = null;
+  var suppressTouchDraw = false;
   var spaceDown = false;
   var dpr = Math.max(1, Math.min(2.5, global.devicePixelRatio || 1));
   var cssW = 800;
@@ -852,6 +855,8 @@
   }
 
   canvas.addEventListener('pointerdown', function (e) {
+    if (touchPinch || suppressTouchDraw) return;
+    if (e.pointerType === 'touch' && !e.isPrimary) return;
     var pt = clientToCanvas(e);
 
     // Pan com botão do meio, botão direito ou tecla Espaço
@@ -1112,15 +1117,88 @@
     }
   }, { passive: false });
 
-  // Suporte nativo a pinça no Safari (macOS/iOS)
+  // Suporte multi-toque no celular/tablet: gesto de pinça (zoom até 500%) + pan com 2 dedos
+  function ehToqueDeUI(target) {
+    return target && target.closest && target.closest('.mesa-dock, .mesa-acoes-topo, .mesa-ctx-bar, .mesa-desafios-painel, .mesa-modal-fundo, .mesa-ajuda-fundo');
+  }
+
+  function iniciarPinchToque(t0, t1) {
+    var r = palco.getBoundingClientRect();
+    var mSx = (t0.clientX + t1.clientX) * 0.5 - r.left;
+    var mSy = (t0.clientY + t1.clientY) * 0.5 - r.top;
+    var distIni = Math.max(10, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
+    touchPinch = {
+      startDist: distIni,
+      startZoom: state.view.zoom,
+      anchorWx: (mSx - state.view.cx) / state.view.zoom,
+      anchorWy: (mSy - state.view.cy) / state.view.zoom
+    };
+    suppressTouchDraw = true;
+    // Cancela eventual traço de 1 dedo que começou milissegundos antes do 2º dedo
+    if (activeStroke && activeStroke.type !== 'eraser') {
+      activeStroke = null;
+    } else if (activeStroke && activeStroke.type === 'eraser') {
+      if (activeStroke.removedAny) pushHistory();
+      activeStroke = null;
+    }
+    panState = null;
+    hoverSnap = null;
+    renderAll();
+  }
+
+  palco.addEventListener('touchstart', function (e) {
+    if (ehToqueDeUI(e.target)) return;
+    if (e.touches && e.touches.length === 2) {
+      e.preventDefault();
+      iniciarPinchToque(e.touches[0], e.touches[1]);
+    }
+  }, { passive: false });
+
+  palco.addEventListener('touchmove', function (e) {
+    if (!e.touches || e.touches.length !== 2) return;
+    if (ehToqueDeUI(e.target)) return;
+    e.preventDefault();
+    if (!touchPinch) {
+      iniciarPinchToque(e.touches[0], e.touches[1]);
+      return;
+    }
+    var t0 = e.touches[0];
+    var t1 = e.touches[1];
+    var r = palco.getBoundingClientRect();
+    var mSx = (t0.clientX + t1.clientX) * 0.5 - r.left;
+    var mSy = (t0.clientY + t1.clientY) * 0.5 - r.top;
+    var distAtual = Math.max(10, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
+    var novoZoom = G.clamp(touchPinch.startZoom * (distAtual / touchPinch.startDist), 0.35, 5);
+    state.view.zoom = novoZoom;
+    state.view.cx = mSx - touchPinch.anchorWx * novoZoom;
+    state.view.cy = mSy - touchPinch.anchorWy * novoZoom;
+    atualizarZoomLabel();
+    renderAll();
+  }, { passive: false });
+
+  function finalizarPinchToque(e) {
+    if (touchPinch && (!e.touches || e.touches.length < 2)) {
+      touchPinch = null;
+      agendarAutoSave();
+    }
+    if (!e.touches || e.touches.length === 0) {
+      suppressTouchDraw = false;
+    }
+  }
+
+  palco.addEventListener('touchend', finalizarPinchToque, { passive: true });
+  palco.addEventListener('touchcancel', finalizarPinchToque, { passive: true });
+
+  // Suporte nativo a pinça no Safari (macOS trackpad; no toque iOS o touchPinch assume)
   var safariGestureZoom = null;
   palco.addEventListener('gesturestart', function (e) {
+    if (touchPinch) return;
     e.preventDefault();
     safariGestureZoom = state.view.zoom;
   }, { passive: false });
   palco.addEventListener('gesturechange', function (e) {
+    if (touchPinch || safariGestureZoom === null) return;
     e.preventDefault();
-    if (safariGestureZoom === null) return;
     var r = palco.getBoundingClientRect();
     var sx = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX - r.left : cssW * 0.5;
     var sy = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY - r.top : cssH * 0.5;
@@ -1284,9 +1362,10 @@
     var topbarRow = document.getElementById('mesa-topbar-row');
     var acoesTopo = document.getElementById('mesa-acoes-topo');
     var palcoEl = document.getElementById('mesa-palco');
+    var acoesFlutuante = state.layout === 'lateral' || !!(mqMobile && mqMobile.matches);
     if (shell) shell.classList.toggle('layout-lateral', state.layout === 'lateral');
     if (acoesTopo && topbarRow && palcoEl) {
-      if (state.layout === 'lateral') {
+      if (acoesFlutuante) {
         if (acoesTopo.parentNode !== palcoEl) palcoEl.appendChild(acoesTopo);
         acoesTopo.classList.add('flutuante');
       } else {
@@ -1379,6 +1458,12 @@
       btnLayout.addEventListener('click', function () {
         aplicarLayout(state.layout === 'lateral' ? 'topo' : 'lateral');
       });
+    }
+
+    if (mqMobile) {
+      var onMqChange = function () { atualizarUI(); };
+      if (mqMobile.addEventListener) mqMobile.addEventListener('change', onMqChange);
+      else if (mqMobile.addListener) mqMobile.addListener(onMqChange);
     }
 
     var toolBtns = document.querySelectorAll('[data-tool]');
