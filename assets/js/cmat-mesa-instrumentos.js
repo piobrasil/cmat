@@ -1138,15 +1138,30 @@
   };
 
   InstrumentosController.prototype._renderRuler = function () {
-    this.gRuler.innerHTML = '';
     var r = this.ruler;
-    if (!r.visible) return;
+    if (!r.visible) {
+      this.gRuler.innerHTML = '';
+      this._rulerKey = null;
+      this._rulerG = null;
+      return;
+    }
 
     var v = this._getView();
     var proj = this._isProj();
     var isAct = this.active === 'ruler';
     var p0 = this._w2s(r.x, r.y);
     var deg = G.radToDeg(r.angle);
+    var isDrawingR = !!(this.drag && this.drag.kind === 'ruler:draw');
+    var key = isDrawingR ? null : (r.lengthCm + '|' + v.zoom.toFixed(4) + '|' + (proj ? 1 : 0) + '|' + (isAct ? 1 : 0));
+
+    // Caminho rápido: apenas atualiza transform sem recriar o DOM SVG durante arraste/rotação
+    if (key && this._rulerKey === key && this._rulerG) {
+      this._rulerG.setAttribute('transform', 'translate(' + p0.x.toFixed(2) + ',' + p0.y.toFixed(2) + ') rotate(' + deg.toFixed(3) + ')');
+      return;
+    }
+
+    this.gRuler.innerHTML = '';
+    this._rulerKey = key;
     var lenPx = G.cmToPx(r.lengthCm) * v.zoom;
     var padX = 16;
     var height = proj ? 68 : 58;
@@ -1154,6 +1169,7 @@
     var g = el('g', {
       transform: 'translate(' + p0.x.toFixed(2) + ',' + p0.y.toFixed(2) + ') rotate(' + deg.toFixed(3) + ')'
     }, this.gRuler);
+    this._rulerG = g;
 
     // Corpo acrílico translúcido
     el('rect', {
@@ -1274,9 +1290,13 @@
   };
 
   InstrumentosController.prototype._renderProtractor = function () {
-    this.gProtractor.innerHTML = '';
     var p = this.protractor;
-    if (!p.visible) return;
+    if (!p.visible) {
+      this.gProtractor.innerHTML = '';
+      this._protKey = null;
+      this._protG = null;
+      return;
+    }
 
     var v = this._getView();
     var proj = this._isProj();
@@ -1285,10 +1305,21 @@
     var R = p.radiusPx * v.zoom;
     var Rinner = R * 0.62;
     var degRot = G.radToDeg(p.baseAngle);
+    var key = p.radiusPx + '|' + v.zoom.toFixed(4) + '|' + (proj ? 1 : 0) + '|' + (isAct ? 1 : 0) + '|' + p.zeroSide + '|' + p.armDeg.toFixed(2);
+
+    // Caminho rápido: apenas atualiza transform sem recriar o DOM SVG durante arraste/rotação
+    if (this._protKey === key && this._protG) {
+      this._protG.setAttribute('transform', 'translate(' + pc.x.toFixed(2) + ',' + pc.y.toFixed(2) + ') rotate(' + degRot.toFixed(3) + ')');
+      return;
+    }
+
+    this.gProtractor.innerHTML = '';
+    this._protKey = key;
 
     var g = el('g', {
       transform: 'translate(' + pc.x.toFixed(2) + ',' + pc.y.toFixed(2) + ') rotate(' + degRot.toFixed(3) + ')'
     }, this.gProtractor);
+    this._protG = g;
 
     // Semicírculo acrílico translúcido
     var basePad = 14;

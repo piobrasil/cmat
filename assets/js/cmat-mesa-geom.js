@@ -397,6 +397,18 @@
     return null;
   }
 
+  function pointInPolygon(px, py, pts) {
+    if (!Array.isArray(pts) || pts.length < 3) return false;
+    var inside = false;
+    for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      var xi = pts[i].x, yi = pts[i].y;
+      var xj = pts[j].x, yj = pts[j].y;
+      var intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
   /* Hit-test de objeto para Borracha / Selecionar */
   function hitTestObject(wx, wy, objetos, tolMundo, ocultarAux) {
     var tol = tolMundo || 10;
@@ -414,6 +426,15 @@
       } else if (o.type === 'arc') {
         var pa = projectOnArc(wx, wy, o);
         d = pa ? pa.dist - (o.width || 2) * 0.5 : Infinity;
+      } else if (o.type === 'polygon' && Array.isArray(o.points) && o.points.length >= 3) {
+        var dEdge = Infinity;
+        for (var pi = 0; pi < o.points.length; pi++) {
+          var pA = o.points[pi];
+          var pB = o.points[(pi + 1) % o.points.length];
+          var pe = projectOnLinear(wx, wy, { type: 'segment', x1: pA.x, y1: pA.y, x2: pB.x, y2: pB.y });
+          if (pe.dist < dEdge) dEdge = pe.dist;
+        }
+        d = dEdge < tol ? dEdge : (pointInPolygon(wx, wy, o.points) ? tol * 0.6 : Infinity);
       } else if (o.type === 'freehand') {
         d = distToFreehand(wx, wy, o) - (o.width || 2) * 0.5;
       } else if (o.type === 'angleMark') {
@@ -451,6 +472,11 @@
       o.x2 += dx; o.y2 += dy;
     } else if (o.type === 'arc') {
       o.cx += dx; o.cy += dy;
+    } else if (o.type === 'polygon' && Array.isArray(o.points)) {
+      for (var pp = 0; pp < o.points.length; pp++) {
+        o.points[pp].x += dx;
+        o.points[pp].y += dy;
+      }
     } else if (o.type === 'freehand' && Array.isArray(o.points)) {
       for (var i = 0; i < o.points.length; i++) {
         o.points[i].x += dx;
@@ -792,6 +818,7 @@
     snapParaMalha: snapParaMalha,
     findSnapPoint: findSnapPoint,
     hitTestObject: hitTestObject,
+    pointInPolygon: pointInPolygon,
     trimObjectAt: trimObjectAt,
     translateObject: translateObject,
     distPointToRayDir: distPointToRayDir,

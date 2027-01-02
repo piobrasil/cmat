@@ -22,8 +22,10 @@
     ray: 'Clique no início e arraste na direção da semirreta',
     point: 'Toque ou clique para marcar um ponto nomeado (com imã em interseções)',
     text: 'Clique na folha para escrever uma legenda ou medida',
-    eraser: 'Toque ou arraste para apagar • Use "Aparar trecho" na barra escura para apagar só entre interseções',
-    style: 'Clique ou arraste nos traços existentes para aplicar a cor, espessura e camada atuais • Ou use "Aplicar a todos"'
+    eraser: 'Toque ou arraste para apagar • Use "Apagar trecho" na barra escura para apagar só entre interseções',
+    style: 'Clique ou arraste nos traços para aplicar cor/espessura/camada • Alterne Medida ou Marcas na barra escura',
+    polygon: 'Clique nos vértices • Clique no 1º ponto ou em "Fechar" na barra escura para preencher o polígono',
+    macro: 'Siga a instrução na barra escura para a construção rápida'
   };
 
   /* ---------------- Estado ---------------- */
@@ -41,6 +43,8 @@
     fadeAux: false,
     tool: 'segment',      // select | pencil | segment | line | ray | point | text | eraser
     eraserMode: 'inteiro', // 'inteiro' | 'trecho'
+    styleMode: 'paint',    // 'paint' | 'measure' | 'ticks'
+    polygonHatch: false,
     toolMuted: false,     // true quando instrumento foi ativado (evita traços acidentais)
     layout: 'topo',       // 'topo' | 'lateral'
     color: '#0f172a',
@@ -58,6 +62,13 @@
   var panState = null;
   var touchPinch = null;
   var suppressTouchDraw = false;
+  var touchSnapActive = false;
+  var lastSnapKey = null;
+  var longPressTimer = null;
+  var longPressOrigin = null;
+  var polygonDraft = null;
+  var macroState = null;
+  var replayState = null;
   var spaceDown = false;
   var dpr = Math.max(1, Math.min(2.5, global.devicePixelRatio || 1));
   var cssW = 800;
@@ -305,6 +316,47 @@
     toast('Folha centralizada');
   }
 
+  function fitView() {
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    function expand(x, y) {
+      if (!isFinite(x) || !isFinite(y)) return;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+    for (var i = 0; i < state.objects.length; i++) {
+      var o = state.objects[i];
+      if (state.hideAux && o.layer === 'aux') continue;
+      if (o.type === 'point' || o.type === 'text') expand(o.x, o.y);
+      else if (G.isLinear(o)) { expand(o.x1, o.y1); expand(o.x2, o.y2); }
+      else if (o.type === 'arc') {
+        expand(o.cx - o.r, o.cy - o.r);
+        expand(o.cx + o.r, o.cy + o.r);
+      } else if ((o.type === 'polygon' || o.type === 'freehand') && Array.isArray(o.points)) {
+        for (var j = 0; j < o.points.length; j++) expand(o.points[j].x, o.points[j].y);
+      } else if (o.type === 'angleMark') {
+        expand(o.vx - (o.r || 32), o.vy - (o.r || 32));
+        expand(o.vx + (o.r || 32), o.vy + (o.r || 32));
+      }
+    }
+    if (!isFinite(minX)) {
+      resetView();
+      return;
+    }
+    var pad = 56;
+    var bw = Math.max(40, maxX - minX);
+    var bh = Math.max(40, maxY - minY);
+    var z = G.clamp(Math.min((cssW - pad * 2) / bw, (cssH - pad * 2) / bh), 0.35, 5);
+    state.view.zoom = z;
+    state.view.cx = cssW * 0.5 - ((minX + maxX) * 0.5) * z;
+    state.view.cy = cssH * 0.5 - ((minY + maxY) * 0.5) * z;
+    atualizarZoomLabel();
+    renderAll();
+    agendarAutoSave();
+    toast('Desenho enquadrado');
+  }
+
   function atualizarZoomLabel() {
     var lbl = document.getElementById('mesa-zoom-lbl');
     if (lbl) lbl.textContent = Math.round(state.view.zoom * 100) + '%';
@@ -522,6 +574,88 @@
       c.moveTo(s1.x, s1.y);
       c.lineTo(s2.x, s2.y);
       c.stroke();
+
+      // Marcas de congruência (|, ||, |||) no ponto médio
+      if (o.ticks > 0) {
+        var sd = Math.hypot(s2.x - s1.x, s2.y - s1.y);
+        if (sd > 14) {
+          var ux = (s2.x - s1.x) / sd, uy = (s2.y - s1.y) / sd;
+          var nx = -uy, ny = ux;
+          var mx = (s1.x + s2.x) * 0.5, my = (s1.y + s2.y) * 0.5;
+          var tLen = 6 * (opts.projBoost || 1);
+          var tGap = 4.5 * (opts.projBoost || 1);
+          c.setLineDash([]);
+          c.lineWidth = Math.max(1.6, lw * 0.85);
+          for (var tk = 0; tk < o.ticks; tk++) {
+            var off = (tk - (o.ticks - 1) * 0.5) * tGap;
+            c.beginPath();
+            c.moveTo(mx + ux * off - nx * tLen, my + uy * off - ny * tLen);
+            c.lineTo(mx + ux * off + nx * tLen, my + uy * off + ny * tLen);
+            c.stroke();
+          }
+        }
+      }
+
+      // Rótulo permanente de medida
+      if (o.showMeasure) {
+        var segLen = G.dist(o.x1, o.y1, o.x2, o.y2);
+        var smx = (s1.x + s2.x) * 0.5, smy = (s1.y + s2.y) * 0.5;
+        var sang = Math.atan2(s2.y - s1.y, s2.x - s1.x);
+        var ox = Math.sin(sang) * 16, oy = -Math.cos(sang) * 16;
+        if (oy > 0) { ox = -ox; oy = -oy; }
+        var mTxt = G.formatCm(segLen, 1);
+        c.setLineDash([]);
+        c.font = '700 ' + Math.round(11.5 * (opts.projBoost || 1)) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        var mtw = c.measureText(mTxt).width + 8;
+        c.fillStyle = 'rgba(255,255,255,0.88)';
+        c.fillRect(smx + ox - mtw * 0.5, smy + oy - 9, mtw, 18);
+        c.fillStyle = color;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(mTxt, smx + ox, smy + oy);
+      }
+    } else if (o.type === 'polygon' && Array.isArray(o.points) && o.points.length >= 3) {
+      c.beginPath();
+      c.moveTo(o.points[0].x * z + view.cx, o.points[0].y * z + view.cy);
+      for (var pi = 1; pi < o.points.length; pi++) {
+        c.lineTo(o.points[pi].x * z + view.cx, o.points[pi].y * z + view.cy);
+      }
+      c.closePath();
+      c.save();
+      c.globalAlpha = (c.globalAlpha || 1) * (o.fillAlpha || 0.16);
+      c.fill();
+      c.restore();
+      if (o.hatch) {
+        c.save();
+        c.clip();
+        c.setLineDash([]);
+        c.lineWidth = 1.1;
+        c.globalAlpha = (c.globalAlpha || 1) * 0.36;
+        var minPx = Infinity, minPy = Infinity, maxPx = -Infinity, maxPy = -Infinity;
+        for (var hi = 0; hi < o.points.length; hi++) {
+          var hx = o.points[hi].x * z + view.cx, hy = o.points[hi].y * z + view.cy;
+          if (hx < minPx) minPx = hx;
+          if (hy < minPy) minPy = hy;
+          if (hx > maxPx) maxPx = hx;
+          if (hy > maxPy) maxPy = hy;
+        }
+        var hSpan = (maxPx - minPx) + (maxPy - minPy);
+        for (var dH = -hSpan; dH < hSpan; dH += 10) {
+          c.beginPath();
+          c.moveTo(minPx + dH, minPy);
+          c.lineTo(minPx + dH - (maxPy - minPy), maxPy);
+          c.stroke();
+        }
+        c.restore();
+        // Restaura o caminho do polígono (save/restore não preserva o path no Canvas)
+        c.beginPath();
+        c.moveTo(o.points[0].x * z + view.cx, o.points[0].y * z + view.cy);
+        for (var po = 1; po < o.points.length; po++) {
+          c.lineTo(o.points[po].x * z + view.cx, o.points[po].y * z + view.cy);
+        }
+        c.closePath();
+      }
+      c.stroke();
     } else if (o.type === 'line' || o.type === 'ray') {
       var clipped = G.clipLinearToRect(o, rectW);
       if (clipped) {
@@ -554,6 +688,36 @@
         c.beginPath();
         c.arc(sc.x, sc.y, 2.3, 0, Math.PI * 2);
         c.fill();
+      }
+      // Marcas de congruência em arcos
+      if (o.ticks > 0 && sr > 10) {
+        var midAng = o.full ? -Math.PI * 0.5 : (o.startAngle + o.sweepAngle * 0.5);
+        c.setLineDash([]);
+        c.lineWidth = Math.max(1.5, lw * 0.85);
+        for (var at = 0; at < o.ticks; at++) {
+          var aOff = ((at - (o.ticks - 1) * 0.5) * 4.5) / Math.max(12, sr);
+          var aa = midAng + aOff;
+          c.beginPath();
+          c.moveTo(sc.x + Math.cos(aa) * (sr - 5), sc.y + Math.sin(aa) * (sr - 5));
+          c.lineTo(sc.x + Math.cos(aa) * (sr + 5), sc.y + Math.sin(aa) * (sr + 5));
+          c.stroke();
+        }
+      }
+      // Rótulo permanente de medida em arcos/circunferências
+      if (o.showMeasure) {
+        var aLblAng = o.full ? -Math.PI * 0.25 : (o.startAngle + o.sweepAngle * 0.5);
+        var aTxt = o.full ? ('r = ' + G.formatCm(o.r, 1)) : ('r = ' + G.formatCm(o.r, 1));
+        var alx = sc.x + Math.cos(aLblAng) * (sr + 18);
+        var aly = sc.y + Math.sin(aLblAng) * (sr + 18);
+        c.setLineDash([]);
+        c.font = '700 ' + Math.round(11.5 * (opts.projBoost || 1)) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        var atw = c.measureText(aTxt).width + 8;
+        c.fillStyle = 'rgba(255,255,255,0.88)';
+        c.fillRect(alx - atw * 0.5, aly - 9, atw, 18);
+        c.fillStyle = color;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(aTxt, alx, aly);
       }
     } else if (o.type === 'freehand' && o.points && o.points.length > 0) {
       c.beginPath();
@@ -706,18 +870,64 @@
       }
     }
 
-    // Indicador sutil de imã (hover)
+    // Prévia de polígono em construção
+    if (polygonDraft && polygonDraft.length > 0) {
+      ctx.save();
+      ctx.strokeStyle = state.color;
+      ctx.fillStyle = state.color;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      var fp0 = w2s(polygonDraft[0].x, polygonDraft[0].y);
+      ctx.moveTo(fp0.x, fp0.y);
+      for (var pdi = 1; pdi < polygonDraft.length; pdi++) {
+        var fpi = w2s(polygonDraft[pdi].x, polygonDraft[pdi].y);
+        ctx.lineTo(fpi.x, fpi.y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (var pdj = 0; pdj < polygonDraft.length; pdj++) {
+        var fpj = w2s(polygonDraft[pdj].x, polygonDraft[pdj].y);
+        ctx.beginPath();
+        ctx.arc(fpj.x, fpj.y, pdj === 0 && polygonDraft.length >= 3 ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = pdj === 0 && polygonDraft.length >= 3 ? '#2563eb' : state.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Indicador de imã (hover ou ampliado acima do dedo no toque!)
     if (hoverSnap && !panState) {
       var hs = w2s(hoverSnap.x, hoverSnap.y);
-      ctx.save();
-      ctx.strokeStyle = hoverSnap.kind === 'intersection' ? '#0284c7'
+      var sCor = hoverSnap.kind === 'intersection' ? '#0284c7'
         : hoverSnap.kind === 'midpoint' ? '#7c3aed'
         : hoverSnap.kind === 'grid' ? '#94a3b8'
         : '#2563eb';
+      ctx.save();
+      ctx.strokeStyle = sCor;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(hs.x, hs.y, hoverSnap.kind === 'grid' ? 5 : 8, 0, Math.PI * 2);
       ctx.stroke();
+      if (touchSnapActive) {
+        // Indicador deslocado 36px acima do dedo para visibilidade total no celular
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(hs.x, hs.y - 8);
+        ctx.lineTo(hs.x, hs.y - 34);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = sCor;
+        ctx.beginPath();
+        ctx.arc(hs.x, hs.y - 40, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -762,6 +972,171 @@
     a.click();
     document.body.removeChild(a);
     toast('Imagem PNG baixada!');
+  }
+
+  /* ---------------- Exportar SVG Vetorial & Impressão A4 ---------------- */
+  function escXml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function exportarSVG() {
+    var z = state.view.zoom, cx = state.view.cx, cy = state.view.cy;
+    var rectW = { minX: -cx / z - 40, minY: -cy / z - 40, maxX: (cssW - cx) / z + 40, maxY: (cssH - cy) / z + 40 };
+    var defs = [];
+    var body = [];
+    var patId = 0;
+
+    function addObj(o) {
+      if (state.hideAux && o.layer === 'aux') return;
+      var op = (state.fadeAux && o.layer === 'aux') ? ' opacity="0.25"' : '';
+      var col = escXml(o.color || '#0f172a');
+      var lw = (o.width || 2.2).toFixed(2);
+      var dash = o.dash ? ' stroke-dasharray="7 6"' : '';
+      if (o.type === 'segment') {
+        var x1 = (o.x1 * z + cx).toFixed(2), y1 = (o.y1 * z + cy).toFixed(2);
+        var x2 = (o.x2 * z + cx).toFixed(2), y2 = (o.y2 * z + cy).toFixed(2);
+        body.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + lw + '" stroke-linecap="round"' + dash + op + '/>');
+        if (o.ticks > 0) {
+          var s1x = +x1, s1y = +y1, s2x = +x2, s2y = +y2;
+          var sd = Math.hypot(s2x - s1x, s2y - s1y);
+          if (sd > 14) {
+            var ux = (s2x - s1x) / sd, uy = (s2y - s1y) / sd, nx = -uy, ny = ux;
+            var mx = (s1x + s2x) * 0.5, my = (s1y + s2y) * 0.5;
+            for (var tk = 0; tk < o.ticks; tk++) {
+              var off = (tk - (o.ticks - 1) * 0.5) * 4.5;
+              body.push('<line x1="' + (mx + ux * off - nx * 6).toFixed(2) + '" y1="' + (my + uy * off - ny * 6).toFixed(2) + '" x2="' + (mx + ux * off + nx * 6).toFixed(2) + '" y2="' + (my + uy * off + ny * 6).toFixed(2) + '" stroke="' + col + '" stroke-width="1.7" stroke-linecap="round"' + op + '/>');
+            }
+          }
+        }
+        if (o.showMeasure) {
+          var smx = (+x1 + +x2) * 0.5, smy = (+y1 + +y2) * 0.5;
+          var sa = Math.atan2(+y2 - +y1, +x2 - +x1);
+          var ox = Math.sin(sa) * 16, oy = -Math.cos(sa) * 16;
+          if (oy > 0) { ox = -ox; oy = -oy; }
+          body.push('<text x="' + (smx + ox).toFixed(2) + '" y="' + (smy + oy + 4).toFixed(2) + '" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="' + col + '"' + op + '>' + escXml(G.formatCm(G.dist(o.x1, o.y1, o.x2, o.y2), 1)) + '</text>');
+        }
+      } else if (o.type === 'polygon' && Array.isArray(o.points) && o.points.length >= 3) {
+        var pts = o.points.map(function (pt) { return (pt.x * z + cx).toFixed(2) + ',' + (pt.y * z + cy).toFixed(2); }).join(' ');
+        var fillAttr = col + '" fill-opacity="' + (o.fillAlpha || 0.16);
+        if (o.hatch) {
+          patId++;
+          defs.push('<pattern id="hp' + patId + '" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="' + col + '" fill-opacity="0.12"/><line x1="0" y1="0" x2="0" y2="8" stroke="' + col + '" stroke-opacity="0.45" stroke-width="1.4"/></pattern>');
+          fillAttr = 'url(#hp' + patId + ')';
+        }
+        body.push('<polygon points="' + pts + '" fill="' + fillAttr + '" stroke="' + col + '" stroke-width="' + lw + '" stroke-linejoin="round"' + dash + op + '/>');
+      } else if (o.type === 'line' || o.type === 'ray') {
+        var cl = G.clipLinearToRect(o, rectW);
+        if (cl) body.push('<line x1="' + (cl.x1 * z + cx).toFixed(2) + '" y1="' + (cl.y1 * z + cy).toFixed(2) + '" x2="' + (cl.x2 * z + cx).toFixed(2) + '" y2="' + (cl.y2 * z + cy).toFixed(2) + '" stroke="' + col + '" stroke-width="' + lw + '" stroke-linecap="round"' + dash + op + '/>');
+      } else if (o.type === 'arc') {
+        var scx = o.cx * z + cx, scy = o.cy * z + cy, sr = o.r * z;
+        if (o.full || Math.abs(o.sweepAngle) >= Math.PI * 2 - 1e-2) {
+          body.push('<circle cx="' + scx.toFixed(2) + '" cy="' + scy.toFixed(2) + '" r="' + sr.toFixed(2) + '" fill="none" stroke="' + col + '" stroke-width="' + lw + '"' + dash + op + '/>');
+        } else {
+          var a1 = o.startAngle, a2 = o.startAngle + o.sweepAngle;
+          var ax1 = scx + Math.cos(a1) * sr, ay1 = scy + Math.sin(a1) * sr;
+          var ax2 = scx + Math.cos(a2) * sr, ay2 = scy + Math.sin(a2) * sr;
+          var large = Math.abs(o.sweepAngle) > Math.PI ? 1 : 0;
+          var sweep = o.sweepAngle >= 0 ? 1 : 0;
+          body.push('<path d="M' + ax1.toFixed(2) + ',' + ay1.toFixed(2) + ' A' + sr.toFixed(2) + ',' + sr.toFixed(2) + ' 0 ' + large + ',' + sweep + ' ' + ax2.toFixed(2) + ',' + ay2.toFixed(2) + '" fill="none" stroke="' + col + '" stroke-width="' + lw + '" stroke-linecap="round"' + dash + op + '/>');
+        }
+        if (o.showMeasure) {
+          var ma = o.full ? -Math.PI * 0.25 : (o.startAngle + o.sweepAngle * 0.5);
+          body.push('<text x="' + (scx + Math.cos(ma) * (sr + 18)).toFixed(2) + '" y="' + (scy + Math.sin(ma) * (sr + 18) + 4).toFixed(2) + '" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="' + col + '"' + op + '>' + escXml('r = ' + G.formatCm(o.r, 1)) + '</text>');
+        }
+      } else if (o.type === 'freehand' && Array.isArray(o.points) && o.points.length >= 2) {
+        var fp = o.points.map(function (pt) { return (pt.x * z + cx).toFixed(1) + ',' + (pt.y * z + cy).toFixed(1); }).join(' ');
+        body.push('<polyline points="' + fp + '" fill="none" stroke="' + col + '" stroke-width="' + lw + '" stroke-linecap="round" stroke-linejoin="round"' + dash + op + '/>');
+      } else if (o.type === 'point') {
+        var px = o.x * z + cx, py = o.y * z + cy;
+        body.push('<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="' + (o.size || 4.4) + '" fill="' + col + '" stroke="#ffffff" stroke-width="1.6"' + op + '/>');
+        if (o.label) body.push('<text x="' + (px + 7).toFixed(2) + '" y="' + (py - 5).toFixed(2) + '" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="' + col + '"' + op + '>' + escXml(o.label) + '</text>');
+      } else if (o.type === 'text' && o.text) {
+        body.push('<text x="' + (o.x * z + cx).toFixed(2) + '" y="' + (o.y * z + cy).toFixed(2) + '" font-family="sans-serif" font-weight="700" font-size="' + (o.size || 15) + '" fill="' + col + '"' + op + '>' + escXml(o.text) + '</text>');
+      } else if (o.type === 'angleMark') {
+        var svx = o.vx * z + cx, svy = o.vy * z + cy, mr = (o.r || 32) * z;
+        var a1m = o.a1, a2m = o.a1 + o.sweep;
+        body.push('<path d="M' + (svx + Math.cos(a1m) * mr).toFixed(2) + ',' + (svy + Math.sin(a1m) * mr).toFixed(2) + ' A' + mr.toFixed(2) + ',' + mr.toFixed(2) + ' 0 0,' + (o.sweep >= 0 ? 1 : 0) + ' ' + (svx + Math.cos(a2m) * mr).toFixed(2) + ',' + (svy + Math.sin(a2m) * mr).toFixed(2) + '" fill="none" stroke="' + col + '" stroke-width="1.8"' + op + '/>');
+        if (o.showLabel && isFinite(o.labelDeg)) {
+          var mid = o.a1 + o.sweep * 0.5;
+          body.push('<text x="' + (svx + Math.cos(mid) * (mr + 16)).toFixed(2) + '" y="' + (svy + Math.sin(mid) * (mr + 16) + 4).toFixed(2) + '" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="' + col + '"' + op + '>' + escXml(G.formatDeg(o.labelDeg, o.labelDeg % 1 === 0 ? 0 : 1)) + '</text>');
+        }
+      }
+    }
+
+    for (var pass = 0; pass < 3; pass++) {
+      for (var i = 0; i < state.objects.length; i++) {
+        var o = state.objects[i];
+        if (pass === 0 && o.layer === 'aux' && o.type !== 'point') addObj(o);
+        if (pass === 1 && o.layer !== 'aux' && o.type !== 'point') addObj(o);
+        if (pass === 2 && o.type === 'point') addObj(o);
+      }
+    }
+    body.push('<text x="' + (cssW - 14) + '" y="' + (cssH - 10) + '" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" fill-opacity="0.45">Prof. Pedro Ivo Brasil</text>');
+
+    var svgStr = '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + cssW + '" height="' + cssH + '" viewBox="0 0 ' + cssW + ' ' + cssH + '"><defs>' + defs.join('') + '</defs><rect width="100%" height="100%" fill="#ffffff"/>' + body.join('') + '</svg>';
+    var blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'cmat-mesa-geometrica.svg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('Vetor SVG baixado!');
+  }
+
+  function imprimirFolha() {
+    global.print();
+  }
+
+  /* ---------------- Replay passo a passo (Modo Aula / Lousa) ---------------- */
+  function atualizarReplayUI() {
+    var bar = document.getElementById('mesa-replay-bar');
+    if (!bar) return;
+    if (!replayState) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    var lbl = document.getElementById('mesa-replay-lbl');
+    if (lbl) lbl.textContent = (replayState.idx + 1) + ' / ' + hist.length;
+    var btnPlay = document.getElementById('mesa-replay-play');
+    if (btnPlay) btnPlay.textContent = replayState.timer ? '⏸' : '▶';
+  }
+
+  function aplicarPassoReplay(novoIdx) {
+    if (!replayState) return;
+    replayState.idx = G.clamp(novoIdx, 0, hist.length - 1);
+    state.objects = JSON.parse(JSON.stringify(hist[replayState.idx]));
+    recomputarSnaps();
+    atualizarReplayUI();
+    renderAll();
+  }
+
+  function iniciarReplay() {
+    if (hist.length <= 1) {
+      toast('Desenhe pelo menos 1 passo para reproduzir.');
+      return;
+    }
+    if (replayState) fecharReplay();
+    replayState = {
+      idx: 0,
+      timer: null,
+      savedObjects: cloneScene()
+    };
+    aplicarPassoReplay(0);
+    toast('Replay iniciado — use ◀ ▶ ou ▶ para avançar');
+  }
+
+  function fecharReplay() {
+    if (!replayState) return;
+    if (replayState.timer) clearInterval(replayState.timer);
+    state.objects = replayState.savedObjects;
+    replayState = null;
+    recomputarSnaps();
+    atualizarReplayUI();
+    renderAll();
   }
 
   function baixarJSON() {
@@ -824,15 +1199,25 @@
     return { sx: e.clientX - r.left, sy: e.clientY - r.top };
   }
 
-  function resolverSnap(sx, sy, permitirCurva) {
+  function resolverSnap(sx, sy, permitirCurva, isTouch) {
     var w = s2w(sx, sy);
     var sn = G.findSnapPoint(w.x, w.y, snapCache, state.objects, {
-      radius: 14 / state.view.zoom,
+      radius: (isTouch ? 20 : 14) / state.view.zoom,
       snapGrid: state.snapGrid,
       paper: state.paper,
       hideAux: state.hideAux,
       allowCurve: !!permitirCurva
     });
+    if (isTouch) {
+      touchSnapActive = !!sn;
+      var sKey = sn ? (sn.kind + ':' + Math.round(sn.x) + ',' + Math.round(sn.y)) : null;
+      if (sKey && sKey !== lastSnapKey && sn.kind !== 'grid') {
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
+      }
+      lastSnapKey = sKey;
+    } else {
+      touchSnapActive = false;
+    }
     return sn ? { x: sn.x, y: sn.y, snap: sn } : { x: w.x, y: w.y, snap: null };
   }
 
@@ -895,8 +1280,29 @@
       return;
     }
 
+    if (tool === 'polygon') {
+      var rpPoly = resolverSnap(pt.sx, pt.sy, true, e.pointerType === 'touch');
+      if (!polygonDraft) polygonDraft = [];
+      if (polygonDraft.length >= 3) {
+        var dClose = G.dist(rpPoly.x, rpPoly.y, polygonDraft[0].x, polygonDraft[0].y);
+        if (dClose <= 18 / state.view.zoom) {
+          fecharPoligono();
+          return;
+        }
+      }
+      polygonDraft.push({ x: rpPoly.x, y: rpPoly.y });
+      atualizarBarraInstrumento();
+      renderAll();
+      return;
+    }
+
+    if (tool === 'macro' && macroState) {
+      processarCliqueMacro(pt.sx, pt.sy, e.pointerType === 'touch');
+      return;
+    }
+
     if (tool === 'text') {
-      var rt = resolverSnap(pt.sx, pt.sy, false);
+      var rt = resolverSnap(pt.sx, pt.sy, false, e.pointerType === 'touch');
       abrirModal('Inserir legenda', 'Digite o texto, medida ou nome do ângulo:', {
         input: true, placeholder: 'Ex.: 6 cm, α = 60°, mediatriz', okLabel: 'Inserir'
       }, function (val) {
@@ -906,6 +1312,30 @@
         }
       });
       return;
+    }
+
+    // Toque longo no celular (~420ms parado) sobre ponto ou legenda entra em modo mover!
+    if (e.pointerType === 'touch' && (tool === 'segment' || tool === 'point' || tool === 'text' || tool === 'style')) {
+      var wlp = s2w(pt.sx, pt.sy);
+      var hitLp = G.hitTestObject(wlp.x, wlp.y, state.objects, 16 / state.view.zoom, state.hideAux);
+      if (hitLp && (hitLp.type === 'point' || hitLp.type === 'text') && !hitLp.fixed) {
+        clearTimeout(longPressTimer);
+        longPressOrigin = { sx: pt.sx, sy: pt.sy, pointerId: e.pointerId };
+        longPressTimer = setTimeout(function () {
+          longPressTimer = null;
+          if (!longPressOrigin) return;
+          activeStroke = {
+            type: 'move',
+            pointerId: e.pointerId,
+            target: hitLp,
+            lastW: wlp,
+            moved: false
+          };
+          try { if (navigator.vibrate) navigator.vibrate(15); } catch (_) {}
+          toast('Movendo ' + (hitLp.type === 'text' ? 'legenda' : 'ponto') + '…');
+          renderAll();
+        }, 420);
+      }
     }
 
     if (tool === 'eraser') {
@@ -999,6 +1429,14 @@
   canvas.addEventListener('pointermove', function (e) {
     var pt = clientToCanvas(e);
 
+    if (longPressTimer && longPressOrigin && e.pointerId === longPressOrigin.pointerId) {
+      if (Math.hypot(pt.sx - longPressOrigin.sx, pt.sy - longPressOrigin.sy) > 8) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+        longPressOrigin = null;
+      }
+    }
+
     if (panState && e.pointerId === panState.pointerId) {
       state.view.cx = panState.origCx + (pt.sx - panState.startSx);
       state.view.cy = panState.origCy + (pt.sy - panState.startSy);
@@ -1045,7 +1483,7 @@
         return;
       }
       if (activeStroke.type === 'segment' || activeStroke.type === 'line' || activeStroke.type === 'ray') {
-        var r1 = resolverSnap(pt.sx, pt.sy, true);
+        var r1 = resolverSnap(pt.sx, pt.sy, true, e.pointerType === 'touch');
         activeStroke.preview.x2 = r1.x;
         activeStroke.preview.y2 = r1.y;
         hoverSnap = r1.snap;
@@ -1081,6 +1519,14 @@
   });
 
   function finalizarCanvasPointer(e) {
+    if (longPressTimer && (!longPressOrigin || e.pointerId === longPressOrigin.pointerId)) {
+      clearTimeout(longPressTimer);
+      longPressTimer = null;
+      longPressOrigin = null;
+    }
+    touchSnapActive = false;
+    lastSnapKey = null;
+
     if (panState && e.pointerId === panState.pointerId) {
       panState = null;
       try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
@@ -1166,6 +1612,10 @@
       if (activeStroke.removedAny) pushHistory();
       activeStroke = null;
     }
+    clearTimeout(longPressTimer);
+    longPressTimer = null;
+    longPressOrigin = null;
+    touchSnapActive = false;
     panState = null;
     hoverSnap = null;
     renderAll();
@@ -1296,7 +1746,7 @@
   }
 
   function ehObjetoDeTraco(o) {
-    return o && (o.type === 'segment' || o.type === 'line' || o.type === 'ray' || o.type === 'arc' || o.type === 'freehand');
+    return o && (o.type === 'segment' || o.type === 'line' || o.type === 'ray' || o.type === 'arc' || o.type === 'freehand' || o.type === 'polygon');
   }
 
   function aplicarEstiloNoObjeto(o, cfg, incluirNaoTraco) {
@@ -1315,17 +1765,144 @@
     return { changed: changed, layerChanged: layerChanged };
   }
 
+  function fecharPoligono() {
+    if (!polygonDraft || polygonDraft.length < 3) {
+      polygonDraft = null;
+      atualizarBarraInstrumento();
+      renderAll();
+      return;
+    }
+    var pts = polygonDraft.slice();
+    polygonDraft = null;
+    commitObject({
+      type: 'polygon',
+      points: pts,
+      fillAlpha: 0.16,
+      hatch: !!state.polygonHatch
+    });
+    atualizarBarraInstrumento();
+    renderAll();
+    toast('Polígono criado!');
+  }
+
+  function iniciarMacro(kind) {
+    if (global.CMAT_MESA_DESAFIOS && global.CMAT_MESA_DESAFIOS.isChallengeActive && global.CMAT_MESA_DESAFIOS.isChallengeActive()) {
+      toast('Construções rápidas desativadas no Modo Desafio.');
+      return;
+    }
+    macroState = { kind: kind, pts: [], line: null };
+    state.tool = 'macro';
+    state.toolMuted = false;
+    atualizarUI();
+    renderAll();
+  }
+
+  function processarCliqueMacro(sx, sy, isTouch) {
+    if (!macroState) return;
+    var k = macroState.kind;
+    if (k === 'perpendicular' || k === 'paralela') {
+      if (!macroState.line) {
+        var wl = s2w(sx, sy);
+        var hitL = G.hitTestObject(wl.x, wl.y, state.objects, 15 / state.view.zoom, state.hideAux);
+        if (hitL && G.isLinear(hitL)) {
+          macroState.line = hitL;
+          atualizarBarraInstrumento();
+        } else {
+          toast('Clique em um segmento, semirreta ou reta.');
+        }
+        return;
+      }
+      var rpM = resolverSnap(sx, sy, true, isTouch);
+      var l = macroState.line;
+      var dx = l.x2 - l.x1, dy = l.y2 - l.y1;
+      var len = Math.hypot(dx, dy);
+      if (len < G.EPS) return;
+      var ux = k === 'paralela' ? dx / len : -dy / len;
+      var uy = k === 'paralela' ? dy / len : dx / len;
+      commitObject({ type: 'line', x1: rpM.x, y1: rpM.y, x2: rpM.x + ux * 120, y2: rpM.y + uy * 120 });
+      toast(k === 'paralela' ? 'Reta paralela traçada!' : 'Reta perpendicular traçada!');
+      macroState = null;
+      state.tool = 'segment';
+      atualizarUI();
+      return;
+    }
+
+    var rp = resolverSnap(sx, sy, true, isTouch);
+    macroState.pts.push({ x: rp.x, y: rp.y });
+    if (k === 'midpoint' && macroState.pts.length >= 2) {
+      var a = macroState.pts[0], b = macroState.pts[1];
+      commitObject({ type: 'point', x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5 });
+      toast('Ponto médio marcado!');
+      macroState = null;
+      state.tool = 'segment';
+      atualizarUI();
+      return;
+    }
+    if (k === 'mediatriz' && macroState.pts.length >= 2) {
+      var p1 = macroState.pts[0], p2 = macroState.pts[1];
+      var mx = (p1.x + p2.x) * 0.5, my = (p1.y + p2.y) * 0.5;
+      var mdx = p2.x - p1.x, mdy = p2.y - p1.y;
+      var ml = Math.hypot(mdx, mdy);
+      if (ml > 2) {
+        commitObject({ type: 'line', x1: mx, y1: my, x2: mx - (mdy / ml) * 120, y2: my + (mdx / ml) * 120 });
+        toast('Mediatriz traçada!');
+      }
+      macroState = null;
+      state.tool = 'segment';
+      atualizarUI();
+      return;
+    }
+    if (k === 'bissetriz' && macroState.pts.length >= 3) {
+      var pA = macroState.pts[0], pV = macroState.pts[1], pB = macroState.pts[2];
+      var d1 = Math.hypot(pA.x - pV.x, pA.y - pV.y);
+      var d2 = Math.hypot(pB.x - pV.x, pB.y - pV.y);
+      if (d1 > 2 && d2 > 2) {
+        var bx = (pA.x - pV.x) / d1 + (pB.x - pV.x) / d2;
+        var by = (pA.y - pV.y) / d1 + (pB.y - pV.y) / d2;
+        var bl = Math.hypot(bx, by);
+        if (bl > 1e-4) {
+          commitObject({ type: 'ray', x1: pV.x, y1: pV.y, x2: pV.x + (bx / bl) * 140, y2: pV.y + (by / bl) * 140 });
+          toast('Bissetriz traçada!');
+        }
+      }
+      macroState = null;
+      state.tool = 'segment';
+      atualizarUI();
+      return;
+    }
+    atualizarBarraInstrumento();
+  }
+
   function aplicarEstiloEm(wx, wy) {
     var tol = 13 / state.view.zoom;
     var hit = G.hitTestObject(wx, wy, state.objects, tol, state.hideAux);
     if (!hit) return;
     if (activeStroke && activeStroke.paintedIds && activeStroke.paintedIds[hit.id]) return;
 
-    var cfg = getStrokeConfig();
-    var r = aplicarEstiloNoObjeto(hit, cfg, true);
     if (activeStroke && activeStroke.paintedIds && hit.id) {
       activeStroke.paintedIds[hit.id] = true;
     }
+
+    if (state.styleMode === 'measure') {
+      if (hit.type === 'segment' || hit.type === 'arc') {
+        hit.showMeasure = !hit.showMeasure;
+        if (activeStroke) activeStroke.changedAny = true;
+        renderAll();
+      }
+      return;
+    }
+
+    if (state.styleMode === 'ticks') {
+      if (hit.type === 'segment' || hit.type === 'arc') {
+        hit.ticks = ((hit.ticks || 0) + 1) % 4;
+        if (activeStroke) activeStroke.changedAny = true;
+        renderAll();
+      }
+      return;
+    }
+
+    var cfg = getStrokeConfig();
+    var r = aplicarEstiloNoObjeto(hit, cfg, true);
     if (r.changed) {
       if (r.layerChanged) recomputarSnaps();
       if (activeStroke) activeStroke.changedAny = true;
@@ -1367,18 +1944,18 @@
     var btnSq = document.getElementById('mesa-inst-setsquare');
     var btnC = document.getElementById('mesa-inst-compass');
     var btnP = document.getElementById('mesa-inst-protractor');
-    if (btnR) btnR.classList.toggle('ativo', instCtrl.ruler.visible);
-    if (btnSq) btnSq.classList.toggle('ativo', instCtrl.setSquare.visible);
-    if (btnC) btnC.classList.toggle('ativo', instCtrl.compass.visible);
-    if (btnP) btnP.classList.toggle('ativo', instCtrl.protractor.visible);
+    if (btnR) { btnR.classList.toggle('ativo', instCtrl.ruler.visible); btnR.setAttribute('aria-pressed', instCtrl.ruler.visible ? 'true' : 'false'); }
+    if (btnSq) { btnSq.classList.toggle('ativo', instCtrl.setSquare.visible); btnSq.setAttribute('aria-pressed', instCtrl.setSquare.visible ? 'true' : 'false'); }
+    if (btnC) { btnC.classList.toggle('ativo', instCtrl.compass.visible); btnC.setAttribute('aria-pressed', instCtrl.compass.visible ? 'true' : 'false'); }
+    if (btnP) { btnP.classList.toggle('ativo', instCtrl.protractor.visible); btnP.setAttribute('aria-pressed', instCtrl.protractor.visible ? 'true' : 'false'); }
 
-    // Se a Borracha foi selecionada intencionalmente, prioriza a escolha "Item inteiro" / "Aparar trecho"
+    // Se a Borracha foi selecionada intencionalmente, prioriza a escolha "Item inteiro" / "Apagar trecho"
     if (state.tool === 'eraser' && !state.toolMuted) {
       bar.hidden = false;
       bar.innerHTML =
         '<span class="mesa-ctx-tag">Borracha</span>' +
         '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'inteiro' ? ' ativo' : '') + '" data-ctx="eraser-inteiro" title="Apagar o objeto inteiro">Item inteiro</button>' +
-        '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'trecho' ? ' ativo' : '') + '" data-ctx="eraser-trecho" title="Apagar apenas o trecho entre duas interseções ou pontos">Aparar trecho</button>';
+        '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'trecho' ? ' ativo' : '') + '" data-ctx="eraser-trecho" title="Apagar apenas o trecho entre duas interseções ou pontos">Apagar trecho</button>';
       return;
     }
 
@@ -1393,18 +1970,64 @@
       return;
     }
 
-    // Se o Pincel de estilo está ativo, exibe resumo do estilo atual + ação em lote
+    // Atualiza indicador no botão unificado mobile (Compasso + outros)
+    var comboBtn = document.getElementById('mesa-inst-combo');
+    var comboDot = document.getElementById('mesa-inst-combo-dot');
+    if (comboBtn) {
+      var anyVis = instCtrl.ruler.visible || instCtrl.compass.visible || instCtrl.protractor.visible || instCtrl.setSquare.visible;
+      var otherVis = instCtrl.ruler.visible || instCtrl.protractor.visible || instCtrl.setSquare.visible;
+      comboBtn.classList.toggle('ativo', anyVis);
+      comboBtn.setAttribute('aria-pressed', anyVis ? 'true' : 'false');
+      if (comboDot) comboDot.hidden = !otherVis;
+    }
+    var pickBtns = document.querySelectorAll('[data-inst-pick]');
+    for (var pk = 0; pk < pickBtns.length; pk++) {
+      var pkNome = pickBtns[pk].getAttribute('data-inst-pick');
+      pickBtns[pk].classList.toggle('ativo', !!(instCtrl[pkNome] && instCtrl[pkNome].visible));
+    }
+
+    // Se Polígono está ativo, exibe barra contextual com Hachura + Fechar
+    if (state.tool === 'polygon' && !state.toolMuted) {
+      var nPts = polygonDraft ? polygonDraft.length : 0;
+      bar.hidden = false;
+      bar.innerHTML =
+        '<span class="mesa-ctx-tag">Polígono</span>' +
+        '<span style="font-size:0.76rem;font-weight:700;padding:0 0.25rem;white-space:nowrap;">' + nPts + ' vértice(s)</span>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.polygonHatch ? ' ativo' : '') + '" data-ctx="poly-hatch" title="Preencher com linhas diagonais (hachura)">Hachura</button>' +
+        (nPts >= 3 ? '<button type="button" class="mesa-ctx-btn destaque" data-ctx="poly-close">Fechar</button>' : '') +
+        '<button type="button" class="mesa-ctx-btn fechar" data-ctx="poly-cancel">Cancelar</button>';
+      return;
+    }
+
+    // Se Construção rápida (Professor) está ativa
+    if (state.tool === 'macro' && macroState) {
+      var mTxt = '';
+      if (macroState.kind === 'midpoint') mTxt = (macroState.pts.length + 1) + '/2: Clique no ' + (macroState.pts.length + 1) + 'º ponto';
+      else if (macroState.kind === 'mediatriz') mTxt = (macroState.pts.length + 1) + '/2: Clique no ' + (macroState.pts.length + 1) + 'º ponto';
+      else if (macroState.kind === 'bissetriz') mTxt = macroState.pts.length === 0 ? '1/3: Ponto do lado A' : (macroState.pts.length === 1 ? '2/3: Vértice V' : '3/3: Ponto do lado B');
+      else mTxt = macroState.line ? '2/2: Clique no ponto' : '1/2: Clique em uma reta/segmento';
+      bar.hidden = false;
+      bar.innerHTML =
+        '<span class="mesa-ctx-tag">Aula</span>' +
+        '<span style="font-size:0.76rem;font-weight:700;padding:0 0.25rem;white-space:nowrap;">' + mTxt + '</span>' +
+        '<button type="button" class="mesa-ctx-btn fechar" data-ctx="macro-cancel">Cancelar</button>';
+      return;
+    }
+
+    // Se o Pincel de estilo está ativo, exibe resumo + modos (Pintar / Medida / Marcas) + ação em lote
     if (state.tool === 'style' && !state.toolMuted) {
       var tracoNome = { fino: 'Fino', medio: 'Médio', forte: 'Forte', tracejado: 'Tracejado' }[state.strokePreset] || 'Médio';
       var camadaNome = state.layer === 'aux' ? 'Auxiliar' : 'Final';
       bar.hidden = false;
       bar.innerHTML =
         '<span class="mesa-ctx-tag">Estilo</span>' +
-        '<span style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.76rem;font-weight:700;padding:0 0.25rem;white-space:nowrap;">' +
-          '<span style="width:10px;height:10px;border-radius:999px;background:' + state.color + ';border:1px solid rgba(255,255,255,0.55);display:inline-block;"></span>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.styleMode === 'paint' ? ' ativo' : '') + '" data-ctx="style-mode-paint" title="Aplicar cor, traço e camada">' +
+          '<span style="width:9px;height:9px;border-radius:999px;background:' + state.color + ';border:1px solid rgba(255,255,255,0.6);display:inline-block;margin-right:3px;"></span>' +
           tracoNome + ' • ' + camadaNome +
-        '</span>' +
-        '<button type="button" class="mesa-ctx-btn destaque" data-ctx="style-all" title="Aplicar este estilo a todos os traços visíveis (preserva pontos e textos)">Aplicar a todos</button>' +
+        '</button>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.styleMode === 'measure' ? ' ativo' : '') + '" data-ctx="style-mode-measure" title="Clique em segmentos/arcos para fixar ou ocultar a medida">Medida</button>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.styleMode === 'ticks' ? ' ativo' : '') + '" data-ctx="style-mode-ticks" title="Clique em segmentos/arcos para alternar marcas de congruência (| / || / |||)">| ||</button>' +
+        '<button type="button" class="mesa-ctx-btn destaque" data-ctx="style-all" title="Aplicar estilo atual a todos os traços visíveis">Todos</button>' +
         '<button type="button" class="mesa-ctx-btn fechar" data-ctx="style-done" title="Sair do pincel de estilo">Concluir</button>';
       return;
     }
@@ -1472,6 +2095,14 @@
       var ehAtiva = !state.toolMuted && (tName === state.tool || (ehMob && tName === 'text' && state.tool === 'pencil'));
       toolBtns[i].classList.toggle('ativo', ehAtiva);
       toolBtns[i].classList.toggle('mutada', state.toolMuted);
+      toolBtns[i].setAttribute('aria-pressed', ehAtiva ? 'true' : 'false');
+    }
+
+    // Esconde construções rápidas do Professor enquanto um Desafio avaliado está ativo
+    var macrosWrap = document.getElementById('mesa-menu-macros');
+    if (macrosWrap) {
+      var emDesafio = global.CMAT_MESA_DESAFIOS && global.CMAT_MESA_DESAFIOS.isChallengeActive && global.CMAT_MESA_DESAFIOS.isChallengeActive();
+      macrosWrap.style.display = emDesafio ? 'none' : '';
     }
 
     var shell = document.getElementById('mesa-shell');
@@ -1509,6 +2140,7 @@
     var btnSnapGrid = document.getElementById('mesa-snap-grid');
     if (btnSnapGrid) {
       btnSnapGrid.classList.toggle('ativo', state.snapGrid);
+      btnSnapGrid.setAttribute('aria-pressed', state.snapGrid ? 'true' : 'false');
       btnSnapGrid.disabled = state.paper === 'branco';
     }
 
@@ -1715,6 +2347,32 @@
       } else if (act === 'style-done') {
         state.tool = 'segment';
         atualizarUI();
+      } else if (act === 'style-mode-paint') {
+        state.styleMode = 'paint';
+        atualizarUI();
+      } else if (act === 'style-mode-measure') {
+        state.styleMode = 'measure';
+        atualizarUI();
+        toast('Clique em segmentos ou arcos para fixar/ocultar a medida');
+      } else if (act === 'style-mode-ticks') {
+        state.styleMode = 'ticks';
+        atualizarUI();
+        toast('Clique em segmentos ou arcos para alternar marcas | / || / |||');
+      } else if (act === 'poly-hatch') {
+        state.polygonHatch = !state.polygonHatch;
+        atualizarBarraInstrumento();
+      } else if (act === 'poly-close') {
+        fecharPoligono();
+      } else if (act === 'poly-cancel') {
+        polygonDraft = null;
+        state.tool = 'segment';
+        atualizarUI();
+        renderAll();
+      } else if (act === 'macro-cancel') {
+        macroState = null;
+        state.tool = 'segment';
+        atualizarUI();
+        renderAll();
       } else if (act === 'note-text') {
         state.tool = 'text';
         state.toolMuted = false;
@@ -1769,6 +2427,119 @@
     document.getElementById('mesa-zoom-out').addEventListener('click', function () { setZoom(state.view.zoom / 1.15); });
     document.getElementById('mesa-zoom-in').addEventListener('click', function () { setZoom(state.view.zoom * 1.15); });
     document.getElementById('mesa-zoom-reset').addEventListener('click', resetView);
+    var btnFit = document.getElementById('mesa-zoom-fit');
+    if (btnFit) btnFit.addEventListener('click', fitView);
+
+    // Botão unificado de instrumentos no celular (1 toque abre/fecha a barra horizontal com os 4)
+    var instCombo = document.getElementById('mesa-inst-combo');
+    var instPop = document.getElementById('mesa-inst-pop');
+    function fecharInstPop() {
+      if (instPop) instPop.hidden = true;
+      if (instCombo) instCombo.setAttribute('aria-expanded', 'false');
+    }
+    if (instCombo && instPop) {
+      instCombo.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var abrir = instPop.hidden;
+        if (abrir) fecharEstiloPop();
+        instPop.hidden = !abrir;
+        instCombo.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      });
+      instPop.addEventListener('click', function (e) {
+        var btnP = e.target.closest('[data-inst-pick]');
+        if (!btnP) return;
+        alternarInstrumento(btnP.getAttribute('data-inst-pick'));
+        fecharInstPop();
+      });
+      document.addEventListener('click', function (e) {
+        if (!instPop.hidden && !instPop.contains(e.target) && !instCombo.contains(e.target)) {
+          fecharInstPop();
+        }
+      });
+    }
+
+    // Duplo clique: edita legenda de Texto OU fixa/oculta medida de segmento/arco
+    canvas.addEventListener('dblclick', function (e) {
+      var pt = clientToCanvas(e);
+      var w = s2w(pt.sx, pt.sy);
+      var hit = G.hitTestObject(w.x, w.y, state.objects, 14 / state.view.zoom, state.hideAux);
+      if (!hit) return;
+      if (hit.type === 'text') {
+        abrirModal('Editar legenda', 'Altere o texto da legenda:', {
+          input: true, value: hit.text || '', okLabel: 'Salvar'
+        }, function (val) {
+          var limpo = String(val || '').trim();
+          if (limpo && limpo !== hit.text) {
+            hit.text = limpo;
+            pushHistory();
+            renderAll();
+          }
+        });
+      } else if (hit.type === 'segment' || hit.type === 'arc') {
+        hit.showMeasure = !hit.showMeasure;
+        pushHistory();
+        renderAll();
+        toast(hit.showMeasure ? 'Medida fixada' : 'Medida oculta');
+      }
+    });
+
+    // Botões de SVG, Impressão A4, Replay, Polígono e Macros do menu ⋮
+    var btnSvg = document.getElementById('mesa-btn-svg');
+    if (btnSvg) btnSvg.addEventListener('click', function () { fecharMenuArq(); exportarSVG(); });
+    var btnPrint = document.getElementById('mesa-btn-print');
+    if (btnPrint) btnPrint.addEventListener('click', function () { fecharMenuArq(); imprimirFolha(); });
+    var btnReplay = document.getElementById('mesa-btn-replay');
+    if (btnReplay) btnReplay.addEventListener('click', function () { fecharMenuArq(); iniciarReplay(); });
+    var btnMenuPoly = document.getElementById('mesa-btn-menu-poly');
+    if (btnMenuPoly) {
+      btnMenuPoly.addEventListener('click', function () {
+        fecharMenuArq();
+        polygonDraft = [];
+        state.tool = 'polygon';
+        state.toolMuted = false;
+        atualizarUI();
+      });
+    }
+    var macroBtns = document.querySelectorAll('[data-macro]');
+    for (var mi = 0; mi < macroBtns.length; mi++) {
+      macroBtns[mi].addEventListener('click', function () {
+        fecharMenuArq();
+        iniciarMacro(this.getAttribute('data-macro'));
+      });
+    }
+
+    // Controles do player de Replay
+    var replayBar = document.getElementById('mesa-replay-bar');
+    if (replayBar) {
+      replayBar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-replay]');
+        if (!b || !replayState) return;
+        var ra = b.getAttribute('data-replay');
+        if (ra === 'first') aplicarPassoReplay(0);
+        else if (ra === 'prev') aplicarPassoReplay(replayState.idx - 1);
+        else if (ra === 'next') aplicarPassoReplay(replayState.idx + 1);
+        else if (ra === 'close') fecharReplay();
+        else if (ra === 'play') {
+          if (replayState.timer) {
+            clearInterval(replayState.timer);
+            replayState.timer = null;
+          } else {
+            if (replayState.idx >= hist.length - 1) aplicarPassoReplay(0);
+            replayState.timer = setInterval(function () {
+              if (!replayState) return;
+              if (replayState.idx >= hist.length - 1) {
+                clearInterval(replayState.timer);
+                replayState.timer = null;
+                atualizarReplayUI();
+                return;
+              }
+              aplicarPassoReplay(replayState.idx + 1);
+            }, 900);
+          }
+          atualizarReplayUI();
+        }
+      });
+    }
     document.getElementById('mesa-papel-select').addEventListener('change', function () {
       state.paper = this.value;
       atualizarUI();
@@ -2020,11 +2791,24 @@
       else if (k === 'd') { state.tool = 'point'; state.toolMuted = false; atualizarUI(); }
       else if (k === 'e') { state.tool = 'eraser'; state.toolMuted = false; atualizarUI(); }
       else if (k === 'b') { state.tool = 'style'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'g') { polygonDraft = []; state.tool = 'polygon'; state.toolMuted = false; atualizarUI(); }
       else if (k === 'r') { instCtrl.toggle('ruler'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
       else if (k === 'q') { instCtrl.toggle('setSquare'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
       else if (k === 'c') { instCtrl.toggle('compass'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
       else if (k === 't') { instCtrl.toggle('protractor'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
-      else if (k === 'escape') { fecharMenuArq(); fecharModal(); fecharAjuda(); }
+      else if (k === 'escape') {
+        fecharMenuArq();
+        fecharModal();
+        fecharAjuda();
+        if (replayState) fecharReplay();
+        if (polygonDraft || macroState || state.tool === 'eraser' || state.tool === 'style' || state.tool === 'polygon' || state.tool === 'macro') {
+          polygonDraft = null;
+          macroState = null;
+          state.tool = 'segment';
+          atualizarUI();
+          renderAll();
+        }
+      }
     });
 
     window.addEventListener('keyup', function (e) {

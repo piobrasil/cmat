@@ -379,6 +379,7 @@
     close: function () { togglePainel(false); },
     openChallenge: abrirDesafio,
     verify: verificarAtual,
+    isChallengeActive: function () { return !!(desafioAtivo && modoAtivo === 'desafio'); },
     resumoSerie: function (serie) { return resumoSerie(serie, carregarProgresso()); }
   };
 
