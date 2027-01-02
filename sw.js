@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v67';
+var CACHE_NOME = 'cmat-pwa-v68';
 var PRECACHE = [
   './',
   './index.html',
@@ -21,6 +21,7 @@ var PRECACHE = [
   './9ano/conquiste-pontos.html',
   './arena.html',
   './mesa-geometrica.html',
+  './area-olimpica.html',
   './lab-grafico.html',
   './manifest.webmanifest',
   './favicon.svg',
@@ -37,6 +38,7 @@ var PRECACHE = [
   './assets/css/cmat-mapa.css',
   './assets/css/cmat-arena.css',
   './assets/css/cmat-mesa.css',
+  './assets/css/cmat-olimpica.css',
   './assets/css/cmat-lab-grafico.css',
   './assets/css/cmat-conquiste-pontos.css',
   './assets/vendor/fonts/PlusJakartaSans-latin.woff2',
@@ -59,6 +61,10 @@ var PRECACHE = [
   './assets/js/cmat-mesa-app.js',
   './assets/js/cmat-mesa-desafios.js',
   './dados/mesa-desafios.js',
+  './dados/olimpica-conteudo.js',
+  './assets/js/cmat-olimpica-figs.js',
+  './assets/js/cmat-olimpica-sims.js',
+  './assets/js/cmat-olimpica.js',
   './assets/js/cmat-perfil.js',
   './assets/js/cmat-conquiste-pontos.js',
   './dados/catalogo-desafios.js',

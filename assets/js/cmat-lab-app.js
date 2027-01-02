@@ -1965,6 +1965,8 @@
 
     document.getElementById('lg-cat-3d').classList.toggle('ativo', is3d);
     document.getElementById('lg-cat-alg').classList.toggle('ativo', isAlg);
+    var catGraphEl = document.getElementById('lg-cat-graph');
+    if (catGraphEl) catGraphEl.classList.toggle('ativo', is2d);
 
     if (!skipHideStrips) {
       document.getElementById('lg-strip-alg').hidden = !isAlg;
@@ -2444,6 +2446,11 @@
 
   /* ---------------- Inicialização ---------------- */
   function init() {
+    // Em telas pequenas (celular), começa com o painel lateral recolhido!
+    if (window.innerWidth <= 780) {
+      var wsInit = document.getElementById('lg-workspace');
+      if (wsInit) wsInit.classList.add('sidebar-closed');
+    }
     vp = new Viewport(stage, canvas, svg, tooltipLayer, {
       onViewChange: function () {
         recomputeNotablePoints();
@@ -2481,7 +2488,8 @@
 
     document.getElementById('lg-active-tool-cancel').addEventListener('click', function () { setTool('move'); });
 
-    // Sub-barras Álgebra / Geometria 2D / 3D / Analítica
+    // Botão principal Gráfico (sempre leva à tela inicial 2D; aberto no desktop, recolhido no celular)
+    var catGraph = document.getElementById('lg-cat-graph');
     var salg = document.getElementById('lg-strip-alg');
     var s2d = document.getElementById('lg-strip-2d');
     var s3d = document.getElementById('lg-strip-3d');
@@ -2489,6 +2497,21 @@
     var catAlg = document.getElementById('lg-cat-alg');
     var cat2d = document.getElementById('lg-cat-2d');
     var catGa = document.getElementById('lg-cat-ga');
+
+    if (catGraph) {
+      catGraph.addEventListener('click', function () {
+        setMode('2d');
+        s2d.hidden = true; salg.hidden = true; s3d.hidden = true; sga.hidden = true;
+        cat2d.classList.toggle('ativo', ui.tool !== 'move');
+        catGa.classList.remove('ativo');
+        var wsG = document.getElementById('lg-workspace');
+        if (wsG) {
+          if (window.innerWidth > 780) wsG.classList.remove('sidebar-closed');
+          else wsG.classList.add('sidebar-closed');
+        }
+        setTimeout(function () { vp.resize(); }, 220);
+      });
+    }
 
     catAlg.addEventListener('click', function () {
       if (state.mode === 'alg') setMode('2d');
@@ -2812,13 +2835,19 @@
       ui.editPolygon = pbApi.editPolygon;
     }
 
-    document.getElementById('lg-sidebar-toggle').addEventListener('click', function () {
-      document.getElementById('lg-workspace').classList.toggle('sidebar-closed');
+    var toggleSidebar = function (forceClosed) {
+      var ws = document.getElementById('lg-workspace');
+      if (!ws) return;
+      if (typeof forceClosed === 'boolean') ws.classList.toggle('sidebar-closed', forceClosed);
+      else ws.classList.toggle('sidebar-closed');
       setTimeout(function () {
         vp.resize();
         if (vp3d) vp3d.resize();
       }, 220);
-    });
+    };
+    document.getElementById('lg-sidebar-toggle').addEventListener('click', function () { toggleSidebar(); });
+    var sbCloseBtn = document.getElementById('lg-sidebar-close');
+    if (sbCloseBtn) sbCloseBtn.addEventListener('click', function () { toggleSidebar(true); });
 
     // ResizeObserver garante que tanto 2D quanto 3D acompanhem a largura ao recolher barra ou redimensionar!
     if (typeof ResizeObserver !== 'undefined') {

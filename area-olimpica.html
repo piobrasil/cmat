@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Área Olímpica da CMAT: problemas no estilo OBMEP com pistas progressivas, técnicas visuais, simulações interativas, videoteca visual e curadoria de olimpíadas • Prof. Pedro Ivo Brasil." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>CMAT — Área Olímpica (OBMEP &amp; Desafios)</title>
+  <link rel="stylesheet" href="assets/css/cmat.css" />
+  <link rel="stylesheet" href="assets/css/cmat-olimpica.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
+  <link rel="manifest" href="manifest.webmanifest?v=2" />
+</head>
+<body data-base="./" data-pagina="area-olimpica.html">
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || '');
+      var s = p.get('serie') || '9ano';
+      if (['7ano', '8ano', '9ano'].indexOf(s) === -1) s = '9ano';
+      document.body.setAttribute('data-serie', s);
+    })();
+  </script>
+
+  <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a id="olim-brand-home" href="index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle><path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path><path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path></svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span id="olim-trilha-serie">9º Ano</span><span>›</span><strong>Área Olímpica</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <!-- ==================== GAVETA LATERAL ==================== -->
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT">
+    <div class="gaveta-topo">
+      <div>
+        <strong id="olim-gaveta-titulo" style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 9º Ano</strong>
+        <span style="font-size: 0.78rem; color: var(--text-sec);">Área Olímpica &amp; Navegação</span>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="olim-wrap">
+    <section class="olim-hero" aria-label="Apresentação da Área Olímpica">
+      <div class="olim-hero-topo">
+        <div>
+          <span id="olim-hero-kicker" class="kicker">Treinamento Livre • OBMEP Nível 2</span>
+          <div class="olim-hero-tit">
+            <span class="olim-hero-ico" aria-hidden="true">
+              <!-- Logotipo geométrico autoral da Área Olímpica: hexágono de precisão + três anéis entrelaçados + ápice -->
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="14,2.4 24,8.2 24,19.8 14,25.6 4,19.8 4,8.2" stroke-width="1.9"></polygon>
+                <circle cx="14" cy="11.2" r="3.4" stroke-width="1.85"></circle>
+                <circle cx="10.7" cy="16.4" r="3.4" stroke-width="1.85"></circle>
+                <circle cx="17.3" cy="16.4" r="3.4" stroke-width="1.85"></circle>
+              </svg>
+            </span>
+            <h1>Área Olímpica</h1>
+          </div>
+          <p class="olim-hero-sub">
+            Treinamento exploratório com <strong>problemas inéditos no estilo OBMEP</strong>, pistas progressivas, <strong>técnicas visuais</strong>, <strong>simulações interativas</strong> 100% offline e <strong>videoteca com reprodução interna</strong> em segunda tela.
+          </p>
+        </div>
+      </div>
+
+      <div class="olim-kpis" aria-label="Resumo de conteúdo">
+        <div class="olim-kpi">
+          <strong id="olim-stat-feitos" class="olim-kpi-val serie">0/9</strong>
+          <span id="olim-stat-feitos-lbl" class="olim-kpi-lbl">Feitos no seu nível</span>
+          <div class="olim-kpi-bar"><span id="olim-stat-bar" style="width:0%;"></span></div>
+        </div>
+        <div class="olim-kpi">
+          <strong id="olim-stat-tec" class="olim-kpi-val">6</strong>
+          <span class="olim-kpi-lbl">Técnicas visuais</span>
+        </div>
+        <div class="olim-kpi">
+          <strong id="olim-stat-sims" class="olim-kpi-val">4</strong>
+          <span class="olim-kpi-lbl">Simulações com guia</span>
+        </div>
+        <div class="olim-kpi">
+          <strong id="olim-stat-vids" class="olim-kpi-val">20</strong>
+          <span class="olim-kpi-lbl">Vídeos e playlists</span>
+        </div>
+      </div>
+
+      <div class="olim-hero-rodape">
+        <span id="olim-dica-serie" class="olim-dica-topo">Pré-filtrado para o seu nível escolar. Use o seletor abaixo se quiser explorar também o outro nível.</span>
+        <button type="button" id="olim-hero-cta" class="olim-cta-pill">Explorar simulações →</button>
+      </div>
+    </section>
+
+    <!-- Abas no novo padrão CMAT (zero emojis) -->
+    <nav class="olim-abas" role="tablist" aria-label="Seções da Área Olímpica">
+      <button type="button" class="olim-aba-btn ativo" role="tab" aria-selected="true" data-aba="problemas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+        <span>Banco de Problemas</span>
+        <span id="olim-cont-prob-aba" class="olim-aba-cont">—</span>
+      </button>
+      <button type="button" class="olim-aba-btn" role="tab" aria-selected="false" data-aba="tecnicas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>Textos &amp; Técnicas</span>
+        <span id="olim-cont-tec-aba" class="olim-aba-cont">6</span>
+      </button>
+      <button type="button" class="olim-aba-btn" role="tab" aria-selected="false" data-aba="simulacoes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+        <span>Simulações</span>
+        <span class="olim-aba-cont">4</span>
+      </button>
+      <button type="button" class="olim-aba-btn" role="tab" aria-selected="false" data-aba="videoteca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg>
+        <span>Videoteca</span>
+        <span id="olim-cont-vid-aba" class="olim-aba-cont">20</span>
+      </button>
+      <button type="button" class="olim-aba-btn" role="tab" aria-selected="false" data-aba="mundo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><line x1="2.5" y1="12" x2="21.5" y2="12"></line><path d="M12 2.5a15 15 0 0 1 0 19"></path><path d="M12 2.5a15 15 0 0 0 0 19"></path></svg>
+        <span>Mundo Afora &amp; Links</span>
+      </button>
+    </nav>
+
+    <!-- Aba 1: Banco de Problemas -->
+    <section id="painel-problemas" class="olim-painel ativo" role="tabpanel">
+      <div class="olim-sec">
+        <div class="olim-sec-head">
+          <div>
+            <span class="kicker">Prática Guiada</span>
+            <h2>Banco de Problemas</h2>
+            <p class="olim-sec-desc">Tente resolver usando as <strong>pistas progressivas</strong> antes de abrir a solução completa.</p>
+          </div>
+        </div>
+        <div class="olim-filtros">
+          <select id="olim-filtro-nivel" class="olim-select" aria-label="Filtrar por nível escolar">
+            <option value="2">Nível 2 (8º e 9º Anos)</option>
+            <option value="1">Nível 1 (6º e 7º Anos)</option>
+            <option value="todos">Todos os níveis (6º–9º)</option>
+          </select>
+          <select id="olim-filtro-tema" class="olim-select" aria-label="Filtrar por tema">
+            <option value="todos">Todos os temas</option>
+          </select>
+          <select id="olim-filtro-formato" class="olim-select" aria-label="Filtrar por formato">
+            <option value="todos">Todos os formatos</option>
+            <option value="multipla">Múltipla escolha</option>
+            <option value="discursiva">Discursiva guiada</option>
+          </select>
+          <input id="olim-filtro-busca" type="search" class="olim-input" placeholder="Buscar problema, tema ou código..." />
+          <span id="olim-contagem-prob" class="olim-contagem">—</span>
+        </div>
+        <div id="olim-lista-problemas" class="olim-grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Aba 2: Textos & Técnicas -->
+    <section id="painel-tecnicas" class="olim-painel" role="tabpanel">
+      <div class="olim-sec">
+        <div class="olim-sec-head">
+          <div>
+            <span class="kicker">Estratégias Fundamentais</span>
+            <h2>Textos &amp; Técnicas Olímpicas</h2>
+            <p class="olim-sec-desc">Ideias centrais ilustradas para destravar questões de lógica, contagem, aritmética e geometria.</p>
+          </div>
+        </div>
+        <div id="olim-banner-retorno"></div>
+        <div id="olim-lista-tecnicas" class="olim-grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Aba 3: Simulações -->
+    <section id="painel-simulacoes" class="olim-painel" role="tabpanel">
+      <div class="olim-sec">
+        <div class="olim-sec-head">
+          <div>
+            <span class="kicker">Laboratórios 100% Offline</span>
+            <h2>Animações &amp; Simulações</h2>
+            <p class="olim-sec-desc">Manipule cada modelo diretamente e clique em <strong>Guia detalhado</strong> para ler a demonstração passo a passo e desafios extras.</p>
+          </div>
+        </div>
+        <div id="olim-lista-simulacoes" class="olim-sim-grid"></div>
+      </div>
+    </section>
+
+    <!-- Aba 4: Videoteca Visual -->
+    <section id="painel-videoteca" class="olim-painel" role="tabpanel">
+      <div class="olim-sec">
+        <div class="olim-sec-head">
+          <div>
+            <span class="kicker">Reprodução Interna em Segunda Tela</span>
+            <h2>Videoteca Olímpica</h2>
+            <p class="olim-sec-desc">16 aulas e episódios individuais (Brasil, Portugal e canais internacionais com legendas) + 4 playlists completas — tudo roda aqui dentro da CMAT.</p>
+          </div>
+        </div>
+        <div class="olim-vid-barra-custom">
+          <strong>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg>
+            Segunda tela rápida:
+          </strong>
+          <input id="olim-vid-url-input" type="url" class="olim-input" placeholder="Cole qualquer link de vídeo ou playlist do YouTube para assistir aqui..." />
+          <button id="olim-vid-url-btn" type="button" class="olim-btn primario">Reproduzir na CMAT</button>
+        </div>
+        <div class="olim-filtros">
+          <select id="olim-vid-filtro-cat" class="olim-select" aria-label="Filtrar vídeos por categoria">
+            <option value="todas">Todas as categorias</option>
+          </select>
+          <select id="olim-vid-filtro-tipo" class="olim-select" aria-label="Filtrar por tipo">
+            <option value="todos">Vídeos e playlists</option>
+            <option value="video">Somente vídeos individuais</option>
+            <option value="playlist">Somente playlists completas</option>
+          </select>
+          <input id="olim-vid-filtro-busca" type="search" class="olim-input" placeholder="Buscar título, canal ou assunto..." />
+          <span id="olim-contagem-vids" class="olim-contagem">20 itens</span>
+        </div>
+        <div id="olim-lista-videos" class="olim-vid-grid"></div>
+      </div>
+    </section>
+
+    <!-- Aba 5: Mundo Afora & Links -->
+    <section id="painel-mundo" class="olim-painel" role="tabpanel">
+      <div id="olim-lista-mundo"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: GUIA DETALHADO DA SIMULAÇÃO ==================== -->
+  <div id="olim-guia-fundo" class="olim-guia-fundo" role="dialog" aria-modal="true" aria-labelledby="olim-guia-titulo">
+    <div class="olim-guia-modal">
+      <div class="olim-guia-topo">
+        <div>
+          <span id="olim-guia-kicker" class="kicker">Guia da Simulação</span>
+          <h2 id="olim-guia-titulo" style="margin:0.18rem 0 0;font-size:1.22rem;font-weight:800;color:#0f172a;">Título</h2>
+        </div>
+        <button id="olim-guia-fechar" type="button" class="btn-fechar" aria-label="Fechar guia">✕</button>
+      </div>
+      <div id="olim-guia-corpo"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SEGUNDA TELA: REPRODUTOR DE VÍDEO ==================== -->
+  <div id="olim-cinema-fundo" class="olim-cinema-fundo" role="dialog" aria-modal="true" aria-labelledby="olim-cinema-titulo">
+    <div class="olim-cinema-modal">
+      <div class="olim-cinema-topo">
+        <div>
+          <div id="olim-cinema-canal" class="olim-cinema-canal">Videoteca Olímpica</div>
+        </div>
+        <button id="olim-cinema-fechar" type="button" class="olim-cinema-fechar" aria-label="Fechar reprodutor">✕</button>
+      </div>
+      <div id="olim-cinema-palco" class="olim-cinema-palco"></div>
+      <div class="olim-cinema-info">
+        <div>
+          <h2 id="olim-cinema-titulo" class="olim-cinema-titulo">Título</h2>
+          <p id="olim-cinema-desc" class="olim-cinema-desc"></p>
+          <div id="olim-cinema-tags" class="olim-vid-tags" style="margin-top:0.7rem;"></div>
+        </div>
+        <aside id="olim-cinema-lateral" class="olim-cinema-lateral"></aside>
+      </div>
+      <div class="olim-cinema-fila">
+        <div class="olim-cinema-fila-tit">Continuar assistindo sem sair da CMAT</div>
+        <div id="olim-cinema-fila-lista" class="olim-cinema-fila-lista"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <footer>
+    CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong>
+  </footer>
+
+  <script src="dados/olimpica-conteudo.js"></script>
+  <script src="assets/js/cmat-core.js"></script>
+  <script src="assets/js/cmat-olimpica-figs.js"></script>
+  <script src="assets/js/cmat-olimpica-sims.js"></script>
+  <script src="assets/js/cmat-olimpica.js"></script>
+</body>
+</html>

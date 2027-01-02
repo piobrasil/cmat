@@ -1276,7 +1276,7 @@
     var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
     var ICO_COMPASS = icoNav('<circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path>');
     var ICO_STAR = icoNav('<polygon points="12 3.2 14.7 8.8 20.8 9.6 16.3 13.8 17.4 19.9 12 16.9 6.6 19.9 7.7 13.8 3.2 9.6 9.3 8.8 12 3.2"></polygon>');
-    var ICO_TROPHY = icoNav('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>');
+    var ICO_TROPHY = icoNav('<polygon points="12 2.4 20.5 7.3 20.5 16.7 12 21.6 3.5 16.7 3.5 7.3"></polygon><circle cx="12" cy="9.6" r="2.7"></circle><circle cx="9.3" cy="13.9" r="2.7"></circle><circle cx="14.7" cy="13.9" r="2.7"></circle>');
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
 
     // Atalho fixo "Conheça a CMAT" (campanha fica acessível na página inicial e na Arena CMAT)
