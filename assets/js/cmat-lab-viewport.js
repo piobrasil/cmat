@@ -775,10 +775,41 @@
       ctx.restore();
     }
 
-    // 2) Boxplot (Diagrama de Caixa dos valores de Y, exibido horizontalmente)
+    // 1b) Polígono de frequências (liga os pontos médios das classes)
+    if (item.showFreqPolygon && stt && stt.bins && stt.bins.length) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = this.projectorMode ? 3.2 : 2.4;
+      ctx.beginPath();
+      for (var fi = 0; fi < stt.bins.length; fi++) {
+        var fbn = stt.bins[fi];
+        var fsp = this.w2s(fbn.mid !== undefined ? fbn.mid : 0.5 * (fbn.x0 + fbn.x1), fbn.count);
+        if (fi === 0) ctx.moveTo(fsp.x, fsp.y);
+        else ctx.lineTo(fsp.x, fsp.y);
+      }
+      ctx.stroke();
+      for (var fi2 = 0; fi2 < stt.bins.length; fi2++) {
+        var fbn2 = stt.bins[fi2];
+        var fsp2 = this.w2s(fbn2.mid !== undefined ? fbn2.mid : 0.5 * (fbn2.x0 + fbn2.x1), fbn2.count);
+        ctx.beginPath();
+        ctx.arc(fsp2.x, fsp2.y, this.projectorMode ? 4.8 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 2) Boxplot (Diagrama de Caixa dos valores de Y, empilhado quando há 2+ tabelas!)
     if (item.showBoxplot && stt) {
       ctx.save();
-      var boxCy = Math.max(46, Math.min(this.height - 52, this.w2s(0, 0).y - 26));
+      var boxIdx = 0;
+      var exprsAll = (this.data && this.data.expressions) || [];
+      for (var bxi = 0; bxi < exprsAll.length; bxi++) {
+        var exi = exprsAll[bxi];
+        if (exi.id === item.id) break;
+        if (exi.type === 'table' && exi.visible && exi.showBoxplot) boxIdx++;
+      }
+      var boxCy = Math.max(46, Math.min(this.height - 52, this.w2s(0, 0).y - 26 - boxIdx * 54));
       var bh = this.projectorMode ? 30 : 24;
       var xMinW = this.w2s(stt.whiskerLowY, 0).x;
       var xQ1 = this.w2s(stt.q1Y, 0).x;
@@ -1361,6 +1392,31 @@
     for (var k = 0; k < objs.length; k++) {
       var p = objs[k];
       if (!p.visible || !p.defined || !G.isPointLike(p)) continue;
+      if (p.trace) {
+        p._tracePts = p._tracePts || [];
+        var lastT = p._tracePts[p._tracePts.length - 1];
+        if (!lastT || Math.hypot(p.computed.x - lastT.x, p.computed.y - lastT.y) > 0.04) {
+          p._tracePts.push({ x: p.computed.x, y: p.computed.y });
+          if (p._tracePts.length > 260) p._tracePts.shift();
+        }
+        if (p._tracePts.length >= 2) {
+          var tCol = p.color || '#2563eb';
+          var dTrace = '';
+          for (var ti = 0; ti < p._tracePts.length; ti++) {
+            var tsp = this.w2s(p._tracePts[ti].x, p._tracePts[ti].y);
+            dTrace += (ti === 0 ? 'M' : 'L') + tsp.x.toFixed(1) + ',' + tsp.y.toFixed(1);
+          }
+          createSvgEl('path', {
+            d: dTrace,
+            fill: 'none',
+            stroke: tCol,
+            'stroke-width': proj ? 2.6 : 1.9,
+            'stroke-opacity': 0.55,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round'
+          }, this.gLines);
+        }
+      }
       var sp = this.w2s(p.computed.x, p.computed.y);
       var isDep = p.type !== 'point';
       var isSel = pending.indexOf(p.id) !== -1 || this.data.hoverPointId === p.id;

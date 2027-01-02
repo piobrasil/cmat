@@ -2149,6 +2149,280 @@
     }
   }
 
+  /* =========================================================================
+     CAS v3: Cramer 2×2, Inequação Produto/Quociente, Soma de Frações Algébricas
+             e Operações entre Matrizes (A + B, A - B, A * B)
+     ========================================================================= */
+  function solveSystem2x2Cramer(rawInput) {
+    var lines = String(rawInput || '').split(/[;\n|]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (lines.length < 2) return { ok: false, error: 'Informe 2 equações lineares (uma por linha).' };
+    try {
+      var eq = [];
+      for (var i = 0; i < 2; i++) {
+        var pts = lines[i].replace(/−/g, '-').split('=');
+        if (pts.length !== 2) return { ok: false, error: 'Equação ' + (i + 1) + ' inválida.' };
+        var l = astToLinXY(P.parseExpression(pts[0]));
+        var r = astToLinXY(P.parseExpression(pts[1]));
+        if (!l || !r) return { ok: false, error: 'Use apenas termos lineares em x e y.' };
+        eq.push({ a: l.a - r.a, b: l.b - r.b, c: r.c - l.c });
+      }
+      var a1 = eq[0].a, b1 = eq[0].b, c1 = eq[0].c;
+      var a2 = eq[1].a, b2 = eq[1].b, c2 = eq[1].c;
+      var D = a1 * b2 - a2 * b1;
+      var Dx = c1 * b2 - c2 * b1;
+      var Dy = a1 * c2 - a2 * c1;
+      var steps = [
+        { label: 'Sistema na forma padrão', tex: '\\begin{cases} ' + fmtLinEqXY(a1, b1, c1) + ' \\\\ ' + fmtLinEqXY(a2, b2, c2) + ' \\end{cases}' },
+        { label: 'Determinante principal D', tex: 'D = \\begin{vmatrix} ' + toExactLatex(a1) + ' & ' + toExactLatex(b1) + ' \\\\ ' + toExactLatex(a2) + ' & ' + toExactLatex(b2) + ' \\end{vmatrix} = ' + toExactLatex(D) }
+      ];
+      if (Math.abs(D) < 1e-10) {
+        var isSPI = Math.abs(Dx) < 1e-10 && Math.abs(Dy) < 1e-10;
+        steps.push({ label: 'Determinantes secundários', tex: 'D_x = ' + toExactLatex(Dx) + ',\\; D_y = ' + toExactLatex(Dy) });
+        steps.push({ label: 'Classificação por Cramer', tex: isSPI ? '\\text{SPI — Infinitas soluções}' : '\\text{SI — Sistema impossível}', final: true });
+        return { ok: true, sysMethod: 'cramer', steps: steps.map(function (s) { return s.tex; }), stepDetails: steps, note: isSPI ? 'SPI (Infinitas soluções • Cramer)' : 'SI (Sistema impossível • Cramer)' };
+      }
+      var xv = Dx / D, yv = Dy / D;
+      steps.push({ label: 'Determinante Dₓ (substitui coluna de x pelos termos independentes)', tex: 'D_x = \\begin{vmatrix} ' + toExactLatex(c1) + ' & ' + toExactLatex(b1) + ' \\\\ ' + toExactLatex(c2) + ' & ' + toExactLatex(b2) + ' \\end{vmatrix} = ' + toExactLatex(Dx) });
+      steps.push({ label: 'Determinante Dᵧ (substitui coluna de y pelos termos independentes)', tex: 'D_y = \\begin{vmatrix} ' + toExactLatex(a1) + ' & ' + toExactLatex(c1) + ' \\\\ ' + toExactLatex(a2) + ' & ' + toExactLatex(c2) + ' \\end{vmatrix} = ' + toExactLatex(Dy) });
+      steps.push({ label: 'Cálculo de x e y', tex: 'x = \\frac{D_x}{D} = ' + fmtExactRoot(xv) + ', \\qquad y = \\frac{D_y}{D} = ' + fmtExactRoot(yv) });
+      steps.push({ label: 'Conjunto solução', tex: 'S = \\left\\{\\left(' + fmtExactRoot(xv) + ';\\; ' + fmtExactRoot(yv) + '\\right)\\right\\}', final: true });
+      var plotExprs = [];
+      if (Math.abs(b1) > 1e-9) plotExprs.push('y = (' + (c1 / b1) + ') + (' + (-a1 / b1) + ')*x');
+      if (Math.abs(b2) > 1e-9) plotExprs.push('y = (' + (c2 / b2) + ') + (' + (-a2 / b2) + ')*x');
+      return {
+        ok: true, sysMethod: 'cramer',
+        steps: steps.map(function (s) { return s.tex; }), stepDetails: steps,
+        note: 'SPD — Regra de Cramer aplicada!',
+        plotExprs: plotExprs
+      };
+    } catch (err) {
+      return { ok: false, error: err.message || 'Sistema inválido.' };
+    }
+  }
+
+  function solveProductQuotientInequality(rawInput) {
+    var s = String(rawInput || '').trim().replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/−/g, '-');
+    var m = s.match(/^([\s\S]+?)(<=|>=|<|>)\s*0$/);
+    if (!m) return null;
+    var expr = m[1].trim(), op = m[2];
+    var sp = splitTopLevelFrac(expr);
+    if (!sp) return null;
+    try {
+      var pN = astToPoly(P.parseExpression(sp.num), 'x');
+      var pD = astToPoly(P.parseExpression(sp.den), 'x');
+      if (!pN || !pD) return null;
+      var fN = factorPolyComplete(pN);
+      var fD = factorPolyComplete(pD);
+      if (fN.leftover.length > 1 || fD.leftover.length > 1) return null;
+      var strict = (op === '<' || op === '>');
+      var wantPos = (op === '>' || op === '>=');
+      var leadSign = (fN.lead / fD.lead) >= 0 ? 1 : -1;
+
+      var critMap = [];
+      var pushCrit = function (r, isDen) {
+        var found = critMap.find(function (c) { return Math.abs(c.val - r) < 1e-6; });
+        if (found) { found.mult++; if (isDen) found.isDen = true; }
+        else critMap.push({ val: r, mult: 1, isDen: !!isDen });
+      };
+      fN.roots.forEach(function (r) { pushCrit(r, false); });
+      fD.roots.forEach(function (r) { pushCrit(r, true); });
+      critMap.sort(function (a, b) { return a.val - b.val; });
+
+      var steps = [
+        { label: 'Inequação quociente / produto', tex: '\\frac{' + polyToLatex(pN, 'x') + '}{' + polyToLatex(pD, 'x') + '} ' + opLatex(op) + ' 0' },
+        { label: 'Fatoração e raízes críticas', tex: '\\frac{' + formatFactoredProduct(fN.lead, fN.roots, fN.leftover) + '}{' + formatFactoredProduct(fD.lead, fD.roots, fD.leftover) + '} ' + opLatex(op) + ' 0' }
+      ];
+      if (fD.roots.length) {
+        var denUniq = critMap.filter(function (c) { return c.isDen; }).map(function (c) { return fmtExactRoot(c.val); });
+        steps.push({ label: 'Restrição (denominador ≠ 0)', tex: 'x \\ne ' + denUniq.join(',\\; x \\ne ') });
+      }
+
+      // Constrói tabela de sinais por intervalo
+      var cols = ['c'];
+      var hdr = ['x'];
+      var rowOut = ['f(x)'];
+      var pts = [-Infinity].concat(critMap.map(function (c) { return c.val; })).concat([Infinity]);
+      var okIntervals = [];
+      var evalAtSample = function (x) {
+        var vN = evalPolyAt(pN, x), vD = evalPolyAt(pD, x);
+        return vN / vD;
+      };
+      for (var i = 0; i < pts.length - 1; i++) {
+        var lo = pts[i], hi = pts[i + 1];
+        var sample = lo === -Infinity ? (hi === Infinity ? 0 : hi - 1) : (hi === Infinity ? lo + 1 : 0.5 * (lo + hi));
+        var val = evalAtSample(sample);
+        var sgn = val > 0 ? '+' : '-';
+        cols.push('c');
+        hdr.push('');
+        rowOut.push(sgn);
+        var match = wantPos ? (val > 0) : (val < 0);
+        if (match) {
+          var loInc = lo !== -Infinity && !strict && !critMap[i - 1].isDen;
+          var hiInc = hi !== Infinity && !strict && !critMap[i].isDen;
+          okIntervals.push(intervalTex(lo === -Infinity ? -Infinity : fmtExactRoot(lo), hi === Infinity ? Infinity : fmtExactRoot(hi), loInc, hiInc));
+        }
+        if (hi !== Infinity) {
+          var cm = critMap[i];
+          cols.push('c');
+          hdr.push(fmtExactRoot(hi));
+          rowOut.push(cm.isDen ? '\\nexists' : '0');
+          if (!strict && !cm.isDen && okIntervals.length === 0 && i === pts.length - 2) {
+            // handled below if isolated zero
+          }
+        }
+      }
+      void leadSign;
+      steps.push({
+        label: 'Varal de sinais combinado',
+        tex: '\\begin{array}{' + cols[0] + '|' + cols.slice(1).join('') + '} ' + hdr.join(' & ') + ' \\\\ \\hline ' + rowOut.join(' & ') + ' \\end{array}'
+      });
+      var solTex = okIntervals.length ? ('S = ' + okIntervals.join(' \\cup ')) : 'S = \\varnothing';
+      steps.push({ label: 'Conjunto solução', tex: solTex, final: true });
+      return {
+        ok: true,
+        steps: steps.map(function (st) { return st.tex; }),
+        stepDetails: steps,
+        note: 'Inequação quociente resolvida com varal de sinais múltiplo!',
+        plotExpr: 'y = (' + sp.num + ')/(' + sp.den + ')'
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function addSubAlgFractions(rawInput) {
+    var s = String(rawInput || '').trim().replace(/−/g, '-');
+    // Detecta topo: (A)/(B) + (C)/(D)  ou  (A)/(B) - (C)/(D)
+    var depth = 0, opIdx = -1, opCh = '+';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      else if (depth === 0 && (ch === '+' || ch === '-') && i > 0) {
+        var left = s.slice(0, i).trim(), right = s.slice(i + 1).trim();
+        if (left.indexOf('/') !== -1 && right.indexOf('/') !== -1) {
+          opIdx = i; opCh = ch; break;
+        }
+      }
+    }
+    if (opIdx === -1) return null;
+    var sp1 = splitTopLevelFrac(s.slice(0, opIdx).trim());
+    var sp2 = splitTopLevelFrac(s.slice(opIdx + 1).trim());
+    if (!sp1 || !sp2) return null;
+    try {
+      var n1 = astToPoly(P.parseExpression(sp1.num), 'x');
+      var d1 = astToPoly(P.parseExpression(sp1.den), 'x');
+      var n2 = astToPoly(P.parseExpression(sp2.num), 'x');
+      var d2 = astToPoly(P.parseExpression(sp2.den), 'x');
+      if (!n1 || !d1 || !n2 || !d2) return null;
+      var sgn = opCh === '-' ? -1 : 1;
+      var numSum = polyAdd(polyMul(n1, d2), polyMul(n2, d1), sgn);
+      var denProd = polyMul(d1, d2);
+      var steps = [
+        { label: 'Operação original', tex: '\\frac{' + polyToLatex(n1, 'x') + '}{' + polyToLatex(d1, 'x') + '} ' + opCh + ' \\frac{' + polyToLatex(n2, 'x') + '}{' + polyToLatex(d2, 'x') + '}' },
+        { label: 'Denominador comum (MMC) e produto cruzado', tex: '\\frac{(' + polyToLatex(n1, 'x') + ')(' + polyToLatex(d2, 'x') + ') ' + opCh + ' (' + polyToLatex(n2, 'x') + ')(' + polyToLatex(d1, 'x') + ')}{(' + polyToLatex(d1, 'x') + ')(' + polyToLatex(d2, 'x') + ')}' },
+        { label: 'Expandindo e somando termos semelhantes', tex: '\\frac{' + polyToLatex(numSum, 'x') + '}{' + polyToLatex(denProd, 'x') + '}' }
+      ];
+      var fD = factorPolyComplete(denProd);
+      var fN = factorPolyComplete(numSum);
+      var restr = fD.roots.filter(function (v, idx, arr) { return arr.findIndex(function (u) { return Math.abs(u - v) < 1e-6; }) === idx; });
+      var remN = fN.roots.slice(), remD = fD.roots.slice();
+      var common = [];
+      for (var k = remN.length - 1; k >= 0; k--) {
+        var idxD = remD.findIndex(function (r) { return Math.abs(r - remN[k]) < 1e-6; });
+        if (idxD !== -1) { common.push(remN[k]); remN.splice(k, 1); remD.splice(idxD, 1); }
+      }
+      var finalN = fN.leftover.slice(), finalD = fD.leftover.slice();
+      remN.forEach(function (r) { finalN = polyMul(finalN, [-r, 1]); });
+      remD.forEach(function (r) { finalD = polyMul(finalD, [-r, 1]); });
+      if (Math.abs(fN.lead) > 1e-9 && fN.leftover.length === 1) finalN = finalN.map(function (c) { return c * (fN.lead / fN.leftover[0]); });
+      if (Math.abs(fD.lead) > 1e-9 && fD.leftover.length === 1) finalD = finalD.map(function (c) { return c * (fD.lead / fD.leftover[0]); });
+      var outTex = (finalD.length === 1 && Math.abs(finalD[0] - 1) < 1e-9)
+        ? polyToLatex(finalN, 'x')
+        : '\\frac{' + polyToLatex(finalN, 'x') + '}{' + polyToLatex(finalD, 'x') + '}';
+      if (restr.length) outTex += '\\quad (x \\ne ' + restr.map(fmtExactRoot).join(',\\;') + ')';
+      steps.push({ label: 'Resultado simplificado', tex: outTex, final: true });
+      return {
+        ok: true,
+        steps: steps.map(function (st) { return st.tex; }),
+        stepDetails: steps,
+        note: 'Soma/subtração algébrica concluída' + (common.length ? ' e simplificada!' : '!')
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function solveMatrixOps(rawInput) {
+    var s = String(rawInput || '').trim().replace(/−/g, '-').replace(/×|·/g, '*');
+    // Separa duas matrizes por " + ", " - ", " * " (com pelo menos 1 espaço ou colchete)
+    var m = s.match(/^([\s\S]+?)(?:\s+([+\-*])\s+|\s*\]\]\s*([+\-*])\s*\[\[)([\s\S]+)$/);
+    if (!m) return null;
+    var op = m[2] || m[3];
+    var sA = m[1].trim(), sB = m[4].trim();
+    if (m[3]) { sA += ']]'; sB = '[[' + sB; }
+    var A = parseMatrixInput(sA);
+    var B = parseMatrixInput(sB);
+    if (!A || !B) return null;
+    var n = A.length;
+    if (B.length !== n) return { ok: false, error: 'As duas matrizes precisam ter a mesma ordem (2×2 ou 3×3).' };
+    var C = [];
+    var detailRows = [];
+    for (var i = 0; i < n; i++) {
+      var crow = [], drow = [];
+      for (var j = 0; j < n; j++) {
+        if (op === '+' || op === '-') {
+          var v = op === '+' ? A[i][j] + B[i][j] : A[i][j] - B[i][j];
+          crow.push(v);
+          drow.push(toExactLatex(A[i][j]) + ' ' + op + ' ' + fmtParen(B[i][j]));
+        } else {
+          var sum = 0, parts = [];
+          for (var k = 0; k < n; k++) {
+            sum += A[i][k] * B[k][j];
+            parts.push(fmtParen(A[i][k]) + '\\cdot' + fmtParen(B[k][j]));
+          }
+          crow.push(sum);
+          drow.push(parts.join('+'));
+        }
+      }
+      C.push(crow);
+      detailRows.push(drow);
+    }
+    var opSym = op === '*' ? '\\cdot' : op;
+    var steps = [
+      { label: 'Operação matricial (' + n + '×' + n + ')', tex: matToLatex(A) + ' ' + opSym + ' ' + matToLatex(B) },
+      { label: op === '*' ? 'Produto linha × coluna' : 'Operação elemento a elemento', tex: '\\begin{pmatrix} ' + detailRows.map(function (r) { return r.join(' & '); }).join(' \\\\ ') + ' \\end{pmatrix}' },
+      { label: 'Matriz resultante', tex: 'C = ' + matToLatex(C), final: true }
+    ];
+    return {
+      ok: true,
+      steps: steps.map(function (st) { return st.tex; }),
+      stepDetails: steps,
+      note: (op === '*' ? 'Multiplicação' : (op === '+' ? 'Soma' : 'Subtração')) + ' matricial ' + n + '×' + n + ' concluída!'
+    };
+  }
+
+  var _origSolveInequality = solveInequality;
+  solveInequality = function (rawInput) {
+    var pq = solveProductQuotientInequality(rawInput);
+    if (pq) return pq;
+    return _origSolveInequality(rawInput);
+  };
+
+  var _origSimplifyAlgFraction = simplifyAlgFraction;
+  simplifyAlgFraction = function (rawInput) {
+    var sumRes = addSubAlgFractions(rawInput);
+    if (sumRes) return sumRes;
+    return _origSimplifyAlgFraction(rawInput);
+  };
+
+  var _origSolveMatrix = solveMatrix;
+  solveMatrix = function (rawInput) {
+    var opRes = solveMatrixOps(rawInput);
+    if (opRes) return opRes;
+    return _origSolveMatrix(rawInput);
+  };
+
   global.CMAT_LAB_CAS = {
     toExactLatex: toExactLatex,
     toRational: toRational,
@@ -2156,6 +2430,7 @@
     factorPolynomial: factorPolynomial,
     solveEquation: solveEquation,
     solveSystem2x2: solveSystem2x2,
+    solveSystem2x2Cramer: solveSystem2x2Cramer,
     solveSystemN: solveSystemN,
     solveInequality: solveInequality,
     solveExpLog: solveExpLog,

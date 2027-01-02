@@ -1504,7 +1504,7 @@
       var bw = (hi - lo) / k;
       var bins = [];
       for (var bi = 0; bi < k; bi++) {
-        bins.push({ x0: lo + bi * bw, x1: lo + (bi + 1) * bw, count: 0 });
+        bins.push({ x0: lo + bi * bw, x1: lo + (bi + 1) * bw, mid: lo + (bi + 0.5) * bw, count: 0 });
       }
       for (var j = 0; j < arr.length; j++) {
         var idx = Math.min(k - 1, Math.floor((arr[j] - lo) / bw));
@@ -1521,6 +1521,15 @@
     var highFenceY = qy.q3 + 1.5 * qy.iqr;
     var outliersY = ys.filter(function (v) { return v < lowFenceY - 1e-9 || v > highFenceY + 1e-9; });
     var inliersY = ys.filter(function (v) { return v >= lowFenceY - 1e-9 && v <= highFenceY + 1e-9; });
+    var binsArr = buildBins(ys);
+    var accF = 0;
+    var freqTable = binsArr.map(function (b) {
+      if (b.mid === undefined) b.mid = 0.5 * (b.x0 + b.x1);
+      accF += b.count;
+      var fr = (b.count / n) * 100;
+      var Fr = (accF / n) * 100;
+      return { x0: b.x0, x1: b.x1, mid: b.mid, fi: b.count, Fi: accF, frPct: fr, FrPct: Fr };
+    });
     return {
       n: n,
       meanX: mx, meanY: my,
@@ -1538,7 +1547,8 @@
       whiskerLowY: inliersY.length ? inliersY[0] : ys[0],
       whiskerHighY: inliersY.length ? inliersY[inliersY.length - 1] : ys[n - 1],
       outliersY: outliersY,
-      bins: buildBins(ys)
+      bins: binsArr,
+      freqTable: freqTable
     };
   }
 

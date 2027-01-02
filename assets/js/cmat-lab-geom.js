@@ -458,8 +458,37 @@
         }
         var area = Math.abs(area2) * 0.5;
         var prefix = verts.length === 3 ? '\\triangle ' : '';
+        var rightTrig = null;
+        if (verts.length === 3) {
+          var s01 = dist(verts[0].x, verts[0].y, verts[1].x, verts[1].y);
+          var s12 = dist(verts[1].x, verts[1].y, verts[2].x, verts[2].y);
+          var s20 = dist(verts[2].x, verts[2].y, verts[0].x, verts[0].y);
+          var sides = [
+            { len: s12, oppIdx: 0, vA: verts[1], vB: verts[2], vOpp: verts[0] },
+            { len: s20, oppIdx: 1, vA: verts[2], vB: verts[0], vOpp: verts[1] },
+            { len: s01, oppIdx: 2, vA: verts[0], vB: verts[1], vOpp: verts[2] }
+          ].sort(function (x, y) { return y.len - x.len; });
+          var hyp = sides[0].len, cat1 = sides[1].len, cat2 = sides[2].len;
+          if (hyp > EPS && Math.abs(hyp * hyp - (cat1 * cat1 + cat2 * cat2)) <= Math.max(0.05, hyp * hyp * 0.015)) {
+            var angDeg = Math.asin(Math.max(0, Math.min(1, cat1 / hyp))) * 180 / Math.PI;
+            var rightLbl = byId[o.points[sides[0].oppIdx]].label || '';
+            var angLbl = byId[o.points[sides[1].oppIdx]].label || 'α';
+            rightTrig = {
+              rightVertex: rightLbl,
+              angleVertex: angLbl,
+              hyp: hyp, opp: cat1, adj: cat2,
+              angleDeg: angDeg,
+              sen: cat1 / hyp, cos: cat2 / hyp, tg: cat2 > EPS ? cat1 / cat2 : Infinity,
+              latex: '\\text{Retângulo em }' + rightLbl + ':\\; ' +
+                fmtFixed(hyp, 2) + '^2 \\approx ' + fmtFixed(cat1, 2) + '^2 + ' + fmtFixed(cat2, 2) + '^2' +
+                '\\;\\cdot\\; \\operatorname{sen}(' + angLbl + ')=' + fmtFixed(cat1 / hyp, 3) +
+                ',\\; \\cos=' + fmtFixed(cat2 / hyp, 3) +
+                ',\\; \\operatorname{tg}=' + (cat2 > EPS ? fmtFixed(cat1 / cat2, 3) : '\\nexists')
+            };
+          }
+        }
         o.defined = true;
-        o.computed = { vertices: verts, perimeter: perim, area: area };
+        o.computed = { vertices: verts, perimeter: perim, area: area, rightTrig: rightTrig };
         o.latex = '\\text{Área}(' + prefix + labels + ') = ' + fmtFixed(area, 2) +
           ' \\;\\cdot\\; P = ' + fmtFixed(perim, 2);
         break;
@@ -638,6 +667,9 @@
       delete copy.computed;
       delete copy.defined;
       delete copy.latex;
+      delete copy._tracePts;
+      delete copy._animating;
+      delete copy._animDir;
       return copy;
     });
   }

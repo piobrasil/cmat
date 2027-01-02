@@ -301,9 +301,21 @@
           }
           out.push('</g>');
         }
-        // Boxplot vetorial (valores Y desenhados horizontalmente)
+        // Polígono de frequências vetorial
+        if (item.showFreqPolygon && stt && stt.bins && stt.bins.length) {
+          var fp = stt.bins.map(function (bn, idx) {
+            var spF = vp.w2s(bn.mid !== undefined ? bn.mid : 0.5 * (bn.x0 + bn.x1), bn.count);
+            return (idx === 0 ? 'M' : 'L') + spF.x.toFixed(1) + ',' + spF.y.toFixed(1);
+          }).join('');
+          out.push('<path d="' + fp + '" fill="none" stroke="' + escXml(color) + '" stroke-width="' + (lw).toFixed(1) + '"/>');
+        }
+        // Boxplot vetorial (valores Y desenhados horizontalmente, empilhados quando há 2+)
         if (item.showBoxplot && stt) {
-          var boxCy = Math.max(40, Math.min(h - 46, vp.w2s(0, 0).y - 26));
+          var boxIdx = 0;
+          for (var bxi = 0; bxi < ei; bxi++) {
+            if (exprs[bxi] && exprs[bxi].type === 'table' && exprs[bxi].visible && exprs[bxi].showBoxplot) boxIdx++;
+          }
+          var boxCy = Math.max(40, Math.min(h - 46, vp.w2s(0, 0).y - 26 - boxIdx * 54));
           var bh = 24;
           var xMinW = vp.w2s(stt.whiskerLowY, 0).x;
           var xQ1 = vp.w2s(stt.q1Y, 0).x;
@@ -425,6 +437,57 @@
           pPen = true;
         }
         if (pd.length) out.push('<path d="' + pd.join('') + '" fill="none" stroke="' + escXml(color) + '" stroke-width="' + lw.toFixed(1) + '" stroke-opacity="' + alpha + '"' + dashAttr(item.lineStyle) + '/>');
+      } else if (item.parsed.kind === 'implicit' && (item.parsed.ast || (item.parsed.lhsAst && item.parsed.rhsAst))) {
+        // Marching squares 100% vetorial para curvas implícitas!
+        var cols = 120, rowsM = Math.max(70, Math.round(120 * (h / w)));
+        var stepMX = (b.xMax - b.xMin) / cols, stepMY = (b.yMax - b.yMin) / rowsM;
+        var grid = new Array(rowsM + 1);
+        for (var mr = 0; mr <= rowsM; mr++) {
+          var yM = b.yMin + mr * stepMY;
+          grid[mr] = new Float64Array(cols + 1);
+          for (var mc = 0; mc <= cols; mc++) {
+            var xM = b.xMin + mc * stepMX;
+            var scM = Object.assign({ x: xM, y: yM }, params);
+            grid[mr][mc] = item.parsed.ast
+              ? P.evalAst(item.parsed.ast, scM, evOpts)
+              : (P.evalAst(item.parsed.lhsAst, scM, evOpts) - P.evalAst(item.parsed.rhsAst, scM, evOpts));
+          }
+        }
+        var interp = function (v1, v2) {
+          var d = v2 - v1;
+          return Math.abs(d) < 1e-12 ? 0.5 : Math.max(0, Math.min(1, -v1 / d));
+        };
+        var impSegs = [];
+        for (var rI = 0; rI < rowsM; rI++) {
+          for (var cI = 0; cI < cols; cI++) {
+            var v00 = grid[rI][cI], v10 = grid[rI][cI + 1], v11 = grid[rI + 1][cI + 1], v01 = grid[rI + 1][cI];
+            if (!isFinite(v00) || !isFinite(v10) || !isFinite(v11) || !isFinite(v01)) continue;
+            var code = (v00 > 0 ? 1 : 0) | (v10 > 0 ? 2 : 0) | (v11 > 0 ? 4 : 0) | (v01 > 0 ? 8 : 0);
+            if (code === 0 || code === 15) continue;
+            var x0 = b.xMin + cI * stepMX, y0 = b.yMin + rI * stepMY;
+            var eB = { x: x0 + interp(v00, v10) * stepMX, y: y0 };
+            var eR = { x: x0 + stepMX, y: y0 + interp(v10, v11) * stepMY };
+            var eT = { x: x0 + interp(v01, v11) * stepMX, y: y0 + stepMY };
+            var eL = { x: x0, y: y0 + interp(v00, v01) * stepMY };
+            var pairs = [];
+            if (code === 1 || code === 14) pairs.push([eB, eL]);
+            else if (code === 2 || code === 13) pairs.push([eB, eR]);
+            else if (code === 3 || code === 12) pairs.push([eL, eR]);
+            else if (code === 4 || code === 11) pairs.push([eR, eT]);
+            else if (code === 6 || code === 9) pairs.push([eB, eT]);
+            else if (code === 7 || code === 8) pairs.push([eL, eT]);
+            else if (code === 5) { pairs.push([eB, eR]); pairs.push([eL, eT]); }
+            else if (code === 10) { pairs.push([eB, eL]); pairs.push([eR, eT]); }
+            for (var piM = 0; piM < pairs.length; piM++) {
+              var sA = vp.w2s(pairs[piM][0].x, pairs[piM][0].y);
+              var sB = vp.w2s(pairs[piM][1].x, pairs[piM][1].y);
+              impSegs.push('M' + sA.x.toFixed(1) + ',' + sA.y.toFixed(1) + 'L' + sB.x.toFixed(1) + ',' + sB.y.toFixed(1));
+            }
+          }
+        }
+        if (impSegs.length) {
+          out.push('<path d="' + impSegs.join('') + '" fill="none" stroke="' + escXml(color) + '" stroke-width="' + lw.toFixed(1) + '" stroke-opacity="' + alpha + '" stroke-linecap="round"' + dashAttr(item.lineStyle) + '/>');
+        }
       } else if (item.parsed.kind === 'implicit' || item.parsed.kind === 'inequality_y' || item.parsed.kind === 'inequality_x' || item.parsed.kind === 'inequality_implicit') {
         hasRasterOnly = true;
       }

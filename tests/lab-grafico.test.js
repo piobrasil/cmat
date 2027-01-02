@@ -17,11 +17,17 @@ require(path.join(jsDir, 'cmat-lab-parser.js'));
 require(path.join(jsDir, 'cmat-lab-cas.js'));
 require(path.join(jsDir, 'cmat-lab-geom.js'));
 require(path.join(jsDir, 'cmat-lab-io.js'));
+require(path.join(jsDir, 'cmat-lab-3d.js'));
+require(path.join(jsDir, 'cmat-lab-presets.js'));
+require(path.join(jsDir, 'cmat-lab-cas-ui.js'));
 
 const P = global.window.CMAT_LAB_PARSER;
 const CAS = global.window.CMAT_LAB_CAS;
 const G = global.window.CMAT_LAB_GEOM;
 const IO = global.window.CMAT_LAB_IO;
+const L3D = global.window.CMAT_LAB_3D;
+const PRESETS = global.window.CMAT_LAB_PRESETS || [];
+const CAS_UI = global.window.CMAT_LAB_CAS_UI;
 
 let passed = 0;
 const failures = [];
@@ -246,6 +252,127 @@ function approx(a, b, tol = 1e-4, msg = '') {
     assert.ok(svg.includes('<path d="M'));
     assert.ok(svg.includes('<rect '));
     assert.ok(svg.includes('CMAT - Prof. Pedro Ivo Brasil'));
+  });
+  await test('Marching Squares SVG gera curva implícita 100% vetorial (sem <image> raster)', () => {
+    const mockVp = {
+      width: 600, height: 400, scaleX: 40, scaleY: 40, cx: 300, cy: 200,
+      piAxis: false, projectorMode: false, angleMode: 'rad',
+      gridSettings: { showGrid: true, showMinorGrid: false, showAxes: true, showNumbers: true },
+      getBounds: () => ({ xMin: -7.5, xMax: 7.5, yMin: -5, yMax: 5 }),
+      w2s: (x, y) => ({ x: 300 + x * 40, y: 200 - y * 40 }),
+      svg: { innerHTML: '' },
+      canvas: { toDataURL: () => 'data:image/png;base64,RASTER' },
+      data: {
+        params: {}, userFuncs: {},
+        expressions: [{ type: 'expr', visible: true, color: '#dc2626', parsed: P.parseLine('x^2 + y^2 = 9') }]
+      }
+    };
+    const svg = IO.buildSvgString(mockVp, P);
+    assert.ok(svg.includes('<path d="M'), 'curva implícita deve gerar <path>');
+    assert.ok(!svg.includes('data:image/png;base64,RASTER'), 'não deve cair em raster para implícita pura');
+  });
+
+  console.log('\n[5/6] TRILHA A & B (CAS v3, Auto-Detect, Estatística v2, Triângulo Retângulo & 3D)');
+  await test('CAS v3: Regra de Cramer 2×2 (SPD, SPI e SI)', () => {
+    const c1 = CAS.solveSystem2x2Cramer('2x + y = 7\nx - y = 2');
+    assert.ok(c1.ok && c1.sysMethod === 'cramer' && c1.stepDetails.some(s => s.tex.includes('3') && s.tex.includes('1')));
+    const c2 = CAS.solveSystem2x2Cramer('x + y = 2\n2x + 2y = 4');
+    assert.ok(c2.ok && c2.note.includes('SPI'));
+    const c3 = CAS.solveSystem2x2Cramer('x + y = 2\nx + y = 5');
+    assert.ok(c3.ok && c3.note.includes('SI'));
+  });
+  await test('CAS v3: inequação quociente com varal de sinais múltiplo e restrição', () => {
+    const iq = CAS.solveInequality('(x - 1)/(x - 3) <= 0');
+    assert.ok(iq.ok && iq.stepDetails.some(s => s.tex.includes('\\nexists')));
+    const last = iq.stepDetails[iq.stepDetails.length - 1].tex;
+    assert.ok(last.includes('1') && last.includes('3'));
+  });
+  await test('CAS v3: soma/subtração de frações algébricas com MMC simbólico', () => {
+    const sf = CAS.simplifyAlgFraction('1/(x - 1) + 2/(x + 1)');
+    assert.ok(sf.ok && sf.stepDetails.some(s => s.label.includes('MMC')));
+    assert.ok(sf.stepDetails[sf.stepDetails.length - 1].tex.includes('3x'));
+  });
+  await test('CAS v3: operações entre duas matrizes (A + B, A - B, A * B)', () => {
+    const mAdd = CAS.solveMatrix('1 2; 3 4  +  5 6; 7 8');
+    assert.ok(mAdd.ok && mAdd.stepDetails[mAdd.stepDetails.length - 1].tex.includes('12'));
+    const mMul = CAS.solveMatrix('1 2; 3 4  *  2 0; 1 2');
+    assert.ok(mMul.ok && mMul.note.includes('Multiplicação'));
+    assert.ok(mMul.stepDetails[mMul.stepDetails.length - 1].tex.includes('10'));
+  });
+  await test('CAS_UI.detectCasOp detecta automaticamente os principais tipos', () => {
+    assert.equal(CAS_UI.detectCasOp('x^2 - 5x + 6 <= 0'), 'ineq');
+    assert.equal(CAS_UI.detectCasOp('log_2(x - 1) = 3'), 'explog');
+    assert.equal(CAS_UI.detectCasOp('2x + y = 7\nx - y = 2'), 'sys2');
+    assert.equal(CAS_UI.detectCasOp('x + y + z = 6\n2x - y + z = 3\nx + 2y - z = 2'), 'sysn');
+    assert.equal(CAS_UI.detectCasOp('1 2; 3 4  *  2 0; 1 2'), 'matop');
+    assert.equal(CAS_UI.detectCasOp('1 2 3\n0 1 4\n5 6 0'), 'matrix');
+    assert.equal(CAS_UI.detectCasOp('(x^2 - 9)/(x - 3)'), 'algfrac');
+    assert.equal(CAS_UI.detectCasOp('2x^2 - 4x - 6 = 0'), 'solve');
+  });
+  await test('Estatística v2: freqTable (fi, Fi, fr%, Fr%) soma 100%', () => {
+    const st = P.tableStats([{ x: 1, y: 10 }, { x: 2, y: 20 }, { x: 3, y: 20 }, { x: 4, y: 30 }, { x: 5, y: 50 }]);
+    assert.ok(Array.isArray(st.freqTable) && st.freqTable.length >= 2);
+    const last = st.freqTable[st.freqTable.length - 1];
+    assert.equal(last.Fi, 5);
+    approx(last.FrPct, 100, 1e-4);
+  });
+  await test('Triângulo retângulo didático (3-4-5) detecta hipotenusa e sen/cos/tg', () => {
+    const objs = [
+      { id: 'A', type: 'point', label: 'A', x: 0, y: 0 },
+      { id: 'B', type: 'point', label: 'B', x: 4, y: 0 },
+      { id: 'C', type: 'point', label: 'C', x: 0, y: 3 },
+      { id: 'T', type: 'polygon', points: ['A', 'B', 'C'] }
+    ];
+    G.recompute(objs);
+    const rt = objs[3].computed.rightTrig;
+    assert.ok(rt, 'deve detectar triângulo retângulo');
+    approx(rt.hyp, 5, 1e-5);
+    approx(rt.sen, 0.8, 1e-4);
+    approx(rt.cos, 0.6, 1e-4);
+  });
+  await test('3D: fórmulas de cubo/cilindro/esfera, planificação de cone e curve3d', () => {
+    const cube = { type: 'cube', a: 3 };
+    L3D.buildObjectGeometry(cube);
+    approx(cube._volume, 27, 1e-5);
+    approx(cube._totalArea, 54, 1e-5);
+
+    const cyl = { type: 'cylinder', r: 2, h: 5 };
+    L3D.buildObjectGeometry(cyl);
+    approx(cyl._volume, Math.PI * 4 * 5, 1e-4);
+
+    const sph = { type: 'sphere', r: 3 };
+    L3D.buildObjectGeometry(sph);
+    approx(sph._volume, (4 / 3) * Math.PI * 27, 1e-4);
+
+    const coneOpen = { type: 'cone', r: 2, h: 4, unfold: 1 };
+    const meshCone = L3D.buildObjectGeometry(coneOpen);
+    assert.ok(meshCone.faces.length > 20, 'cone planificado deve gerar malha do setor circular');
+
+    const c3d = { type: 'curve3d', fx: '2*cos(t)', fy: '2*sen(t)', fz: 't/3', tMin: 0, tMax: 12.56 };
+    const meshC3d = L3D.buildObjectGeometry(c3d);
+    assert.ok(meshC3d.edges.length > 100, 'curve3d deve gerar arestas da hélice');
+  });
+
+  console.log('\n[6/6] VALIDAÇÃO INTEGRAL DE TODOS OS ' + PRESETS.length + ' PRESETS');
+  await test('todos os presets existentes possuem metadados válidos e expressões sem erro de parse', () => {
+    assert.ok(PRESETS.length >= 60, `esperado >=60 presets, obtido ${PRESETS.length}`);
+    for (const pr of PRESETS) {
+      assert.ok(pr.id && pr.titulo && pr.etapa, `preset inválido: ${JSON.stringify(pr)}`);
+      if (pr.expressions) {
+        for (const e of pr.expressions) {
+          if (e.type === 'expr' && e.raw) {
+            const parsed = P.parseLine(e.raw);
+            assert.notEqual(parsed.kind, 'error', `Erro de parse no preset "${pr.id}": "${e.raw}" -> ${parsed.error}`);
+          }
+        }
+      }
+      if (pr.objects3d) {
+        for (const o3 of pr.objects3d) {
+          const m = L3D.buildObjectGeometry(Object.assign({}, o3));
+          assert.ok(m && (m.faces.length || m.edges.length || m.points.length || m.specials.length), `objeto 3D vazio no preset "${pr.id}"`);
+        }
+      }
+    }
   });
 
   console.log(`\nResumo: ${passed} passou(aram), ${failures.length} falhou(aram).`);

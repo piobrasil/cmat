@@ -419,7 +419,8 @@
           tMin: e.tMin, tMax: e.tMax,
           tangent: e.tangent || null, integral: e.integral || null,
           rows: e.rows || null, regression: e.regression || 'none',
-          showHistogram: !!e.showHistogram, showBoxplot: !!e.showBoxplot
+          showHistogram: !!e.showHistogram, showBoxplot: !!e.showBoxplot,
+          showFreqPolygon: !!e.showFreqPolygon, showFreqTable: !!e.showFreqTable
         };
       }),
       sliderMeta: state.sliderMeta,
@@ -956,18 +957,71 @@
         var histChip = document.createElement('button');
         histChip.type = 'button';
         histChip.className = 'lg-extra-chip' + (item.showHistogram ? ' ativo' : '');
-        histChip.textContent = 'Histograma (Y)';
+        histChip.textContent = 'Histograma';
         histChip.addEventListener('click', function () {
           item.showHistogram = !item.showHistogram;
+          renderExpressions(); vp.requestRender(); pushHistory();
+        });
+        var polyChip = document.createElement('button');
+        polyChip.type = 'button';
+        polyChip.className = 'lg-extra-chip' + (item.showFreqPolygon ? ' ativo' : '');
+        polyChip.textContent = 'Polígono';
+        polyChip.title = 'Polígono de frequências ligando os pontos médios das classes';
+        polyChip.addEventListener('click', function () {
+          item.showFreqPolygon = !item.showFreqPolygon;
           renderExpressions(); vp.requestRender(); pushHistory();
         });
         var boxChip = document.createElement('button');
         boxChip.type = 'button';
         boxChip.className = 'lg-extra-chip' + (item.showBoxplot ? ' ativo' : '');
-        boxChip.textContent = 'Boxplot (Y)';
+        boxChip.textContent = 'Boxplot';
         boxChip.addEventListener('click', function () {
           item.showBoxplot = !item.showBoxplot;
           renderExpressions(); vp.requestRender(); pushHistory();
+        });
+        var freqChip = document.createElement('button');
+        freqChip.type = 'button';
+        freqChip.className = 'lg-extra-chip' + (item.showFreqTable ? ' ativo' : '');
+        freqChip.textContent = 'Freq. fi/Fr%';
+        freqChip.addEventListener('click', function () {
+          item.showFreqTable = !item.showFreqTable;
+          renderExpressions(); pushHistory();
+        });
+        var csvChip = document.createElement('button');
+        csvChip.type = 'button';
+        csvChip.className = 'lg-extra-chip';
+        csvChip.textContent = 'Colar CSV';
+        csvChip.title = 'Cole pares x;y (Excel, CSV ou uma coluna de valores y)';
+        csvChip.addEventListener('click', function () {
+          var rawCsv = window.prompt('Cole dados (ex.: "1,2; 2,5; 3,4" ou "10 12 15 18 20" para valores de Y):', '');
+          if (!rawCsv) return;
+          var parsedRows = [];
+          var chunks = rawCsv.trim().split(/[\r\n;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+          if (chunks.length === 1 && chunks[0].split(/[\s,\t]+/).length > 2) {
+            chunks[0].split(/[\s,\t]+/).forEach(function (tok, idx) {
+              var yv = parseFloat(tok.replace(',', '.'));
+              if (isFinite(yv)) parsedRows.push({ x: idx + 1, y: yv });
+            });
+          } else {
+            chunks.forEach(function (ln, idx) {
+              var cols = ln.split(/[\t,;\s]+/).filter(Boolean);
+              if (cols.length >= 2) {
+                var xv = parseFloat(cols[0].replace(',', '.'));
+                var yv = parseFloat(cols[1].replace(',', '.'));
+                if (isFinite(xv) && isFinite(yv)) parsedRows.push({ x: xv, y: yv });
+              } else if (cols.length === 1) {
+                var y1 = parseFloat(cols[0].replace(',', '.'));
+                if (isFinite(y1)) parsedRows.push({ x: idx + 1, y: y1 });
+              }
+            });
+          }
+          if (parsedRows.length) {
+            item.rows = parsedRows;
+            renderExpressions(); vp.requestRender(); pushHistory();
+            toast(parsedRows.length + ' dados importados!');
+          } else {
+            toast('Nenhum número válido encontrado.');
+          }
         });
         var fitChip = document.createElement('button');
         fitChip.type = 'button';
@@ -1004,11 +1058,24 @@
           vp.requestRender();
         });
         vizRow.appendChild(histChip);
+        vizRow.appendChild(polyChip);
         vizRow.appendChild(boxChip);
+        vizRow.appendChild(freqChip);
+        vizRow.appendChild(csvChip);
         vizRow.appendChild(fitChip);
         edBox.appendChild(vizRow);
         edBox.appendChild(regBadge);
         edBox.appendChild(statsBadge);
+        var stFreq = item.showFreqTable && P.tableStats ? P.tableStats(item.rows) : null;
+        if (stFreq && stFreq.freqTable && stFreq.freqTable.length) {
+          var ft = document.createElement('table');
+          ft.className = 'lg-freq-table';
+          ft.innerHTML = '<thead><tr><th>Classe</th><th>fi</th><th>Fi</th><th>fr%</th><th>Fr%</th></tr></thead><tbody>' +
+            stFreq.freqTable.map(function (r) {
+              return '<tr><td>[' + P.fmtNum(r.x0, 1) + '; ' + P.fmtNum(r.x1, 1) + ']</td><td>' + r.fi + '</td><td>' + r.Fi + '</td><td>' + P.fmtNum(r.frPct, 1) + '%</td><td>' + P.fmtNum(r.FrPct, 1) + '%</td></tr>';
+            }).join('') + '</tbody>';
+          edBox.appendChild(ft);
+        }
         card.appendChild(edBox);
       }
 
@@ -1282,6 +1349,51 @@
         trEds.appendChild(document.createTextNode(trLbl));
         trEds.appendChild(trInp);
         body.appendChild(trEds);
+      }
+      if (o.type === 'polygon' && o.computed && o.computed.rightTrig) {
+        var rtBox = document.createElement('div');
+        rtBox.className = 'lg-rt-badge';
+        renderTex(rtBox, o.computed.rightTrig.latex);
+        body.appendChild(rtBox);
+      }
+      if (G.isPointLike(o)) {
+        var trRow = document.createElement('div');
+        trRow.className = 'lg-extra-row';
+        trRow.style.marginTop = '0.2rem';
+        var trBtn = document.createElement('button');
+        trBtn.type = 'button';
+        trBtn.className = 'lg-extra-chip' + (o.trace ? ' ativo' : '');
+        trBtn.textContent = o.trace ? 'Rastro: ON' : 'Rastro';
+        trBtn.title = 'Deixa um rastro contínuo ao mover/animar o ponto';
+        trBtn.addEventListener('click', function () {
+          o.trace = !o.trace;
+          if (!o.trace) o._tracePts = [];
+          renderGeometryList();
+          vp.requestRender();
+        });
+        trRow.appendChild(trBtn);
+        if (o.trace && o._tracePts && o._tracePts.length) {
+          var clrT = document.createElement('button');
+          clrT.type = 'button'; clrT.className = 'lg-extra-chip';
+          clrT.textContent = 'Limpar rastro';
+          clrT.addEventListener('click', function () { o._tracePts = []; vp.requestRender(); });
+          trRow.appendChild(clrT);
+        }
+        if (o.type === 'point_on_object') {
+          var animP = document.createElement('button');
+          animP.type = 'button';
+          animP.className = 'lg-extra-chip' + (o._animating ? ' ativo' : '');
+          animP.textContent = o._animating ? '❚❚ Pausar' : '▶ Animar';
+          animP.title = 'Desliza o ponto automaticamente sobre o objeto (ciclo trigonométrico / lugar geométrico)';
+          animP.addEventListener('click', function () {
+            o._animating = !o._animating;
+            if (o._animating && !o._animDir) o._animDir = 1;
+            renderGeometryList();
+            if (o._animating) ensurePointAnimLoop();
+          });
+          trRow.appendChild(animP);
+        }
+        body.appendChild(trRow);
       }
       if (o.type === 'point') {
         var eds = document.createElement('div');
@@ -1878,8 +1990,74 @@
   var LABELS_3D = {
     cube: 'Cubo', box: 'Paralelepípedo', prism: 'Prisma', pyramid: 'Pirâmide',
     cylinder: 'Cilindro', cone: 'Cone', sphere: 'Esfera', surface: 'Superfície z = f(x,y)',
-    plane3d: 'Plano 3D', vector3d: 'Vetor 3D', point3d: 'Ponto 3D'
+    curve3d: 'Curva 3D', plane3d: 'Plano 3D', vector3d: 'Vetor 3D', point3d: 'Ponto 3D'
   };
+
+  /* ---------------- Animação de ponto sobre objeto (Trilha A) ---------------- */
+  var pointAnimId = null;
+  var lastPointAnimTime = 0;
+  function ensurePointAnimLoop() {
+    if (pointAnimId) return;
+    lastPointAnimTime = performance.now();
+    var step = function (now) {
+      var dt = Math.min(0.05, (now - lastPointAnimTime) / 1000);
+      lastPointAnimTime = now;
+      var any = false;
+      for (var i = 0; i < state.geometry.length; i++) {
+        var o = state.geometry[i];
+        if (o.type === 'point_on_object' && o._animating) {
+          var host = state.geometry.find(function (x) { return x.id === o.target; });
+          if (host && host.computed) {
+            any = true;
+            if (host.type === 'circle' || host.type === 'circle3') {
+              o.t = (o.t || 0) + dt * 1.15;
+            } else {
+              var dir = o._animDir || 1;
+              o.t = (o.t || 0) + dir * dt * 0.45;
+              if (o.t >= 1) { o.t = 1; o._animDir = -1; }
+              else if (o.t <= 0) { o.t = 0; o._animDir = 1; }
+            }
+          }
+        }
+      }
+      if (any) {
+        G.recompute(state.geometry);
+        refreshGeomLatexFast();
+        vp.requestRender();
+        pointAnimId = requestAnimationFrame(step);
+      } else {
+        pointAnimId = null;
+      }
+    };
+    pointAnimId = requestAnimationFrame(step);
+  }
+
+  /* ---------------- Slides de Aula (◀ 1/N ▶ dentro do mesmo .json) ---------------- */
+  var slides = [];
+  var slideIdx = 0;
+  function updateSlidesUI() {
+    var lbl = document.getElementById('lg-slide-lbl');
+    if (lbl) lbl.textContent = (slideIdx + 1) + '/' + Math.max(1, slides.length);
+  }
+  function saveCurrentIntoSlide() {
+    if (!slides.length) slides = [snapshot()];
+    slides[slideIdx] = snapshot();
+  }
+  function switchToSlide(idx) {
+    if (!slides.length) return;
+    saveCurrentIntoSlide();
+    slideIdx = (idx + slides.length) % slides.length;
+    applySnapshot(slides[slideIdx]);
+    updateSlidesUI();
+    pushHistory();
+  }
+  function addNewSlide() {
+    saveCurrentIntoSlide();
+    slides.splice(slideIdx + 1, 0, snapshot());
+    slideIdx += 1;
+    updateSlidesUI();
+    toast('Slide ' + (slideIdx + 1) + ' adicionado à aula!');
+  }
 
   function setMode(mode, skipHideStrips) {
     state.mode = (mode === '3d' || mode === 'alg') ? mode : '2d';
@@ -2116,6 +2294,27 @@
         sw.appendChild(sinp); ctrls.appendChild(sw);
         addNum('Malha', 'seg', 10, 2);
       }
+      else if (o.type === 'curve3d') {
+        ['fx', 'fy', 'fz'].forEach(function (ck, ci) {
+          var cw = document.createElement('label');
+          cw.className = 'lg-3d-ctrl-item';
+          cw.style.gridColumn = '1 / -1';
+          cw.appendChild(document.createTextNode(['x(t)=', 'y(t)=', 'z(t)='][ci]));
+          var cinp = document.createElement('input');
+          cinp.type = 'text';
+          cinp.style.cssText = 'flex:1;border:1px solid #cbd5e1;border-radius:5px;padding:0.14rem 0.32rem;font-size:0.72rem;font-family:ui-monospace,monospace;';
+          cinp.value = o[ck] || ['2*cos(t)', '2*sen(t)', 't/3'][ci];
+          cinp.addEventListener('change', function () {
+            o[ck] = cinp.value.trim();
+            L3D.buildObjectGeometry(o);
+            renderTex(mDiv, o.metricsLatex || '');
+            vp3d.render(); scheduleSave();
+          });
+          cw.appendChild(cinp); ctrls.appendChild(cw);
+        });
+        addNum('t mín', 'tMin', -20, 0.5);
+        addNum('t máx', 'tMax', -20, 0.5);
+      }
       else if (o.type === 'plane3d') { addNum('a', 'a', -10, 0.5); addNum('b', 'b', -10, 0.5); addNum('c', 'c', -10, 0.5); addNum('d', 'd', -10, 0.5); }
       else if (o.type === 'vector3d') { addNum('vx', 'x2', -10, 0.5); addNum('vy', 'y2', -10, 0.5); addNum('vz', 'z2', -10, 0.5); }
       else if (o.type === 'point3d') { addNum('x', 'x', -10, 0.5); addNum('y', 'y', -10, 0.5); addNum('z', 'z', -10, 0.5); }
@@ -2127,7 +2326,7 @@
       card.appendChild(ctrls);
 
       // Planificação animada (com botão Play/Pause!)
-      if (['cube', 'box', 'prism', 'pyramid', 'cylinder'].indexOf(o.type) !== -1) {
+      if (['cube', 'box', 'prism', 'pyramid', 'cylinder', 'cone'].indexOf(o.type) !== -1) {
         var uWrap = document.createElement('div');
         uWrap.className = 'lg-extra-row';
         uWrap.style.fontSize = '0.72rem';
@@ -2256,6 +2455,26 @@
     toast('Cena carregada: ' + preset.titulo);
   }
 
+  function buildPresetThumbSvg(pr) {
+    var cat = pr.categoria || '2d';
+    if (cat === '3d') {
+      return '<svg class="lg-preset-thumb" viewBox="0 0 60 36" width="60" height="36" fill="none"><rect width="60" height="36" rx="6" fill="#f0f9ff"/><polygon points="30,6 45,14 45,25 30,32 15,25 15,14" stroke="#0284c7" stroke-width="1.8" fill="#bae6fd" fill-opacity="0.45"/><polyline points="15,14 30,21 45,14" stroke="#0284c7" stroke-width="1.4"/><line x1="30" y1="21" x2="30" y2="32" stroke="#0284c7" stroke-width="1.4"/></svg>';
+    }
+    if (cat === 'alg') {
+      return '<svg class="lg-preset-thumb" viewBox="0 0 60 36" width="60" height="36" fill="none"><rect width="60" height="36" rx="6" fill="#fefce8"/><text x="30" y="23" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" font-weight="700" fill="#a16207">f(x)=0</text></svg>';
+    }
+    if (cat === 'geom' || (pr.geometry && pr.geometry.length)) {
+      return '<svg class="lg-preset-thumb" viewBox="0 0 60 36" width="60" height="36" fill="none"><rect width="60" height="36" rx="6" fill="#f0fdf4"/><polygon points="14,29 31,7 47,29" stroke="#15803d" stroke-width="1.9" fill="#bbf7d0" fill-opacity="0.5"/><circle cx="14" cy="29" r="2.2" fill="#15803d"/><circle cx="31" cy="7" r="2.2" fill="#15803d"/><circle cx="47" cy="29" r="2.2" fill="#15803d"/></svg>';
+    }
+    // 2D function plot miniature
+    var expr0 = pr.expressions && pr.expressions[0] && pr.expressions[0].raw;
+    var pathD = 'M8,28 Q30,4 52,28';
+    if (expr0 && /sin|sen|cos/i.test(expr0)) pathD = 'M6,18 Q18,4 30,18 T54,18';
+    else if (expr0 && /\^3/.test(expr0)) pathD = 'M8,30 C20,4 40,32 52,6';
+    else if (expr0 && !/\^/.test(expr0)) pathD = 'M8,30 L52,8';
+    return '<svg class="lg-preset-thumb" viewBox="0 0 60 36" width="60" height="36" fill="none"><rect width="60" height="36" rx="6" fill="#eff6ff"/><line x1="4" y1="22" x2="56" y2="22" stroke="#cbd5e1" stroke-width="1"/><line x1="30" y1="4" x2="30" y2="32" stroke="#cbd5e1" stroke-width="1"/><path d="' + pathD + '" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
   function renderPresetsGrid() {
     var grid = document.getElementById('lg-presets-grid');
     grid.innerHTML = '';
@@ -2294,7 +2513,7 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'lg-preset-card cat-' + cat;
-      btn.innerHTML = '<span class="lg-preset-tag">' + pr.grupo + '</span><strong>' + pr.titulo + '</strong><span>' + pr.desc + '</span>';
+      btn.innerHTML = buildPresetThumbSvg(pr) + '<span class="lg-preset-tag">' + pr.grupo + '</span><strong>' + pr.titulo + '</strong><span>' + pr.desc + '</span>';
       btn.addEventListener('click', function () {
         document.getElementById('lg-presets-modal').classList.remove('open');
         loadPreset(pr);
@@ -2331,19 +2550,32 @@
   }
 
   function saveJSON() {
+    saveCurrentIntoSlide();
     var payload = JSON.parse(snapshot());
     payload.app = 'CMAT-Lab-Grafico';
-    payload.version = 2;
+    payload.version = 3;
     payload.savedAt = new Date().toISOString();
     payload.view = { cx: vp.cx, cy: vp.cy, scaleX: vp.scaleX, scaleY: vp.scaleY };
+    payload.slides = slides.slice();
+    payload.slideIdx = slideIdx;
     if (IO && typeof IO.saveJSON === 'function') IO.saveJSON(payload, 'aula-lab-grafico-cmat.json');
-    toast('Aula salva (.json)');
+    toast('Aula salva (.json — ' + Math.max(1, slides.length) + ' slide(s))');
   }
 
   function loadJSONFile(file) {
     if (!IO || typeof IO.loadJSONFile !== 'function') return;
     IO.loadJSONFile(file, function (d) {
-      applySnapshot(JSON.stringify(d));
+      if (Array.isArray(d.slides) && d.slides.length) {
+        slides = d.slides.slice();
+        slideIdx = Math.max(0, Math.min(slides.length - 1, d.slideIdx || 0));
+        applySnapshot(slides[slideIdx]);
+        updateSlidesUI();
+      } else {
+        slides = [JSON.stringify(d)];
+        slideIdx = 0;
+        applySnapshot(JSON.stringify(d));
+        updateSlidesUI();
+      }
       if (d.view) {
         vp.cx = d.view.cx;
         vp.cy = d.view.cy;
@@ -2658,7 +2890,7 @@
     // Montador Interativo de Sólidos 3D (com dimensões exatas e Empilhar ↑!)
     var bTypeSel = document.getElementById('lg-3d-b-type');
     var bFields = document.getElementById('lg-3d-b-fields');
-    var bDraft = { a: 3, b: 2.5, c: 2, sides: 4, r: 1.8, h: 3.2, px: 0, py: 0, pz: 0, x1: 0, y1: 0, z1: 0, x2: 2, y2: 2, z2: 3, d: 3, expr: 'cos(sqrt(x^2 + y^2))', xMin: -3.5, xMax: 3.5, yMin: -3.5, yMax: 3.5, seg: 20 };
+    var bDraft = { a: 3, b: 2.5, c: 2, sides: 4, r: 1.8, h: 3.2, px: 0, py: 0, pz: 0, x1: 0, y1: 0, z1: 0, x2: 2, y2: 2, z2: 3, d: 3, expr: 'cos(sqrt(x^2 + y^2))', fx: '2*cos(t)', fy: '2*sen(t)', fz: 't/3', tMin: 0, tMax: 12.56, xMin: -3.5, xMax: 3.5, yMin: -3.5, yMax: 3.5, seg: 20 };
     var render3DBuilder = function () {
       var t = bTypeSel.value;
       bFields.innerHTML = '';
@@ -2704,6 +2936,21 @@
         });
         bFields.appendChild(qRow);
         mk('Malha', 'seg', 2);
+      }
+      else if (t === 'curve3d') {
+        ['fx', 'fy', 'fz'].forEach(function (ck, ci) {
+          var cw = document.createElement('label');
+          cw.className = 'lg-3d-ctrl-item';
+          cw.style.gridColumn = '1 / -1';
+          cw.appendChild(document.createTextNode(['x(t) =', 'y(t) =', 'z(t) ='][ci]));
+          var cinp = document.createElement('input');
+          cinp.type = 'text';
+          cinp.style.cssText = 'flex:1;border:1px solid #93c5fd;border-radius:5px;padding:0.16rem 0.35rem;font-size:0.74rem;font-family:ui-monospace,monospace;';
+          cinp.value = bDraft[ck];
+          cinp.addEventListener('input', function () { bDraft[ck] = cinp.value; });
+          cw.appendChild(cinp); bFields.appendChild(cw);
+        });
+        mk('t mín', 'tMin', 0.5); mk('t máx', 'tMax', 0.5);
       }
       else if (t === 'segment3d' || t === 'vector3d') { mk('x2', 'x2', 0.5); mk('y2', 'y2', 0.5); mk('z2', 'z2', 0.5); }
       else if (t === 'point3d') { mk('x', 'x2', 0.5); mk('y', 'y2', 0.5); mk('z', 'z2', 0.5); }
@@ -2826,8 +3073,37 @@
       else vp.resetView();
     });
 
+    var fsBtn = document.getElementById('lg-btn-fullscreen');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          var root = document.documentElement;
+          if (root.requestFullscreen) root.requestFullscreen().catch(function () {});
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      });
+    }
+    var cbChk = document.getElementById('lg-cfg-cb');
+    if (cbChk) {
+      var OKABE_ITO = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#56B4E9', '#000000', '#F0E442'];
+      var STD_PAL = ['#2563eb', '#dc2626', '#059669', '#7c3aed', '#ea580c', '#0891b2', '#be185d', '#334155'];
+      cbChk.addEventListener('change', function () {
+        PALETTE = cbChk.checked ? OKABE_ITO.slice() : STD_PAL.slice();
+        state.expressions.forEach(function (e, i) { if (e.type === 'expr' || e.type === 'table') e.color = PALETTE[i % PALETTE.length]; });
+        state.geometry.forEach(function (g, i) { if (g.color) g.color = PALETTE[i % PALETTE.length]; });
+        renderAllUI(); vp.requestRender();
+        toast(cbChk.checked ? 'Paleta acessível (Okabe-Ito) ativada!' : 'Paleta padrão restaurada');
+      });
+    }
     document.getElementById('lg-btn-undo').addEventListener('click', undo);
     document.getElementById('lg-btn-redo').addEventListener('click', redo);
+    var slPrev = document.getElementById('lg-slide-prev');
+    var slNext = document.getElementById('lg-slide-next');
+    var slAdd = document.getElementById('lg-slide-add');
+    if (slPrev) slPrev.addEventListener('click', function () { switchToSlide(slideIdx - 1); });
+    if (slNext) slNext.addEventListener('click', function () { switchToSlide(slideIdx + 1); });
+    if (slAdd) slAdd.addEventListener('click', addNewSlide);
     document.getElementById('lg-btn-save').addEventListener('click', saveJSON);
     document.getElementById('lg-btn-load').addEventListener('click', function () {
       document.getElementById('lg-file-input').click();

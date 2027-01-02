@@ -210,6 +210,43 @@
       } else {
         metricsLatex = '\\text{Expressão 3D inválida}';
       }
+    } else if (o.type === 'curve3d') {
+      var ex = o.fx || 'cos(t)';
+      var ey = o.fy || 'sen(t)';
+      var ez = o.fz || 't/3';
+      var tMin = typeof o.tMin === 'number' ? o.tMin : 0;
+      var tMax = typeof o.tMax === 'number' ? o.tMax : 12.566;
+      var steps3 = 140;
+      var dt3 = (tMax - tMin) / steps3;
+      if (P) {
+        try {
+          var axC = P.parseExpression(ex);
+          var ayC = P.parseExpression(ey);
+          var azC = P.parseExpression(ez);
+          var prevP = null;
+          var arcLen = 0;
+          for (var ci3 = 0; ci3 <= steps3; ci3++) {
+            var tv = tMin + ci3 * dt3;
+            var sc = { t: tv };
+            var cx3 = P.evalAst(axC, sc, {});
+            var cy3 = P.evalAst(ayC, sc, {});
+            var cz3 = P.evalAst(azC, sc, {});
+            if (!isFinite(cx3) || !isFinite(cy3) || !isFinite(cz3)) { prevP = null; continue; }
+            var curP = { x: cx3, y: cy3, z: cz3 };
+            if (prevP) {
+              addEdge(prevP, curP, color, 2.5);
+              arcLen += Math.hypot(curP.x - prevP.x, curP.y - prevP.y, curP.z - prevP.z);
+            }
+            if (ci3 === 0) addPt(curP, '#059669', 4.5, 't₀');
+            if (ci3 === steps3) addPt(curP, '#dc2626', 4.8, 't₁');
+            prevP = curP;
+          }
+          metricsLatex = '\\vec{r}(t) = \\left(' + P.astToLatex(axC) + ',\\;' + P.astToLatex(ayC) + ',\\;' + P.astToLatex(azC) + '\\right)';
+          eulerInfo = 'Curva espacial • Comprimento ≈ ' + fmtPlain(arcLen, 2) + ' • t ∈ [' + fmtPlain(tMin, 1) + '; ' + fmtPlain(tMax, 1) + ']';
+        } catch (_) {
+          metricsLatex = '\\text{Curva paramétrica 3D inválida}';
+        }
+      }
     } else if (o.type === 'plane3d') {
       var pa = o.a !== undefined ? o.a : 0;
       var pb = o.b !== undefined ? o.b : 0;
@@ -439,10 +476,51 @@
       volume = (kAb * kh) / 3;
       totalArea = kAb + kAl;
       metricsLatex = 'V = ' + fmt(volume, 2) + ' \\;\\cdot\\; g = ' + fmt(kg, 2) + ' \\;\\cdot\\; A_t = ' + fmt(totalArea, 2);
-      eulerInfo = 'Corpo redondo • Geratriz g = ' + fmtPlain(kg, 2);
-      specials.push({ kind: 'cone', center: { x: ox, y: oy, z: oz }, r: kr, h: kh, color: color, alpha: baseAlpha });
-      addDim({ x: kr * 0.5, y: 0, z: -0.15 }, 'r=' + fmtPlain(kr, 2), '#059669');
-      addDim({ x: 0.22, y: 0, z: kh * 0.45 }, 'h=' + fmtPlain(kh, 2), '#dc2626');
+      eulerInfo = 'Corpo redondo • Geratriz g = ' + fmtPlain(kg, 2) + ' • Ângulo do setor θ = ' + fmtPlain((2 * Math.PI * kr / kg) * 180 / Math.PI, 1) + '°';
+      if (u < 0.02) {
+        specials.push({ kind: 'cone', center: { x: ox, y: oy, z: oz }, r: kr, h: kh, color: color, alpha: baseAlpha });
+        addDim({ x: kr * 0.5, y: 0, z: -0.15 }, 'r=' + fmtPlain(kr, 2), '#059669');
+        addDim({ x: 0.22, y: 0, z: kh * 0.45 }, 'h=' + fmtPlain(kh, 2), '#dc2626');
+      } else {
+        // Planificação animada do cone: base circular em z=0 + setor circular de raio g desenrolando!
+        var kSegs = 40;
+        var kBase = [];
+        for (var ki = 0; ki < kSegs; ki++) {
+          var ka = (ki / kSegs) * Math.PI * 2;
+          kBase.push({ x: kr * Math.cos(ka), y: kr * Math.sin(ka), z: 0 });
+        }
+        addFace(kBase, 1.08);
+        for (var kbe = 0; kbe < kSegs; kbe++) addEdge(kBase[kbe], kBase[(kbe + 1) % kSegs], '#0f172a', 1.2);
+
+        var secAngTotal = (2 * Math.PI * kr) / kg; // radianos do setor planificado
+        var apexFlat = { x: 0, y: kr + kg, z: 0 };
+        var apexCone = { x: 0, y: 0, z: kh };
+        var apexCur = {
+          x: apexCone.x * (1 - u) + apexFlat.x * u,
+          y: apexCone.y * (1 - u) + apexFlat.y * u,
+          z: apexCone.z * (1 - u) + apexFlat.z * u
+        };
+        var arcPts = [];
+        for (var ks = 0; ks <= kSegs; ks++) {
+          var sf = (ks / kSegs) - 0.5;
+          var thC = sf * Math.PI * 2;
+          var cPt = { x: kr * Math.sin(thC), y: kr * Math.cos(thC), z: 0 };
+          var phi = sf * secAngTotal;
+          var fPt = { x: apexFlat.x + kg * Math.sin(phi), y: apexFlat.y - kg * Math.cos(phi), z: 0 };
+          arcPts.push({
+            x: cPt.x * (1 - u) + fPt.x * u,
+            y: cPt.y * (1 - u) + fPt.y * u,
+            z: cPt.z * (1 - u) + fPt.z * u
+          });
+        }
+        for (var kq = 0; kq < kSegs; kq++) {
+          addFace([apexCur, arcPts[kq], arcPts[kq + 1]], 0.78);
+          addEdge(arcPts[kq], arcPts[kq + 1], '#0f172a', 1.15);
+        }
+        addEdge(apexCur, arcPts[0], '#0f172a', 1.35);
+        addEdge(apexCur, arcPts[kSegs], '#0f172a', 1.35);
+        addDim({ x: apexCur.x, y: apexCur.y + 0.25, z: apexCur.z + 0.15 }, 'g=' + fmtPlain(kg, 2), '#dc2626');
+      }
     } else if (o.type === 'sphere') {
       var sr = o.r || 2.2;
       volume = (4 / 3) * Math.PI * sr * sr * sr;

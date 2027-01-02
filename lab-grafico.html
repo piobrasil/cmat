@@ -98,8 +98,14 @@
         </button>
       </div>
 
-      <!-- Controles de Aula -->
+      <!-- Slides de Aula + Controles de Aula -->
       <div class="lg-grupo" style="margin-left:auto;">
+        <div id="lg-slides-bar" class="lg-slides-bar" title="Slides da aula salvos no mesmo arquivo .json">
+          <button type="button" id="lg-slide-prev" class="lg-mini-btn" title="Slide anterior" aria-label="Slide anterior">◀</button>
+          <span id="lg-slide-lbl" class="lg-slide-lbl">1/1</span>
+          <button type="button" id="lg-slide-next" class="lg-mini-btn" title="Próximo slide" aria-label="Próximo slide">▶</button>
+          <button type="button" id="lg-slide-add" class="lg-mini-btn" title="Duplicar/adicionar novo slide à aula" aria-label="Novo slide">+</button>
+        </div>
         <button type="button" id="lg-btn-presets" class="lg-btn lg-btn-preset" title="Abrir cenas didáticas prontas (EF e EM)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           <span>Exemplos</span>
@@ -388,6 +394,7 @@
                   <option value="cone">Cone</option>
                   <option value="sphere">Esfera</option>
                   <option value="surface">Superfície z = f(x,y)</option>
+                  <option value="curve3d">Curva paramétrica 3D</option>
                   <option value="segment3d">Segmento 3D</option>
                   <option value="vector3d">Vetor 3D</option>
                   <option value="point3d">Ponto 3D</option>
@@ -438,6 +445,9 @@
           <button type="button" id="lg-btn-pi" class="lg-btn" title="Alternar eixo X entre números e múltiplos de π">π</button>
           <button type="button" id="lg-btn-aspect" class="lg-btn pill-on" title="Travar escala 1:1 (desative para zoom independente em X e Y)">1:1</button>
           <button type="button" id="lg-btn-angle" class="lg-btn" title="Alternar trigonometria entre radianos e graus">RAD</button>
+          <button type="button" id="lg-btn-fullscreen" class="lg-btn lg-btn-ico" title="Modo Apresentação (tela cheia)" aria-label="Tela cheia">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </button>
           <button type="button" id="lg-btn-grid-cfg" class="lg-btn lg-gear-btn" title="Configurações do plano (grade, eixos, números e rótulos)" aria-label="Configurações do plano">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.1H21a2 2 0 1 1 0 4h-.09c-.64.08-1.15.5-1.51 1.1z"></path></svg>
           </button>
@@ -449,6 +459,7 @@
           <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-minor" checked /> Subgrade</label>
           <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-axes" checked /> Eixos principais</label>
           <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-nums" checked /> Números nos eixos</label>
+          <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-cb" /> Paleta acessível (daltonismo)</label>
           <div class="lg-gp-row">
             <label for="lg-cfg-lx">Eixo X</label>
             <input type="text" id="lg-cfg-lx" placeholder="x (ex.: Tempo s)" value="x" />
@@ -475,40 +486,64 @@
           <button type="button" id="lg-active-tool-cancel" title="Voltar para Mover (Esc)">Sair ✕</button>
         </div>
 
-        <!-- Tela Integrada Principal: Resolução Algébrica -->
+        <!-- Tela Integrada Principal: Resolução Algébrica (Studio Redesenhado) -->
         <section id="lg-alg-view" class="lg-alg-view" hidden aria-label="Resolução Algébrica">
-          <div class="lg-alg-inner">
+          <div class="lg-alg-inner lg-cas-studio">
             <div class="lg-alg-top">
-              <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;">
-                <h2 style="margin:0;">Resolução Algébrica</h2>
+              <div>
+                <h2 class="lg-cas-title">Resolução Algébrica</h2>
+                <p class="lg-cas-subtitle">Digite qualquer conta, equação, inequação ou matriz — eu detecto o tipo e explico passo a passo.</p>
+              </div>
+              <div class="lg-cas-top-acts">
                 <button type="button" id="lg-alg-presets" class="lg-btn lg-btn-preset" title="Abrir exemplos prontos de Álgebra">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                   <span>Exemplos</span>
                 </button>
-              </div>
-              <button type="button" id="lg-alg-back-2d" class="lg-btn lg-btn-preset">← Voltar ao plano 2D</button>
-            </div>
-            <div class="lg-alg-composer">
-              <textarea id="lg-cas-inp" rows="1" class="lg-alg-inp lg-alg-textarea" placeholder="Ex.: 2x^2-4x-6=0 • x^3-6x^2+11x-6 • sistemas 2×2 / 3×3+" autocomplete="off" spellcheck="false"></textarea>
-              <div class="lg-alg-ops">
-                <button type="button" class="lg-add-btn primary" data-cas="solve">Resolver Eq. 1º/2º</button>
-                <button type="button" class="lg-add-btn" data-cas="ineq">Inequação</button>
-                <button type="button" class="lg-add-btn" data-cas="factor">Fatorar</button>
-                <button type="button" class="lg-add-btn" data-cas="expand">Expandir</button>
-                <button type="button" class="lg-add-btn" data-cas="algfrac">Fração Alg.</button>
-                <button type="button" class="lg-add-btn" data-cas="explog">Exp / Log</button>
-                <button type="button" class="lg-add-btn" data-cas="sys2">Sistema 2×2</button>
-                <button type="button" class="lg-add-btn" data-cas="sysn">Sistema 3×3+</button>
-                <button type="button" class="lg-add-btn" data-cas="matrix">Matriz / Det</button>
-                <button type="button" id="lg-cas-clear" class="lg-btn perigo">Limpar caderno</button>
+                <button type="button" id="lg-alg-back-2d" class="lg-btn">← Voltar ao 2D</button>
               </div>
             </div>
-            <div id="lg-cas-notebook" class="lg-alg-notebook">
-              <div class="lg-empty-hint" style="padding:1.5rem;">
-                Digite uma expressão ou sistema (uma equação por linha) e escolha a operação acima.<br />
-                Você também pode abrir <strong>Exemplos</strong> ao lado do título para testar casos prontos!
+
+            <div class="lg-alg-composer lg-cas-composer-card">
+              <div class="lg-cas-inp-wrap">
+                <textarea id="lg-cas-inp" rows="1" class="lg-alg-inp lg-alg-textarea" placeholder="Ex.: x^2 - 5x + 6 = 0  •  log_2(x-1) = 3  •  1 2; 3 4" autocomplete="off" spellcheck="false"></textarea>
+                <div class="lg-cas-inp-meta">
+                  <span id="lg-cas-detect" class="lg-cas-detect-badge" hidden></span>
+                  <div id="lg-cas-live-preview" class="lg-cas-live-preview"></div>
+                  <button type="button" id="lg-cas-smart-run" class="lg-cas-solve-btn" title="Detectar tipo automaticamente e resolver (Enter)">
+                    <span>Resolver</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg-cas-groups">
+                <div class="lg-cas-group-tabs" role="tablist" aria-label="Categorias de Álgebra">
+                  <button type="button" class="lg-cas-gtab ativo" data-cas-group="eq">Equações &amp; Ineq.</button>
+                  <button type="button" class="lg-cas-gtab" data-cas-group="poly">Polinômios &amp; Frações</button>
+                  <button type="button" class="lg-cas-gtab" data-cas-group="sys">Sistemas &amp; Matrizes</button>
+                  <button type="button" id="lg-cas-clear" class="lg-cas-clear-link" title="Limpar caderno">Limpar tudo</button>
+                </div>
+                <div class="lg-alg-ops lg-cas-op-row ativo" data-cas-panel="eq">
+                  <button type="button" class="lg-cas-pill" data-cas="solve">Eq. 1º / 2º grau</button>
+                  <button type="button" class="lg-cas-pill" data-cas="ineq">Inequação + Varal</button>
+                  <button type="button" class="lg-cas-pill" data-cas="explog">Exponencial / Log</button>
+                </div>
+                <div class="lg-alg-ops lg-cas-op-row" data-cas-panel="poly">
+                  <button type="button" class="lg-cas-pill" data-cas="factor">Fatorar</button>
+                  <button type="button" class="lg-cas-pill" data-cas="expand">Expandir</button>
+                  <button type="button" class="lg-cas-pill" data-cas="algfrac">Fração Algébrica</button>
+                  <button type="button" class="lg-cas-pill" data-cas="deriv">Derivada f′(x)</button>
+                </div>
+                <div class="lg-alg-ops lg-cas-op-row" data-cas-panel="sys">
+                  <button type="button" class="lg-cas-pill" data-cas="sys2">Sistema 2×2</button>
+                  <button type="button" class="lg-cas-pill" data-cas="sysn">Sistema 3×3+</button>
+                  <button type="button" class="lg-cas-pill" data-cas="matrix">Matriz / Det (Sarrus)</button>
+                  <button type="button" class="lg-cas-pill" data-cas="matop">A + B / A · B</button>
+                </div>
               </div>
             </div>
+
+            <div id="lg-cas-notebook" class="lg-alg-notebook lg-cas-notebook"></div>
           </div>
         </section>
 
