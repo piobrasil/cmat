@@ -1525,6 +1525,12 @@ body.mesa-body .cmat-treino-banner {
   .mesa-shell:not(.layout-lateral) #mesa-redo-top {
     display: none;
   }
+  /* No celular, suprime Mover (coberto pelos gestos), Semirreta e Reta */
+  .mesa-toolbar [data-tool="select"],
+  .mesa-toolbar [data-tool="ray"],
+  .mesa-toolbar [data-tool="line"] {
+    display: none;
+  }
   .mesa-acoes-topo.flutuante {
     top: 0.45rem;
     right: 0.45rem;
