@@ -1147,7 +1147,12 @@
     if (g) g.classList.add('aberta');
     if (btn) btn.setAttribute('aria-expanded', 'true');
     var busca = byId('gaveta-busca');
-    if (busca) {
+    var ehTouch = false;
+    try {
+      ehTouch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 768;
+    } catch (e) {}
+    // Evita abrir teclado/gerenciador de senhas automaticamente ao tocar no ☰ no celular.
+    if (busca && !ehTouch) {
       setTimeout(function () { busca.focus(); }, 60);
     }
   }
@@ -1156,6 +1161,14 @@
     var f = byId('gaveta-fundo');
     var g = byId('gaveta');
     var btn = byId('btn-abrir-indice');
+    var boxSenha = byId('gaveta-prof-senha-box');
+    var inpSenha = byId('gaveta-prof-senha-input');
+    if (boxSenha) boxSenha.style.display = 'none';
+    if (inpSenha) {
+      inpSenha.value = '';
+      inpSenha.type = 'text';
+      inpSenha.disabled = true;
+    }
     var estavaAberta = !!(g && g.classList.contains('aberta'));
     if (f) f.classList.remove('aberta');
     if (g) g.classList.remove('aberta');
@@ -1307,7 +1320,7 @@
           '<span class="nav-item-sub">Acesso restrito</span>' +
         '</button>' +
         '<div id="gaveta-prof-senha-box" class="gaveta-prof-senha" style="display:none;">' +
-          '<input type="password" id="gaveta-prof-senha-input" class="gaveta-prof-input" placeholder="Senha do professor" autocomplete="current-password" />' +
+          '<input type="text" id="gaveta-prof-senha-input" class="gaveta-prof-input" placeholder="Senha do professor" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" disabled />' +
           '<div class="gaveta-prof-senha-acoes">' +
             '<button type="button" id="gaveta-prof-entrar" class="gaveta-prof-btn-mini">Entrar</button>' +
             '<button type="button" id="gaveta-prof-cancelar" class="gaveta-prof-btn-mini sec">Cancelar</button>' +
@@ -1580,7 +1593,11 @@
       if (boxProfSenha) boxProfSenha.style.display = 'none';
       if (titProfGav) titProfGav.innerHTML = (aberta ? ICO_UNLOCK : ICO_LOCK) + '<span>Central do Professor</span>';
       if (errProfGav) errProfGav.textContent = '';
-      if (inpProfSenha) inpProfSenha.value = '';
+      if (inpProfSenha) {
+        inpProfSenha.value = '';
+        inpProfSenha.type = 'text';
+        inpProfSenha.disabled = true;
+      }
       try {
         if (window.sessionStorage) {
           if (aberta) window.sessionStorage.setItem('cmat_central_prof_aberta_v1', '1');
@@ -1604,7 +1621,17 @@
           var mostrar = boxProfSenha.style.display === 'none';
           boxProfSenha.style.display = mostrar ? 'flex' : 'none';
           if (errProfGav) errProfGav.textContent = '';
-          if (mostrar && inpProfSenha) setTimeout(function () { inpProfSenha.focus(); }, 30);
+          if (inpProfSenha) {
+            if (mostrar) {
+              inpProfSenha.disabled = false;
+              inpProfSenha.type = 'password';
+              setTimeout(function () { inpProfSenha.focus(); }, 30);
+            } else {
+              inpProfSenha.value = '';
+              inpProfSenha.type = 'text';
+              inpProfSenha.disabled = true;
+            }
+          }
         }
       });
     }
@@ -1612,7 +1639,11 @@
       btnProfCancelar.addEventListener('click', function () {
         if (boxProfSenha) boxProfSenha.style.display = 'none';
         if (errProfGav) errProfGav.textContent = '';
-        if (inpProfSenha) inpProfSenha.value = '';
+        if (inpProfSenha) {
+        inpProfSenha.value = '';
+        inpProfSenha.type = 'text';
+        inpProfSenha.disabled = true;
+      }
       });
     }
     if (btnProfEntrar && inpProfSenha) {
@@ -1704,7 +1735,7 @@
       wrapBusca.className = 'gaveta-busca-wrap';
       wrapBusca.innerHTML =
         '<label for="gaveta-busca" class="sr-only">Buscar módulo, tema ou dúvida</label>' +
-        '<input id="gaveta-busca" type="search" class="gaveta-busca-input" placeholder="Buscar módulo, tema ou dúvida..." autocomplete="off" />' +
+        '<input id="gaveta-busca" type="search" name="cmat-busca-indice" class="gaveta-busca-input" placeholder="Buscar módulo, tema ou dúvida..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" />' +
         '<div id="gaveta-ajuda-box" class="gaveta-ajuda-box" style="display:none;"></div>' +
         '<div id="gaveta-busca-vazio" class="gaveta-busca-vazio" style="display:none;">Nenhum módulo ou dica encontrado. Tente <em>instalar</em>, <em>chave</em>, <em>arena</em>, <em>plano</em> ou o nome do capítulo.</div>';
       container.parentNode.insertBefore(wrapBusca, container);
