@@ -1841,20 +1841,38 @@ body.mesa-body:has(#mesa-replay-bar:not([hidden])) .cmat-treino-banner {
     margin: 0 0.14rem;
     height: 24px;
   }
-  /* Todos os 7 botões principais no celular com alvo confortável de 44×44px (WCAG / HIG) */
+  /* Barra horizontal com ⋮ encaixado no fim: largura fluida (38–44px) x 44px de altura */
   .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-btn {
     height: 44px;
-    width: 44px;
-    min-width: 44px;
+    width: clamp(37px, 10.6vw, 44px);
+    min-width: 37px;
     padding: 0;
   }
   .mesa-shell:not(.layout-lateral) .mesa-toolbar .mesa-btn svg {
     width: 20px;
     height: 20px;
   }
+  .mesa-topbar-row > #mesa-menu-wrap {
+    display: flex;
+    align-items: center;
+    padding: 0 0.2rem 0 0.14rem;
+    border-left: 1px solid var(--border);
+    flex-shrink: 0;
+    background: #ffffff;
+  }
+  .mesa-topbar-row > #mesa-menu-wrap .mesa-btn {
+    width: 36px;
+    min-width: 36px;
+    height: 44px;
+    padding: 0;
+  }
+  .mesa-topbar-row > #mesa-menu-wrap .mesa-menu-drop {
+    right: 0.25rem;
+    top: calc(100% + 4px);
+  }
   .mesa-shell:not(.layout-lateral) .mesa-estilo-dot {
     top: 6px;
-    right: 6px;
+    right: 5px;
   }
   .mesa-shell.layout-lateral .mesa-toolbar .mesa-btn {
     height: 44px;

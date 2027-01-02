@@ -193,10 +193,10 @@
         <!-- Ações integradas à direita da barra principal (flutua no canto no modo lateral) -->
         <div id="mesa-acoes-topo" class="mesa-acoes-topo">
           <button type="button" id="mesa-btn-desafios" class="mesa-btn mesa-btn-desafios" title="Abrir construções guiadas e desafios">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
             <span>Desafios</span>
           </button>
-          <div class="mesa-menu-wrap">
+          <div id="mesa-menu-wrap" class="mesa-menu-wrap">
             <button type="button" id="mesa-btn-arquivo" class="mesa-btn mesa-btn-ico" title="Arquivo: Salvar, Abrir, PNG e Limpar" aria-label="Opções de arquivo" aria-haspopup="menu" aria-expanded="false" aria-controls="mesa-menu-arquivo">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="19" r="1.4" fill="currentColor"></circle></svg>
             </button>
@@ -419,7 +419,7 @@
 
           <h4 class="mesa-ajuda-sub">Barra superior direita (menu ⋮)</h4>
           <ul class="mesa-ajuda-lista-ico">
-            <li><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><div><strong>Desafios:</strong> abre o painel lateral com as construções do 6º ao 9º Ano.</div></li>
+            <li><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></span><div><strong>Desafios:</strong> abre o painel lateral com as construções do 6º ao 9º Ano.</div></li>
             <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></span><div><strong>Salvar (<code>.json</code>):</strong> baixa sua construção para continuar depois ou enviar ao professor.</div></li>
             <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span><div><strong>Abrir (<code>.json</code>):</strong> reabre um projeto ou enunciado preparado em arquivo.</div></li>
             <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span><div><strong>PNG:</strong> exporta uma imagem limpa da folha (com a marca d'água discreta).</div></li>

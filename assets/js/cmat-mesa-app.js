@@ -1226,6 +1226,8 @@
       canvas.style.cursor = panState ? 'grabbing' : 'grab';
     } else if (state.toolMuted) {
       canvas.style.cursor = 'default';
+    } else if (!state.tool) {
+      canvas.style.cursor = 'grab';
     } else if (state.tool === 'select') {
       canvas.style.cursor = 'move';
     } else if (state.tool === 'eraser') {
@@ -1273,6 +1275,20 @@
 
     var tool = state.tool;
     var cfg = getStrokeConfig();
+
+    // Sem ferramenta ativa: arrastar a folha move (pan) livremente
+    if (!tool) {
+      panState = {
+        pointerId: e.pointerId,
+        startSx: pt.sx,
+        startSy: pt.sy,
+        origCx: state.view.cx,
+        origCy: state.view.cy
+      };
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      atualizarCursor();
+      return;
+    }
 
     if (tool === 'point') {
       var rp = resolverSnap(pt.sx, pt.sy, true);
@@ -2108,8 +2124,10 @@
     var shell = document.getElementById('mesa-shell');
     var topbarRow = document.getElementById('mesa-topbar-row');
     var acoesTopo = document.getElementById('mesa-acoes-topo');
+    var menuWrap = document.getElementById('mesa-menu-wrap');
+    var btnAjuda = document.getElementById('mesa-btn-ajuda');
     var palcoEl = document.getElementById('mesa-palco');
-    var acoesFlutuante = state.layout === 'lateral' || !!(mqMobile && mqMobile.matches);
+    var acoesFlutuante = state.layout === 'lateral' || ehMob;
     if (shell) shell.classList.toggle('layout-lateral', state.layout === 'lateral');
     if (acoesTopo && topbarRow && palcoEl) {
       if (acoesFlutuante) {
@@ -2118,6 +2136,16 @@
       } else {
         if (acoesTopo.parentNode !== topbarRow) topbarRow.appendChild(acoesTopo);
         acoesTopo.classList.remove('flutuante');
+      }
+    }
+    // No celular em modo barra horizontal, encaixa os 3 pontinhos (⋮) no fim da barra principal
+    if (menuWrap && topbarRow && acoesTopo) {
+      if (ehMob && state.layout !== 'lateral') {
+        if (menuWrap.parentNode !== topbarRow) topbarRow.appendChild(menuWrap);
+      } else {
+        if (menuWrap.parentNode !== acoesTopo) {
+          acoesTopo.insertBefore(menuWrap, btnAjuda || null);
+        }
       }
     }
     var btnLayout = document.getElementById('mesa-btn-layout');
@@ -2218,7 +2246,9 @@
     if (dica) {
       dica.textContent = state.toolMuted
         ? 'Modo instrumento ativo — clique em uma ferramenta para traçar livremente'
-        : (DICAS_FERRAMENTA[state.tool] || '');
+        : (!state.tool
+          ? 'Nenhuma ferramenta selecionada — arraste a folha para mover ou escolha uma ferramenta acima'
+          : (DICAS_FERRAMENTA[state.tool] || ''));
     }
 
     atualizarZoomLabel();
@@ -2252,8 +2282,20 @@
     var toolBtns = document.querySelectorAll('[data-tool]');
     for (var i = 0; i < toolBtns.length; i++) {
       toolBtns[i].addEventListener('click', function () {
-        state.tool = this.getAttribute('data-tool');
-        state.toolMuted = false;
+        var clicked = this.getAttribute('data-tool');
+        var ehMobC = !!(mqMobile && mqMobile.matches);
+        var jaAtiva = !state.toolMuted && (state.tool === clicked || (ehMobC && clicked === 'text' && state.tool === 'pencil'));
+        if (jaAtiva) {
+          state.tool = null;
+          state.toolMuted = false;
+          polygonDraft = null;
+          macroState = null;
+          hoverSnap = null;
+          renderAll();
+        } else {
+          state.tool = clicked;
+          state.toolMuted = false;
+        }
         atualizarUI();
       });
     }
