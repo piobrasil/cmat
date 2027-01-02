@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v85';
+var CACHE_NOME = 'cmat-pwa-v86';
 var PRECACHE = [
   './',
   './index.html',

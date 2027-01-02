@@ -1444,8 +1444,8 @@
       html =
         '<span class="mesa-ctx-tag">Compasso</span>' +
         '<button type="button" class="mesa-ctx-btn" data-ctx="compass-radius" title="Digitar raio exato em cm">r = ' + cmTxt + '</button>' +
-        '<button type="button" class="mesa-ctx-btn' + (instCtrl.compass.lockedRadius ? ' ativo' : '') + '" data-ctx="compass-lock" title="Travar abertura para transportar medida">' + (instCtrl.compass.lockedRadius ? '🔒 Travado' : '🔓 Livre') + '</button>' +
-        '<button type="button" class="mesa-ctx-btn" data-ctx="compass-flip" title="Inverter lado da haste">⇄ Inverter</button>' +
+        '<button type="button" class="mesa-ctx-btn' + (instCtrl.compass.lockedRadius ? ' ativo' : '') + '" data-ctx="compass-lock" title="' + (instCtrl.compass.lockedRadius ? 'Abertura travada (clique para liberar)' : 'Travar abertura para transportar medida') + '" aria-label="' + (instCtrl.compass.lockedRadius ? 'Abertura travada' : 'Abertura livre') + '">' + (instCtrl.compass.lockedRadius ? '🔒' : '🔓') + '</button>' +
+        '<button type="button" class="mesa-ctx-btn" data-ctx="compass-flip" title="Inverter lado da haste" aria-label="Inverter lado da haste">⇄</button>' +
         '<button type="button" class="mesa-ctx-btn destaque" data-ctx="compass-circle" title="Traçar circunferência completa de 360°">◯ 360°</button>' +
         '<button type="button" class="mesa-ctx-btn fechar" data-ctx="hide" title="Ocultar compasso">✕</button>';
     } else if (act === 'protractor') {
