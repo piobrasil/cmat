@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v86';
+var CACHE_NOME = 'cmat-pwa-v96';
 var PRECACHE = [
   './',
   './index.html',
@@ -62,13 +62,22 @@ var PRECACHE = [
   './assets/js/cmat-mesa-desafios.js',
   './dados/mesa-desafios.js',
   './dados/olimpica-conteudo.js',
+  './dados/olimpica-fase2.js',
+  './dados/olimpica-obmep2019.js',
+  './dados/olimpica-provas.js',
   './assets/js/cmat-olimpica-figs.js',
   './assets/js/cmat-olimpica-figs-extra.js',
   './assets/js/cmat-olimpica-figs-v2.js',
+  './assets/js/cmat-olimpica-figs-indiv.js',
+  './assets/js/cmat-olimpica-figs-wave2.js',
+  './assets/js/cmat-olimpica-figs-art.js',
+  './assets/js/cmat-olimpica-figs-obmep2019.js',
   './assets/js/cmat-olimpica-sims-b.js',
   './assets/js/cmat-olimpica-sims-c.js',
   './assets/js/cmat-olimpica-sims-d.js',
   './assets/js/cmat-olimpica-sims.js',
+  './assets/js/cmat-olimpica-simulado.js',
+  './assets/js/cmat-olimpica-provas.js',
   './assets/js/cmat-olimpica.js',
   './assets/js/cmat-perfil.js',
   './assets/js/cmat-conquiste-pontos.js',

@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Prof. Pedro Ivo Brasil" />
   <meta name="description" content="Central de Matemática do 7º Ano (Coleção Infinito 2027): Matemática, Geometria, laboratórios interativos, revisões e campanha Sinal Fantasma • Prof. Pedro Ivo Brasil." />
   <meta name="theme-color" content="#1d4ed8" />
   <meta property="og:title" content="CMAT — Central de Matemática (7º Ano)" />
@@ -113,9 +114,9 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
             <span>Lab Gráfico</span>
           </a>
-          <a href="../arena.html" class="hero-chip-tool">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg>
-            <span>Arena ao Vivo (PIN)</span>
+          <a href="../mesa-geometrica.html?serie=7ano" class="hero-chip-tool">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>
+            <span>Mesa Geométrica</span>
           </a>
           <a href="../area-olimpica.html?serie=7ano" class="hero-chip-tool">
             <svg width="22" height="14" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="5.5"></circle><circle cx="20" cy="8.5" r="5.5"></circle><circle cx="31" cy="8.5" r="5.5"></circle><circle cx="14.5" cy="14.8" r="5.5"></circle><circle cx="25.5" cy="14.8" r="5.5"></circle></svg>
@@ -146,14 +147,14 @@
           <span class="cmat-faixa-seta" aria-hidden="true">→</span>
         </a>
 
-        <a class="cmat-faixa-card" href="../mesa-geometrica.html?serie=7ano" aria-label="Abrir Mesa de Desenho Geométrico">
-          <span class="cmat-faixa-ico mesa" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>
+        <a class="cmat-faixa-card" href="../arena.html" aria-label="Abrir Arena ao Vivo com PIN">
+          <span class="cmat-faixa-ico arena" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon></svg>
           </span>
           <div class="cmat-faixa-continuar-corpo">
-            <span class="cmat-faixa-kicker">Desenho &amp; Desafios</span>
-            <strong class="cmat-faixa-titulo">Mesa Geométrica</strong>
-            <span class="cmat-faixa-sub">Régua, compasso e ângulos</span>
+            <span class="cmat-faixa-kicker">Sessão com PIN</span>
+            <strong class="cmat-faixa-titulo">Arena ao Vivo</strong>
+            <span class="cmat-faixa-sub">Entre com o código da turma</span>
           </div>
           <span class="cmat-faixa-seta" aria-hidden="true">→</span>
         </a>
@@ -168,6 +169,16 @@
           <span class="cmat-faixa-seta" aria-hidden="true">→</span>
         </a>
       </section>
+
+      <div id="tri-filtro-bar" class="tri-filtro-bar" role="region" aria-label="Filtrar livros por trimestre">
+        <div class="tri-filtro-pills" role="tablist" aria-label="Trimestres">
+          <button type="button" class="tri-filtro-btn" data-tri="1" role="tab" aria-selected="false">1º Trimestre</button>
+          <button type="button" class="tri-filtro-btn" data-tri="2" role="tab" aria-selected="false">2º Trimestre</button>
+          <button type="button" class="tri-filtro-btn" data-tri="3" role="tab" aria-selected="false">3º Trimestre</button>
+          <button type="button" class="tri-filtro-btn" data-tri="todos" role="tab" aria-selected="false">Todos</button>
+        </div>
+        <span id="tri-filtro-resumo" class="tri-filtro-resumo"></span>
+      </div>
 
       <section id="grade-livros" class="grid-3" aria-label="Livros e Capítulos do 7º Ano"></section>
     </div>
@@ -200,15 +211,78 @@
       'use strict';
 
       var estruturaAtual = null;
+      var CHAVE_TRI = 'cmat_trimestre_filtro_7ano_v1';
+      var triSelecionado = null;
+
+      function obterTrimestreLivro(livro) {
+        var t = parseInt(livro && livro.trimestre, 10);
+        if (t >= 1 && t <= 3) return t;
+        var n = parseInt(livro && livro.numero, 10) || 1;
+        return n <= 2 ? 1 : (n <= 4 ? 2 : 3);
+      }
+
+      function lerTrimestreSalvo() {
+        try {
+          var v = window.localStorage ? window.localStorage.getItem(CHAVE_TRI) : null;
+          if (v === '1' || v === '2' || v === '3' || v === 'todos') return v;
+        } catch (e) {}
+        return null;
+      }
+
+      function salvarTrimestre(v) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(CHAVE_TRI, v);
+        } catch (e) {}
+      }
+
+      function detectarTrimestreAtivo(livros) {
+        var maxTri = 1;
+        (livros || []).forEach(function (l) {
+          var lib = (window.CMAT && typeof window.CMAT.livroEstaLiberado === 'function')
+            ? window.CMAT.livroEstaLiberado(l.numero)
+            : (l.numero <= 1);
+          if (lib) {
+            var t = obterTrimestreLivro(l);
+            if (t > maxTri) maxTri = t;
+          }
+        });
+        return String(maxTri);
+      }
+
+      function atualizarBotoesTrimestre(filtro, filtrados) {
+        document.querySelectorAll('#tri-filtro-bar .tri-filtro-btn').forEach(function (btn) {
+          var ativo = btn.getAttribute('data-tri') === filtro;
+          btn.classList.toggle('ativo', ativo);
+          btn.setAttribute('aria-selected', ativo ? 'true' : 'false');
+        });
+        var resumo = document.getElementById('tri-filtro-resumo');
+        if (resumo) {
+          var totalLiv = filtrados.length;
+          var totalCaps = filtrados.reduce(function (s, l) { return s + (l.capitulos ? l.capitulos.length : 0); }, 0);
+          resumo.textContent = totalLiv + (totalLiv === 1 ? ' livro' : ' livros') + ' • ' + totalCaps + (totalCaps === 1 ? ' capítulo' : ' capítulos');
+        }
+      }
 
       function montarGradeLivros(estrutura) {
         var grade = document.getElementById('grade-livros');
         if (!grade || !estrutura || !estrutura.livros) return;
         estruturaAtual = estrutura;
 
+        if (!triSelecionado) {
+          triSelecionado = lerTrimestreSalvo() || detectarTrimestreAtivo(estrutura.livros);
+        }
+
         var livrosOrdenados = (window.CMAT && typeof window.CMAT.ordenarLivros === 'function')
           ? window.CMAT.ordenarLivros(estrutura.livros)
           : estrutura.livros;
+
+        var livrosVisiveis = triSelecionado === 'todos'
+          ? livrosOrdenados
+          : livrosOrdenados.filter(function (l) { return String(obterTrimestreLivro(l)) === triSelecionado; });
+        if (!livrosVisiveis.length) livrosVisiveis = livrosOrdenados;
+
+        grade.classList.toggle('grid-livros-2', livrosVisiveis.length === 2);
+        atualizarBotoesTrimestre(triSelecionado, livrosVisiveis);
 
         var svgCadeadoFechado =
           '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -224,7 +298,7 @@
 
         var base = '../';
         var html = '';
-        livrosOrdenados.forEach(function (livro) {
+        livrosVisiveis.forEach(function (livro) {
           var totalProntos = 0;
           var totalModulos = 0;
           var primeiroArquivo = '';
@@ -373,6 +447,16 @@
       });
 
       document.addEventListener('DOMContentLoaded', function () {
+        var barraTri = document.getElementById('tri-filtro-bar');
+        if (barraTri) {
+          barraTri.addEventListener('click', function (ev) {
+            var btn = ev.target && ev.target.closest ? ev.target.closest('.tri-filtro-btn[data-tri]') : null;
+            if (!btn) return;
+            triSelecionado = btn.getAttribute('data-tri') || '1';
+            salvarTrimestre(triSelecionado);
+            if (estruturaAtual) montarGradeLivros(estruturaAtual);
+          });
+        }
         var grade = document.getElementById('grade-livros');
         if (grade) {
           grade.addEventListener('click', function (ev) {
