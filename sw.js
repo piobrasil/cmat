@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v72';
+var CACHE_NOME = 'cmat-pwa-v76';
 var PRECACHE = [
   './',
   './index.html',
@@ -63,6 +63,11 @@ var PRECACHE = [
   './dados/mesa-desafios.js',
   './dados/olimpica-conteudo.js',
   './assets/js/cmat-olimpica-figs.js',
+  './assets/js/cmat-olimpica-figs-extra.js',
+  './assets/js/cmat-olimpica-figs-v2.js',
+  './assets/js/cmat-olimpica-sims-b.js',
+  './assets/js/cmat-olimpica-sims-c.js',
+  './assets/js/cmat-olimpica-sims-d.js',
   './assets/js/cmat-olimpica-sims.js',
   './assets/js/cmat-olimpica.js',
   './assets/js/cmat-perfil.js',

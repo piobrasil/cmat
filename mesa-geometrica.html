@@ -97,7 +97,7 @@
             <span class="mesa-btn-lbl">Mover</span>
           </button>
           <button type="button" class="mesa-btn" data-tool="point" title="Ponto nomeado (D)" aria-label="Ponto nomeado">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="3.2" fill="currentColor" stroke="none"></circle><path d="M13 13l3.2-8 3.2 8"></path><line x1="14.1" y1="10.4" x2="18.3" y2="10.4"></line></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4.8"></circle></svg>
             <span class="mesa-btn-lbl">Ponto</span>
           </button>
           <button type="button" class="mesa-btn ativo" data-tool="segment" title="Segmento de reta (S)" aria-label="Segmento de reta">
@@ -144,10 +144,16 @@
           </button>
         </div>
 
-        <span class="mesa-sep" aria-hidden="true"></span>
+        <span class="mesa-sep mesa-sep-estilo" aria-hidden="true"></span>
 
-        <!-- Estilo do traço e camada -->
-        <div class="mesa-grupo">
+        <!-- Botão compacto expansível (celular): Lápis, cores, traço e camada -->
+        <button type="button" id="mesa-btn-estilo" class="mesa-btn mesa-btn-estilo" title="Lápis, cores, traço e camada" aria-label="Mais ferramentas de estilo" aria-haspopup="true" aria-expanded="false" aria-controls="mesa-estilo-pop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+          <span id="mesa-estilo-dot" class="mesa-estilo-dot" style="background:#0f172a;"></span>
+        </button>
+
+        <!-- Estilo do traço e camada (desktop) -->
+        <div id="mesa-grupo-estilo" class="mesa-grupo mesa-grupo-estilo">
           <button type="button" class="mesa-cor-btn ativo" data-color="#0f172a" style="--cor-tinta:#0f172a" title="Grafite" aria-label="Cor grafite"></button>
           <button type="button" class="mesa-cor-btn" data-color="#1d4ed8" style="--cor-tinta:#1d4ed8" title="Azul" aria-label="Cor azul"></button>
           <button type="button" class="mesa-cor-btn" data-color="#dc2626" style="--cor-tinta:#dc2626" title="Vermelho" aria-label="Cor vermelho"></button>
@@ -240,6 +246,41 @@
 
       <!-- Barra contextual do instrumento ativo -->
       <div id="mesa-ctx-bar" class="mesa-dock mesa-dock-centro" hidden></div>
+
+      <!-- Popover compacto de estilo e lápis (celular) -->
+      <div id="mesa-estilo-pop" class="mesa-estilo-pop" role="dialog" aria-label="Lápis, cores, traço e camada" hidden>
+        <button type="button" id="mesa-pop-pencil" class="mesa-pop-tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+          <span>Lápis livre</span>
+        </button>
+        <div class="mesa-pop-sep"></div>
+        <div class="mesa-pop-row">
+          <span class="mesa-pop-lbl">Cor</span>
+          <div class="mesa-pop-cores">
+            <button type="button" class="mesa-cor-btn ativo" data-color="#0f172a" style="--cor-tinta:#0f172a" title="Grafite" aria-label="Cor grafite"></button>
+            <button type="button" class="mesa-cor-btn" data-color="#1d4ed8" style="--cor-tinta:#1d4ed8" title="Azul" aria-label="Cor azul"></button>
+            <button type="button" class="mesa-cor-btn" data-color="#dc2626" style="--cor-tinta:#dc2626" title="Vermelho" aria-label="Cor vermelho"></button>
+            <button type="button" class="mesa-cor-btn" data-color="#059669" style="--cor-tinta:#059669" title="Verde" aria-label="Cor verde"></button>
+            <button type="button" class="mesa-cor-btn" data-color="#7c3aed" style="--cor-tinta:#7c3aed" title="Roxo" aria-label="Cor roxo"></button>
+          </div>
+        </div>
+        <div class="mesa-pop-row">
+          <span class="mesa-pop-lbl">Traço</span>
+          <select id="mesa-pop-traco" class="mesa-traco-select mesa-pop-select" aria-label="Estilo do traço">
+            <option value="fino">Fino (aux.)</option>
+            <option value="medio" selected>Médio</option>
+            <option value="forte">Forte (final)</option>
+            <option value="tracejado">Tracejado</option>
+          </select>
+        </div>
+        <div class="mesa-pop-row">
+          <span class="mesa-pop-lbl">Camada</span>
+          <div class="mesa-pop-camada">
+            <button type="button" id="mesa-pop-camada" class="mesa-camada-pill">Final</button>
+            <button type="button" id="mesa-pop-olho" class="mesa-camada-pill mesa-pop-olho" aria-label="Visibilidade dos traços auxiliares">Visíveis</button>
+          </div>
+        </div>
+      </div>
 
       <!-- Painel retrátil de Construções Guiadas & Desafios (Etapa 4) -->
       <aside id="mesa-desafios-painel" class="mesa-desafios-painel" aria-label="Construções Guiadas e Desafios">
@@ -393,7 +434,7 @@
             <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></span><div><strong>Desfazer (Ctrl+Z)</strong>Volta passo a passo todas as ações realizadas na folha.</div></div>
             <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg></span><div><strong>Refazer (Ctrl+Y)</strong>Recupera uma ação desfeita anteriormente.</div></div>
             <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.5 1.8L10.2 19 5 3z"></path></svg></span><div><strong>Mover (V)</strong>Arrasta objetos desenhados ou move a folha ao arrastar o fundo vazio.</div></div>
-            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="16.5" r="3.2" fill="currentColor" stroke="none"></circle><path d="M13 13l3.2-8 3.2 8"></path><line x1="14.1" y1="10.4" x2="18.3" y2="10.4"></line></svg></span><div><strong>Ponto (D)</strong>Marca um ponto nomeado (<code>A</code>, <code>B</code>, <code>C</code>…) com imã em interseções.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4.8"></circle></svg></span><div><strong>Ponto (D)</strong>Marca um ponto nomeado (<code>A</code>, <code>B</code>, <code>C</code>…) com imã em interseções.</div></div>
             <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"></line><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><circle cx="19" cy="5" r="2.2" fill="currentColor"></circle></svg></span><div><strong>Segmento (S)</strong>Traça um segmento entre dois pontos exibindo a medida no centro.</div></div>
             <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="14 5 19 5 19 10"></polyline></svg></span><div><strong>Semirreta</strong>Traça uma semirreta com origem no 1º clique na direção do 2º.</div></div>
             <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="21" x2="21" y2="3"></line><polyline points="8 21 3 21 3 16"></polyline><polyline points="16 3 21 3 21 8"></polyline></svg></span><div><strong>Reta (L)</strong>Traça uma reta infinita passando por dois pontos.</div></div>

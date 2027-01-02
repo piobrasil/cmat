@@ -2731,6 +2731,29 @@ body.palco-aula .palco-chip-ferramenta.primario,
   color: var(--serie-cor, var(--blue));
 }
 
+.hero-chip-tool svg {
+  color: var(--serie-cor, var(--blue));
+  flex-shrink: 0;
+}
+
+body[data-serie="9ano"] .hero-ferramentas {
+  --serie-cor: #1d4ed8;
+  --serie-soft: #eff6ff;
+  --serie-borda: #bfdbfe;
+}
+
+body[data-serie="8ano"] .hero-ferramentas {
+  --serie-cor: #059669;
+  --serie-soft: #ecfdf5;
+  --serie-borda: #a7f3d0;
+}
+
+body[data-serie="7ano"] .hero-ferramentas {
+  --serie-cor: #7c3aed;
+  --serie-soft: #f5f3ff;
+  --serie-borda: #ddd6fe;
+}
+
 body.palco-aula .palco-chip-ferramenta:hover,
 .hero-chip-tool:hover {
   border-color: var(--serie-cor, var(--blue));

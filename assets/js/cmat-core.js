@@ -1275,8 +1275,9 @@
     var ICO_BOOK = icoNav('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>');
     var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
     var ICO_COMPASS = icoNav('<circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path>');
+    var ICO_GRAPH = icoNav('<path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path>');
     var ICO_STAR = icoNav('<polygon points="12 3.2 14.7 8.8 20.8 9.6 16.3 13.8 17.4 19.9 12 16.9 6.6 19.9 7.7 13.8 3.2 9.6 9.3 8.8 12 3.2"></polygon>');
-    var ICO_TROPHY = icoNav('<polygon points="12 2.4 20.5 7.3 20.5 16.7 12 21.6 3.5 16.7 3.5 7.3"></polygon><circle cx="12" cy="9.6" r="2.7"></circle><circle cx="9.3" cy="13.9" r="2.7"></circle><circle cx="14.7" cy="13.9" r="2.7"></circle>');
+    var ICO_TROPHY = '<svg class="gaveta-ico" width="21" height="14" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="5.5"></circle><circle cx="20" cy="8.5" r="5.5"></circle><circle cx="31" cy="8.5" r="5.5"></circle><circle cx="14.5" cy="14.8" r="5.5"></circle><circle cx="25.5" cy="14.8" r="5.5"></circle></svg>';
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
 
     // Atalho fixo "Conheça a CMAT" (campanha fica acessível na página inicial e na Arena CMAT)
@@ -1349,6 +1350,12 @@
         '<span class="nav-item-sub">Régua, compasso e transferidor</span>' +
       '</a>';
 
+    var linkLabGrafico =
+      '<a class="nav-item' + (paginaAtual === 'lab-grafico.html' ? ' ativo' : '') + '" href="' + base + 'lab-grafico.html">' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_GRAPH + '<span>Lab Gráfico</span></span>' +
+        '<span class="nav-item-sub">Funções, gráficos e controles deslizantes</span>' +
+      '</a>';
+
     var linkAreaOlimpica =
       '<a class="nav-item' + (paginaAtual === 'area-olimpica.html' ? ' ativo' : '') + '" href="' + base + 'area-olimpica.html?serie=' + serie + '">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_TROPHY + '<span>Área Olímpica</span></span>' +
@@ -1363,6 +1370,7 @@
       linkRotaRecomendada +
       linkConquistePontos +
       linkMesaGeometrica +
+      linkLabGrafico +
       linkAreaOlimpica +
       linkJogarAoVivo +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +

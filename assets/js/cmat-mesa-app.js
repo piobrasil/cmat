@@ -1406,10 +1406,10 @@
     }
 
     var btnVisAux = document.getElementById('mesa-btn-vis-aux');
+    var icoOlho = state.hideAux
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
     if (btnVisAux) {
-      var icoOlho = state.hideAux
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
       if (state.hideAux) {
         btnVisAux.innerHTML = icoOlho;
         btnVisAux.title = 'Traços auxiliares: Ocultos (clique para mostrar)';
@@ -1429,6 +1429,32 @@
         btnVisAux.classList.remove('oculto');
         btnVisAux.classList.remove('suave');
       }
+    }
+
+    // Sincroniza o botão compacto e o popover de estilo/lápis (celular)
+    var estiloDot = document.getElementById('mesa-estilo-dot');
+    if (estiloDot) estiloDot.style.background = state.color;
+    var btnEstilo = document.getElementById('mesa-btn-estilo');
+    if (btnEstilo) {
+      btnEstilo.classList.toggle('ativo', state.tool === 'pencil' && !state.toolMuted);
+    }
+    var popPencil = document.getElementById('mesa-pop-pencil');
+    if (popPencil) {
+      popPencil.classList.toggle('ativo', state.tool === 'pencil' && !state.toolMuted);
+    }
+    var popTraco = document.getElementById('mesa-pop-traco');
+    if (popTraco) popTraco.value = state.strokePreset;
+    var popCamada = document.getElementById('mesa-pop-camada');
+    if (popCamada) {
+      popCamada.textContent = state.layer === 'aux' ? 'Auxiliar' : 'Final';
+      popCamada.classList.toggle('aux', state.layer === 'aux');
+    }
+    var popOlho = document.getElementById('mesa-pop-olho');
+    if (popOlho) {
+      var lblOlho = state.hideAux ? 'Ocultos' : (state.fadeAux ? 'Suaves' : 'Visíveis');
+      popOlho.innerHTML = icoOlho + '<span>' + lblOlho + '</span>';
+      popOlho.classList.toggle('oculto', !!state.hideAux);
+      popOlho.classList.toggle('suave', !!state.fadeAux && !state.hideAux);
     }
 
     var dica = document.getElementById('mesa-status-dica');
@@ -1621,16 +1647,26 @@
     // Menu suspenso de arquivo (⋮) no canto superior direito
     var btnArq = document.getElementById('mesa-btn-arquivo');
     var menuArq = document.getElementById('mesa-menu-arquivo');
+    var btnEstiloPop = document.getElementById('mesa-btn-estilo');
+    var estiloPop = document.getElementById('mesa-estilo-pop');
+
+    function fecharEstiloPop() {
+      if (estiloPop) estiloPop.hidden = true;
+      if (btnEstiloPop) btnEstiloPop.setAttribute('aria-expanded', 'false');
+    }
+
     function fecharMenuArq() {
       if (menuArq) menuArq.hidden = true;
       if (btnArq) {
         btnArq.setAttribute('aria-expanded', 'false');
         btnArq.classList.remove('ativo');
       }
+      fecharEstiloPop();
     }
     if (btnArq && menuArq) {
       btnArq.addEventListener('click', function (e) {
         e.stopPropagation();
+        fecharEstiloPop();
         var abrir = menuArq.hidden;
         menuArq.hidden = !abrir;
         btnArq.setAttribute('aria-expanded', abrir ? 'true' : 'false');
@@ -1641,6 +1677,56 @@
           fecharMenuArq();
         }
       });
+    }
+
+    // Popover compacto de estilo e lápis (celular)
+    if (btnEstiloPop && estiloPop) {
+      btnEstiloPop.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (menuArq) menuArq.hidden = true;
+        if (btnArq) {
+          btnArq.setAttribute('aria-expanded', 'false');
+          btnArq.classList.remove('ativo');
+        }
+        var abrir = estiloPop.hidden;
+        estiloPop.hidden = !abrir;
+        btnEstiloPop.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (!estiloPop.hidden && !estiloPop.contains(e.target) && !btnEstiloPop.contains(e.target)) {
+          fecharEstiloPop();
+        }
+      });
+      var elPopPencil = document.getElementById('mesa-pop-pencil');
+      if (elPopPencil) {
+        elPopPencil.addEventListener('click', function () {
+          state.tool = 'pencil';
+          state.toolMuted = false;
+          fecharEstiloPop();
+          atualizarUI();
+        });
+      }
+      var elPopTraco = document.getElementById('mesa-pop-traco');
+      if (elPopTraco) {
+        elPopTraco.addEventListener('change', function () {
+          state.strokePreset = this.value;
+          var cfg = getStrokeConfig();
+          if (cfg.layerAuto) state.layer = cfg.layerAuto;
+          atualizarUI();
+        });
+      }
+      var elPopCamada = document.getElementById('mesa-pop-camada');
+      if (elPopCamada) {
+        elPopCamada.addEventListener('click', function () {
+          document.getElementById('mesa-btn-camada').click();
+        });
+      }
+      var elPopOlho = document.getElementById('mesa-pop-olho');
+      if (elPopOlho) {
+        elPopOlho.addEventListener('click', function () {
+          document.getElementById('mesa-btn-vis-aux').click();
+        });
+      }
     }
 
     // Ações de arquivo
