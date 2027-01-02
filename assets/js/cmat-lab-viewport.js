@@ -138,7 +138,7 @@
 
     this.gridSettings = {
       showGrid: true,
-      showMinorGrid: false,
+      showMinorGrid: true,
       showAxes: true,
       showNumbers: true,
       labelX: 'x',
@@ -321,7 +321,7 @@
 
     var gs = this.gridSettings || {};
     // Subgrade intermediária (opcional — efeito papel milimetrado com bom contraste)
-    if (gs.showMinorGrid) {
+    if (gs.showMinorGrid !== false) {
       ctx.beginPath();
       ctx.strokeStyle = proj ? '#94A3B8' : '#CBD5E1';
       ctx.lineWidth = proj ? 0.95 : 0.8;
@@ -1065,6 +1065,28 @@
   };
 
   /* ---------------- Pontos Notáveis ---------------- */
+  function sameNotable(a, b) {
+    return !!(a && b && a.type === b.type && Math.abs(a.x - b.x) < 1e-3 && Math.abs(a.y - b.y) < 1e-3);
+  }
+
+  function notableColor(type) {
+    if (type === 'root') return '#dc2626';
+    if (type === 'intersection') return '#0f172a';
+    if (type === 'max') return '#7c3aed';
+    if (type === 'min') return '#2563eb';
+    return '#059669'; // y-intercept / outros
+  }
+
+  function notableTitle(p) {
+    if (p.type === 'root') return 'Raiz (zero da função)';
+    if (p.type === 'y-intercept') return 'Intercepto em Y';
+    if (p.type === 'x-intercept') return 'Intercepto em X';
+    if (p.type === 'min') return 'Mínimo local (vértice)';
+    if (p.type === 'max') return 'Máximo local (vértice)';
+    if (p.type === 'intersection') return p.label || 'Interseção entre curvas';
+    return p.label || 'Ponto notável';
+  }
+
   LabViewport.prototype._renderNotablePoints = function (ctx) {
     var pts = this.data.notablePoints || [];
     if (!pts.length) return;
@@ -1072,14 +1094,21 @@
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
       var sp = this.w2s(p.x, p.y);
-      if (sp.x < -12 || sp.x > this.width + 12 || sp.y < -12 || sp.y > this.height + 12) continue;
-      var active = this.data.selectedNotable === p || this.data.hoveredNotable === p;
-      var r = (active ? 6.8 : 4.8) + (proj ? 1.8 : 0);
+      if (sp.x < -14 || sp.x > this.width + 14 || sp.y < -14 || sp.y > this.height + 14) continue;
+      var active = sameNotable(this.data.selectedNotable, p) || sameNotable(this.data.hoveredNotable, p);
+      var col = notableColor(p.type);
+      var r = (active ? 8.2 : 6.0) + (proj ? 1.8 : 0);
+      if (active) {
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, r + 6, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(col, 0.22);
+        ctx.fill();
+      }
       ctx.beginPath();
       ctx.arc(sp.x, sp.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = p.type === 'intersection' ? '#0f172a' : (p.type === 'root' ? '#dc2626' : '#059669');
+      ctx.fillStyle = col;
       ctx.fill();
-      ctx.lineWidth = active ? 2.5 : 2;
+      ctx.lineWidth = active ? 2.6 : 2.1;
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
     }
@@ -1496,14 +1525,13 @@
     var p = this.data.selectedNotable || this.data.hoveredNotable;
     if (!p) return;
     var sp = this.w2s(p.x, p.y);
-    if (sp.x < -10 || sp.x > this.width + 10 || sp.y < -10 || sp.y > this.height + 10) return;
+    if (sp.x < -12 || sp.x > this.width + 12 || sp.y < -12 || sp.y > this.height + 12) return;
 
     var card = document.createElement('div');
     card.className = 'lg-notable-tooltip';
-    var left = Math.max(10, Math.min(this.width - 170, sp.x + 12));
-    var top = Math.max(10, sp.y - 46);
-    card.style.left = left + 'px';
-    card.style.top = top + 'px';
+    card.style.left = '0px';
+    card.style.top = '0px';
+    card.style.visibility = 'hidden';
 
     var CAS = global.CMAT_LAB_CAS;
     var exX = CAS ? CAS.toExactLatex(p.x) : P.fmtNumLatex(p.x, 3);
@@ -1513,9 +1541,18 @@
     if ((exX !== decX || exY !== decY) && (exX.indexOf('\\') !== -1 || exY.indexOf('\\') !== -1)) {
       tex += ' \\approx \\left(' + decX + ',\\; ' + decY + '\\right)';
     }
+
+    var head = document.createElement('div');
+    head.className = 'lg-nt-head';
+    var dot = document.createElement('span');
+    dot.className = 'lg-nt-dot';
+    dot.style.background = notableColor(p.type);
     var tag = document.createElement('span');
     tag.className = 'lg-nt-tag';
-    tag.textContent = p.label || 'Ponto';
+    tag.textContent = notableTitle(p);
+    head.appendChild(dot);
+    head.appendChild(tag);
+
     var math = document.createElement('div');
     math.className = 'lg-nt-math';
     if (global.katex) {
@@ -1524,9 +1561,20 @@
     } else {
       math.textContent = '(' + P.fmtNum(p.x, 3) + '; ' + P.fmtNum(p.y, 3) + ')';
     }
-    card.appendChild(tag);
+    card.appendChild(head);
     card.appendChild(math);
     this.tooltipLayer.appendChild(card);
+
+    // Mede largura/altura reais para NUNCA cortar na borda (celular ou desktop!)
+    var cw = card.offsetWidth || 160;
+    var ch = card.offsetHeight || 48;
+    var left = sp.x - cw * 0.5;
+    left = Math.max(10, Math.min(Math.max(10, this.width - cw - 10), left));
+    var top = sp.y - ch - 16;
+    if (top < 10) top = Math.min(Math.max(10, this.height - ch - 10), sp.y + 18);
+    card.style.left = Math.round(left) + 'px';
+    card.style.top = Math.round(top) + 'px';
+    card.style.visibility = 'visible';
   };
 
   /* ---------------- Hit-testing ---------------- */
@@ -1613,21 +1661,57 @@
   };
 
   LabViewport.prototype.hitTestCurve = function (sx, sy, tol) {
-    tol = tol || 12;
+    tol = tol || 14;
     var w = this.s2w(sx, sy);
     var best = null, bestD = tol;
+    var stepPx = Math.max(2, tol * 0.35);
     for (var i = this.hitCurves.length - 1; i >= 0; i--) {
       var hc = this.hitCurves[i];
       var d = Infinity;
       if (hc.kind === 'explicit') {
-        var y = hc.fn(w.x);
-        if (isFinite(y)) d = Math.abs((this.cy - y * this.scaleY) - sy);
+        // Distância perpendicular real (funciona em rampas íngremes!) + vizinhança horizontal
+        var offsets = [-tol, -stepPx, 0, stepPx, tol];
+        for (var oi = 0; oi < offsets.length; oi++) {
+          var sxTry = sx + offsets[oi];
+          var wxTry = (sxTry - this.cx) / this.scaleX;
+          var yTry = hc.fn(wxTry);
+          if (!isFinite(yTry)) continue;
+          var syTry = this.cy - yTry * this.scaleY;
+          var dEucl = Math.hypot(sxTry - sx, syTry - sy);
+          if (dEucl < d) d = dEucl;
+          // Também estima distância normal local pela derivada em pixels
+          if (offsets[oi] === 0) {
+            var epsPx = 1.5;
+            var yR = hc.fn((sx + epsPx - this.cx) / this.scaleX);
+            if (isFinite(yR)) {
+              var slopePx = ((this.cy - yR * this.scaleY) - syTry) / epsPx;
+              var dPerp = Math.abs(syTry - sy) / Math.hypot(1, slopePx);
+              if (dPerp < d) d = dPerp;
+            }
+          }
+        }
       } else if (hc.kind === 'explicit_x') {
-        var x = hc.fnY(w.y);
-        if (isFinite(x)) d = Math.abs((this.cx + x * this.scaleX) - sx);
+        var offsetsY = [-tol, -stepPx, 0, stepPx, tol];
+        for (var oy = 0; oy < offsetsY.length; oy++) {
+          var syTryX = sy + offsetsY[oy];
+          var wyTry = (this.cy - syTryX) / this.scaleY;
+          var xTry = hc.fnY(wyTry);
+          if (!isFinite(xTry)) continue;
+          var sxTryX = this.cx + xTry * this.scaleX;
+          var dEuclX = Math.hypot(sxTryX - sx, syTryX - sy);
+          if (dEuclX < d) d = dEuclX;
+          if (offsetsY[oy] === 0) {
+            var xR = hc.fnY((this.cy - (sy + 1.5)) / this.scaleY);
+            if (isFinite(xR)) {
+              var slopePy = ((this.cx + xR * this.scaleX) - sxTryX) / 1.5;
+              var dPerpX = Math.abs(sxTryX - sx) / Math.hypot(1, slopePy);
+              if (dPerpX < d) d = dPerpX;
+            }
+          }
+        }
       } else if (hc.kind === 'implicit') {
         var v = hc.evalXY(w.x, w.y);
-        if (isFinite(v) && Math.abs(v) < 0.8) {
+        if (isFinite(v) && Math.abs(v) < 2.5) {
           var eps = 2 / Math.max(10, this.scaleX);
           var gx = (hc.evalXY(w.x + eps, w.y) - v) / eps;
           var gy = (hc.evalXY(w.x, w.y + eps) - v) / eps;

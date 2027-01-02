@@ -65,7 +65,7 @@
       lockAspect: true,
       angleMode: 'rad',
       showGrid: true,
-      showMinorGrid: false,
+      showMinorGrid: true,
       showAxes: true,
       showNumbers: true,
       labelX: 'x',
@@ -445,7 +445,7 @@
       vp.lockAspect = !!state.settings.lockAspect;
       vp.gridSettings = {
         showGrid: state.settings.showGrid !== false,
-        showMinorGrid: !!state.settings.showMinorGrid,
+        showMinorGrid: state.settings.showMinorGrid !== false,
         showAxes: state.settings.showAxes !== false,
         showNumbers: state.settings.showNumbers !== false,
         labelX: state.settings.labelX !== undefined ? state.settings.labelX : 'x',
@@ -1677,19 +1677,28 @@
       }
 
       if (ui.tool === 'move') {
-        var hitNot = vp.hitTestNotable(pos.x, pos.y, 13);
+        var isTouchDown = ev.pointerType === 'touch';
+        var hitNot = vp.hitTestNotable(pos.x, pos.y, isTouchDown ? 26 : 16);
         if (hitNot) {
           vp.data.selectedNotable = hitNot;
           vp.requestRender();
           return;
         }
-        var hitPt = vp.hitTestPoint(pos.x, pos.y);
+        var hitPt = vp.hitTestPoint(pos.x, pos.y, isTouchDown ? 22 : undefined);
         if (hitPt && (hitPt.type === 'point' || hitPt.type === 'point_on_object')) {
           dragState = { kind: 'point', point: hitPt, moved: false };
           stage.style.cursor = 'grabbing';
           return;
         }
-        dragState = { kind: 'pan', lastX: pos.x, lastY: pos.y, moved: false, downPos: pos };
+        dragState = {
+          kind: 'pan',
+          lastX: pos.x,
+          lastY: pos.y,
+          moved: false,
+          downPos: pos,
+          tapTol: isTouchDown ? 10 : 4,
+          pointerType: ev.pointerType || 'mouse'
+        };
         stage.style.cursor = 'grabbing';
       } else {
         handleToolClick(pos.x, pos.y, w.x, w.y);
@@ -1750,18 +1759,25 @@
       if (dragState && dragState.kind === 'pan') {
         var dx = pos.x - dragState.lastX;
         var dy = pos.y - dragState.lastY;
-        if (Math.hypot(dx, dy) > 1.5) dragState.moved = true;
-        dragState.lastX = pos.x;
-        dragState.lastY = pos.y;
-        vp.panBy(dx, dy);
+        var totalMove = dragState.downPos ? Math.hypot(pos.x - dragState.downPos.x, pos.y - dragState.downPos.y) : Math.hypot(dx, dy);
+        if (totalMove > (dragState.tapTol || 4)) dragState.moved = true;
+        if (dragState.moved) {
+          dragState.lastX = pos.x;
+          dragState.lastY = pos.y;
+          vp.panBy(dx, dy);
+        }
         return;
       }
 
-      // Hover feedback
+      // Hover feedback (desktop)
       var hp = vp.hitTestPoint(pos.x, pos.y);
       vp.data.hoverPointId = hp ? hp.id : null;
-      var hn = vp.hitTestNotable(pos.x, pos.y, 12);
+      var hn = vp.hitTestNotable(pos.x, pos.y, 15);
       vp.data.hoveredNotable = hn || null;
+      if (ui.tool === 'move') {
+        var hcHover = hn || hp || vp.hitTestCurve(pos.x, pos.y, 12);
+        stage.style.cursor = hcHover ? 'pointer' : 'grab';
+      }
       if (ui.tool !== 'move' && ui.pendingIds.length) {
         vp.data.previewWorld = vp.snapCoord(w.x, w.y, false);
       } else {
@@ -1780,15 +1796,22 @@
           renderGeometryList();
           pushHistory();
         } else if (dragState.kind === 'pan' && !dragState.moved && dragState.downPos) {
-          // Clique simples no fundo: seleciona/desseleciona curva e mostra pontos notáveis
+          // Clique/toque simples no palco: prioriza ponto notável, depois curva!
           var p = dragState.downPos;
-          var hitCurve = vp.hitTestCurve(p.x, p.y, 14);
-          ui.selectedCurveId = hitCurve ? hitCurve.id : null;
-          vp.data.selectedCurveId = ui.selectedCurveId;
-          vp.data.selectedNotable = null;
-          recomputeNotablePoints();
-          renderExpressions();
-          vp.requestRender();
+          var isTouchTap = dragState.pointerType === 'touch';
+          var hitNotTap = vp.hitTestNotable(p.x, p.y, isTouchTap ? 28 : 16);
+          if (hitNotTap) {
+            vp.data.selectedNotable = hitNotTap;
+            vp.requestRender();
+          } else {
+            var hitCurve = vp.hitTestCurve(p.x, p.y, isTouchTap ? 24 : 15);
+            ui.selectedCurveId = hitCurve ? hitCurve.id : null;
+            vp.data.selectedCurveId = ui.selectedCurveId;
+            vp.data.selectedNotable = null;
+            recomputeNotablePoints();
+            renderExpressions();
+            vp.requestRender();
+          }
         } else if (dragState.kind === 'pan' && dragState.moved) {
           recomputeNotablePoints();
           vp.requestRender();
@@ -2695,7 +2718,7 @@
     var popGrid = document.getElementById('lg-grid-popover');
     var syncGridInputs = function () {
       document.getElementById('lg-cfg-grid').checked = state.settings.showGrid !== false;
-      document.getElementById('lg-cfg-minor').checked = !!state.settings.showMinorGrid;
+      document.getElementById('lg-cfg-minor').checked = state.settings.showMinorGrid !== false;
       document.getElementById('lg-cfg-axes').checked = state.settings.showAxes !== false;
       document.getElementById('lg-cfg-nums').checked = state.settings.showNumbers !== false;
       document.getElementById('lg-cfg-lx').value = state.settings.labelX !== undefined ? state.settings.labelX : 'x';

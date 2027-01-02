@@ -2105,29 +2105,46 @@ body.lg-body {
 
 .lg-notable-tooltip {
   position: absolute;
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(15, 23, 42, 0.96);
   color: #ffffff;
-  padding: 0.34rem 0.56rem;
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-  font-size: 0.8rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+  font-size: 0.82rem;
+  max-width: calc(100% - 20px);
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.16rem;
   white-space: nowrap;
+  z-index: 20;
+}
+
+.lg-nt-head {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.lg-nt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid #ffffff;
 }
 
 .lg-nt-tag {
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #93c5fd;
+  color: #bae6fd;
 }
 
 .lg-nt-math .katex {
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
 }
 
 /* Botão retrátil flutuante do painel */
@@ -2479,11 +2496,101 @@ body.modo-projetor .lg-btn {
   }
 
   .lg-desmos-kbd {
-    left: 8px;
-    right: 8px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
     transform: none;
     width: auto;
-    z-index: 34;
+    max-height: 64vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.4rem 0.44rem 0.48rem;
+    z-index: 38;
+  }
+
+  .lg-dk-bar {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .lg-dk-tabs {
+    flex: 1;
+    display: flex;
+  }
+
+  .lg-dk-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.3rem 0.35rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .lg-dk-hint {
+    display: none;
+  }
+
+  #lg-dk-main.ativo {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #lg-dk-main .lg-dk-left {
+    flex: 1 0 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  #lg-dk-main .lg-dk-num {
+    flex: 1.5;
+    min-width: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  #lg-dk-main .lg-dk-ops {
+    flex: 1;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .lg-dk-funcs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .lg-dk-key {
+    height: 36px;
+    font-size: 0.82rem;
+    padding: 0 2px;
+    min-width: 0;
+  }
+
+  .lg-scicalc-display {
+    min-height: 66px;
+    padding: 0.46rem 0.65rem;
+  }
+
+  .lg-sc-res {
+    font-size: 1.24rem;
+    min-height: 28px;
+  }
+
+  .lg-sc-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .lg-sc-key {
+    height: 34px;
+    font-size: 0.7rem;
+    padding: 0 1px;
+    min-width: 0;
+  }
+
+  .lg-sc-key.fn {
+    font-size: 0.66rem;
   }
 
   .lg-btn-lbl {
