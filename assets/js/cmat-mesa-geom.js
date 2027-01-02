@@ -512,6 +512,259 @@
     };
   }
 
+  /* Apara (apaga) apenas o trecho clicado de um objeto entre interseções/pontos vizinhos.
+     Retorna { replace: [novosObjetos] } ou null se não for aparado. */
+  function trimObjectAt(target, wx, wy, objetos, tolPt, hideAux) {
+    if (!target) return null;
+    var tol = tolPt || 5;
+
+    function cloneStyle(base) {
+      return {
+        layer: base.layer,
+        color: base.color,
+        width: base.width,
+        dash: base.dash
+      };
+    }
+
+    // 1. Segmento, semirreta ou reta infinita
+    if (isLinear(target)) {
+      var dx = target.x2 - target.x1;
+      var dy = target.y2 - target.y1;
+      var len = Math.hypot(dx, dy);
+      if (len < EPS) return { replace: [] };
+
+      var ts = [];
+      function pushT(t) {
+        if (!isFinite(t)) return;
+        if (!tValido(t, target.type)) return;
+        for (var k = 0; k < ts.length; k++) {
+          if (Math.abs(ts[k] - t) * len < 1.5) return;
+        }
+        ts.push(t);
+      }
+
+      if (target.type === 'segment') { pushT(0); pushT(1); }
+      else if (target.type === 'ray') { pushT(0); }
+
+      for (var i = 0; i < objetos.length; i++) {
+        var o = objetos[i];
+        if (o === target || o.id === target.id) continue;
+        if (hideAux && o.layer === 'aux') continue;
+        var pts = [];
+        if (o.type === 'point') {
+          var projP = projectOnLinear(o.x, o.y, target);
+          if (projP.dist <= tol) pushT(projP.t);
+        } else if (isLinear(o)) {
+          pts = intersectLinearLinear(target, o);
+        } else if (o.type === 'arc') {
+          pts = intersectLinearArc(target, o);
+        }
+        for (var p = 0; p < pts.length; p++) {
+          var proj = projectOnLinear(pts[p].x, pts[p].y, target);
+          pushT(proj.t);
+        }
+      }
+
+      ts.sort(function (a, b) { return a - b; });
+      if (ts.length === 0) return { replace: [] };
+
+      var tClick = projectOnLinear(wx, wy, target).t;
+      var tLeft = -Infinity;
+      var tRight = Infinity;
+      for (var m = 0; m < ts.length; m++) {
+        if (ts[m] <= tClick) tLeft = ts[m];
+        else if (ts[m] > tClick && !isFinite(tRight)) { tRight = ts[m]; break; }
+      }
+
+      function ptAt(t) {
+        return { x: target.x1 + t * dx, y: target.y1 + t * dy };
+      }
+
+      var out = [];
+      var st = cloneStyle(target);
+
+      // Pedaço à esquerda do trecho clicado
+      if (target.type === 'segment') {
+        if (isFinite(tLeft) && tLeft * len > 3) {
+          var pl = ptAt(tLeft);
+          out.push(Object.assign({ id: gerarId('segment'), type: 'segment', x1: target.x1, y1: target.y1, x2: pl.x, y2: pl.y }, st));
+        }
+        if (isFinite(tRight) && (1 - tRight) * len > 3) {
+          var pr = ptAt(tRight);
+          out.push(Object.assign({ id: gerarId('segment'), type: 'segment', x1: pr.x, y1: pr.y, x2: target.x2, y2: target.y2 }, st));
+        }
+      } else if (target.type === 'ray') {
+        if (isFinite(tLeft) && tLeft * len > 3) {
+          var rpl = ptAt(tLeft);
+          out.push(Object.assign({ id: gerarId('segment'), type: 'segment', x1: target.x1, y1: target.y1, x2: rpl.x, y2: rpl.y }, st));
+        }
+        if (isFinite(tRight)) {
+          var rpr = ptAt(tRight);
+          out.push(Object.assign({ id: gerarId('ray'), type: 'ray', x1: rpr.x, y1: rpr.y, x2: rpr.x + dx, y2: rpr.y + dy }, st));
+        }
+      } else if (target.type === 'line') {
+        if (!isFinite(tLeft) && !isFinite(tRight)) {
+          return { replace: [] };
+        }
+        if (isFinite(tLeft)) {
+          var lpl = ptAt(tLeft);
+          out.push(Object.assign({ id: gerarId('ray'), type: 'ray', x1: lpl.x, y1: lpl.y, x2: lpl.x - dx, y2: lpl.y - dy }, st));
+        }
+        if (isFinite(tRight)) {
+          var lpr = ptAt(tRight);
+          out.push(Object.assign({ id: gerarId('ray'), type: 'ray', x1: lpr.x, y1: lpr.y, x2: lpr.x + dx, y2: lpr.y + dy }, st));
+        }
+      }
+      return { replace: out };
+    }
+
+    // 2. Arco ou circunferência completa
+    if (target.type === 'arc') {
+      var full = !!(target.full || Math.abs(target.sweepAngle) >= Math.PI * 2 - 1e-2);
+      var angs = [];
+      function pushAng(a) {
+        var na = normAngle(a);
+        if (!full && !angleInArc(na, target, 0.02)) return;
+        for (var k = 0; k < angs.length; k++) {
+          var diff = Math.abs(na - angs[k]);
+          if (diff > Math.PI) diff = Math.PI * 2 - diff;
+          if (diff * target.r < 2) return;
+        }
+        angs.push(na);
+      }
+
+      for (var j = 0; j < objetos.length; j++) {
+        var ob = objetos[j];
+        if (ob === target || ob.id === target.id) continue;
+        if (hideAux && ob.layer === 'aux') continue;
+        var ipts = [];
+        if (ob.type === 'point') {
+          if (Math.abs(dist(ob.x, ob.y, target.cx, target.cy) - target.r) <= tol) {
+            pushAng(Math.atan2(ob.y - target.cy, ob.x - target.cx));
+          }
+        } else if (isLinear(ob)) {
+          ipts = intersectLinearArc(ob, target);
+        } else if (ob.type === 'arc') {
+          ipts = intersectArcArc(target, ob);
+        }
+        for (var q = 0; q < ipts.length; q++) {
+          pushAng(Math.atan2(ipts[q].y - target.cy, ipts[q].x - target.cx));
+        }
+      }
+
+      var aClick = normAngle(Math.atan2(wy - target.cy, wx - target.cx));
+      var stArc = cloneStyle(target);
+
+      if (full) {
+        if (angs.length < 2) return { replace: [] };
+        angs.sort(function (a, b) { return a - b; });
+        var idxSeg = -1;
+        for (var s = 0; s < angs.length; s++) {
+          var a0 = angs[s];
+          var a1 = angs[(s + 1) % angs.length];
+          var span = a1 >= a0 ? (a1 - a0) : (Math.PI * 2 - a0 + a1);
+          var rel = normAngle(aClick - a0);
+          if (rel <= span + 1e-4) {
+            idxSeg = s;
+            break;
+          }
+        }
+        if (idxSeg === -1) return { replace: [] };
+        var cutStart = angs[idxSeg];
+        var cutEnd = angs[(idxSeg + 1) % angs.length];
+        var cutSpan = cutEnd >= cutStart ? (cutEnd - cutStart) : (Math.PI * 2 - cutStart + cutEnd);
+        var keepSweep = Math.PI * 2 - cutSpan;
+        if (keepSweep < 0.03) return { replace: [] };
+        return {
+          replace: [
+            Object.assign({
+              id: gerarId('arc'),
+              type: 'arc',
+              cx: target.cx, cy: target.cy, r: target.r,
+              startAngle: cutEnd,
+              sweepAngle: keepSweep,
+              full: false
+            }, stArc)
+          ]
+        };
+      } else {
+        // Arco parcial: converte ângulos para parâmetro u ∈ [0, |sweep|] na direção do arco
+        var dir = target.sweepAngle >= 0 ? 1 : -1;
+        var absSw = Math.abs(target.sweepAngle);
+        var us = [0, absSw];
+        for (var h = 0; h < angs.length; h++) {
+          var relU = dir >= 0 ? normAngle(angs[h] - target.startAngle) : normAngle(target.startAngle - angs[h]);
+          if (relU > 0.015 && relU < absSw - 0.015) {
+            var dup = false;
+            for (var c = 0; c < us.length; c++) {
+              if (Math.abs(us[c] - relU) * target.r < 2) { dup = true; break; }
+            }
+            if (!dup) us.push(relU);
+          }
+        }
+        us.sort(function (a, b) { return a - b; });
+        if (us.length <= 2) return { replace: [] };
+        var uClick = dir >= 0 ? normAngle(aClick - target.startAngle) : normAngle(target.startAngle - aClick);
+        uClick = clamp(uClick, 0, absSw);
+        var uL = 0, uR = absSw;
+        for (var uIdx = 0; uIdx < us.length; uIdx++) {
+          if (us[uIdx] <= uClick) uL = us[uIdx];
+          else if (us[uIdx] > uClick) { uR = us[uIdx]; break; }
+        }
+        var resArcs = [];
+        if (uL * target.r > 3) {
+          resArcs.push(Object.assign({
+            id: gerarId('arc'), type: 'arc',
+            cx: target.cx, cy: target.cy, r: target.r,
+            startAngle: target.startAngle,
+            sweepAngle: dir * uL,
+            full: false
+          }, stArc));
+        }
+        if ((absSw - uR) * target.r > 3) {
+          resArcs.push(Object.assign({
+            id: gerarId('arc'), type: 'arc',
+            cx: target.cx, cy: target.cy, r: target.r,
+            startAngle: target.startAngle + dir * uR,
+            sweepAngle: dir * (absSw - uR),
+            full: false
+          }, stArc));
+        }
+        return { replace: resArcs };
+      }
+    }
+
+    // 3. Traço livre (remove pontos dentro de um raio local e divide o traço)
+    if (target.type === 'freehand' && Array.isArray(target.points)) {
+      var raio = Math.max(12, tol * 2.2);
+      var chunks = [];
+      var cur = [];
+      var removeu = false;
+      for (var f = 0; f < target.points.length; f++) {
+        var fp = target.points[f];
+        if (dist(fp.x, fp.y, wx, wy) <= raio) {
+          removeu = true;
+          if (cur.length >= 2) chunks.push(cur);
+          cur = [];
+        } else {
+          cur.push(fp);
+        }
+      }
+      if (cur.length >= 2) chunks.push(cur);
+      if (!removeu) return null;
+      var stF = cloneStyle(target);
+      return {
+        replace: chunks.map(function (ptsF) {
+          return Object.assign({ id: gerarId('freehand'), type: 'freehand', points: ptsF }, stF);
+        })
+      };
+    }
+
+    // Demais objetos (ponto, legenda, marca de ângulo): remove normalmente
+    return { replace: [] };
+  }
+
   global.CMAT_MESA_GEOM = {
     PX_PER_CM: PX_PER_CM,
     EPS: EPS,
@@ -539,6 +792,7 @@
     snapParaMalha: snapParaMalha,
     findSnapPoint: findSnapPoint,
     hitTestObject: hitTestObject,
+    trimObjectAt: trimObjectAt,
     translateObject: translateObject,
     distPointToRayDir: distPointToRayDir,
     projParamAlongDir: projParamAlongDir,

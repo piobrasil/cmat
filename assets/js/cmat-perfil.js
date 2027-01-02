@@ -6,6 +6,26 @@
 (function () {
   'use strict';
 
+  function icoPerfil(nome, sz, cor) {
+    var s = sz || 15;
+    var st = 'display:inline-block;vertical-align:-0.18em;flex-shrink:0;';
+    var p = {
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+      key: '<circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path>',
+      trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>',
+      medal: '<circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>',
+      palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>',
+      search: '<circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line>',
+      flask: '<path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path>',
+      target: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>',
+      compass: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>',
+      crown: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path>',
+      chart: '<path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>'
+    };
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + (cor || 'currentColor') + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="' + st + '" aria-hidden="true">' + (p[nome] || '') + '</svg>';
+  }
+
   var CHAVE_PERFIL = 'cmat_perfil_v1';
   var CHAVE_RANKINGS = 'cmat_rankings_v1';
   var URL_RANKING_REMOTO = window.CMAT_RANKING_ENDPOINT || 'https://script.google.com/macros/s/AKfycbxJOrE-nq3MlUR53eNN93Fpk2Ugcx4wOF9qla-U-RlNLtGdeqTitemiie6L9mbw30lzkw/exec';
@@ -1088,7 +1108,7 @@
     el.innerHTML =
       '<div class="top5-card' + (escuro ? ' escuro' : '') + '">' +
         '<div class="top5-header">' +
-          '<span class="top5-titulo">🏆 TOP 5 — ' + escHtmlPerfil(opts.titulo || 'Ranking') + '</span>' +
+          '<span class="top5-titulo" style="display:inline-flex;align-items:center;gap:0.35rem;">' + icoPerfil('trophy', 14, '#f59e0b') + '<span>TOP 5 — ' + escHtmlPerfil(opts.titulo || 'Ranking') + '</span></span>' +
           '<span style="font-size:0.72rem; opacity:0.75;">' + totalEstrelas(perfil) + ' ★ no perfil</span>' +
         '</div>' +
         '<div class="top5-tabs" role="tablist" aria-label="Modo de visualização do ranking">' +
@@ -1212,43 +1232,43 @@
         ok: (numAtiv >= 1 || ee.encontrados >= 1)
       },
       {
-        ico: '🔎',
+        ico: icoPerfil('search', 18, '#2563eb'),
         nome: 'Caçador de Segredos (' + ee.encontrados + '/' + ee.total + ')',
         desc: 'Descobriu pelo menos 12 Easter Eggs na CMAT.',
         ok: ee.encontrados >= 12
       },
       {
-        ico: '🧪',
+        ico: icoPerfil('flask', 18, '#7c3aed'),
         nome: 'Cientista de Laboratório (' + ee.qtdLab + '/' + ee.totalLab + ')',
         desc: 'Encontrou ao menos 5 descobertas secretas em laboratórios.',
         ok: ee.qtdLab >= 5
       },
       {
-        ico: '🎯',
+        ico: icoPerfil('target', 18, '#dc2626'),
         nome: 'Mente Afiada (' + ee.qtdBonus + '/' + ee.total + ')',
         desc: 'Acertou ao menos 7 mini-desafios bônus de relíquias.',
         ok: ee.qtdBonus >= 7
       },
       {
-        ico: '⭐',
+        ico: icoPerfil('star', 18, '#d97706'),
         nome: 'Colecionador de Estrelas (' + estrelas + '/10)',
         desc: 'Acumulou 10 ou mais estrelas nos desafios e jogos.',
         ok: estrelas >= 10
       },
       {
-        ico: '🧭',
+        ico: icoPerfil('compass', 18, '#0891b2'),
         nome: 'Explorador 25% (' + ee.encontrados + '/' + meta25 + ')',
         desc: 'Descobriu pelo menos 25% das relíquias da série.',
         ok: ee.pct >= 25
       },
       {
-        ico: '🏆',
+        ico: icoPerfil('trophy', 18, '#d97706'),
         nome: 'Lenda 50% (' + ee.encontrados + '/' + meta50 + ')',
         desc: 'Alcançou metade (50%) de todos os Easter Eggs!',
         ok: ee.pct >= 50
       },
       {
-        ico: '👑',
+        ico: icoPerfil('crown', 18, '#d97706'),
         nome: 'Mestre das Relíquias (' + ee.encontrados + '/' + ee.total + ')',
         desc: 'Descobriu 100% dos segredos da série!',
         ok: (ee.total > 0 && ee.encontrados >= ee.total)
@@ -1368,7 +1388,7 @@
       if (elMedCont) elMedCont.textContent = qtdOk + ' / ' + ins.length;
       elMed.innerHTML = ins.map(function (m) {
         return '<div class="perfil-medalha' + (m.ok ? '' : ' bloqueada') + '">' +
-          '<span class="perfil-medalha-ico" aria-hidden="true">' + (m.ok ? m.ico : '🔒') + '</span>' +
+          '<span class="perfil-medalha-ico" aria-hidden="true">' + (m.ok ? m.ico : icoPerfil('lock', 16, '#94a3b8')) + '</span>' +
           '<div>' +
             '<div class="perfil-medalha-nome">' + m.nome + '</div>' +
             '<div class="perfil-medalha-desc">' + m.desc + '</div>' +
@@ -1411,7 +1431,7 @@
             }
             return '<div class="perfil-reliquia-item bloqueada">' +
               '<div class="perfil-reliquia-info">' +
-                '<div class="perfil-reliquia-tit">🔒 Segredo não descoberto (???)</div>' +
+                '<div class="perfil-reliquia-tit" style="display:flex;align-items:center;gap:0.35rem;">' + icoPerfil('lock', 13, '#64748b') + '<span>Segredo não descoberto (???)</span></div>' +
                 '<div class="perfil-reliquia-sub">Pista: ' + pistaDaPagina(egg.pagina) + ' • ' + (ROTULO_CLASSE_EE[egg.classe] || egg.classe) + '</div>' +
               '</div>' +
             '</div>';
@@ -1447,7 +1467,7 @@
       var arenaMelhor = Number(arenaHist.melhorPts || 0);
       var htmlAtiv =
         '<div class="perfil-ativ-item" style="background:#f8fafc; border-color:#cbd5e1;">' +
-          '<div><strong>📊 Resumo da Jornada</strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
+          '<div><strong style="display:inline-flex;align-items:center;gap:0.38rem;">' + icoPerfil('chart', 15, '#334155') + '<span>Resumo da Jornada</span></strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
             chaves.length + (chaves.length === 1 ? ' atividade concluída' : ' atividades concluídas') +
             ' • ' + perfeitosResumo + '× 8/8' +
             ' • Soma dos recordes: ' + somaRecordes.toLocaleString('pt-BR') + ' pts' +
@@ -1455,11 +1475,11 @@
           '<span class="btn-perfil-estrelas">' + estrelas + ' ★</span>' +
         '</div>' +
         '<div class="perfil-ativ-item" style="background:#eff6ff; border-color:#bfdbfe;">' +
-          '<div><strong>🔎 Pontos de Explorador (Easter Eggs)</strong><div style="font-size:0.74rem; color:var(--text-sec);">' + ee.encontrados + ' de ' + ee.total + ' relíquias descobertas</div></div>' +
+          '<div><strong style="display:inline-flex;align-items:center;gap:0.38rem;">' + icoPerfil('search', 15, '#2563eb') + '<span>Pontos de Explorador (Easter Eggs)</span></strong><div style="font-size:0.74rem; color:var(--text-sec);">' + ee.encontrados + ' de ' + ee.total + ' relíquias descobertas</div></div>' +
           '<strong style="color:var(--blue);">+' + ee.pontos + ' pts</strong>' +
         '</div>' +
         '<div class="perfil-ativ-item" style="background:#f0f9ff; border-color:#bae6fd;">' +
-          '<div><strong>🏆 Arena ao Vivo (separada do ranking geral ★)</strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
+          '<div><strong style="display:inline-flex;align-items:center;gap:0.38rem;">' + icoPerfil('trophy', 15, '#0369a1') + '<span>Arena ao Vivo (separada do ranking geral ★)</span></strong><div style="font-size:0.74rem; color:var(--text-sec);">' +
             arenaPartidas + (arenaPartidas === 1 ? ' participação' : ' participações') +
             ' • ' + arenaPodios + (arenaPodios === 1 ? ' pódio' : ' pódios') +
             ' • ' + arenaAcertos + '/' + arenaQuestoes + ' acertos' +
@@ -1503,7 +1523,7 @@
           reqEl.style.display = 'none';
         } else if (skObj && skObj.minEstrelas && skObj.minPerfeitos) {
           reqEl.style.display = '';
-          reqEl.textContent = '🔒 ' + skObj.requisito + ' (' + estrelas + '/' + skObj.minEstrelas + ' ★ • ' + perfeitos + '/' + skObj.minPerfeitos + ')';
+          reqEl.textContent = skObj.requisito + ' (' + estrelas + '/' + skObj.minEstrelas + ' ★ • ' + perfeitos + '/' + skObj.minPerfeitos + ')';
         }
       }
     });
@@ -1526,7 +1546,7 @@
       return '<button type="button" class="perfil-skin-btn" data-skin="' + sk.id + '">' +
         '<span class="skin-svg-wrap"></span>' +
         '<span>' + sk.nome + '</span>' +
-        (sk.requisito ? '<span class="skin-req-label" style="font-size:0.64rem; color:#b45309;">🔒 ' + sk.requisito + '</span>' : '') +
+        (sk.requisito ? '<span class="skin-req-label" style="font-size:0.64rem; color:#b45309;">' + sk.requisito + '</span>' : '') +
       '</button>';
     }).join('');
     var coresHtml = CORES.map(function (c) {
@@ -1559,10 +1579,10 @@
         '</div>' +
 
         '<div class="perfil-tabs" role="tablist">' +
-          '<button type="button" class="perfil-tab-btn ativo" data-ptab="perfil">🎨 Perfil &amp; Skins</button>' +
-          '<button type="button" class="perfil-tab-btn" data-ptab="conquistas">🏅 Conquistas &amp; Relíquias</button>' +
-          '<button type="button" class="perfil-tab-btn" data-ptab="atividades">🏆 Desafios &amp; Pontos</button>' +
-          '<button type="button" class="perfil-tab-btn" data-ptab="chave">🔑 Chave</button>' +
+          '<button type="button" class="perfil-tab-btn ativo" data-ptab="perfil" style="display:inline-flex;align-items:center;gap:0.32rem;">' + icoPerfil('palette', 14, 'currentColor') + '<span>Perfil &amp; Skins</span></button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="conquistas" style="display:inline-flex;align-items:center;gap:0.32rem;">' + icoPerfil('medal', 14, 'currentColor') + '<span>Conquistas &amp; Relíquias</span></button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="atividades" style="display:inline-flex;align-items:center;gap:0.32rem;">' + icoPerfil('trophy', 14, 'currentColor') + '<span>Desafios &amp; Pontos</span></button>' +
+          '<button type="button" class="perfil-tab-btn" data-ptab="chave" style="display:inline-flex;align-items:center;gap:0.32rem;">' + icoPerfil('key', 14, 'currentColor') + '<span>Chave</span></button>' +
         '</div>' +
 
         '<div class="perfil-tab-painel" data-ppanel="conquistas">' +
@@ -1619,7 +1639,7 @@
         '<div class="perfil-tab-painel" data-ppanel="chave">' +
           '<div id="cmat-chave-selo-estado"></div>' +
           '<div class="passaporte-backup-box">' +
-            '<div class="passaporte-backup-titulo">🔑 Passaporte Oficial CMAT</div>' +
+            '<div class="passaporte-backup-titulo" style="display:inline-flex;align-items:center;gap:0.4rem;">' + icoPerfil('key', 15, '#2563eb') + '<span>Passaporte Oficial CMAT</span></div>' +
             '<div id="cmat-chave-treino-box">' +
               '<p class="passaporte-backup-desc">Digite a <strong>Chave Oficial</strong> entregue pelo Prof. Pedro (ex.: <code>CMAT-K7P2-9X4M</code>) para salvar sua evolução e participar do ranking. Somente o seu professor consegue vincular sua chave para acompanhar seu desenvolvimento — no site público aparece apenas seu codinome.</p>' +
               '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
@@ -2091,7 +2111,7 @@
         '<div class="ranking-serie-cab">' +
           '<div class="ranking-serie-cab-txt">' +
             '<span class="kicker">Classificação Geral • CMAT</span>' +
-            '<h3 id="titulo-modal-ranking-serie" class="card-title ranking-serie-titulo">🏆 Top 10 do ' + escHtmlPerfil(rotSerie) + '</h3>' +
+            '<h3 id="titulo-modal-ranking-serie" class="card-title ranking-serie-titulo" style="display:inline-flex;align-items:center;gap:0.42rem;">' + icoPerfil('trophy', 18, '#d97706') + '<span>Top 10 do ' + escHtmlPerfil(rotSerie) + '</span></h3>' +
           '</div>' +
           '<button type="button" id="btn-atualizar-ranking-serie" class="btn-ranking-refresh" title="Atualizar classificação" aria-label="Atualizar classificação">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>' +
@@ -2222,7 +2242,7 @@
   var CHAVE_AVISO_TREINO_SESSAO = 'cmat_aviso_treino_dispensado_v1';
 
   function fecharPopupModoTreino() {
-    var m = document.getElementById('modal-treino-popup-fundo');
+    var m = document.getElementById('cmat-treino-banner');
     if (m) m.classList.remove('aberto');
   }
 
@@ -2244,106 +2264,38 @@
       if (window.sessionStorage && window.sessionStorage.getItem(CHAVE_AVISO_TREINO_SESSAO) === '1') return;
     } catch (e) {}
 
-    if (!document.getElementById('modal-treino-popup-fundo')) {
-      var fundo = document.createElement('div');
-      fundo.id = 'modal-treino-popup-fundo';
-      fundo.className = 'modal-fundo';
-      fundo.innerHTML =
-        '<div id="modal-treino-popup-caixa" class="modal-caixa treino-popup-caixa" role="dialog" aria-modal="true" aria-labelledby="treino-popup-titulo">' +
-          '<span class="kicker" style="color:#b45309;">🔑 Acesso CMAT • Modo Treino</span>' +
-          '<h3 id="treino-popup-titulo" class="card-title" style="font-size:1.18rem; margin:0.15rem 0 0.45rem;">Você está sem chave vinculada</h3>' +
-          '<p style="font-size:0.86rem; color:var(--text-sec); line-height:1.45; margin:0;">' +
-            'Sem a sua <strong>Chave Oficial CMAT</strong>, você pode navegar e jogar normalmente no <strong>Modo Treino</strong> — mas <strong>nenhuma pontuação, estrela ou evolução será salva no seu usuário</strong> nem entrará no ranking.' +
-          '</p>' +
-          '<div class="treino-popup-row">' +
-            '<div class="treino-popup-input-wrap">' +
-              '<span class="treino-popup-prefixo" aria-hidden="true">CMAT-</span>' +
-              '<input id="treino-popup-chave" type="text" class="treino-popup-input" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="Digite os 8 caracteres da sua chave CMAT após CMAT-" />' +
-            '</div>' +
-            '<button id="treino-popup-enviar" type="button" class="treino-popup-seta" disabled title="Vincular chave" aria-label="Vincular chave">→</button>' +
-          '</div>' +
-          '<div id="treino-popup-erro" class="treino-popup-erro" role="alert" aria-live="polite"></div>' +
-          '<button id="treino-popup-continuar" type="button" class="treino-popup-continuar">Continuar sem minha chave</button>' +
-        '</div>';
-      document.body.appendChild(fundo);
+    if (!document.getElementById('cmat-treino-banner')) {
+      var banner = document.createElement('div');
+      banner.id = 'cmat-treino-banner';
+      banner.className = 'cmat-treino-banner';
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+      banner.innerHTML =
+        '<span class="cmat-treino-banner-ico" aria-hidden="true">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="7.5" cy="15.5" r="4.5"></circle>' +
+            '<path d="m21 2-9.6 9.6"></path>' +
+            '<path d="m15.5 7.5 3 3L22 7l-3-3"></path>' +
+          '</svg>' +
+        '</span>' +
+        '<span class="cmat-treino-banner-txt"><strong>Modo Treino</strong><span class="cmat-treino-banner-sep"> · </span><span class="cmat-treino-banner-sub">progresso não salvo sem chave</span></span>' +
+        '<button id="cmat-treino-banner-btn" type="button" class="cmat-treino-banner-btn">Vincular chave</button>' +
+        '<button id="cmat-treino-banner-fechar" type="button" class="cmat-treino-banner-fechar" aria-label="Dispensar aviso" title="Dispensar">×</button>';
+      document.body.appendChild(banner);
 
-      var inp = document.getElementById('treino-popup-chave');
-      var btnSeta = document.getElementById('treino-popup-enviar');
-      var errEl = document.getElementById('treino-popup-erro');
-      var btnCont = document.getElementById('treino-popup-continuar');
-
-      var formatarSufixoChave = function (bruto) {
-        var limpo = String(bruto || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (limpo.indexOf('CMAT') === 0 && limpo.length > 8) {
-          limpo = limpo.slice(4);
-        }
-        limpo = limpo.slice(0, 8);
-        return limpo.length > 4 ? (limpo.slice(0, 4) + '-' + limpo.slice(4)) : limpo;
-      };
-
-      var atualizarBotaoSeta = function () {
-        var suf = formatarSufixoChave(inp.value);
-        if (inp.value !== suf) inp.value = suf;
-        var completa = 'CMAT-' + suf;
-        btnSeta.disabled = !(suf.length === 9 && chaveUnicaValida(completa));
-        if (errEl.textContent) errEl.textContent = '';
-      };
-
-      var enviarChavePopup = function () {
-        var suf = formatarSufixoChave(inp.value);
-        var ch = 'CMAT-' + suf;
-        if (suf.length !== 9 || !chaveUnicaValida(ch)) return;
-        btnSeta.disabled = true;
-        errEl.style.color = '#475569';
-        errEl.textContent = 'Validando sua chave…';
-        recuperarPassaportePorChave(ch, function (res) {
-          if (res && res.ok && res.precisaConfirmar) {
-            fecharPopupModoTreino();
-            dispensarPopupModoTreino();
-            abrirModalPerfil('chave');
-            var inpModal = document.getElementById('cmat-recuperar-chave-input');
-            var btnModal = document.getElementById('btn-recuperar-chave');
-            if (inpModal) inpModal.value = ch;
-            if (btnModal) btnModal.click();
-            return;
-          }
-          if (res && res.ok) {
-            dispensarPopupModoTreino();
-            if (window.CMAT_CELEBRACOES && typeof window.CMAT_CELEBRACOES.dispararFaixaTela === 'function') {
-              window.CMAT_CELEBRACOES.dispararFaixaTela({
-                quem: 'aluno',
-                anim: 'pulo',
-                banner: res.papel === 'professor'
-                  ? '✓ Passaporte do Professor vinculado!'
-                  : '✓ Chave oficial vinculada! Boa jornada!'
-              });
-            }
-          } else {
-            errEl.style.color = '#b91c1c';
-            errEl.textContent = (res && res.erro) || 'Chave não encontrada. Confira seu cartão CMAT.';
-            atualizarBotaoSeta();
-          }
-        }, { pedirConfirmacao: true });
-      };
-
-      inp.addEventListener('input', atualizarBotaoSeta);
-      inp.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !btnSeta.disabled) enviarChavePopup();
+      document.getElementById('cmat-treino-banner-btn').addEventListener('click', function () {
+        fecharPopupModoTreino();
+        abrirModalPerfil('chave');
       });
-      btnSeta.addEventListener('click', enviarChavePopup);
-      btnCont.addEventListener('click', dispensarPopupModoTreino);
-      document.getElementById('modal-treino-popup-caixa').addEventListener('click', function (e) { e.stopPropagation(); });
-      fundo.addEventListener('click', dispensarPopupModoTreino);
+      document.getElementById('cmat-treino-banner-fechar').addEventListener('click', dispensarPopupModoTreino);
     }
 
     setTimeout(function () {
-      var m = document.getElementById('modal-treino-popup-fundo');
+      var m = document.getElementById('cmat-treino-banner');
       if (m && ehModoTreino()) {
         m.classList.add('aberto');
-        var inp = document.getElementById('treino-popup-chave');
-        if (inp) setTimeout(function () { inp.focus(); }, 120);
       }
-    }, 280);
+    }, 320);
   }
 
   document.addEventListener('keydown', function (e) {

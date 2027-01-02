@@ -359,6 +359,23 @@
       '<span class="cmat-faixa-seta" aria-hidden="true">→</span>';
     slot.querySelector('.cmat-faixa-titulo').textContent = ult.titulo;
     slot.querySelector('.cmat-faixa-sub').textContent = ult.contexto || '';
+    try {
+      var rawProg = window.localStorage && window.localStorage.getItem('cmat_perfil_v1');
+      if (rawProg) {
+        var pf = JSON.parse(rawProg);
+        var progKeys = pf && pf.progresso && typeof pf.progresso === 'object' ? Object.keys(pf.progresso) : [];
+        var concluidas = progKeys.filter(function (k) { return (pf.progresso[k] && pf.progresso[k].estrelas > 0); }).length;
+        if (concluidas > 0) {
+          var metaProg = Math.max(12, Math.ceil(concluidas / 6) * 6);
+          var pct = Math.min(100, Math.round((concluidas / metaProg) * 100));
+          var bar = document.createElement('span');
+          bar.className = 'cmat-faixa-prog';
+          bar.title = concluidas + (concluidas === 1 ? ' desafio concluído' : ' desafios concluídos');
+          bar.innerHTML = '<span style="width:' + pct + '%;"></span>';
+          slot.appendChild(bar);
+        }
+      }
+    } catch (e) {}
   }
 
   var deferredInstallPrompt = null;
@@ -467,11 +484,11 @@
         id: 'chave',
         kicker: 'Passaporte • Chave Única',
         titulo: 'Salvar ou recuperar seu progresso (Chave)',
-        texto: 'Abra seu perfil no topo e entre na aba <strong>🔑 Chave</strong>. Copie sua chave <strong>CMAT-XXXX-XXXX</strong> uma única vez — ela recupera estrelas, Easter Eggs, perfil e campanhas se você trocar de aparelho ou limpar o navegador. Se esquecer a chave, peça ao Prof. Pedro Ivo em sala.',
+        texto: 'Abra seu perfil no topo e entre na aba <strong>Chave</strong>. Copie sua chave <strong>CMAT-XXXX-XXXX</strong> uma única vez — ela recupera estrelas, Easter Eggs, perfil e campanhas se você trocar de aparelho ou limpar o navegador. Se esquecer a chave, peça ao Prof. Pedro Ivo em sala.',
         chaves: ['chave', 'passaporte', 'backup', 'recuperar', 'reaver', 'perdi', 'salvar', 'progresso', 'zerou', 'apagou', 'trocar', 'troquei', 'aparelho', 'anonima', 'sincronizar', 'sincronizou', 'nuvem', 'convidado', 'formatar'],
         frases: ['perdi meu progresso', 'perdi minhas estrelas', 'esqueci minha chave', 'trocar de aparelho', 'trocar de celular', 'mudar de celular', 'limpei o navegador', 'recuperar conta', 'salvar progresso', 'onde fica a chave', 'nao salvou', 'sem chave', 'codigo cmat', 'modo treino'],
         acoes: [
-          { tipo: 'perfil', aba: 'chave', label: 'Abrir aba 🔑 Chave' }
+          { tipo: 'perfil', aba: 'chave', label: 'Abrir aba Chave' }
         ]
       },
       {
@@ -515,7 +532,7 @@
         chaves: ['ranking', 'top', 'pontos', 'pontuacao', 'estrela', 'estrelas', 'placar', 'podio', 'treino', 'livre', 'limite', 'recorde', 'desafio', 'rodada', 'rodadas', 'minutos'],
         frases: ['treino livre', 'nao somou pontos', 'nao atualizou', 'nao contou', 'perdi pontos', 'errar tira ponto', 'errar tira nota', '3 rodadas', '30 minutos', 'meia hora', 'melhor nota', 'top 5', 'como ganhar estrelas'],
         acoes: [
-          { tipo: 'perfil', aba: 'atividades', label: 'Ver 🏆 Desafios & Pontos' }
+          { tipo: 'perfil', aba: 'atividades', label: 'Ver Desafios & Pontos' }
         ]
       },
       {
@@ -555,8 +572,8 @@
         id: 'mesa-geometrica',
         kicker: 'Desenho & Desafios',
         titulo: 'Mesa de Desenho Geométrico (régua, compasso e transferidor)',
-        texto: 'Bancada 100% offline com <strong>régua</strong> (imã em 2 pontos e pivô), <strong>compasso</strong> (raio exato, trava e <code>360°</code>) e <strong>transferidor</strong> (carimbo de <code>90°</code>), além de 5 papéis, camadas <em>Final/Auxiliar</em>, salvar/abrir <code>.json</code> e exportar PNG. <strong>3 modos:</strong> <em>Folha livre</em>, <em>Passo a passo</em> (com guia pontilhado) e <em>Desafio</em> (<strong>5 por série</strong> valendo no Passaporte: <code>3/5 = 1 ★</code>, <code>4/5 = 2 ★</code>, <code>5/5 = 3 ★</code>, até <code>1.850 pts</code>).',
-        chaves: ['mesa', 'geometrica', 'desenho', 'regua', 'compasso', 'transferidor', 'construcao', 'construcoes', 'mediatriz', 'bissetriz', 'perpendicular', 'tangente', 'hexagono', 'circuncentro', 'circunferencia', 'isosceles', 'equilatero', 'simetria', 'reflexao', 'transporte', 'inscrito', 'json', 'png', 'papel', 'cartesiano', 'isometrico', 'pontilhado'],
+        texto: 'Bancada 100% offline com <strong>régua</strong> (imã em 2 pontos e pivô), <strong>esquadro</strong> (45° e 30°–60°), <strong>compasso</strong> (raio exato, trava e <code>360°</code>) e <strong>transferidor</strong> (carimbo de <code>90°</code>), além de 5 papéis, camadas <em>Final/Auxiliar</em>, salvar/abrir <code>.json</code> e exportar PNG. <strong>3 modos:</strong> <em>Folha livre</em>, <em>Passo a passo</em> (com guia pontilhado) e <em>Desafio</em> (<strong>7 por série</strong> valendo no Passaporte: <code>4/7 = 1 ★</code>, <code>6/7 = 2 ★</code>, <code>7/7 = 3 ★</code>, até <code>1.850 pts</code>).',
+        chaves: ['mesa', 'geometrica', 'desenho', 'regua', 'esquadro', 'esquadros', 'compasso', 'transferidor', 'construcao', 'construcoes', 'mediatriz', 'bissetriz', 'perpendicular', 'paralela', 'tales', 'trapezio', 'retangulo', 'tangente', 'hexagono', 'circuncentro', 'circunferencia', 'isosceles', 'equilatero', 'simetria', 'reflexao', 'transporte', 'inscrito', 'json', 'png', 'papel', 'cartesiano', 'isometrico', 'pontilhado'],
         frases: ['mesa geometrica', 'mesa de desenho', 'desenho geometrico', 'como usar a mesa', 'usar compasso', 'usar regua', 'usar transferidor', 'como pontua na mesa', 'desafios de geometria', 'construcao passo a passo', 'salvar desenho', 'exportar png'],
         acoes: [
           { tipo: 'link', label: 'Abrir Mesa Geométrica', href: 'mesa-geometrica.html?serie=' + serie }
@@ -835,9 +852,17 @@
       var lista = [];
       var serieAtualBusca = getSerieAtual();
       lista.push({
+        titulo: 'Conquiste Pontos — Estrelas e Pontos',
+        sub: 'Laboratórios com desafio, Mesa Geométrica, jogos, campanha e revisões da Arena',
+        busca: normalizarBusca('conquiste pontos ganhe pontos estrelas e pontos central de pontos ranking desafios laboratorios jogos campanha arena revisoes passaporte recordes'),
+        arquivo: base + serieAtualBusca + '/conquiste-pontos.html',
+        liberado: true,
+        livroNumero: 0
+      });
+      lista.push({
         titulo: 'Mesa de Desenho Geométrico',
-        sub: 'Régua, compasso e transferidor • Folha livre, passo a passo e 5 desafios por série',
-        busca: normalizarBusca('mesa de desenho geometrico regua compasso transferidor construcoes geometricas mediatriz bissetriz perpendicular tangente hexagono quadrado triangulo equilatero isosceles circunferencia circuncentro simetria reflexao transporte de segmento angulo reto 60 90 120 inscrito papel quadriculado pontilhado isometrico plano cartesiano json png offline desafios'),
+        sub: 'Régua, esquadro, compasso e transferidor • Folha livre, passo a passo e 7 desafios por série',
+        busca: normalizarBusca('mesa de desenho geometrico regua esquadro esquadros 45 30 60 compasso transferidor construcoes geometricas mediatriz bissetriz perpendicular paralela tales trapezio retangulo tangente hexagono quadrado triangulo equilatero isosceles circunferencia circuncentro simetria reflexao transporte de segmento angulo reto 60 90 120 inscrito papel quadriculado pontilhado isometrico plano cartesiano json png offline desafios'),
         arquivo: base + 'mesa-geometrica.html?serie=' + serieAtualBusca,
         liberado: true,
         livroNumero: 0
@@ -921,7 +946,7 @@
           '</a>';
         }
         return '<div class="cmat-busca-item bloqueado" aria-disabled="true">' +
-          '<span class="cmat-busca-item-tit">🔒 ' + titEsc + '</span>' +
+          '<span class="cmat-busca-item-tit" style="display:inline-flex;align-items:center;gap:0.35rem;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>' + titEsc + '</span></span>' +
           '<span class="cmat-busca-item-sub">' + subEsc + ' • Livro ainda fechado</span>' +
         '</div>';
       }).join('');
@@ -1242,6 +1267,7 @@
     var ICO_BOOK = icoNav('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>');
     var ICO_PLAY_LIVE = icoNav('<circle cx="12" cy="12" r="9.5"></circle><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"></polygon>');
     var ICO_COMPASS = icoNav('<circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path>');
+    var ICO_STAR = icoNav('<polygon points="12 3.2 14.7 8.8 20.8 9.6 16.3 13.8 17.4 19.9 12 16.9 6.6 19.9 7.7 13.8 3.2 9.6 9.3 8.8 12 3.2"></polygon>');
     var ICO_LOGOUT = icoNav('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>');
 
     // Atalho fixo "Conheça a CMAT" (campanha fica acessível na página inicial e na Arena CMAT)
@@ -1302,6 +1328,12 @@
         '<span class="nav-item-sub">PIN liberado pelo professor</span>' +
       '</a>';
 
+    var linkConquistePontos =
+      '<a class="nav-item' + (paginaAtual === 'conquiste-pontos.html' ? ' ativo' : '') + '" href="' + base + serie + '/conquiste-pontos.html">' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_STAR + '<span>Conquiste Pontos</span></span>' +
+        '<span class="nav-item-sub">Estrelas e pontos • Labs, jogos e Arena</span>' +
+      '</a>';
+
     var linkMesaGeometrica =
       '<a class="nav-item' + (paginaAtual === 'mesa-geometrica.html' ? ' ativo' : '') + '" href="' + base + 'mesa-geometrica.html?serie=' + serie + '">' +
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_COMPASS + '<span>Mesa Geométrica</span></span>' +
@@ -1314,10 +1346,11 @@
         '<span class="nav-item-top gaveta-linha-ico">' + ICO_CONHECA + '<span>Conheça a CMAT</span></span>' +
       '</button>' +
       linkRotaRecomendada +
+      linkConquistePontos +
       linkMesaGeometrica +
       linkJogarAoVivo +
       '<button type="button" id="btn-gaveta-colaboradores" class="nav-item gaveta-colab-btn">' +
-        '<span class="nav-item-top gaveta-linha-ico">' + ICO_USERS + '<span>Colaboradores</span></span>' +
+        '<span class="nav-item-top gaveta-linha-ico">' + ICO_USERS + '<span>Colaboradores CMAT</span></span>' +
         '<span class="nav-item-sub">Reportar erro ou ver Lista de Colaboradores</span>' +
       '</button>' +
       blocoCentralProfHtml +
@@ -1469,7 +1502,7 @@
                 '<span class="conheca-card-cta">Abrir guia dos Alunos →</span>' +
               '</a>' +
               '<a class="conheca-card pais" href="' + urlPais + '">' +
-                '<span class="conheca-card-kicker">🏠 Pais e Responsáveis</span>' +
+                '<span class="conheca-card-kicker">Pais e Responsáveis</span>' +
                 '<strong class="conheca-card-tit">Visão para Famílias</strong>' +
                 '<span class="conheca-card-desc">Papel + digital, método de tarefas, privacidade com codinomes, como apoiar em casa e instalação rápida.</span>' +
                 '<span class="conheca-card-cta">Abrir guia dos Pais →</span>' +
@@ -2262,24 +2295,132 @@
     }
   }
 
-  // Wordmark oficial CMAT — B1 (Compasso + Pivô no A, T sólido escuro), cor dinâmica por série
+  // Giro axial 3D no "A" do wordmark CMAT (pivô fixo e redondo; projeção suave)
+  function iniciarAnimacaoWordmarkCMAT(svgEl, brandLink) {
+    if (!svgEl) return;
+    var legL = svgEl.querySelector('.cmat-a-leg-l');
+    var legR = svgEl.querySelector('.cmat-a-leg-r');
+    var arc = svgEl.querySelector('.cmat-a-arc');
+    if (!legL || !legR || !arc) return;
+
+    var CX = 132, CY = 13.2, CAM_D = 115;
+    var DUR_MS = 1000;
+    var GRAUS = 180;
+    var L1 = { x: 127.2, y: 20.9 }, L2 = { x: 114, y: 44 };
+    var R1 = { x: 136.8, y: 20.9 }, R2 = { x: 150, y: 44 };
+    var AL = { x: 121.2, y: 33.4 }, AR = { x: 142.8, y: 33.4 };
+    var AM = { x: 132, y: 37.13 };
+    var animando = false;
+
+    function projY(pt, rad) {
+      var dx = pt.x - CX;
+      var dy = pt.y - CY;
+      var rx = dx * Math.cos(rad);
+      var rz = dx * Math.sin(rad);
+      var s = CAM_D / (CAM_D - rz);
+      return { x: CX + rx * s, y: CY + dy * s, z: rz };
+    }
+
+    function render(deg) {
+      var rad = deg * Math.PI / 180;
+      var pL1 = projY(L1, rad), pL2 = projY(L2, rad);
+      var pR1 = projY(R1, rad), pR2 = projY(R2, rad);
+      var pAL = projY(AL, rad), pAR = projY(AR, rad);
+      var pAM = projY(AM, rad);
+
+      legL.setAttribute('d', 'M' + pL1.x.toFixed(2) + ' ' + pL1.y.toFixed(2) + ' L' + pL2.x.toFixed(2) + ' ' + pL2.y.toFixed(2));
+      legR.setAttribute('d', 'M' + pR1.x.toFixed(2) + ' ' + pR1.y.toFixed(2) + ' L' + pR2.x.toFixed(2) + ' ' + pR2.y.toFixed(2));
+
+      var ctrlY = 2 * pAM.y - 0.5 * (pAL.y + pAR.y);
+      arc.setAttribute('d', 'M' + pAL.x.toFixed(2) + ' ' + pAL.y.toFixed(2) + ' Q' + pAM.x.toFixed(2) + ' ' + ctrlY.toFixed(2) + ' ' + pAR.x.toFixed(2) + ' ' + pAR.y.toFixed(2));
+
+      var sL = CAM_D / (CAM_D - pL2.z);
+      var sR = CAM_D / (CAM_D - pR2.z);
+      legL.setAttribute('stroke-width', (5.3 * (0.88 + 0.12 * sL)).toFixed(2));
+      legR.setAttribute('stroke-width', (5.3 * (0.88 + 0.12 * sR)).toFixed(2));
+    }
+
+    function restaurar() {
+      legL.setAttribute('d', 'M127.2 20.9 L114 44');
+      legR.setAttribute('d', 'M136.8 20.9 L150 44');
+      arc.setAttribute('d', 'M121.2 33.4 A17.5 17.5 0 0 0 142.8 33.4');
+      legL.setAttribute('stroke-width', '5.3');
+      legR.setAttribute('stroke-width', '5.3');
+    }
+
+    function disparar() {
+      if (animando) return;
+      if (document.body && document.body.classList.contains('modo-projetor')) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.requestAnimationFrame) return;
+
+      animando = true;
+      var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+      function step(now) {
+        if (document.body && document.body.classList.contains('modo-projetor')) {
+          restaurar();
+          animando = false;
+          return;
+        }
+        var t = Math.min(1, (now - t0) / DUR_MS);
+        var ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
+        render(GRAUS * ease);
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          restaurar();
+          animando = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Hover intencional no wordmark: completa o giro mesmo se o cursor sair antes
+    if (brandLink && !brandLink.getAttribute('data-giro-bind')) {
+      brandLink.setAttribute('data-giro-bind', '1');
+      brandLink.addEventListener('mouseenter', disparar);
+    }
+
+    // Entrada: uma vez por sessão ou ao trocar de série
+    var chaveSessao = 'cmat_logo_giro_serie_v1';
+    var serieAtual = getSerieAtual();
+    var deveAnimarEntrada = false;
+    try {
+      var ultimaSerie = sessionStorage.getItem(chaveSessao);
+      if (ultimaSerie !== serieAtual) {
+        sessionStorage.setItem(chaveSessao, serieAtual);
+        deveAnimarEntrada = true;
+      }
+    } catch (err) {
+      deveAnimarEntrada = false;
+    }
+
+    if (deveAnimarEntrada) {
+      setTimeout(disparar, 220);
+    }
+  }
+
+  // Wordmark oficial CMAT — B1 (Compasso + Pivô fixo no A, T sólido escuro), cor dinâmica por série
   function aplicarWordmarkCMAT() {
     var links = document.querySelectorAll('.brand-link');
     if (!links || !links.length) return;
     var svg =
-      '<svg class="cmat-wordmark-svg" viewBox="13 7 208 43" fill="none" role="img" aria-label="CMAT">' +
+      '<svg class="cmat-wordmark-svg" viewBox="13 7 188 43" fill="none" role="img" aria-label="CMAT">' +
         '<path d="M46 16 A16 16 0 1 0 46 40" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
-        '<path d="M68 44 V13 L86 32 L104 13 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<circle cx="140" cy="13.2" r="3.9" fill="var(--serie-cor, #2563eb)"/>' +
-        '<path d="M135.2 20.9 L122 44 M144.8 20.9 L158 44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
-        '<path d="M129.2 33.4 A17.5 17.5 0 0 0 150.8 33.4" stroke="var(--serie-cor, #2563eb)" stroke-width="4.0" stroke-linecap="round"/>' +
-        '<path d="M174 13.5 H214 M194 13.5 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<path d="M62 44 V13 L80 32 L98 13 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path class="cmat-a-leg-l" d="M127.2 20.9 L114 44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<path class="cmat-a-leg-r" d="M136.8 20.9 L150 44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
+        '<path class="cmat-a-arc" d="M121.2 33.4 A17.5 17.5 0 0 0 142.8 33.4" stroke="var(--serie-cor, #2563eb)" stroke-width="4.0" stroke-linecap="round"/>' +
+        '<circle cx="132" cy="13.2" r="3.9" fill="var(--serie-cor, #2563eb)"/>' +
+        '<path d="M154 13.5 H194 M174 13.5 V44" stroke="var(--text-main, #0f172a)" stroke-width="5.3" stroke-linecap="round"/>' +
       '</svg>';
     links.forEach(function (a) {
       if (a.getAttribute('data-wordmark') === 'b1') return;
       a.setAttribute('data-wordmark', 'b1');
       a.innerHTML = svg;
     });
+    var primeiroLink = links[0];
+    iniciarAnimacaoWordmarkCMAT(primeiroLink.querySelector('.cmat-wordmark-svg'), primeiroLink);
   }
 
   function iniciarControleOrdemLivros() {
@@ -3238,7 +3379,7 @@
     var painel = document.querySelector('.tab-panel[data-panel="sintese"]');
     if (!painel) return;
 
-    var cards = Array.prototype.slice.call(painel.querySelectorAll('.card'));
+    var cards = Array.prototype.slice.call(painel.querySelectorAll('.card, [data-slide]'));
     if (!cards.length) return;
 
     var indiceAtual = 0;
@@ -3247,9 +3388,9 @@
     var slideZoom = 1;
 
     function aplicarSlideZoom(novo) {
-      var z = Math.max(0.7, Math.min(2.2, Math.round(novo * 100) / 100));
+      var z = Math.max(0.7, Math.min(2.2, Math.round(novo * 1000) / 1000));
       slideZoom = z;
-      painel.style.zoom = z === 1 ? '' : String(z);
+      painel.style.zoom = Math.abs(z - 1) < 0.005 ? '' : String(z);
       var lbl = byId('btn-slide-zoom-reset');
       if (lbl) lbl.textContent = Math.round(z * 100) + '%';
     }
@@ -3357,7 +3498,14 @@
       document.addEventListener('wheel', function (ev) {
         if (!zoomAtivo() || !(ev.ctrlKey || ev.metaKey)) return;
         ev.preventDefault();
-        aplicarSlideZoom(slideZoom + (ev.deltaY < 0 ? 0.1 : -0.1));
+        // Pinça no trackpad dispara muitos eventos wheel com deltaY pequeno;
+        // escalar proporcionalmente (com limite por evento) evita saltos bruscos.
+        var dy = ev.deltaY;
+        if (ev.deltaMode === 1) dy *= 24;
+        else if (ev.deltaMode === 2) dy *= 100;
+        var passo = Math.max(-0.06, Math.min(0.06, -dy * 0.0035));
+        if (Math.abs(passo) < 0.001) return;
+        aplicarSlideZoom(slideZoom * (1 + passo));
       }, { passive: false });
 
       var distIni = 0;
@@ -3375,9 +3523,11 @@
       painel.addEventListener('touchmove', function (ev) {
         if (!zoomAtivo() || ev.touches.length !== 2 || !distIni) return;
         var d = dist2(ev.touches);
+        if (Math.abs(d - distIni) < 8) return; // zona morta contra tremor
         if (d > 0) {
           ev.preventDefault();
-          aplicarSlideZoom(zoomIni * (d / distIni));
+          var fator = 1 + ((d / distIni) - 1) * 0.55; // amortecimento suave
+          aplicarSlideZoom(zoomIni * fator);
         }
       }, { passive: false });
       painel.addEventListener('touchend', function (ev) {

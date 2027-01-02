@@ -4,6 +4,11 @@
    Prof. Pedro Ivo Brasil
    ========================================================================= */
 (function () {
+  var SVG_EYE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+  var SVG_MIND = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path></svg>';
+  var SVG_ZAP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
+  var SVG_SYNC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
+  var SVG_LOCK7 = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
   'use strict';
 
   var STORAGE_KEY = 'cmat_sinal_fantasma_v1';
@@ -152,10 +157,10 @@
             '<div style="background:#0f172a; padding:0.9rem; border-radius:14px; border:1px solid #334155;">' +
               '<div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:#94a3b8; margin-bottom:0.5rem;">Atributos Iniciais (' + papelAtual.nome + ')</div>' +
               '<div class="vb-attrs-grid">' +
-                '<div class="vb-attr"><span>👁️ Olho Vivo</span><strong>Nív. ' + papelAtual.bonus.olho + '</strong></div>' +
-                '<div class="vb-attr"><span>🧠 Mente Rápida</span><strong>Nív. ' + papelAtual.bonus.mente + '</strong></div>' +
-                '<div class="vb-attr"><span>⚡ Jogo de Cintura</span><strong>Nív. ' + papelAtual.bonus.cintura + '</strong></div>' +
-                '<div class="vb-attr"><span>🤝 Sintonia</span><strong>Nív. ' + papelAtual.bonus.sintonia + '</strong></div>' +
+                '<div class="vb-attr"><span>' + SVG_EYE + 'Olho Vivo</span><strong>Nív. ' + papelAtual.bonus.olho + '</strong></div>' +
+                '<div class="vb-attr"><span>' + SVG_MIND + 'Mente Rápida</span><strong>Nív. ' + papelAtual.bonus.mente + '</strong></div>' +
+                '<div class="vb-attr"><span>' + SVG_ZAP + 'Jogo de Cintura</span><strong>Nív. ' + papelAtual.bonus.cintura + '</strong></div>' +
+                '<div class="vb-attr"><span>' + SVG_SYNC + 'Sintonia</span><strong>Nív. ' + papelAtual.bonus.sintonia + '</strong></div>' +
               '</div>' +
             '</div>' +
 
@@ -216,7 +221,7 @@
       var titulo = 'Fase ' + r.fase + ' — ' + r.nome + (liberada ? '' : ' (aguarda Livro ' + r.livro + ')');
       var label = 'F' + r.fase + ': ' + r.nome + (liberada ? '' : ' • Livro ' + r.livro);
       return '<button type="button" class="vb-pino ' + cls + '" data-fase="' + r.fase + '" style="left:' + r.x + '%; top:' + r.y + '%;" title="' + titulo + '">' +
-        (!liberada ? '🔒' : (feita ? '✓' : r.fase)) +
+        (!liberada ? SVG_LOCK7 : (feita ? '✓' : r.fase)) +
         '<span class="vb-pino-label">' + label + '</span>' +
       '</button>';
     }).join('');
@@ -247,7 +252,7 @@
             pinosHtml +
             '<div class="vb-watermark">Prof. Pedro Ivo Brasil</div>' +
           '</div>' +
-          '<div class="vb-aviso-tela">💻 Jogue no computador ou no tablet para obter a melhor experiência! Clique em uma fenda azul pulsante (liberada conforme os livros abertos) para iniciar.</div>' +
+          '<div class="vb-aviso-tela">Clique em uma fenda roxa pulsante (liberada conforme os livros abertos) para iniciar.</div>' +
         '</div>' +
 
         '<div class="grid-2">' +
@@ -261,10 +266,10 @@
               '</div>' +
             '</div>' +
             '<div class="vb-attrs-grid">' +
-              '<div class="vb-attr"><span>👁️ Olho Vivo</span><strong>Nív. ' + state.atributos.olho + '</strong></div>' +
-              '<div class="vb-attr"><span>🧠 Mente Rápida</span><strong>Nív. ' + state.atributos.mente + '</strong></div>' +
-              '<div class="vb-attr"><span>⚡ Jogo de Cintura</span><strong>Nív. ' + state.atributos.cintura + '</strong></div>' +
-              '<div class="vb-attr"><span>🤝 Sintonia</span><strong>Nív. ' + state.atributos.sintonia + '</strong></div>' +
+              '<div class="vb-attr"><span>' + SVG_EYE + 'Olho Vivo</span><strong>Nív. ' + state.atributos.olho + '</strong></div>' +
+              '<div class="vb-attr"><span>' + SVG_MIND + 'Mente Rápida</span><strong>Nív. ' + state.atributos.mente + '</strong></div>' +
+              '<div class="vb-attr"><span>' + SVG_ZAP + 'Jogo de Cintura</span><strong>Nív. ' + state.atributos.cintura + '</strong></div>' +
+              '<div class="vb-attr"><span>' + SVG_SYNC + 'Sintonia</span><strong>Nív. ' + state.atributos.sintonia + '</strong></div>' +
             '</div>' +
           '</div>' +
 

@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="../../favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2" />
 </head>
-<body data-base="../../" data-pagina="9ano/livro-1/mod-01-02.html" data-aba-inicial="sintese">
+<body class="palco-aula" data-base="../../" data-pagina="9ano/livro-1/mod-01-02.html" data-aba-inicial="sintese">
 
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
@@ -73,6 +73,20 @@
         </div>
         <h1 class="tela-titulo">Razão</h1>
         <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Números racionais, definição e termos da razão, razões equivalentes, razão entre grandezas de mesma espécie (escala) e de espécies diferentes.</p>
+        <div class="palco-ferramentas" aria-label="Ferramentas de aula">
+          <button type="button" class="palco-chip-ferramenta primario" onclick="var t=document.querySelector('[data-tab=&quot;lab&quot;]');if(t)t.click();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Abrir Laboratório</span>
+          </button>
+          <a href="../../mesa-geometrica.html?serie=9ano" class="palco-chip-ferramenta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8 5 20"></path><path d="M13.2 6.8 19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path></svg>
+            <span>Mesa Geométrica</span>
+          </a>
+          <a href="../../lab-grafico.html" class="palco-chip-ferramenta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            <span>Lab Gráfico</span>
+          </a>
+        </div>
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
           <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
@@ -82,74 +96,72 @@
 
       <!-- ==================== ABA 1: SÍNTESE TEÓRICA ==================== -->
       <section class="tab-panel ativo" data-panel="sintese">
-        <div style="display:flex; flex-direction:column; gap:1rem;">
-          <div class="grid-2">
-            <div class="card">
+        <div style="display:flex; flex-direction:column; gap:1.55rem;">
+          <!-- Ideia-chave em destaque (palco principal para projeção) -->
+          <div class="palco-hero-conceito" data-slide>
+            <div>
+              <span class="kicker">Ideia Central • Definição e Equivalência</span>
+              <h2 class="card-title">Razão, Termos e Forma Irredutível</h2>
+              <p class="text-sec">A razão entre <span class="m-var">a</span> e <span class="m-var">b</span> (<span class="m-var">b</span> ≠ 0) compara duas quantidades por meio de divisão — sendo <strong><span class="m-var">a</span></strong> o antecedente e <strong><span class="m-var">b</span></strong> o consequente. Lê-se “<span class="m-var">a</span> está para <span class="m-var">b</span>”.</p>
+              <div class="palco-nota-exemplos">
+                <strong>Razões equivalentes:</strong> dividindo ambos os termos pelo MDC,
+                <span class="m-expr"><span class="frac"><span class="num">200</span><span class="den">500</span></span> = <span class="frac"><span class="num">20</span><span class="den">50</span></span> = <span class="frac"><span class="num">2</span><span class="den">5</span></span></span>.
+              </div>
+            </div>
+            <div class="palco-hero-formula">
+              <div class="m-expr m-expr-lg">
+                <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
+                <span>=</span><span class="m-var">a</span><span>:</span><span class="m-var">b</span>
+              </div>
+              <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">forma fracionária e de razão (<span class="m-var">b</span> ≠ 0)</span>
+            </div>
+          </div>
+
+          <!-- Conceitos em trilho editorial (sem caixas fechadas iguais) -->
+          <div class="palco-editorial-grid">
+            <article class="palco-bloco accent-blue" data-slide>
               <span class="kicker">Conjuntos Numéricos</span>
               <h2 class="card-title">Números Racionais (ℚ)</h2>
-              <p class="text-sec">Todo número que pode ser escrito como razão (quociente) entre dois inteiros, com denominador diferente de zero, pertence ao conjunto dos racionais:</p>
-              <div class="formula-box">
+              <p class="text-sec">Todo número que pode ser escrito como quociente entre dois inteiros, com denominador diferente de zero:</p>
+              <div class="formula-inline-clean">
                 <div class="m-expr m-expr-md">
                   <span>ℚ = &#123;</span>
                   <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
                   <span>| <span class="m-var">a</span> ∈ ℤ , <span class="m-var">b</span> ∈ ℤ* &#125;</span>
                 </div>
-                <div class="formula-nota">O símbolo ℤ* representa os números inteiros sem o zero (<span class="m-var">b</span> ≠ 0).</div>
+                <div class="formula-nota">Ex.: <span class="m-expr"><span>5 =</span><span class="frac"><span class="num">5</span><span class="den">1</span></span><span>; 0,4 =</span><span class="frac"><span class="num">2</span><span class="den">5</span></span><span>; 0,333… =</span><span class="frac"><span class="num">1</span><span class="den">3</span></span></span></div>
               </div>
-              <div class="exemplo-box">
-                <strong>Exemplos:</strong>
-                <span class="m-expr"><span>5 =</span><span class="frac"><span class="num">5</span><span class="den">1</span></span><span>; 0,4 =</span><span class="frac"><span class="num">2</span><span class="den">5</span></span><span>; 0,333... =</span><span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
-              </div>
-            </div>
+            </article>
 
-            <div class="card">
-              <span class="kicker">Definição e Equivalência</span>
-              <h2 class="card-title">Razão, Termos e Forma Irredutível</h2>
-              <p class="text-sec">A razão entre <span class="m-var">a</span> e <span class="m-var">b</span> (<span class="m-var">b</span> ≠ 0) compara duas quantidades por meio de divisão:</p>
-              <div class="formula-box">
-                <div class="m-expr m-expr-lg">
-                  <span class="frac"><span class="num m-var">a</span><span class="den m-var">b</span></span>
-                  <span>=</span><span class="m-var">a</span><span>:</span><span class="m-var">b</span>
-                </div>
-                <div class="formula-nota"><strong><span class="m-var">a</span></strong> = antecedente • <strong><span class="m-var">b</span></strong> = consequente • Lê-se “<span class="m-var">a</span> está para <span class="m-var">b</span>”.</div>
-              </div>
-              <div class="exemplo-box">
-                <strong>Razões equivalentes e forma irredutível:</strong> Dividindo ambos os termos pelo MDC,
-                <span class="m-expr"><span class="frac"><span class="num">200</span><span class="den">500</span></span> = <span class="frac"><span class="num">20</span><span class="den">50</span></span> = <span class="frac"><span class="num">2</span><span class="den">5</span></span></span>.
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <span class="kicker">Grandezas de Mesma Espécie</span>
-              <h2 class="card-title">Escala (Medida no Desenho / Medida Real)</h2>
-              <p class="text-sec">Ao comparar grandezas de mesma espécie, ambas devem estar na <strong>mesma unidade de medida</strong>. O resultado é um número puro (sem unidade):</p>
-              <div class="formula-box">
+            <article class="palco-bloco accent-purple" data-slide>
+              <span class="kicker" style="color:var(--purple);">Mesma Espécie</span>
+              <h2 class="card-title">Escala</h2>
+              <p class="text-sec">Ao comparar grandezas de mesma espécie, ambas devem estar na <strong>mesma unidade</strong>. O resultado é adimensional:</p>
+              <div class="formula-inline-clean">
                 <div class="m-expr m-expr-md">
-                  <span>Escala (<span class="m-var">E</span>) =</span>
+                  <span><span class="m-var">E</span> =</span>
                   <span class="frac"><span class="num">Medida no desenho</span><span class="den">Medida real</span></span>
                 </div>
-                <div class="formula-nota">Na escala 1 : 250 000, cada 1 cm no mapa corresponde a 250 000 cm (2,5 km) na realidade.</div>
+                <div class="formula-nota">Em 1 : 250 000, 1 cm no mapa = 250 000 cm (2,5 km) reais.</div>
               </div>
-            </div>
+            </article>
 
-            <div class="card">
-              <span class="kicker">Grandezas de Espécies Diferentes</span>
+            <article class="palco-bloco accent-green" data-slide>
+              <span class="kicker" style="color:var(--green);">Espécies Diferentes</span>
               <h2 class="card-title">Velocidade, Densidade e Consumo</h2>
-              <p class="text-sec">Quando as grandezas têm naturezas diferentes, o quociente preserva a <strong>unidade composta</strong> entre elas:</p>
-              <div class="formula-box">
+              <p class="text-sec">Quando as grandezas têm naturezas distintas, o quociente preserva a <strong>unidade composta</strong>:</p>
+              <div class="formula-inline-clean">
                 <div class="m-expr m-expr-md">
-                  <span>Velocidade média =</span>
+                  <span><span class="m-var">v</span><sub>m</sub> =</span>
                   <span class="frac"><span class="num">300 km</span><span class="den">4 h</span></span>
                   <span>= 75 km/h</span>
                 </div>
-                <div class="formula-nota">Outros exemplos: <strong>densidade demográfica</strong> (hab./km<sup>2</sup>) e <strong>consumo de combustível</strong> (km/L).</div>
+                <div class="formula-nota">Também em densidade (hab./km<sup>2</sup>) e consumo (km/L).</div>
               </div>
-            </div>
+            </article>
           </div>
 
-          <div class="card">
+          <div class="palco-passo-card" data-slide>
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
               <div>
                 <span class="kicker">Exercício Guiado Passo a Passo</span>
@@ -316,8 +328,8 @@
               </div>
               <div style="display:flex; flex-direction:column; gap:0.55rem;">
                 <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLSd-ikUNP365S_hRllvoFg1Zl4G4j48C-tRrVLTlZGsDcYZE2Q/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
-                <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="9ef-l01-mod-01-02">🔒 RESULTADOS DA TURMA</button>
-                <button id="btn-resultados-exemplo" type="button" class="btn btn-resultados-exemplo" data-resultados-btn data-atividade="exemplo-9ef-l01-mod-01-02">🔒 EXEMPLO</button>
+                <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="9ef-l01-mod-01-02" style="display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>RESULTADOS DA TURMA</span></button>
+                <button id="btn-resultados-exemplo" type="button" class="btn btn-resultados-exemplo" data-resultados-btn data-atividade="exemplo-9ef-l01-mod-01-02" style="display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>EXEMPLO</span></button>
               </div>
             </div>
           </div>

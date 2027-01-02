@@ -20,20 +20,155 @@ body.mesa-body {
   position: relative;
 }
 
-/* ---------------- Barra superior de ferramentas ---------------- */
-.mesa-toolbar {
+/* ---------------- Barra de ferramentas (horizontal integrada ou lateral) ---------------- */
+.mesa-topbar-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.65rem;
   background: #ffffff;
   border-bottom: 1px solid var(--border-strong);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-  overflow-x: auto;
-  scrollbar-width: thin;
-  z-index: 20;
+  z-index: 22;
   flex-shrink: 0;
+  position: relative;
+}
+
+.mesa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding: 0.34rem 0.55rem;
+  background: transparent;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.mesa-toolbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.mesa-acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.34rem 0.6rem;
+  border-left: 1px solid var(--border);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.mesa-acoes-topo.flutuante {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.65rem;
+  z-index: 18;
+  padding: 0.32rem 0.42rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.mesa-shell.layout-lateral {
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.mesa-shell.layout-lateral .mesa-topbar-row {
+  flex-direction: column;
+  width: 54px;
+  height: 100%;
+  border-bottom: none;
+  border-right: 1px solid var(--border-strong);
+  box-shadow: 2px 0 8px rgba(15, 23, 42, 0.04);
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar {
+  flex-direction: column;
+  width: 54px;
+  height: 100%;
+  padding: 0.45rem 0.25rem;
+  border-bottom: none;
+  border-right: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar-inner {
+  flex-direction: column;
+  gap: 0.28rem;
+  margin: 0;
+  width: 100%;
+}
+
+.mesa-shell.layout-lateral .mesa-grupo {
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  align-items: center;
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-sep {
+  width: 28px;
+  height: 1px;
+  margin: 0.2rem 0;
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-btn {
+  width: 38px;
+  min-width: 38px;
+  height: 36px;
+  padding: 0;
+}
+
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-btn-lbl,
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-traco-select,
+.mesa-shell.layout-lateral .mesa-toolbar .mesa-camada-pill {
+  display: none;
+}
+
+.mesa-shell.layout-lateral .mesa-palco {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Mantém rodapé sempre no fundo mesmo em layout lateral */
+.mesa-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.mesa-btn.mutada {
+  opacity: 0.4;
+}
+
+.mesa-btn.mutada:hover {
+  opacity: 0.85;
+}
+
+.mesa-btn.layout-btn {
+  color: var(--blue-hover);
+  border-color: var(--border);
+  background: #f8fafc;
+}
+
+.mesa-btn.layout-btn.ativo {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue-hover);
 }
 
 .mesa-grupo {
@@ -45,9 +180,9 @@ body.mesa-body {
 
 .mesa-sep {
   width: 1px;
-  height: 24px;
+  height: 22px;
   background: var(--border-strong);
-  margin: 0 0.16rem;
+  margin: 0 0.1rem;
   flex-shrink: 0;
 }
 
@@ -108,8 +243,8 @@ body.mesa-body {
 }
 
 .mesa-cor-btn {
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
   border-radius: 999px;
   border: 2px solid transparent;
   padding: 0;
@@ -124,8 +259,8 @@ body.mesa-body {
 
 .mesa-cor-btn::before {
   content: "";
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 999px;
   background: var(--cor-tinta, #0f172a);
   border: 1px solid rgba(15, 23, 42, 0.18);
@@ -171,10 +306,23 @@ body.mesa-body {
   color: #92400e;
 }
 
+.mesa-camada-pill.suave {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue-hover);
+  opacity: 0.72;
+}
+
 .mesa-camada-pill.oculto {
   background: #f1f5f9;
   color: #94a3b8;
   text-decoration: line-through;
+}
+
+.mesa-btn-olho {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
 }
 
 /* ---------------- Área de desenho (Canvas + SVG de instrumentos) ---------------- */
@@ -185,6 +333,7 @@ body.mesa-body {
   background: #f8fafc;
   overflow: hidden;
   touch-action: none;
+  overscroll-behavior: none;
   user-select: none;
 }
 
@@ -195,6 +344,7 @@ body.mesa-body {
   height: 100%;
   display: block;
   touch-action: none;
+  overscroll-behavior: none;
 }
 
 #mesa-instrumentos {
@@ -471,6 +621,81 @@ body.mesa-body {
 .mesa-btn-ajuda:hover {
   background: var(--blue-soft);
   border-color: var(--blue-border);
+}
+
+/* Menu suspenso de arquivo (⋮) */
+.mesa-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mesa-menu-drop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 215px;
+  padding: 0.35rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 40;
+}
+
+.mesa-menu-drop[hidden] {
+  display: none;
+}
+
+.mesa-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding: 0.52rem 0.68rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mesa-menu-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-sec);
+  flex-shrink: 0;
+}
+
+.mesa-menu-item:hover {
+  background: var(--bg-subtle);
+}
+
+.mesa-menu-item.perigo {
+  color: var(--red);
+}
+
+.mesa-menu-item.perigo svg {
+  color: var(--red);
+}
+
+.mesa-menu-item.perigo:hover {
+  background: var(--red-soft);
+}
+
+.mesa-menu-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 0.25rem 0.35rem;
 }
 
 /* ---------------- Modal de Ajuda / Tutorial (2 abas) ---------------- */
@@ -786,6 +1011,62 @@ body.mesa-body {
   background: #dbeafe;
 }
 
+/* Tabela / legenda completa de ícones no tutorial */
+.mesa-ajuda-legenda {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.mesa-ajuda-leg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.42rem 0.52rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 0.76rem;
+  color: var(--text-sec);
+  line-height: 1.35;
+}
+
+.mesa-ajuda-leg-item strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  margin-bottom: 0.08rem;
+}
+
+@media (max-width: 640px) {
+  .mesa-ajuda-legenda {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .mesa-toolbar {
+    padding: 0.24rem 0.45rem;
+  }
+  .mesa-btn {
+    height: 32px;
+    min-width: 32px;
+  }
+  .mesa-status {
+    padding: 0.14rem 0.6rem;
+    font-size: 0.68rem;
+  }
+  .mesa-dock-esq {
+    bottom: 0.35rem;
+    left: 0.4rem;
+  }
+  .mesa-dock-dir-topo,
+  .mesa-dock-centro {
+    top: 0.35rem;
+  }
+}
+
 @media (max-width: 640px) {
   .mesa-ajuda-grid {
     grid-template-columns: 1fr;
@@ -815,6 +1096,7 @@ body.mesa-body {
   transform: translateX(0);
 }
 
+.mesa-palco:has(.mesa-desafios-painel.aberto) .mesa-acoes-topo.flutuante,
 .mesa-palco:has(.mesa-desafios-painel.aberto) .mesa-dock-dir-topo {
   opacity: 0;
   pointer-events: none;
@@ -1125,9 +1407,13 @@ body.mesa-body {
 
 /* ---------------- Modo Projetor ---------------- */
 body.modo-projetor .mesa-btn {
-  height: 42px;
-  min-width: 42px;
-  font-size: 0.88rem;
+  height: 40px;
+  min-width: 36px;
+  font-size: 0.84rem;
+}
+
+body.modo-projetor .mesa-toolbar .mesa-btn-lbl {
+  display: none;
 }
 
 body.modo-projetor .mesa-ctx-btn {
@@ -1139,15 +1425,16 @@ body.modo-projetor .mesa-status {
   font-size: 0.8rem;
 }
 
-/* ---------------- Responsivo (notebook, tablet e celular) ---------------- */
-@media (max-width: 1420px) {
-  .mesa-toolbar [data-tool] .mesa-btn-lbl {
-    display: none;
-  }
-  .mesa-toolbar [data-tool] {
-    padding: 0 0.4rem;
-    min-width: 34px;
-  }
+/* ---------------- Responsivo (tela cheia, notebook, tablet e celular) ---------------- */
+/* Ferramentas de traço ficam sempre em ícone (mesmo padrão dos instrumentos),
+   evitando estouro em tela cheia (1440/1512px) e no Modo Projetor. */
+.mesa-toolbar [data-tool] .mesa-btn-lbl {
+  display: none;
+}
+
+.mesa-toolbar [data-tool] {
+  padding: 0 0.4rem;
+  min-width: 34px;
 }
 
 @media (max-width: 980px) {

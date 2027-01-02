@@ -941,3 +941,82 @@
     grid-column: 1 / -1;
   }
 }
+
+/* =========================================================================
+   UNIFICAÇÃO VISUAL DAS CAMPANHAS (7º Roxo • 8º Verde • 9º Azul)
+   ========================================================================= */
+.camp-hero-unif {
+  --camp-hero-acc: #60a5fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #070d19 0%, #0f172a 60%, #162036 100%);
+  border: 1px solid #334155;
+  border-left: 4px solid var(--camp-hero-acc);
+  border-radius: 18px;
+  padding: 1.25rem 1.45rem;
+  margin-bottom: 1rem;
+  color: #f8fafc;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+}
+
+.camp-hero-unif.tema-7ano { --camp-hero-acc: #a78bfa; }
+.camp-hero-unif.tema-8ano { --camp-hero-acc: #34d399; }
+.camp-hero-unif.tema-9ano { --camp-hero-acc: #60a5fa; }
+
+.camp-hero-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--camp-hero-acc);
+  margin-bottom: 0.28rem;
+}
+
+.camp-hero-title {
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.camp-hero-sub {
+  color: var(--camp-hero-acc);
+  font-weight: 600;
+}
+
+.camp-hero-lead {
+  margin: 0.42rem 0 0;
+  color: #cbd5e1;
+  max-width: 720px;
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+
+.camp-hero-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.82rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .camp-hero-unif {
+    padding: 1rem 1.05rem;
+    border-radius: 14px;
+  }
+  .camp-hero-tip {
+    white-space: normal;
+  }
+}

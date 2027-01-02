@@ -6,6 +6,9 @@
    ========================================================================= */
 (function () {
   'use strict';
+  var SVG_LOCK9 = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+  var SVG_UNLOCK9 = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>';
+  var SVG_FOLDER9 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>';
 
   var STORAGE_KEY = 'cmat_arquivo9_v1';
   var D = window.ARQUIVO9_DADOS;
@@ -286,7 +289,7 @@
       return (
         '<button type="button" class="a9-pino ' + cls + '" data-abrir-fase="' + f.numero + '" ' +
           'style="left:' + f.x + '%;top:' + f.y + '%;" title="' + title + '">' +
-          (!livroOk ? '🔒' : (done ? '✓' : String(f.numero).padStart(2, '0'))) +
+          (!livroOk ? SVG_LOCK9 : (done ? '✓' : String(f.numero).padStart(2, '0'))) +
           '<span class="a9-pino-label">' + label + '</span>' +
         '</button>'
       );
@@ -319,8 +322,8 @@
       var unlocked = faseDesbloqueada(f.numero);
       var linkJogo = livroOk
         ? '<a href="' + f.jogoUrl + '" class="a9-btn a9-btn-ghost" title="Abrir minigame completo do grupo">🎮 ' + f.jogoNome + '</a>'
-        : '<span class="a9-btn a9-btn-lock" aria-disabled="true" title="Será liberado junto ao Livro ' + livroNum + '">🔒 ' + f.jogoNome + '</span>';
-      var rotuloAcao = !livroOk ? ('🔒 Livro ' + livroNum) : (done ? 'Revisar' : (unlocked ? 'Invadir' : 'Bloqueado'));
+        : '<span class="a9-btn a9-btn-lock" aria-disabled="true" title="Será liberado junto ao Livro ' + livroNum + '">' + SVG_LOCK9 + ' ' + f.jogoNome + '</span>';
+      var rotuloAcao = !livroOk ? ('Livro ' + livroNum) : (done ? 'Revisar' : (unlocked ? 'Invadir' : 'Bloqueado'));
       return (
         '<div class="a9-setor-row ' + (done ? 'done' : '') + '">' +
           '<div class="a9-setor-info">' +
@@ -358,9 +361,9 @@
         '<div class="a9-progress-bar"><div class="a9-progress-fill" style="width:' + pct + '%;"></div></div>' +
 
         '<div class="a9-toolbar">' +
-          '<button type="button" class="a9-btn a9-btn-cyan" data-acao="dossie">🗂️ Dossiê de Itens (' + save.itens.length + '/12)</button>' +
+          '<button type="button" class="a9-btn a9-btn-cyan" data-acao="dossie">' + SVG_FOLDER9 + ' Dossiê de Itens (' + save.itens.length + '/12)</button>' +
           '<button type="button" class="a9-btn ' + (save.modoLivre ? 'a9-btn-amber' : 'a9-btn-ghost') + '" data-acao="modo-livre">' +
-            (save.modoLivre ? '🔓 Modo Sala ATIVO (livros liberados)' : '🔒 Acesso Sequencial (clique p/ Modo Sala)') +
+            (save.modoLivre ? (SVG_UNLOCK9 + ' Modo Sala ATIVO (livros liberados)') : (SVG_LOCK9 + ' Acesso Sequencial (clique p/ Modo Sala)')) +
           '</button>' +
           (concl === 12 ? '<button type="button" class="a9-btn a9-btn-ok" data-acao="final">🏁 Relatório Descriptografado</button>' : '') +
           '<button type="button" class="a9-btn a9-btn-ghost" data-acao="reset" style="margin-left:auto;">Resetar progresso</button>' +
@@ -620,7 +623,7 @@
               var codProx = String(prox).padStart(2, '0');
               return livroLiberado(livroProx)
                 ? '<button type="button" class="a9-btn a9-btn-cyan" data-abrir-fase="' + prox + '">Próximo Setor (' + codProx + ') →</button>'
-                : '<button type="button" class="a9-btn a9-btn-lock" data-abrir-fase="' + prox + '">🔒 Setor ' + codProx + ' (aguarda Livro ' + livroProx + ')</button>';
+                : '<button type="button" class="a9-btn a9-btn-lock" data-abrir-fase="' + prox + '">' + SVG_LOCK9 + ' Setor ' + codProx + ' (aguarda Livro ' + livroProx + ')</button>';
             })() : '<button type="button" class="a9-btn a9-btn-ok" data-acao="final">Ver Relatório Final →</button>') +
           '</div>' +
         '</section>' +
@@ -638,7 +641,7 @@
       return (
         '<div class="a9-dossie-card ' + (tem ? '' : 'locked') + '">' +
           '<div class="a9-dossie-head">' +
-            '<span>' + (tem ? f.item.icone : '🔒') + '</span>' +
+            '<span>' + (tem ? f.item.icone : SVG_LOCK9) + '</span>' +
             '<div><strong>' + (tem ? f.item.nome : 'Arquivo Bloqueado') + '</strong><div class="a9-sub">' + f.codigo + ' • ' + f.ref + '</div></div>' +
           '</div>' +
           '<p>' + (tem ? f.item.resumo : msgBloq) + '</p>' +
@@ -667,7 +670,7 @@
           '<h2>VÉRTICE-9 Desativado — Campanha Concluída!</h2>' +
           '<p class="a9-lead">Parabéns, <strong>' + save.nome + '</strong>! Você concluiu os <strong>12 setores</strong>, acumulou <strong>' + save.xp + ' XP</strong> e reuniu todo o dossiê de Matemática do 9º Ano.</p>' +
           '<div class="a9-item-unlock">' +
-            '<span class="a9-item-icon">🗂️</span>' +
+            '<span class="a9-item-icon">' + SVG_FOLDER9 + '</span>' +
             '<div>' +
               '<div class="a9-kicker">LOG OCULTO RECUPERADO</div>' +
               '<strong>Conexão CMAT Detectada</strong>' +

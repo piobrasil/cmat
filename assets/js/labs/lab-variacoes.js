@@ -8,6 +8,7 @@
 
   var modeloAtivo = 'cubo';
   var quadrantesAtivo = 1;
+  var escalaAtiva = 'proporcional';
   var ultimoK = 1;
   var canvasResizeObs = null;
   var desafioMontado = false;
@@ -332,6 +333,87 @@
     return { minY: minYLin, maxY: maxYLin, stepY: stepLin };
   }
 
+  function obterEscalaBase1Q(modelo) {
+    var cfg = padroesModelo[modelo] || padroesModelo.cubo;
+    var alvoY;
+    if (modelo === 'inversa') {
+      alvoY = cfg.k * 2.1;
+    } else if (modelo === 'invquad') {
+      alvoY = cfg.k * 1.6;
+    } else {
+      alvoY = Math.max(0, calcularF(modelo, cfg.k, cfg.b, 5)) * 1.1;
+    }
+    return calcularEscalaY(alvoY);
+  }
+
+  function obterEscalaBase4Q(modelo) {
+    var cfg = padroesModelo[modelo] || padroesModelo.cubo;
+    return calcularLimitesY4Q(modelo, cfg.k, cfg.b, cfg.x0);
+  }
+
+  function ajustarLimitesYComBase4Q(modelo, k, lim4, base4) {
+    var minY = lim4.minY;
+    var maxY = lim4.maxY;
+    var stepY = lim4.stepY;
+    var usouBase = false;
+
+    if (modelo === 'direta' || modelo === 'cubo' || modelo === 'inversa') {
+      if (maxY < base4.maxY) {
+        maxY = base4.maxY;
+        minY = -maxY;
+        stepY = base4.stepY;
+      }
+    } else if (modelo === 'quadrado' || modelo === 'invquad') {
+      if (k >= 0) {
+        if (maxY < base4.maxY) { maxY = base4.maxY; usouBase = true; }
+        if (minY > base4.minY) { minY = base4.minY; usouBase = true; }
+      } else {
+        if (minY > -base4.maxY) { minY = -base4.maxY; usouBase = true; }
+        if (maxY < -base4.minY) { maxY = -base4.minY; usouBase = true; }
+      }
+      if (usouBase && base4.stepY > stepY) stepY = base4.stepY;
+    } else {
+      if (maxY < base4.maxY) { maxY = base4.maxY; usouBase = true; }
+      if (minY > base4.minY) { minY = base4.minY; usouBase = true; }
+      if (usouBase && base4.stepY > stepY) stepY = base4.stepY;
+    }
+
+    minY = Math.floor(minY / stepY) * stepY;
+    maxY = Math.ceil(maxY / stepY) * stepY;
+    return { minY: minY, maxY: maxY, stepY: stepY };
+  }
+
+  function calcularEscalaX(minY, maxY, baseSpanY, modo4Q) {
+    var baseMaxX = 5.5;
+    if (escalaAtiva !== 'proporcional' || !isFinite(baseSpanY) || baseSpanY <= 0) {
+      return {
+        minX: modo4Q ? -baseMaxX : 0,
+        maxX: baseMaxX,
+        stepX: 1,
+        fator: 1
+      };
+    }
+
+    var spanY = Math.max(baseSpanY, maxY - minY);
+    var fator = spanY / baseSpanY;
+    var maxX = baseMaxX * fator;
+    var minX = modo4Q ? -maxX : 0;
+    var stepX;
+    if (maxX <= 6.2) {
+      stepX = 1;
+    } else if (modo4Q) {
+      stepX = calcularPassoLimpo(maxX, 2, 5);
+    } else {
+      stepX = calcularPassoLimpo(maxX, 4, 7);
+    }
+    return {
+      minX: minX,
+      maxX: maxX,
+      stepX: stepX,
+      fator: fator
+    };
+  }
+
   function desenharFormulaCanvas(ctx, xCenter, yTop, modelo, kStr, bStr, bVal) {
     ctx.save();
     ctx.font = 'italic 700 15.5px Georgia, "Times New Roman", serif';
@@ -501,20 +583,20 @@
 
   function desenharSegmentoCurva(ctx, modelo, k, b, xIni, xFim, toX, toY, padT, padB, H) {
     var iniciou = false;
-    var passo = 0.025;
+    var passoBase = Math.max(0.015, (xFim - xIni) / 360);
+    var inv = ehInversa(modelo);
     var limiteSup = padT - 300;
     var limiteInf = H - padB + 300;
     ctx.beginPath();
-    for (var cx = xIni; cx <= xFim + 0.0001; cx += passo) {
+    var cx = xIni;
+    while (true) {
       var xClamped = Math.min(cx, xFim);
       var cy = calcularF(modelo, k, b, xClamped);
       if (isFinite(cy)) {
         var cpy = toY(cy);
         if (cpy < limiteSup || cpy > limiteInf) {
           iniciou = false;
-          continue;
-        }
-        if (!iniciou) {
+        } else if (!iniciou) {
           ctx.moveTo(toX(xClamped), cpy);
           iniciou = true;
         } else {
@@ -523,6 +605,9 @@
       } else {
         iniciou = false;
       }
+      if (xClamped >= xFim - 1e-9) break;
+      var passo = (inv && Math.abs(cx) < 2) ? Math.min(passoBase, 0.025) : passoBase;
+      cx = xClamped + passo;
     }
     ctx.stroke();
   }
@@ -623,15 +708,22 @@
     }
 
     var modo4Q = (quadrantesAtivo === 4);
-    var minX, maxX, minY, maxY, stepY;
+    var minX, maxX, minY, maxY, stepY, stepX, fatorX;
 
     if (modo4Q) {
-      minX = -5.5;
-      maxX = 5.5;
       var lim4 = calcularLimitesY4Q(modeloAtivo, k, b, x0);
+      var base4 = obterEscalaBase4Q(modeloAtivo);
+      if (escalaAtiva === 'proporcional') {
+        lim4 = ajustarLimitesYComBase4Q(modeloAtivo, k, lim4, base4);
+      }
       minY = lim4.minY;
       maxY = lim4.maxY;
       stepY = lim4.stepY;
+      var escX4 = calcularEscalaX(minY, maxY, base4.maxY - base4.minY, true);
+      minX = escX4.minX;
+      maxX = escX4.maxX;
+      stepX = escX4.stepX;
+      fatorX = escX4.fator;
     } else {
       var alvoY;
       var absY0 = isFinite(y0) ? Math.abs(y0) : 0;
@@ -644,11 +736,28 @@
         alvoY = Math.max(Math.max(0, f5), (k < 0 && modeloAtivo === 'linear') ? Math.max(0, b) : 0, (isFinite(y0) && y0 > 0) ? y0 : 0) * 1.1;
       }
       var escY = calcularEscalaY(alvoY);
-      minX = 0;
-      maxX = 5.5;
+      var base1 = obterEscalaBase1Q(modeloAtivo);
+      if (escalaAtiva === 'proporcional' && escY.maxY < base1.maxY) {
+        escY = base1;
+      }
       minY = 0;
       maxY = escY.maxY;
       stepY = escY.stepY;
+      var escX1 = calcularEscalaX(minY, maxY, base1.maxY, false);
+      minX = escX1.minX;
+      maxX = escX1.maxX;
+      stepX = escX1.stepX;
+      fatorX = escX1.fator;
+    }
+
+    var elEscX = byId('val-escala-x');
+    if (elEscX) {
+      var limTxtX = fmtBr(maxX, 1);
+      var txtFaixaX = (modo4Q ? ('−' + limTxtX) : '0') + ' a ' + limTxtX;
+      if (escalaAtiva === 'proporcional' && fatorX > 1.01) {
+        txtFaixaX += ' (' + fmtBr(fatorX, 1) + '×)';
+      }
+      elEscX.textContent = txtFaixaX;
     }
 
     var padL = modo4Q ? 24 : (maxY >= 1000 ? 58 : (maxY >= 100 ? 50 : 44));
@@ -670,8 +779,9 @@
     /* 1. Malha quadriculada fina (#f1f5f9) — SEMPRE ATIVA */
     ctx.strokeStyle = '#f1f5f9';
     ctx.lineWidth = 1;
-    var startGx = Math.ceil(minX * 2) / 2;
-    for (var gx = startGx; gx <= maxX + 0.0001; gx += 0.5) {
+    var subStepX = stepX / 2;
+    var startGx = Math.ceil(minX / subStepX - 0.0001) * subStepX;
+    for (var gx = startGx; gx <= maxX + 0.0001; gx += subStepX) {
       var gpx = Math.round(toX(gx)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(gpx, padT);
@@ -691,8 +801,8 @@
     /* 2. Malha principal (#e2e8f0) — SEMPRE ATIVA */
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
-    var startMx = Math.ceil(minX);
-    for (var mx = startMx; mx <= Math.floor(maxX); mx++) {
+    var startMx = Math.ceil(minX / stepX - 0.0001) * stepX;
+    for (var mx = startMx; mx <= maxX + 0.0001; mx += stepX) {
       var mpx = Math.round(toX(mx)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(mpx, padT);
@@ -769,20 +879,26 @@
       ctx.fillText('0', originPxX - 7, originPxY + 6);
     }
 
-    var startTx = modo4Q ? -5 : 1;
-    for (var tx = startTx; tx <= 5; tx++) {
-      if (tx === 0) continue;
+    var startTx = Math.ceil(minX / stepX - 0.0001) * stepX;
+    var ultimoRotuloPxX = -9999;
+    for (var tx = startTx; tx <= maxX + 0.0001; tx += stepX) {
+      if (Math.abs(tx) < 1e-6) continue;
       var tpx = toX(tx);
+      if (tpx < padL - 2 || tpx > W - padR + 2) continue;
       ctx.beginPath();
       ctx.moveTo(tpx, originPxY - 3.5);
       ctx.lineTo(tpx, originPxY + 4);
       ctx.stroke();
+      if (modo4Q && Math.abs(tpx - originPxX) < 18) continue;
+      if (tpx - ultimoRotuloPxX < 24) continue;
+      ultimoRotuloPxX = tpx;
+      var lblTx = fmtBr(tx, 0);
       if (modo4Q) {
-        desenharRotuloTickComHalo(ctx, sinalMatematico(String(tx)), tpx, originPxY + 8, 'center', 'top', '#0f172a');
+        desenharRotuloTickComHalo(ctx, lblTx, tpx, originPxY + 8, 'center', 'top', '#0f172a');
       } else {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText(String(tx), tpx, originPxY + 8);
+        ctx.fillText(lblTx, tpx, originPxY + 8);
       }
     }
 
@@ -949,6 +1065,16 @@
     ctx.restore();
   }
 
+  function definirEscala(modo) {
+    escalaAtiva = (modo === 'fixa') ? 'fixa' : 'proporcional';
+    document.querySelectorAll('.btn-var-escala').forEach(function (b) {
+      var ativo = b.getAttribute('data-escala') === escalaAtiva;
+      b.classList.toggle('ativo', ativo);
+      b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+    desenharCanvasVariacoes();
+  }
+
   function definirQuadrantes(q, silenciarRedesenho) {
     quadrantesAtivo = (q === 4) ? 4 : 1;
     document.querySelectorAll('.btn-var-quad').forEach(function (b) {
@@ -1030,6 +1156,13 @@
       btn.addEventListener('click', function () {
         var q = parseInt(btn.getAttribute('data-quad'), 10);
         definirQuadrantes(q);
+      });
+    });
+
+    document.querySelectorAll('.btn-var-escala').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var e = btn.getAttribute('data-escala');
+        definirEscala(e);
       });
     });
 

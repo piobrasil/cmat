@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Lab Gráfico CMAT: funções, cálculo visual, geometria dinâmica 2D, geometria espacial 3D, geometria analítica e CAS didático para EF e EM • 100% offline • Prof. Pedro Ivo Brasil." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>CMAT — Lab Gráfico</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
+  <link rel="icon" type="image/png" href="favicon.png?v=3" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
+  <link rel="manifest" href="manifest.webmanifest?v=2" />
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/css/cmat.css" />
+  <link rel="stylesheet" href="assets/css/cmat-lab-grafico.css" />
+</head>
+<body class="lg-body" data-base="./" data-pagina="lab-grafico.html">
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search || '');
+      var s = p.get('serie') || '9ano';
+      if (['7ano', '8ano', '9ano'].indexOf(s) === -1) s = '9ano';
+      document.body.setAttribute('data-serie', s);
+      window.__CMAT_SERIE_LG = s;
+    })();
+  </script>
+
+  <!-- ==================== BARRA SUPERIOR PADRÃO CMAT ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a id="lg-brand-home" href="index.html" class="brand-link" title="Início — CMAT Central de Matemática">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle><path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path><path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path></svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+        <span class="trilha-sep" aria-hidden="true">|</span>
+        <nav class="trilha" aria-label="Localização atual">
+          <span id="lg-trilha-serie">9º Ano</span><span>›</span><strong>Lab Gráfico CMAT</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia curvas, pontos, rótulos e tipografia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT">
+    <div class="gaveta-topo">
+      <div><strong id="lg-gaveta-titulo" style="font-size:0.96rem;display:block;color:var(--text-main);">CMAT • 9º Ano</strong></div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div id="lg-gaveta-secao" class="gaveta-secao">CMAT — Central de Matemática</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== SHELL PRINCIPAL (3 ZONAS) ==================== -->
+  <div class="lg-shell">
+    <!-- Toolbar Principal Enxuta -->
+    <div class="lg-toolbar" role="toolbar" aria-label="Barra principal do Lab Gráfico CMAT">
+      <div class="lg-grupo">
+        <button type="button" class="lg-btn ativo" data-tool="move" title="Mover/Arrastar (V)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.5 1.8L10.2 19 5 3z"></path></svg>
+          <span>Mover</span>
+        </button>
+
+        <span class="lg-sep" aria-hidden="true"></span>
+
+        <button type="button" id="lg-cat-alg" class="lg-btn lg-cat-btn" title="Abrir ferramentas de Álgebra (CAS) e caracteres especiais">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 19L19 5"></path><path d="M5 7h6M8 4v6M13 17h6"></path></svg>
+          <span>Álgebra ▾</span>
+        </button>
+        <button type="button" id="lg-cat-2d" class="lg-btn lg-cat-btn" title="Abrir ferramentas de Geometria 2D">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><polygon points="12,3 21,19 3,19"></polygon></svg>
+          <span>Geometria 2D ▾</span>
+        </button>
+        <button type="button" id="lg-cat-3d" class="lg-btn lg-cat-btn" title="Alternar para o ambiente de Geometria 3D">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"></polygon><polyline points="3,7 12,12 21,7"></polyline><line x1="12" y1="12" x2="12" y2="22"></line></svg>
+          <span>Geometria 3D</span>
+        </button>
+        <button type="button" id="lg-cat-ga" class="lg-btn lg-cat-btn" title="Atalhos rápidos de Geometria Analítica">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="21" x2="21" y2="3"></line><circle cx="7" cy="17" r="2.2" fill="currentColor"></circle><circle cx="17" cy="7" r="2.2" fill="currentColor"></circle></svg>
+          <span>Geometria Analítica ▾</span>
+        </button>
+      </div>
+
+      <!-- Controles de Aula -->
+      <div class="lg-grupo" style="margin-left:auto;">
+        <button type="button" id="lg-btn-presets" class="lg-btn lg-btn-preset" title="Abrir cenas didáticas prontas (EF e EM)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Exemplos</span>
+        </button>
+        <button type="button" id="lg-btn-snap" class="lg-btn pill-on" title="Ímã na grade: prende pontos livres aos cruzamentos inteiros (ou múltiplos de π/4)">⊞ <span class="lg-btn-lbl">Ímã</span></button>
+        <button type="button" id="lg-btn-undo" class="lg-btn lg-btn-ico" title="Desfazer (Ctrl+Z)" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+        </button>
+        <button type="button" id="lg-btn-redo" class="lg-btn lg-btn-ico" title="Refazer (Ctrl+Y)" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg>
+        </button>
+        <button type="button" id="lg-btn-share" class="lg-btn lg-btn-ico" title="Compartilhar aula (Link / QR Code)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        </button>
+        <button type="button" id="lg-btn-save" class="lg-btn lg-btn-ico" title="Salvar aula (.json)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        </button>
+        <button type="button" id="lg-btn-load" class="lg-btn lg-btn-ico" title="Carregar aula (.json)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+        <button type="button" id="lg-btn-png" class="lg-btn lg-btn-ico" title="Exportar imagem PNG">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <button type="button" id="lg-btn-clear" class="lg-btn lg-btn-ico perigo" title="Limpar palco">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
+        </button>
+        <input id="lg-file-input" type="file" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+
+    <!-- Barra Contextual: Álgebra (CAS) & Caracteres Especiais -->
+    <div id="lg-strip-alg" class="lg-substrip lg-substrip-alg" hidden aria-label="Ferramentas de Álgebra">
+      <button type="button" class="lg-btn lg-cas-strip-btn" data-open-cas="solve">Resolver Eq. 1º/2º</button>
+      <button type="button" class="lg-btn lg-cas-strip-btn" data-open-cas="factor">Fatorar</button>
+      <button type="button" class="lg-btn lg-cas-strip-btn" data-open-cas="expand">Expandir</button>
+      <button type="button" class="lg-btn lg-cas-strip-btn" data-open-cas="sys2">Sistema 2×2</button>
+      <button type="button" class="lg-btn lg-cas-strip-btn" data-open-cas="sysn">Sistema 3×3+</button>
+      <span class="lg-sep" aria-hidden="true"></span>
+      <div id="lg-special-chars" class="lg-special-chars"></div>
+    </div>
+
+    <!-- Barra Contextual: Geometria 2D -->
+    <div id="lg-strip-2d" class="lg-substrip" hidden aria-label="Ferramentas de Geometria 2D">
+      <button type="button" class="lg-btn" data-tool="point" title="Ponto Livre (P)">Ponto</button>
+      <button type="button" class="lg-btn" data-tool="intersection" title="Interseção de 2 objetos (I)">Interseção</button>
+      <button type="button" class="lg-btn" data-tool="point_on_object" title="Ponto preso sobre reta, segmento ou círculo">P. s/ Obj.</button>
+      <button type="button" class="lg-btn" data-tool="segment" title="Segmento (S)">Segmento</button>
+      <button type="button" class="lg-btn" data-tool="line" title="Reta (L)">Reta</button>
+      <button type="button" class="lg-btn" data-tool="ray" title="Semirreta">Semirreta</button>
+      <button type="button" class="lg-btn" data-tool="vector" title="Vetor 2D (origem -> extremidade)">Vetor</button>
+      <button type="button" class="lg-btn" data-tool="polygon" title="Polígono (G)">Polígono</button>
+      <button type="button" class="lg-btn" data-tool="regular_polygon" title="Polígono Regular (centro + vértice)">Pol. Reg.</button>
+      <button type="button" class="lg-btn" data-tool="circle" title="Círculo: centro + borda (C)">Círculo</button>
+      <button type="button" class="lg-btn" data-tool="circle3" title="Círculo por 3 pontos">Círc. 3 Pts</button>
+      <span class="lg-sep" aria-hidden="true"></span>
+      <button type="button" class="lg-btn" data-tool="midpoint" title="Ponto Médio (M)">P. Médio</button>
+      <button type="button" class="lg-btn" data-tool="parallel" title="Reta Paralela">Paralela</button>
+      <button type="button" class="lg-btn" data-tool="perpendicular" title="Reta Perpendicular">Perpend.</button>
+      <button type="button" class="lg-btn" data-tool="perp_bisector" title="Mediatriz">Mediatriz</button>
+      <button type="button" class="lg-btn" data-tool="angle_bisector" title="Bissetriz">Bissetriz</button>
+      <button type="button" class="lg-btn" data-tool="angle" title="Ângulo interno (A)">Ângulo</button>
+      <button type="button" class="lg-btn" data-tool="measure" title="Medir segmento/polígono/círculo">Medir</button>
+      <span class="lg-sep" aria-hidden="true"></span>
+      <button type="button" class="lg-btn" data-tool="reflect_line" title="Reflexão em reta">Reflexão</button>
+      <button type="button" class="lg-btn" data-tool="reflect_point" title="Simetria em ponto">Simetria</button>
+      <button type="button" class="lg-btn" data-tool="rotate" title="Rotação por ângulo">Rotação</button>
+      <button type="button" class="lg-btn" data-tool="homothety" title="Homotetia por razão k">Homotetia</button>
+    </div>
+
+    <!-- Barra Contextual: Geometria 3D -->
+    <div id="lg-strip-3d" class="lg-substrip" hidden aria-label="Ferramentas de Geometria 3D">
+      <button type="button" class="lg-btn" data-add3d="cube">Cubo</button>
+      <button type="button" class="lg-btn" data-add3d="box">Paralelepípedo</button>
+      <button type="button" class="lg-btn" data-add3d="prism">Prisma</button>
+      <button type="button" class="lg-btn" data-add3d="pyramid">Pirâmide</button>
+      <button type="button" class="lg-btn" data-add3d="cylinder">Cilindro</button>
+      <button type="button" class="lg-btn" data-add3d="cone">Cone</button>
+      <button type="button" class="lg-btn" data-add3d="sphere">Esfera</button>
+      <button type="button" class="lg-btn" data-add3d="surface" title="Plotar superfície z = f(x, y)">Superfície</button>
+      <button type="button" class="lg-btn" data-add3d="plane3d">Plano 3D</button>
+      <button type="button" class="lg-btn" data-add3d="vector3d">Vetor 3D</button>
+      <button type="button" class="lg-btn" data-add3d="point3d">Ponto 3D</button>
+      <span class="lg-sep" aria-hidden="true"></span>
+      <button type="button" class="lg-btn" data-view3d="iso" title="Vista Isométrica">Iso</button>
+      <button type="button" class="lg-btn" data-view3d="front" title="Vista Frontal">Frente</button>
+      <button type="button" class="lg-btn" data-view3d="top" title="Vista Superior (planta)">Topo</button>
+      <button type="button" class="lg-btn" data-view3d="side" title="Vista Lateral">Lateral</button>
+      <span class="lg-sep" aria-hidden="true"></span>
+      <button type="button" id="lg-3d-autorot" class="lg-btn" title="Girar câmera automaticamente">↻ Girar</button>
+      <button type="button" id="lg-3d-dims" class="lg-btn pill-on" title="Mostrar/ocultar rótulos de medidas nos sólidos">Medidas</button>
+      <button type="button" id="lg-3d-grid" class="lg-btn pill-on" title="Mostrar/ocultar grade do chão">Grade</button>
+      <button type="button" id="lg-3d-axes" class="lg-btn pill-on" title="Mostrar/ocultar eixos X, Y, Z">Eixos</button>
+      <button type="button" id="lg-3d-clear" class="lg-btn perigo" title="Limpar objetos 3D">Limpar 3D</button>
+      <button type="button" class="lg-btn lg-btn-back2d" id="lg-back-2d">← Voltar ao 2D</button>
+    </div>
+
+    <!-- Barra Contextual: Geometria Analítica -->
+    <div id="lg-strip-ga" class="lg-substrip" hidden aria-label="Atalhos de Geometria Analítica">
+      <button type="button" class="lg-btn" data-ga="reta">Reta (m, n)</button>
+      <button type="button" class="lg-btn" data-ga="reta2pts">Reta por 2 pts</button>
+      <button type="button" class="lg-btn" data-ga="circ">Circunferência</button>
+      <button type="button" class="lg-btn" data-ga="elipse">Elipse + Focos</button>
+      <button type="button" class="lg-btn" data-ga="hiperbole">Hipérbole + Assíntotas</button>
+      <button type="button" class="lg-btn" data-ga="parabola">Parábola + Vértice</button>
+      <button type="button" class="lg-btn" data-ga="vetor">Vetor (u, v)</button>
+      <button type="button" class="lg-btn" data-ga="dist-pr">Distância Ponto–Reta</button>
+    </div>
+
+    <!-- Workspace: Painel esquerdo + Palco principal -->
+    <div id="lg-workspace" class="lg-workspace">
+      <aside id="lg-sidebar" class="lg-sidebar" aria-label="Álgebra, expressões e objetos geométricos">
+        <div class="lg-sidebar-head">
+          <button type="button" id="lg-add-expr" class="lg-add-btn primary">+ Expressão</button>
+          <button type="button" id="lg-toggle-kbd" class="lg-add-btn kbd-main" title="Abrir/fechar teclado matemático e calculadora">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="9" x2="6.01" y2="9"></line><line x1="10" y1="9" x2="10.01" y2="9"></line><line x1="14" y1="9" x2="14.01" y2="9"></line><line x1="18" y1="9" x2="18.01" y2="9"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
+            <span>Teclado</span>
+          </button>
+          <button type="button" id="lg-add-table" class="lg-btn lg-btn-ico lg-btn-sub" title="Adicionar tabela de dados editável (com regressão)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+          </button>
+          <button type="button" id="lg-add-note" class="lg-btn lg-btn-ico lg-btn-sub" title="Adicionar anotação (converte fórmulas automaticamente)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+          </button>
+        </div>
+
+        <div id="lg-sidebar-scroll" class="lg-sidebar-scroll">
+          <!-- Lista 2D -->
+          <div id="lg-panel-2d" style="display:flex;flex-direction:column;gap:0.42rem;">
+            <div id="lg-poly-builder" class="lg-poly-builder" hidden aria-label="Construtor de polígonos">
+              <div class="lg-poly-builder-head">
+                <strong id="lg-poly-title">Construtor de Polígono</strong>
+                <button type="button" id="lg-poly-close" class="lg-mini-btn" title="Fechar construtor">✕</button>
+              </div>
+              <div class="lg-poly-row">
+                <label for="lg-poly-n">Lados (n)</label>
+                <div class="lg-poly-n-wrap">
+                  <input type="number" id="lg-poly-n" min="3" max="12" step="1" value="3" />
+                  <span id="lg-poly-name" class="lg-poly-name">Triângulo</span>
+                </div>
+              </div>
+              <div class="lg-poly-chips" id="lg-poly-n-chips">
+                <button type="button" class="lg-extra-chip ativo" data-pn="3">3</button>
+                <button type="button" class="lg-extra-chip" data-pn="4">4</button>
+                <button type="button" class="lg-extra-chip" data-pn="5">5</button>
+                <button type="button" class="lg-extra-chip" data-pn="6">6</button>
+                <button type="button" class="lg-extra-chip" data-pn="8">8</button>
+              </div>
+              <div id="lg-poly-kind-row" class="lg-poly-kind-row" hidden>
+                <button type="button" class="lg-extra-chip ativo" data-pkind="regular">Regular</button>
+                <button type="button" class="lg-extra-chip" data-pkind="irregular">Irregular</button>
+              </div>
+              <div id="lg-poly-fields" class="lg-3d-controls"></div>
+              <div id="lg-poly-info" class="lg-poly-info"></div>
+              <div id="lg-poly-err" class="lg-poly-err" hidden></div>
+              <div class="lg-poly-opts">
+                <label class="lg-gp-chk"><input type="checkbox" id="lg-poly-show-angles" checked /> Ângulos internos</label>
+                <label class="lg-gp-chk"><input type="checkbox" id="lg-poly-show-sides" checked /> Medidas dos lados</label>
+              </div>
+              <div class="lg-3d-builder-actions">
+                <button type="button" id="lg-poly-freehand" class="lg-extra-chip" title="Desenhar clicando vértice por vértice no plano">Clicar no plano</button>
+                <button type="button" id="lg-poly-build" class="lg-add-btn primary" style="height:30px;font-size:0.76rem;flex:1;">+ Construir polígono</button>
+              </div>
+            </div>
+            <div id="lg-expr-list" style="display:flex;flex-direction:column;gap:0.42rem;"></div>
+            <div id="lg-slider-list" style="display:flex;flex-direction:column;gap:0.42rem;"></div>
+            <div class="lg-section-title" id="lg-geom-header" style="display:none;">
+              <span>Geometria dinâmica</span>
+              <span id="lg-geom-count">0</span>
+            </div>
+            <div id="lg-geom-list" style="display:flex;flex-direction:column;gap:0.35rem;"></div>
+          </div>
+
+          <!-- Lista 3D (Montador com dimensões + Volume Composto + Objetos) -->
+          <div id="lg-panel-3d" hidden style="flex-direction:column;gap:0.45rem;">
+            <div class="lg-3d-builder">
+              <div class="lg-3d-builder-head">
+                <strong>Montar sólido 3D</strong>
+                <select id="lg-3d-b-type" aria-label="Tipo de sólido">
+                  <option value="cube">Cubo</option>
+                  <option value="box">Paralelepípedo</option>
+                  <option value="prism">Prisma n-gonal</option>
+                  <option value="pyramid">Pirâmide n-gonal</option>
+                  <option value="cylinder">Cilindro</option>
+                  <option value="cone">Cone</option>
+                  <option value="sphere">Esfera</option>
+                  <option value="surface">Superfície z = f(x,y)</option>
+                  <option value="segment3d">Segmento 3D</option>
+                  <option value="vector3d">Vetor 3D</option>
+                  <option value="point3d">Ponto 3D</option>
+                  <option value="plane3d">Plano 3D</option>
+                </select>
+              </div>
+              <div id="lg-3d-b-fields" class="lg-3d-controls"></div>
+              <div class="lg-3d-builder-actions">
+                <button type="button" id="lg-3d-b-stack" class="lg-extra-chip" title="Coloca o novo sólido exatamente sobre o topo do anterior">Empilhar ↑</button>
+                <button type="button" id="lg-3d-b-add" class="lg-add-btn primary" style="height:30px;font-size:0.76rem;">+ Construir no espaço</button>
+              </div>
+            </div>
+            <div id="lg-3d-total" class="lg-reg-summary" hidden></div>
+            <div class="lg-3d-slice-box">
+              <div class="lg-3d-slice-head">
+                <strong>Seção plana (z = k)</strong>
+                <button type="button" id="lg-3d-slice-toggle" class="lg-extra-chip" title="Ativar ou desativar plano horizontal de corte z = k">Ativar</button>
+              </div>
+              <div id="lg-3d-slice-ctrl" class="lg-3d-slice-ctrl" hidden>
+                <div class="lg-3d-slice-row">
+                  <span id="lg-3d-slice-lbl">z = 1,50</span>
+                  <input type="range" id="lg-3d-slice-z" class="lg-range" min="-2" max="6" step="0.1" value="1.5" />
+                </div>
+                <div id="lg-3d-slice-info" class="lg-3d-slice-info"></div>
+              </div>
+            </div>
+            <div class="lg-section-title">
+              <span>Objetos na cena</span>
+              <span id="lg-3d-count">0</span>
+            </div>
+            <div id="lg-3d-list" style="display:flex;flex-direction:column;gap:0.42rem;"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main id="lg-stage" class="lg-stage">
+        <canvas id="lg-canvas" aria-label="Plano cartesiano e curvas matemáticas"></canvas>
+        <svg id="lg-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <canvas id="lg-canvas-3d" class="lg-canvas-3d" hidden aria-label="Cena de geometria espacial 3D"></canvas>
+        <div id="lg-tooltip-layer" class="lg-tooltip-layer"></div>
+
+        <button type="button" id="lg-sidebar-toggle" class="lg-sidebar-toggle" title="Recolher/expandir painel lateral">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        </button>
+
+        <!-- Pills de eixo, ângulo e engrenagem grande -->
+        <div id="lg-axis-pills" class="lg-axis-pills">
+          <button type="button" id="lg-btn-pi" class="lg-btn" title="Alternar eixo X entre números e múltiplos de π">π</button>
+          <button type="button" id="lg-btn-aspect" class="lg-btn pill-on" title="Travar escala 1:1 (desative para zoom independente em X e Y)">1:1</button>
+          <button type="button" id="lg-btn-angle" class="lg-btn" title="Alternar trigonometria entre radianos e graus">RAD</button>
+          <button type="button" id="lg-btn-grid-cfg" class="lg-btn lg-gear-btn" title="Configurações do plano (grade, eixos, números e rótulos)" aria-label="Configurações do plano">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.1H21a2 2 0 1 1 0 4h-.09c-.64.08-1.15.5-1.51 1.1z"></path></svg>
+          </button>
+        </div>
+
+        <div id="lg-grid-popover" class="lg-grid-popover" hidden>
+          <strong class="lg-gp-title">Configurações do plano</strong>
+          <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-grid" checked /> Grade principal</label>
+          <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-minor" /> Subgrade</label>
+          <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-axes" checked /> Eixos principais</label>
+          <label class="lg-gp-chk"><input type="checkbox" id="lg-cfg-nums" checked /> Números nos eixos</label>
+          <div class="lg-gp-row">
+            <label for="lg-cfg-lx">Eixo X</label>
+            <input type="text" id="lg-cfg-lx" placeholder="x (ex.: Tempo s)" value="x" />
+          </div>
+          <div class="lg-gp-row">
+            <label for="lg-cfg-ly">Eixo Y</label>
+            <input type="text" id="lg-cfg-ly" placeholder="y (ex.: Posição m)" value="y" />
+          </div>
+        </div>
+
+        <div id="lg-zoom-dock" class="lg-zoom-dock">
+          <button type="button" id="lg-zoom-in" class="lg-btn" title="Aproximar">+</button>
+          <button type="button" id="lg-zoom-out" class="lg-btn" title="Afastar">−</button>
+          <button type="button" id="lg-zoom-reset" class="lg-btn" title="Resetar zoom e centralizar">⌖</button>
+        </div>
+
+        <div id="lg-active-tool-pill" class="lg-active-tool-pill" hidden>
+          <span id="lg-active-tool-txt">Ferramenta ativa</span>
+          <button type="button" id="lg-active-tool-cancel" title="Voltar para Mover (Esc)">Sair ✕</button>
+        </div>
+
+        <!-- Tela Integrada Principal: Resolução Algébrica -->
+        <section id="lg-alg-view" class="lg-alg-view" hidden aria-label="Resolução Algébrica">
+          <div class="lg-alg-inner">
+            <div class="lg-alg-top">
+              <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;">
+                <h2 style="margin:0;">Resolução Algébrica</h2>
+                <button type="button" id="lg-alg-presets" class="lg-btn lg-btn-preset" title="Abrir exemplos prontos de Álgebra">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  <span>Exemplos</span>
+                </button>
+              </div>
+              <button type="button" id="lg-alg-back-2d" class="lg-btn lg-btn-preset">← Voltar ao plano 2D</button>
+            </div>
+            <div class="lg-alg-composer">
+              <textarea id="lg-cas-inp" rows="1" class="lg-alg-inp lg-alg-textarea" placeholder="Ex.: 2x^2-4x-6=0 • x^3-6x^2+11x-6 • sistemas 2×2 / 3×3+" autocomplete="off" spellcheck="false"></textarea>
+              <div class="lg-alg-ops">
+                <button type="button" class="lg-add-btn primary" data-cas="solve">Resolver Eq. 1º/2º</button>
+                <button type="button" class="lg-add-btn" data-cas="factor">Fatorar</button>
+                <button type="button" class="lg-add-btn" data-cas="expand">Expandir</button>
+                <button type="button" class="lg-add-btn" data-cas="sys2">Sistema 2×2</button>
+                <button type="button" class="lg-add-btn" data-cas="sysn">Sistema 3×3+</button>
+                <button type="button" id="lg-cas-clear" class="lg-btn perigo">Limpar caderno</button>
+              </div>
+            </div>
+            <div id="lg-cas-notebook" class="lg-alg-notebook">
+              <div class="lg-empty-hint" style="padding:1.5rem;">
+                Digite uma expressão ou sistema (uma equação por linha) e escolha a operação acima.<br />
+                Você também pode abrir <strong>Exemplos</strong> ao lado do título para testar casos prontos!
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Botão retrátil do teclado estilo Desmos -->
+        <button type="button" id="lg-kbd-fab" class="lg-kbd-fab" title="Abrir teclado matemático e calculadora">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="9" x2="6.01" y2="9"></line><line x1="10" y1="9" x2="10.01" y2="9"></line><line x1="14" y1="9" x2="14.01" y2="9"></line><line x1="18" y1="9" x2="18.01" y2="9"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
+          <span>Teclado</span>
+        </button>
+
+        <!-- Teclado Matemático + Calculadora Científica -->
+        <div id="lg-desmos-kbd" class="lg-desmos-kbd" hidden aria-label="Teclado matemático e calculadora">
+          <div class="lg-dk-bar">
+            <div class="lg-dk-tabs">
+              <button type="button" class="lg-dk-tab ativo" data-dk-tab="main">123</button>
+              <button type="button" class="lg-dk-tab" data-dk-tab="funcs">funções</button>
+              <button type="button" class="lg-dk-tab" data-dk-tab="calc">calculadora</button>
+            </div>
+            <span class="lg-dk-hint">Digite ou toque nas teclas • <kbd>Enter</kbd> confirma</span>
+            <button type="button" id="lg-dk-close" class="lg-mini-btn" title="Ocultar teclado">✕</button>
+          </div>
+
+          <div id="lg-dk-main" class="lg-dk-pane ativo">
+            <div id="lg-dk-left" class="lg-dk-group lg-dk-left"></div>
+            <div id="lg-dk-num" class="lg-dk-group lg-dk-num"></div>
+            <div id="lg-dk-ops" class="lg-dk-group lg-dk-ops"></div>
+          </div>
+
+          <div id="lg-dk-funcs" class="lg-dk-pane">
+            <div id="lg-dk-funcs-grid" class="lg-dk-funcs-grid"></div>
+          </div>
+
+          <div id="lg-dk-calc" class="lg-dk-pane lg-scicalc-pane">
+            <div class="lg-scicalc-display">
+              <input id="lg-sc-inp" type="text" class="lg-sc-inp" placeholder="0" autocomplete="off" spellcheck="false" />
+              <div id="lg-sc-res" class="lg-sc-res"></div>
+            </div>
+            <div class="lg-scicalc-toolbar">
+              <button type="button" id="lg-sc-mode" class="lg-extra-chip" title="Alternar radianos/graus">RAD</button>
+              <button type="button" id="lg-sc-exact" class="lg-extra-chip ativo" title="Alternar resultado exato/decimal">Exato</button>
+              <button type="button" id="lg-sc-send" class="lg-extra-chip" title="Enviar expressão/resultado ao plano">Enviar ao plano</button>
+              <span id="lg-sc-ans-lbl" class="lg-sc-ans-lbl">Ans = 0</span>
+            </div>
+            <div id="lg-sc-grid" class="lg-sc-grid"></div>
+            <div id="lg-sc-hist" class="lg-calc-hist"></div>
+          </div>
+        </div>
+
+        <div id="lg-toast" class="lg-toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <footer class="lg-status">
+      <span id="lg-status-hint" class="lg-status-hint">Arraste o plano (ou 2 dedos no trackpad) • Clique numa curva p/ raízes, extremos e interseções</span>
+      <span class="lg-status-meta">
+        <span id="lg-cursor-coords">(0; 0)</span>
+        <span class="lg-status-sign">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</span>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Modal de Exemplos Prontos (EF pré-carregado / EM + filtro por categoria) -->
+  <div id="lg-presets-modal" class="lg-modal-bg" role="dialog" aria-modal="true" aria-labelledby="lg-presets-title">
+    <div class="lg-modal-card lg-presets-card-modal">
+      <div class="lg-modal-head">
+        <div>
+          <span class="kicker">Lab Gráfico CMAT</span>
+          <h3 id="lg-presets-title" style="margin:0.1rem 0 0;">Cenas didáticas prontas</h3>
+        </div>
+        <button type="button" id="lg-presets-close" class="btn-fechar" aria-label="Fechar">✕</button>
+      </div>
+      <div class="lg-preset-tabs" role="tablist">
+        <button type="button" class="lg-preset-tab ativo" data-preset-tab="ef" role="tab" aria-selected="true">
+          Ensino Fundamental <span id="lg-count-ef" class="lg-tab-badge">0</span>
+        </button>
+        <button type="button" class="lg-preset-tab" data-preset-tab="em" role="tab" aria-selected="false">
+          Ensino Médio <span id="lg-count-em" class="lg-tab-badge">0</span>
+        </button>
+      </div>
+      <div id="lg-preset-cats" class="lg-preset-cats">
+        <button type="button" class="lg-extra-chip ativo" data-preset-cat="all">Todos</button>
+        <button type="button" class="lg-extra-chip cat-2d" data-preset-cat="2d">2D &amp; Funções</button>
+        <button type="button" class="lg-extra-chip cat-3d" data-preset-cat="3d">Geometria 3D</button>
+        <button type="button" class="lg-extra-chip cat-ga" data-preset-cat="ga">Analítica</button>
+        <button type="button" class="lg-extra-chip cat-alg" data-preset-cat="alg">Álgebra (CAS)</button>
+      </div>
+      <div id="lg-presets-grid" class="lg-preset-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Compartilhar (Link / QR Code) -->
+  <div id="lg-share-modal" class="lg-modal-bg" role="dialog" aria-modal="true" aria-labelledby="lg-share-title">
+    <div class="lg-modal-card" style="width:430px;text-align:center;">
+      <div class="lg-modal-head">
+        <h3 id="lg-share-title" style="margin:0;">Compartilhar cena</h3>
+        <button type="button" id="lg-share-close" class="btn-fechar" aria-label="Fechar">✕</button>
+      </div>
+      <div id="lg-qr-box" style="display:flex;justify-content:center;margin:0.5rem 0 0.8rem;"></div>
+      <input type="text" id="lg-share-url" class="lg-calc-inp" readonly style="width:100%;margin-bottom:0.65rem;font-size:0.75rem;" />
+      <div style="display:flex;justify-content:center;gap:0.5rem;">
+        <button type="button" id="lg-share-copy" class="btn btn-blue">Copiar link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmação -->
+  <div id="lg-confirm-modal" class="lg-modal-bg" role="dialog" aria-modal="true">
+    <div class="lg-modal-card" style="width:400px;">
+      <h3 id="lg-confirm-title" style="margin-bottom:0.4rem;">Limpar palco?</h3>
+      <p id="lg-confirm-desc" style="font-size:0.88rem;color:#475569;margin-bottom:1rem;">Todos os elementos serão removidos (você pode desfazer com Ctrl+Z).</p>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <button type="button" id="lg-confirm-cancel" class="btn btn-ghost">Cancelar</button>
+        <button type="button" id="lg-confirm-ok" class="btn btn-blue">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var s = window.__CMAT_SERIE_LG || '9ano';
+      var lbl = s === '7ano' ? '7º Ano' : (s === '8ano' ? '8º Ano' : '9º Ano');
+      var home = s === '7ano' ? '7ano/index.html' : (s === '8ano' ? '8ano/index.html' : 'index.html');
+      document.getElementById('lg-trilha-serie').textContent = lbl;
+      document.getElementById('lg-gaveta-titulo').textContent = 'CMAT • ' + lbl;
+      document.getElementById('lg-gaveta-secao').textContent = 'CMAT — Central de Matemática • ' + lbl;
+      document.getElementById('lg-brand-home').setAttribute('href', home);
+      if (s === '7ano') document.write('<script src="dados/estrutura-7ano.js"><\/script>');
+      else if (s === '8ano') document.write('<script src="dados/estrutura-8ano.js"><\/script>');
+      else document.write('<script src="dados/estrutura-9ano.js"><\/script>');
+    })();
+  </script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/js/cmat-core.js"></script>
+  <script src="assets/js/cmat-qrcode.js"></script>
+  <script src="assets/js/cmat-lab-parser.js"></script>
+  <script src="assets/js/cmat-lab-cas.js"></script>
+  <script src="assets/js/cmat-lab-geom.js"></script>
+  <script src="assets/js/cmat-lab-viewport.js"></script>
+  <script src="assets/js/cmat-lab-3d.js"></script>
+  <script src="assets/js/cmat-lab-presets.js"></script>
+  <script src="assets/js/cmat-lab-calc.js"></script>
+  <script src="assets/js/cmat-lab-cas-ui.js"></script>
+  <script src="assets/js/cmat-lab-polybuilder.js"></script>
+  <script src="assets/js/cmat-lab-app.js"></script>
+</body>
+</html>

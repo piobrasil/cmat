@@ -11,6 +11,7 @@
   var INST = global.CMAT_MESA_INST;
 
   var STORAGE_KEY = 'cmat_mesa_rascunho_v1';
+  var LAYOUT_KEY = 'cmat_mesa_layout_v1';
   var MAX_HIST = 80;
 
   var DICAS_FERRAMENTA = {
@@ -21,7 +22,7 @@
     ray: 'Clique no início e arraste na direção da semirreta',
     point: 'Toque ou clique para marcar um ponto nomeado (com imã em interseções)',
     text: 'Clique na folha para escrever uma legenda ou medida',
-    eraser: 'Toque ou arraste sobre qualquer traço, ponto ou arco para apagar'
+    eraser: 'Toque ou arraste para apagar • Use "Aparar trecho" na barra escura para apagar só entre interseções'
   };
 
   /* ---------------- Estado ---------------- */
@@ -38,6 +39,9 @@
     hideAux: false,       // true = oculta totalmente; false + fadeAux = esmaece
     fadeAux: false,
     tool: 'segment',      // select | pencil | segment | line | ray | point | text | eraser
+    eraserMode: 'inteiro', // 'inteiro' | 'trecho'
+    toolMuted: false,     // true quando instrumento foi ativado (evita traços acidentais)
+    layout: 'topo',       // 'topo' | 'lateral'
     color: '#0f172a',
     strokePreset: 'medio', // fino | medio | forte | tracejado
     layer: 'final',       // 'final' | 'aux'
@@ -136,10 +140,16 @@
   }
 
   function atualizarBotoesHist() {
-    var bu = document.getElementById('mesa-undo');
-    var br = document.getElementById('mesa-redo');
-    if (bu) bu.disabled = histIdx <= 0;
-    if (br) br.disabled = histIdx >= hist.length - 1;
+    var canUndo = histIdx <= 0;
+    var canRedo = histIdx >= hist.length - 1;
+    ['mesa-undo', 'mesa-undo-top'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.disabled = canUndo;
+    });
+    ['mesa-redo', 'mesa-redo-top'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.disabled = canRedo;
+    });
   }
 
   function serializarProjeto() {
@@ -171,7 +181,7 @@
     if (typeof data.hideAux === 'boolean') state.hideAux = data.hideAux;
     if (typeof data.fadeAux === 'boolean') state.fadeAux = data.fadeAux;
     if (data.view && isFinite(data.view.zoom)) {
-      state.view.zoom = G.clamp(data.view.zoom, 0.35, 3.5);
+      state.view.zoom = G.clamp(data.view.zoom, 0.35, 5);
       if (isFinite(data.view.cx)) state.view.cx = data.view.cx;
       if (isFinite(data.view.cy)) state.view.cy = data.view.cy;
     }
@@ -267,7 +277,7 @@
 
   function setZoom(novoZoom, pivotSx, pivotSy) {
     var zOld = state.view.zoom;
-    var zNew = G.clamp(novoZoom, 0.35, 3.5);
+    var zNew = G.clamp(novoZoom, 0.35, 5);
     var px = typeof pivotSx === 'number' ? pivotSx : cssW * 0.5;
     var py = typeof pivotSy === 'number' ? pivotSy : cssH * 0.5;
     var w = s2w(px, py);
@@ -677,15 +687,17 @@
         ctx.save();
         ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         var tw = ctx.measureText(b.text).width + 16;
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+        var bx = b.centered ? (b.sx - tw * 0.5) : (b.sx + 12);
+        var by = b.centered ? (b.sy - 12) : (b.sy - 28);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(b.sx + 12, b.sy - 28, tw, 24, 12);
-        else ctx.rect(b.sx + 12, b.sy - 28, tw, 24);
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, 24, 12);
+        else ctx.rect(bx, by, tw, 24);
         ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.textAlign = 'left';
+        ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(b.text, b.sx + 20, b.sy - 16);
+        ctx.fillText(b.text, bx + tw * 0.5, by + 12);
         ctx.restore();
       }
     }
@@ -823,10 +835,15 @@
   function atualizarCursor() {
     if (panState || spaceDown) {
       canvas.style.cursor = panState ? 'grabbing' : 'grab';
+    } else if (state.toolMuted) {
+      canvas.style.cursor = 'default';
     } else if (state.tool === 'select') {
       canvas.style.cursor = 'move';
     } else if (state.tool === 'eraser') {
-      canvas.style.cursor = 'cell';
+      var corBorracha = state.eraserMode === 'trecho' ? '%232563eb' : '%23dc2626';
+      var fundoBorracha = state.eraserMode === 'trecho' ? '%23dbeafe' : '%23fee2e2';
+      var svgCursor = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='" + fundoBorracha + "' stroke='" + corBorracha + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20'/%3E%3Cpath d='M8.5 8.5l7 7'/%3E%3C/svg%3E";
+      canvas.style.cursor = 'url("' + svgCursor + '") 4 20, cell';
     } else if (state.tool === 'text') {
       canvas.style.cursor = 'text';
     } else {
@@ -853,6 +870,10 @@
     }
 
     if (e.button !== 0) return;
+    if (state.toolMuted) {
+      // Evita traçados acidentais quando um instrumento está aberto
+      return;
+    }
     e.preventDefault();
 
     var tool = state.tool;
@@ -879,7 +900,12 @@
 
     if (tool === 'eraser') {
       var wt = s2w(pt.sx, pt.sy);
-      activeStroke = { type: 'eraser', pointerId: e.pointerId, removedAny: false };
+      activeStroke = {
+        type: 'eraser',
+        pointerId: e.pointerId,
+        removedAny: false,
+        skipIds: {}
+      };
       apagarEm(wt.x, wt.y);
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       return;
@@ -958,6 +984,10 @@
     }
 
     if (activeStroke && e.pointerId === activeStroke.pointerId) {
+      if (e.pointerType === 'mouse' && e.buttons === 0) {
+        finalizarCanvasPointer(e);
+        return;
+      }
       if (activeStroke.type === 'eraser') {
         var we = s2w(pt.sx, pt.sy);
         apagarEm(we.x, we.y);
@@ -993,7 +1023,15 @@
         hoverSnap = r1.snap;
         if (activeStroke.type === 'segment') {
           var len = G.dist(activeStroke.preview.x1, activeStroke.preview.y1, r1.x, r1.y);
-          activeStroke.badge = { sx: pt.sx, sy: pt.sy, text: G.formatCm(len, 1) };
+          var s1 = w2s(activeStroke.preview.x1, activeStroke.preview.y1);
+          var s2 = w2s(r1.x, r1.y);
+          var midX = (s1.x + s2.x) * 0.5;
+          var midY = (s1.y + s2.y) * 0.5;
+          var angS = Math.atan2(s2.y - s1.y, s2.x - s1.x);
+          var offX = Math.sin(angS) * 20;
+          var offY = -Math.cos(angS) * 20;
+          if (offY > 0) { offX = -offX; offY = -offY; }
+          activeStroke.badge = { sx: midX + offX, sy: midY + offY, text: G.formatCm(len, 1), centered: true };
         } else {
           activeStroke.badge = null;
         }
@@ -1049,27 +1087,109 @@
   canvas.addEventListener('pointercancel', finalizarCanvasPointer);
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-  // Zoom suave com rodinha do mouse / pinça trackpad
+  // Pan (2 dedos no trackpad) e Zoom suave (pinça no trackpad ou Ctrl/Cmd + rolagem)
   palco.addEventListener('wheel', function (e) {
     e.preventDefault();
     var r = palco.getBoundingClientRect();
     var sx = e.clientX - r.left;
     var sy = e.clientY - r.top;
-    var fator = e.deltaY < 0 ? 1.1 : 1 / 1.1;
-    setZoom(state.view.zoom * fator, sx, sy);
+
+    // Normaliza deltaMode (0 = px, 1 = linhas, 2 = páginas)
+    var scale = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? cssH : 1);
+    var dx = e.deltaX * scale;
+    var dy = e.deltaY * scale;
+
+    if (e.ctrlKey || e.metaKey) {
+      // Pinça no trackpad ou Ctrl/Cmd + rodinha: zoom suave centrado no cursor
+      var fator = G.clamp(Math.exp(-dy * 0.008), 0.82, 1.22);
+      setZoom(state.view.zoom * fator, sx, sy);
+    } else {
+      // Arraste com 2 dedos no trackpad: PAN da folha
+      state.view.cx -= dx;
+      state.view.cy -= dy;
+      renderAll();
+      agendarAutoSave();
+    }
   }, { passive: false });
 
+  // Suporte nativo a pinça no Safari (macOS/iOS)
+  var safariGestureZoom = null;
+  palco.addEventListener('gesturestart', function (e) {
+    e.preventDefault();
+    safariGestureZoom = state.view.zoom;
+  }, { passive: false });
+  palco.addEventListener('gesturechange', function (e) {
+    e.preventDefault();
+    if (safariGestureZoom === null) return;
+    var r = palco.getBoundingClientRect();
+    var sx = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX - r.left : cssW * 0.5;
+    var sy = (typeof e.clientY === 'number' && e.clientY > 0) ? e.clientY - r.top : cssH * 0.5;
+    setZoom(safariGestureZoom * e.scale, sx, sy);
+  }, { passive: false });
+  palco.addEventListener('gestureend', function () {
+    safariGestureZoom = null;
+  });
+
   function apagarEm(wx, wy) {
-    var hit = G.hitTestObject(wx, wy, state.objects, 13 / state.view.zoom, state.hideAux);
-    if (hit) {
-      var idx = state.objects.indexOf(hit);
-      if (idx !== -1) {
-        state.objects.splice(idx, 1);
+    var tol = 13 / state.view.zoom;
+    var candidatos = state.objects;
+
+    if (state.eraserMode === 'trecho' && activeStroke && activeStroke.skipIds) {
+      var temSkip = false;
+      for (var sid in activeStroke.skipIds) {
+        if (Object.prototype.hasOwnProperty.call(activeStroke.skipIds, sid)) {
+          var aindaExiste = false;
+          var aindaPerto = false;
+          for (var si = 0; si < state.objects.length; si++) {
+            var so = state.objects[si];
+            if (so.id === sid) {
+              aindaExiste = true;
+              if (G.hitTestObject(wx, wy, [so], tol, state.hideAux)) aindaPerto = true;
+              break;
+            }
+          }
+          if (!aindaExiste || !aindaPerto) {
+            delete activeStroke.skipIds[sid];
+          } else {
+            temSkip = true;
+          }
+        }
+      }
+      if (temSkip) {
+        candidatos = state.objects.filter(function (o) {
+          return !activeStroke.skipIds[o.id];
+        });
+      }
+    }
+
+    var hit = G.hitTestObject(wx, wy, candidatos, tol, state.hideAux);
+    if (!hit) return;
+    var idx = state.objects.indexOf(hit);
+    if (idx === -1) return;
+
+    if (state.eraserMode === 'trecho' && G.trimObjectAt) {
+      var res = G.trimObjectAt(hit, wx, wy, state.objects, 6 / state.view.zoom, state.hideAux);
+      if (res && Array.isArray(res.replace)) {
+        state.objects.splice.apply(state.objects, [idx, 1].concat(res.replace));
+        if (activeStroke && activeStroke.skipIds) {
+          for (var ri = 0; ri < res.replace.length; ri++) {
+            var novoObj = res.replace[ri];
+            if (novoObj && novoObj.id && G.hitTestObject(wx, wy, [novoObj], tol, state.hideAux)) {
+              activeStroke.skipIds[novoObj.id] = true;
+            }
+          }
+        }
         recomputarSnaps();
         if (activeStroke) activeStroke.removedAny = true;
         renderAll();
       }
+      return;
     }
+
+    state.objects.splice(idx, 1);
+    recomputarSnaps();
+    if (activeStroke) activeStroke.removedAny = true;
+    renderAll();
   }
 
   /* ---------------- Barra contextual do instrumento ativo ---------------- */
@@ -1079,11 +1199,23 @@
 
     var act = instCtrl.active;
     var btnR = document.getElementById('mesa-inst-ruler');
+    var btnSq = document.getElementById('mesa-inst-setsquare');
     var btnC = document.getElementById('mesa-inst-compass');
     var btnP = document.getElementById('mesa-inst-protractor');
     if (btnR) btnR.classList.toggle('ativo', instCtrl.ruler.visible);
+    if (btnSq) btnSq.classList.toggle('ativo', instCtrl.setSquare.visible);
     if (btnC) btnC.classList.toggle('ativo', instCtrl.compass.visible);
     if (btnP) btnP.classList.toggle('ativo', instCtrl.protractor.visible);
+
+    // Se a Borracha foi selecionada intencionalmente, prioriza a escolha "Item inteiro" / "Aparar trecho"
+    if (state.tool === 'eraser' && !state.toolMuted) {
+      bar.hidden = false;
+      bar.innerHTML =
+        '<span class="mesa-ctx-tag">Borracha</span>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'inteiro' ? ' ativo' : '') + '" data-ctx="eraser-inteiro" title="Apagar o objeto inteiro">Item inteiro</button>' +
+        '<button type="button" class="mesa-ctx-btn' + (state.eraserMode === 'trecho' ? ' ativo' : '') + '" data-ctx="eraser-trecho" title="Apagar apenas o trecho entre duas interseções ou pontos">Aparar trecho</button>';
+      return;
+    }
 
     if (!act) {
       bar.hidden = true;
@@ -1103,6 +1235,18 @@
         '<button type="button" class="mesa-ctx-btn" data-ctx="ruler-plus" title="Aumentar comprimento">+</button>' +
         '<button type="button" class="mesa-ctx-btn" data-ctx="ruler-zero" title="Deixar horizontal (0°)">' + degR + '° → 0°</button>' +
         '<button type="button" class="mesa-ctx-btn fechar" data-ctx="hide" title="Ocultar régua">✕</button>';
+    } else if (act === 'setSquare') {
+      var degSq = Math.round(G.radToDeg(G.normAngle(instCtrl.setSquare.angle)));
+      if (degSq > 180) degSq -= 360;
+      html =
+        '<span class="mesa-ctx-tag">Esquadro</span>' +
+        '<button type="button" class="mesa-ctx-btn' + (instCtrl.setSquare.mode === '45' ? ' ativo' : '') + '" data-ctx="sq-45" title="Esquadro 45°–45°–90°">45°</button>' +
+        '<button type="button" class="mesa-ctx-btn' + (instCtrl.setSquare.mode === '3060' ? ' ativo' : '') + '" data-ctx="sq-3060" title="Esquadro 30°–60°–90°">30°–60°</button>' +
+        '<button type="button" class="mesa-ctx-btn" data-ctx="sq-minus" title="Diminuir">−</button>' +
+        '<button type="button" class="mesa-ctx-btn" data-ctx="sq-plus" title="Aumentar">+</button>' +
+        '<button type="button" class="mesa-ctx-btn" data-ctx="sq-flip" title="Espelhar lado">⇄</button>' +
+        '<button type="button" class="mesa-ctx-btn" data-ctx="sq-zero" title="Alinhar em 0°">' + degSq + '° → 0°</button>' +
+        '<button type="button" class="mesa-ctx-btn fechar" data-ctx="hide" title="Ocultar esquadro">✕</button>';
     } else if (act === 'compass') {
       var cmTxt = G.formatCm(instCtrl.compass.radiusPx, 1);
       html =
@@ -1131,7 +1275,29 @@
   function atualizarUI() {
     var toolBtns = document.querySelectorAll('[data-tool]');
     for (var i = 0; i < toolBtns.length; i++) {
-      toolBtns[i].classList.toggle('ativo', toolBtns[i].getAttribute('data-tool') === state.tool);
+      var ehAtiva = !state.toolMuted && toolBtns[i].getAttribute('data-tool') === state.tool;
+      toolBtns[i].classList.toggle('ativo', ehAtiva);
+      toolBtns[i].classList.toggle('mutada', state.toolMuted);
+    }
+
+    var shell = document.getElementById('mesa-shell');
+    var topbarRow = document.getElementById('mesa-topbar-row');
+    var acoesTopo = document.getElementById('mesa-acoes-topo');
+    var palcoEl = document.getElementById('mesa-palco');
+    if (shell) shell.classList.toggle('layout-lateral', state.layout === 'lateral');
+    if (acoesTopo && topbarRow && palcoEl) {
+      if (state.layout === 'lateral') {
+        if (acoesTopo.parentNode !== palcoEl) palcoEl.appendChild(acoesTopo);
+        acoesTopo.classList.add('flutuante');
+      } else {
+        if (acoesTopo.parentNode !== topbarRow) topbarRow.appendChild(acoesTopo);
+        acoesTopo.classList.remove('flutuante');
+      }
+    }
+    var btnLayout = document.getElementById('mesa-btn-layout');
+    if (btnLayout) {
+      btnLayout.classList.toggle('ativo', state.layout === 'lateral');
+      btnLayout.title = state.layout === 'lateral' ? 'Mover barra para o topo' : 'Mover barra para a lateral esquerda';
     }
 
     var corBtns = document.querySelectorAll('[data-color]');
@@ -1153,26 +1319,45 @@
 
     var btnCamada = document.getElementById('mesa-btn-camada');
     if (btnCamada) {
-      btnCamada.textContent = state.layer === 'aux' ? 'Camada: Auxiliar' : 'Camada: Final';
+      btnCamada.textContent = state.layer === 'aux' ? 'Auxiliar' : 'Final';
       btnCamada.classList.toggle('aux', state.layer === 'aux');
+      btnCamada.title = state.layer === 'aux'
+        ? 'Novos traços vão para a camada Auxiliar (clique para Final)'
+        : 'Novos traços vão para a camada Final (clique para Auxiliar)';
     }
 
     var btnVisAux = document.getElementById('mesa-btn-vis-aux');
     if (btnVisAux) {
+      var icoOlho = state.hideAux
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
       if (state.hideAux) {
-        btnVisAux.textContent = 'Aux.: Ocultas';
+        btnVisAux.innerHTML = icoOlho;
+        btnVisAux.title = 'Traços auxiliares: Ocultos (clique para mostrar)';
+        btnVisAux.setAttribute('aria-label', 'Traços auxiliares ocultos');
         btnVisAux.classList.add('oculto');
+        btnVisAux.classList.remove('suave');
       } else if (state.fadeAux) {
-        btnVisAux.textContent = 'Aux.: Suaves';
+        btnVisAux.innerHTML = icoOlho;
+        btnVisAux.title = 'Traços auxiliares: Suaves (clique para ocultar)';
+        btnVisAux.setAttribute('aria-label', 'Traços auxiliares suaves');
         btnVisAux.classList.remove('oculto');
+        btnVisAux.classList.add('suave');
       } else {
-        btnVisAux.textContent = 'Aux.: Visíveis';
+        btnVisAux.innerHTML = icoOlho;
+        btnVisAux.title = 'Traços auxiliares: Visíveis (clique para suavizar)';
+        btnVisAux.setAttribute('aria-label', 'Traços auxiliares visíveis');
         btnVisAux.classList.remove('oculto');
+        btnVisAux.classList.remove('suave');
       }
     }
 
     var dica = document.getElementById('mesa-status-dica');
-    if (dica) dica.textContent = DICAS_FERRAMENTA[state.tool] || '';
+    if (dica) {
+      dica.textContent = state.toolMuted
+        ? 'Modo instrumento ativo — clique em uma ferramenta para traçar livremente'
+        : (DICAS_FERRAMENTA[state.tool] || '');
+    }
 
     atualizarZoomLabel();
     atualizarCursor();
@@ -1180,11 +1365,27 @@
   }
 
   /* ---------------- Inicialização & Eventos de UI ---------------- */
+  function aplicarLayout(novoLayout) {
+    state.layout = novoLayout === 'lateral' ? 'lateral' : 'topo';
+    try { global.localStorage.setItem(LAYOUT_KEY, state.layout); } catch (_) {}
+    atualizarUI();
+    // Redimensiona a folha após o reflow CSS da barra
+    setTimeout(function () { resizeCanvas(false); }, 30);
+  }
+
   function bindUI() {
+    var btnLayout = document.getElementById('mesa-btn-layout');
+    if (btnLayout) {
+      btnLayout.addEventListener('click', function () {
+        aplicarLayout(state.layout === 'lateral' ? 'topo' : 'lateral');
+      });
+    }
+
     var toolBtns = document.querySelectorAll('[data-tool]');
     for (var i = 0; i < toolBtns.length; i++) {
       toolBtns[i].addEventListener('click', function () {
         state.tool = this.getAttribute('data-tool');
+        state.toolMuted = false;
         atualizarUI();
       });
     }
@@ -1228,15 +1429,32 @@
       agendarAutoSave();
     });
 
-    // Instrumentos
+    // Instrumentos (ao ativar, esmaece ferramentas de traço para evitar rabiscos acidentais)
+    function alternarInstrumento(nome) {
+      var antesVis = instCtrl[nome].visible;
+      instCtrl.toggle(nome);
+      var depoisVis = instCtrl[nome].visible;
+      if (depoisVis && (!antesVis || instCtrl.active === nome)) {
+        state.toolMuted = true;
+      } else if (!instCtrl.active) {
+        state.toolMuted = false;
+      }
+      atualizarUI();
+    }
     document.getElementById('mesa-inst-ruler').addEventListener('click', function () {
-      instCtrl.toggle('ruler');
+      alternarInstrumento('ruler');
     });
+    var btnSqEl = document.getElementById('mesa-inst-setsquare');
+    if (btnSqEl) {
+      btnSqEl.addEventListener('click', function () {
+        alternarInstrumento('setSquare');
+      });
+    }
     document.getElementById('mesa-inst-compass').addEventListener('click', function () {
-      instCtrl.toggle('compass');
+      alternarInstrumento('compass');
     });
     document.getElementById('mesa-inst-protractor').addEventListener('click', function () {
-      instCtrl.toggle('protractor');
+      alternarInstrumento('protractor');
     });
 
     // Ações da barra contextual
@@ -1244,10 +1462,28 @@
       var btn = e.target.closest('[data-ctx]');
       if (!btn) return;
       var act = btn.getAttribute('data-ctx');
-      if (act === 'hide') instCtrl.setVisible(instCtrl.active, false);
+      if (act === 'hide') {
+        instCtrl.setVisible(instCtrl.active, false);
+        if (!instCtrl.active) { state.toolMuted = false; atualizarUI(); }
+      }
+      else if (act === 'eraser-inteiro') {
+        state.eraserMode = 'inteiro';
+        atualizarUI();
+        toast('Borracha: apaga o item inteiro');
+      } else if (act === 'eraser-trecho') {
+        state.eraserMode = 'trecho';
+        atualizarUI();
+        toast('Borracha: apara o trecho entre interseções');
+      }
       else if (act === 'ruler-minus') instCtrl.rulerChangeLength(-1);
       else if (act === 'ruler-plus') instCtrl.rulerChangeLength(1);
       else if (act === 'ruler-zero') instCtrl.rulerResetAngle();
+      else if (act === 'sq-45') instCtrl.setSquareSetMode('45');
+      else if (act === 'sq-3060') instCtrl.setSquareSetMode('3060');
+      else if (act === 'sq-minus') instCtrl.setSquareChangeSize(-1);
+      else if (act === 'sq-plus') instCtrl.setSquareChangeSize(1);
+      else if (act === 'sq-flip') instCtrl.setSquareFlip();
+      else if (act === 'sq-zero') instCtrl.setSquareResetAngle();
       else if (act === 'compass-lock') instCtrl.compassToggleLock();
       else if (act === 'compass-flip') instCtrl.compassFlip();
       else if (act === 'compass-circle') instCtrl.compassDrawFullCircle();
@@ -1274,9 +1510,13 @@
       }
     });
 
-    // Dock inferior esquerda
+    // Dock inferior esquerda + Desfazer/Refazer na toolbar
     document.getElementById('mesa-undo').addEventListener('click', undo);
     document.getElementById('mesa-redo').addEventListener('click', redo);
+    var buTop = document.getElementById('mesa-undo-top');
+    if (buTop) buTop.addEventListener('click', undo);
+    var brTop = document.getElementById('mesa-redo-top');
+    if (brTop) brTop.addEventListener('click', redo);
     document.getElementById('mesa-zoom-out').addEventListener('click', function () { setZoom(state.view.zoom / 1.15); });
     document.getElementById('mesa-zoom-in').addEventListener('click', function () { setZoom(state.view.zoom * 1.15); });
     document.getElementById('mesa-zoom-reset').addEventListener('click', resetView);
@@ -1293,9 +1533,38 @@
       toast(state.snapGrid ? 'Imã na malha ativado' : 'Imã na malha desativado');
     });
 
-    // Ações superior direita
-    document.getElementById('mesa-btn-salvar').addEventListener('click', baixarJSON);
+    // Menu suspenso de arquivo (⋮) no canto superior direito
+    var btnArq = document.getElementById('mesa-btn-arquivo');
+    var menuArq = document.getElementById('mesa-menu-arquivo');
+    function fecharMenuArq() {
+      if (menuArq) menuArq.hidden = true;
+      if (btnArq) {
+        btnArq.setAttribute('aria-expanded', 'false');
+        btnArq.classList.remove('ativo');
+      }
+    }
+    if (btnArq && menuArq) {
+      btnArq.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var abrir = menuArq.hidden;
+        menuArq.hidden = !abrir;
+        btnArq.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+        btnArq.classList.toggle('ativo', abrir);
+      });
+      document.addEventListener('click', function (e) {
+        if (!menuArq.hidden && !menuArq.contains(e.target) && e.target !== btnArq) {
+          fecharMenuArq();
+        }
+      });
+    }
+
+    // Ações de arquivo
+    document.getElementById('mesa-btn-salvar').addEventListener('click', function () {
+      fecharMenuArq();
+      baixarJSON();
+    });
     document.getElementById('mesa-btn-abrir').addEventListener('click', function () {
+      fecharMenuArq();
       document.getElementById('mesa-file-input').click();
     });
     document.getElementById('mesa-file-input').addEventListener('change', function () {
@@ -1315,8 +1584,12 @@
       reader.readAsText(f);
       this.value = '';
     });
-    document.getElementById('mesa-btn-png').addEventListener('click', exportarPNG);
+    document.getElementById('mesa-btn-png').addEventListener('click', function () {
+      fecharMenuArq();
+      exportarPNG();
+    });
     document.getElementById('mesa-btn-limpar').addEventListener('click', function () {
+      fecharMenuArq();
       if (state.objects.length === 0) return;
       abrirModal('Limpar folha?', 'Todos os elementos desenhados serão removidos. Você ainda pode desfazer logo em seguida.', {
         input: false, okLabel: 'Limpar tudo', danger: true
@@ -1424,16 +1697,17 @@
         return;
       }
       var k = e.key.toLowerCase();
-      if (k === 'v') { state.tool = 'select'; atualizarUI(); }
-      else if (k === 'p') { state.tool = 'pencil'; atualizarUI(); }
-      else if (k === 's') { state.tool = 'segment'; atualizarUI(); }
-      else if (k === 'l') { state.tool = 'line'; atualizarUI(); }
-      else if (k === 'd') { state.tool = 'point'; atualizarUI(); }
-      else if (k === 'e') { state.tool = 'eraser'; atualizarUI(); }
-      else if (k === 'r') { instCtrl.toggle('ruler'); }
-      else if (k === 'c') { instCtrl.toggle('compass'); }
-      else if (k === 't') { instCtrl.toggle('protractor'); }
-      else if (k === 'escape') { fecharModal(); fecharAjuda(); }
+      if (k === 'v') { state.tool = 'select'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'p') { state.tool = 'pencil'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 's') { state.tool = 'segment'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'l') { state.tool = 'line'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'd') { state.tool = 'point'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'e') { state.tool = 'eraser'; state.toolMuted = false; atualizarUI(); }
+      else if (k === 'r') { instCtrl.toggle('ruler'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
+      else if (k === 'q') { instCtrl.toggle('setSquare'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
+      else if (k === 'c') { instCtrl.toggle('compass'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
+      else if (k === 't') { instCtrl.toggle('protractor'); state.toolMuted = !!instCtrl.active; atualizarUI(); }
+      else if (k === 'escape') { fecharMenuArq(); fecharModal(); fecharAjuda(); }
     });
 
     window.addEventListener('keyup', function (e) {
@@ -1476,6 +1750,11 @@
         agendarAutoSave();
       }
     });
+
+    try {
+      var lay = global.localStorage.getItem(LAYOUT_KEY);
+      if (lay === 'lateral' || lay === 'topo') state.layout = lay;
+    } catch (_) {}
 
     resizeCanvas(true);
     bindUI();

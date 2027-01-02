@@ -1,6 +1,75 @@
 /* =========================================================================
    1. SISTEMA VISUAL "TELA LIMPA" (100% OFFLINE, ALTO CONTRASTE)
    ========================================================================= */
+/* Tipografia de Interface (Plus Jakarta Sans variável — 100% offline, 47 KB) */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../vendor/fonts/PlusJakartaSans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../vendor/fonts/PlusJakartaSans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Tipografia Matemática Editorial (KaTeX offline embutido) */
+@font-face {
+  font-family: "KaTeX_Main";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "KaTeX_Main";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_Main-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "KaTeX_Main";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_Main-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "KaTeX_Main";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "KaTeX_Math";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_Math-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "KaTeX_Math";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "KaTeX_AMS";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/katex/fonts/KaTeX_AMS-Regular.woff2") format("woff2");
+}
+
 :root {
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
@@ -29,8 +98,8 @@
   --radius-lg: 16px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-math: Georgia, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-math: "KaTeX_Main", "KaTeX_AMS", Georgia, "Times New Roman", Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --header-h: 64px;
 }
@@ -70,13 +139,15 @@ body.modo-projetor .container {
    2. TIPOGRAFIA MATEMÁTICA RIGOROSA
    ========================================================================= */
 .m-var {
-  font-family: var(--font-math);
+  font-family: "KaTeX_Math", "KaTeX_Main", Georgia, serif;
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .m-expr {
   font-family: var(--font-math);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
   color: var(--text-main);
   display: inline-flex;
   align-items: center;
@@ -90,12 +161,12 @@ body.modo-projetor .container {
 }
 
 .m-expr-md {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 .m-inline {
   font-family: var(--font-math);
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -104,19 +175,20 @@ body.modo-projetor .container {
   flex-direction: column;
   align-items: center;
   vertical-align: middle;
-  line-height: 1.15;
+  line-height: 1.12;
   margin: 0 0.18em;
   font-family: var(--font-math);
+  font-weight: 400;
 }
 
 .frac .num {
-  border-bottom: 1.5px solid currentColor;
-  padding: 0 0.28em 0.1em;
+  border-bottom: 1.05px solid currentColor;
+  padding: 0 0.24em 0.08em;
   text-align: center;
 }
 
 .frac .den {
-  padding: 0.1em 0.28em 0;
+  padding: 0.08em 0.24em 0;
   text-align: center;
 }
 
@@ -1728,6 +1800,7 @@ footer strong {
   height: 25px;
   width: auto;
   flex-shrink: 0;
+  overflow: visible;
 }
 
 @media (max-width: 640px) {
@@ -2432,7 +2505,379 @@ body.modo-projetor .gaveta-prof-senha {
   background: #eef2f6;
 }
 
-/* ---------- Seção Colaboradores (Rodapé, Gaveta e Modal) ---------- */
+/* ---------- Banner não bloqueante do Modo Treino ---------- */
+.cmat-treino-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 0.48rem 0.56rem 0.48rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.cmat-treino-banner.aberto {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+body.mesa-body .cmat-treino-banner {
+  bottom: 44px;
+}
+
+.cmat-treino-banner-ico {
+  color: #fcd34d;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cmat-treino-banner-txt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmat-treino-banner-txt strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cmat-treino-banner-sub {
+  color: #cbd5e1;
+}
+
+.cmat-treino-banner-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 0.34rem 0.76rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.cmat-treino-banner-btn:hover {
+  background: #1d4ed8;
+}
+
+.cmat-treino-banner-fechar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmat-treino-banner-fechar:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+body.modo-projetor .cmat-treino-banner {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .cmat-treino-banner {
+    gap: 0.45rem;
+    padding: 0.44rem 0.5rem 0.44rem 0.72rem;
+    font-size: 0.78rem;
+  }
+  .cmat-treino-banner-txt {
+    flex-shrink: 0;
+  }
+  .cmat-treino-banner-sep,
+  .cmat-treino-banner-sub {
+    display: none;
+  }
+  .cmat-treino-banner-btn {
+    padding: 0.34rem 0.66rem;
+    font-size: 0.74rem;
+  }
+  .btn-projetor {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   PROTÓTIPO "PALCO DE AULA" (opt-in via body.palco-aula)
+   Hierarquia editorial com menos molduras, foco na ideia central e fluidez
+   no Modo Projetor + micro-transições respeitando prefers-reduced-motion.
+   ========================================================================= */
+@keyframes cmatPalcoIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-panel.ativo {
+  animation: cmatPalcoIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel.ativo,
+  body.palco-aula .passo.visivel {
+    animation: none !important;
+  }
+}
+
+body.palco-aula .tela-titulo {
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+body.palco-aula .palco-ferramentas,
+.hero-ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+body.palco-aula .palco-chip-ferramenta,
+.hero-chip-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-sec);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+}
+
+body.palco-aula .palco-chip-ferramenta:hover,
+.hero-chip-tool:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+  transform: translateY(-1px);
+}
+
+.cmat-faixa-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(37, 99, 235, 0.12);
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cmat-faixa-prog > span {
+  display: block;
+  height: 100%;
+  background: var(--serie-cor, var(--blue));
+  border-radius: 0 999px 999px 0;
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.brand-mark {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.brand-link:hover .brand-mark {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark,
+  .hero-chip-tool,
+  .cmat-faixa-prog > span {
+    transition: none !important;
+  }
+}
+
+body.palco-aula .palco-chip-ferramenta.primario,
+.hero-chip-tool.primario {
+  border-color: var(--serie-borda, var(--blue-border));
+  background: var(--serie-soft, var(--blue-soft));
+  color: var(--serie-cor, var(--blue));
+}
+
+body.palco-aula .palco-chip-ferramenta:hover,
+.hero-chip-tool:hover {
+  border-color: var(--serie-cor, var(--blue));
+  color: var(--serie-cor, var(--blue));
+  background: var(--serie-soft, var(--blue-soft));
+  transform: translateY(-1px);
+}
+
+body.palco-aula .tab-panel[data-panel="sintese"] .card {
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+body.palco-aula .tab-panel[data-panel="sintese"] .card-revisao-inicial {
+  background:
+    radial-gradient(circle at 96% 12%, rgba(37, 99, 235, 0.08), transparent 45%),
+    linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%);
+  border-color: var(--blue-border);
+}
+
+body.palco-aula .palco-hero-conceito {
+  position: relative;
+  padding: 1.55rem 1.8rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 96% 12%, rgba(37, 99, 235, 0.10), transparent 45%),
+    linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%);
+  border: 1px solid var(--blue-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.9fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+
+body.palco-aula .palco-hero-conceito .card-title {
+  font-size: 1.38rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.4rem;
+}
+
+body.palco-aula .palco-hero-formula {
+  background: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+body.palco-aula .palco-hero-formula .m-expr-lg {
+  font-size: 1.75rem;
+}
+
+body.palco-aula .palco-nota-exemplos {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--text-sec);
+  line-height: 1.5;
+}
+
+body.palco-aula .palco-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 0.5rem 0.15rem 0.35rem;
+}
+
+body.palco-aula .palco-bloco {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+body.palco-aula .palco-bloco.accent-blue { border-top-color: var(--blue); }
+body.palco-aula .palco-bloco.accent-purple { border-top-color: var(--purple); }
+body.palco-aula .palco-bloco.accent-green { border-top-color: var(--green); }
+
+body.palco-aula .palco-bloco .card-title {
+  font-size: 1.04rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0;
+}
+
+body.palco-aula .palco-bloco .text-sec {
+  font-size: 0.88rem;
+  line-height: 1.52;
+}
+
+body.palco-aula .palco-bloco .formula-inline-clean {
+  margin-top: auto;
+  padding: 0.85rem 0.98rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.palco-aula .palco-bloco .formula-nota {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+body.palco-aula .palco-passo-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+body.palco-aula .passo.visivel {
+  animation: cmatPalcoIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.modo-projetor.palco-aula .palco-hero-conceito {
+  padding: 2rem 2.2rem;
+}
+
+body.modo-projetor.palco-aula .palco-hero-formula .m-expr-lg {
+  font-size: 2.25rem;
+}
+
+@media (max-width: 960px) {
+  body.palco-aula .palco-hero-conceito,
+  body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-hero-conceito.slide-ativo {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    padding: 1.25rem 1.3rem;
+  }
+  body.palco-aula .palco-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
 .btn-link-rodape-colab {
   background: none;
   border: none;
@@ -2452,15 +2897,15 @@ body.modo-projetor .gaveta-prof-senha {
 .gaveta-colab-btn {
   width: 100%;
   text-align: left;
-  background-color: var(--bg-page);
-  border: 1px solid var(--border);
+  background-color: transparent;
+  border: 1px solid transparent;
   cursor: pointer;
   font-family: var(--font-sans);
 }
 
 .gaveta-colab-btn:hover {
-  background-color: var(--blue-soft);
-  border-color: var(--blue-border);
+  background-color: var(--bg-subtle);
+  border-color: transparent;
 }
 
 .colab-modal-caixa {
@@ -3264,7 +3709,8 @@ body.modo-slides-sintese .tela-header {
 
 body.modo-slides-sintese .tela-header .badges,
 body.modo-slides-sintese .tela-header > p,
-body.modo-slides-sintese .tela-header .tabs-bar {
+body.modo-slides-sintese .tela-header .tabs-bar,
+body.modo-slides-sintese .tela-header .palco-ferramentas {
   display: none;
 }
 
@@ -3274,15 +3720,18 @@ body.modo-slides-sintese .tela-header .tela-titulo {
 }
 
 body.modo-slides-sintese .tab-panel[data-panel="sintese"] .grid-2,
-body.modo-slides-sintese .tab-panel[data-panel="sintese"] .grid-3 {
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .grid-3,
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-editorial-grid {
   display: contents;
 }
 
-body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card {
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card,
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] [data-slide] {
   display: none;
 }
 
-body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card.slide-ativo {
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card.slide-ativo,
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] [data-slide].slide-ativo {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -3290,32 +3739,83 @@ body.modo-slides-sintese .tab-panel[data-panel="sintese"] .card.slide-ativo {
   width: 100%;
   min-height: calc(100vh - 255px);
   margin: 0 auto;
-  padding: 2rem 2.5rem;
-  border-radius: 20px;
+  padding: 2.2rem 2.75rem;
+  border-radius: 22px;
+  background: #ffffff;
   border: 1.5px solid var(--blue-border);
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  animation: cmatPalcoIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-body.modo-slides-sintese.slides-ultimo .tab-panel[data-panel="sintese"] .card.slide-ativo {
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-hero-conceito.slide-ativo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+  gap: 2.2rem;
+  align-items: center;
+  background:
+    radial-gradient(circle at 96% 12%, rgba(37, 99, 235, 0.12), transparent 45%),
+    linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%);
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-hero-conceito.slide-ativo .palco-hero-formula {
+  padding: 2rem 2.2rem;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-hero-conceito.slide-ativo .m-expr-lg {
+  font-size: 2.45rem;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-bloco.slide-ativo {
+  border-top-width: 4px;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-bloco.accent-blue.slide-ativo { border-top-color: var(--blue); border-color: var(--blue-border); border-top-color: var(--blue); }
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-bloco.accent-purple.slide-ativo { border-color: var(--purple-border); border-top-color: var(--purple); }
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-bloco.accent-green.slide-ativo { border-color: var(--green-border); border-top-color: var(--green); }
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-bloco.slide-ativo .formula-inline-clean {
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.8rem;
+  min-height: 0;
+  background: var(--bg-page);
+  border-radius: 14px;
+  font-size: 1.15rem;
+}
+
+body.modo-slides-sintese .tab-panel[data-panel="sintese"] .palco-bloco.slide-ativo .formula-nota {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  color: var(--text-sec);
+}
+
+body.modo-slides-sintese.slides-ultimo .tab-panel[data-panel="sintese"] .card.slide-ativo,
+body.modo-slides-sintese.slides-ultimo .tab-panel[data-panel="sintese"] [data-slide].slide-ativo {
   min-height: calc(100vh - 320px);
 }
 
+body.modo-slides-sintese [data-slide].slide-ativo .kicker,
 body.modo-slides-sintese .card.slide-ativo .kicker {
   font-size: 0.86rem;
   margin-bottom: 0.45rem;
 }
 
+body.modo-slides-sintese [data-slide].slide-ativo .card-title,
 body.modo-slides-sintese .card.slide-ativo .card-title {
-  font-size: 1.85rem;
+  font-size: 1.95rem;
   margin-bottom: 0.85rem;
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
 
+body.modo-slides-sintese [data-slide].slide-ativo p,
+body.modo-slides-sintese [data-slide].slide-ativo .text-sec,
+body.modo-slides-sintese [data-slide].slide-ativo .palco-nota-exemplos,
+body.modo-slides-sintese [data-slide].slide-ativo .passo,
 body.modo-slides-sintese .card.slide-ativo p,
 body.modo-slides-sintese .card.slide-ativo .text-sec,
 body.modo-slides-sintese .card.slide-ativo .exemplo-box,
 body.modo-slides-sintese .card.slide-ativo .passo {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   line-height: 1.6;
 }
 
@@ -3324,12 +3824,14 @@ body.modo-slides-sintese .card.slide-ativo .formula-box {
   margin: 1.1rem 0;
 }
 
+body.modo-slides-sintese [data-slide].slide-ativo .m-expr-lg,
 body.modo-slides-sintese .card.slide-ativo .m-expr-lg {
-  font-size: 1.8rem;
+  font-size: 2rem;
 }
 
+body.modo-slides-sintese [data-slide].slide-ativo .m-expr-md,
 body.modo-slides-sintese .card.slide-ativo .m-expr-md {
-  font-size: 1.48rem;
+  font-size: 1.56rem;
 }
 
 body.modo-slides-sintese .card.slide-ativo .formula-nota {
@@ -4947,12 +5449,12 @@ body.modo-projetor .btn-lupa-topo {
 }
 
 /* =========================================================================
-   Faixa Compacta em 3 Colunas (Início: Continuar • Busca • Campanha)
+   Faixa Compacta em 4 Colunas (Início: Continuar • Conquiste Pontos • Mesa • Campanha)
    ========================================================================= */
 .cmat-faixa-inicio {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
   margin: 1rem 0 1.2rem;
   align-items: stretch;
 }
@@ -4990,10 +5492,10 @@ body.modo-projetor .btn-lupa-topo {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.82rem;
+  gap: 0.68rem;
   min-width: 0;
   min-height: 78px;
-  padding: 0.8rem 1rem;
+  padding: 0.76rem 0.85rem;
   border-radius: 14px;
   background: #ffffff;
   border: 1px solid var(--border);
@@ -5072,22 +5574,24 @@ body[data-serie="6ano"] .cmat-faixa-card {
 }
 
 .cmat-faixa-titulo {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
   color: var(--text-main);
-  line-height: 1.22;
-  white-space: nowrap;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .cmat-faixa-sub {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-sec);
   line-height: 1.25;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .cmat-faixa-seta {
@@ -5565,11 +6069,18 @@ body[data-serie="7ano"] .gaveta-plano-btn:hover {
   margin-bottom: 0.8rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
+  .cmat-faixa-inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.72rem;
+    margin: 0.85rem 0 1rem;
+  }
+}
+
+@media (max-width: 600px) {
   .cmat-faixa-inicio {
     grid-template-columns: 1fr;
     gap: 0.65rem;
-    margin: 0.85rem 0 1rem;
   }
 }
 
@@ -6000,8 +6511,7 @@ body[data-serie="6ano"] .btn-lupa-topo:hover {
   }
   .btn-indice,
   .btn-ranking-topo,
-  .btn-lupa-topo,
-  .btn-projetor {
+  .btn-lupa-topo {
     width: 34px !important;
     height: 34px !important;
     padding: 0 !important;
@@ -6010,6 +6520,9 @@ body[data-serie="6ano"] .btn-lupa-topo:hover {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+  }
+  .btn-projetor {
+    display: none !important;
   }
   #btn-perfil-cmat,
   .btn-perfil-topo {

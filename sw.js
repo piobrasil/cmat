@@ -7,7 +7,7 @@
    ========================================================================= */
 'use strict';
 
-var CACHE_NOME = 'cmat-pwa-v38';
+var CACHE_NOME = 'cmat-pwa-v61';
 var PRECACHE = [
   './',
   './index.html',
@@ -16,8 +16,12 @@ var PRECACHE = [
   './avaliacoes-diagnosticas.html',
   './guia-professor.html',
   './rota-recomendada.html',
+  './7ano/conquiste-pontos.html',
+  './8ano/conquiste-pontos.html',
+  './9ano/conquiste-pontos.html',
   './arena.html',
   './mesa-geometrica.html',
+  './lab-grafico.html',
   './manifest.webmanifest',
   './favicon.svg',
   './favicon-6ano.svg',
@@ -33,13 +37,31 @@ var PRECACHE = [
   './assets/css/cmat-mapa.css',
   './assets/css/cmat-arena.css',
   './assets/css/cmat-mesa.css',
+  './assets/css/cmat-lab-grafico.css',
+  './assets/css/cmat-conquiste-pontos.css',
+  './assets/vendor/fonts/PlusJakartaSans-latin.woff2',
+  './assets/vendor/fonts/PlusJakartaSans-latin-ext.woff2',
+  './assets/vendor/katex/katex.min.css',
+  './assets/vendor/katex/katex.min.js',
   './assets/js/cmat-core.js',
+  './assets/js/cmat-lab-parser.js',
+  './assets/js/cmat-lab-cas.js',
+  './assets/js/cmat-lab-geom.js',
+  './assets/js/cmat-lab-viewport.js',
+  './assets/js/cmat-lab-3d.js',
+  './assets/js/cmat-lab-presets.js',
+  './assets/js/cmat-lab-calc.js',
+  './assets/js/cmat-lab-cas-ui.js',
+  './assets/js/cmat-lab-polybuilder.js',
+  './assets/js/cmat-lab-app.js',
   './assets/js/cmat-mesa-geom.js',
   './assets/js/cmat-mesa-instrumentos.js',
   './assets/js/cmat-mesa-app.js',
   './assets/js/cmat-mesa-desafios.js',
   './dados/mesa-desafios.js',
   './assets/js/cmat-perfil.js',
+  './assets/js/cmat-conquiste-pontos.js',
+  './dados/catalogo-desafios.js',
   './assets/js/cmat-desafio-engine.js',
   './assets/js/cmat-mapa-engine.js',
   './assets/js/cmat-arena.js',
@@ -83,7 +105,7 @@ self.addEventListener('activate', function (event) {
 });
 
 function ehImagem(pathname) {
-  return /\.(png|jpe?g|webp|gif|svg|ico)$/i.test(pathname);
+  return /\.(png|jpe?g|webp|gif|svg|ico|woff2)$/i.test(pathname);
 }
 
 self.addEventListener('fetch', function (event) {

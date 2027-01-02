@@ -1,0 +1,2412 @@
+/* =========================================================================
+   CMAT — Lab Gráfico CMAT (Estilos "Tela Limpa" • Alto Contraste)
+   100% offline • Responsivo (projetor, desktop, tablet e lousa digital)
+   ========================================================================= */
+
+body.lg-body {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  background: #fafafa;
+  color: #0f172a;
+}
+
+.lg-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
+  min-height: 0;
+  position: relative;
+}
+
+/* ---------------- Toolbar Unificada ---------------- */
+.lg-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.34rem 0.45rem;
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  z-index: 25;
+  flex-shrink: 0;
+}
+
+.lg-grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.12rem;
+  flex-shrink: 0;
+}
+
+.lg-sep {
+  width: 1px;
+  height: 24px;
+  background: #e2e8f0;
+  margin: 0 0.12rem;
+  flex-shrink: 0;
+}
+
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  height: 30px;
+  padding: 0 0.34rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.lg-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.lg-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.lg-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.lg-btn.ativo {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.lg-btn.pill-on {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.lg-btn.perigo:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.lg-btn-ico {
+  width: 29px;
+  padding: 0;
+}
+
+.lg-btn-preset {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.lg-btn-preset:hover {
+  background: #dbeafe;
+}
+
+/* ---------------- Workspace (Painel + Palco) ---------------- */
+.lg-workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------------- Painel Lateral Esquerdo ---------------- */
+.lg-sidebar {
+  width: 360px;
+  max-width: 92vw;
+  background: #ffffff;
+  border-right: 1px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  z-index: 15;
+  transition: margin-left 0.2s ease, opacity 0.16s ease;
+  box-shadow: 2px 0 12px rgba(15, 23, 42, 0.04);
+}
+
+.lg-workspace.sidebar-closed .lg-sidebar {
+  margin-left: -360px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---------------- Cores por Categoria nos Cards de Exemplos ---------------- */
+.lg-preset-card.cat-2d { background: #eff6ff; border-color: #bfdbfe; }
+.lg-preset-card.cat-2d:hover { background: #dbeafe; border-color: #2563eb; }
+.lg-preset-card.cat-2d .lg-preset-tag { color: #1d4ed8; }
+
+.lg-preset-card.cat-3d { background: #f5f3ff; border-color: #ddd6fe; }
+.lg-preset-card.cat-3d:hover { background: #ede9fe; border-color: #7c3aed; }
+.lg-preset-card.cat-3d .lg-preset-tag { color: #6d28d9; }
+
+.lg-preset-card.cat-ga { background: #ecfdf5; border-color: #a7f3d0; }
+.lg-preset-card.cat-ga:hover { background: #d1fae5; border-color: #059669; }
+.lg-preset-card.cat-ga .lg-preset-tag { color: #047857; }
+
+.lg-preset-card.cat-alg { background: #fffbeb; border-color: #fde68a; }
+.lg-preset-card.cat-alg:hover { background: #fef3c7; border-color: #d97706; }
+.lg-preset-card.cat-alg .lg-preset-tag { color: #b45309; }
+
+.lg-extra-chip.cat-2d:not(.ativo) { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lg-extra-chip.cat-3d:not(.ativo) { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
+.lg-extra-chip.cat-ga:not(.ativo) { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.lg-extra-chip.cat-alg:not(.ativo) { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+
+/* ---------------- Faixa Álgebra + Caracteres Especiais ---------------- */
+.lg-special-chars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.lg-schar-btn {
+  min-width: 28px;
+  height: 27px;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 5px;
+  font-family: Georgia, serif;
+}
+
+.lg-schar-btn:hover {
+  background: #fef3c7;
+  border-color: #d97706;
+}
+
+/* ---------------- Tela Integrada Principal: Álgebra (CAS) ---------------- */
+.lg-alg-view {
+  position: absolute;
+  inset: 0;
+  background: #fafafa;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  z-index: 14;
+  padding: 1.6rem 2rem 3.5rem;
+}
+
+.lg-alg-view[hidden] {
+  display: none;
+}
+
+.lg-alg-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lg-alg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lg-alg-top h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1.32rem;
+  color: #0f172a;
+}
+
+.lg-alg-composer {
+  background: #ffffff;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.lg-alg-inp {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 0.58rem 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.lg-alg-textarea {
+  resize: vertical;
+  overflow-y: auto;
+  transition: min-height 0.14s ease;
+}
+
+.lg-alg-inp:focus {
+  outline: none;
+  border-color: #d97706;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+}
+
+.lg-alg-ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.lg-alg-notebook {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lg-cas-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #d97706;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.lg-cas-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lg-cas-card-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+}
+
+.lg-cas-card-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+.lg-cas-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.35rem 0;
+  font-size: 1.04rem;
+  overflow-x: auto;
+}
+
+.lg-cas-step-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.38rem 0.58rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+}
+
+.lg-cas-step-row.is-final {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.lg-cas-step-lbl {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #64748b;
+}
+
+.lg-cas-step-row.is-final .lg-cas-step-lbl {
+  color: #b45309;
+}
+
+.lg-cas-step-math {
+  overflow-x: auto;
+  padding-bottom: 1px;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.lg-cas-step-math .katex,
+.lg-cas-step-math .katex * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+.lg-cas-step-math .katex-mathml,
+.lg-cas-step-math .katex-mathml * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.lg-cas-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.42rem;
+}
+
+.lg-cas-method-row {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+
+.lg-geom-edit-btn {
+  height: 22px;
+  padding: 0 0.42rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lg-geom-edit-btn:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+}
+
+/* ---------------- Montador de Sólidos 3D ---------------- */
+.lg-3d-builder {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 11px;
+  padding: 0.55rem 0.62rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.lg-3d-builder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #5b21b6;
+}
+
+.lg-3d-builder-head select {
+  border: 1px solid #c4b5fd;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 0.18rem 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lg-3d-builder-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+/* ---------------- Seção Plana Horizontal z = k (3D) ---------------- */
+.lg-3d-slice-box {
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 10px;
+  padding: 0.48rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.lg-3d-slice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #0e7490;
+}
+
+.lg-3d-slice-ctrl[hidden] {
+  display: none !important;
+}
+
+.lg-3d-slice-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lg-3d-slice-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #155e75;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-3d-slice-row span {
+  min-width: 58px;
+}
+
+.lg-3d-slice-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-size: 0.74rem;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cffafe;
+  border-radius: 7px;
+  padding: 0.32rem 0.46rem;
+  overflow-x: auto;
+}
+
+.lg-3d-slice-info .katex {
+  font-size: 0.82rem;
+}
+
+.lg-stats-summary {
+  margin-top: 0.22rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 0.28rem 0.46rem;
+  font-size: 0.71rem;
+  color: #334155;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Construtor de Polígonos & Triângulos (2D) ---------------- */
+.lg-poly-builder {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 11px;
+  padding: 0.6rem 0.66rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.lg-poly-builder[hidden] {
+  display: none !important;
+}
+
+.lg-poly-builder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: #1e40af;
+}
+
+.lg-poly-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.lg-poly-n-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lg-poly-n-wrap input {
+  width: 54px;
+  height: 26px;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  background: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.lg-poly-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+}
+
+.lg-poly-chips,
+.lg-poly-kind-row,
+.lg-poly-subchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.lg-poly-chips .lg-extra-chip,
+.lg-poly-kind-row .lg-extra-chip,
+.lg-poly-subchips .lg-extra-chip {
+  font-size: 0.72rem;
+  padding: 0.18rem 0.46rem;
+}
+
+.lg-poly-kind-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.lg-poly-kind-row .lg-extra-chip {
+  text-align: center;
+}
+
+.lg-poly-kind-row[hidden] {
+  display: none !important;
+}
+
+.lg-poly-info {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.38rem 0.5rem;
+  font-size: 0.73rem;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.lg-poly-info .katex {
+  font-size: 0.82rem;
+}
+
+.lg-poly-err {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 0.36rem 0.5rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lg-poly-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.1rem 0;
+}
+
+.lg-poly-opts .lg-gp-chk {
+  font-size: 0.73rem;
+}
+
+.lg-poly-sides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+}
+
+.lg-poly-side-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.lg-poly-side-cell input {
+  width: 100%;
+  height: 25px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 0 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.lg-poly-builder select {
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lg-add-btn:disabled,
+.lg-poly-builder .lg-add-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+}
+
+/* ---------------- Painel Flutuante de Álgebra (CAS) ---------------- */
+.lg-cas-panel {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  width: min(500px, calc(100% - 28px));
+  background: #ffffff;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.lg-cas-panel[hidden] {
+  display: none;
+}
+
+.lg-cas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: #92400e;
+}
+
+/* ---------------- Pílula de Ferramenta Ativa ---------------- */
+.lg-active-tool-pill {
+  position: absolute;
+  left: 52px;
+  top: 10px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.34rem 0.55rem 0.34rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+}
+
+.lg-active-tool-pill[hidden] {
+  display: none;
+}
+
+.lg-active-tool-pill button {
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lg-active-tool-pill button:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------------- Calculadora Científica ---------------- */
+.lg-scicalc-pane.ativo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lg-scicalc-display {
+  background: #0f172a;
+  border-radius: 11px;
+  padding: 0.72rem 0.85rem 0.68rem;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lg-sc-inp {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.08rem;
+  text-align: right;
+}
+
+.lg-sc-res {
+  min-height: 36px;
+  color: #facc15;
+  font-size: 1.48rem;
+  font-weight: 800;
+  text-align: right;
+  overflow-x: auto;
+}
+
+.lg-sc-res .katex {
+  color: #facc15;
+  font-weight: 800;
+}
+
+.lg-scicalc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.lg-sc-ans-lbl {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-sc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.lg-sc-key {
+  height: 31px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.lg-sc-key:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+.lg-sc-key.fn { background: #f1f5f9; color: #334155; font-size: 0.74rem; }
+.lg-sc-key.op { background: #e2e8f0; color: #0f172a; }
+.lg-sc-key.ac { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+.lg-sc-key.eq { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+.lg-sc-key.eq:hover { background: #1e40af; color: #ffffff; }
+
+.lg-3d-euler {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* ---------------- Sub-barras Contextuais (2D / 3D / Analítica) ---------------- */
+.lg-cat-btn.ativo {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.lg-substrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.16rem;
+  row-gap: 0.22rem;
+  padding: 0.28rem 0.55rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #cbd5e1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  z-index: 22;
+  flex-shrink: 0;
+}
+
+.lg-substrip[hidden] {
+  display: none;
+}
+
+.lg-substrip .lg-btn {
+  height: 28px;
+  font-size: 0.72rem;
+  padding: 0 0.45rem;
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.lg-substrip .lg-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.lg-substrip .lg-btn.ativo {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.lg-btn-back2d {
+  margin-left: auto;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe !important;
+  background: #eff6ff !important;
+}
+
+/* Engrenagem grande e bem visível */
+.lg-gear-btn {
+  width: 34px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  color: #1e293b;
+}
+
+.lg-gear-btn:hover {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.lg-canvas-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lg-canvas-3d[hidden] {
+  display: none;
+}
+
+/* ---------------- Calculadora & CAS Didático ---------------- */
+.lg-calc-pane.ativo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-calc-top {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.lg-calc-inp {
+  flex: 1;
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.lg-calc-cas-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lg-calc-out {
+  min-height: 44px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.98rem;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.lg-calc-hist {
+  max-height: 76px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lg-calc-hist-item {
+  font-size: 0.74rem;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.2rem 0.45rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lg-calc-hist-item:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+/* Cartões 3D na barra lateral */
+.lg-3d-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 0.48rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+.lg-3d-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.lg-3d-metrics {
+  font-size: 0.84rem;
+  color: #1e293b;
+  overflow-x: auto;
+}
+
+.lg-3d-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.32rem 0.5rem;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.lg-3d-ctrl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.lg-3d-ctrl-item input[type="number"] {
+  width: 54px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.lg-preset-cats {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.lg-drag-handle {
+  cursor: grab;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  user-select: none;
+  line-height: 1;
+}
+
+.lg-item.dragging {
+  opacity: 0.5;
+  border-color: #2563eb;
+}
+
+.lg-add-btn.kbd-main {
+  flex: 0.9;
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.lg-btn-sub {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.lg-btn-sub:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ---------------- Dropdown Transformações ---------------- */
+.lg-dd-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.lg-dropdown {
+  position: fixed;
+  top: 108px;
+  left: 50%;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lg-dropdown[hidden] {
+  display: none;
+}
+
+.lg-dropdown button {
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 0.42rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.lg-dropdown button:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* ---------------- Popover Estilo da Curva / Objeto ---------------- */
+.lg-style-pop {
+  position: absolute;
+  left: 36px;
+  top: 4px;
+  width: 214px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  z-index: 45;
+}
+
+.lg-swatches-row {
+  display: grid;
+  grid-template-columns: repeat(4, 24px);
+  gap: 6px;
+  justify-content: center;
+}
+
+.lg-style-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.lg-lstyle-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.lg-lstyle-btn {
+  height: 28px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.lg-lstyle-btn.ativo {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.lg-style-pop input[type="range"] {
+  width: 100%;
+  accent-color: #2563eb;
+  height: 5px;
+}
+
+.lg-rename-inp {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ---------------- Popover Configurações do Plano ---------------- */
+.lg-grid-popover {
+  position: absolute;
+  right: 12px;
+  top: 48px;
+  width: 228px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 0.7rem 0.8rem;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  z-index: 28;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.lg-grid-popover[hidden] {
+  display: none;
+}
+
+.lg-gp-title {
+  font-size: 0.78rem;
+  color: #0f172a;
+  margin-bottom: 0.1rem;
+}
+
+.lg-gp-chk {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.lg-gp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.lg-gp-row input {
+  width: 132px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.76rem;
+}
+
+/* ---------------- Painéis inline: Cálculo / Param / Tabela Editável ---------------- */
+.lg-extra-box {
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  padding: 0.36rem 0.52rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: #334155;
+}
+
+.lg-extra-row {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+
+.lg-extra-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 6px;
+  padding: 0.14rem 0.42rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lg-extra-chip.ativo {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.lg-edit-table-inp {
+  width: 68px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 0.14rem 0.28rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  text-align: center;
+  background: #ffffff;
+}
+
+.lg-reg-summary {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.82rem;
+  color: #1e3a8a;
+}
+
+.lg-geom-item {
+  position: relative;
+}
+
+.lg-geom-dot-btn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.lg-geom-dot-btn.dep {
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.lg-sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+
+.lg-add-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.lg-add-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.lg-add-btn.primary {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.lg-add-btn.primary:hover {
+  background: #1e40af;
+}
+
+.lg-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.lg-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 0.35rem 0.25rem 0.1rem;
+  margin-top: 0.2rem;
+}
+
+.lg-empty-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+  padding: 0.55rem 0.65rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+/* ---------------- Cartões de Expressão / Nota / Slider ---------------- */
+.lg-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: visible;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+
+.lg-item.focused,
+.lg-item.selected {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.lg-item.has-error {
+  border-color: #fca5a5;
+  background: #fffafa;
+}
+
+.lg-item-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 46px;
+}
+
+.lg-color-rail {
+  width: 34px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-right: 1px solid #f1f5f9;
+  background: #f8fafc;
+  border-radius: 9px 0 0 9px;
+  position: relative;
+}
+
+.lg-idx-num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s;
+}
+
+.lg-color-dot:hover {
+  transform: scale(1.14);
+}
+
+.lg-color-dot.hidden-curve {
+  opacity: 0.35;
+}
+
+.lg-color-pop {
+  position: absolute;
+  left: 36px;
+  top: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, 22px);
+  gap: 5px;
+  padding: 7px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  z-index: 40;
+}
+
+.lg-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+}
+
+.lg-swatch:hover {
+  transform: scale(1.12);
+}
+
+.lg-item-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0.38rem 0.48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.lg-expr-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0.1rem 0;
+}
+
+.lg-expr-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.lg-katex-preview {
+  min-height: 22px;
+  font-size: 0.96rem;
+  color: #1e293b;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.05rem 0;
+}
+
+.lg-katex-display-only {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  font-size: 1.04rem;
+  color: #0f172a;
+  cursor: text;
+  padding: 0.18rem 0.22rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  transition: background 0.12s;
+}
+
+.lg-katex-display-only:hover {
+  background: #f8fafc;
+}
+
+.lg-katex-placeholder {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.lg-edit-hint-dot {
+  font-size: 0.66rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.lg-error-msg {
+  font-size: 0.72rem;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.lg-item-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0.25rem;
+  flex-shrink: 0;
+}
+
+.lg-mini-btn {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lg-mini-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.lg-mini-btn.del:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.lg-mini-btn.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Nota didática LaTeX */
+.lg-note-card {
+  border-left: 3px solid #6366f1;
+  background: #f8fafc;
+}
+
+.lg-note-edit {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.35rem 0.45rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  resize: vertical;
+  min-height: 52px;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.lg-note-render {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: #1e293b;
+  cursor: text;
+  padding: 0.1rem 0.05rem;
+}
+
+/* ---------------- Sliders Automáticos ---------------- */
+.lg-slider-box {
+  padding: 0.42rem 0.55rem 0.5rem;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  border-radius: 0 0 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lg-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.lg-slider-val {
+  font-size: 0.88rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.lg-slider-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lg-play-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lg-play-btn.playing {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.lg-range {
+  flex: 1;
+  accent-color: #2563eb;
+  cursor: pointer;
+  height: 6px;
+}
+
+.lg-slider-bounds {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-bound-inp {
+  width: 58px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 0.1rem 0.25rem;
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: center;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ---------------- Tabela de Valores Inline ---------------- */
+.lg-table-box {
+  border-top: 1px solid #e2e8f0;
+  padding: 0.4rem 0.5rem;
+  background: #f8fafc;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.lg-val-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-val-table th,
+.lg-val-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.22rem 0.35rem;
+  text-align: center;
+}
+
+.lg-val-table th {
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+}
+
+/* ---------------- Lista Viva de Geometria ---------------- */
+.lg-geom-item {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.48rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  font-size: 0.86rem;
+}
+
+.lg-geom-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lg-geom-dot.dep {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.lg-geom-body {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.lg-coord-editors {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.lg-coord-inp {
+  width: 52px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 0.1rem 0.28rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  text-align: center;
+  color: #0f172a;
+}
+
+/* ---------------- Teclado Matemático estilo Desmos ---------------- */
+.lg-kbd-fab {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 34px;
+  padding: 0 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.lg-kbd-fab:hover,
+.lg-kbd-fab.ativo {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.lg-desmos-kbd {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: min(690px, calc(100% - 24px));
+  background: #eef2f6;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  padding: 0.42rem 0.5rem 0.5rem;
+  z-index: 22;
+}
+
+.lg-dk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.38rem;
+}
+
+.lg-dk-tabs {
+  display: flex;
+  gap: 4px;
+  background: #e2e8f0;
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.lg-dk-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lg-dk-tab.ativo {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.lg-dk-hint {
+  font-size: 0.7rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lg-dk-hint kbd {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  color: #334155;
+}
+
+.lg-dk-pane {
+  display: none;
+}
+
+.lg-dk-pane.ativo {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.lg-dk-group {
+  display: grid;
+  gap: 5px;
+}
+
+.lg-dk-left {
+  flex: 1.35;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.lg-dk-num {
+  flex: 1.15;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lg-dk-ops {
+  flex: 0.9;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.lg-dk-funcs-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.lg-dk-key {
+  height: 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  transition: background 0.1s, transform 0.05s;
+}
+
+.lg-dk-key:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.lg-dk-key:active {
+  transform: translateY(1px);
+}
+
+.lg-dk-key.num {
+  background: #fcfdff;
+  font-size: 0.96rem;
+}
+
+.lg-dk-key.sym {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+}
+
+.lg-dk-key.op {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.lg-dk-key.op:hover {
+  background: #cbd5e1;
+}
+
+.lg-dk-key.enter {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.lg-dk-key.enter:hover {
+  background: #1e40af;
+  color: #ffffff;
+}
+
+.lg-dk-key.wide {
+  grid-column: span 2;
+}
+
+/* ---------------- Abas do Modal de Presets ---------------- */
+.lg-presets-card-modal {
+  width: 780px;
+}
+
+.lg-preset-tabs {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.lg-preset-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.lg-preset-tab:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.lg-preset-tab.ativo {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.lg-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.lg-preset-tab.ativo .lg-tab-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* ---------------- Palco Principal (Canvas + SVG) ---------------- */
+.lg-stage {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: #fafafa;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#lg-canvas,
+#lg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#lg-svg {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.lg-tooltip-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 8;
+}
+
+.lg-notable-tooltip {
+  position: absolute;
+  background: rgba(15, 23, 42, 0.94);
+  color: #ffffff;
+  padding: 0.34rem 0.56rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  white-space: nowrap;
+}
+
+.lg-nt-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #93c5fd;
+}
+
+.lg-nt-math .katex {
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+/* Botão retrátil flutuante do painel */
+.lg-sidebar-toggle {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 18;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.95);
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+}
+
+.lg-sidebar-toggle:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Controles flutuantes de zoom no canto inferior direito */
+.lg-zoom-dock {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.lg-zoom-dock .lg-btn {
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  font-size: 1.05rem;
+}
+
+.lg-axis-pills {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 3px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.lg-axis-pills .lg-btn {
+  height: 27px;
+  font-size: 0.72rem;
+  padding: 0 0.48rem;
+}
+
+/* Toast */
+.lg-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 10px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 30;
+}
+
+.lg-toast.visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------------- Rodapé de Status ---------------- */
+.lg-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.28rem 0.75rem;
+  background: #ffffff;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.74rem;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.lg-status-hint {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.lg-status-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Modais (Presets / Limpar) ---------------- */
+.lg-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.lg-modal-bg.open {
+  display: flex;
+}
+
+.lg-modal-card {
+  width: 680px;
+  max-width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24);
+}
+
+.lg-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.lg-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.65rem;
+}
+
+.lg-preset-card {
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  background: #fafafa;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 0.14s, background 0.14s, transform 0.12s;
+}
+
+.lg-preset-card:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+
+.lg-preset-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1d4ed8;
+}
+
+.lg-preset-card strong {
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+
+.lg-preset-card span {
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+/* ---------------- Modo Projetor ---------------- */
+body.modo-projetor .lg-sidebar {
+  width: 400px;
+}
+
+body.modo-projetor .lg-workspace.sidebar-closed .lg-sidebar {
+  margin-left: -400px;
+}
+
+body.modo-projetor .lg-expr-input {
+  font-size: 1.05rem;
+}
+
+body.modo-projetor .lg-katex-preview,
+body.modo-projetor .lg-katex-display-only {
+  font-size: 1.14rem;
+}
+
+body.modo-projetor .lg-geom-item {
+  font-size: 0.98rem;
+}
+
+body.modo-projetor .lg-btn {
+  font-size: 0.84rem;
+  height: 36px;
+}
+
+/* ---------------- Responsivo ---------------- */
+@media (max-width: 780px) {
+  .lg-sidebar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 310px;
+    max-width: 86vw;
+    z-index: 25;
+  }
+
+  .lg-workspace.sidebar-closed .lg-sidebar {
+    margin-left: -320px;
+  }
+
+  .lg-alg-view {
+    padding: 3.3rem 0.9rem 3rem;
+  }
+
+  .lg-alg-top h2 {
+    font-size: 1.08rem;
+  }
+
+  .lg-alg-ops .lg-add-btn {
+    flex: 1 1 auto;
+    height: 34px;
+    font-size: 0.78rem;
+    padding: 0 0.55rem;
+  }
+
+  .lg-cas-card {
+    padding: 0.72rem 0.78rem;
+  }
+
+  .lg-cas-steps {
+    font-size: 0.9rem;
+  }
+
+  .lg-cas-step-math {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lg-cas-step-math .katex {
+    font-size: 0.92em;
+  }
+
+  .lg-special-chars {
+    flex-wrap: wrap;
+    row-gap: 0.18rem;
+  }
+
+  .lg-desmos-kbd {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    width: auto;
+    z-index: 32;
+  }
+
+  .lg-btn-lbl {
+    display: none;
+  }
+
+  .lg-status-sign {
+    display: none;
+  }
+}

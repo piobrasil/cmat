@@ -697,6 +697,27 @@
     return String(digitada || '').trim().length > 0;
   }
 
+  function icoSvg(nome, sz, cor) {
+    var s = sz || 16;
+    var st = 'display:inline-block;vertical-align:-0.18em;flex-shrink:0;';
+    var p = {
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+      compass: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
+      trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>',
+      check: '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>',
+      bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path>',
+      target: '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>',
+      phone: '<rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
+      hand: '<path d="M18 11V6a2 2 0 0 0-4 0v4"></path><path d="M14 10V4a2 2 0 0 0-4 0v2"></path><path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>',
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>',
+      clock: '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>',
+      crown: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path>'
+    };
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + (cor || 'currentColor') + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="' + st + '" aria-hidden="true">' + (p[nome] || '') + '</svg>';
+  }
+
   function abrirModalSenha(moduloId, modo) {
     var dados = (window.CMAT_ARENA_BANCO || {})[moduloId];
     if (!dados) { alert('Banco de questões não encontrado para este módulo.'); return; }
@@ -718,7 +739,7 @@
 
     host.stage.innerHTML =
       '<form class="arena-panel-card dark" id="ar-form-senha">' +
-        '<span style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#60A5FA;">🔒 Acesso Restrito ao Professor</span>' +
+        '<span style="font-size:0.75rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#60A5FA;display:inline-flex;align-items:center;gap:0.35rem;">' + icoSvg('lock', 13, '#60A5FA') + '<span>Acesso Restrito ao Professor</span></span>' +
         '<h2 style="margin:0;font-size:1.35rem;color:#F8FAFC;">' +
           (host.modo === 'abertura' ? 'Revisão da Aula Passada' : 'Revisão da Aula (pós Ex.’s de Aplicação)') +
         '</h2>' +
@@ -784,21 +805,21 @@
       '<div class="arena-panel-card">' +
         '<div>' +
           '<span class="arena-pill-origem">' + esc(host.dadosMod.referencia || '') + '</span>' +
-          '<h2 style="margin:0.55rem 0 0.25rem;font-size:1.4rem;">' +
-            (ehDiag ? '🧭 Avaliação Diagnóstica' : (host.modo === 'abertura' ? '⚡ Revisão da Aula Passada' : '🏆 Revisão da Aula')) +
+          '<h2 style="margin:0.55rem 0 0.25rem;font-size:1.4rem;display:flex;align-items:center;gap:0.45rem;">' +
+            (ehDiag ? icoSvg('compass', 22, '#2563EB') + '<span>Avaliação Diagnóstica</span>' : (host.modo === 'abertura' ? icoSvg('zap', 22, '#D97706') + '<span>Revisão da Aula Passada</span>' : icoSvg('trophy', 22, '#2563EB') + '<span>Revisão da Aula</span>')) +
           '</h2>' +
           '<p style="margin:0;color:#475569;font-size:0.9rem;">' + subInfo + '</p>' +
         '</div>' +
 
         '<div class="arena-mode-grid">' +
           '<button type="button" class="arena-mode-card" id="ar-pick-cel">' +
-            '<strong style="color:#1D4ED8;">📱 Ao vivo no celular</strong>' +
+            '<strong style="color:#1D4ED8;display:inline-flex;align-items:center;gap:0.38rem;">' + icoSvg('phone', 16, '#1D4ED8') + '<span>Ao vivo no celular</span></strong>' +
             '<span>Sala com PIN + QR Code offline. Cada aluno entra com seu Passaporte (<code>CMAT-XXXX-XXXX</code>), sem opção de troca. ' +
               (ehDiag ? 'Oculta acerto/erro até o fim e salva matriz completa aluno × questão.' : (host.modo === 'abertura' ? 'Mostra % acertos/erros e quem gabaritar.' : 'Inclui pódio fiel ao Kahoot! e salva histórico separado das ★.')) +
             '</span>' +
           '</button>' +
           '<button type="button" class="arena-mode-card" id="ar-pick-mao">' +
-            '<strong style="color:#15803D;">✋ Mão levantada (projetor)</strong>' +
+            '<strong style="color:#15803D;display:inline-flex;align-items:center;gap:0.38rem;">' + icoSvg('hand', 16, '#15803D') + '<span>Mão levantada (projetor)</span></strong>' +
             '<span>Sem celular e sem pontos individuais! Contagem rápida de mãos (estilo Bancada CFIS), discussão em dupla e Meta da Turma.</span>' +
           '</button>' +
         '</div>' +
@@ -1112,7 +1133,7 @@
             '</button>' +
           '</div>' +
           '<div class="arena-panel-card" style="text-align:center;max-width:720px;margin:0 auto;">' +
-            '<div style="font-size:2.4rem;">✅</div>' +
+            '<div style="display:flex;justify-content:center;">' + icoSvg('check', 40, '#16A34A') + '</div>' +
             '<h2 style="margin:0;">Respostas registradas!</h2>' +
             '<p style="margin:0;color:#475569;"><strong>' + tot + ' de ' + host.totalJog + '</strong> alunos responderam. O gabarito permanece oculto durante a Avaliação Diagnóstica para não influenciar as próximas rodadas.</p>' +
           '</div>' +
@@ -1152,7 +1173,7 @@
               '</div>';
             }).join('') +
           '</div>' +
-          (q.res ? '<div class="arena-feedback-box">💡 <strong>Por quê?</strong> ' + q.res + '</div>' : '') +
+          (q.res ? '<div class="arena-feedback-box">' + icoSvg('bulb', 16, '#2563EB') + ' <strong>Por quê?</strong> ' + q.res + '</div>' : '') +
         '</div>';
     }
 
@@ -1236,7 +1257,7 @@
     host.stage.innerHTML =
       '<div class="arena-panel-card" style="max-width:860px;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.7rem;">' +
-          '<h2 style="margin:0;">⚡ Resumo da Revisão Inicial</h2>' +
+          '<h2 style="margin:0;display:flex;align-items:center;gap:0.42rem;">' + icoSvg('zap', 22, '#D97706') + '<span>Resumo da Revisão Inicial</span></h2>' +
           '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;">' +
             '<button type="button" class="cmat-arena-btn-sec" id="ar-ab-erradas">Rever mais erradas</button>' +
             '<button type="button" class="cmat-arena-btn-sec" id="ar-ab-csv">Exportar CSV</button>' +
@@ -1245,7 +1266,7 @@
         '</div>' +
         '<div class="arena-gab-card">' +
           (gab.length
-            ? '<div style="font-size:1.05rem;font-weight:900;margin-bottom:0.45rem;">🌟 ' + gab.length + (gab.length === 1 ? ' aluno gabaritou!' : ' alunos gabaritaram!') + '</div>' +
+            ? '<div style="font-size:1.05rem;font-weight:900;margin-bottom:0.45rem;display:flex;align-items:center;gap:0.4rem;">' + icoSvg('star', 18, '#D97706') + '<span>' + gab.length + (gab.length === 1 ? ' aluno gabaritou!' : ' alunos gabaritaram!') + '</span></div>' +
               gab.map(function (j) {
                 var t = mapaNomes[j.nome] > 1 ? ' ' + j.tag : '';
                 return '<span class="arena-gab-chip">' + esc(j.nome + t) + '</span>';
@@ -1300,7 +1321,7 @@
 
     host.stage.innerHTML =
       '<div class="arena-panel-card" style="max-width:860px;text-align:center;">' +
-        '<div style="font-size:2.4rem;">🧭</div>' +
+        '<div style="display:flex;justify-content:center;">' + icoSvg('compass', 40, '#2563EB') + '</div>' +
         '<h2 style="margin:0;">Bloco Diagnóstico Concluído!</h2>' +
         '<p style="margin:0;color:#475569;"><strong>' + totAlunos + '</strong> alunos registrados • Média da turma neste bloco: <strong>' + mediaTurma + '%</strong> (sem exibir notas individuais nem pódio no projetor).</p>' +
         '<div style="font-size:0.84rem;color:#334155;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:0.75rem 0.9rem;text-align:left;">' +
@@ -1338,7 +1359,7 @@
       if (!j) return '<div class="arena-podium-col p' + pos + '"></div>';
       var tag = mapaNomes[j.nome] > 1 ? ' <span class="arena-tag-mini">' + esc(j.tag) + '</span>' : '';
       return '<div class="arena-podium-col p' + pos + '" id="ar-pod-' + pos + '" style="--av-cor:' + esc(j.cor || '#22d3ee') + ';">' +
-        (pos === 1 ? '<div class="arena-podium-crown">👑</div>' : '') +
+        (pos === 1 ? '<div class="arena-podium-crown">' + icoSvg('crown', 28, '#F59E0B') + '</div>' : '') +
         '<div class="arena-podium-avatar-wrap">' +
           '<div class="arena-podium-halo"></div>' +
           '<img class="arena-podium-sprite" src="' + esc(spriteUrl(j.skin)) + '" alt="' + esc(j.nome) + '" />' +
@@ -1355,7 +1376,7 @@
     host.stage.innerHTML =
       '<div class="arena-podium-wrap">' +
         '<div class="arena-podium-head">' +
-          '<div class="arena-podium-title">🏆 Pódio Final</div>' +
+          '<div class="arena-podium-title" style="display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;">' + icoSvg('trophy', 26, '#F59E0B') + '<span>Pódio Final</span></div>' +
           '<div class="arena-podium-sub">' + esc(host.dadosMod.titulo || '') + ' • Pontos da Arena salvos separadamente no Passaporte</div>' +
         '</div>' +
         '<div class="arena-podium-stage">' +
@@ -1444,7 +1465,7 @@
               '<span style="color:#B91C1C;font-weight:900;">' + s.pctAcertos + '% acertaram</span>' +
             '</div>' +
             '<div style="font-weight:700;margin-bottom:0.35rem;">' + s.q + '</div>' +
-            (s.res ? '<div style="font-size:0.88rem;color:#14532D;background:#ECFDF5;padding:0.45rem 0.65rem;border-radius:8px;">💡 ' + s.res + '</div>' : '') +
+            (s.res ? '<div style="font-size:0.88rem;color:#14532D;background:#ECFDF5;padding:0.45rem 0.65rem;border-radius:8px;display:flex;align-items:flex-start;gap:0.4rem;">' + icoSvg('bulb', 15, '#15803D') + '<span>' + s.res + '</span></div>' : '') +
           '</div>';
         }).join('') +
       '</div>';
@@ -1508,7 +1529,7 @@
     var metaLbl = host.stage.querySelector('#ar-meta-lbl');
     var metaFill = host.stage.querySelector('#ar-meta-fill');
     var metaSt = host.stage.querySelector('#ar-meta-status');
-    if (metaLbl) metaLbl.textContent = '🎯 Meta da Turma (coletiva): ' + media.pct + '% de acerto acumulado';
+    if (metaLbl) metaLbl.innerHTML = icoSvg('target', 14, '#1D4ED8') + ' Meta da Turma (coletiva): ' + media.pct + '% de acerto acumulado';
     if (metaFill) {
       metaFill.style.width = Math.min(100, media.pct) + '%';
       metaFill.style.background = media.pct >= metaPct ? '#16A34A' : '#3B76F6';
@@ -1551,7 +1572,7 @@
       '<div class="arena-q-shell">' +
         '<div class="arena-q-hud">' +
           '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
-            '<span class="arena-pill-count">✋ Mão Levantada • Questão ' + (host.qIdx + 1) + ' de ' + host.questoes.length + '</span>' +
+            '<span class="arena-pill-count" style="display:inline-flex;align-items:center;gap:0.35rem;">' + icoSvg('hand', 14, 'currentColor') + '<span>Mão Levantada • Questão ' + (host.qIdx + 1) + ' de ' + host.questoes.length + '</span></span>' +
             (q.origemLabel ? '<span class="arena-pill-origem">' + esc(q.origemLabel) + '</span>' : '') +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
@@ -1563,7 +1584,7 @@
 
         '<div class="arena-meta-bar">' +
           '<div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;">' +
-            '<span id="ar-meta-lbl">🎯 Meta da Turma (coletiva): ' + media.pct + '% de acerto acumulado</span>' +
+            '<span id="ar-meta-lbl" style="display:inline-flex;align-items:center;gap:0.35rem;">' + icoSvg('target', 14, '#1D4ED8') + ' Meta da Turma (coletiva): ' + media.pct + '% de acerto acumulado</span>' +
             '<span id="ar-meta-status" style="color:' + (media.pct >= metaPct && media.tot > 0 ? '#15803D' : '#1D4ED8') + ';">Meta: ' + metaPct + '%</span>' +
           '</div>' +
           '<div class="arena-stat-track" style="height:11px;">' +
@@ -1573,8 +1594,8 @@
 
         (st.dividida && !rev
           ? '<div class="arena-peer-banner">' +
-              '<span>💬 A turma dividiu! Ótimo momento para discutir em dupla e votar de novo.</span>' +
-              '<button type="button" class="cmat-arena-btn-sec" id="ar-peer-btn">⏱ Discussão 30 s</button>' +
+              '<span style="display:inline-flex;align-items:center;gap:0.4rem;">' + icoSvg('chat', 15, '#1D4ED8') + '<span>A turma dividiu! Ótimo momento para discutir em dupla e votar de novo.</span></span>' +
+              '<button type="button" class="cmat-arena-btn-sec" id="ar-peer-btn" style="display:inline-flex;align-items:center;gap:0.35rem;">' + icoSvg('clock', 14, 'currentColor') + '<span>Discussão 30 s</span></button>' +
             '</div>'
           : '') +
 
@@ -1606,7 +1627,7 @@
           }).join('') +
         '</div>' +
 
-        (rev && q.res ? '<div class="arena-feedback-box">💡 <strong>Por quê?</strong> ' + q.res + '</div>' : '') +
+        (rev && q.res ? '<div class="arena-feedback-box">' + icoSvg('bulb', 16, '#2563EB') + ' <strong>Por quê?</strong> ' + q.res + '</div>' : '') +
         '<div style="font-size:0.78rem;color:#64748B;text-align:center;">Total de mãos nesta questão: <strong id="ar-mao-tot-lbl">' + st.tot + '</strong> • Digite o número e pressione <strong>Enter</strong>, <strong>Tab</strong> ou <strong>Espaço</strong> para avançar (na última, revela o gabarito).</div>' +
       '</div>';
 
@@ -1749,7 +1770,7 @@
         '</div>' +
         '<div class="arena-gab-card" style="background:' + (media.pct >= 80 ? '#ECFDF5' : '#EFF6FF') + ';border-color:' + (media.pct >= 80 ? '#86EFAC' : '#93C5FD') + ';color:#0F172A;">' +
           '<div style="font-size:1.3rem;font-weight:900;">Acerto médio da turma: ' + media.pct + '%</div>' +
-          '<div style="font-size:0.9rem;margin-top:0.2rem;">' + (media.pct >= 80 ? '🎯 Meta da Turma (80%) batida! Parabéns!' : 'Ótimo diagnóstico coletivo para ajustarmos o foco em sala.') + '</div>' +
+          '<div style="font-size:0.9rem;margin-top:0.2rem;display:inline-flex;align-items:center;gap:0.35rem;">' + (media.pct >= 80 ? icoSvg('target', 15, '#15803D') + '<span>Meta da Turma (80%) batida! Parabéns!</span>' : 'Ótimo diagnóstico coletivo para ajustarmos o foco em sala.') + '</div>' +
         '</div>' +
         '<div class="arena-summary-list">' +
           lista.map(function (s, i) {
@@ -1785,8 +1806,8 @@
       var compacto = slot.getAttribute('data-arena-compact') === '1';
       if (compacto) {
         slot.innerHTML =
-          '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '" style="padding:0.72rem 1.35rem;font-size:0.98rem;">' +
-            (ehAb ? '🔒 ⚡ Iniciar Revisão' : '🔒 🏆 Iniciar Revisão da Aula') +
+          '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '" style="padding:0.72rem 1.35rem;font-size:0.98rem;display:inline-flex;align-items:center;gap:0.4rem;">' +
+            (ehAb ? icoSvg('lock', 15, '#fff') + '<span>Iniciar Revisão</span>' : icoSvg('lock', 15, '#fff') + '<span>Iniciar Revisão da Aula</span>') +
           '</button>';
       } else {
         slot.innerHTML =
@@ -1798,8 +1819,8 @@
                 (ehAb ? '5 questões rápidas (ou 8 no modo expandido) • Celular ou Mão levantada • Sem perder tempo de aula.' : '8 questões baseadas nos Exercícios de Aplicação (ou 12 no modo expandido) • Celular ou Mão levantada.') +
               '</span>' +
             '</div>' +
-            '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '">' +
-              (ehAb ? '🔒 ⚡ Iniciar Revisão' : '🔒 🏆 Iniciar Revisão da Aula') +
+            '<button type="button" class="cmat-arena-btn-blue" data-arena-abrir="' + esc(modId) + '" data-arena-modo="' + esc(modo) + '" style="display:inline-flex;align-items:center;gap:0.4rem;">' +
+              (ehAb ? icoSvg('lock', 14, '#fff') + '<span>Iniciar Revisão</span>' : icoSvg('lock', 14, '#fff') + '<span>Iniciar Revisão da Aula</span>') +
             '</button>' +
           '</div>';
       }

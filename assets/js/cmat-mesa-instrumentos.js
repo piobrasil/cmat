@@ -88,9 +88,20 @@
       zeroSide: 'right' // 'right' (0° à direita) | 'left' (0° à esquerda)
     };
 
+    this.setSquare = {
+      visible: false,
+      x: -100,
+      y: 120,
+      angle: 0,
+      sizeCm: 6,
+      mode: '45', // '45' (45°–45°–90°) | '3060' (30°–60°–90°)
+      flipped: false
+    };
+
     // Grupos SVG persistentes
     this.gRings = el('g', { id: 'inst-snap-rings', 'pointer-events': 'none' }, this.svg);
     this.gRuler = el('g', { id: 'inst-ruler' }, this.svg);
+    this.gSetSquare = el('g', { id: 'inst-setsquare' }, this.svg);
     this.gProtractor = el('g', { id: 'inst-protractor' }, this.svg);
     this.gCompass = el('g', { id: 'inst-compass' }, this.svg);
     this.gBadge = el('g', { id: 'inst-live-badge', 'pointer-events': 'none' }, this.svg);
@@ -154,6 +165,13 @@
           inst.pivot = null;
           inst.locked = [];
         }
+      } else if (name === 'setSquare') {
+        var sqs = this._w2s(inst.x, inst.y);
+        if (sqs.x < -80 || sqs.x > rect.width + 80 || sqs.y < -80 || sqs.y > rect.height + 80) {
+          inst.x = centroW.x - G.cmToPx(inst.sizeCm) * 0.4;
+          inst.y = centroW.y + G.cmToPx(inst.sizeCm) * 0.4;
+          inst.angle = 0;
+        }
       } else {
         var ps = this._w2s(inst.cx, inst.cy);
         if (ps.x < -80 || ps.x > rect.width + 80 || ps.y < -80 || ps.y > rect.height + 80) {
@@ -164,6 +182,7 @@
       this.active = name;
     } else if (this.active === name) {
       this.active = this.ruler.visible ? 'ruler'
+        : this.setSquare.visible ? 'setSquare'
         : this.compass.visible ? 'compass'
         : this.protractor.visible ? 'protractor'
         : null;
@@ -214,6 +233,14 @@
         radiusPx: this.protractor.radiusPx,
         armDeg: this.protractor.armDeg,
         zeroSide: this.protractor.zeroSide
+      },
+      setSquare: {
+        visible: this.setSquare.visible,
+        x: this.setSquare.x, y: this.setSquare.y,
+        angle: this.setSquare.angle,
+        sizeCm: this.setSquare.sizeCm,
+        mode: this.setSquare.mode,
+        flipped: this.setSquare.flipped
       }
     };
   };
@@ -228,6 +255,15 @@
       if (isFinite(st.ruler.lengthCm)) this.ruler.lengthCm = G.clamp(st.ruler.lengthCm, 5, 30);
       this.ruler.pivot = null;
       this.ruler.locked = [];
+    }
+    if (st.setSquare) {
+      this.setSquare.visible = !!st.setSquare.visible;
+      if (isFinite(st.setSquare.x)) this.setSquare.x = st.setSquare.x;
+      if (isFinite(st.setSquare.y)) this.setSquare.y = st.setSquare.y;
+      if (isFinite(st.setSquare.angle)) this.setSquare.angle = st.setSquare.angle;
+      if (isFinite(st.setSquare.sizeCm)) this.setSquare.sizeCm = G.clamp(st.setSquare.sizeCm, 4, 12);
+      if (st.setSquare.mode === '45' || st.setSquare.mode === '3060') this.setSquare.mode = st.setSquare.mode;
+      this.setSquare.flipped = !!st.setSquare.flipped;
     }
     if (st.compass) {
       this.compass.visible = !!st.compass.visible;
@@ -367,6 +403,53 @@
     return p.baseAngle - Math.PI + G.degToRad(p.armDeg);
   };
 
+  InstrumentosController.prototype.setSquareSetMode = function (mode) {
+    if (mode !== '45' && mode !== '3060') return;
+    this.setSquare.mode = mode;
+    this.render();
+    if (this.cb.onStateChange) this.cb.onStateChange();
+  };
+
+  InstrumentosController.prototype.setSquareFlip = function () {
+    this.setSquare.flipped = !this.setSquare.flipped;
+    this.render();
+    if (this.cb.onStateChange) this.cb.onStateChange();
+  };
+
+  InstrumentosController.prototype.setSquareResetAngle = function () {
+    this.setSquare.angle = 0;
+    this.render();
+    if (this.cb.onStateChange) this.cb.onStateChange();
+  };
+
+  InstrumentosController.prototype.setSquareChangeSize = function (deltaCm) {
+    this.setSquare.sizeCm = G.clamp(Math.round((this.setSquare.sizeCm + deltaCm) * 2) / 2, 4, 12);
+    this.render();
+    if (this.cb.onStateChange) this.cb.onStateChange();
+  };
+
+  /* Retorna os 3 vértices do esquadro em coordenadas do mundo: O(90°), A(base), B(topo) */
+  InstrumentosController.prototype._setSquareVerticesWorld = function () {
+    var sq = this.setSquare;
+    var basePx = G.cmToPx(sq.sizeCm);
+    var heightPx = sq.mode === '3060' ? basePx * Math.sqrt(3) : basePx;
+    var sx = sq.flipped ? -1 : 1;
+    var ca = Math.cos(sq.angle), sa = Math.sin(sq.angle);
+    function loc(lx, ly) {
+      return {
+        x: sq.x + (lx * sx) * ca - ly * sa,
+        y: sq.y + (lx * sx) * sa + ly * ca
+      };
+    }
+    return {
+      O: { x: sq.x, y: sq.y },
+      A: loc(basePx, 0),
+      B: loc(0, -heightPx),
+      basePx: basePx,
+      heightPx: heightPx
+    };
+  };
+
   /* ---------------- Snap inteligente da régua ---------------- */
 
   InstrumentosController.prototype._applyRulerMoveSnap = function (x0, y0, angle) {
@@ -503,16 +586,44 @@
         dragData.origCy = self.protractor.cy;
         dragData.origBase = self.protractor.baseAngle;
         dragData.startPointerAngle = Math.atan2(w.y - self.protractor.cy, w.x - self.protractor.cx);
+      } else if (instName === 'setSquare') {
+        dragData.origX = self.setSquare.x;
+        dragData.origY = self.setSquare.y;
+        dragData.origAngle = self.setSquare.angle;
+        dragData.startPointerAngle = Math.atan2(w.y - self.setSquare.y, w.x - self.setSquare.x);
+        if (action === 'draw-base' || action === 'draw-leg' || action === 'draw-hyp') {
+          var vw = self._setSquareVerticesWorld();
+          var ep = action === 'draw-base' ? [vw.O, vw.A]
+            : (action === 'draw-leg' ? [vw.O, vw.B] : [vw.A, vw.B]);
+          var edgeAng = Math.atan2(ep[1].y - ep[0].y, ep[1].x - ep[0].x);
+          var edgeLen = G.dist(ep[0].x, ep[0].y, ep[1].x, ep[1].y);
+          var sE = G.clamp(G.projParamAlongDir(w.x, w.y, ep[0].x, ep[0].y, edgeAng), 0, edgeLen);
+          var mmPx = G.PX_PER_CM / 10;
+          sE = Math.round(sE / mmPx) * mmPx;
+          dragData.edgeOrigin = ep[0];
+          dragData.edgeAngle = edgeAng;
+          dragData.edgeLen = edgeLen;
+          dragData.s0 = sE;
+          dragData.s1 = sE;
+        }
       }
 
       self.drag = dragData;
-      try { self.svg.setPointerCapture(e.pointerId); } catch (_) {}
+      // Não usar setPointerCapture no SVG pois `innerHTML = ''` recria os filhos durante o arraste
+      // e em alguns navegadores dispara `lostpointercapture` / bloqueia o `pointerup`.
+      // Os listeners globais em `window` garantem arraste contínuo e soltura limpa.
       self.render();
       if (self.cb.onStateChange) self.cb.onStateChange();
     });
 
-    this.svg.addEventListener('pointermove', function (e) {
+    function onPointerMove(e) {
       if (!self.drag || e.pointerId !== self.drag.pointerId) return;
+      // Blindagem: se o botão do mouse já foi solto (ex.: fora da janela ou durante re-render),
+      // encerra o arraste imediatamente em vez de continuar girando/riscando no hover!
+      if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) {
+        finalizarDrag(e);
+        return;
+      }
       e.stopPropagation();
       e.preventDefault();
 
@@ -592,7 +703,12 @@
           d.s1 = sSnap2.s;
           self.snapRings = sSnap2.ring ? [sSnap2.ring] : [];
           var lenPx = Math.abs(d.s1 - d.s0);
-          self.liveBadge = { sx: p.sx + 14, sy: p.sy - 28, text: G.formatCm(lenPx, 1) };
+          var sMid = (d.s0 + d.s1) * 0.5;
+          var mw = { x: r.x + Math.cos(r.angle) * sMid, y: r.y + Math.sin(r.angle) * sMid };
+          var ms = self._w2s(mw.x, mw.y);
+          var perpX = Math.sin(r.angle) * 24;
+          var perpY = -Math.cos(r.angle) * 24;
+          self.liveBadge = { sx: ms.x + perpX - 28, sy: ms.y + perpY, text: G.formatCm(lenPx, 1) };
         }
       } else if (d.inst === 'compass') {
         var c = self.compass;
@@ -705,54 +821,126 @@
             text: formatNumBR(degArm, degArm % 1 === 0 ? 0 : 1) + '°'
           };
         }
+      } else if (d.inst === 'setSquare') {
+        var sq = self.setSquare;
+        if (d.action === 'move') {
+          var sqx = d.origX + (w.x - d.startW.x);
+          var sqy = d.origY + (w.y - d.startW.y);
+          var sOptsSq = self._getSnapOpts();
+          var snSq = G.findSnapPoint(sqx, sqy, self._getSnapPts(), null, {
+            radius: 15 / v.zoom,
+            snapGrid: sOptsSq.snapGrid,
+            paper: sOptsSq.paper
+          });
+          self.snapRings = [];
+          if (snSq) {
+            sq.x = snSq.x; sq.y = snSq.y;
+            self.snapRings = [{ x: snSq.x, y: snSq.y, color: '#0d9488' }];
+          } else {
+            sq.x = sqx; sq.y = sqy;
+          }
+        } else if (d.action === 'rotate') {
+          var angSq = Math.atan2(w.y - sq.y, w.x - sq.x);
+          var nAngSq = d.origAngle + angleDiff(angSq, d.startPointerAngle);
+          if (!e.shiftKey) nAngSq = snapAngle(nAngSq, 15, 2.4);
+          sq.angle = nAngSq;
+          var degSq = G.radToDeg(G.normAngle(nAngSq));
+          if (degSq > 180) degSq -= 360;
+          self.liveBadge = { sx: p.sx + 14, sy: p.sy - 22, text: formatNumBR(degSq, 0) + '°' };
+        } else if (d.action === 'draw-base' || d.action === 'draw-leg' || d.action === 'draw-hyp') {
+          var sNow = G.clamp(G.projParamAlongDir(w.x, w.y, d.edgeOrigin.x, d.edgeOrigin.y, d.edgeAngle), 0, d.edgeLen);
+          var mmSq = G.PX_PER_CM / 10;
+          d.s1 = Math.round(sNow / mmSq) * mmSq;
+          var lSq = Math.abs(d.s1 - d.s0);
+          var smSq = (d.s0 + d.s1) * 0.5;
+          var mpSq = self._w2s(
+            d.edgeOrigin.x + Math.cos(d.edgeAngle) * smSq,
+            d.edgeOrigin.y + Math.sin(d.edgeAngle) * smSq
+          );
+          self.liveBadge = {
+            sx: mpSq.x + Math.sin(d.edgeAngle) * 22 - 28,
+            sy: mpSq.y - Math.cos(d.edgeAngle) * 22,
+            text: G.formatCm(lSq, 1)
+          };
+        }
       }
 
       self.render();
       if (self.cb.onLiveChange) self.cb.onLiveChange();
-    });
+    }
 
     function finalizarDrag(e) {
-      if (!self.drag || e.pointerId !== self.drag.pointerId) return;
+      if (!self.drag) return;
+      if (e && typeof e.pointerId === 'number' && e.pointerId !== self.drag.pointerId) return;
       var d = self.drag;
       self.drag = null;
       self.liveBadge = null;
 
-      if (d.inst === 'ruler' && d.action === 'draw') {
-        var lenPx = Math.abs(d.s1 - d.s0);
-        if (lenPx >= 4 && self.cb.onCommitObject) {
-          var r = self.ruler;
-          var x1 = r.x + Math.cos(r.angle) * d.s0;
-          var y1 = r.y + Math.sin(r.angle) * d.s0;
-          var x2 = r.x + Math.cos(r.angle) * d.s1;
-          var y2 = r.y + Math.sin(r.angle) * d.s1;
-          self.cb.onCommitObject({
-            type: 'segment',
-            x1: x1, y1: y1, x2: x2, y2: y2
-          });
+      try {
+        if (d.inst === 'ruler' && d.action === 'draw') {
+          var lenPx = Math.abs(d.s1 - d.s0);
+          if (lenPx >= 4 && self.cb.onCommitObject) {
+            var r = self.ruler;
+            var x1 = r.x + Math.cos(r.angle) * d.s0;
+            var y1 = r.y + Math.sin(r.angle) * d.s0;
+            var x2 = r.x + Math.cos(r.angle) * d.s1;
+            var y2 = r.y + Math.sin(r.angle) * d.s1;
+            self.cb.onCommitObject({
+              type: 'segment',
+              x1: x1, y1: y1, x2: x2, y2: y2
+            });
+          }
+          self.snapRings = [];
+        } else if (d.inst === 'setSquare' && (d.action === 'draw-base' || d.action === 'draw-leg' || d.action === 'draw-hyp')) {
+          var lenSq = Math.abs(d.s1 - d.s0);
+          if (lenSq >= 4 && self.cb.onCommitObject) {
+            self.cb.onCommitObject({
+              type: 'segment',
+              x1: d.edgeOrigin.x + Math.cos(d.edgeAngle) * d.s0,
+              y1: d.edgeOrigin.y + Math.sin(d.edgeAngle) * d.s0,
+              x2: d.edgeOrigin.x + Math.cos(d.edgeAngle) * d.s1,
+              y2: d.edgeOrigin.y + Math.sin(d.edgeAngle) * d.s1
+            });
+          }
+        } else if (d.inst === 'compass' && d.action === 'draw') {
+          if (Math.abs(d.accumSweep) >= 0.03 && self.cb.onCommitObject) {
+            var full = Math.abs(d.accumSweep) >= Math.PI * 2 - 0.09;
+            self.cb.onCommitObject({
+              type: 'arc',
+              cx: self.compass.cx,
+              cy: self.compass.cy,
+              r: self.compass.radiusPx,
+              startAngle: full ? 0 : d.startAngle,
+              sweepAngle: full ? Math.PI * 2 : d.accumSweep,
+              full: full
+            });
+          }
         }
-        self.snapRings = [];
-      } else if (d.inst === 'compass' && d.action === 'draw') {
-        if (Math.abs(d.accumSweep) >= 0.03 && self.cb.onCommitObject) {
-          var full = Math.abs(d.accumSweep) >= Math.PI * 2 - 0.09;
-          self.cb.onCommitObject({
-            type: 'arc',
-            cx: self.compass.cx,
-            cy: self.compass.cy,
-            r: self.compass.radiusPx,
-            startAngle: full ? 0 : d.startAngle,
-            sweepAngle: full ? Math.PI * 2 : d.accumSweep,
-            full: full
-          });
-        }
+      } finally {
+        try {
+          if (e && typeof e.pointerId === 'number') {
+            self.svg.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+        self.render();
+        if (self.cb.onStateChange) self.cb.onStateChange();
       }
-
-      try { self.svg.releasePointerCapture(e.pointerId); } catch (_) {}
-      self.render();
-      if (self.cb.onStateChange) self.cb.onStateChange();
     }
 
-    this.svg.addEventListener('pointerup', finalizarDrag);
-    this.svg.addEventListener('pointercancel', finalizarDrag);
+    // Listeners em `window`: garante que `pointermove`/`pointerup`/`pointercancel` nunca se percam
+    // mesmo quando o SVG é redesenhado ou o ponteiro sai da haste do instrumento.
+    global.addEventListener('pointermove', onPointerMove, { passive: false });
+    global.addEventListener('pointerup', finalizarDrag);
+    global.addEventListener('pointercancel', finalizarDrag);
+    this.svg.addEventListener('lostpointercapture', finalizarDrag);
+    global.addEventListener('blur', function () {
+      if (self.drag) {
+        self.drag = null;
+        self.liveBadge = null;
+        self.snapRings = [];
+        self.render();
+      }
+    });
   };
 
   /* Projeta parâmetro s ao longo da borda da régua, com snap a pontos e 1 mm */
@@ -788,9 +976,127 @@
   InstrumentosController.prototype.render = function () {
     this._renderSnapRings();
     this._renderRuler();
+    this._renderSetSquare();
     this._renderProtractor();
     this._renderCompass();
     this._renderLiveBadge();
+  };
+
+  InstrumentosController.prototype._renderSetSquare = function () {
+    this.gSetSquare.innerHTML = '';
+    var sq = this.setSquare;
+    if (!sq.visible) return;
+
+    var v = this._getView();
+    var proj = this._isProj();
+    var isAct = this.active === 'setSquare';
+    var vw = this._setSquareVerticesWorld();
+    var pO = this._w2s(vw.O.x, vw.O.y);
+    var pA = this._w2s(vw.A.x, vw.A.y);
+    var pB = this._w2s(vw.B.x, vw.B.y);
+    var g = el('g', {}, this.gSetSquare);
+
+    // Triângulo acrílico translúcido (cor verde-azulada sutil)
+    var ptsStr = pO.x.toFixed(2) + ',' + pO.y.toFixed(2) + ' ' +
+                 pA.x.toFixed(2) + ',' + pA.y.toFixed(2) + ' ' +
+                 pB.x.toFixed(2) + ',' + pB.y.toFixed(2);
+    el('polygon', {
+      points: ptsStr,
+      fill: isAct ? 'rgba(204, 251, 241, 0.72)' : 'rgba(241, 245, 249, 0.62)',
+      stroke: isAct ? '#0f766e' : '#64748b',
+      'stroke-width': isAct ? 1.8 : 1.2,
+      'stroke-linejoin': 'round',
+      style: 'cursor: grab; filter: drop-shadow(0 6px 14px rgba(15,23,42,0.14));',
+      'data-inst-handle': 'setSquare:move'
+    }, g);
+
+    // Recorte interno transparente estilo esquadro escolar
+    var cx = (pO.x + pA.x + pB.x) / 3;
+    var cy = (pO.y + pA.y + pB.y) / 3;
+    function inset(p, f) { return { x: p.x + (cx - p.x) * f, y: p.y + (cy - p.y) * f }; }
+    var iO = inset(pO, 0.44), iA = inset(pA, 0.44), iB = inset(pB, 0.44);
+    el('polygon', {
+      points: iO.x.toFixed(1) + ',' + iO.y.toFixed(1) + ' ' + iA.x.toFixed(1) + ',' + iA.y.toFixed(1) + ' ' + iB.x.toFixed(1) + ',' + iB.y.toFixed(1),
+      fill: 'rgba(255,255,255,0.28)',
+      stroke: isAct ? 'rgba(15, 118, 110, 0.36)' : 'rgba(100,116,139,0.28)',
+      'stroke-width': 1,
+      style: 'cursor: grab;',
+      'data-inst-handle': 'setSquare:move'
+    }, g);
+
+    // Marcação discreta dos ângulos nos 3 vértices
+    var angO = inset(pO, 0.16), angA = inset(pA, 0.22), angB = inset(pB, 0.22);
+    var lbls = sq.mode === '3060' ? ['90°', '60°', '30°'] : ['90°', '45°', '45°'];
+    var posL = [angO, angA, angB];
+    for (var li = 0; li < 3; li++) {
+      var tl = el('text', {
+        x: posL[li].x, y: posL[li].y + 3.5,
+        'text-anchor': 'middle',
+        fill: '#0f766e', 'font-size': proj ? 11.5 : 9.8, 'font-weight': 800,
+        'font-family': '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        'pointer-events': 'none'
+      }, g);
+      tl.textContent = lbls[li];
+    }
+
+    // Marcações de cm na base horizontal
+    var baseLenS = G.dist(pO.x, pO.y, pA.x, pA.y);
+    var uBx = (pA.x - pO.x) / (baseLenS || 1), uBy = (pA.y - pO.y) / (baseLenS || 1);
+    var nBx = (pB.x - pO.x) / (G.dist(pO.x, pO.y, pB.x, pB.y) || 1);
+    var nBy = (pB.y - pO.y) / (G.dist(pO.x, pO.y, pB.x, pB.y) || 1);
+    var maxCm = Math.floor(sq.sizeCm + 1e-6);
+    var tPath = [];
+    for (var cm = 0; cm <= maxCm; cm++) {
+      var dPx = cm * G.PX_PER_CM * v.zoom;
+      var tx = pO.x + uBx * dPx, ty = pO.y + uBy * dPx;
+      tPath.push('M' + tx.toFixed(1) + ',' + ty.toFixed(1) + ' L' + (tx + nBx * 9).toFixed(1) + ',' + (ty + nBy * 9).toFixed(1));
+    }
+    el('path', { d: tPath.join(' '), stroke: '#0f766e', 'stroke-width': 1.1, opacity: 0.78, 'pointer-events': 'none' }, g);
+
+    // Prévia ao vivo ao traçar em uma das 3 bordas
+    if (this.drag && this.drag.inst === 'setSquare' && this.drag.edgeOrigin) {
+      var eo = this.drag.edgeOrigin, ea = this.drag.edgeAngle;
+      var ps0 = this._w2s(eo.x + Math.cos(ea) * this.drag.s0, eo.y + Math.sin(ea) * this.drag.s0);
+      var ps1 = this._w2s(eo.x + Math.cos(ea) * this.drag.s1, eo.y + Math.sin(ea) * this.drag.s1);
+      el('line', {
+        x1: ps0.x, y1: ps0.y, x2: ps1.x, y2: ps1.y,
+        stroke: this._getColor(), 'stroke-width': proj ? 4 : 3, 'stroke-linecap': 'round', 'pointer-events': 'none'
+      }, g);
+    }
+
+    // Zonas sensíveis para traçar ao longo das 3 bordas
+    function edgeZone(p1, p2, handle) {
+      el('line', {
+        x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+        stroke: isAct ? 'rgba(13, 148, 136, 0.22)' : 'transparent',
+        'stroke-width': 14, 'stroke-linecap': 'round',
+        style: 'cursor: crosshair;',
+        'data-inst-handle': handle
+      }, g);
+    }
+    edgeZone(pO, pA, 'setSquare:draw-base');
+    edgeZone(pO, pB, 'setSquare:draw-leg');
+    edgeZone(pA, pB, 'setSquare:draw-hyp');
+
+    // Alça de rotação quando ativo + ponto indicador no vértice de 90°
+    if (isAct) {
+      el('circle', {
+        cx: pO.x, cy: pO.y, r: 5.5,
+        fill: '#0f766e', stroke: '#ffffff', 'stroke-width': 1.8, 'pointer-events': 'none'
+      }, g);
+      var hr = proj ? 15 : 12;
+      var rx = pA.x + uBx * 18, ry = pA.y + uBy * 18;
+      el('circle', {
+        cx: rx, cy: ry, r: hr,
+        fill: '#0d9488', stroke: '#ffffff', 'stroke-width': 2.2,
+        style: 'cursor: grab;',
+        'data-inst-handle': 'setSquare:rotate'
+      }, g);
+      el('path', {
+        d: 'M' + (rx - 4) + ',' + (ry - 2) + ' A4.5,4.5 0 1,1 ' + (rx + 1) + ',' + (ry + 4.5),
+        fill: 'none', stroke: '#ffffff', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'pointer-events': 'none'
+      }, g);
+    }
   };
 
   InstrumentosController.prototype._renderSnapRings = function () {
@@ -1226,12 +1532,12 @@
       stroke: inkColor, 'stroke-width': 3.8, 'stroke-linecap': 'round', 'pointer-events': 'none'
     }, g);
 
-    // Coroa superior / dobradiça (também serve para girar/traçar arco!)
+    // Coroa superior / dobradiça (pega para mover o compasso com conforto)
     var pCrownTip = { x: pHinge.x + nx * 24, y: pHinge.y + ny * 24 };
     el('line', {
       x1: pHinge.x, y1: pHinge.y, x2: pCrownTip.x, y2: pCrownTip.y,
       stroke: '#1e293b', 'stroke-width': 9, 'stroke-linecap': 'round',
-      style: 'cursor: grab;', 'data-inst-handle': 'compass:draw'
+      style: 'cursor: grab;', 'data-inst-handle': 'compass:move'
     }, g);
     el('circle', {
       cx: pHinge.x, cy: pHinge.y, r: 10,

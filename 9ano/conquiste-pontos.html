@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Estrelas e Pontos do 9º Ano na CMAT: laboratórios, desafios, Mesa Geométrica, 12 jogos de grupo, campanha Arquivo 9 e revisões da Arena." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>CMAT — Conquiste Pontos (9º Ano)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3" />
+  <link rel="icon" type="image/png" href="../favicon.png?v=3" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3" />
+  <link rel="manifest" href="../manifest.webmanifest?v=2" />
+  <link rel="stylesheet" href="../assets/css/cmat.css" />
+  <link rel="stylesheet" href="../assets/css/cmat-conquiste-pontos.css" />
+</head>
+<body data-base="../" data-serie="9ano" data-pagina="conquiste-pontos.html">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-abrir-indice" class="btn-indice" type="button" aria-label="Abrir Índice de Navegação" title="Abrir Índice de Navegação">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="brand-group">
+        <a href="../index.html" class="brand-link" title="Início — CMAT 9º Ano">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.4" r="1.85" fill="currentColor" stroke="none"></circle><path d="M9.8 8.9L4.2 18.8M14.2 8.9L19.8 18.8" stroke-width="2.35"></path><path d="M7.3 14.3a7.9 7.9 0 0 0 9.4 0" stroke-width="1.85"></path></svg>
+          </span>
+          <span class="brand-code">CMAT</span>
+        </a>
+
+        <span class="trilha-sep" aria-hidden="true">|</span>
+
+        <nav class="trilha" id="trilha-topo" aria-label="Localização atual">
+          <span>9º Ano</span><span>›</span><strong>Conquiste Pontos</strong>
+        </nav>
+      </div>
+    </div>
+
+    <button id="btn-projetor" class="btn-projetor" type="button" title="Amplia a tipografia e ativa tela cheia para projeção em sala">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      <span id="lbl-projetor">Modo Projetor</span>
+    </button>
+  </header>
+
+  <div id="gaveta-fundo" class="gaveta-fundo"></div>
+  <aside id="gaveta" class="gaveta" aria-label="Índice da CMAT">
+    <div class="gaveta-topo">
+      <div>
+        <strong style="font-size: 0.96rem; display: block; color: var(--text-main);">CMAT • 9º Ano</strong>
+      </div>
+      <button id="btn-fechar-indice" class="btn-fechar" type="button" aria-label="Fechar Índice">✕</button>
+    </div>
+    <div>
+      <div class="gaveta-secao">CMAT — Central de Matemática • 9º Ano</div>
+      <div id="gaveta-lista"></div>
+    </div>
+  </aside>
+
+  <main class="cp-wrap">
+    <div id="cp-aviso-treino" class="cp-aviso-treino" style="display:none;">
+      <span><strong>Modo Treino ativo:</strong> suas estrelas e recordes abaixo ficam salvos só neste navegador. Vincule sua Chave Oficial para levar sua pontuação o ano todo.</span>
+      <button type="button" id="cp-btn-vincular" class="btn btn-blue btn-sm">Vincular Chave</button>
+    </div>
+
+    <section class="cp-hero" aria-label="Resumo de Estrelas e Pontos do 9º Ano">
+      <div class="cp-hero-topo">
+        <div>
+          <span class="kicker">Estrelas e Pontos • 9º Ano</span>
+          <div class="cp-hero-tit">
+            <span class="cp-hero-ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3.2 14.7 8.8 20.8 9.6 16.3 13.8 17.4 19.9 12 16.9 6.6 19.9 7.7 13.8 3.2 9.6 9.3 8.8 12 3.2"></polygon></svg>
+            </span>
+            <h1>Conquiste Pontos</h1>
+          </div>
+          <p class="cp-hero-sub">
+            Todos os jeitos de somar <strong>estrelas (★)</strong> e <strong>pontos</strong> no seu Passaporte do 9º Ano: laboratórios com desafio, Mesa Geométrica, 12 jogos de grupo, campanha <em>Arquivo 9</em> e revisões da Arena.
+          </p>
+        </div>
+      </div>
+
+      <div id="cp-kpis" class="cp-kpis"></div>
+
+      <div class="cp-hero-rodape">
+        <span class="cp-dica-pedagogica">Dica: antes de encarar o <em>Desafio</em> de um módulo, vale testar os modos do laboratório e revisar a síntese.</span>
+        <a id="cp-prox-btn" class="cp-prox-btn" href="#">Começar →</a>
+      </div>
+    </section>
+
+    <div class="cp-abas" role="tablist" aria-label="Categorias de atividades">
+      <button type="button" class="cp-aba-btn ativo" data-aba="tudo" role="tab" aria-selected="true">
+        Tudo <span id="cp-cont-tudo" class="cp-aba-cont">—</span>
+      </button>
+      <button type="button" class="cp-aba-btn" data-aba="labs" role="tab" aria-selected="false">
+        Laboratórios &amp; Desafios <span id="cp-cont-labs" class="cp-aba-cont">—</span>
+      </button>
+      <button type="button" class="cp-aba-btn" data-aba="jogos" role="tab" aria-selected="false">
+        Jogos &amp; Campanha <span id="cp-cont-jogos" class="cp-aba-cont">—</span>
+      </button>
+      <button type="button" class="cp-aba-btn" data-aba="arena" role="tab" aria-selected="false">
+        Arena (Revisões) <span id="cp-cont-arena" class="cp-aba-cont">—</span>
+      </button>
+    </div>
+
+    <section id="cp-sec-jogos" class="cp-sec" aria-label="Mesa Geométrica, Campanha e Jogos">
+      <div class="cp-sec-head">
+        <div>
+          <span class="kicker">Destaques &amp; Grandes Pontuações</span>
+          <h2>Mesa Geométrica, Campanha &amp; Jogos</h2>
+          <p class="cp-sec-desc">Atividades práticas e jogos completos para turbinar sua pontuação. Jogos de livros não liberados aparecem com cadeado.</p>
+        </div>
+      </div>
+      <div id="cp-jogos-corpo"></div>
+    </section>
+
+    <div class="cp-filtros" aria-label="Filtros da lista">
+      <input id="cp-busca" type="search" class="cp-busca" placeholder="Buscar por título, assunto ou capítulo..." autocomplete="off" />
+      <select id="cp-filtro-livro" class="cp-select" aria-label="Filtrar por livro">
+        <option value="todos">Todos os livros</option>
+      </select>
+      <div class="cp-chips" role="group" aria-label="Filtrar por status">
+        <button type="button" class="cp-chip ativo" data-status="todos">Todos</button>
+        <button type="button" class="cp-chip" data-status="pendente">Não feitos</button>
+        <button type="button" class="cp-chip" data-status="melhorar">Para melhorar</button>
+        <button type="button" class="cp-chip" data-status="perfeito">3 ★</button>
+      </div>
+    </div>
+
+    <section id="cp-sec-labs" class="cp-sec" aria-label="Laboratórios e Desafios dos Módulos">
+      <div class="cp-sec-head">
+        <div>
+          <span class="kicker">Aba #lab de cada módulo</span>
+          <h2>Laboratórios &amp; Desafios</h2>
+          <p class="cp-sec-desc">Clique para abrir direto no laboratório interativo do módulo e conquistar até <strong>1.850 pts</strong> (3 ★). Livros ainda não liberados aparecem com cadeado.</p>
+        </div>
+        <span id="cp-labs-cont-txt" style="font-size:0.78rem; font-weight:800; color:#64748b;"></span>
+      </div>
+      <div id="cp-labs-lista"></div>
+    </section>
+
+    <section id="cp-sec-arena" class="cp-sec" aria-label="Revisões da Arena CMAT">
+      <div class="cp-sec-head">
+        <div>
+          <span class="kicker">Revisão de Capítulo</span>
+          <h2>Arena CMAT</h2>
+          <p class="cp-sec-desc">Cada revisão oferece <strong>Treino K2</strong> e <strong>Desafio K3</strong> com 1–3 ★ fixas (sem depender de velocidade).</p>
+        </div>
+      </div>
+      <div id="cp-arena-lista"></div>
+    </section>
+
+    <section class="cp-livre-card" aria-label="Ferramenta livre sem pontuação">
+      <div>
+        <strong>Laboratório Gráfico (Exploração livre)</strong>
+        <p>Não vale pontos no Passaporte, mas é ótimo para testar funções, gráficos e retas com total liberdade.</p>
+      </div>
+      <div class="cp-livre-acoes">
+        <a class="btn btn-outline btn-sm" href="../lab-grafico.html">Abrir Lab Gráfico →</a>
+        <a class="btn btn-outline btn-sm" href="../rota-recomendada.html?serie=9ano">Meu Plano de Estudos →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">CMAT — Central de Matemática • <strong>Prof. Pedro Ivo Brasil</strong></footer>
+
+  <script src="../dados/estrutura-9ano.js"></script>
+  <script src="../dados/catalogo-desafios.js"></script>
+  <script src="../assets/js/cmat-core.js"></script>
+  <script src="../assets/js/cmat-conquiste-pontos.js"></script>
+</body>
+</html>

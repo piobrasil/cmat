@@ -71,116 +71,148 @@
   </aside>
 
   <!-- ==================== BANCADA DE DESENHO ==================== -->
-  <div class="mesa-shell">
-    <!-- Barra de ferramentas -->
+  <div id="mesa-shell" class="mesa-shell">
+    <!-- Linha única da barra principal (ferramentas à esquerda + Desafios / ⋮ / ? à direita) -->
+    <div id="mesa-topbar-row" class="mesa-topbar-row">
+    <!-- Barra de ferramentas (horizontal no topo ou vertical à esquerda) -->
     <div class="mesa-toolbar" role="toolbar" aria-label="Ferramentas de desenho geométrico">
-      <div class="mesa-grupo">
-        <button type="button" class="mesa-btn" data-tool="select" title="Selecionar e mover (V)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.5 1.8L10.2 19 5 3z"></path></svg>
-          <span class="mesa-btn-lbl">Mover</span>
-        </button>
-        <button type="button" class="mesa-btn" data-tool="point" title="Ponto nomeado (D)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><circle cx="12" cy="12" r="8" stroke-dasharray="3 2.5"></circle></svg>
-          <span class="mesa-btn-lbl">Ponto</span>
-        </button>
-        <button type="button" class="mesa-btn ativo" data-tool="segment" title="Segmento de reta (S)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"></line><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><circle cx="19" cy="5" r="2.2" fill="currentColor"></circle></svg>
-          <span class="mesa-btn-lbl">Segmento</span>
-        </button>
-        <button type="button" class="mesa-btn" data-tool="ray" title="Semirreta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="14 5 19 5 19 10"></polyline></svg>
-          <span class="mesa-btn-lbl">Semirreta</span>
-        </button>
-        <button type="button" class="mesa-btn" data-tool="line" title="Reta infinita (L)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="21" x2="21" y2="3"></line><polyline points="8 21 3 21 3 16"></polyline><polyline points="16 3 21 3 21 8"></polyline></svg>
-          <span class="mesa-btn-lbl">Reta</span>
-        </button>
-        <button type="button" class="mesa-btn" data-tool="pencil" title="Lápis livre (P)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-          <span class="mesa-btn-lbl">Lápis</span>
-        </button>
-        <button type="button" class="mesa-btn" data-tool="text" title="Legenda / medida">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-          <span class="mesa-btn-lbl">Texto</span>
-        </button>
-        <button type="button" class="mesa-btn perigo" data-tool="eraser" title="Borracha (E)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20"></path><path d="M8.5 8.5l7 7"></path></svg>
-          <span class="mesa-btn-lbl">Borracha</span>
-        </button>
-      </div>
+      <div class="mesa-toolbar-inner">
+        <div class="mesa-grupo">
+          <button type="button" id="mesa-btn-layout" class="mesa-btn layout-btn" title="Mover barra para a lateral esquerda" aria-label="Alternar posição da barra de ferramentas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          </button>
+          <button type="button" id="mesa-undo-top" class="mesa-btn" title="Desfazer passo (Ctrl+Z)" aria-label="Desfazer" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+          </button>
+          <button type="button" id="mesa-redo-top" class="mesa-btn" title="Refazer passo (Ctrl+Y)" aria-label="Refazer" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg>
+          </button>
+        </div>
 
-      <span class="mesa-sep" aria-hidden="true"></span>
+        <span class="mesa-sep" aria-hidden="true"></span>
 
-      <!-- Instrumentos virtuais -->
-      <div class="mesa-grupo">
-        <button type="button" id="mesa-inst-ruler" class="mesa-btn inst" title="Mostrar/ocultar Régua (R)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"></rect><line x1="6" y1="8" x2="6" y2="12"></line><line x1="10" y1="8" x2="10" y2="11"></line><line x1="14" y1="8" x2="14" y2="12"></line><line x1="18" y1="8" x2="18" y2="11"></line></svg>
-          <span class="mesa-btn-lbl">Régua</span>
-        </button>
-        <button type="button" id="mesa-inst-compass" class="mesa-btn inst" title="Mostrar/ocultar Compasso (C)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path></svg>
-          <span class="mesa-btn-lbl">Compasso</span>
-        </button>
-        <button type="button" id="mesa-inst-protractor" class="mesa-btn inst" title="Mostrar/ocultar Transferidor (T)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 0 1 18 0Z"></path><path d="M8 17a4 4 0 0 1 8 0"></path><line x1="12" y1="8" x2="12" y2="11"></line></svg>
-          <span class="mesa-btn-lbl">Transferidor</span>
-        </button>
-      </div>
+        <div class="mesa-grupo">
+          <button type="button" class="mesa-btn" data-tool="select" title="Selecionar e mover (V)" aria-label="Selecionar e mover">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.5 1.8L10.2 19 5 3z"></path></svg>
+            <span class="mesa-btn-lbl">Mover</span>
+          </button>
+          <button type="button" class="mesa-btn" data-tool="point" title="Ponto nomeado (D)" aria-label="Ponto nomeado">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><circle cx="12" cy="12" r="8" stroke-dasharray="3 2.5"></circle></svg>
+            <span class="mesa-btn-lbl">Ponto</span>
+          </button>
+          <button type="button" class="mesa-btn ativo" data-tool="segment" title="Segmento de reta (S)" aria-label="Segmento de reta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"></line><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><circle cx="19" cy="5" r="2.2" fill="currentColor"></circle></svg>
+            <span class="mesa-btn-lbl">Segmento</span>
+          </button>
+          <button type="button" class="mesa-btn" data-tool="ray" title="Semirreta" aria-label="Semirreta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="14 5 19 5 19 10"></polyline></svg>
+            <span class="mesa-btn-lbl">Semirreta</span>
+          </button>
+          <button type="button" class="mesa-btn" data-tool="line" title="Reta infinita (L)" aria-label="Reta infinita">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="21" x2="21" y2="3"></line><polyline points="8 21 3 21 3 16"></polyline><polyline points="16 3 21 3 21 8"></polyline></svg>
+            <span class="mesa-btn-lbl">Reta</span>
+          </button>
+          <button type="button" class="mesa-btn" data-tool="pencil" title="Lápis livre (P)" aria-label="Lápis livre">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            <span class="mesa-btn-lbl">Lápis</span>
+          </button>
+          <button type="button" class="mesa-btn" data-tool="text" title="Legenda / medida" aria-label="Legenda / medida">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+            <span class="mesa-btn-lbl">Texto</span>
+          </button>
+          <button type="button" class="mesa-btn perigo" data-tool="eraser" title="Borracha (E)" aria-label="Borracha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20"></path><path d="M8.5 8.5l7 7"></path></svg>
+            <span class="mesa-btn-lbl">Borracha</span>
+          </button>
+        </div>
 
-      <span class="mesa-sep" aria-hidden="true"></span>
+        <span class="mesa-sep" aria-hidden="true"></span>
 
-      <!-- Estilo do traço e camada -->
-      <div class="mesa-grupo">
-        <button type="button" class="mesa-cor-btn ativo" data-color="#0f172a" style="--cor-tinta:#0f172a" title="Grafite" aria-label="Cor grafite"></button>
-        <button type="button" class="mesa-cor-btn" data-color="#1d4ed8" style="--cor-tinta:#1d4ed8" title="Azul" aria-label="Cor azul"></button>
-        <button type="button" class="mesa-cor-btn" data-color="#dc2626" style="--cor-tinta:#dc2626" title="Vermelho" aria-label="Cor vermelho"></button>
-        <button type="button" class="mesa-cor-btn" data-color="#059669" style="--cor-tinta:#059669" title="Verde" aria-label="Cor verde"></button>
-        <button type="button" class="mesa-cor-btn" data-color="#7c3aed" style="--cor-tinta:#7c3aed" title="Roxo" aria-label="Cor roxo"></button>
+        <!-- Instrumentos virtuais (apenas ícones) -->
+        <div class="mesa-grupo">
+          <button type="button" id="mesa-inst-ruler" class="mesa-btn inst" title="Régua (R)" aria-label="Régua">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"></rect><line x1="6" y1="8" x2="6" y2="12.5"></line><line x1="10" y1="8" x2="10" y2="11"></line><line x1="14" y1="8" x2="14" y2="12.5"></line><line x1="18" y1="8" x2="18" y2="11"></line></svg>
+          </button>
+          <button type="button" id="mesa-inst-compass" class="mesa-btn inst" title="Compasso (C)" aria-label="Compasso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path></svg>
+          </button>
+          <button type="button" id="mesa-inst-protractor" class="mesa-btn inst" title="Transferidor (T)" aria-label="Transferidor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18a9.5 9.5 0 0 1 19 0Z"></path><path d="M7 18a5 5 0 0 1 10 0" stroke-width="1.5"></path><line x1="12" y1="8.5" x2="12" y2="11"></line><line x1="7.2" y1="10" x2="8.5" y2="12"></line><line x1="16.8" y1="10" x2="15.5" y2="12"></line><circle cx="12" cy="18" r="1.2" fill="currentColor"></circle></svg>
+          </button>
+          <button type="button" id="mesa-inst-setsquare" class="mesa-btn inst" title="Esquadro 45° / 30°–60° (Q)" aria-label="Esquadro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 20 20 4 4"></polygon><polygon points="8 16 13.2 16 8 10.8" stroke-width="1.5"></polygon></svg>
+          </button>
+        </div>
 
-        <select id="mesa-traco-select" class="mesa-traco-select" aria-label="Estilo do traço" title="Espessura e tipo de traço">
-          <option value="fino">Fino (aux.)</option>
-          <option value="medio" selected>Médio</option>
-          <option value="forte">Forte (final)</option>
-          <option value="tracejado">Tracejado</option>
-        </select>
+        <span class="mesa-sep" aria-hidden="true"></span>
 
-        <button type="button" id="mesa-btn-camada" class="mesa-camada-pill" title="Escolher se novos traços entram na camada Final ou Auxiliar">Camada: Final</button>
-        <button type="button" id="mesa-btn-vis-aux" class="mesa-camada-pill" title="Alternar exibição dos traços auxiliares: visíveis, suaves ou ocultos">Aux.: Visíveis</button>
+        <!-- Estilo do traço e camada -->
+        <div class="mesa-grupo">
+          <button type="button" class="mesa-cor-btn ativo" data-color="#0f172a" style="--cor-tinta:#0f172a" title="Grafite" aria-label="Cor grafite"></button>
+          <button type="button" class="mesa-cor-btn" data-color="#1d4ed8" style="--cor-tinta:#1d4ed8" title="Azul" aria-label="Cor azul"></button>
+          <button type="button" class="mesa-cor-btn" data-color="#dc2626" style="--cor-tinta:#dc2626" title="Vermelho" aria-label="Cor vermelho"></button>
+          <button type="button" class="mesa-cor-btn" data-color="#059669" style="--cor-tinta:#059669" title="Verde" aria-label="Cor verde"></button>
+          <button type="button" class="mesa-cor-btn" data-color="#7c3aed" style="--cor-tinta:#7c3aed" title="Roxo" aria-label="Cor roxo"></button>
+
+          <select id="mesa-traco-select" class="mesa-traco-select" aria-label="Estilo do traço" title="Espessura e tipo de traço">
+            <option value="fino">Fino (aux.)</option>
+            <option value="medio" selected>Médio</option>
+            <option value="forte">Forte (final)</option>
+            <option value="tracejado">Tracejado</option>
+          </select>
+
+          <button type="button" id="mesa-btn-camada" class="mesa-camada-pill" title="Novos traços vão para a camada Final (clique para Auxiliar)">Final</button>
+          <button type="button" id="mesa-btn-vis-aux" class="mesa-camada-pill mesa-btn-olho" title="Traços auxiliares: Visíveis (clique para suavizar)" aria-label="Traços auxiliares visíveis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Área gráfica -->
-    <div id="mesa-palco" class="mesa-palco">
-      <canvas id="mesa-canvas" aria-label="Folha de desenho geométrico"></canvas>
-      <svg id="mesa-instrumentos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <!-- Ações integradas à direita da barra principal (flutua no canto no modo lateral) -->
+        <div id="mesa-acoes-topo" class="mesa-acoes-topo">
+          <button type="button" id="mesa-btn-desafios" class="mesa-btn mesa-btn-desafios" title="Abrir construções guiadas e desafios">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Desafios</span>
+          </button>
+          <div class="mesa-menu-wrap">
+            <button type="button" id="mesa-btn-arquivo" class="mesa-btn mesa-btn-ico" title="Arquivo: Salvar, Abrir, PNG e Limpar" aria-label="Opções de arquivo" aria-haspopup="menu" aria-expanded="false" aria-controls="mesa-menu-arquivo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="19" r="1.4" fill="currentColor"></circle></svg>
+            </button>
+            <div id="mesa-menu-arquivo" class="mesa-menu-drop" role="menu" hidden>
+              <button type="button" id="mesa-btn-salvar" class="mesa-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Salvar projeto (.json)</span>
+              </button>
+              <button type="button" id="mesa-btn-abrir" class="mesa-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <span>Abrir projeto (.json)</span>
+              </button>
+              <button type="button" id="mesa-btn-png" class="mesa-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Exportar imagem PNG</span>
+              </button>
+              <div class="mesa-menu-sep" role="separator"></div>
+              <button type="button" id="mesa-btn-limpar" class="mesa-menu-item perigo" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
+                <span>Limpar toda a folha</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" id="mesa-btn-ajuda" class="mesa-btn mesa-btn-ico mesa-btn-ajuda" title="Como usar a Mesa Geométrica (Ajuda)" aria-label="Como usar a Mesa Geométrica">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </button>
+          <input id="mesa-file-input" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+    </div><!-- /#mesa-topbar-row -->
 
-      <div id="mesa-toast" class="mesa-toast" role="status" aria-live="polite"></div>
+    <div class="mesa-main-area">
+      <!-- Área gráfica -->
+      <div id="mesa-palco" class="mesa-palco">
+        <canvas id="mesa-canvas" aria-label="Folha de desenho geométrico"></canvas>
+        <svg id="mesa-instrumentos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
 
-      <!-- Ações de arquivo e ajuda (canto superior direito) -->
-      <div class="mesa-dock mesa-dock-dir-topo">
-        <button type="button" id="mesa-btn-desafios" class="mesa-btn mesa-btn-desafios" title="Abrir construções guiadas e desafios">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          <span>Desafios</span>
-        </button>
-        <span class="mesa-sep" style="height:20px;" aria-hidden="true"></span>
-        <button type="button" id="mesa-btn-salvar" class="mesa-btn mesa-btn-ico" title="Salvar projeto (.json)" aria-label="Salvar projeto (.json)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-        </button>
-        <button type="button" id="mesa-btn-abrir" class="mesa-btn mesa-btn-ico" title="Abrir projeto (.json)" aria-label="Abrir projeto (.json)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        </button>
-        <button type="button" id="mesa-btn-png" class="mesa-btn mesa-btn-ico" title="Exportar imagem PNG" aria-label="Exportar imagem PNG">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        </button>
-        <button type="button" id="mesa-btn-limpar" class="mesa-btn mesa-btn-ico perigo" title="Limpar toda a folha" aria-label="Limpar toda a folha">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
-        </button>
-        <span class="mesa-sep" style="height:20px;" aria-hidden="true"></span>
-        <button type="button" id="mesa-btn-ajuda" class="mesa-btn mesa-btn-ico mesa-btn-ajuda" title="Como usar a Mesa Geométrica (Ajuda)" aria-label="Como usar a Mesa Geométrica">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        </button>
-        <input id="mesa-file-input" type="file" accept=".json,application/json" style="display:none;" />
-      </div>
+        <div id="mesa-toast" class="mesa-toast" role="status" aria-live="polite"></div>
 
       <!-- Controles de papel, desfazer e zoom (canto inferior esquerdo) -->
       <div class="mesa-dock mesa-dock-esq">
@@ -227,7 +259,8 @@
         <span class="mesa-status-assinatura">CMAT — Central de Matemática • Prof. Pedro Ivo Brasil</span>
       </span>
     </footer>
-  </div>
+    </div><!-- /.mesa-main-area -->
+  </div><!-- /#mesa-shell -->
 
   <!-- Tutorial / Como usar a Mesa Geométrica (2 abas: Resumo rápido + Guia detalhado) -->
   <div id="mesa-ajuda-fundo" class="mesa-modal-fundo" role="dialog" aria-modal="true" aria-labelledby="mesa-ajuda-titulo">
@@ -260,11 +293,11 @@
             </div>
             <div class="mesa-ajuda-bloco destaque">
               <strong>3. Modo Desafio (★)</strong>
-              <p>São <strong>5 desafios por série</strong> (20 no total). Só o modo <em>Desafio</em> (sem guia) pontua no Passaporte: <code>3/5 = 1 ★</code>, <code>4/5 = 2 ★</code> e <code>5/5 = 3 ★</code> (até <strong>1.850 pts</strong>).</p>
+              <p>São <strong>7 desafios por série</strong> (28 no total). Só o modo <em>Desafio</em> (sem guia) pontua no Passaporte: <code>4/7 = 1 ★</code>, <code>6/7 = 2 ★</code> e <code>7/7 = 3 ★</code> (até <strong>1.850 pts</strong>).</p>
             </div>
           </div>
 
-          <h4 class="mesa-ajuda-sub">Barra superior direita</h4>
+          <h4 class="mesa-ajuda-sub">Barra superior direita (menu ⋮)</h4>
           <ul class="mesa-ajuda-lista-ico">
             <li><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><div><strong>Desafios:</strong> abre o painel lateral com as construções do 6º ao 9º Ano.</div></li>
             <li><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg></span><div><strong>Salvar (<code>.json</code>):</strong> baixa sua construção para continuar depois ou enviar ao professor.</div></li>
@@ -279,6 +312,7 @@
             <span><kbd>R</kbd> Régua</span>
             <span><kbd>C</kbd> Compasso</span>
             <span><kbd>T</kbd> Transferidor</span>
+            <span><kbd>Q</kbd> Esquadro</span>
             <span><kbd>S</kbd> Segmento</span>
             <span><kbd>L</kbd> Reta</span>
             <span><kbd>D</kbd> Ponto</span>
@@ -286,13 +320,25 @@
             <span><kbd>E</kbd> Borracha</span>
             <span><kbd>V</kbd> Mover</span>
             <span><kbd>Espaço</kbd> Arrastar folha</span>
+            <span><kbd>2 dedos</kbd> Mover folha (pan)</span>
+            <span><kbd>Pinça / Ctrl+rolagem</kbd> Zoom</span>
             <span><kbd>Ctrl+Z</kbd> Desfazer</span>
             <span><kbd>Ctrl+Y</kbd> Refazer</span>
           </div>
         </div>
 
-        <!-- Aba 2: Detalhado -->
+        <!-- Aba 2: Detalhado (Instrumentos + Legenda completa de todos os ícones) -->
         <div class="mesa-ajuda-pane" data-ajuda-pane="detalhado">
+          <div class="mesa-ajuda-inst">
+            <h4><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 20 20 4 4"></polygon><polygon points="8 16 13.2 16 8 10.8" stroke-width="1.5"></polygon></svg></span> Esquadro (45° e 30°–60°)</h4>
+            <ul>
+              <li><strong>Trocar modelo:</strong> na barra escura, alterne entre <strong>45°</strong> (45°–45°–90°) e <strong>30°–60°</strong> (30°–60°–90°).</li>
+              <li><strong>Mover &amp; alinhar:</strong> arraste o corpo até o canto reto (<code>90°</code>) travar em um vértice ou interseção.</li>
+              <li><strong>Traçar nas 3 bordas:</strong> arraste sobre qualquer um dos lados (base, cateto vertical ou hipotenusa) — a medida aparece no centro do segmento!</li>
+              <li><strong>Girar / espelhar / tamanho:</strong> alça verde gira (<code>Shift</code> livre), <strong>⇄</strong> espelha e <strong>− / +</strong> redimensiona.</li>
+            </ul>
+          </div>
+
           <div class="mesa-ajuda-inst">
             <h4><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"></rect><line x1="6" y1="8" x2="6" y2="12"></line><line x1="10" y1="8" x2="10" y2="11"></line><line x1="14" y1="8" x2="14" y2="12"></line><line x1="18" y1="8" x2="18" y2="11"></line></svg></span> Régua</h4>
             <ul>
@@ -329,9 +375,38 @@
             <h4><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg></span> Papel, camadas &amp; imã inteligente</h4>
             <ul>
               <li><strong>5 tipos de papel:</strong> Branco, Quadriculado, Pontilhado, Isométrico e Plano Cartesiano (eixos numerados).</li>
-              <li><strong>Camada Final vs. Auxiliar:</strong> use <em>Auxiliar</em> para arcos e linhas de construção, depois alterne entre <em>Visíveis</em>, <em>Suaves</em> e <em>Ocultas</em> para destacar o desenho final.</li>
+              <li><strong>Botão <code>Final</code> / <code>Auxiliar</code>:</strong> escolhe em qual camada entram os <em>próximos</em> traços que você desenhar. Use <strong>Auxiliar</strong> para arcos de compasso, rascunhos e retas de apoio; depois volte para <strong>Final</strong> para destacar a figura pronta.</li>
+              <li><strong>Botão do olho (3 estados da camada <code>Auxiliar</code> — não apaga nada!):</strong>
+                <ul style="margin-top:0.25rem;">
+                  <li><strong>Olho aberto (cinza) — Visíveis:</strong> traços auxiliares aparecem normalmente durante a construção.</li>
+                  <li><strong>Olho aberto (azul suave) — Suaves:</strong> auxiliares ficam bem clarinhos (~25%), ótimos para projetar em sala destacando a figura final.</li>
+                  <li><strong>Olho cortado (riscado) — Ocultos:</strong> esconde os auxiliares e desliga o imã neles para mostrar só o resultado limpo.</li>
+                </ul>
+              </li>
               <li><strong>Imã automático:</strong> detecta interseções reais entre retas, segmentos e arcos. O botão <strong>⊞</strong> liga/desliga o imã na malha.</li>
             </ul>
+          </div>
+
+          <h4 class="mesa-ajuda-sub">Legenda completa de ícones e funções</h4>
+          <div class="mesa-ajuda-legenda">
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg></span><div><strong>Alternar barra</strong>Move as ferramentas entre o topo e a lateral esquerda (ótimo em celular horizontal).</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></span><div><strong>Desfazer (Ctrl+Z)</strong>Volta passo a passo todas as ações realizadas na folha.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg></span><div><strong>Refazer (Ctrl+Y)</strong>Recupera uma ação desfeita anteriormente.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.5 1.8L10.2 19 5 3z"></path></svg></span><div><strong>Mover (V)</strong>Arrasta objetos desenhados ou move a folha ao arrastar o fundo vazio.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4" fill="currentColor"></circle><circle cx="12" cy="12" r="8" stroke-dasharray="3 2.5"></circle></svg></span><div><strong>Ponto (D)</strong>Marca um ponto nomeado (<code>A</code>, <code>B</code>, <code>C</code>…) com imã em interseções.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="19" x2="19" y2="5"></line><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><circle cx="19" cy="5" r="2.2" fill="currentColor"></circle></svg></span><div><strong>Segmento (S)</strong>Traça um segmento entre dois pontos exibindo a medida no centro.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.2" fill="currentColor"></circle><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="14 5 19 5 19 10"></polyline></svg></span><div><strong>Semirreta</strong>Traça uma semirreta com origem no 1º clique na direção do 2º.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="21" x2="21" y2="3"></line><polyline points="8 21 3 21 3 16"></polyline><polyline points="16 3 21 3 21 8"></polyline></svg></span><div><strong>Reta (L)</strong>Traça uma reta infinita passando por dois pontos.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span><div><strong>Lápis (P)</strong>Desenho à mão livre para anotações rápidas.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg></span><div><strong>Texto</strong>Insere legendas, medidas ou observações na folha.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico perigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.8L13.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L12 20"></path><path d="M8.5 8.5l7 7"></path></svg></span><div><strong>Borracha (E)</strong>Alterna entre <em>Item inteiro</em> e <em>Aparar trecho</em> (clique ou arraste para apagar só o pedaço entre duas interseções ou pontos).</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1.5"></rect><line x1="6" y1="8" x2="6" y2="12.5"></line><line x1="14" y1="8" x2="14" y2="12.5"></line></svg></span><div><strong>Régua (R)</strong>Alinha em 2 pontos, pivoteia em 1 e traça na borda azul com medida.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8L5 20"></path><path d="M13.2 6.8L19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path></svg></span><div><strong>Compasso (C)</strong>Ponta seca com imã, trava de raio, arcos e botão ◯ 360°.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18a9.5 9.5 0 0 1 19 0Z"></path><path d="M7 18a5 5 0 0 1 10 0" stroke-width="1.5"></path><circle cx="12" cy="18" r="1.2" fill="currentColor"></circle></svg></span><div><strong>Transferidor (T)</strong>Escala dupla, braço medidor verde e carimbo ∠ (quadradinho em 90°).</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico ambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 20 20 20 4 4"></polygon><polygon points="8 16 13.2 16 8 10.8" stroke-width="1.5"></polygon></svg></span><div><strong>Esquadro (Q)</strong>Alterna 45° e 30°–60°; ótimo para paralelas, retas perpendiculares e ângulos notáveis.</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><strong style="font-size:0.65rem;line-height:1;">F/A</strong></span><div><strong>Final / Auxiliar</strong>Define se os próximos traços entram na camada <em>Final</em> ou na camada de apoio (<em>Auxiliar</em>).</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico azul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><div><strong>Olho — Visíveis / Suaves / Ocultos</strong>Controla só a camada <em>Auxiliar</em>: cinza (normal), azul (clarinho ~25%) ou cortado (esconde sem apagar).</div></div>
+            <div class="mesa-ajuda-leg-item"><span class="mesa-ajuda-chip-ico"><strong style="font-size:0.9rem;line-height:1;">⌖</strong></span><div><strong>Centralizar / ⊞ Imã</strong><code>⌖</code> volta o zoom para 100% no centro; <code>⊞</code> liga/desliga o imã na malha.</div></div>
           </div>
         </div>
 
@@ -362,8 +437,8 @@
               <img src="assets/img/mesa-exemplos/exemplo-desafios.jpg" alt="Exemplo: painel Construções e Desafios com filtros por série e pontuação" loading="lazy" />
               <div class="mesa-ajuda-ex-corpo">
                 <span class="mesa-ajuda-ex-tag">Modo Desafio • 6º ao 9º Ano</span>
-                <h4>5 desafios por série valendo ★ no Passaporte</h4>
-                <p>Filtre por série, acompanhe seu progresso (<code>3/5 = 1 ★</code>, <code>4/5 = 2 ★</code>, <code>5/5 = 3 ★</code>) e valide sua construção geometricamente.</p>
+                <h4>7 desafios por série valendo ★ no Passaporte</h4>
+                <p>Filtre por série, acompanhe seu progresso (<code>4/7 = 1 ★</code>, <code>6/7 = 2 ★</code>, <code>7/7 = 3 ★</code>) e valide sua construção geometricamente.</p>
                 <button type="button" class="mesa-ajuda-ex-btn" data-ajuda-exemplo="desafios">Abrir painel de Desafios →</button>
               </div>
             </article>

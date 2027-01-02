@@ -5,6 +5,8 @@
    ========================================================================= */
 (function () {
   'use strict';
+  var SVG_LOCK8 = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+  var SVG_ZAP8 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
 
   var STORAGE_KEY = 'cmat_vila_brisa_v1';
   var D = window.CMAT_VB_DADOS;
@@ -294,7 +296,7 @@
       var titulo = 'Fase ' + reg.fase + ' — ' + reg.nome + (liberada ? '' : ' (aguarda Livro ' + livroNum + ')');
       var label = reg.nome + (liberada ? '' : ' • Livro ' + livroNum);
       return '<button type="button" class="vb-pino ' + cls + '" data-fase="' + reg.fase + '" style="left:' + reg.x + '%; top:' + reg.y + '%;" title="' + titulo + '">' +
-        '<span>' + (!liberada ? '🔒' : (concluida ? '★' : reg.fase)) + '</span>' +
+        '<span>' + (!liberada ? SVG_LOCK8 : (concluida ? '★' : reg.fase)) + '</span>' +
         '<span class="vb-pino-label">' + label + '</span>' +
       '</button>';
     }).join('');
@@ -383,7 +385,7 @@
         if (!reg.jogavel) {
           box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>Zona avançada em preparação para os próximos livros do 8º Ano!</em>';
         } else if (!livroLiberado(livroNum)) {
-          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>🔒 Bloqueada: será liberada junto ao Livro ' + livroNum + '!</em>';
+          box.innerHTML = '<strong>Fase ' + reg.fase + ' — ' + reg.nome + '</strong> (' + reg.ref + '). <em>' + SVG_LOCK8 + ' Bloqueada: será liberada junto ao Livro ' + livroNum + '!</em>';
         } else {
           var aviso3c = (fNum === 2 && state.fasesConcluidas.indexOf(1) === -1)
             ? '<div style="color:#fbbf24; margin-top:0.35rem;">Zona avançada: envolve conteúdos do Grupo 2. Você pode encarar agora ou concluir a Fase 1 antes!</div>'
@@ -580,7 +582,7 @@
                 }).join('') +
               '</div>' +
               '<div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem; align-items:center; justify-content:space-between;">' +
-                '<button id="vb-btn-golpe" type="button" class="btn-arena ouro" ' + (golpePronto ? 'style="width:auto; padding:0.48rem 0.9rem;"' : 'disabled style="width:auto; padding:0.48rem 0.9rem; opacity:0.45;"') + '>⚡ Usar Golpe em Grupo (' + am[0].nomeFinal + ': elimina 1 errada + recupera Energia)</button>' +
+                '<button id="vb-btn-golpe" type="button" class="btn-arena ouro" ' + (golpePronto ? 'style="width:auto; padding:0.48rem 0.9rem;"' : 'disabled style="width:auto; padding:0.48rem 0.9rem; opacity:0.45;"') + '>' + SVG_ZAP8 + 'Usar Golpe em Grupo (' + am[0].nomeFinal + ': elimina 1 errada + recupera Energia)</button>' +
                 '<div id="vb-duelo-fb" style="font-size:0.88rem; font-weight:700;"></div>' +
               '</div>' +
             '</div>' +

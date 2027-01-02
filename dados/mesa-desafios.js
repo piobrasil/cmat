@@ -104,7 +104,7 @@
   }
 
   var DESAFIOS = [
-    /* ===================== 6º ANO (5) ===================== */
+    /* ===================== 6º ANO (7) ===================== */
     {
       id: 'g6-angulo-60',
       serie: '6ano',
@@ -268,8 +268,59 @@
         return { ok: false, msg: 'O segmento precisa ter uma das extremidades exatamente no ponto A.' };
       }
     },
+    {
+      id: 'g6-angulo-45-esquadro',
+      serie: '6ano',
+      titulo: 'Ângulo de 45° com esquadro',
+      tema: 'Linhas e ângulos • Esquadro 45°',
+      enunciado: 'Com o esquadro de 45°–45°–90°, trace uma semirreta ou segmento partindo do vértice O formando 45° com a semirreta OA.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare'],
+      scene: [
+        { id: 'fix_o', type: 'point', x: -80, y: 80, label: 'O', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_a', type: 'point', x: 120, y: 80, label: 'A', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_oa', type: 'ray', x1: -80, y1: 80, x2: 120, y2: 80, fixed: true, color: '#0f172a', width: 2.6 }
+      ],
+      guideObjects: [
+        { type: 'ray', x1: -80, y1: 80, x2: 80, y2: -80, color: '#059669', dash: true, width: 2 },
+        { type: 'angleMark', vx: -80, vy: 80, a1: -Math.PI / 4, sweep: Math.PI / 4, r: 44, isRight: false, labelDeg: 45, showLabel: true, color: '#059669' }
+      ],
+      passos: [
+        'Ative o Esquadro (botão triangular ou tecla Q) no modelo 45°.',
+        'Espelhe (⇄) se preferir e encoste o vértice de 45° exatamente no ponto O, com a base sobre OA.',
+        'Arraste sobre a hipotenusa do esquadro para traçar o lado inclinado em 45°.'
+      ],
+      verificar: function (objs, G) {
+        return validarAnguloEmO(objs, G, -80, 80, 45, 2.4);
+      }
+    },
+    {
+      id: 'g6-perpendicular-esquadro',
+      serie: '6ano',
+      titulo: 'Perpendicular rápida com esquadro',
+      tema: 'Ângulos e perpendiculares • Esquadro',
+      enunciado: 'Apoie o esquadro na reta horizontal r e trace uma reta ou segmento perpendicular (90°) passando pelo ponto P.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare'],
+      scene: [
+        { id: 'fix_r', type: 'line', x1: -160, y1: 60, x2: 160, y2: 60, fixed: true, color: '#0f172a', width: 2.5 },
+        { id: 'fix_p', type: 'point', x: 0, y: 60, label: 'P', fixed: true, color: '#0f172a', size: 4.8 }
+      ],
+      guideObjects: [
+        { type: 'segment', x1: 0, y1: 60, x2: 0, y2: -120, color: '#059669', dash: true, width: 2 },
+        { type: 'angleMark', vx: 0, vy: 60, a1: -Math.PI / 2, sweep: Math.PI / 2, r: 24, isRight: true, labelDeg: 90, showLabel: false, color: '#059669' }
+      ],
+      passos: [
+        'Ative o Esquadro e arraste o canto reto (90°) até travar no ponto P.',
+        'Confira se a base está alinhada sobre a reta horizontal r.',
+        'Arraste ao longo do cateto vertical para traçar a perpendicular!'
+      ],
+      verificar: function (objs, G) {
+        return validarPerpendicular(objs, G, 0, 60, 0, 50);
+      }
+    },
 
-    /* ===================== 7º ANO (5) ===================== */
+    /* ===================== 7º ANO (7) ===================== */
     {
       id: 'g7-bissetriz',
       serie: '7ano',
@@ -441,8 +492,75 @@
         return { ok: false, msg: 'Capture a abertura AB com o compasso, trave o raio e trace um arco com centro em C cortando a semirreta.' };
       }
     },
+    {
+      id: 'g7-paralela-esquadro',
+      serie: '7ano',
+      titulo: 'Reta paralela por um ponto P',
+      tema: 'Retas paralelas • Deslizamento do esquadro',
+      enunciado: 'Trace uma reta ou segmento paralelo à reta horizontal r passando exatamente pelo ponto P acima dela.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare', 'ruler'],
+      scene: [
+        { id: 'fix_r', type: 'line', x1: -180, y1: 80, x2: 180, y2: 80, fixed: true, color: '#0f172a', width: 2.5 },
+        { id: 'fix_p', type: 'point', x: 0, y: -60, label: 'P', fixed: true, color: '#1d4ed8', size: 5 }
+      ],
+      guideObjects: [
+        { type: 'line', x1: -180, y1: -60, x2: 180, y2: -60, color: '#059669', dash: true, width: 2 }
+      ],
+      passos: [
+        'Alinhe a base do Esquadro sobre a reta horizontal r.',
+        'Deslize o esquadro mantendo o ângulo de 0° até a base (ou canto de 90°) encostar exatamente no ponto P.',
+        'Trace pela borda horizontal do esquadro uma reta ou segmento paralelo a r passando por P.'
+      ],
+      verificar: function (objs, G) {
+        var linhas = linearObjs(objs, G);
+        for (var i = 0; i < linhas.length; i++) {
+          var o = linhas[i];
+          var dP = G.projectOnLinear(0, -60, { type: 'line', x1: o.x1, y1: o.y1, x2: o.x2, y2: o.y2 }).dist;
+          var ang = angleBetweenLinesDeg(dirAngle(o), 0);
+          var len = G.dist(o.x1, o.y1, o.x2, o.y2);
+          if (dP <= 10 && ang <= 2.2 && (o.type !== 'segment' || len >= 60)) {
+            return { ok: true, msg: 'Paralela perfeita! Ela passa por P mantendo a direção exata de r.' };
+          }
+        }
+        return { ok: false, msg: 'Trace uma reta ou segmento horizontal passando exatamente pelo ponto P.' };
+      }
+    },
+    {
+      id: 'g7-triangulo-retangulo-45',
+      serie: '7ano',
+      titulo: 'Triângulo retângulo isósceles (45°)',
+      tema: 'Triângulos • Esquadro 45°–45°–90°',
+      enunciado: 'A partir do cateto AB (4 cm), construa o triângulo retângulo isósceles ABC com ângulo reto em A e cateto AC = 4 cm.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare'],
+      scene: [
+        { id: 'fix_a', type: 'point', x: -80, y: 80, label: 'A', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_b', type: 'point', x: 80, y: 80, label: 'B', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_ab', type: 'segment', x1: -80, y1: 80, x2: 80, y2: 80, fixed: true, color: '#0f172a', width: 2.6 }
+      ],
+      guideObjects: [
+        { type: 'segment', x1: -80, y1: 80, x2: -80, y2: -80, color: '#059669', dash: true, width: 2 },
+        { type: 'segment', x1: -80, y1: -80, x2: 80, y2: 80, color: '#059669', dash: true, width: 2 }
+      ],
+      passos: [
+        'Ative o Esquadro no modo 45° e ajuste o tamanho para 4 cm (use − / + na barra escura).',
+        'Encaixe o canto de 90° exatamente no vértice A.',
+        'Arraste ao longo do cateto vertical (4 cm) e depois ao longo da hipotenusa até B!'
+      ],
+      verificar: function (objs, G) {
+        var alvos = [{ x: -80, y: -80 }, { x: -80, y: 240 }];
+        for (var i = 0; i < alvos.length; i++) {
+          if (temSegmentoLigando(objs, -80, 80, alvos[i].x, alvos[i].y, 13, G) &&
+              temSegmentoLigando(objs, alvos[i].x, alvos[i].y, 80, 80, 13, G)) {
+            return { ok: true, msg: 'Triângulo retângulo isósceles (45°–45°–90°) perfeito!' };
+          }
+        }
+        return { ok: false, msg: 'Trace o cateto AC perpendicular a AB medindo 4 cm e feche a hipotenusa BC.' };
+      }
+    },
 
-    /* ===================== 8º ANO (5) ===================== */
+    /* ===================== 8º ANO (7) ===================== */
     {
       id: 'g8-mediatriz',
       serie: '8ano',
@@ -604,8 +722,71 @@
         return { ok: false, msg: 'Encontre o cruzamento das mediatrizes e trace uma circunferência completa que toque A, B e C.' };
       }
     },
+    {
+      id: 'g8-retangulo-esquadros',
+      serie: '8ano',
+      titulo: 'Retângulo 6 × 4 cm com esquadros',
+      tema: 'Paralelogramos • Retângulo, losango e quadrado',
+      enunciado: 'Sobre a base AB (6 cm), construa um retângulo ABCD com altura de 4 cm usando esquadro para garantir os quatro ângulos de 90°.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare', 'ruler'],
+      scene: [
+        { id: 'fix_a', type: 'point', x: -120, y: 80, label: 'A', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_b', type: 'point', x: 120, y: 80, label: 'B', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_ab', type: 'segment', x1: -120, y1: 80, x2: 120, y2: 80, fixed: true, color: '#0f172a', width: 2.6 }
+      ],
+      guideObjects: [
+        { type: 'segment', x1: -120, y1: 80, x2: -120, y2: -80, color: '#059669', dash: true, width: 2 },
+        { type: 'segment', x1: 120, y1: 80, x2: 120, y2: -80, color: '#059669', dash: true, width: 2 },
+        { type: 'segment', x1: -120, y1: -80, x2: 120, y2: -80, color: '#059669', dash: true, width: 2 }
+      ],
+      passos: [
+        'Com o Esquadro em A (canto de 90°), suba o lado AD medindo exatamente 4,0 cm.',
+        'Mova o Esquadro para B e suba o lado BC também medindo 4,0 cm.',
+        'Ligue os pontos superiores D e C fechando o retângulo ABCD!'
+      ],
+      verificar: function (objs, G) {
+        var ad = temSegmentoLigando(objs, -120, 80, -120, -80, 12, G);
+        var bc = temSegmentoLigando(objs, 120, 80, 120, -80, 12, G);
+        var dc = temSegmentoLigando(objs, -120, -80, 120, -80, 12, G);
+        if (ad && bc && dc) return { ok: true, msg: 'Retângulo 6 × 4 cm impecável com ângulos retos!' };
+        var faltam = [!ad && 'AD', !bc && 'BC', !dc && 'DC'].filter(Boolean).join(', ');
+        return { ok: false, msg: 'Ainda falta fechar corretamente: ' + faltam + ' (altura 4,0 cm acima de AB).' };
+      }
+    },
+    {
+      id: 'g8-triangulo-30-60',
+      serie: '8ano',
+      titulo: 'Triângulo retângulo 30°–60°–90°',
+      tema: 'Triângulos • Esquadro 30°–60°',
+      enunciado: 'A partir do cateto menor AB (4 cm), construa o triângulo retângulo ABC com ângulo reto em A e ângulo de 60° em B.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare'],
+      scene: [
+        { id: 'fix_a', type: 'point', x: -80, y: 120, label: 'A', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_b', type: 'point', x: 80, y: 120, label: 'B', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_ab', type: 'segment', x1: -80, y1: 120, x2: 80, y2: 120, fixed: true, color: '#0f172a', width: 2.6 }
+      ],
+      guideObjects: [
+        { type: 'segment', x1: -80, y1: 120, x2: -80, y2: 120 - 160 * Math.sqrt(3), color: '#059669', dash: true, width: 2 },
+        { type: 'segment', x1: -80, y1: 120 - 160 * Math.sqrt(3), x2: 80, y2: 120, color: '#059669', dash: true, width: 2 }
+      ],
+      passos: [
+        'Ative o Esquadro, clique em "30°–60°" e ajuste o tamanho para 4 cm.',
+        'Encaixe o canto de 90° em A — o vértice de 60° ficará exatamente em B!',
+        'Trace o cateto vertical AC e a hipotenusa BC pelas bordas do esquadro.'
+      ],
+      verificar: function (objs, G) {
+        var cy = 120 - 160 * Math.sqrt(3);
+        if (temSegmentoLigando(objs, -80, 120, -80, cy, 14, G) &&
+            temSegmentoLigando(objs, -80, cy, 80, 120, 14, G)) {
+          return { ok: true, msg: 'Triângulo 30°–60°–90° exato! Repare que a hipotenusa BC mede 8,0 cm (o dobro do cateto menor).' };
+        }
+        return { ok: false, msg: 'Use o esquadro 30°–60° com o canto de 90° em A e o de 60° em B, traçando AC e BC.' };
+      }
+    },
 
-    /* ===================== 9º ANO (5) ===================== */
+    /* ===================== 9º ANO (7) ===================== */
     {
       id: 'g9-hexagono-inscrito',
       serie: '9ano',
@@ -800,6 +981,73 @@
       ],
       verificar: function (objs, G) {
         return validarPerpendicular(objs, G, 80, 0, 0, 80);
+      }
+    },
+    {
+      id: 'g9-trapezio-retangulo',
+      serie: '9ano',
+      titulo: 'Trapézio retângulo com paralelas',
+      tema: 'Paralelismo • Bases paralelas com esquadro',
+      enunciado: 'A partir da base maior AB (6 cm) e do lado perpendicular AD (4 cm), construa a base menor DC = 3 cm paralela a AB e feche o lado BC.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare', 'ruler'],
+      scene: [
+        { id: 'fix_a', type: 'point', x: -120, y: 80, label: 'A', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_b', type: 'point', x: 120, y: 80, label: 'B', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_d', type: 'point', x: -120, y: -80, label: 'D', fixed: true, color: '#0f172a', size: 4.8 },
+        { id: 'fix_ab', type: 'segment', x1: -120, y1: 80, x2: 120, y2: 80, fixed: true, color: '#0f172a', width: 2.6 },
+        { id: 'fix_ad', type: 'segment', x1: -120, y1: 80, x2: -120, y2: -80, fixed: true, color: '#0f172a', width: 2.6 }
+      ],
+      guideObjects: [
+        { type: 'segment', x1: -120, y1: -80, x2: 0, y2: -80, color: '#059669', dash: true, width: 2 },
+        { type: 'segment', x1: 0, y1: -80, x2: 120, y2: 80, color: '#059669', dash: true, width: 2 }
+      ],
+      passos: [
+        'Use o Esquadro em D (canto reto alinhado a AD) para traçar a base menor DC horizontal com 3,0 cm.',
+        'Ligue o ponto C ao ponto B fechando o lado oblíquo do trapézio retângulo.'
+      ],
+      verificar: function (objs, G) {
+        var dc = temSegmentoLigando(objs, -120, -80, 0, -80, 12, G);
+        var cb = temSegmentoLigando(objs, 0, -80, 120, 80, 12, G);
+        if (dc && cb) return { ok: true, msg: 'Trapézio retângulo perfeito! (Bonus: o lado oblíquo BC mede exatamente 5,0 cm por Pitágoras!)' };
+        return { ok: false, msg: 'Trace a base menor DC (3,0 cm, paralela a AB) e ligue C até B.' };
+      }
+    },
+    {
+      id: 'g9-paralela-tales',
+      serie: '9ano',
+      titulo: 'Feixe de paralelas (Tales)',
+      tema: 'Teorema de Tales • Retas paralelas',
+      enunciado: 'Dadas as paralelas r e s, trace uma terceira reta paralela passando exatamente pelo ponto médio M para completar o feixe de Tales.',
+      paper: 'quadriculado',
+      instrumentosSugeridos: ['setSquare'],
+      scene: [
+        { id: 'fix_r', type: 'line', x1: -180, y1: -100, x2: 180, y2: -100, fixed: true, color: '#0f172a', width: 2.4 },
+        { id: 'fix_s', type: 'line', x1: -180, y1: 100, x2: 180, y2: 100, fixed: true, color: '#0f172a', width: 2.4 },
+        { id: 'fix_t1', type: 'line', x1: -110, y1: -150, x2: -50, y2: 150, fixed: true, color: '#64748b', width: 1.8 },
+        { id: 'fix_t2', type: 'line', x1: 60, y1: -150, x2: 140, y2: 150, fixed: true, color: '#64748b', width: 1.8 },
+        { id: 'fix_m', type: 'point', x: -80, y: 0, label: 'M', fixed: true, color: '#1d4ed8', size: 5 }
+      ],
+      guideObjects: [
+        { type: 'line', x1: -180, y1: 0, x2: 180, y2: 0, color: '#059669', dash: true, width: 2 }
+      ],
+      passos: [
+        'Alinhe a base do Esquadro com a reta horizontal r.',
+        'Deslize o esquadro sem girar até a borda horizontal passar exatamente pelo ponto M.',
+        'Trace a reta paralela atravessando as duas transversais (completando o feixe de Tales!).'
+      ],
+      verificar: function (objs, G) {
+        var linhas = linearObjs(objs, G);
+        for (var i = 0; i < linhas.length; i++) {
+          var o = linhas[i];
+          var dM = G.projectOnLinear(-80, 0, { type: 'line', x1: o.x1, y1: o.y1, x2: o.x2, y2: o.y2 }).dist;
+          var ang = angleBetweenLinesDeg(dirAngle(o), 0);
+          var len = G.dist(o.x1, o.y1, o.x2, o.y2);
+          if (dM <= 10 && ang <= 2.2 && (o.type !== 'segment' || len >= 120)) {
+            return { ok: true, msg: 'Feixe de paralelas perfeito! Os segmentos correspondentes nas duas transversais agora ficam proporcionais.' };
+          }
+        }
+        return { ok: false, msg: 'Trace uma reta horizontal passando pelo ponto M para ficar paralela a r e s.' };
       }
     }
   ];

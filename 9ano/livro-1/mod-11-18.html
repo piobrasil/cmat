@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="../../favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2" />
 </head>
-<body data-base="../../" data-pagina="9ano/livro-1/mod-11-18.html" data-aba-inicial="sintese">
+<body class="palco-aula" data-base="../../" data-pagina="9ano/livro-1/mod-11-18.html" data-aba-inicial="sintese">
 
   <!-- ==================== BARRA SUPERIOR FIXA ==================== -->
   <header class="topbar">
@@ -73,6 +73,20 @@
         </div>
         <h1 class="tela-titulo">Variações e Gráficos</h1>
         <p class="text-sec" style="margin-top:0.35rem; max-width:860px;">Proporção direta, representação gráfica, taxa de variação, variação linear, variação do quadrado, variação do cubo, proporção inversa e variação com o inverso do quadrado.</p>
+        <div class="palco-ferramentas" aria-label="Ferramentas de aula">
+          <button type="button" class="palco-chip-ferramenta primario" onclick="var t=document.querySelector('[data-tab=&quot;lab&quot;]');if(t)t.click();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Abrir Laboratório</span>
+          </button>
+          <a href="../../mesa-geometrica.html?serie=9ano" class="palco-chip-ferramenta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><path d="M10.8 6.8 5 20"></path><path d="M13.2 6.8 19 20"></path><path d="M7.5 14.5a7 7 0 0 0 9 0"></path></svg>
+            <span>Mesa Geométrica</span>
+          </a>
+          <a href="../../lab-grafico.html" class="palco-chip-ferramenta primario">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            <span>Lab Gráfico</span>
+          </a>
+        </div>
         <div class="tabs-bar" role="tablist">
           <button class="tab-btn ativo" data-tab="sintese" type="button" role="tab" aria-selected="true">1. Síntese Teórica</button>
           <button class="tab-btn" data-tab="lab" type="button" role="tab" aria-selected="false">2. Laboratório Interativo</button>
@@ -279,9 +293,18 @@
               </div>
 
               <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.4rem;">Plano Cartesiano</div>
-              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+              <div class="atalhos-row" style="margin-bottom:0.75rem;">
                 <button type="button" class="btn btn-outline btn-sm btn-var-quad ativo" data-quad="1" aria-pressed="true">1º Quadrante</button>
                 <button type="button" class="btn btn-outline btn-sm btn-var-quad" data-quad="4" aria-pressed="false">4 Quadrantes</button>
+              </div>
+
+              <div class="ctrl-header" style="margin-bottom:0.4rem;">
+                <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Escala do Eixo <span class="m-var" style="text-transform:none;">x</span></span>
+                <span id="val-escala-x" style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:var(--text-sec); white-space:nowrap;">0 a 5,5</span>
+              </div>
+              <div class="atalhos-row" style="margin-bottom:0.85rem;">
+                <button type="button" class="btn btn-outline btn-sm btn-var-escala ativo" data-escala="proporcional" aria-pressed="true">Proporcional a y</button>
+                <button type="button" class="btn btn-outline btn-sm btn-var-escala" data-escala="fixa" aria-pressed="false">Fixa (x até 5)</button>
               </div>
 
               <div class="ctrl-group">
@@ -379,7 +402,7 @@
               </div>
               <div style="display:flex; flex-direction:column; gap:0.55rem;">
                 <a id="btn-registrar-tarefa" href="https://docs.google.com/forms/d/e/1FAIpQLScHU2RvJqKUtFNBe7TyM8X7gZEHED09lUFVeWVGtwXEKNioWg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-green">Registrar Tarefa de Casa (Google Sala de Aula)</a>
-                <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="9ef-l01-mod-11-18">🔒 RESULTADOS DA TURMA</button>
+                <button id="btn-resultados-tarefa" type="button" class="btn btn-resultados-prof" data-atividade="9ef-l01-mod-11-18" style="display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>RESULTADOS DA TURMA</span></button>
               </div>
             </div>
           </div>

@@ -58,7 +58,8 @@
     var estrelas = total > 0
       ? (feitosDesafio >= total ? 3 : (feitosDesafio >= Math.ceil(total * 0.75) ? 2 : (feitosDesafio >= Math.ceil(total * 0.5) ? 1 : 0)))
       : 0;
-    var pontos = feitosDesafio * 320 + (total > 0 && feitosDesafio >= total ? 250 : 0);
+    var ptsPorDesafio = total > 0 ? Math.floor(1600 / total) : 228;
+    var pontos = feitosDesafio * ptsPorDesafio + (total > 0 && feitosDesafio >= total ? (1850 - total * ptsPorDesafio) : 0);
     if (pontos > 1850) pontos = 1850;
     return { total: total, feitos: feitosDesafio, estrelas: estrelas, pontos: pontos };
   }
@@ -263,10 +264,12 @@
     // Resumo de pontuação da série selecionada (Opção A)
     if (filtroSerie !== 'todas') {
       var rs = resumoSerie(filtroSerie, prog);
+      var m1 = Math.ceil(rs.total * 0.5);
+      var m2 = Math.ceil(rs.total * 0.75);
       out += '<div class="mesa-dp-resumo">' +
         '<strong>' + serieLabel(filtroSerie) + ':</strong> ' + rs.feitos + '/' + rs.total + ' desafios • ' +
         '<strong>' + rs.estrelas + '/3 ★</strong> • ' + rs.pontos + ' pts' +
-        '<div style="font-size:0.69rem;margin-top:0.15rem;color:#64748b;">Só o modo Desafio pontua (3/5 = 1★ • 4/5 = 2★ • 5/5 = 3★)</div>' +
+        '<div style="font-size:0.69rem;margin-top:0.15rem;color:#64748b;">Só o modo Desafio pontua (' + m1 + '/' + rs.total + ' = 1★ • ' + m2 + '/' + rs.total + ' = 2★ • ' + rs.total + '/' + rs.total + ' = 3★)</div>' +
       '</div>';
     } else {
       var todos = getCatalogo();
