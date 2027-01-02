@@ -392,7 +392,7 @@
       }
       function restaurar() { legL.setAttribute('d', 'M127.2 20.9 L114 44'); legR.setAttribute('d', 'M136.8 20.9 L150 44'); arcPath.setAttribute('d', 'M121.2 33.4 A17.5 17.5 0 0 0 142.8 33.4'); legL.setAttribute('stroke-width', '5.3'); legR.setAttribute('stroke-width', '5.3'); }
       function disparar() {
-        if (animando || !window.requestAnimationFrame || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        if (animando || !window.requestAnimationFrame) return;
         animando = true; var t0 = null;
         requestAnimationFrame(function step(now) { if (t0 === null) t0 = now; var t = Math.max(0, Math.min(1, (now - t0) / DUR_MS)); render(GRAUS * (0.5 - 0.5 * Math.cos(Math.PI * t))); if (t < 1) requestAnimationFrame(step); else { restaurar(); animando = false; } });
       }

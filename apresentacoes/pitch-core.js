@@ -522,7 +522,6 @@
     }
     function disparar() {
       if (animando) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.requestAnimationFrame) return;
       animando = true;
       var t0 = null;

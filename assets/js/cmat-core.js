@@ -2375,7 +2375,6 @@
     function disparar() {
       if (animando) return;
       if (document.body && document.body.classList.contains('modo-projetor')) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.requestAnimationFrame) return;
 
       animando = true;
